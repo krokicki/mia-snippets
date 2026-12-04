@@ -17,6 +17,8 @@ from .png import content_ok, encode_label, stats, stretch_raw, write_png
 from .sample import OVERLAP_MAX, CropSpec, Volume, candidates, capacity, collect, effective_n, overlap_frac
 from .verify import box_of, load_existing
 
+SEARCH_MAX = 1 << 28     # pixels of the largest label plane `crop` reads whole to find an annotation
+
 
 def open_arrays(binding: Binding, snapshot: Path, io: IO) -> tuple[list[Array], list[Array]]:
     """(raws, labels), each opened through its snippet from `snapshot` and passed through check_array."""
@@ -214,9 +216,10 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
             moved on its plane to hold a random annotated pixel, or None when there is none to move to."""
             paired = [la for la, lb in zip(labels, binding.labels) if lb.pairs_with == c.raw]
             box = slice(c.y, c.y + c.size), slice(c.x, c.x + c.size)
-            if any(la.access == "chunk" for la in paired):
-                # ponytail: a chunked label's plane may not fit in memory, so only the drawn box is tested and
-                # sparse annotations can use up the skips; search the label's coarsest level if that happens
+            if any(la.access == "chunk" or _sizes(la)["y"] * _sizes(la)["x"] > SEARCH_MAX for la in paired):
+                # ponytail: a chunked label's plane, or one of more than SEARCH_MAX pixels, may not fit in memory,
+                # so only the drawn box is tested and sparse annotations can use up the skips; search the label's
+                # coarsest level, or a window around the draw, if that happens
                 return c if any(np.any(la.read(_region(la, c.plane, *box))) for la in paired) else None
             key = (c.raw, sorted(c.plane.items()))
             if searched.get("key") != key:
@@ -238,10 +241,10 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
 
         def aimed(cands):
             """The candidates, with every other crop (the even ones) aimed: a candidate for it passes only on an
-            annotation of its raw's labels, and one whose plane (or box, for a chunked label) has none is
-            skipped. Candidates for the odd crops and of a raw without labels pass as drawn, and so does every
-            candidate after 10 * n skips, so a raw whose labels are empty or too sparse to find still gets its
-            crops."""
+            annotation of its raw's labels, and one whose plane (or box, for a label that is chunked or has more
+            than SEARCH_MAX pixels a plane) has none is skipped. Candidates for the odd crops and of a raw without
+            labels pass as drawn, and so does every candidate after 10 * n skips, so a raw whose labels are empty
+            or too sparse to find still gets its crops."""
             for c in cands:
                 if (rep["made"] % 2 or rej["unlabeled"] >= 10 * rep["n"]
                         or not any(lb.pairs_with == c.raw for lb in binding.labels)):

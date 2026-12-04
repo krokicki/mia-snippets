@@ -11,7 +11,7 @@ import pytest
 import yaml
 from rangeserver import RangeServer
 
-from mia_harness import cli
+from mia_harness import cli, run
 from mia_harness.png import read_png, write_png
 
 SNAP = Path(__file__).parent
@@ -278,12 +278,15 @@ def test_a_label_off_its_raws_grid_is_the_reports_error_and_no_crop_is_made(tmp_
     assert not [d for d in (tmp_path / "out").iterdir() if d.is_dir()]
 
 
-@pytest.mark.parametrize("access", ["plane", "chunk"])
-def test_crops_of_a_labelled_raw_are_taken_where_the_annotations_are(tmp_path, monkeypatch, access):
+@pytest.mark.parametrize("access, search_max", [("plane", None), ("chunk", None), ("plane", 600 * 600 - 1)])
+def test_crops_of_a_labelled_raw_are_taken_where_the_annotations_are(tmp_path, monkeypatch, access, search_max):
     """One 4 px annotation in a corner of plane 1. A label read by plane is searched, so the first crop holds the
-    annotation and the second is where the sampler drew it; a chunked label is only tested at each drawn box,
-    which never finds the annotation, and the crops are random."""
+    annotation and the second is where the sampler drew it; a chunked label, and one whose plane has more pixels
+    than are searched (a slide's 89392 x 133280 class map was 11.9 GB), is only tested at each drawn box, which
+    never finds the annotation, and the crops are random."""
     env(monkeypatch)
+    if search_max:
+        monkeypatch.setattr(run, "SEARCH_MAX", search_max)
     gt = np.zeros((2, 600, 600), np.uint16)
     gt[1, 10:14, 10:14] = 7
     np.save(tmp_path / "raw.npy", np.random.default_rng(0).integers(0, 4000, (2, 600, 600), np.uint16))
@@ -302,7 +305,7 @@ def test_crops_of_a_labelled_raw_are_taken_where_the_annotations_are(tmp_path, m
     rep = json.loads((out / "report.json").read_text())
     assert code == 0 and not rep["errors"], rep
     first = read_png(out / "i1-e1-b1-000" / "labels" / "gt.png")[0]
-    if access == "plane":
+    if access == "plane" and not search_max:
         assert first.any() and meta(out, "i1-e1-b1-000")["plane"]["z"] == 1
         assert rep["made"] >= 2 and not read_png(out / "i1-e1-b1-001" / "labels" / "gt.png")[0].any()
         placed = [meta(out, f"i1-e1-b1-{i:03d}")["placement"] for i in range(2)]
