@@ -43,8 +43,8 @@ def open_array(src: Source, io: IO) -> Array:
     axes, access = src.params.get("axes"), src.params.get("access", "chunk")
     if src.params.get("lazy"):
         return _Planes(io, src.urls[0], axes, access)
-    if "path" in src.params:
-        data = np.load(src.params["path"], mmap_mode="r")
+    if "path" in src.params:   # `whole`: all of it in memory, as a reader that decodes a whole page takes it
+        data = np.load(src.params["path"], mmap_mode=None if src.params.get("whole") else "r")
     else:
         try:
             with io.open(src.urls[0]) as fh:   # ponytail: reads the whole file at open; fine for a test snippet

@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -127,3 +130,26 @@ def test_record_without_the_role_says_so(tmp_path, io):
     r.write_text("technical: {arrays: []}\n")
     out = smoke(b, SNAP, r, io)
     assert out["ok"] and out["warnings"] == ["raw 0: record has no dtype for role 'raw'"]
+
+
+def test_a_read_too_large_for_the_job_is_reported_not_killed(tmp_path):
+    """The command caps its own memory: a reader that takes more fails as a MemoryError in the result."""
+    binding, record = write(tmp_path, (2, 300, 300))
+    whole = yaml.safe_load(binding.read_text())
+    whole["raw"][0]["params"]["whole"] = True
+    binding.write_text(yaml.safe_dump(whole))
+    out = tmp_path / "smoke.json"
+
+    def harness_smoke() -> tuple[int, dict]:
+        code = "import sys; from mia_harness.cli import main; sys.exit(main(sys.argv[1:]))"
+        args = ["smoke", str(binding), "--snippets", str(SNAP), "--record", str(record), "--work", str(tmp_path),
+                "--out", str(out)]
+        env = {**os.environ, "MIA_HARNESS_JOB_BYTES": "1", "MIA_HARNESS_MEMORY_MB": "256"}
+        return subprocess.run([sys.executable, "-c", code, *args], env=env).returncode, json.loads(out.read_text())
+
+    assert harness_smoke() == (0, {"ok": True, "shapes": {"raw": [[2, 300, 300]], "labels": []}, "warnings": [],
+                                   "errors": [], "bytes_fetched": 0})
+    np.lib.format.open_memmap(tmp_path / "raw.npy", mode="w+", dtype=np.uint16, shape=(2, 16384, 16384)).flush()
+    code, result = harness_smoke()                # 1 GiB behind a 256 MB cap; the file is sparse
+    assert code == 1 and not result["ok"]
+    assert len(result["errors"]) == 1 and result["errors"][0].startswith("MemoryError: Unable to allocate 1.00 GiB")

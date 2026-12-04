@@ -379,7 +379,7 @@ def test_a_dropped_truncated_or_5xx_response_is_retried_and_charged_once(server,
     assert io.bytes_fetched == 2 * BLOCK + len(DATA)       # the failed attempts charged nothing
     with pytest.raises(httpx.HTTPStatusError):           # a 404 is not retried
         io.open(server.url("/missing")).read(10)
-    assert server.heads().count("/missing") == 1
+    assert server.heads().count("/missing") == 1 and server.gets().count("/missing") == 1   # asked as a GET too
 
 
 def test_a_long_read_is_fetched_in_pieces_and_only_a_lost_piece_is_asked_for_again(server, make_io, monkeypatch):
@@ -525,13 +525,15 @@ def test_a_small_zip_member_is_one_request_header_and_data_together(server, make
         assert len(server.gets()) - gets == requests, name
 
 
-def test_a_host_that_refuses_head_is_asked_for_its_first_byte(server, make_io, tmp_path):
+@pytest.mark.parametrize("status", [403, 404])
+def test_a_host_that_refuses_head_is_asked_for_its_first_byte(server, make_io, tmp_path, status):
     """figshare and Dataverse redirect a download to storage whose URL is signed for GET alone: a HEAD there is
-    answered 403, a GET is served. Seventeen datasets stopped on that 403 before a byte was read. The size and
-    the validators come from a one-byte ranged GET, and reads and whole-file fetches go on as for any host."""
+    answered 403, a GET is served. Seventeen datasets stopped on that 403 before a byte was read. Kaggle's
+    download API answers every HEAD 404 and serves the GET. The size and the validators come from a one-byte
+    ranged GET, and reads and whole-file fetches go on as for any host."""
     server.files["/store/d.bin"] = DATA
     server.redirects["/files/1"] = "/store/d.bin"
-    server.refuse_head = 403
+    server.refuse_head = status
     io = make_io()
     url = server.url("/files/1")
     with io.open(url) as fh:
@@ -541,7 +543,7 @@ def test_a_host_that_refuses_head_is_asked_for_its_first_byte(server, make_io, t
     assert server.requests[:4] == [("HEAD", "/files/1"), ("HEAD", "/store/d.bin"), ("GET", "/files/1"),
                                    ("GET", "/store/d.bin")]
     assert io.bytes_fetched == BLOCK   # the first byte asked for the size is not read, so it is not charged
-    assert totals(io, tmp_path)["127.0.0.1"]["recovered"] == {"403": 1}   # the refused HEAD, its request then served
+    assert totals(io, tmp_path)["127.0.0.1"]["recovered"] == {str(status): 1}   # the refused HEAD, then served
     assert io.fetch(server.url("/store/d.bin")).read_bytes() == DATA
 
 

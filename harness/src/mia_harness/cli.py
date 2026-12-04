@@ -1,6 +1,8 @@
 """`harness` command line (SPEC §6.1)."""
 import argparse
 import json
+import os
+import resource
 import shutil
 import sys
 from pathlib import Path
@@ -26,7 +28,27 @@ def _json_arg(text: str) -> dict:
     return json.loads(text if text.startswith("{") else Path(text).read_text())
 
 
+MEMORY_MB = 10_000   # of the 15 GB LSF gives a job of one slot, which a match job shares with its agent
+
+
+def cap_memory() -> None:
+    """Limit what this process may still allocate (`MIA_HARNESS_MEMORY_MB`), so a read too large for the job
+    fails here as a MemoryError that the command reports, where LSF would kill the whole job, the agent that
+    ran the command with it. The limit is on the writable memory the process reserves (RLIMIT_DATA) and is
+    counted from what it holds now: a numeric library's threads reserve gigabytes they never touch."""
+    try:
+        status = Path("/proc/self/status").read_text()
+    except OSError:      # no /proc: not Linux, and not a cluster job
+        return
+    held = next(int(line.split()[1]) for line in status.splitlines() if line.startswith("VmData:")) * 1024
+    allowed = held + int(os.environ.get("MIA_HARNESS_MEMORY_MB", MEMORY_MB)) * 2**20
+    soft, hard = resource.getrlimit(resource.RLIMIT_DATA)
+    if soft == resource.RLIM_INFINITY or allowed < soft:
+        resource.setrlimit(resource.RLIMIT_DATA, (allowed, hard))
+
+
 def main(argv: list[str] | None = None) -> int:
+    cap_memory()
     p = argparse.ArgumentParser(prog="harness")
     sub = p.add_subparsers(dest="cmd", required=True)
     jobs = {"smoke": "open every array, check against the record, read one patch",

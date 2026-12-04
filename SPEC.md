@@ -84,6 +84,11 @@ class Array(Protocol):                     # defined in harness/src/mia_harness/
   connection error. `ftp://` URLs raise the same error. The harness reports it as `host_not_allowed` in the
   command's JSON output, and the match agent's prompt says to report `blocked` with that host rather than
   work around it.
+- **A read too large for the job is a `MemoryError`.** Every `harness` command limits the memory its process
+  may still allocate when it starts (`MIA_HARNESS_MEMORY_MB`, 10000 by default), below what LSF allows the job.
+  A snippet that takes more, a whole slide page decoded at once for example, fails there, and the command
+  reports the error like any other a snippet raises; without the limit LSF kills the job with no report, and
+  in a match job the agent with it. The remedy is a reader that reads the region it is asked for.
 - Snippets never open sockets, call `requests`/`urllib`/`fsspec`
   directly, run subprocesses or write outside `io`'s staging.
 - **Pure readers.** A snippet reads; it never crops, samples, resamples, normalises or writes output. Those belong

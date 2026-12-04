@@ -28,7 +28,7 @@ BLOCK = 1 << 20          # range reads are aligned to, and cached in, 1 MiB bloc
 PIECE = 8 * BLOCK        # anything longer (a run of missing blocks, a file, a zip member) is asked for in pieces
 PARALLEL = 4             # requests a job has in flight at once: a slow host limits each connection, not the client
 MAX_REDIRECTS = 10
-HEAD_REFUSED = (403, 405)   # what a host answers a HEAD it does not take, though it serves the file to a GET
+HEAD_REFUSED = (403, 404, 405)   # what a host answers a HEAD it does not take, though it serves the file to a GET
 GLOB_CHARS = "*?["
 RETRY_WAIT = (1.0, 4.0, 16.0)   # seconds before each further attempt of a request a server dropped
 RATE_RESERVE = 8         # requests left in a host's rate limit window at which a job waits for the window's reset
@@ -294,8 +294,9 @@ class IO:
 
     def _head_once(self, url: str) -> dict:
         """The validators from a HEAD request. A host that refuses HEAD (403 from storage whose redirect is signed
-        for GET alone, as figshare's and Dataverse's are; 405) is asked for its first byte instead: the
-        Content-Range of that answer gives the size, and its body is not read."""
+        for GET alone, as figshare's and Dataverse's are; 404 from Kaggle's download API, whatever the file; 405)
+        is asked for its first byte instead: the Content-Range of that answer gives the size, and its body is not
+        read. A file that is not there answers that GET with its 404."""
         with self._slots, self._answer("HEAD", url) as (r, _):
             if r.status_code not in HEAD_REFUSED:
                 r.raise_for_status()
