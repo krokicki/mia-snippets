@@ -22,7 +22,10 @@ mia-snippets/
 
 `<name>` is a lowercase slug that is never reused. A snippet written for an issue is named
 `<what-it-reads>-i<N>`, N being the issue's number, e.g. `tiff-zip-member-i90`: an issue has one pull request,
-which adds one snippet, so no two pull requests add the same name. A name is an identity and nothing more.
+which adds one snippet, so no two pull requests add the same name. An installation that works on a fork
+of this repository names its snippets `<what-it-reads>-<org>-<N>` (`tiff-zip-member-lab-90`), so that one taken
+from the fork into this repository meets no name written here; the issue says which form it asks for. A name is
+an identity and nothing more.
 Nothing is read from its words or its number, and a snippet merged under another name (`tiff-zip-member`,
 `mrc-http-3`) keeps it. A changed snippet is a new directory with a new name, and its `snippet.yaml` sets
 `supersedes: <the one it replaces>`. Bindings keep pointing at the version they were tested with.
