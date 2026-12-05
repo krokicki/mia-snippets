@@ -157,7 +157,8 @@ def _tiff(fh: BinaryIO) -> dict:
         unit = page.tags.get("ResolutionUnit")
         out: dict = {"bigtiff": tif.is_bigtiff, "byteorder": tif.byteorder, "first_page": {
             "shape": list(page.shape), "axes": page.axes, "dtype": str(page.dtype),
-            "compression": page.compression.name, "photometric": page.photometric.name,
+            "compression": _named(tifffile.COMPRESSION, page.compression),
+            "photometric": _named(tifffile.PHOTOMETRIC, page.photometric),
             "colormap": "ColorMap" in page.tags, "tiled": page.is_tiled,
             "resolution": [_ratio(page.tags.get(tag)) for tag in ("XResolution", "YResolution")],
             "resolution_unit": getattr(unit.value, "name", unit.value) if unit else None}}
@@ -174,6 +175,15 @@ def _tiff(fh: BinaryIO) -> dict:
         except Exception as e:
             out["series_error"] = f"{type(e).__name__}: {e}"
     return out
+
+
+def _named(kind, value):
+    """A TIFF tag's value by its name in tifffile's enum `kind`. A page that leaves the tag out (ImageJ writes
+    no Compression) has the default as a bare number, and a number the enum does not know stays one."""
+    try:
+        return kind(value).name
+    except ValueError:
+        return value
 
 
 def _ratio(tag) -> float | None:

@@ -259,3 +259,16 @@ def test_a_stack_too_spread_out_for_the_cap_still_describes_its_first_page(serve
     small.close()
     assert out["ok"] and out["first_page"]["shape"] == [1500, 1024] and "series" not in out
     assert out["series_error"].startswith("BudgetExceeded") and out["bytes_fetched"] <= 2 << 20
+
+
+def test_a_tiff_page_without_a_compression_tag_is_uncompressed(server, io):
+    """ImageJ leaves the tag out: the page's compression is then the default, not an error."""
+    tags = [(256, 3, 4), (257, 3, 2), (258, 3, 8), (262, 3, 1), (273, 4, 8 + 2 + 7 * 12 + 4), (278, 3, 2), (279, 4, 8)]
+    ifd = struct.pack("<H", len(tags)) + b"".join(struct.pack("<HHII", tag, kind, 1, value)
+                                                  for tag, kind, value in tags) + struct.pack("<I", 0)
+    server.files["/plain.tif"] = b"II*\x00" + struct.pack("<I", 8) + ifd + bytes(range(8))
+    out = describe_file(server.url("/plain.tif"), io)
+    assert out["ok"], out
+    assert out["first_page"]["shape"] == [2, 4] and out["first_page"]["compression"] == "NONE"
+    assert out["first_page"]["photometric"] == "MINISBLACK"
+
