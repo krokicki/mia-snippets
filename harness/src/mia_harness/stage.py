@@ -23,7 +23,13 @@ from .provenance import (VOXEL_AXIS, Artifact, Geometry, Plan, Provenance, Sourc
                          VolumeSummary, VoxelAxis, merge_geometry, stage_json, summary)
 from .pyramid import (Pyramid, PyramidInfo, _canonical, _read_yx, block_mean, open_pyramid, stride, write_pyramid,
                       write_volume_groups)
+
 from .run import open_arrays
+
+# What identifies a staged volume in place of this code's commit: the worker reads the same file. Change it when
+# `stage` would write other arrays, levels or layout for the same binding, plan and voxel size: every volume is
+# then staged again. tests/test_stage_version.py fails when the output changes and this does not.
+STAGE_VERSION = (Path(__file__).parent / "STAGE_VERSION").read_text().strip()
 
 GEOMETRY_SAMPLES = 8   # planned samples per volume re-read through the snippet, at every level
 SAMPLE_CHUNKS = 8      # written level-0 chunks per channel that feed the intensity sample
