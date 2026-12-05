@@ -1,0 +1,27 @@
+record: zenodo-5320076-tcga-manual-tumor-region-annotations
+record_commit: 4d6268df935dddb2b9cdcb23a04de068c7986005
+snippets_commit: 6f9f87455b394b98083ffecb017286774c249921
+raw:
+  - snippet: wsi-czi-svs-rgb
+    urls: ["https://api.gdc.cancer.gov/data/2cd68fa7-8178-478f-bd58-aeaa0fe42380"]
+    params: {}
+labels:
+  - snippet: svs-qupath-outline-csv-krokicki-13
+    urls:
+      - "https://api.gdc.cancer.gov/data/2cd68fa7-8178-478f-bd58-aeaa0fe42380"
+      - "https://zenodo.org/records/5320076/files/CRC.zip::CRC/TCGA-AG-3725-01Z-00-DX1.86CF8220-F410-49E4-A840-E42AE8C5D8B2.csv"
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-tumor-semantic
+    segmentation_type: binary
+reasons:
+  - "raw, the draft's: wsi-czi-svs-rgb reads the first, full-resolution page of the Aperio SVS as cyx uint8 (R, G, B), [3, 9089, 10000], matching record technical.arrays (svs, yxs, 9089 x 10000 x 3, uint8, jpeg2000)"
+  - "only the record's sample pair (technical.sample.urls) is bound: the record gives a GDC url for this one slide. Every other slide binds the same way once its GDC file id is known: its /data/<file_id> url as a raw, and that url with <TYPE>.zip::<TYPE>/<slide file name stem>.csv as its label"
+  - "label with svs-qupath-outline-csv-krokicki-13 instead of the draft's tiff-csv-contours, which reads neither an SVS grid nor this CSV (no contour_id column). Label urls: the slide (only its first page's header is read, for the grid 9089 x 10000) and its CSV, a deflated member of CRC.zip (5,934 bytes, CRLF, 166 lines). No params: the snippet has none"
+  - "what the label is: the header 'X_base, Y_base' is on lines 1, 54 and 87, so the file holds 3 blocks of 52, 32 and 79 vertices; none repeats its first vertex, so each is one ring, closed by joining its last vertex to its first. They are filled (pixel centres, even-odd) and united: 7,745,287 of 90,890,000 pixels are 1 (8.5 %), identical pixel for pixel to a brute-force point-in-polygon fill of the same vertices. This file has no tile blocks and no multi-ring blocks; those rules of the snippet were tested on other files of the deposit (below)"
+  - "coordinate frame: X_base, Y_base taken as level-0 pixels, x right and y down from the top-left corner (record alignment_notes; all vertices lie inside 10000 x 9089). Checked on the slide's own 768 x 844 thumbnail page: 84.7 % of mask pixels are tissue (min(R, G, B) < 200) against 3.9 % of the rest, and the three outlines lie on the three tumour pieces; flipped in y the tissue share inside falls to 26.2 %, mirrored in x or rotated by 180 degrees to 0.9 %"
+  - "label_key manual_gt-tumor-semantic and segmentation_type binary, the draft's: annotations.source manual, the one class 'tumor' of technical.arrays, a filled outline is a {0, 1} mask; pairs_with 0 (same grid as the raw, [9089, 10000])"
+  - "no voxel size: the slide's description 'Aperio Image Library v12.1.3 / 10000x9089 (256x256) J2K/KDU Q=70' has no MPP, so raw and label both report None, and the record's voxel_size_nm is null. Slides that state an MPP give it to both"
+  - "label dtype uint8; the record's label dtype float64 is that of the vertex table, which smoke reports as a warning"
+  - "NEEDS A HUMAN LOOK, what the match report did not see. All 23 zips were read for this snippet (10,583 CSVs). (1) Rings: 6,987 of the 21,754 drawn blocks hold several closed rings one after another (QuPath writes a geometry's parts and holes so; 28,099 nested pairs of opposite orientation), so 'one block = one polygon' is wrong for them; the snippet splits a block where its ring's first vertex comes again and fills its rings even-odd. (2) Tiles: 7,004,879 four-row whole-number squares in 3,530 files, always beside drawn blocks; they are left out, as the report proposed. A file with tiles only does not exist (it would be refused). (3) 93 PRAD files hold one drawn rectangle with fractional coordinates, up to 117,658 px wide; it is not a tile and is filled, whether or not such a box is a useful tumour label. (4) 373 CSVs are empty and are refused. Details and the remaining assumptions are in the snippet's README"
+  - "the rules this sample does not exercise were checked on four more real pairs, slide grids from GDC by header: THYM/TCGA-4X-A9FD-01Z-00-DX2 (GDC 53805aa2-7123-444c-b58c-f934951d67e7; 3 drawn blocks + 214 tiles, 99.1 % of the mask is tissue on the thumbnail), SARC/TCGA-QQ-A5VA-01Z-00-DX1 (0edae32e-87ba-4189-80a9-18f7f04d89e6; 3 drawn blocks of 3, 2 and 1 rings with a hole + 2,623 tiles, 95.0 %), CRC/TCGA-EI-6512-01Z-00-DX1 (458b0d34-ac90-4061-a810-e8f5a6d70423; one block of 3 rings 43k to 80k px apart, 87.5 %) and PRAD/TCGA-XK-AAJP-01Z-00-DX1 (99906aa4-c049-4ddc-8a22-ac6d37f66fdb; one rectangle over 54 % of the slide, 22.4 % tissue inside against 10.7 % outside)"

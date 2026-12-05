@@ -1,0 +1,9 @@
+name: svs-qupath-outline-csv-krokicki-13
+spec_version: 1
+summary: A label only. The hand-drawn regions of one QuPath vertex CSV (a zip member or a plain URL; a header line 'X_base, Y_base' starts each annotation, rows are x, y in level-0 pixels) filled on the full-resolution grid of the Aperio SVS slide given as the second url, as a yx uint8 {0, 1} mask, rasterised per requested region. A block's rings (parts and holes, each closed on its first vertex) are filled together by the even-odd rule, the blocks are united, and 4-row blocks of whole-number squares (QuPath tiles) are left out. Of the slide only the first page's header is read.
+formats: [csv, svs]
+containers: [zip, http]
+params: {}
+requires: [numpy, tifffile]
+tested_on: [zenodo-5320076-tcga-manual-tumor-region-annotations]
+supersedes: null
