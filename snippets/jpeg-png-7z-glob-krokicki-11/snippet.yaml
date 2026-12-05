@@ -1,0 +1,13 @@
+name: jpeg-png-7z-glob-krokicki-11
+spec_version: 1
+summary: One image per member, JPEG or palette PNG (told apart by magic bytes), of a 7z archive (solid or not; Copy, LZMA or LZMA2 folders), the members chosen by a glob over their names and stacked along z; a colour JPEG's samples are a c axis (zcyx), a palette PNG is one uint8 plane of its stored indices or of its palette greys, and planes can be ordered by member stem to match another array of the same archive. The archive is fetched whole and each folder unpacked forward, once per array.
+formats: [jpeg, png]
+containers: [http]
+params:
+  members: {type: str, required: true, doc: "a glob over the full member names in the 7z archive (fnmatch syntax, case-sensitive, * also crosses /), e.g. dataset/JPEGImages/*.jpg; or one member's full name. The url is the archive's plain url, never <url>::<member>"}
+  palette: {type: str, required: false, doc: "palette PNG members only, and required for them: 'index' returns the stored palette indices; 'grey' returns each pixel's palette colour as one grey value and raises when a colour the file uses has R, G, B that differ or is transparent. Refused for JPEG members; reason required in binding"}
+  pair_members: {type: str, required: false, doc: "the members glob of the array this one pairs with (same archive), exactly as that array's binding gives it. Plane k is then the member whose stem (name without directories and extension), less pair_suffix, equals the stem of the k-th member, by sorted name, that pair_members matches, instead of the k-th member by sorted name; open fails unless the stems pair one to one. Reason required in binding"}
+  pair_suffix: {type: str, required: false, doc: "with pair_members: what every member's stem ends with after the paired member's stem, e.g. '_mask' for <stem>_mask.png beside <stem>.jpg; default '' (same stems). Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-21501303-rice-stem-cross-sections]
+supersedes: null

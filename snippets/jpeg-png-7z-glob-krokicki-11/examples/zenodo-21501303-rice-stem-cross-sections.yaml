@@ -1,0 +1,29 @@
+record: zenodo-21501303-rice-stem-cross-sections
+record_commit: 4d6268df935dddb2b9cdcb23a04de068c7986005
+snippets_commit: 691265b49113e6117f9864bdefbba9b01e77d327
+raw:
+  - snippet: jpeg-png-7z-glob-krokicki-11
+    urls:
+      - "https://zenodo.org/records/21501303/files/dataset.7z"
+    params:
+      members: "dataset/JPEGImages/*.jpg"
+labels:
+  - snippet: jpeg-png-7z-glob-krokicki-11
+    urls:
+      - "https://zenodo.org/records/21501303/files/dataset.7z"
+    params:
+      members: "dataset/SegmentationClass/*.png"
+      palette: index
+      pair_members: "dataset/JPEGImages/*.jpg"
+    pairs_with: 0
+    label_key: manual_gt-stem_structure-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-png-7z-glob-krokicki-11 for raw and label: dataset.7z is a solid LZMA2 7z archive (one folder, 264,779,427 bytes unpacked, header packed with LZMA) and every other archive snippet reads zip or tar.gz only (the issue's BadZipFile errors); this snippet parses the 7z container and reads JPEG and palette PNG members chosen by glob"
+  - "urls is the archive's plain url and the members are named by params.members, not by <url>::<glob> as in the draft: the :: form is a zip member address, which harness fetch and harness list expand through a zip directory and fail on for a 7z; with the plain url the archive is fetched and cached like any whole file"
+  - "raw members dataset/JPEGImages/*.jpg: record arrays[0], 686 colour JPEGs, one 2D image per file (record dimensionality 2D), read as zcyx (686, 3, 2748, 3584) uint8 with R, G, B as c; all 686 decode to that one shape; the stack along z is a set of independent images, not a volume"
+  - "label members dataset/SegmentationClass/*.png: record arrays[1], 686 masks, each an 8-bit palette PNG (colour type 3) of 3584x2748 with the same 256-entry PASCAL VOC palette and no tRNS chunk (headers of all 686 read)"
+  - "palette: index on the label: the stored palette indices are the class ids and the palette only colours them (LabelMe's VOC export); every one of the 686 masks uses exactly the indices 0..4 (all decoded). The record names the four classes with ids null; read off the masks, 0 is background (black), 1 small vascular bundle (palette 128,0,0; small spots on the outer edge of the stem), 2 cavity (0,128,0; the hollow centre), 3 large vascular bundle (128,128,0; larger spots inside the ring), 4 stem (0,0,128; the ring of tissue). grey would raise: the colours are not greys"
+  - "pair_members (the raw's members glob) on the label: record alignment_notes pair JPEGImages/<stem>.jpg with SegmentationClass/<stem>.png, so plane k of the label is the mask whose stem is the stem of raw member k, and open fails unless the 686 stems pair one to one; they do, and the two name-sorted lists are in the same order. No pair_suffix: the stems are equal"
+  - "label_key manual_gt-stem_structure-semantic: provenance manual_gt from annotations.source manual (LabelMe polygons, paper Methods); the class slug replaces the draft's placeholder stem_tissue now that the masks are read: one mask holds four classes (two kinds of vascular bundle, the stem wall and the cavity, which is not tissue), named as a whole like the catalog's other multi-class keys (brain_structure, tissue_region); the slug is this binding's choice, not a rule read from the record"
+  - "segmentation_type semantic: the ids are classes, not objects (harness describe: an id has up to 10 separate components on a plane, e.g. every small bundle is id 1)"
