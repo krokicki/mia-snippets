@@ -2,9 +2,6 @@
 (v0.2.0): a staging step and a check step on every group. `attributes.mia` (schema 2) keeps only what neither
 OME-Zarr nor the convention carries and the reader or checker needs: the raw extent, the planned samples, the
 intensity sample, the check results. stage.json is built from the same models."""
-import hashlib
-import json
-from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
@@ -102,9 +99,6 @@ CONVENTION = {"uuid": "0d4ef942-0f74-4187-ae72-016ddf083fe1", "name": "provenanc
 HARNESS_URI = "https://github.com/JaneliaSciComp/mia-snippets"
 STAGE_STEP = "Sparse OME-Zarr staging"
 CHECK_STEP = "check-stage"
-OLD_DEPENDENCY_KEYS = {"modules", "runtime-dependencies", "runtime_dependencies"}   # pre-release: snippets are inputs now
-
-
 def _software(commit: str | None) -> dict:
     return {"name": "mia-harness", "version": commit or "unknown", "uri": HARNESS_URI}
 
@@ -182,80 +176,6 @@ def record_of(attributes: dict) -> str | None:
     """The record a group's staging step names among its inputs."""
     return next((i.get("id") for i in _stage_step_of(attributes).get("inputs") or [] if i.get("name") == "record"),
                 None)
-
-
-def upgrade_schema_1(attributes: dict, rule: dict | None) -> dict:
-    """A group's attributes with its schema-1 `mia` (artifact, derived_from, voxel_size, plan rule and digest,
-    downsampling, kind, label_key, geometry levels, verification) split into schema 2 and the convention steps it
-    implied. `rule` stands in for the plan rule where the group recorded only its digest (the volume root)."""
-    mia = attributes["mia"]
-    artifact = Artifact(**mia["artifact"])
-    sources = [SourceFile(**s) for s in mia["derived_from"]]
-    parameters = {k: v for k, v in (("plan", mia["plan"].get("rule", rule)), ("voxel_size", mia.get("voxel_size")))
-                  if v is not None}
-    steps = [stage_step(artifact, sources, parameters)]
-    verification = mia.get("verification") or {}
-    if verification.get("ok"):      # a check that failed, or never ran, is no step
-        steps.append(check_step(verification.get("harness_commit"), verification.get("schemas_commit"),
-                                verification.get("time"), verification.get("time")))
-    slim: dict = {"schema": 2}
-    if mia.get("segmentation_type"):
-        slim["segmentation_type"] = mia["segmentation_type"]
-    if "geometry" in mia:
-        slim["geometry"] = {k: mia["geometry"][k] for k in ("raw_shape", "source_axes", "axes")}
-    if "samples" in mia["plan"]:
-        slim["plan"] = {"samples": mia["plan"]["samples"]}
-    if mia.get("statistics") is not None:
-        slim["statistics"] = mia["statistics"]
-    slim["checks"] = verification.get("checks") or {}
-    kept = {k: v for k, v in attributes.items() if k not in ("mia", "zarr_conventions", "provenance:steps")}
-    return {**kept, "mia": slim, **convention_attributes(steps)}
-
-
-def add_convention(out_dir: Path) -> dict:
-    """Bring every group of a staged artifact under `out_dir` to schema 2 with the convention steps, in place, and
-    refresh stage.json's zarr.json digests if it has any. Groups already at schema 2 only lose pre-release keys
-    (a step `status`; a `modules` / `runtime_dependencies` list, whose snippets become inputs); a `mia` that predates
-    `artifact` cannot be upgraded. Returns counts: written, present, skipped."""
-    out_dir = Path(out_dir)
-    counts = {"written": 0, "present": 0, "skipped": 0}
-    for path in sorted(out_dir.rglob("zarr.json")):
-        document = json.loads(path.read_text())
-        attributes = document.get("attributes") or {}
-        mia = attributes.get("mia")
-        if not isinstance(mia, dict):
-            continue
-        if mia.get("schema") == 2:
-            stale = False
-            for step in attributes.get("provenance:steps") or []:
-                for old in list(step.keys() & OLD_DEPENDENCY_KEYS):
-                    snippets = [snippet_input(d["name"], d["version"]) for d in step.pop(old)]
-                    step["inputs"] = [i for i in step.get("inputs") or [] if i.get("name") != "snippet"] + snippets
-                    stale = True
-                stale = step.pop("status", None) is not None or stale
-            if stale:
-                path.write_text(json.dumps(document, indent=2))
-                counts["written"] += 1
-            else:
-                counts["present"] += 1
-        elif "artifact" not in mia:
-            counts["skipped"] += 1
-        else:
-            rule = None
-            if "rule" not in mia["plan"]:     # the volume root: the raw group beside it recorded the rule
-                raw = json.loads((path.parent / "raw" / "zarr.json").read_text())["attributes"]
-                rule = (raw["mia"].get("plan") or {}).get("rule") or (_stage_step_of(raw).get("parameters") or {}).get("plan")
-            document["attributes"] = upgrade_schema_1(attributes, rule)
-            path.write_text(json.dumps(document, indent=2))
-            counts["written"] += 1
-    stage_path = out_dir / "stage.json"
-    if counts["written"] and stage_path.exists():
-        stage = json.loads(stage_path.read_text())
-        if stage.get("zarr_json_sha256"):
-            stage["zarr_json_sha256"] = {p.relative_to(out_dir).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                                         for p in sorted(out_dir.rglob("zarr.json"))}
-            stage_path.write_text(json.dumps(stage, separators=(",", ":")) + "\n")
-    return counts
 
 
 class VolumeSummary(_Strict):

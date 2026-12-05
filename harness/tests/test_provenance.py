@@ -7,7 +7,7 @@ from pydantic import ValidationError
 
 from mia_harness.provenance import (CONVENTION, HARNESS_URI, Artifact, Geometry, Plan, Provenance, SourceFile,
                                     VolumeSummary, VoxelAxis, artifact_id_of, check_step, convention_attributes,
-                                    record_of, stage_json, stage_step, summary, upgrade_schema_1, with_step,
+                                    record_of, stage_json, stage_step, summary, with_step,
                                     without_step)
 
 CONVENTION_SCHEMA = Draft202012Validator(json.loads((Path(__file__).parent / "fixtures" / "provenance-0.2.0.schema.json")
@@ -23,18 +23,6 @@ VOL = VolumeSummary(path="v0.zarr", axes="zyx", shape=[3, 600, 700], dtype="uint
                              "origin": {"z": 1, "y": 0, "x": 0}, "extent": {"z": 1, "y": 64, "x": 64}}],
                     labels={"gt": "labels/gt"}, intensity_sample=[[0.0, 1.0]],
                     samples={"train": [], "val": [], "test": []})
-# a group as the harness wrote it before schema 2 (staging spec v0.2 §5), trimmed to one level and no samples
-SCHEMA_1 = {"schema": 1, "kind": "raw", "label_key": None, "segmentation_type": None,
-            "artifact": ART.model_dump(mode="json"), "derived_from": [SRC.model_dump(mode="json")],
-            "geometry": {"raw_shape": [3, 600, 700], "source_axes": "zyx", "axes": "zyx", "dtype": "uint16",
-                         "levels": [{"factor": 1, "path": "s0", "origin": {}, "extent": {}, "shape": [], "planned_planes": [],
-                                     "chunks_written": 1, "bytes_written": 2}]},
-            "voxel_size": {"y": {"nm": 8.0, "source": "assumed", "basis": "test", "range": None}},
-            "downsampling": {"raw": "mean", "label": "nearest", "edge": "clip", "nearest_offset": "(L-1)//2"},
-            "plan": {"digest": "d" * 64, "rule": {"seed": 0, "patch": 64}, "samples": {"train": [{"plane": {"z": 0}}]}},
-            "statistics": {"intensity_sample": [[0.0]]},
-            "verification": {"checks": {"geometry": {"samples": 1, "levels": 1, "mismatches": []}}, "ok": None,
-                             "harness_commit": None, "time": None, "schemas_commit": None}}
 
 
 def convention_errors(attributes: dict) -> list[str]:
@@ -103,31 +91,6 @@ def test_check_step_is_appended_once_and_a_failed_check_removes_it():
     failed = without_step(attributes, "check-stage")
     assert [s["name"] for s in failed["provenance:steps"]] == ["Sparse OME-Zarr staging"] and convention_errors(failed) == []
     assert without_step({"ome": {}, **convention_attributes([first])}, "check-stage") == {"ome": {}}
-
-
-def test_upgrade_schema_1_splits_mia_into_schema_2_and_the_steps():
-    upgraded = upgrade_schema_1({"ome": {"version": "0.6"}, "mia": SCHEMA_1}, rule=None)
-    assert convention_errors(upgraded) == [] and upgraded["ome"] == {"version": "0.6"}
-    assert upgraded["mia"] == {"schema": 2, "geometry": {"raw_shape": [3, 600, 700], "source_axes": "zyx", "axes": "zyx"},
-                               "plan": {"samples": {"train": [{"plane": {"z": 0}}]}}, "statistics": {"intensity_sample": [[0.0]]},
-                               "checks": {"geometry": {"samples": 1, "levels": 1, "mismatches": []}}}
-    assert Provenance.model_validate(upgraded["mia"])
-    step, = upgraded["provenance:steps"]       # never checked: no check step
-    assert step["parameters"] == {"plan": {"seed": 0, "patch": 64}, "voxel_size": SCHEMA_1["voxel_size"]}
-    assert step["environment"]["checksum"] == "sha256:" + "e" * 64 and step["inputs"][-1]["name"] == "snippet"
-    assert "started" not in step and artifact_id_of(upgraded) == "a" * 16 and record_of(upgraded) == "r"
-    # the volume root: plan digest only, so the rule comes from the raw group; a verification that ran becomes a step
-    root = {**SCHEMA_1, "plan": {"digest": "d" * 64}, "kind": None, "geometry": None, "statistics": None,
-            "verification": {**SCHEMA_1["verification"], "ok": True, "harness_commit": "h" * 40, "time": "2026-11-02T18:04:20+00:00",
-                             "schemas_commit": "0.6"}}
-    root.pop("geometry"), root.pop("statistics")
-    upgraded = upgrade_schema_1({"mia": root}, rule={"seed": 0, "patch": 64})
-    assert convention_errors(upgraded) == [] and set(upgraded["mia"]) == {"schema", "checks"}
-    stage, check = upgraded["provenance:steps"]
-    assert stage["parameters"]["plan"] == {"seed": 0, "patch": 64}
-    assert "status" not in check and check["software"]["version"] == "h" * 40 and check["ended"] == "2026-11-02T18:04:20+00:00"
-    failed = {**root, "verification": {**root["verification"], "ok": False}}
-    assert len(upgrade_schema_1({"mia": failed}, rule={"seed": 0})["provenance:steps"]) == 1   # a failed check is no step
 
 
 def test_summary_merges_the_groups():

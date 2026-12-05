@@ -8,10 +8,9 @@ import sys
 
 import pytest
 import zarr
-from mia_harness.provenance import HARNESS_URI
 from rangeserver import server  # noqa: F401  (fixture)
 from test_smoke import SNAP, write
-from test_provenance import SCHEMA_1, convention_errors
+from test_provenance import convention_errors
 from test_stage import SHAPE, VOXEL, io, plan_input, served  # noqa: F401  (io is a fixture)
 
 import mia_harness.check
@@ -55,46 +54,6 @@ def test_check_stage_passes_a_good_artifact_and_records_verification(staged_out)
     assert sj["zarr_json_sha256"]["v0.zarr/raw/zarr.json"] == hashlib.sha256(raw_json).hexdigest()
     assert "v0.zarr/raw/s0/zarr.json" in sj["zarr_json_sha256"] and sj["ok"] and sj["verification"]["ok"]
     assert sj["checks"] == mia["checks"] and sj["verification"]["harness_commit"] == "h" * 40
-
-
-def test_add_provenance_upgrades_schema_1_in_place_and_leaves_schema_2_alone(staged_out, tmp_path, capsys):
-    """An artifact written under schema 1: `mia` carries everything, no convention; check-stage had recorded digests."""
-    old = tmp_path / "old" / "v0.zarr"
-    (old / "raw").mkdir(parents=True)
-    raw = {"schema": 1, **SCHEMA_1}
-    root = {k: v for k, v in SCHEMA_1.items() if k in ("schema", "artifact", "derived_from", "voxel_size", "verification")}
-    root["plan"] = {"digest": "d" * 64}
-    (old / "zarr.json").write_text(json.dumps({"zarr_format": 3, "node_type": "group", "attributes": {"ome": {}, "mia": root}}))
-    (old / "raw" / "zarr.json").write_text(json.dumps({"zarr_format": 3, "node_type": "group", "attributes": {"ome": {}, "mia": raw}}))
-    (old / "raw" / "s0").mkdir()
-    (old / "raw" / "s0" / "zarr.json").write_text(json.dumps({"zarr_format": 3, "node_type": "array"}))
-    (old.parent / "stage.json").write_text(json.dumps({"ok": True, "zarr_json_sha256": {"stale": "0"}}))
-    assert cli.main(["add-provenance", str(tmp_path)]) == 0
-    out = capsys.readouterr().out
-    assert f"{old.parent}: written 2, present 0, skipped 0" in out and f"{staged_out}: written 0, present 3, skipped 0" in out
-    for group in (old, old / "raw"):
-        attrs = json.loads((group / "zarr.json").read_text())["attributes"]
-        assert convention_errors(attrs) == [] and attrs["mia"]["schema"] == 2 and "artifact" not in attrs["mia"]
-        assert attrs["provenance:steps"][0]["parameters"]["plan"] == {"seed": 0, "patch": 64}   # the root took raw's rule
-    sj = json.loads((old.parent / "stage.json").read_text())
-    assert set(sj["zarr_json_sha256"]) == {"v0.zarr/zarr.json", "v0.zarr/raw/zarr.json", "v0.zarr/raw/s0/zarr.json"}
-    for rel, digest in sj["zarr_json_sha256"].items():
-        assert hashlib.sha256((old.parent / rel).read_bytes()).hexdigest() == digest
-    assert cli.main(["add-provenance", str(old.parent)]) == 0 and "written 0, present 2" in capsys.readouterr().out
-    # a schema-2 group written before the convention renamed `modules`: the key is renamed, the digest refreshed
-    doc = json.loads((old / "raw" / "zarr.json").read_text())
-    step = doc["attributes"]["provenance:steps"][0]
-    step["inputs"] = [i for i in step["inputs"] if i.get("name") != "snippet"]
-    step["runtime-dependencies"] = [{"name": "npy-local", "version": "1" * 40, "uri": HARNESS_URI}]
-    step["status"] = "ok"
-    (old / "raw" / "zarr.json").write_text(json.dumps(doc))
-    assert cli.main(["add-provenance", str(old.parent)]) == 0 and "written 1, present 1" in capsys.readouterr().out
-    attrs = json.loads((old / "raw" / "zarr.json").read_text())["attributes"]
-    assert set(attrs["provenance:steps"][0]) & {"modules", "runtime-dependencies", "runtime_dependencies", "status"} == set()
-    assert attrs["provenance:steps"][0]["inputs"][-1] == {"uri": f"{HARNESS_URI}/blob/{'1' * 40}/snippets/npy-local/snippet.py",
-                                                         "name": "snippet"}
-    sj = json.loads((old.parent / "stage.json").read_text())
-    assert hashlib.sha256((old / "raw" / "zarr.json").read_bytes()).hexdigest() == sj["zarr_json_sha256"]["v0.zarr/raw/zarr.json"]
 
 
 def test_check_stage_is_idempotent_and_its_digests_describe_the_files_on_disk(staged_out):
