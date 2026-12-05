@@ -7,6 +7,7 @@ import itertools
 import json
 import math
 import struct
+import zipfile
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, BinaryIO
@@ -23,6 +24,7 @@ from .run import _region, check_binding, open_arrays
 
 FILE_BYTES = 64 << 20    # what one file-level describe may fetch: headers and metadata, never the pixels
 TEXT = 300               # characters kept of any string a file states
+DOCUMENT = 4 << 20       # characters kept of a document's text (a text file, a .docx), in the file `--text` names
 ITEMS = 100              # entries kept of any list or mapping a file states
 DEPTH = 8                # nesting kept of a file's metadata
 PLANES = 5               # planes measured per array, evenly spaced through z
@@ -87,10 +89,11 @@ def _report(io: IO, out: dict, work) -> dict:
 
 # --- a file --------------------------------------------------------------------------------------------------
 
-def describe_file(address: str, io: IO) -> dict:
+def describe_file(address: str, io: IO, text_to: Path | None = None) -> dict:
     """What the file at `address` (a url, `<zip>::<member>`, or a glob, which stands for its first match) says
     about itself. A url ending in `/` is described as a Zarr or N5 store when it has their metadata, otherwise
-    as a directory index. Fetches at most FILE_BYTES."""
+    as a directory index. A document (a text file, a .docx) says how long it is and how it starts, and its
+    text is written to `text_to` when that is given. Fetches at most FILE_BYTES."""
     io.byte_cap = min(io.byte_cap, FILE_BYTES)
 
     def work(out: dict) -> None:
@@ -111,13 +114,17 @@ def describe_file(address: str, io: IO) -> dict:
             head = fh.read(1024)
             out["format"] = kind = _detect(head, file_url if member is None else member)
             fh.seek(0)
-            if kind == "zip":
+            if kind == "zip" and (words := _docx(fh)) is not None:
+                out["format"] = "docx"
+                out.update(_document(words, text_to))
+            elif kind == "zip":
                 names = io.list(file_url) if member is None else []
                 out.update(members=len(names), names=names)
+            elif kind == "unknown" and _is_text(head):
+                out["format"] = "text"
+                out.update(_document(fh.read(DOCUMENT + 1).decode("utf-8", "replace"), text_to))
             elif kind == "unknown":
                 out["magic"] = head[:16].hex()
-                if _is_text(head):
-                    out["text"] = head.decode("utf-8", "replace")
             else:
                 out.update({"tiff": _tiff, "mrc": _mrc, "hdf5": _hdf5, "imod": _imod, "png": _png,
                             "jpeg": _jpeg}[kind](fh))
@@ -145,6 +152,32 @@ def _is_text(head: bytes) -> bool:
     except UnicodeDecodeError:
         return False
     return bool(text) and all(ch.isprintable() or ch in "\r\n\t" for ch in text)
+
+
+def _docx(fh: BinaryIO) -> str | None:
+    """The text of a Word document, a paragraph per line; None for a zip that is not one."""
+    try:
+        with zipfile.ZipFile(fh) as archive, archive.open("word/document.xml") as part:
+            xml = part.read(FILE_BYTES + 1)
+    except (KeyError, zipfile.BadZipFile):
+        return None
+    if len(xml) > FILE_BYTES:
+        raise ValueError(f"the document's text part is larger than {FILE_BYTES} bytes")
+    word = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    paragraphs = ElementTree.fromstring(xml).iter(f"{word}p")
+    return "\n".join("".join(run.text or "" for run in paragraph.iter(f"{word}t")) for paragraph in paragraphs)
+
+
+def _document(text: str, text_to: Path | None) -> dict:
+    """What a document's `text` says of itself: how it starts (cut like any string), its length to DOCUMENT
+    characters and whether it was cut there. The text, with control characters replaced as `bound` replaces
+    them, is written to `text_to` when given: a reader takes it from that file, never from the JSON."""
+    kept = "\n".join(text[:DOCUMENT].splitlines())
+    out = {"text": kept, "characters": len(kept), "lines": len(kept.splitlines()), "truncated": len(text) > DOCUMENT}
+    if text_to is not None:
+        text_to.write_text("".join(ch if ch.isprintable() or ch in "\n\t" else "?" for ch in kept) + "\n")
+        out["text_file"] = str(text_to)
+    return out
 
 
 def _tiff(fh: BinaryIO) -> dict:

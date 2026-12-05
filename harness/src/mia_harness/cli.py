@@ -94,6 +94,7 @@ def main(argv: list[str] | None = None) -> int:
                                         "measure on a few planes; JSON on stdout")
     s.add_argument("address", nargs="?", help="a url, <zip>::<member>, or a glob (its first match), as `list` "
                                               "takes them; a url ending in / is a Zarr or N5 store, or a directory")
+    s.add_argument("--text", type=Path, help="write a document's text (a text file, a .docx) to this file")
     s.add_argument("--binding", type=Path, help="describe this binding's arrays instead of a file")
     s.add_argument("--snippets", type=Path, help="snippet snapshot directory (with --binding)")
     s.add_argument("--record", type=Path, help="with --binding: also smoke's checks against the record")
@@ -171,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.cmd == "describe":
             found = (describe_arrays(args.binding, args.snippets, args.record, io, planes=args.planes)
-                     if args.binding else describe_file(args.address, io))
+                     if args.binding else describe_file(args.address, io, args.text))
             text = json.dumps(found, indent=2) + "\n"
             print(text, end="")
             if args.out:

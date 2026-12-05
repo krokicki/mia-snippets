@@ -151,13 +151,41 @@ def test_png_palette_and_jpeg_frame(server, io):
 
 
 def test_unknown_format_reports_its_first_bytes_and_is_no_error(server, io):
-    server.files["/boxes.csv"] = b"image,x,y,w,h\na.png,1,2,3,4\n"
-    out = describe_file(server.url("/boxes.csv"), io)
-    assert out["ok"] and out["format"] == "unknown" and out["magic"] == b"image,x,y,w,h\na.".hex()
-    assert out["text"].startswith("image,x,y,w,h") and out["size"] == 28
     server.files["/blob.bin"] = bytes(range(256))
     out = describe_file(server.url("/blob.bin"), io)
-    assert out["ok"] and out["format"] == "unknown" and "text" not in out
+    assert out["ok"] and out["format"] == "unknown" and out["magic"] == bytes(range(16)).hex() and "text" not in out
+
+
+def test_a_text_file_says_how_it_starts_and_its_whole_text_goes_to_a_file(server, io, tmp_path):
+    rows = "".join(f"{x},{x + 1}\r\n" for x in range(400))
+    server.files["/outline.csv"] = ("X_base,Y_base\r\n" + rows + "X_base,Y_base\r\n" + rows + "\x07").encode()
+    out = describe_file(server.url("/outline.csv"), io)
+    assert out["ok"] and out["format"] == "text" and out["lines"] == 803 and not out["truncated"]
+    assert out["text"].startswith("X_base,Y_base\n0,1\n") and out["text"].endswith(CUT) and "text_file" not in out
+    out = describe_file(server.url("/outline.csv"), io, tmp_path / "outline.txt")
+    written = (tmp_path / "outline.txt").read_text()
+    assert out["text_file"] == str(tmp_path / "outline.txt") and out["characters"] == len(written) - 1
+    assert written.count("X_base,Y_base\n") == 2 and written.endswith("399,400\n?\n") and "\r" not in written
+
+
+def test_a_word_document_gives_its_paragraphs(server, io, tmp_path):
+    word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    body = "".join(f"<w:p><w:r><w:t>{first}</w:t></w:r><w:r><w:t>{second}</w:t></w:r></w:p>" for first, second in (
+        ("Mask plane 1: ", "cells"), ("Mask plane 2: ", "DNA organelles")))
+    buf = stdio.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("[Content_Types].xml", "<Types/>")
+        archive.writestr("word/document.xml", f'<w:document xmlns:w="{word}"><w:body>{body}</w:body></w:document>')
+    server.files["/readme.docx"] = buf.getvalue()
+    out = describe_file(server.url("/readme.docx"), io, tmp_path / "readme.txt")
+    assert out["ok"] and out["format"] == "docx" and out["lines"] == 2 and "names" not in out
+    assert (tmp_path / "readme.txt").read_text() == "Mask plane 1: cells\nMask plane 2: DNA organelles\n"
+    buf = stdio.BytesIO()
+    with zipfile.ZipFile(buf, "w") as archive:
+        archive.writestr("a.tif", b"x")
+    server.files["/images.zip"] = buf.getvalue()
+    out = describe_file(server.url("/images.zip"), io)
+    assert out["ok"] and out["format"] == "zip" and out["names"] == ["a.tif"]
 
 
 def test_what_a_file_states_is_cut_to_length(server, io):

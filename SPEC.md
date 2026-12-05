@@ -218,8 +218,9 @@ harness check-stage DIR   # 0.6 schemas, sample coverage and zarr.json digests o
 harness list    <url>                                                  # the members of a zip or the names of an HTTP
                                                                        # directory index (a url ending in /); with
                                                                        # ::<glob>, the file urls the glob stands for
-harness describe <address> [--out FILE]                                # what one file says about itself, as JSON on
-                                                                       # stdout; no snippet code
+harness describe <address> [--out FILE] [--text FILE]                  # what one file says about itself, as JSON on
+                                                                       # stdout; no snippet code. --text: a
+                                                                       # document's text, into that file
 harness describe --binding <binding.yaml> --snippets <dir> [--record <record.yaml>] [--planes 5] [--out FILE]
                                                                        # what the bound arrays measure on a few planes
 ```
@@ -238,8 +239,10 @@ the same JSON. It exits like smoke: 0 when `ok`, 1 with `errors` otherwise, and 
   `objects[]` with `number` from 1 as a binding names it, `name`, contours, points, `open`, `scattered_points` and the
   `sections` it covers), `png` and `jpeg` (size, bit depth, mode, palette), `zip` (member names). A url ending in `/`
   is `zarr` or `n5` when it holds their metadata documents (`metadata`, and `arrays` for the datasets of a multiscale
-  group), otherwise `directory` with its index's names. Any other file is `unknown`, with its first bytes as `magic`
-  and, when they are text, as `text`; that is not an error.
+  group), otherwise `directory` with its index's names. A file whose first bytes are text is `text` and a Word
+  document is `docx` (its paragraphs, one per line): `text` is how it starts, `characters` and `lines` its length,
+  and `--text FILE` writes the whole text there, up to 4 MiB characters (`truncated` says it was cut), to be read
+  and searched as a file. Any other file is `unknown`, with its first bytes as `magic`; that is not an error.
 - **A binding's arrays**, opened through their snippets as smoke opens them. Each label array, on `--planes` planes
   evenly spaced through z (the central 1024×1024 pixels of each): `fraction_nonzero`, the number of distinct nonzero
   `ids`, and how many 4-connected components each id has, as `one_component_ids`, `median_components` and
