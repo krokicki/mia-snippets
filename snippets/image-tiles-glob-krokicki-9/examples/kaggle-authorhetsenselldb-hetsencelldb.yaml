@@ -1,0 +1,76 @@
+record: kaggle-authorhetsenselldb-hetsencelldb
+record_commit: 4d6268df935dddb2b9cdcb23a04de068c7986005
+snippets_commit: 005f04e3526b5f983f31428733198608e61d5ed7
+raw:
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/authorhetsenselldb/hetsencelldb::hetsencelldb/whole_image/original_and_normalized_whole_image/original_and_normalized_whole_image/nuc/original/*.tif
+  params: {}
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/authorhetsenselldb/hetsencelldb::hetsencelldb/whole_image/original_and_normalized_whole_image/original_and_normalized_whole_image/cyto/original/[01]?_*.tif
+  - https://www.kaggle.com/api/v1/datasets/download/authorhetsenselldb/hetsencelldb::hetsencelldb/whole_image/original_and_normalized_whole_image/original_and_normalized_whole_image/cyto/original/2[1-9]_*.tif
+  - https://www.kaggle.com/api/v1/datasets/download/authorhetsenselldb/hetsencelldb::hetsencelldb/whole_image/original_and_normalized_whole_image/original_and_normalized_whole_image/cyto/original/[3-5]?_*.tif
+  params: {}
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/authorhetsenselldb/hetsencelldb::hetsencelldb/whole_image/original_and_normalized_whole_image/original_and_normalized_whole_image/brightfield/*.tif
+  params: {}
+labels:
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/authorhetsenselldb/hetsencelldb::hetsencelldb/whole_image/masks/masks/nuc/*.tif
+  params:
+    dtype: uint32
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/authorhetsenselldb/hetsencelldb::hetsencelldb/whole_image/masks/masks/cyto/[01]?_*.tif
+  - https://www.kaggle.com/api/v1/datasets/download/authorhetsenselldb/hetsencelldb::hetsencelldb/whole_image/masks/masks/cyto/2[1-9]_*.tif
+  - https://www.kaggle.com/api/v1/datasets/download/authorhetsenselldb/hetsencelldb::hetsencelldb/whole_image/masks/masks/cyto/[3-5]?_*.tif
+  params:
+    dtype: uint32
+  pairs_with: 1
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- 'URLs: the record''s download_url is the Kaggle zip archive; harness list shows its members, so each array is
+  zip member globs over the folder the record''s path_pattern names, read with image-tiles-glob-krokicki-9, which
+  stacks one single-page TIFF per file along z (separate 2D images on the same 3072x4080 grid, not a physical z
+  stack).'
+- 'Raw 0 nuc/original and raw 1 cyto/original are grey yx uint8 TIFFs (record arrays), so no samples param; raw
+  2 brightfield is real RGB (record: photometric 2, samples not identical), so no samples: grey and the samples
+  stay a c axis (zcyx).'
+- 'Image 20 is left out of the cytoplasm pair (raw 1 and label 1), which are bound by three globs that skip it ([01]?_*,
+  2[1-9]_*, [3-5]?_*: 51 files each, in name order). cyto/original/20_tmz50.tif is not a grey image like the other
+  51 files of its folder but an RGBA TIFF (3072x4080x4 uint8, LZW, alpha 255 everywhere, R, G and B differing on
+  about 0.05% of the pixels by up to 4), so it cannot be a plane of the same array and reading one of its samples would
+  be a choice the record does not make; with *.tif the read of that plane raised. Its cell mask goes with it. The
+  nucleus pair and the brightfield raw keep all 52 images.'
+- 'The normalized copies (nuc/normalized, cyto/normalized) and labeled_crops are not bound: the record does not
+  list them as arrays (derived copies of the bound channels, and classification crops).'
+- 'Pairing: the record says masks/masks/nuc/<name>.tif labels nuc/original/<name>.tif and the cyto masks carry the
+  same file names as the images. harness list: masks/nuc, masks/cyto, nuc/original and brightfield hold the same
+  52 names; cyto/original holds the same 52 two-digit image numbers but spells two names differently (28_tmz20.tif
+  and 31_tmz_50.tif for the masks'' 28_tmz50.tif and 31_tmz50.tif). The number leads the name, so name-sorted globs
+  still pair plane for plane by image number, and the content agrees: those two cytoplasm images are 21.7 and 62.9
+  times brighter inside their own cell mask than outside it, against 0.6 to 2.5 times under the masks of the images
+  before and after. Nucleus mask pairs with the nucleus channel (raw 0), cytoplasm mask with the cytoplasm channel
+  (raw 1).'
+- 'dtype: uint32 on both labels: the mask files of one folder are written with different integer dtypes on the same
+  grid (masks/nuc: 31 int32 and 21 uint32 files; masks/cyto as bound: 42 uint32 and 9 int32), so without the param
+  a read of a file unlike its folder''s first raises (the failure this snippet was written for). The ids are small
+  non-negative integers, so uint32 keeps every value: every plane of both labels was read with dtype uint32 and
+  none raised (the snippet raises on a value outside the dtype); the largest id is 83 in masks/nuc and 73 in masks/cyto.
+  The record''s int32 for masks/nuc is its one sample file''s.'
+- 'label_key provenance manual_gt: annotations.source is manual. Classes: nucleus from the folder masks/nuc and
+  the record text (nucleus masks); cell for masks/cyto because the record says its ids are cells (human_labels.csv
+  cyto_id per cell).'
+- 'Cyto mask kind instance: record encoding instance-ids; harness describe --binding found 5, 4, 5, 1 and 6
+  ids on planes z=5, 15, 25, 35, 45, each with one component.'
+- 'Nucleus mask kind instance (record encoding unknown): harness describe --binding found 3 ids on
+  each of planes z=5, 15 and 46, all but one with exactly one component (one id on z=46 has two); the centres of
+  planes z=26 and z=36 were empty. The ids number nuclei, not their cells: of the 1,383 nucleus ids on the 52 planes,
+  95 lie in the cell mask of the same id.'
