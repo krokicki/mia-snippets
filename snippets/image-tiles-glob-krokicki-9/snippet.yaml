@@ -1,0 +1,11 @@
+name: image-tiles-glob-krokicki-9
+spec_version: 1
+summary: One image per file (PNG, JPEG or single-page TIFF, told apart by magic bytes) from zip members or an HTTP directory chosen by glob (or plain URLs), stacked along z; a colour file's samples are a c axis (zcyx), or one plane with samples grey when they are identical copies. As image-tiles-glob, plus `dtype` for files of one array that store different integer dtypes (label tiles saved partly as int32 and partly as uint32), each converted to the one dtype named, values unchanged.
+formats: [png, jpeg, tiff]
+containers: [zip, http]
+params:
+  samples: {type: str, required: false, doc: "'grey': every file's samples are identical copies (a class map or grey image saved as RGB), so sample 0 is returned and the array has no c axis; differing samples raise, and a file without a sample axis passes through. Without it a file with samples is read as c (zcyx) and a file without as zyx; reason required in binding"}
+  dtype: {type: str, required: false, doc: "the array's dtype when its files store different integer dtypes: one of int8, uint8, int16, uint16, int32, uint32, int64, uint64. Every file is converted to it with its values unchanged; a file holding a value outside that dtype raises, and so does a float file. Without it every file must have the first file's dtype; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [kaggle-authorhetsenselldb-hetsencelldb]
+supersedes: image-tiles-glob
