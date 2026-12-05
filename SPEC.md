@@ -58,9 +58,16 @@ Its policies hold for every host: a 4xx that names no wait is asked once more; a
 (`Retry-After`, and `X-RateLimit-Reset` on a 429) is waited, within a limit on one wait and on all the waits of a
 request; a small zip member is one request, header and data together.
 
+A host that answers a request carrying Range with a 4xx, and serves the same file to a plain GET, is not read by
+range: the read raises the host's answer. Reading such a host is a snippet's work, written for it case by case.
+The snippet catches the error and takes the file whole with `io.fetch`, which gets it a file of one piece (8 MiB)
+whose size a HEAD gave. A longer file there, or one whose HEAD is refused as well, is the debugging round's
+finding.
+
 `harness describe`'s format parsers (§7) are the one place where the harness reads what a format means. They are
-there for the match, which looks at a file before a binding exists, and they get no new format. A hand-written one
-(IMOD, PNG, JPEG) that needs a change is deleted, not fixed: a snippet says what its file offers (§2).
+deprecated: a fallback for the match, which looks at a file before a binding exists, where a snippet does not say
+what its file offers. They get no new format and no new key, and a new snippet does not rely on them: it says
+what its file offers itself (§2).
 
 ## 1 Layout
 
@@ -155,7 +162,9 @@ class Array(Protocol):                     # defined in harness/src/mia_harness/
   directly, run subprocesses or write outside `io`'s staging.
 - **A param that does not fit names the choices.** A snippet whose param is missing or does not fit the file (a
   channel, an HDF5 key, an object number) raises an error that lists what the file offers. The match agent reads
-  the choices from `harness smoke`'s error, so no other tool has to know the format.
+  the choices from `harness smoke`'s error, so no other tool has to know the format. No param of a new snippet
+  needs `harness describe`'s format parsers to be chosen, and its README does not send a reader to them: they are
+  deprecated (§0).
 - **Pure readers.** A snippet reads; it never crops, samples, resamples, normalises or writes output. Those belong
   to the harness, so every crop goes through the same code.
 - **Independent.** A snippet imports only the harness API, its own module and the dependencies on the allowlist
@@ -308,6 +317,8 @@ the same JSON. It exits like smoke: 0 when `ok`, 1 with `errors` otherwise, and 
   document is `docx` (its paragraphs, one per line): `text` is how it starts, `characters` and `lines` its length,
   and `--text FILE` writes the whole text there, up to 4 MiB characters (`truncated` says it was cut), to be read
   and searched as a file. Any other file is `unknown`, with its first bytes as `magic`; that is not an error.
+  The keys of `tiff`, `ome-tiff`, `mrc`, `hdf5`, `imod`, `png`, `jpeg`, `zarr` and `n5` are deprecated (§0): a
+  fallback that gets nothing new. Listing (`zip`, `directory`), `text` with `--text`, and `--binding` are not.
 - **A binding's arrays**, opened through their snippets as smoke opens them. Each label array, on `--planes` planes
   evenly spaced through z (the central 1024×1024 pixels of each): `fraction_nonzero`, the number of distinct nonzero
   `ids`, and how many 4-connected components each id has, as `one_component_ids`, `median_components` and

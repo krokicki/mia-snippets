@@ -302,13 +302,16 @@ class IO:
         """The validators from a HEAD request. A host that refuses HEAD (403 from storage whose redirect is signed
         for GET alone, as figshare's and Dataverse's are; 404 from Kaggle's download API and 400 from the GDC's,
         whatever the file; 405) is asked for its first byte instead: the Content-Range of that answer gives the
-        size (with or without the `bytes` unit: the GDC leaves it out), and its body is not read. A file that is
-        not there answers that GET with its 404."""
+        size (with or without the `bytes` unit: the GDC leaves it out), and its body is not read. An empty file has
+        no first byte: its 416 names a length of 0, and that is its size. A file that is not there answers that GET
+        with its 404."""
         with self._slots, self._answer("HEAD", url) as (r, _):
             if r.status_code not in HEAD_REFUSED:
                 r.raise_for_status()
                 return _validators(r, r.headers.get("content-length"))
         with self._slots, self._answer("GET", url, {"Range": "bytes=0-0"}) as (r, _):
+            if r.status_code == 416 and re.fullmatch(r"(?:bytes )?\*/0", r.headers.get("content-range", "")):
+                return _validators(r, "0")
             r.raise_for_status()
             if r.status_code == 206:
                 total = re.fullmatch(r"(?:bytes )?\d+-\d+/(\d+)", r.headers.get("content-range", ""))
@@ -405,6 +408,11 @@ class IO:
         is checked first."""
         # identity on every request, HEAD included, so validators and sizes describe the bytes we get
         headers = {**(headers or {}), "Accept-Encoding": "identity"}
+        # ponytail: every request starts at the url it was given, so a file behind a redirect costs two requests a
+        # read, and a gateway that refuses some of them (one refused a request in three, while the storage it
+        # redirects to read fine) fails reads its target would serve. Keeping a url's target while its link lasts,
+        # and going back to the url when the target refuses, would halve the requests to every redirecting host;
+        # each hop's host is checked either way.
         chain = [url]
         for _ in range(MAX_REDIRECTS + 1):
             parts = urlsplit(url)

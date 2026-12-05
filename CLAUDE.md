@@ -29,8 +29,10 @@ fails, and a draft binding. Then:
 Your snippet owns everything about its format (SPEC §0): its headers and metadata, its variants and the quirks
 of the files in front of you. Handle them in `snippet.py`, and have `read` return the region it is asked for,
 decoding no more than the format makes it. When a param is missing or does not fit the file (a channel, a key, an
-object number), raise an error that lists what the file offers: the match agent chooses from it. The harness does
-not change for one dataset. If the harness itself
+object number), raise an error that lists what the file offers: the match agent chooses from it. Do not rely on
+what `harness describe` says about a format (its format parsers are deprecated, SPEC §0): no param of yours needs
+them to be chosen, and your README says how each is chosen without them. The harness does not change for one
+dataset. If the harness itself
 seems wrong (it asks for more than it needs, or reports something it did not check), say so in the issue with the
 evidence and stop; never work around its limits.
 

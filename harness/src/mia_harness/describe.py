@@ -1,6 +1,9 @@
 """`harness describe` (SPEC §7): what a file says about itself, read from its headers and metadata with no snippet
 code, and what a binding's arrays measure on a few planes. Deterministic: the same input gives the same JSON.
-Everything a file states is untrusted data, so every string and list in the output is cut to a fixed length."""
+Everything a file states is untrusted data, so every string and list in the output is cut to a fixed length.
+
+The format parsers (`_tiff` to `_store`) are deprecated (SPEC §0): a fallback for the match where a snippet does not
+say what its file offers. They get no new format and no new key."""
 from __future__ import annotations
 
 import itertools
