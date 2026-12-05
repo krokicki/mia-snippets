@@ -107,14 +107,14 @@ def describe_file(address: str, io: IO, text_to: Path | None = None) -> dict:
         if member is None and file_url.endswith("/"):
             out.update(_store(file_url, io))
             return
-        try:
+        try:   # with the first read: a server that ignores Range says so only when it is asked for one
             fh: BinaryIO = io.open(urls[0])
+            head = fh.read(1024)
         except NeedsFetch:   # a deflated zip member, a server without Range: the whole file, under the cap
             fh = open(io.fetch(urls[0]), "rb")
+            head = fh.read(1024)
         with fh:
             out["size"] = fh.seek(0, 2)
-            fh.seek(0)
-            head = fh.read(1024)
             out["format"] = kind = _detect(head, file_url if member is None else member)
             fh.seek(0)
             if kind == "zip" and (words := _docx(fh)) is not None:

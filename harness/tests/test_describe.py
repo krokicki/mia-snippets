@@ -168,6 +168,14 @@ def test_a_text_file_says_how_it_starts_and_its_whole_text_goes_to_a_file(server
     assert written.count("X_base,Y_base\n") == 2 and written.endswith("399,400\n?\n") and "\r" not in written
 
 
+def test_a_file_whose_server_ignores_range_is_fetched_whole(server, io, tmp_path):
+    server.files["/listing.json"] = json.dumps({"data": [{"name": f"smear_{n:04}.png"} for n in range(300)]}).encode()
+    server.ignore_range = True
+    out = describe_file(server.url("/listing.json"), io, tmp_path / "listing.txt")
+    assert out["ok"] and out["format"] == "text" and out["size"] == len(server.files["/listing.json"])
+    assert json.loads((tmp_path / "listing.txt").read_text())["data"][299] == {"name": "smear_0299.png"}
+
+
 def test_a_word_document_gives_its_paragraphs(server, io, tmp_path):
     word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
     body = "".join(f"<w:p><w:r><w:t>{first}</w:t></w:r><w:r><w:t>{second}</w:t></w:r></w:p>" for first, second in (
