@@ -1,0 +1,113 @@
+record: allen-cardio-classifier-actn2-hipsc-cm-3d-points
+record_commit: 4d6268df935dddb2b9cdcb23a04de068c7986005
+snippets_commit: 05eea13439aa3c5eeb066da1efaea5c9e65e3215
+raw:
+- snippet: tiff-zip-member-4
+  urls:
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/5500000101_63x_20190610_Capture1-Capture1-B4%5B144%5DMontage-5_gfp.tif
+  params:
+    axes: zyx
+    z_first: 25
+    z_last: 30
+- snippet: tiff-zip-member-4
+  urls:
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/5500000101_63x_20190610_Capture1-Capture1-B4%5B144%5DMontage-5_brf.tif
+  params:
+    axes: zyx
+    z_first: 25
+    z_last: 30
+labels:
+- snippet: csv-image-points-tiff-stack-krokicki-15
+  urls:
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/manifest.csv
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/5500000101_63x_20190610_Capture1-Capture1-B4%5B144%5DMontage-5_gfp.tif
+  params:
+    classes:
+    - C0_diffuse_other
+    - C1_fibers
+    - C2_disorganized_puncta
+    - C3_organized_puncta
+    - C4_organized_z_disks
+    z_first: 25
+    z_last: 30
+  pairs_with: 0
+  label_key: manual_gt-sarcomere_organization-points
+  segmentation_type: semantic
+- snippet: csv-image-points-tiff-stack-krokicki-15
+  urls:
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/manifest.csv
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/5500000101_63x_20190610_Capture1-Capture1-B4%5B144%5DMontage-5_brf.tif
+  params:
+    classes:
+    - C0_diffuse_other
+    - C1_fibers
+    - C2_disorganized_puncta
+    - C3_organized_puncta
+    - C4_organized_z_disks
+    z_first: 25
+    z_last: 30
+  pairs_with: 1
+  label_key: manual_gt-sarcomere_organization-points
+  segmentation_type: semantic
+reasons:
+- >-
+  raws, the draft's: tiff-zip-member-4 with axes zyx on the record's two sample stacks (tifffile 'shaped' TIFFs,
+  description {"shape": [50, 1736, 1776]}, series axes QYX; the record's arrays give zyx, 50 pages = z slices).
+  They pass smoke as drafted and stay with that snippet; only z_first/z_last are added (below)
+- >-
+  label with csv-image-points-tiff-stack-krokicki-15 instead of the draft's tiff-tiles-csv-points (micrometre
+  centroids, no image-name column). Urls: manifest.csv and the stack, of which only the header is read for the
+  grid (1736 x 1776, 50 pages). The rows are those whose ImageName the TIFF's file name starts with,
+  5500000101_63x_20190610_Capture1-Capture1-B4[144]Montage-5: 126 rows, all C4_organized_z_disks, in 124 pixels
+  (two pixels hold two rows each). No image param: the file name gives it
+- >-
+  classes [C0_diffuse_other .. C4_organized_z_disks]: the five Label values of the table (596, 727, 688, 906 and
+  572 rows) in the order of the record's classes, so ids 1..5 are the record's classes in turn. The snippet
+  refuses a Label that is not listed. This stack holds id 5 only
+- >-
+  X/Y, which the record leaves open, settled on the pixels: Xcoord is the column and Ycoord the row, from 0 at
+  the top-left corner, with no flip. Xcoord reaches 1762, more than the 1736 rows. On each of the 18 GFP stacks
+  the mean signal at its points (5 x 5 px, on the page where it is highest) is 1.75 to 3.30 times the page mean,
+  1.45 to 2.83 times that of the same points transposed, mirrored in x, in y or in both, and 1.27 to 2.46 times
+  that of the points moved 40 px in any direction; on this stack 1,480 at the points against 539 transposed,
+  842, 996 and 701 mirrored in x, in y and in both, 631 to 822 moved, 668 page mean. Drawn on page 27, the points run along the striated
+  myofibrils
+- >-
+  Zcoord is NOT a page of the stack, against the match report's reading (mark each point at plane Zcoord): every
+  image has one Zcoord for all its points, and the 18 values 0..17 are the ranks of the images' sorted names, so
+  it numbers the 18 pictures the annotators went through, one 2D picture per stack. This stack's Zcoord is 0,
+  and its page 0 is camera noise (mean 120 at the points; the signal there peaks on page 27 at 1,480). Over the
+  18 stacks the peak page lies between 6 and 35 with no relation to Zcoord. The table therefore gives a point x
+  and y only, and the snippet marks it on every plane of the array
+- >-
+  z_first 25, z_last 30 on the label and on its raw alike (file pages, 0-based, both included): the pages on
+  which the annotated structure is in focus. Measured on this stack as the pages where the mean GFP at the 126
+  points, above its lowest page (116), is at least half that of the best page: 1,082, 1,327, 1,480, 1,449, 1,253
+  and 980 on pages 25 to 30, against 795 on page 24 and 726 on page 31; pages 0 to 18 are at camera level (119
+  to 171). Without the run the points would be marked on all 50 pages, 44 of them blur or noise (the crops of a
+  whole 50-plane stack of this microscope were rejected for that in
+  allen-hipsc-cardiomyocyte-actn2-fish-structure-3d). Another stack needs its own run; the snippet's README
+  lists the runs measured the same way for all 18
+- >-
+  the bright-field raw gets the same run 25..30, so that both raws are the same six planes of the field, and a
+  second label with the same params placed on its grid (pairs_with 1; the snippet takes the rows by the name
+  5500000101...Montage-5 of the _brf file as well). This is an addition to the draft, which paired the points
+  with the GFP raw only: the points are positions in the field of view, which both channels image on one grid,
+  and without it a crop of the bright-field raw carries no annotation. The classes describe the alpha-actinin-2
+  pattern seen in GFP, so a human may prefer to drop this second label
+- >-
+  only the record's sample stack is bound, as drafted. The other 17 can be bound the same way without a
+  directory listing: each ImageName of the manifest, percent-encoded ([ as %5B, ] as %5D), plus _gfp.tif or
+  _brf.tif is an object of the same prefix (all 36 were opened for their headers: 50 x 1736 x 1776 uint16), with
+  manifest.csv as the label's other url and the stack's own run from the README
+- >-
+  radius left at 0: a point marks its one pixel. The table gives no size or outline and a disc would invent an
+  extent. 0 in the label is 'no point here', not background; segmentation_type semantic because a pixel holds a
+  class id
+- >-
+  label_key manual_gt-sarcomere_organization-points, the draft's: annotations.source manual -> manual_gt; class
+  sarcomere_organization from the record's text (five alpha-actinin-2 organization classes); encoding
+  points-table -> points
+- >-
+  no voxel size: the TIFF headers state none (resolution 1/1, no unit) and neither does the table; the record's
+  120 x 120 x 330 nm is from the preprint. The label is uint8; the record gives it no dtype (smoke warns)
