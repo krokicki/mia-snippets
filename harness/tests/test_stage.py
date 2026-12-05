@@ -20,6 +20,7 @@ from mia_harness.provenance import HARNESS_URI, VoxelAxis
 from mia_harness.pyramid import open_pyramid
 from test_provenance import convention_errors
 from mia_harness import plan as plan_module
+from mia_harness import pyramid as pyramid_module
 from mia_harness.png import content_ok
 from mia_harness.stage import keeper, stage
 
@@ -293,6 +294,25 @@ def test_stage_records_a_sorted_intensity_sample_per_channel(tmp_path, io, serve
     assert json.loads((tmp_path / "out" / "stage.json").read_text())["volumes"][0]["intensity_sample"] == sample
 
 
+def test_a_float_raw_with_nan_stages_and_writes_only_finite_json(tmp_path, io, server):
+    """NaN pixels (a masked region of a float volume) are staged as NaN and read back as NaN, which the geometry
+    check takes as the same pixel; the intensity sample keeps only finite values, since JSON holds no NaN."""
+    b, r = write(tmp_path, SHAPE)
+    data = np.random.default_rng(0).random(SHAPE).astype(np.float32)
+    data[:, ::7, ::5] = np.nan
+    np.save(tmp_path / "raw.npy", data)
+    served(server, b)
+    rep = stage(b, SNAP, r, io, plan=plan_input((1, 2), 64, {"train": 2}), voxel=VOXEL, out=tmp_path / "out")
+    assert rep["ok"], rep["errors"]
+    assert rep["volumes"][0]["intensity_sample"][0] and np.isfinite(rep["volumes"][0]["intensity_sample"][0]).all()
+
+    def refuse(constant):
+        raise ValueError(f"{constant} is not JSON")
+
+    for path in (tmp_path / "out" / "stage.json", *sorted((tmp_path / "out").rglob("zarr.json"))):
+        json.loads(path.read_text(), parse_constant=refuse)
+
+
 def test_intensity_sample_is_per_channel_and_reads_only_written_chunks():
     from mia_harness.stage import intensity_sample
 
@@ -537,6 +557,16 @@ def test_a_plane_reader_is_read_once_per_plane_in_a_row():
     assert keep(sample_at(0, 0, z=1)) is None and keep(sample_at(100, 100, z=1)) is None
     assert (label.reads, raw.reads) == (1, 1)
     assert keep(sample_at(0, 0, z=2)) is None and (label.reads, raw.reads) == (2, 2)
+
+
+def test_a_plane_reader_past_the_size_limit_is_read_by_region(monkeypatch):
+    """A plane too large to hold (a label painted on a whole-slide image) is read box by box, never whole."""
+    monkeypatch.setattr(pyramid_module, "WHOLE_PLANE_MAX", 200 * 200 - 1)
+    noise = np.random.default_rng(0).integers(0, 255, (4, 200, 200), dtype=np.uint8)
+    raw, label = Counted(noise, "zyx", "plane"), Counted(np.ones((4, 200, 200), np.uint16), "zyx", "plane")
+    keep = keeper(filtered((1,), 64, {}).rule, raw, [label])
+    assert keep(sample_at(0, 0, z=1)) is None and keep(sample_at(100, 100, z=1)) is None
+    assert (label.reads, raw.reads) == (2, 2)
 
 
 def test_a_plane_reader_with_channels_is_read_once_per_channel():

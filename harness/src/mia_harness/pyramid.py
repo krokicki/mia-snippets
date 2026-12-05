@@ -16,6 +16,7 @@ from .plan import StagePlan, patch_start, start_index
 CANON = "czyx"
 UNIT_NM = {None: 1.0, "nanometer": 1.0, "nm": 1.0, "micrometer": 1e3, "um": 1e3, "µm": 1e3, "micron": 1e3,
            "millimeter": 1e6, "mm": 1e6}
+WHOLE_PLANE_MAX = 1 << 28   # pixels of the largest plane read whole from a plane-access array (`reads_whole_planes`)
 
 
 class NotStaged(LookupError):
@@ -74,6 +75,15 @@ def _axis_meta(axis: str) -> dict:
     return {"name": axis, "type": "space", "unit": "nanometer"}
 
 
+def reads_whole_planes(array: Array) -> bool:
+    """Whether a reader takes whole planes of `array` and cuts them itself: a plane-access array whose planes hold at
+    most WHOLE_PLANE_MAX pixels. A larger plane is read by region, whatever its access says, so it never has to fit
+    in memory at once (a label painted from annotations on a whole-slide image)."""
+    # ponytail: a source that decodes its whole plane on every region read pays that once per chunk past the limit
+    size = dict(zip(array.axes, array.shape))
+    return getattr(array, "access", None) == "plane" and size["y"] * size["x"] <= WHOLE_PLANE_MAX
+
+
 def _read_yx(array: Array, outer: dict[str, int], rows: slice, cols: slice) -> np.ndarray:
     """The (y, x) block of `array` at the fixed `outer` (c, z) indices, whichever order the source keeps y and x in."""
     size = dict(zip(array.axes, array.shape))
@@ -127,10 +137,9 @@ def write_pyramid(array: Array, out: Path, *, plan: StagePlan, voxel_size_nm: di
                 stored = tuple(channel if a == "c" else at["z"] for a in outer)
                 raw = tuple(channel if a == "c" else at["z"] + level.origin["z"] for a in outer)
                 todo[raw].append((i, stored, at["y"], at["x"]))
-    # ponytail: a plane-access source holds a whole plane in memory; tile it when a plane exceeds a few GB.
     for raw in sorted(todo):
         region = dict(zip(outer, raw))
-        plane = _read_yx(array, region, slice(None), slice(None)) if getattr(array, "access", None) == "plane" else None
+        plane = _read_yx(array, region, slice(None), slice(None)) if reads_whole_planes(array) else None
         for i, stored, cy, cx in sorted(todo[raw]):
             level, factor = plan.levels[i], plan.levels[i].factor
             ny, nx = level.shape[-2:]

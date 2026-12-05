@@ -20,6 +20,7 @@ class RangeServer:
         self.ignore_range = False                # answer 200 with the whole body
         self.refuse_head = 0                     # answer a HEAD for a file with this status (403: signed for GET)
         self.refuse_get = 0                      # ... and a GET for one with this
+        self.range_unit = "bytes "               # what a Content-Range starts with ("": the GDC's, no unit)
         self.range_shift = 0                     # answer a Range request this many bytes later than asked
         self.gzip = False                        # serve a gzip variant (own ETag) to clients that accept it
         self.fail = 0                            # answer this many more requests badly, as `fail_mode` says
@@ -124,7 +125,7 @@ class _Handler(BaseHTTPRequestHandler):
                 self.send_header(name, value)
             self.send_header("Content-Length", str(end - start))
             if status == 206:
-                self.send_header("Content-Range", f"bytes {start}-{end - 1}/{len(data)}")
+                self.send_header("Content-Range", f"{s.range_unit}{start}-{end - 1}/{len(data)}")
             self.end_headers()
             if body and status < 400:
                 self.wfile.write(data[start:start + (end - start) // 2])
@@ -140,7 +141,7 @@ class _Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Encoding", "gzip")
         self.send_header("Last-Modified", formatdate(0, usegmt=True))
         if status == 206:
-            self.send_header("Content-Range", f"bytes {start}-{end - 1}/{len(data)}")
+            self.send_header("Content-Range", f"{s.range_unit}{start}-{end - 1}/{len(data)}")
         self.end_headers()
         if body:
             try:

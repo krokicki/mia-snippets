@@ -21,8 +21,8 @@ from .plan import (LevelPlan, PlanInput, PlanRule, StagePlan, planes_per_split, 
 from .provenance import (VOXEL_AXIS, Artifact, Geometry, Plan, Provenance, SourceFile, Verification,
                          convention_attributes, stage_step,
                          VolumeSummary, VoxelAxis, merge_geometry, stage_json, summary)
-from .pyramid import (Pyramid, PyramidInfo, _canonical, _read_yx, block_mean, open_pyramid, stride, write_pyramid,
-                      write_volume_groups)
+from .pyramid import (Pyramid, PyramidInfo, _canonical, _read_yx, block_mean, open_pyramid, reads_whole_planes,
+                      stride, write_pyramid, write_volume_groups)
 
 from .run import open_arrays
 
@@ -63,7 +63,8 @@ class _Volume:
 def intensity_sample(p: Pyramid, level_plan: LevelPlan, patch: int, rng: np.random.Generator) -> list[list[float]]:
     """Per channel, up to SAMPLE_KEEP values from SAMPLE_CHUNKS random written level-0 chunks, sorted: what
     registration turns into normalisation bounds for `normalize.scope: volume|dataset` (buffers spec §3). Only
-    chunks the plan wrote are read, so no fill value enters the sample. `p` is an open Pyramid."""
+    chunks the plan wrote are read, so no fill value enters the sample, and only finite values are kept: JSON holds
+    no NaN or infinity. `p` is an open Pyramid."""
     size = dict(zip(p.axes, p.levels[0].shape))
     chunks = sorted(level_plan.chunks)
     out = []
@@ -75,6 +76,7 @@ def intensity_sample(p: Pyramid, level_plan: LevelPlan, patch: int, rng: np.rand
             region |= ({"z": at["z"]} if "z" in at else {}) | ({"c": channel} if "c" in at else {})
             values.append(np.asarray(p.read(0, region)).ravel())
         pooled = np.concatenate(values)
+        pooled = pooled[np.isfinite(pooled)]
         if pooled.size > SAMPLE_KEEP:
             pooled = rng.choice(pooled, SAMPLE_KEEP, replace=False)
         out.append(np.sort(pooled).tolist())
@@ -103,15 +105,15 @@ def _channels(array: Array) -> int:
 
 def _box(array: Array, sample: dict, patch: int, last: dict, factor: int = 1) -> np.ndarray:
     """The raw pixels of `array` under the sample's box at level `factor`, channels first: its full-resolution box
-    at 1, its whole footprint at the coarsest. A plane-access array hands back whole planes, so the last one read
-    is kept in `last` (per array and channel), as `write_pyramid` keeps its plane."""
+    at 1, its whole footprint at the coarsest. An array read by whole planes (`reads_whole_planes`) keeps the last
+    one read in `last` (per array and channel), as `write_pyramid` keeps its plane."""
     y, x = (start * factor for start in sample["starts"][str(factor)])
     rows, cols = slice(y, y + patch * factor), slice(x, x + patch * factor)
     plane = {"z": sample["plane"]["z"]} if "z" in sample["plane"] else {}
     blocks = []
     for channel in range(_channels(array)):
         outer = plane | ({"c": channel} if "c" in array.axes else {})
-        if getattr(array, "access", None) != "plane":
+        if not reads_whole_planes(array):
             blocks.append(_read_yx(array, outer, rows, cols))
             continue
         kept = (id(array), channel)
@@ -203,8 +205,9 @@ def geometry_check(group: _Group, p: Pyramid, samples: dict[str, list[dict]], pa
             fresh = np.stack([down(_read_yx(group.array, outer | ({"c": c} if "c" in group.axes else {}),
                                             slice(*box["y"]), slice(*box["x"])), info.factor)
                               for c in range(channels)]).astype(staged.dtype, copy=False)
-            if not np.array_equal(staged, fresh):
-                diff = float(np.abs(staged.astype(np.float64) - fresh.astype(np.float64)).max())
+            if not np.array_equal(staged, fresh, equal_nan=True):   # a NaN pixel staged as NaN is the same pixel
+                ours, theirs = staged.astype(np.float64), fresh.astype(np.float64)
+                diff = float(np.where(np.isnan(ours) & np.isnan(theirs), 0, np.abs(ours - theirs)).max())
                 mismatches.append({"sample": k, "level": level, "max_abs_diff": diff})
                 errors.append(f"{group.name} {info.path}: sample {k} differs from a fresh source read "
                               f"(max abs diff {diff})")

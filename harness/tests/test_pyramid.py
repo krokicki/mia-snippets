@@ -10,6 +10,7 @@ from mia_harness.plan import LevelPlan, StagePlan, patch_start, stage_plan, star
 from mia_harness.pyramid import (LevelInfo, NotStaged, block_mean, open_pyramid, stride, write_pyramid,
                                  write_volume_groups)
 from mia_harness.schemas import ngff
+from mia_harness import pyramid as pyramid_module
 
 VOX = {"z": 300.0, "y": 10.0, "x": 10.0}
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -110,6 +111,26 @@ def test_plane_access_reads_each_planned_plane_once(tmp_path):
     assert [r["z"] for r in arr.reads] == [0, 4]
     y2, x2 = info.levels[2].origin["y"], info.levels[2].origin["x"]
     np.testing.assert_array_equal(zarr.open_group(tmp_path / "raw", mode="r")["s2"][4], block_mean(arr.data[4, y2:y2 + 256, x2:x2 + 256], 4))
+
+
+def test_a_plane_past_the_size_limit_is_read_by_region(tmp_path, monkeypatch):
+    """A plane-access source whose plane is too large to hold is read chunk by chunk: the same pixels land."""
+    class PlaneArray(NpArray):
+        access = "plane"
+
+        def read(self, region):
+            self.reads.append(region)
+            return super().read(region)
+
+    monkeypatch.setattr(pyramid_module, "WHOLE_PLANE_MAX", 600 * 700 - 1)
+    arr = PlaneArray("zyx", volume(z=5).data)
+    arr.reads = []
+    info = write_pyramid(arr, tmp_path / "raw", plan=plan_for((5, 600, 700), z=(0, 4)), voxel_size_nm=VOX,
+                         kind="raw", coordinate_system="r.v0", mia={}, downsampling_metadata={})
+    assert {r["z"] for r in arr.reads} == {0, 4} and all(r["y"] != slice(None) for r in arr.reads)
+    y2, x2 = info.levels[2].origin["y"], info.levels[2].origin["x"]
+    np.testing.assert_array_equal(zarr.open_group(tmp_path / "raw", mode="r")["s2"][4],
+                                  block_mean(arr.data[4, y2:y2 + 256, x2:x2 + 256], 4))
 
 
 def test_xy_stored_source_is_transposed(tmp_path):

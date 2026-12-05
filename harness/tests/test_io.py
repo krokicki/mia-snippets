@@ -332,6 +332,27 @@ def test_allowed_host_still_heads_so_upstream_changes_are_noticed(server, make_i
     assert _manifest(tmp_path)[server.url("/d.bin")]["validators"]["size"] == 7
 
 
+def test_files_json_is_written_in_batches_and_keeps_rows_others_added(tmp_path, monkeypatch):
+    """A job that meets many files rewrites files.json a few dozen times, not once per file; a row it already holds
+    writes nothing; each write keeps what another writer (a manual drop) added meanwhile, and a flush writes the
+    rest."""
+    cache = DatasetCache(tmp_path / "shared", tmp_path / "private", True)
+    writes, replace = [], os.replace
+    monkeypatch.setattr(os, "replace", lambda source, target: (writes.append(target), replace(source, target)))
+    for i in range(1000):
+        cache.manifest_put(f"https://h/{i}", {"size": i}, "download")
+        if i == 500:
+            rows = json.loads((tmp_path / "shared" / "files.json").read_text())
+            (tmp_path / "shared" / "files.json").write_text(json.dumps({**rows, "manual://r/a": {"validators": {}}}))
+    assert len(writes) < 100 and cache.manifest_get("https://h/999") == {"size": 999}   # unwritten rows are read
+    cache.flush()
+    assert len(_manifest(tmp_path)) == 1001 and "manual://r/a" in _manifest(tmp_path)
+    before = len(writes)
+    cache.manifest_put("https://h/5", {"size": 5}, "download")
+    cache.flush()
+    assert len(writes) == before
+
+
 def test_read_only_cache_does_not_write_the_manifest(server, make_io, tmp_path):
     server.files["/d.bin"] = DATA
     make_io(writable=False).fetch(server.url("/d.bin"))
@@ -545,6 +566,19 @@ def test_a_host_that_refuses_head_is_asked_for_its_first_byte(server, make_io, t
     assert io.bytes_fetched == BLOCK   # the first byte asked for the size is not read, so it is not charged
     assert totals(io, tmp_path)["127.0.0.1"]["recovered"] == {str(status): 1}   # the refused HEAD, then served
     assert io.fetch(server.url("/store/d.bin")).read_bytes() == DATA
+
+
+def test_a_host_that_answers_head_400_and_names_no_range_unit_is_read_by_range(server, make_io):
+    """The GDC's data API: a HEAD is `400 BAD REQUEST`, a ranged GET is served with `Content-Range: 0-0/<size>`."""
+    server.files["/data/slide"] = DATA
+    server.refuse_head, server.range_unit = 400, ""
+    io = make_io()
+    url = server.url("/data/slide")
+    with io.open(url) as fh:
+        fh.seek(BLOCK + 5)
+        assert fh.read(100) == DATA[BLOCK + 5:BLOCK + 105]
+    assert io.validators[url]["size"] == len(DATA)
+    assert io.fetch(url).read_bytes() == DATA
 
 
 def test_a_host_that_refuses_head_and_ignores_range_still_says_its_size(server, make_io):
