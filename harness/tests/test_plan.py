@@ -4,7 +4,7 @@ import json
 import pytest
 
 from mia_harness import plan
-from mia_harness.plan import (PlanRule, derive_samples, load_plan, planes_per_split, planned_bytes, select_samples,
+from mia_harness.plan import (PlanRule, load_plan, planes_per_split, planned_bytes, select_samples,
                               share_out, split_planes, stage_plan, start_index)
 from mia_harness.sample import overlap_frac
 
@@ -50,10 +50,10 @@ def test_share_out_follows_planes_and_only_adds():
 
 
 def test_derive_is_deterministic_and_a_prefix():
-    a = derive_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, COUNTS)
-    assert a == derive_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, COUNTS)
+    a = select_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, COUNTS)[0]
+    assert a == select_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, COUNTS)[0]
     assert len(a["train"]) == 10 and set(a) == {"train", "val", "test"}
-    more = derive_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, {**COUNTS, "train": 25})
+    more = select_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, {**COUNTS, "train": 25})[0]
     assert more["train"][:10] == a["train"] and len(more["train"]) == 25
     for s in a["train"]:
         assert set(s["starts"]) == {"1", "2", "4"}
@@ -62,7 +62,7 @@ def test_derive_is_deterministic_and_a_prefix():
 def test_derived_planes_are_the_registry_split_of_the_volume_dir():
     """The registry splits `<record>/<volume path>` (v<i>.zarr); a sample on another split's plane would leak."""
     for volume in (0, 1):
-        derived = derive_samples(RULE, "r", volume, "zyx", (10, 600, 700), VOX, COUNTS)
+        derived = select_samples(RULE, "r", volume, "zyx", (10, 600, 700), VOX, COUNTS)[0]
         by_split = split_planes(f"r/v{volume}.zarr", 10, RULE.split)
         for split, samples in derived.items():
             assert samples and all(s["plane"]["z"] in by_split[split] for s in samples)
@@ -71,7 +71,7 @@ def test_derived_planes_are_the_registry_split_of_the_volume_dir():
 def test_crops_are_random_inside_the_volume_on_their_splits_planes():
     wanted = {"train": 400, "val": 50, "test": 50}   # far over the 2x2 footprints a plane holds side by side
     planes = split_planes("r/v0.zarr", 10, RULE.split)
-    drawn = derive_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, wanted)
+    drawn = select_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, wanted)[0]
     for split, samples in drawn.items():
         assert len(samples) == wanted[split]
         for sample in samples:
@@ -82,7 +82,7 @@ def test_crops_are_random_inside_the_volume_on_their_splits_planes():
 
 
 def test_a_volume_exactly_one_footprint_wide_holds_one_crop_at_zero():
-    drawn = derive_samples(RULE, "r", 0, "yx", (256, 256), {"y": 10.0, "x": 10.0}, {"train": 5, "val": 5, "test": 5})
+    drawn = select_samples(RULE, "r", 0, "yx", (256, 256), {"y": 10.0, "x": 10.0}, {"train": 5, "val": 5, "test": 5})[0]
     # the one plane is in one split and has one position: five draws of it are one crop, the other splits get []
     assert sum(len(s) for s in drawn.values()) == 1
     assert all(s["starts"] == {"1": [96, 96], "2": [32, 32], "4": [0, 0]} for split in drawn.values() for s in split)
@@ -90,8 +90,8 @@ def test_a_volume_exactly_one_footprint_wide_holds_one_crop_at_zero():
 
 def test_a_position_drawn_twice_is_one_crop_and_a_larger_count_still_only_adds():
     """A 260x260 plane holds 2x2 positions (starts 0 and 4 on each axis): no list repeats one, however many draws."""
-    few = derive_samples(RULE, "r", 0, "yx", (260, 260), {"y": 10.0, "x": 10.0}, {"train": 3, "val": 3, "test": 3})
-    many = derive_samples(RULE, "r", 0, "yx", (260, 260), {"y": 10.0, "x": 10.0}, {"train": 99, "val": 99, "test": 99})
+    few = select_samples(RULE, "r", 0, "yx", (260, 260), {"y": 10.0, "x": 10.0}, {"train": 3, "val": 3, "test": 3})[0]
+    many = select_samples(RULE, "r", 0, "yx", (260, 260), {"y": 10.0, "x": 10.0}, {"train": 99, "val": 99, "test": 99})[0]
     for split, samples in many.items():
         keys = [tuple(s["starts"]["1"]) for s in samples]
         assert len(keys) == len(set(keys)) and len(keys) in (0, 4)
@@ -99,7 +99,7 @@ def test_a_position_drawn_twice_is_one_crop_and_a_larger_count_still_only_adds()
 
 
 def test_2d_volume_has_no_plane_key():
-    drawn = derive_samples(RULE, "r", 0, "yx", (600, 700), {"y": 10.0, "x": 10.0}, COUNTS)   # one plane, one split
+    drawn = select_samples(RULE, "r", 0, "yx", (600, 700), {"y": 10.0, "x": 10.0}, COUNTS)[0]   # one plane, one split
     assert [s["plane"] for samples in drawn.values() for s in samples[:1]] == [{}]
 
 
@@ -109,7 +109,7 @@ def test_crops_of_a_split_may_overlap():
     dense = PlanRule(seed=0, patch=64, levels=(1, 2, 4), samples={"train": 50, "val": 50},
                      split={"policy": "fractions", "fractions": {"train": 0.5, "val": 0.5}, "seed": 0},
                      channel_recipe=None)
-    drawn = derive_samples(dense, "r", 0, "zyx", (2, 512, 512), VOX, dense.samples)
+    drawn = select_samples(dense, "r", 0, "zyx", (2, 512, 512), VOX, dense.samples)[0]
     for split, samples in drawn.items():
         assert 40 < len(samples) <= 50   # a position drawn twice is listed once
         boxes = [{"raw": 0, "plane": s["plane"], "y": s["starts"]["4"][0] * 4, "x": s["starts"]["4"][1] * 4}
@@ -121,8 +121,8 @@ def test_crops_of_a_split_may_overlap():
 
 
 def test_another_seed_draws_other_crops():
-    drawn = derive_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, COUNTS)
-    other = derive_samples(PlanRule(**{**RULE.__dict__, "seed": 1}), "r", 0, "zyx", (10, 600, 700), VOX, COUNTS)
+    drawn = select_samples(RULE, "r", 0, "zyx", (10, 600, 700), VOX, COUNTS)[0]
+    other = select_samples(PlanRule(**{**RULE.__dict__, "seed": 1}), "r", 0, "zyx", (10, 600, 700), VOX, COUNTS)[0]
     assert other["train"] != drawn["train"]
 
 
@@ -133,7 +133,7 @@ def test_stage_plan_boxes_align_and_only_touched_chunks_are_planned():
     l4 = plan.levels[2]
     assert l4.origin == {"z": 2, "y": 100, "x": 200} and l4.origin["y"] % 4 == 0
     assert l4.extent == {"z": 1, "y": 64 * 4, "x": 64 * 4}
-    assert l4.shape == (1, 64, 64) and l4.planned_planes == (2,) and l4.chunks == {(0, 0, 0)}
+    assert l4.shape == (1, 64, 64) and l4.chunks == {(0, 0, 0)}
     l1 = plan.levels[0]
     # a chunk grid aligned to the box origin
     assert l1.origin == {"z": 2, "y": 100, "x": 200} and l1.chunks == {(0, 0, 0)}
@@ -144,7 +144,7 @@ def test_unplanned_planes_between_planned_ones_have_no_chunks_and_overlaps_dedup
     s = lambda z, y0: {"plane": {"z": z}, "centre_nm": [0, 0], "levels": [1], "patch": 64, "starts": {"1": [y0, 0]}}
     plan = stage_plan({"train": [s(1, 0), s(4, 32), s(4, 40)]}, "zyx", (10, 600, 700), (1,), 64)
     l1 = plan.levels[0]
-    assert l1.origin == {"z": 1, "y": 0, "x": 0} and l1.extent["z"] == 4 and l1.planned_planes == (1, 4)
+    assert l1.origin == {"z": 1, "y": 0, "x": 0} and l1.extent["z"] == 4
     # plane 4 is box index 3; y 32..104 touches chunk rows 0 and 1
     assert l1.chunks == {(0, 0, 0), (3, 0, 0), (3, 1, 0)}
 
@@ -155,7 +155,6 @@ def test_stage_plan_spans_only_the_stored_axes():
     plan = stage_plan(samples, "yx", (600, 700), (1, 2), 64)
     l1, l2 = plan.levels
     assert l1.origin == {"y": 64, "x": 0} and l1.shape == (64, 64) and l1.chunks == {(0, 0)}
-    assert l1.planned_planes == ()
     assert l2.origin == {"y": 80, "x": 200} and l2.extent == {"y": 128, "x": 128} and l2.chunks == {(0, 0)}
     with_channels = stage_plan(samples, "cyx", (3, 600, 700), (1, 2), 64).levels[0]
     assert with_channels.shape == (1, 64, 64) and with_channels.chunks == {(0, 0, 0)}
@@ -203,10 +202,10 @@ def select(counts, keep=None, shape=(40, 2000, 2000), rule=RULE):
     return select_samples(rule, "r", 0, "zyx", shape, VOX, counts, keep)
 
 
-def test_select_without_keep_is_derive():
+def test_select_without_keep_stages_every_draw():
     counts = {"train": 10, "val": 3, "test": 3}
     samples, selection = select(counts)
-    assert samples == derive_samples(RULE, "r", 0, "zyx", (40, 2000, 2000), VOX, counts)
+    assert {split: len(drawn) for split, drawn in samples.items()} == counts
     assert selection["train"] == {"wanted": 10, "staged": 10, "draws": 10, "rejected": {}}
 
 

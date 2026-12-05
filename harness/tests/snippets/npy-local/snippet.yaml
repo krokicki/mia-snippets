@@ -9,6 +9,7 @@ params:
   access: {type: str, required: false, doc: "the access the array reports; default chunk"}
   lazy: {type: bool, required: false, doc: "read urls[0] one z plane per request, by range"}
   whole: {type: bool, required: false, doc: "with path: take the whole array into memory when it is opened"}
+  boxes_only: {type: bool, required: false, doc: "refuse a read of a whole plane, as a reader of planes too large to hold does"}
 requires: [numpy]
 tested_on: []
 supersedes: null

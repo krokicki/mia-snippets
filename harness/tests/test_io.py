@@ -749,3 +749,46 @@ def test_a_3xx_that_reaches_retry_is_final_at_once(make_io, sleeps, headers):
     with pytest.raises(httpx.HTTPStatusError):
         make_io()._retry(attempt)
     assert tried == [1] and sleeps == []
+
+
+# What the transport does not do today. Whether each is a defect or a gap that SPEC §0 names is undecided, so the
+# case is written as it should go and expected to fail; strict, so a change that cures one says so.
+OPEN = pytest.mark.xfail(strict=True, reason="undecided: a transport defect or a gap named in SPEC §0")
+
+
+@pytest.mark.parametrize("refuse_head", [0, pytest.param(405, marks=OPEN)])
+def test_an_empty_file_is_fetched_and_read_as_nothing(server, make_io, sleeps, refuse_head):
+    """An empty file has no first byte: a server answers 416 to a range of it. With a HEAD that is refused the
+    size is asked for by range, and that 416 is the error."""
+    server.files["/empty.bin"] = b""
+    server.refuse_head = refuse_head
+    io = make_io()
+    url = server.url("/empty.bin")
+    assert io.fetch(url).read_bytes() == b""
+    with io.open(url) as fh:
+        assert fh.read() == b""
+
+
+@pytest.mark.parametrize("refuse_head, large", [
+    (0, False), pytest.param(405, False, marks=OPEN), pytest.param(0, True, marks=OPEN),
+    pytest.param(405, True, marks=OPEN)])
+def test_a_host_that_rejects_range_serves_a_whole_file(server, make_io, sleeps, small_pieces, refuse_head, large):
+    """A host that answers a request carrying Range with a 4xx and serves a plain GET: a whole-file fetch gets the
+    file, of one piece or of several. Today only a file of one piece whose size a HEAD gave: the size asked for
+    by range, and each piece of a longer file, end on the 4xx."""
+    data = DATA if large else DATA[:1000]
+    server.files["/d.bin"] = data
+    server.refuse_head, server.refuse_range = refuse_head, 400
+    assert make_io().fetch(server.url("/d.bin")).read_bytes() == data
+
+
+@OPEN
+@pytest.mark.parametrize("refuse_head", [0, 405])
+def test_a_ranged_read_from_a_host_that_rejects_range_says_needs_fetch(server, make_io, sleeps, refuse_head):
+    """... and a ranged read says NeedsFetch, which is what a snippet falls back to `io.fetch` from. Today it
+    raises the 4xx."""
+    server.files["/d.bin"] = DATA
+    server.refuse_head, server.refuse_range = refuse_head, 400
+    with pytest.raises(NeedsFetch):
+        with make_io().open(server.url("/d.bin")) as fh:
+            fh.read(10)

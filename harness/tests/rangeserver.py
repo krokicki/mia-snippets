@@ -20,6 +20,7 @@ class RangeServer:
         self.ignore_range = False                # answer 200 with the whole body
         self.refuse_head = 0                     # answer a HEAD for a file with this status (403: signed for GET)
         self.refuse_get = 0                      # ... and a GET for one with this
+        self.refuse_range = 0                    # ... and a GET that carries Range with this; a plain GET is served
         self.range_unit = "bytes "               # what a Content-Range starts with ("": the GDC's, no unit)
         self.range_shift = 0                     # answer a Range request this many bytes later than asked
         self.gzip = False                        # serve a gzip variant (own ETag) to clients that accept it
@@ -99,6 +100,15 @@ class _Handler(BaseHTTPRequestHandler):
             return
         if refused := s.refuse_head if self.command == "HEAD" else s.refuse_get:
             self.send_response(refused)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        asked = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range") or "")
+        unsatisfiable = asked and not s.ignore_range and int(asked[1]) >= len(data)   # any range of an empty file
+        if asked and (s.refuse_range or unsatisfiable):
+            self.send_response(s.refuse_range or 416)
+            if not s.refuse_range:
+                self.send_header("Content-Range", f"bytes */{len(data)}")
             self.send_header("Content-Length", "0")
             self.end_headers()
             return

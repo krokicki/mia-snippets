@@ -15,7 +15,7 @@ from mia_harness.binding import binding_hash
 from mia_harness.check import check_stage
 from mia_harness.cache import DatasetCache
 from mia_harness.io import IO
-from mia_harness.plan import LevelPlan, PlanInput, PlanRule, derive_samples, planned_bytes, stage_plan
+from mia_harness.plan import LevelPlan, PlanInput, PlanRule, planned_bytes, select_samples, stage_plan
 from mia_harness.provenance import HARNESS_URI, VoxelAxis
 from mia_harness.pyramid import open_pyramid
 from test_provenance import convention_errors
@@ -124,8 +124,8 @@ def test_stage_refuses_a_plan_over_the_byte_cap(tmp_path, io, server):
     b, r = write(tmp_path, (3, 600, 700))
     source_bytes = served(server, b)
     plan = plan_input((1, 2, 4), 64, {"train": 50})
-    samples = derive_samples(plan.rule, "r", 0, "zyx", (3, 600, 700), {a: v.nm for a, v in VOXEL.items()},
-                             {"train": 50})
+    samples = select_samples(plan.rule, "r", 0, "zyx", (3, 600, 700), {a: v.nm for a, v in VOXEL.items()},
+                             {"train": 50})[0]
     budget = planned_bytes(stage_plan(samples, "zyx", (3, 600, 700), (1, 2, 4), 64), 2, 1)
     rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "out", stage_bytes=1000)
     assert not rep["ok"] and rep["errors"][0] == f"plan exceeds stage cap: {budget} > 1000 bytes"
@@ -318,7 +318,7 @@ def test_intensity_sample_is_per_channel_and_reads_only_written_chunks():
 
     written = {(0, z, y, x) for z in range(3) for y in range(2) for x in range(2)}
     level = LevelPlan(factor=1, origin={"z": 0, "y": 0, "x": 0}, extent={"z": 3, "y": 100, "x": 100},
-                      shape=(1, 3, 100, 100), planned_planes=(0, 1, 2), chunks=frozenset(written))
+                      shape=(1, 3, 100, 100), chunks=frozenset(written))
     reads = []
 
     class FakePyramid:

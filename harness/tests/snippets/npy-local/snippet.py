@@ -9,10 +9,13 @@ SPEC_VERSION = 1
 class _Npy:
     voxel_size_nm = None
 
-    def __init__(self, data: np.ndarray, axes: str, access: str):
+    def __init__(self, data: np.ndarray, axes: str, access: str, boxes_only: bool = False):
         self.data, self.axes, self.shape, self.dtype, self.access = data, axes, data.shape, data.dtype, access
+        self.boxes_only = boxes_only
 
     def read(self, region):
+        if self.boxes_only and all(region.get(a, slice(None)) == slice(None) for a in "yx"):
+            raise ValueError("this reader serves boxes, not whole planes")
         return np.asarray(self.data[tuple(region.get(a, slice(None)) for a in self.axes)])
 
 
@@ -51,4 +54,4 @@ def open_array(src: Source, io: IO) -> Array:
                 data = np.load(fh)
         except NeedsFetch:                     # a server that ignores Range: the file whole, as real readers do
             data = np.load(io.fetch(src.urls[0]), mmap_mode="r")
-    return _Npy(data, axes or {2: "yx", 3: "zyx"}[data.ndim], access)
+    return _Npy(data, axes or {2: "yx", 3: "zyx"}[data.ndim], access, bool(src.params.get("boxes_only")))

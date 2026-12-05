@@ -182,12 +182,6 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
     return out, selection
 
 
-def derive_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: tuple[int, ...],
-                   voxel_size_nm: dict[str, float], counts: dict[str, int]) -> dict[str, list[dict]]:
-    """`select_samples` with no filter: `counts[split]` draws per split."""
-    return select_samples(rule, record, volume, axes, shape, voxel_size_nm, counts)[0]
-
-
 @dataclass(frozen=True)
 class LevelPlan:
     """One level's box (origin and extent in raw index space), its stored shape and the chunks its samples touch.
@@ -196,7 +190,6 @@ class LevelPlan:
     origin: dict[str, int]
     extent: dict[str, int]
     shape: tuple[int, ...]
-    planned_planes: tuple[int, ...]
     chunks: frozenset[tuple[int, ...]]
 
 
@@ -234,8 +227,7 @@ def stage_plan(samples: dict[str, list[dict]], axes: str, shape: tuple[int, ...]
                 touched[axis] = range(offset // patch, (offset + patch - 1) // patch + 1)
             chunks.update(itertools.product(*(touched[axis] for axis in axes)))
         out.append(LevelPlan(factor=factor, origin=origin, extent=extent,
-                             shape=tuple(level_shape[axis] for axis in axes),
-                             planned_planes=tuple(sorted(set(planes))), chunks=frozenset(chunks)))
+                             shape=tuple(level_shape[axis] for axis in axes), chunks=frozenset(chunks)))
     return StagePlan(levels=tuple(out), patch=patch)
 
 

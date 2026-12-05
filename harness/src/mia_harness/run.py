@@ -14,6 +14,7 @@ from .binding import ArrayBinding, Binding, load_binding
 from .io import IO, BudgetExceeded, HostNotAllowed, _split
 from .loader import load_snippet, withdrawn_names
 from .png import content_ok, encode_label, stats, stretch_raw, write_png
+from .pyramid import reads_whole_planes
 from .sample import OVERLAP_MAX, CropSpec, Volume, candidates, capacity, collect, effective_n, overlap_frac
 from .verify import box_of, load_existing
 
@@ -112,8 +113,8 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
     """Sample and write crops to out/<crop_id>/ and out/report.json; returns the report. The arrays get smoke's
     checks first (check_binding): a label off its raw's grid is the report's error and no crop is made. Every
     other crop, from the first, is placed on an annotation when its raw has labels and the search finds one
-    (`aimed`); the rest are where the sampler drew them, and crop.json's `placement` says which. Crops made before a BudgetExceeded, HostNotAllowed or
-    snippet error are kept."""
+    (`aimed`); the rest are where the sampler drew them, and crop.json's `placement` says which. Crops made before
+    a BudgetExceeded, HostNotAllowed or snippet error are kept."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rep = {"requested_n": n, "n": 0, "capacity": 0, "made": 0, "rejected_content": 0, "rejected_overlap": 0,
@@ -131,16 +132,16 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
         rep["capacity"] = capacity(vols, edges)
         rep["n"] = effective_n(n, rep["capacity"])
         prior = [box_of(e) for e in load_existing(existing) if e["record"] == binding.record]
-        last = {}   # plane-access raws: the last plane read, {"key": (raw, plane), "plane": array}
+        last = {}   # raws read by whole planes: the last plane read, {"key": (raw, plane), "plane": array}
 
         def patch_of(c) -> np.ndarray:
             a = raws[c.raw]
-            if a.access == "plane":
+            if reads_whole_planes(a):
                 key = (c.raw, sorted(c.plane.items()))
                 if last.get("key") != key:
                     last.update(key=key, plane=np.asarray(a.read(_region(a, c.plane, slice(None), slice(None)))))
                 p = last["plane"][c.y:c.y + c.size, c.x:c.x + c.size]
-            else:   # chunk; and file, which the snippet staged at open
+            else:   # chunk; file, which the snippet staged at open; and a plane too large to hold
                 p = np.asarray(a.read(_region(a, c.plane, slice(c.y, c.y + c.size), slice(c.x, c.x + c.size))))
             if p.shape != (c.size, c.size):
                 raise ValueError(f"raw {c.raw}: a {c.size}x{c.size} patch read back as {list(p.shape)}")
@@ -210,6 +211,7 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
         searched = {}   # the last label plane searched: {"key": (raw, plane), "mask": annotated pixels, "rows": per row}
         aim = random.Random(f"{seed}:labels")
         placing = {"how": "random"}   # how the candidate now being judged was placed: crop.json's `placement`
+        unsearched = set()   # raws whose annotation search failed: their crops are placed as drawn
 
         def annotated(c: CropSpec) -> CropSpec | None:
             """`c` when its box holds an annotation, a nonzero pixel of a label paired with its raw. Otherwise `c`
@@ -244,9 +246,10 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
             annotation of its raw's labels, and one whose plane (or box, for a label that is chunked or has more
             than SEARCH_MAX pixels a plane) has none is skipped. Candidates for the odd crops and of a raw without
             labels pass as drawn, and so does every candidate after 10 * n skips, so a raw whose labels are empty
-            or too sparse to find still gets its crops."""
+            or too sparse to find still gets its crops. A raw whose search fails is not searched again: no crop of
+            it was chosen for an annotation, so each passes as drawn and the report warns once."""
             for c in cands:
-                if (rep["made"] % 2 or rej["unlabeled"] >= 10 * rep["n"]
+                if (rep["made"] % 2 or rej["unlabeled"] >= 10 * rep["n"] or c.raw in unsearched
                         or not any(lb.pairs_with == c.raw for lb in binding.labels)):
                     placing["how"] = "random"
                     yield c
@@ -255,8 +258,14 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
                     found = annotated(c)
                 except (BudgetExceeded, HostNotAllowed):
                     raise
-                except Exception:   # judge reads the same label and reports the error against this crop
-                    found = c
+                except Exception as e:   # a label read that fails for the crop's own box is judge's to report
+                    unsearched.add(c.raw)
+                    keys = ", ".join(lb.label_key for lb in binding.labels if lb.pairs_with == c.raw)
+                    rep["warnings"].append(f"raw {c.raw}: no crop is aimed at an annotation, the search of its "
+                                           f"labels ({keys}) failed: {type(e).__name__}: {e}")
+                    placing["how"] = "random"
+                    yield c
+                    continue
                 if found:
                     placing["how"] = "annotation"
                     yield found

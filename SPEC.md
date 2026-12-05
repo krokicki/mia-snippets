@@ -1,5 +1,67 @@
 # mia-snippets spec (version 1)
 
+## 0 What goes where
+
+The harness is the one part of the system the workflows cannot write or repair: agents use it and never change
+it, and a defect in it stops every dataset until a person fixes it. Snippets are written, tested and replaced by
+agents. The line between them is drawn to keep the harness small.
+
+**The harness keeps the promises made to every dataset. A snippet knows one source.**
+
+The harness owns:
+
+- which pixels are needed: sampling, crop placement, splits and the stage plan, reproducible from a seed;
+- what is written: crops, their PNG encodings, sparse OME-Zarr pyramids, provenance and reports;
+- the independent checks: `verify`, `check-stage`, the geometry check, the content filter. A report states only
+  what was checked;
+- the limits: the byte cap, the host allowlist on every redirect hop, the memory cap, validators, and the
+  integrity of what it caches (lengths, Content-Range, zip CRCs);
+- generic transport: range reads, whole-file fetches, zip members, directory listings and the retry of transient
+  failures, the same for every host.
+
+A snippet owns:
+
+- what its format means: headers, axes, dtype, voxel size, channel and object names, labels drawn from
+  annotations;
+- how its pixels are read: which files, by range or whole (`NeedsFetch`), how a page is decoded, and reading only
+  the region it is asked for;
+- every variant and quirk of its format and of one dataset's files.
+
+The binding chooses between snippets and params. The debugging round diagnoses a failed round and advises the
+next match: other params, another snippet, or `needs_snippet`, which has a new snippet written.
+
+A change goes into the harness only when all three hold:
+
+1. every dataset needs it, or it keeps one of the promises above;
+2. no snippet, binding or rerun can do it;
+3. it is small and can be tested without a real host.
+
+A failure that one host or one file causes is not a harness defect unless the harness broke one of its own
+promises: it asked a reader for more than it needed, it wrote or reported something it did not check, or it let a
+limit through. The harness asks a reader for the boxes it needs, and reads a whole plane of a `plane`-access array
+only when the plane is small enough to hold. A host that the generic transport cannot serve is a finding of the
+debugging round, decided by a person; `io` gets no new branch for one server.
+
+What transport promises is a closed list: the behaviours that the mock-server tests in `harness/tests/test_io.py`
+pin, the same for every host. A host they cannot serve rests, or a person drops its files (`manual://`). The list
+grows only by the three conditions above.
+
+`io` has three branches that exist for single hosts. They stay, there are no further ones, and one that a defect
+forces a change to is removed, not extended:
+
+- a refused HEAD (400, 403, 404, 405) is followed by a one-byte ranged GET (figshare, Dataverse, Kaggle, the GDC);
+- a `Content-Range` without the `bytes` unit is read (the GDC);
+- a request waits when its host's last answer left few requests in the rate limit window
+  (`x-ratelimit-remaining`; Zenodo).
+
+Its policies hold for every host: a 4xx that names no wait is asked once more; a wait that a server names
+(`Retry-After`, and `X-RateLimit-Reset` on a 429) is waited, within a limit on one wait and on all the waits of a
+request; a small zip member is one request, header and data together.
+
+`harness describe`'s format parsers (§7) are the one place where the harness reads what a format means. They are
+there for the match, which looks at a file before a binding exists, and they get no new format. A hand-written one
+(IMOD, PNG, JPEG) that needs a change is deleted, not fixed: a snippet says what its file offers (§2).
+
 ## 1 Layout
 
 ```
@@ -91,6 +153,9 @@ class Array(Protocol):                     # defined in harness/src/mia_harness/
   in a match job the agent with it. The remedy is a reader that reads the region it is asked for.
 - Snippets never open sockets, call `requests`/`urllib`/`fsspec`
   directly, run subprocesses or write outside `io`'s staging.
+- **A param that does not fit names the choices.** A snippet whose param is missing or does not fit the file (a
+  channel, an HDF5 key, an object number) raises an error that lists what the file offers. The match agent reads
+  the choices from `harness smoke`'s error, so no other tool has to know the format.
 - **Pure readers.** A snippet reads; it never crops, samples, resamples, normalises or writes output. Those belong
   to the harness, so every crop goes through the same code.
 - **Independent.** A snippet imports only the harness API, its own module and the dependencies on the allowlist

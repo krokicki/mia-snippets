@@ -11,7 +11,7 @@ import pytest
 import yaml
 from rangeserver import RangeServer
 
-from mia_harness import cli, run
+from mia_harness import cli, pyramid, run
 from mia_harness.png import read_png, write_png
 
 SNAP = Path(__file__).parent
@@ -313,6 +313,54 @@ def test_crops_of_a_labelled_raw_are_taken_where_the_annotations_are(tmp_path, m
     else:   # 10 * n boxes without an annotation, then the crops a raw without labels would get
         assert rep["rejected_unlabeled"] == 40 and rep["made"] == 4
         assert {meta(out, f"i1-e1-b1-{i:03d}")["placement"] for i in range(4)} == {"random"}
+
+
+def crop_local(tmp_path, raw_params: dict, label: np.ndarray | None = None, label_params: dict | None = None):
+    """(exit code, out, report) of a crop of a 2x600x600 raw at tmp_path, with one semantic label when given."""
+    np.save(tmp_path / "raw.npy", np.random.default_rng(0).integers(0, 4000, (2, 600, 600), np.uint16))
+    array = {"snippet": "npy-local", "urls": []}
+    labels = []
+    if label is not None:
+        np.save(tmp_path / "gt.npy", label)
+        labels = [{**array, "params": {"path": str(tmp_path / "gt.npy"), **(label_params or {})}, "pairs_with": 0,
+                   "label_key": "gt", "segmentation_type": "semantic"}]
+    (tmp_path / "binding.yaml").write_text(yaml.safe_dump({
+        "record": "r", "record_commit": "0", "snippets_commit": "1", "reasons": [],
+        "raw": [{**array, "params": {"path": str(tmp_path / "raw.npy"), **raw_params}}], "labels": labels}))
+    (tmp_path / "record.yaml").write_text("license: {spdx: CC0-1.0}\n")
+    out = tmp_path / "out"
+    code = cli.main(["crop", str(tmp_path / "binding.yaml"), "--snippets", str(SNAP), "--record",
+                     str(tmp_path / "record.yaml"), "--n", "16", "--seed", "s1", "--round", "i1-e1", "--batch", "1",
+                     "--out", str(out), "--work", str(tmp_path)])
+    return code, out, json.loads((out / "report.json").read_text())
+
+
+def test_a_plane_raw_too_large_to_hold_is_cropped_by_box(tmp_path, monkeypatch):
+    """A raw read by plane whose planes pass WHOLE_PLANE_MAX, from a reader that serves a box and refuses a whole
+    plane: crop asks for each crop's box, as the pyramid writer and the stage filter do."""
+    env(monkeypatch)
+    monkeypatch.setattr(pyramid, "WHOLE_PLANE_MAX", 600 * 600 - 1)
+    code, out, rep = crop_local(tmp_path, {"access": "plane", "boxes_only": True})
+    assert code == 0 and not rep["errors"] and rep["made"] == 4, rep
+
+
+@pytest.mark.parametrize("annotated", ["a corner", "everywhere"])
+def test_a_failed_annotation_search_places_crops_as_drawn_and_warns_once(tmp_path, monkeypatch, annotated):
+    """A label read by plane whose reader refuses the whole plane the search asks for, and serves each crop's
+    box. No crop was chosen for an annotation, so each is `random` whatever its label patch holds (placement says
+    how a crop was chosen), the search is not asked again, and the report says once why no crop was aimed."""
+    env(monkeypatch)
+    gt = np.zeros((2, 600, 600), np.uint16)
+    gt[1, 10:14, 10:14] = 7
+    if annotated == "everywhere":
+        gt[:] = 7
+    code, out, rep = crop_local(tmp_path, {}, gt, {"access": "plane", "boxes_only": True})
+    assert code == 0 and not rep["errors"] and rep["made"] == 4 and rep["rejected_unlabeled"] == 0, rep
+    assert {meta(out, f"i1-e1-b1-{i:03d}")["placement"] for i in range(4)} == {"random"}
+    held = [bool(read_png(out / f"i1-e1-b1-{i:03d}" / "labels" / "gt.png")[0].any()) for i in range(4)]
+    assert all(held) if annotated == "everywhere" else not any(held)
+    aiming = [warning for warning in rep["warnings"] if "aimed" in warning]
+    assert len(aiming) == 1 and "(gt)" in aiming[0] and "whole planes" in aiming[0]
 
 
 def test_verify_and_preview_cannot_load_snippet_code():

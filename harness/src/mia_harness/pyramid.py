@@ -242,9 +242,6 @@ class Pyramid:
                                          shift_nm, origin))
         self.dtype = self._arrays[0].dtype
 
-    def factor_of(self, level: int) -> int:
-        return self.levels[level].factor
-
     def read(self, level: int, region: dict) -> np.ndarray:
         index = tuple(region.get(a, slice(None)) for a in self.storage_axes)
         data = np.asarray(self._arrays[level][index])
@@ -290,13 +287,6 @@ class Pyramid:
             raise NotStaged(absent, f"{info.path}: chunks {absent} were not staged")
         return region
 
-    def bbox_nm(self, level: int, region: dict, patch: int) -> np.ndarray:
-        """[[y0, x0], [y1, x1]] in nm of the region's first and last pixel (MuViT's convention, as bbox_of)."""
-        info = self.levels[level]
-        start = np.array([region["y"].start, region["x"].start], dtype=np.float64)
-        scale = np.array([info.scale_nm["y"], info.scale_nm["x"]])
-        shift = np.array([info.translation_nm["y"], info.translation_nm["x"]])
-        return np.stack([start * scale + shift, (start + patch - 1) * scale + shift])
 
     def raw_index_box(self, level: int, region: dict) -> dict[str, tuple[int, int]]:
         """The region as half-open boxes in raw index space: y/x scaled by the level factor, z one plane."""

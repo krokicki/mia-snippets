@@ -89,6 +89,11 @@ directory without loading snippets, `preview` draws label overlays, `describe` p
 object names, metadata) or what a binding's arrays measure on a few planes. Humans own it; agents use it and never modify it. Jobs pin the harness
 checkout's commit and `pixi.lock` digest when a round is admitted, and refuse to run if either moved.
 
+Because no agent can repair it, the harness stays small (SPEC §0). It keeps the promises made to every dataset:
+sampling, outputs, independent checks, limits and generic transport. Everything about one format or one dataset's
+files goes into a snippet. A quirk of one host or one file is handled by a snippet, a binding or a rerun, never by
+a branch in the harness.
+
 ## Branch protection
 
 Set on `main` once the repo exists (not applied yet):
