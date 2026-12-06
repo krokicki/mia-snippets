@@ -1,0 +1,59 @@
+record: zenodo-15547911-mibi-swog-s1616-melanoma
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: a7bbebb48340ab0027b97892c50b6b596f9cf7b9
+raw:
+- snippet: tiff-zip-member-krokicki-17
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/expression.tiff
+  params:
+    axes: cyx
+labels:
+- snippet: tiff-zip-member-krokicki-17
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/segments.tif
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-krokicki-17
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/tumor_mask.tif
+  params:
+    dtype: uint8
+  pairs_with: 0
+  label_key: auto_pred-tumor-semantic
+  segmentation_type: binary
+- snippet: tiff-zip-member-krokicki-17
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/endothelial_mask.tif
+  params:
+    dtype: uint8
+  pairs_with: 0
+  label_key: auto_pred-endothelial-semantic
+  segmentation_type: binary
+- snippet: tiff-zip-member-krokicki-17
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/tissue_outline.tif
+  params:
+    dtype: uint8
+  pairs_with: 0
+  label_key: auto_pred-tissue_outline-semantic
+  segmentation_type: binary
+reasons:
+- 'axes cyx on expression.tiff: tifffile reports IYX for the 33 pages; the record says one page per marker (33
+  markers in expression_measurements.tsv), so the page axis is c.'
+- One ROI bound (PT0542_ONTX2_MIBI_ROI2), the record's sample ROI; tiff-zip-member-krokicki-17 takes one URL per
+  array.
+- 'label keys: annotations.source automatic -> auto_pred; segments.tif holds cell instance ids ->
+  auto_pred-cell-instance; the three 0/255 masks are binary -> -semantic, with classes tumor, endothelial, tissue
+  outline from the record''s classes.'
+- 'dtype uint8 on tumor_mask.tif, endothelial_mask.tif and tissue_outline.tif: the three masks are stored float32
+  and hold only 0.0 and 255.0 (record value_range 0.0-255.0, encoding binary; each read whole through this
+  snippet: 0 and 255 only, fraction non-zero 0.7102 tumor, 0.0227 endothelial, 0.8692 tissue outline), and the
+  stage takes integer labels only. uint8 is the smallest dtype that holds 255. The snippet compares every page it
+  decodes with its conversion and raises on a value that is not whole, is negative, non-finite or above 255, so
+  the conversion changes no value; the record''s float32 is the stored dtype.'
+- 'No dtype on segments.tif (stored uint16, ids 0-4595, an integer type already) or on expression.tiff (the raw:
+  its float32 marker intensities stay as stored).'
+- types.csv, expression_measurements.tsv and all_segments.tsv are tables and stay unbound; no voxel size is stated
+  anywhere.

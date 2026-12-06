@@ -1,0 +1,16 @@
+name: tiff-zip-member-krokicki-17
+spec_version: 1
+summary: One TIFF from a zip member or a plain URL; deflated members are fetched whole. As tiff-zip-member-4 (`axes`, `channel`, `z_first`/`z_last`, `y_first`/`y_last`, one-IFD ImageJ stacks by byte offset), plus `dtype` - a file that holds whole, non-negative numbers in a float dtype (a 0/255 mask or an id map saved as float32) is returned as uint8, uint16 or uint32 with the file's own axes, every decoded page checked to hold the same numbers; a value that is not whole, is negative, non-finite or does not fit raises.
+formats: [tiff, ome-tiff]
+containers: [zip, http]
+params:
+  axes: {type: str, required: false, doc: "override when the TIFF's own axes are wrong: one czyx letter per axis of tifffile's series[0] after size-1 axes (other than y/x) are dropped, including a c that `channel` collapses; reason required in binding"}
+  channel: {type: int, required: false, doc: "0-based index on the file's channel axis (tifffile C or S) of the one channel to present; the array then has no c axis. Without it a channelled file keeps its c axis; reason required in binding"}
+  z_first: {type: int, required: false, doc: "0-based index of the file's z plane that becomes plane 0 of the array; planes before it are left out. Without it the array starts at the file's first plane. Give a raw and its label the same z_first and z_last; reason required in binding"}
+  z_last: {type: int, required: false, doc: "0-based index of the file's z plane that becomes the array's last plane (included); planes after it are left out. Without it the array ends at the file's last plane; reason required in binding"}
+  y_first: {type: int, required: false, doc: "0-based index of the page's row that becomes row 0 of the array; rows above it are left out (a data bar above the image). Without it the array starts at the page's first row. Give a raw and its label the same y_first and y_last; reason required in binding"}
+  y_last: {type: int, required: false, doc: "0-based index of the page's row that becomes the array's last row (included); rows below it are left out (a data bar below the image). Without it the array ends at the page's last row; reason required in binding"}
+  dtype: {type: str, required: false, doc: "'uint8', 'uint16' or 'uint32': the file holds whole, non-negative numbers in another dtype (a 0/255 mask or label ids saved as float32) and the array has this one. Every page a read decodes is compared with its conversion: a value that is not whole, is negative, NaN or infinite, or does not fit raises, naming the smallest of the three that holds the page's values, so no value is changed. Without it the array has the file's own dtype. For labels a stage needs as integers, never to round an intensity image; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-15547911-mibi-swog-s1616-melanoma]
+supersedes: tiff-zip-member-4
