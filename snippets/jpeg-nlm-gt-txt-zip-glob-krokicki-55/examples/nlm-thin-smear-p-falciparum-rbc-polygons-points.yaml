@@ -1,0 +1,135 @@
+record: nlm-thin-smear-p-falciparum-rbc-polygons-points
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: d0c1e88c3a195fdb44d3208f05878a84e94fc396
+raw:
+- snippet: jpeg-zip-glob
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/NIH-NLM-ThinBloodSmearsPf.zip
+  params:
+    glob: Polygon Set/*/Img/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/NIH-NLM-ThinBloodSmearsPf.zip
+  params:
+    glob: Point Set/*/Img/*.jpg
+labels:
+- snippet: jpeg-nlm-gt-txt-zip-glob-krokicki-55
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/NIH-NLM-ThinBloodSmearsPf.zip
+  params:
+    glob: Polygon Set/*/Img/*.jpg
+    shape: Polygon
+    label: instance
+    classes: [Uninfected, Parasitized, White_Blood_Cell]
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-nlm-gt-txt-zip-glob-krokicki-55
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/NIH-NLM-ThinBloodSmearsPf.zip
+  params:
+    glob: Polygon Set/*/Img/*.jpg
+    shape: Polygon
+    label: class
+    classes: [Uninfected, Parasitized, White_Blood_Cell]
+  pairs_with: 0
+  label_key: manual_gt-cell_class-semantic
+  segmentation_type: semantic
+- snippet: jpeg-nlm-gt-txt-zip-glob-krokicki-55
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/NIH-NLM-ThinBloodSmearsPf.zip
+  params:
+    glob: Point Set/*/Img/*.jpg
+    shape: Point
+    label: instance
+    classes: [Uninfected, Parasitized, White_Blood_Cell]
+    radius: 12
+    line1_sizes: [[5312, 29888]]
+  pairs_with: 1
+  label_key: manual_gt-cell-points
+  segmentation_type: instance
+- snippet: jpeg-nlm-gt-txt-zip-glob-krokicki-55
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThinBloodSmearsPf/NIH-NLM-ThinBloodSmearsPf.zip
+  params:
+    glob: Point Set/*/Img/*.jpg
+    shape: Point
+    label: class
+    classes: [Uninfected, Parasitized, White_Blood_Cell]
+    radius: 12
+    line1_sizes: [[5312, 29888]]
+  pairs_with: 1
+  label_key: manual_gt-cell_class-points
+  segmentation_type: semantic
+reasons:
+- >-
+  raw, the draft's: jpeg-zip-glob over the zip's members, Polygon Set/*/Img/*.jpg (165) and
+  Point Set/*/Img/*.jpg (800), globs anchored at Img/ so that the 87 Thumbs.db are left out; zcyx
+  [165, 3, 2988, 5312] and [800, 3, 2988, 5312], z a stack of independent fields (record dimensionality 2D).
+  Checked on every file while testing, not only the first: the frame headers of all 965 JPEGs give 2988 x 5312,
+  8 bit, three components; the polygon set's files carry EXIF orientation 1 (as stored) and the point set's none
+- >-
+  two raws because the polygon set and the point set carry different annotation kinds (record
+  technical.arrays), kept from the draft
+- >-
+  labels with jpeg-nlm-gt-txt-zip-glob-krokicki-55 instead of the draft's jpeg-yolo-polygons-zip-glob and
+  jpeg-zip-glob-points-csv, which were bound only to record their errors: it reads the NLM GT text files
+  (line 1 n_cells,width,height, then id,class,comment,shape,n_points,x1,y1,...) of the images its glob matches
+- >-
+  urls and glob of each label are those of the raw it pairs with: the snippet lists and sorts the image members
+  as jpeg-zip-glob does and reads <patient>/GT/<stem>.txt for <patient>/Img/<stem>.jpg (record
+  alignment_notes), so z index k of a label is the annotation of z index k of its raw. All 965 images have
+  their GT file and no GT file is without its image (the zip's listing); the snippet raises at open otherwise
+- >-
+  shape Polygon for the polygon set and Point for the point set: the fourth field of every cell line, read on
+  all 965 files while testing (34,264 Polygon lines in the 165 polygon files, 162,670 Point lines in the 800
+  point files, no file with both)
+- >-
+  classes [Uninfected, Parasitized, White_Blood_Cell]: the record's three classes in the record's order, which
+  are the only class names in the files (polygon set 33,071 / 1,142 / 51 lines, point set 155,640 / 6,810 /
+  220). All three are drawn, since the annotations mark every red and white blood cell; with label class the
+  ids are 1 uninfected RBC, 2 parasitized RBC, 3 white blood cell
+- >-
+  label instance on manual_gt-cell-instance and manual_gt-cell-points, the draft's keys and types
+  (annotations.source manual -> manual_gt; every RBC and WBC -> cell; outlines filled per cell -> instance;
+  points-table -> points): a pixel holds the cell's 1-based line number in its GT file, 74 to 327 cells per
+  image, restarting in every plane
+- >-
+  two labels added to the draft, label class as manual_gt-cell_class-semantic (polygons) and
+  manual_gt-cell_class-points (points), segmentation_type semantic: which cells are parasitized is what the
+  dataset was annotated for, and an instance id does not carry it. A reviewer may drop them; they are here so
+  that both values of the param are read on the real files
+- >-
+  placement checked on the data: coordinates are used as written, x the column and y the row of the JPEG as
+  libjpeg decodes it, on the 2988 x 5312 grid of line 1 (width 5312, height 2988) and of the frame headers.
+  All 196,934 lines lie inside the image (x 768.85..4935.45, y 0..2987.95). Overlays of
+  Polygon Set/150C49P10thinF/IMG_20150724_102843 and Point Set/269C121P82ThinF/IMG_20151002_133001 show the
+  outlines on the cell borders, the points near the cell centres and class Parasitized on the cells with
+  parasites. Mean green sample under the labels against the same labels moved 150 px, mirrored in x, in y or
+  rotated 180 degrees, and against the field of view: 156.0 against 173.0 to 174.0 and 174.6 on 12 polygon
+  planes, 151.4 against 172.3 to 173.2 and 173.9 on 27 point planes (cells are darker than the background), the
+  labels as placed being the darkest on every one of the planes, so there is no flip, transpose or offset
+- >-
+  polygons: every one of the 34,264 outlines holds pixels in its plane, and the 165 planes equal an
+  independently written scanline fill of the same files pixel for pixel. Outlines of touching cells overlap a
+  little (1.1 % of the outlined pixels lie in two outlines); the snippet gives those pixels to the smaller cell
+- >-
+  radius 12 on the point labels, replacing the draft's placeholder 5: a GT point states no size, so each is
+  drawn as a disc 25 pixels across around the pixel it lies in. That is a marker that stays well inside a red
+  blood cell (the polygon set's outlines are 101 to 200 pixels across for 99 % of the cells, median 135; about
+  110 in the point images looked at) and can be seen in a 256-pixel crop, which a single pixel cannot. The discs are not cell masks and
+  a consumer must not take them for outlines. Where two discs meet, a pixel goes to the nearer point. 2 of the
+  162,670 points lie in the same pixel as an earlier point of their image and leave no mark of their own
+- >-
+  line1_sizes [[5312, 29888]] on the point labels: three GT files give line 1 as n,5312,29888
+  (152C51AP12thinF/IMG_20150724_155557, 249C101P62ThinF/IMG_20150918_151149,
+  344C161P122ThinF/IMG_20151116_100724) where the other 962 give 5312,2988. Their JPEGs are 2988 x 5312 like
+  all the others, every one of their points lies inside that grid, and the brightness check above holds for
+  each of the three (159.3, 148.2, 130.8 under the points against 169.0 to 186.5 displaced), so the extra 8 is
+  a slip in line 1 and the coordinates are pixels of the image. The snippet refuses any other size
+- >-
+  voxel size: the snippets report None (neither the JPEGs nor the GT files state one); the record found none
+  either (smartphone photos through an eyepiece)
+- >-
+  warnings expected from smoke: label dtype uint16 (instance) and uint8 (class) against the record's
+  'unknown', which is what the record gives for an annotation table
