@@ -1,10 +1,12 @@
 """One CATMAID image stack, read from the stack's own description (`<catmaid>/<project>/stack/<stack>/info`), as
 one of three arrays on the same zyx grid:
 
-- `layer: tiles` (the default): the stack's pixels. The stack info names the tile mirrors; the tiles of a mirror
-  of tile source type 1 (`<image_base><section>/<row>_<col>_<zoom>.<ext>`, one grey JPEG per tile) are placed at
-  row * tile_height, col * tile_width of their section's plane, the plane is cut to the stack's `dimension`, and
-  the sections are stacked along z by number. Only zoom level 0 is read, and only the tiles a region overlaps.
+- `layer: tiles` (the default): the stack's pixels. The stack info names the tile mirrors, and a further url, the
+  `image_base` of one of them, says which is read (so the binding names the host the tiles come from); the tiles
+  of a mirror of tile source type 1 (`<image_base><section>/<row>_<col>_<zoom>.<ext>`, one grey JPEG per tile) are
+  placed at row * tile_height, col * tile_width of their section's plane, the plane is cut to the stack's
+  `dimension`, and the sections are stacked along z by number. Only zoom level 0 is read, and only the tiles a
+  region overlaps.
   A section for which the mirror has no folder (its directory index is read once) is a black plane, as CATMAID
   shows it; a tile missing from a section that has a folder raises.
 - `layer: skeletons`: the treenodes of the skeletons named by the further urls (the project's skeleton list
@@ -37,6 +39,7 @@ SYNAPTIC = (0, 1)        # compact-detail's relation of a connector link: 0 pres
 PARALLEL = 4             # files asked for at once, the harness's own number
 TILES_KEPT = 64          # decoded tiles kept between reads (17 MB of 512 x 512 tiles)
 DETAIL = re.compile(r"/skeletons/(\d+)/compact-detail(?:\?|$)")
+INFO = re.compile(r"/stack/\d+/info/?(?:\?|$)")
 S = TypeVar("S")
 T = TypeVar("T")
 
@@ -95,12 +98,12 @@ class _Stack:
         self.shape = (len(self.sections), self.size["y"], self.size["x"])
         self.voxel_size_nm = dict(self.resolution)
 
-    def mirror(self, wanted: str | None) -> dict:
-        """The tile mirror named by title, id or image_base; without a name, the stack's first (lowest position)."""
-        chosen = [m for m in _by_position(self.doc) if wanted is None
-                  or str(wanted) in (str(m.get("title")), str(m.get("id")), str(m.get("image_base")))]
+    def mirror(self, base: str) -> dict:
+        """The tile mirror whose image_base is the url `base` (a closing / or none is the same url)."""
+        chosen = [m for m in _by_position(self.doc) if str(m.get("image_base")).rstrip("/") == base.rstrip("/")]
         if not chosen:
-            raise ValueError(f"{self.url}: no tile mirror {wanted!r}; the stack offers: {_mirrors(self.doc)}")
+            raise ValueError(f"{base}: not the image_base of a tile mirror of {self.url}; the stack offers: "
+                             f"{_mirrors(self.doc)}")
         m = chosen[0]
         if m.get("tile_source_type") != 1 or str(m.get("file_extension")).lower() not in ("jpg", "jpeg"):
             raise ValueError(f"{self.url}: mirror {m.get('title')!r} has tile source type "
@@ -327,24 +330,31 @@ def open_array(src: Source, io: IO) -> Array:
     layer = params.get("layer", "tiles")
     if layer not in LAYERS:
         raise ValueError(f"layer {layer!r}: one of {', '.join(LAYERS)}")
-    # the urls in any order: skeleton lists and compact-detail documents are told by their paths, the stack info
-    # is the one url left
+    # the urls in any order: skeleton lists, compact-detail documents and the stack info are told by their paths,
+    # and any other url is taken as a tile mirror's image_base
     marks = [u for u in src.urls if u.endswith("/skeletons/") or DETAIL.search(u)]
-    infos = [u for u in src.urls if u not in marks]
+    infos = [u for u in src.urls if u not in marks and INFO.search(u)]
+    bases = [u for u in src.urls if u not in marks and u not in infos]
     if len(infos) != 1:
-        raise ValueError(f"{len(infos)} urls that are no skeleton url ({', '.join(infos) or 'none'}): exactly one "
-                         "is needed, the stack info <catmaid>/<project id>/stack/<stack id>/info")
+        raise ValueError(f"{len(infos)} stack info urls ({', '.join(infos) or 'none'}) among {list(src.urls)}: "
+                         "exactly one is needed, <catmaid>/<project id>/stack/<stack id>/info")
     stack = _Stack(infos[0], _json(io, infos[0]), params.get("broken_sections", "keep"))
-    unused = [k for k in (("radius", "virtual_nodes") if layer == "tiles" else ("mirror",)) if k in params]
+    unused = [k for k in ("radius", "virtual_nodes") if layer == "tiles" and k in params]
     if unused:
-        raise ValueError(f"params {unused} do not apply to layer {layer!r} (mirror: tiles; radius: skeletons and "
-                         "connectors; virtual_nodes: skeletons)")
+        raise ValueError(f"params {unused} do not apply to layer 'tiles' (radius: skeletons and connectors; "
+                         "virtual_nodes: skeletons)")
     if layer == "tiles":
         if marks:
-            raise ValueError(f"layer 'tiles' takes the stack info url alone, which names the tile mirrors "
-                             f"({_mirrors(stack.doc)}); got {len(marks)} skeleton urls as well, which go with "
-                             "layer 'skeletons' or 'connectors'")
-        return _Tiles(stack, io, stack.mirror(params.get("mirror")))
+            raise ValueError(f"layer 'tiles' takes the stack info url and a tile mirror's image_base; got "
+                             f"{len(marks)} skeleton urls as well, which go with layer 'skeletons' or 'connectors'")
+        if len(bases) != 1:
+            raise ValueError(f"layer 'tiles' needs, beside the stack info url, the image_base of the one tile "
+                             f"mirror to read, as a url of the binding (the tiles are read from its host); got "
+                             f"{bases or 'none'}. The stack offers: {_mirrors(stack.doc)}")
+        return _Tiles(stack, io, stack.mirror(bases[0]))
+    if bases:
+        raise ValueError(f"layer {layer!r} reads no tile and takes the stack info url and skeleton urls only; "
+                         f"got {bases} as well (a tile mirror's image_base goes with layer 'tiles')")
     radius, virtual = params.get("radius", 0), params.get("virtual_nodes", False)
     if isinstance(radius, bool) or not isinstance(radius, int) or radius < 0:
         raise ValueError(f"radius {radius!r}: a whole number of pixels, 0 or more")

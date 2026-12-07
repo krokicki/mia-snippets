@@ -5,6 +5,7 @@ raw:
 - snippet: catmaid-tiles-skeletons-krokicki-23
   urls:
   - https://iav-robo.catmaid.virtualflybrain.org/2/stack/1/info
+  - https://virtualflybrain.org/data/EM/IAV-Robo/
   params: {}
 labels:
 - snippet: catmaid-tiles-skeletons-krokicki-23
@@ -28,14 +29,17 @@ labels:
 reasons:
 - >-
   raw with catmaid-tiles-skeletons-krokicki-23 instead of the draft's image-tiles-glob-krokicki-9, which made
-  each tile of section 400 a z plane (2304 x 512 x 512). The one url is the stack info the record inspected; it
-  gives the grid (dimension 20992 x 13744 x 825, resolution 3.8 x 3.8 x 40 nm, translation 0) and the tile
+  each tile of section 400 a z plane (2304 x 512 x 512). The first url is the stack info the record inspected;
+  it gives the grid (dimension 20992 x 13744 x 825, resolution 3.8 x 3.8 x 40 nm, translation 0) and the tile
   mirrors, and the snippet places tile <section>/<row>_<col>_0.jpg at row * 512, col * 512 of plane <section>:
   zyx uint8 825 x 13744 x 20992, the record's raw array
 - >-
-  no mirror param: the stack's first mirror is VFB, https://virtualflybrain.org/data/EM/IAV-Robo/ (tile source
-  type 1, jpg, 512 x 512), the tree the record describes and a host the job is granted; the second,
-  neurocean.janelia.org, is not granted. No layer param on the raw: tiles is the default
+  the raw's second url, https://virtualflybrain.org/data/EM/IAV-Robo/, is the image_base of the mirror the tiles
+  are read from: the stack's first mirror, VFB (tile source type 1, jpg, 512 x 512), the tree the record
+  describes. It is in the binding so that the binding names the tiles' host: the crop job of the binding that
+  had the stack info alone was refused virtualflybrain.org. The stack's second mirror, on
+  neurocean.janelia.org, is not among the hosts the issue grants. No layer param on the raw: tiles is the
+  default
 - >-
   the mirror stores 48 x 48 zoom-0 tiles a section (2,304, the match report's count) where the stack needs
   27 x 41; the snippet cuts each plane to the stack info's 13744 x 20992, and the tiles beyond it are black.
@@ -52,7 +56,7 @@ reasons:
   the harness's content filter rejects a crop of one, and no skeleton has a node or connector there
 - >-
   labels, which the draft left out: the same snippet on the same stack info, so both are on the raw's grid by
-  construction, plus the project's skeleton list https://iav-robo.catmaid.virtualflybrain.org/2/skeletons/,
+  construction (no mirror url: a label layer reads no tile), plus the project's skeleton list https://iav-robo.catmaid.virtualflybrain.org/2/skeletons/,
   which names all 43 skeletons (19477011 to 19477053, the record's sample 19477011 among them); each is read
   from <list>/<id>/compact-detail?with_connectors=true. Voxel = coordinate / (3.8, 3.8, 40), translation 0, as
   the record states; no node falls outside the stack

@@ -5,7 +5,7 @@ Reads **one CATMAID image stack** from the stack's own description, the JSON tha
 
 | `layer` | role | what a voxel holds | urls |
 |---|---|---|---|
-| `tiles` (default) | raw | the stack's pixels, `uint8` | the stack info |
+| `tiles` (default) | raw | the stack's pixels, `uint8` | the stack info + the tile mirror's `image_base` |
 | `skeletons` | label | the skeleton id of a treenode placed there, else 0 (`uint32`) | the stack info + skeleton urls |
 | `connectors` | label | the connector id of a synapse connector placed there, else 0 (`uint32`) | the stack info + skeleton urls |
 
@@ -23,18 +23,28 @@ never takes a whole plane (288 M pixels here). Only XY stacks (`orientation` 0);
 
 In any order; they are told apart by their paths.
 
-- **The stack info**, exactly one: `https://iav-robo.catmaid.virtualflybrain.org/2/stack/1/info`.
+- **The stack info**, exactly one, told by its path `.../stack/<stack id>/info`:
+  `https://iav-robo.catmaid.virtualflybrain.org/2/stack/1/info`.
+- **The tile mirror**, for `layer: tiles` only and exactly one: the `image_base` of one of the mirrors the stack
+  info names, as the info writes it (with or without the closing `/`):
+  `https://virtualflybrain.org/data/EM/IAV-Robo/`. It says which mirror is read, and it puts the tiles' host
+  into the binding: the tiles are not on the API's host, and a binding that had the stack info alone (this
+  snippet's first version took the mirror from it) had its crop job refused `virtualflybrain.org` at the first
+  tile read. Without it, with two, or with a url that is no mirror's `image_base`, the error lists every mirror
+  the stack offers (title, id, base, type, extension, tile size). A label layer given one raises.
 - **Skeleton urls**, for the two label layers only, one or more of
   - a project's skeleton list `<catmaid>/<project id>/skeletons/` (a JSON list of ids): every skeleton in it is
     read from `<list url><id>/compact-detail?with_connectors=true`;
   - one skeleton's `<catmaid>/<project id>/skeletons/<id>/compact-detail?with_connectors=true`.
 
-The tile urls are not in the binding: the stack info names the mirrors, and the job needs the mirror's host
-(`virtualflybrain.org` here) beside the API's.
+The tile files themselves are not urls of the binding (2,304 a section): they are
+`<image_base><section>/<row>_<col>_0.<ext>`, under the mirror url. Nothing else is read from that url but its
+directory index, once.
 
 ## `layer: tiles`
 
-- **Which files.** The mirror's `image_base`, `file_extension`, `tile_width` and `tile_height` give
+- **Which files.** The mirror is the one whose `image_base` is the binding's mirror url; its `file_extension`,
+  `tile_width` and `tile_height` in the stack info give
   `<image_base><section>/<row>_<col>_0.<ext>` (CATMAID tile source type 1; another type or a non-JPEG extension
   raises with the stack's mirrors). Tile (row, col) covers rows `row * tile_height ...` and columns
   `col * tile_width ...` of its section's plane. Only zoom level 0 is read.
@@ -49,7 +59,7 @@ The tile urls are not in the binding: the stack info names the mirrors, and the 
   missing tile in the stack's placeholder colour (black here). The VFB mirror has 814 folders for the 825
   sections: 695-700 and 705-709 are absent, and its own `metadata.json` lists them as `missing_layers`. The
   harness's content filter rejects a crop of a constant plane. A tile missing from a section that *has* a folder
-  raises (the mirror's 404), so a wrong mirror is not read as a black volume.
+  raises (the mirror's 404), so a mirror that lacks tiles is not read as a black volume.
 - **Broken sections.** The stack info lists sections 99, 349, 350 and 351 under `broken_slices`, which makes
   CATMAID's viewer step over them. Their folders are complete and hold ordinary, aligned EM (see Tested on), so
   by default they are planes like any other. `broken_sections: drop` leaves them out.
@@ -78,9 +88,10 @@ confidence]` and connector links `[treenode, connector, relation, x, y, z]`, coo
 None needs `harness describe`: a missing or unfitting value raises an error that lists what the stack offers.
 
 - `layer`: `tiles` for the raw, `skeletons` / `connectors` for labels. A wrong value lists the three.
-- `mirror` (tiles): a mirror's `title`, `id` or `image_base`. Without it the stack's first mirror (lowest
-  `position`; `VFB` here). A name the stack lacks raises with every mirror's title, id, base, type, extension
-  and tile size. Choose another only when the first one's host is not granted or lacks sections.
+- The tile mirror is a url, not a param (see Urls): open the tiles layer with the stack info alone and the
+  error lists the stack's mirrors, the default (lowest `position`; `VFB` here) first. Take the first whose host
+  the job may reach; this stack's second, `neurocean.janelia.org/ssd-3-tiles/IAV-Robo/`, is on a host the job
+  was not granted.
 - `broken_sections`: `keep` (default) or `drop`. `drop` leaves the sections of `broken_slices` out of z for
   tiles and labels alike (marks in them are left out), so the array has fewer planes and plane z is no longer
   section z; give a raw and its labels the same value. Any other value raises with the sections listed. It does
@@ -102,7 +113,8 @@ None needs `harness describe`: a missing or unfitting value raises an error that
   raises.
 - The labels are sparse points: about 83 node pixels and 5 connector pixels a section, on 288 M pixels. The
   harness looks for an annotation only inside the box it drew when a plane has more than 2^28 pixels, so most
-  crops of this dataset carry empty label images (in the test run one crop of four was placed on a node).
+  crops of this dataset carry empty label images (in one test run one crop of four was placed on a node, in
+  another none of eight).
 - The API sends no ETag or Last-Modified, so a cached skeleton document is recognised by its url and size only.
 - A whole plane is 1,107 tiles; nothing in the harness asks for one.
 
@@ -131,13 +143,17 @@ None needs `harness describe`: a missing or unfitting value raises an error that
   profiles, so x is the column, y the row, with no flip. The 220 virtual nodes of those sections measure the
   same (156, 3 %). Drawn on section 388, nodes sit inside profiles and connectors at dense membrane contacts.
 - **Harness.** `smoke` ok from an empty cache, 4.3 MB (warnings only: the record gives the labels no dtype).
-  `crop --n 4` made 4 crops in 13 s; `preview` drew them; `verify` reports only `crop.json has no licence`
-  (the issue's Record block has no licence field).
-- **Synthetic files** over a stand-in `io` (9 tests, not part of this directory since a snippet PR adds nothing
+  With `MIA_HARNESS_ALLOWED_HOSTS` set to just the hosts of the example binding's urls
+  (`iav-robo.catmaid.virtualflybrain.org`, `virtualflybrain.org`), `crop --n 8` made 8 crops (1.4 MB more);
+  `preview` drew them; `verify` reports only `crop.json has no licence` (the issue's Record block has no
+  licence field). All 8 were placed as drawn, with empty label images: 80 boxes tried for a node held none
+  (see Known limits). An earlier run of 4 had one crop on a node.
+- **Synthetic files** over a stand-in `io` (tests not part of this directory since a snippet PR adds nothing
   outside it): any region against the whole array for all three layers (ints, slices, steps, reversed, empty,
-  negative), only the overlapped tiles fetched and none at open, mirror by title, id and base, a section
-  without a folder, a missing tile, non-JPEG, colour and wrong-size tiles, translation and anisotropic
-  resolution, url order, list and single-document urls, connector shared by two skeletons, ids past 2^32
+  negative), only the overlapped tiles fetched and none at open, the mirror named by its url (either mirror, any
+  url order, with and without the closing `/`; none, two, a url that is no mirror's, one given to a label
+  layer), a section without a folder, a missing tile, non-JPEG, colour and wrong-size tiles, translation and
+  anisotropic resolution, list and single-document urls, connector shared by two skeletons, ids past 2^32
   (`uint64`), `radius` (nearest mark, lowest id on a tie, cut at the plane's edge), `virtual_nodes`,
   `broken_sections`, and every error named above.
 
