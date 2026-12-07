@@ -1,0 +1,21 @@
+record: microns-minnie65-cortical-mm3-em
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+  - snippet: precomputed-http-krokicki-27
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/minnie65/em/info"]
+    params: {}
+labels:
+  - snippet: precomputed-http-krokicki-27
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/minnie65/seg/info"]
+    params: {grid: "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/minnie65/em/info"}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "precomputed-http-krokicki-27: both arrays are Neuroglancer precomputed layers (record data.formats: precomputed) whose chunks sit in neuroglancer_uint64_sharded_v1 shard files in an S3 bucket read over https; no other catalog snippet reads the format (zarr2-http answers '.zarray not found')"
+  - "urls are the record's technical.sample.urls (the em and seg layer roots) with '/info' appended: the snippet takes the layer root or its info, and info is an object that exists, so `harness fetch` and the prefetch of `harness stage`, which fetch every binding url whole, get a file with validators instead of the root's 404"
+  - "scale left at its default 0 on both: em scale 0 (key 8_8_40, raw in gzip shards, zyx 13088x180224x212992 uint8) and seg scale 0 (key 8x8x40, compressed_segmentation, 13008x131051x192424 uint64) are the 8x8x40 nm arrays the record describes (imaging.voxel_size_nm and technical.arrays shapes)"
+  - "grid on the seg label = the em layer it pairs with: seg covers a sub-box of em (voxel_offset [26385, 30308, 14850] against em's [13824, 13824, 14816], x y z, both at 8x8x40 nm; record alignment: offset), so the label is presented on em's voxel grid with em's shape, its voxel 0 at index z 34, y 16484, x 12561 and 0 outside its own extent; without it the shapes differ and pairs_with fails"
+  - "axes zyx and voxel size z 40, y 8, x 8 nm come from the info files (sizes, offsets and resolution are x, y, z there and are presented reversed), matching the record's axes zyx and voxel_size_nm"
+  - "label_key unknown-cell-instance: annotations.source is 'mixed' -> unknown; the record describes seg as 'dense automated cellular segmentation' -> cell; array encoding instance-ids -> instance; segmentation_type instance (uint64 segment ids, renumbered per crop by the harness)"
