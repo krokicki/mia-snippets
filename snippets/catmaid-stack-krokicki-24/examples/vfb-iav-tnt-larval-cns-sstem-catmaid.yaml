@@ -1,0 +1,72 @@
+record: vfb-iav-tnt-larval-cns-sstem-catmaid
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: catmaid-stack-krokicki-24
+  urls:
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/stack/2/info
+  - https://virtualflybrain.org/data/EM/IAV-TNT/
+  params: {}
+labels:
+- snippet: catmaid-stack-krokicki-24
+  urls:
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/stack/2/info
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/skeletons/
+  params:
+    marks: nodes
+  pairs_with: 0
+  label_key: manual_gt-neurite-points
+  segmentation_type: instance
+- snippet: catmaid-stack-krokicki-24
+  urls:
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/stack/2/info
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/skeletons/
+  params:
+    marks: connectors
+  pairs_with: 0
+  label_key: manual_gt-synapse-points
+  segmentation_type: binary
+reasons:
+- >-
+  raw with catmaid-stack-krokicki-24 instead of the draft's image-tiles-glob-krokicki-9, which stacks the tiles of
+  one section along z. Urls: the stack info (dimension 23736 x 15072 x 599, resolution 3.8 x 3.8 x 40 nm, tile
+  size 512, tile source type 1, broken_slices 289) and the image_base of its VFB mirror, the one of its two
+  mirrors that the record found answering. The array is zyx uint8 [599, 15072, 23736], the record's shape, with
+  the info's resolution as voxel size, which is the record's
+- >-
+  no param for the raw. Tiles are <section>/<row>_<col>_0.jpg with the row first: tiles 30_20 and 10_47 of
+  section 300 are all 0 (rows from 30 and column 47 lie outside 15072 x 23736), tile 29_20 holds an image in
+  its first 224 rows (29 * 512 + 224 = 15072) and 10_46 in its first 184 columns (46 * 512 + 184 = 23736), and
+  the image runs on across the borders between tiles as placed (mean absolute step across a vertical border 18.0
+  grey levels against 17.4 inside the tiles) but not when row and column are exchanged (44)
+- >-
+  section 289 is in the array and reads as 0: the stack info lists it under broken_slices and the mirror has no
+  folder 289 (404; its metadata.json says missing_layers [289]). It keeps its plane so that z is CATMAID's
+  section index, which the tracings count in; the harness's content filter rejects a crop drawn there. The
+  mirror also holds a folder 599, one more than the stack info's 599 sections (0 to 598); the stack as CATMAID
+  defines it, and as the record gives it, ends at 598, and no tracing lies beyond it
+- >-
+  labels, which the draft left out because no snippet read the tracings: the same snippet with marks, on the
+  stack's grid. Urls: the stack info and the project's skeleton list /4/skeletons/ (40 ids); each skeleton's
+  compact-detail?with_connectors=true is fetched at the first read (2.7 MB together). Voxel = (nm - translation)
+  / resolution with the stack info's translation, which is 0, 0, 0 (the record had not checked it)
+- >-
+  marks nodes, label_key manual_gt-neurite-points, instance: the pixel holding a treenode has its skeleton's id
+  (19474647 to 19474686, uint32; the harness renumbers them per crop), all others 0, which is 'no point here'.
+  48,046 nodes of 40 skeletons mark 48,045 pixels on 598 sections (none on 289). The frame was checked on the
+  pixels: see the README (nodes lie on the light inside of neurites as placed, and not when moved, transposed
+  or mirrored)
+- >-
+  marks connectors, label_key manual_gt-synapse-points, binary: the pixel holding a connector, CATMAID's synapse
+  point, has 1. The 4,716 links of the 40 skeletons name 3,352 connectors. Which side of the synapse a skeleton
+  is on (relation 0 presynaptic, 1 postsynaptic) is not in the label: a connector is one point shared by its
+  partners
+- >-
+  radius left at 0 for both labels: a point marks its one pixel. Nearly all treenodes state no size (radius -1) and a
+  disc would invent an extent. The labels are sparse (a 256 x 256 crop at 3.8 nm is about 1 um wide and most
+  hold no point), and the label planes are too large for the harness to search for an annotation, so most
+  crops carry empty labels; a human may prefer to drop them or to set a radius
+- >-
+  dtype: the labels are uint32 and uint8, the record gives its label 'unknown' (smoke warns). The record's
+  path_pattern '[0-9]*/*_*_0.jpg' is the tile layout this snippet reads; no glob is bound because the harness
+  glob does not cross directories and the snippet builds each tile's url from the stack info
