@@ -1,0 +1,79 @@
+record: vfb-iav-robo-larval-cns-sstem-catmaid
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: catmaid-tiles-skeletons-krokicki-23
+  urls:
+  - https://iav-robo.catmaid.virtualflybrain.org/2/stack/1/info
+  - https://virtualflybrain.org/data/EM/IAV-Robo/
+  params: {}
+labels:
+- snippet: catmaid-tiles-skeletons-krokicki-23
+  urls:
+  - https://iav-robo.catmaid.virtualflybrain.org/2/stack/1/info
+  - https://iav-robo.catmaid.virtualflybrain.org/2/skeletons/
+  params:
+    layer: skeletons
+  pairs_with: 0
+  label_key: manual_gt-neurite-instance
+  segmentation_type: instance
+- snippet: catmaid-tiles-skeletons-krokicki-23
+  urls:
+  - https://iav-robo.catmaid.virtualflybrain.org/2/stack/1/info
+  - https://iav-robo.catmaid.virtualflybrain.org/2/skeletons/
+  params:
+    layer: connectors
+  pairs_with: 0
+  label_key: manual_gt-synapse-points
+  segmentation_type: instance
+reasons:
+- >-
+  raw with catmaid-tiles-skeletons-krokicki-23 instead of the draft's image-tiles-glob-krokicki-9, which made
+  each tile of section 400 a z plane (2304 x 512 x 512). The first url is the stack info the record inspected;
+  it gives the grid (dimension 20992 x 13744 x 825, resolution 3.8 x 3.8 x 40 nm, translation 0) and the tile
+  mirrors, and the snippet places tile <section>/<row>_<col>_0.jpg at row * 512, col * 512 of plane <section>:
+  zyx uint8 825 x 13744 x 20992, the record's raw array
+- >-
+  the raw's second url, https://virtualflybrain.org/data/EM/IAV-Robo/, is the image_base of the mirror the tiles
+  are read from: the stack's first mirror, VFB (tile source type 1, jpg, 512 x 512), the tree the record
+  describes. It is in the binding so that the binding names the tiles' host: the crop job of the binding that
+  had the stack info alone was refused virtualflybrain.org. The stack's second mirror, on
+  neurocean.janelia.org, is not among the hosts the issue grants. No layer param on the raw: tiles is the
+  default
+- >-
+  the mirror stores 48 x 48 zoom-0 tiles a section (2,304, the match report's count) where the stack needs
+  27 x 41; the snippet cuts each plane to the stack info's 13744 x 20992, and the tiles beyond it are black.
+  Checked on section 400: the sample tile 400/10_20_0.jpg and a box across four tiles read back identical to
+  the decoded files
+- >-
+  broken_sections left at keep: sections 99, 349, 350 and 351, which the stack info lists as broken, have
+  complete folders with ordinary aligned EM (same outline as their neighbours at zoom 4, tile 10_20 as sharp as
+  the neighbours') and 55, 87, 99 and 103 treenodes, so they stay planes and z stays the section number, as in
+  the record's 825. A human who wants them out sets broken_sections drop on the raw and both labels
+- >-
+  not in the record: the VFB mirror has no folder for sections 695-700 and 705-709 (814 folders, not 825; its
+  metadata.json lists the 11 as missing_layers). The snippet reads them as black planes, as CATMAID shows them;
+  the harness's content filter rejects a crop of one, and no skeleton has a node or connector there
+- >-
+  labels, which the draft left out: the same snippet on the same stack info, so both are on the raw's grid by
+  construction (no mirror url: a label layer reads no tile), plus the project's skeleton list https://iav-robo.catmaid.virtualflybrain.org/2/skeletons/,
+  which names all 43 skeletons (19477011 to 19477053, the record's sample 19477011 among them); each is read
+  from <list>/<id>/compact-detail?with_connectors=true. Voxel = coordinate / (3.8, 3.8, 40), translation 0, as
+  the record states; no node falls outside the stack
+- >-
+  layer skeletons as manual_gt-neurite-instance, instance: each of the 68,631 treenodes marks its one pixel
+  with its skeleton id (uint32). The tracing is a centre line, not a filled neurite: 0 means no node here.
+  radius and virtual_nodes left at their defaults, so only positions the documents state are marked; radius
+  would draw discs of an extent the files do not give, virtual_nodes would add the 68,810 interpolated points
+  where edges pass over sections
+- >-
+  layer connectors as manual_gt-synapse-points, instance: each of the 3,920 connectors that the skeletons link
+  to (1,577 presynaptic and 4,002 postsynaptic links, no other relation) marks its one pixel with its connector
+  id, so every synapse is its own instance; semantic would fail, the ids exceed 65,535
+- >-
+  frame checked on the pixels: at the 234 nodes of sections 100 and 400 the EM is pale neurite interior (mean
+  158, 3 % of nodes on membrane-dark pixels) and darker for the same nodes shifted 40 px, mirrored or
+  transposed (138 to 146, 12 to 20 %), so x is the column and y the row with no flip
+- >-
+  voxel size 40 x 3.8 x 3.8 nm (z, y, x) from the stack info's resolution, the record's. The labels are uint32
+  where the record gives the label array no dtype (smoke warns)
