@@ -1,0 +1,53 @@
+record: ssbd-443-demem-seg-yeast-prospore-membranes
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: d0c1e88c3a195fdb44d3208f05878a84e94fc396
+raw:
+  # raw 0: train, 1706 crops (1603 are 200x200, 103 are smaller in height or in width)
+  - snippet: png-zip-canvas-instance-masks-krokicki-56
+    urls: ["https://ssbd.riken.jp/data/ssbd-000443/zip/OriginalData_MMdetDataset.zip"]
+    params: {glob: "OriginalData_MMdetDataset/images/train/*.png", canvas: [200, 200], samples: r, count: 1706}
+  # raw 1: val, 213 crops (199 are 200x200)
+  - snippet: png-zip-canvas-instance-masks-krokicki-56
+    urls: ["https://ssbd.riken.jp/data/ssbd-000443/zip/OriginalData_MMdetDataset.zip"]
+    params: {glob: "OriginalData_MMdetDataset/images/val/*.png", canvas: [200, 200], samples: r, count: 213}
+  # raw 2: test, 214 crops (201 are 200x200)
+  - snippet: png-zip-canvas-instance-masks-krokicki-56
+    urls: ["https://ssbd.riken.jp/data/ssbd-000443/zip/OriginalData_MMdetDataset.zip"]
+    params: {glob: "OriginalData_MMdetDataset/images/test/*.png", canvas: [200, 200], samples: r, count: 214}
+labels:
+  - snippet: png-zip-canvas-instance-masks-krokicki-56
+    urls: ["https://ssbd.riken.jp/data/ssbd-000443/zip/OriginalData_MMdetDataset.zip"]
+    params: {glob: "OriginalData_MMdetDataset/images/train/*.png", canvas: [200, 200], count: 1706,
+             masks: "OriginalData_MMdetDataset/masks/train/{stem}_RoiRegion_*.png"}
+    pairs_with: 0
+    label_key: manual_gt-prospore_membrane-instance
+    segmentation_type: instance
+  - snippet: png-zip-canvas-instance-masks-krokicki-56
+    urls: ["https://ssbd.riken.jp/data/ssbd-000443/zip/OriginalData_MMdetDataset.zip"]
+    params: {glob: "OriginalData_MMdetDataset/images/val/*.png", canvas: [200, 200], count: 213,
+             masks: "OriginalData_MMdetDataset/masks/val/{stem}_RoiRegion_*.png"}
+    pairs_with: 1
+    label_key: manual_gt-prospore_membrane-instance
+    segmentation_type: instance
+  - snippet: png-zip-canvas-instance-masks-krokicki-56
+    urls: ["https://ssbd.riken.jp/data/ssbd-000443/zip/OriginalData_MMdetDataset.zip"]
+    params: {glob: "OriginalData_MMdetDataset/images/test/*.png", canvas: [200, 200], count: 214,
+             masks: "OriginalData_MMdetDataset/masks/test/{stem}_RoiRegion_*.png"}
+    pairs_with: 2
+    label_key: manual_gt-prospore_membrane-instance
+    segmentation_type: instance
+reasons:
+  - "png-zip-canvas-instance-masks-krokicki-56 for raw and labels instead of the draft's jpeg-png-zip-rgb-glob and coco-json-polygons: the crops are not all 200x200 (the record says shape_varies false; of the 2,133 PNGs 130 are smaller in height or in width, 149 to 199 pixels, where a cell lay at the edge of the field), and neither draft snippet takes mixed sizes. This snippet puts each image on a z plane of one canvas and reads the label from the per-instance mask files on the same canvas"
+  - "one raw and one label per split folder (train, val, test) of the single zip in data.download_url; the label takes its raw's urls, glob, canvas and count, so plane k of both is the k-th image in member name order. Each array is a stack of independent 2D crops, not a volume (record dimensionality 2D)"
+  - "urls: the zip itself with the folder pattern in params.glob, not a `<zip>::<glob>` url: harness fetch and stage fetch every binding url, and the zip is one 27.5 MB download"
+  - "canvas [200, 200]: the height and width of every one of the 7,593 mask files, and the largest image size. A smaller image is centred on it, at row (200 - h) // 2 and column (200 - w) // 2, with 0 around it; this is where the masks say it is: with the image centred, every mask pixel of all 130 smaller images falls inside the image's extent (122 images with the image at the top left, 126 at the bottom right), 1,125 mask pixels fall on fill or blanked image pixels (5,799 and 6,675), and the offset that best correlates masks with intensity is within one pixel of the centre for 104 of the 130 (276 of 303 in a control with known offsets). The fill continues the images' own background: each crop is blanked to 0 outside its cell (75% of all image pixels are 0)"
+  - "samples r: the PNGs are RGB, but green and blue are 0 in every pixel of all 2,133 files (the record's note that the 3 samples differ is this: red holds the data, 0..255 over the set, 0..133 in the record's one sampled crop). The red sample alone is the image, zyx, matching the record's channels: 1; the authors' loader reads the files as grey"
+  - "count 1706/213/214 from the zip's listing (record layout, listing_complete: true), so a changed zip is noticed"
+  - "labels from masks/<split>/<image stem>_RoiRegion_*.png, not from the COCO files the draft bound: the COCO polygons were traced from these masks on the masks' 200x200 frame, while the COCO images[] state each image's own height and width; 10 annotations of smaller images have coordinates beyond the stated size, so polygons filled on the image's own grid and moved with the image would be off by up to 25 pixels. The masks are also the fuller source (4 masks of 2 to 5 pixels have no annotation) and need no polygon filling. The pattern ends in _RoiRegion_*.png because 8 masks are named ...-<n>-1.png"
+  - "the mask files are named .png but every one is an uncompressed 8-bit single-page TIFF of {0, 255} (the record says png; the snippet goes by the first bytes)"
+  - "overlapping PSM instances (the dataset's subject: 14.0% of labelled pixels are covered by more than one mask, in 1,869 of 2,133 images) are flattened to one id per pixel, the mask covering fewer pixels on top, so the smaller membrane is whole and the larger is cut by it. Ids are the mask's number within its image in member name order and restart in every plane. The 8 ...-1.png masks are pixel-identical to their sibling without -1 and leave no pixel"
+  - "label_key manual_gt-prospore_membrane-instance, segmentation_type instance: manually drawn ROIs, one class 'PSM (prospore membrane)' in the record's technical.arrays, one id per instance"
+  - "label dtype uint16 (instance ids) where the record says uint8 (the binary mask files): smoke warns about it, nothing is wrong"
+  - "voxel size: none; the snippet reports None (neither the PNGs nor the masks state one) and the record's voxel_size_nm is null"
+  - "not bound: the three COCO files (same instances as the masks, see above)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
