@@ -1,0 +1,54 @@
+record: zenodo-344888-hela-phase-contrast-gt
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: pgm-targz-glob-krokicki-31
+  urls:
+  - https://www.robots.ox.ac.uk/~vgg/software/cell_detection/downloads/CellDetect_v1.0.tar.gz
+  params:
+    members: CellDetect_v1.0/phasecontrast/trainPhasecontrast/im[0-9][0-9].pgm
+labels:
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://zenodo.org/records/344888/files/DS06_01_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_02_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_03_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_04_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_05_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_06_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_07_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_08_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_09_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_10_gt.tif
+  - https://zenodo.org/records/344888/files/DS06_11_gt.tif
+  params:
+    dtype: uint16
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: the 11 PGM images im01..im11 of trainPhasecontrast inside CellDetect_v1.0.tar.gz (record technical.arrays[0].path_pattern);
+  the Zenodo deposit holds labels only. pgm-targz-glob-krokicki-31 because the members are binary PGM (P5, 400x400,
+  maxval 255), which every other tar.gz snippet rejects by magic bytes; the archive''s plain URL is bound and the
+  members are named by params.members, because io reads ''::'' as a zip member'
+- 'members: the glob names trainPhasecontrast only. The archive holds 11 more PGM images of the same names under
+  testPhasecontrast, which the Zenodo labels do not cover. The 11 matches are stacked in name order, im01..im11,
+  as zyx (11, 400, 400) uint8; no count, the archive is 3.1 MB and the train folder is its last'
+- 'labels: DS06_01_gt.tif..DS06_11_gt.tif (record path_pattern DS06_[0-9][0-9]_gt.tif), the 11 urls in number order,
+  stacked along z in the same order as im01..im11: original-image-list.txt in the deposit maps DS06_NN to imNN.pgm
+  of /phasecontrast/trainPhasecontrast, and on the data the mask outlines lie on the cells of the same-numbered
+  image (planes 1, 4 and 5 overlaid)'
+- 'labels are read with image-tiles-glob-krokicki-9 and dtype uint16, not with the draft''s tiff-series-http: the
+  11 files do not store one dtype. DS06_02_gt.tif and DS06_09_gt.tif are uncompressed uint8 holding {0, 255}, the
+  other nine are LZW uint16 holding {0, 257} (all 11 read); tiff-series-http raises on a file whose dtype differs
+  from the first, at the read of planes 1 and 8, which smoke (plane 0) does not reach. dtype uint16 holds both
+  with every value unchanged, and the files are one array because each is the binary mask of one image on the
+  same 400x400 grid, where only zero or nonzero is meant'
+- 'label_key unknown-cell-semantic: annotations.source is unknown, the masks mark HeLa cells, encoding is binary
+  (values {0, 257}, and {0, 255} in two files); segmentation_type binary, so the two foreground values are one class'
+- 'the lmk_centers_NN.txt cell-centre tables are not bound: no snippet reads whitespace-separated point tables at
+  plain URLs. On lmk_centers_01.txt the pairs read as (x, y) put 104 of 108 centres inside the DS06_01 mask and
+  as (y, x) 59 of 108, so the first column is x, for the person or snippet that takes them up'
+- 'voxel size: none; a PGM header holds no pixel size and the record''s voxel_size_nm is null'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'
