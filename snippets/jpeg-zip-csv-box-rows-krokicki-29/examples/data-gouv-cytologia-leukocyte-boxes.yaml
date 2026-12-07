@@ -1,0 +1,74 @@
+record: data-gouv-cytologia-leukocyte-boxes
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: jpeg-zip-csv-box-rows-krokicki-29
+  urls:
+  - https://oos.eu-west-2.outscale.com/hdh-cytolog/cytologia_images.zip
+  params:
+    glob: dataset_cytologia/*.jpg
+    canvas: [608, 608]
+labels:
+- snippet: jpeg-zip-csv-box-rows-krokicki-29
+  urls:
+  - https://oos.eu-west-2.outscale.com/hdh-cytolog/cytologia_images.zip
+  - https://oos.eu-west-2.outscale.com/hdh-cytolog/cytologia_labels.csv
+  params:
+    glob: dataset_cytologia/*.jpg
+    canvas: [608, 608]
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-zip-csv-box-rows-krokicki-29
+  urls:
+  - https://oos.eu-west-2.outscale.com/hdh-cytolog/cytologia_images.zip
+  - https://oos.eu-west-2.outscale.com/hdh-cytolog/cytologia_labels.csv
+  params:
+    glob: dataset_cytologia/*.jpg
+    canvas: [608, 608]
+    boxes: semantic
+    classes: [B, BA, EO, Er, LAM3, LF, LGL, LH_lyAct, LLC, LM, LY, LZMG, LyB, Lysee, M, MBL, MM, MO, MoB, PM, PNN, SS, Thromb]
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  jpeg-zip-csv-box-rows-krokicki-29 for the raw and the labels, instead of the draft's jpeg-zip-canvas-glob and
+  png-csv-boxes-table: no catalog snippet reads a table with one row per box (NAME,x1,y1,x2,y2,class) for
+  images of differing size in a zip. One snippet reads the JPEGs and paints the table's rows, so the images and
+  their boxes share one member order and one placement on the canvas
+- >-
+  glob dataset_cytologia/*.jpg (the draft's): the zip's 69,168 JPEGs are all in that folder (its only other
+  members are the folder entry and __MACOSX/._dataset_cytologia), one z plane each in member-name order; raw is
+  zcyx (69168, 3, 608, 608) uint8 with R, G, B as c (record channels 3), a stack of independent 2D fields, not a
+  volume (record dimensionality 2D). The labels take the same glob, which makes plane k of a label the boxes of
+  plane k of the raw
+- >-
+  canvas [608, 608], not the draft's [812, 718]: measured while testing by decoding all 69,168 images (the
+  snippet's own error for a missing canvas reports the same). The sizes run from 293x295 to 608x608 in 92
+  distinct shapes (21,850 are 370x368, 4,195 are 608x608), so 608 is both the largest height and the largest
+  width. The draft's 812 and 718 are the table's largest y2 and x2, which are not image sizes: 1,048 of the
+  75,437 boxes reach past their image's edge (a cell cut by the frame, by up to 319 pixels), and the snippet
+  fills only the part of a box that lies on its image. An image is centred on its plane and the rest is 0
+  (about 60% of the array is fill)
+- >-
+  label 0, boxes instance: each row's box is filled with its 1-based number among its image's rows in table
+  order (1 to 11 boxes per image; 64,656 images have one). label_key manual_gt-cell-instance from the draft:
+  annotations.source manual -> manual_gt; the boxes mark single blood leukocytes -> cell; one box per cell
+  filled with its number -> instance. These are boxes, not cell outlines
+- >-
+  label 1, boxes semantic, added to the draft: the table's sixth column is the class of each cell, which is
+  what the record lists 23 classes for, so the same boxes are also bound filled with the class id. classes is
+  the record's 23 class ids in the record's order (id 1 = B ... 23 = Thromb); the table uses exactly these 23
+  values (the snippet refuses a value that is not listed). label_key manual_gt-cell-semantic and
+  segmentation_type semantic follow from the fill; whether the catalog wants this second label is a human's
+  decision
+- >-
+  box coordinates: x1, x2 are columns and y1, y2 rows of the decoded JPEG, from 0 at the top left, and a box
+  covers rows y1 to y2 - 1 and columns x1 to x2 - 1. Checked on the pixels (boxes drawn on eight images lie on
+  the stained cells, in images with up to 11 boxes) and on the numbers: x2 equals the image width in 212 rows
+  and y2 the height in 222, x1 is 0 in 374 and y1 in 395, which is what edges, not pixel indices, look like
+- >-
+  voxel size: none; the snippet reports None, the record's voxel_size_nm is null and its notes say no pixel
+  size is stated anywhere
