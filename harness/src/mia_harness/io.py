@@ -344,7 +344,7 @@ class IO:
                     raise OSError(f"{url}: Content-Range {cr!r} does not start at {start}")
             got = 0
             try:
-                for chunk in r.iter_bytes():
+                for chunk in r.iter_raw():  # the bytes as stored: a Content-Encoding the server sends unasked stays on
                     got += len(chunk)
                     self.meter.received(host, len(chunk))
                     self._charge(len(chunk))
@@ -406,7 +406,8 @@ class IO:
     def _send(self, method: str, url: str, headers: dict | None = None) -> tuple[httpx.Response, str]:
         """A streamed response and the host it was metered under; redirects are followed here so every hop's host
         is checked first."""
-        # identity on every request, HEAD included, so validators and sizes describe the bytes we get
+        # identity on every request, HEAD included, so validators and sizes describe the bytes we get; a server that
+        # stores a file coded sends it coded all the same, and `_get` hands those bytes on undecoded
         headers = {**(headers or {}), "Accept-Encoding": "identity"}
         # ponytail: every request starts at the url it was given, so a file behind a redirect costs two requests a
         # read, and a gateway that refuses some of them (one refused a request in three, while the storage it
