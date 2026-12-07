@@ -1,0 +1,193 @@
+record: aws-nasa-bps-microscopy-53bp1-nuclei-dapi-masks
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+  # raw 0: 85733 DAPI crops of at most 256 x 256 (53x58 to 256x256), uint16
+  - snippet: tiff-csv-manifest-pattern-krokicki-21
+    urls: ["https://nasa-bps-training-data.s3.amazonaws.com/Microscopy/DAPI_MASK_images/meta_DAPI_MASK.csv"]
+    params:
+      column: filename
+      pattern: "*_DAPI.tif"
+      exclude: [
+        P251_73665707362-E4_010_021_DAPI.tif,
+        P278_73668090728-A7_002_012_DAPI.tif,
+        P278_73668090728-C7_031_013_DAPI.tif,
+        P278_73668090728-F5_027_004_DAPI.tif,
+        P279_73668277350-E5_002_022_DAPI.tif,
+        P279_73668277350-E6_017_024_DAPI.tif,
+        P279_73668277350-E6_025_011_DAPI.tif,
+        P280_73668439105-E5_003_019_DAPI.tif,
+        P282_73668608120-C7_014_006_DAPI.tif,
+        P282_73668608120-E6_016_019_DAPI.tif,
+        P284_73668752578-D5_018_009_DAPI.tif,
+        P286_73668871024-E5_011_031_DAPI.tif,
+        P287_73668956345-E5_004_012_DAPI.tif,
+        P287_73668956345-F5_004_038_DAPI.tif,
+        P288_73669012104-E2_015_002_DAPI.tif,
+        P288_73669012104-E2_015_010_DAPI.tif,
+        P288_73669012104-E5_013_004_DAPI.tif,
+        P288_73669012104-E5_014_014_DAPI.tif,
+        P288_73669012104-E6_016_031_DAPI.tif,
+      ]
+      partner: ["_DAPI.tif", "_MASK.tif"]
+      canvas: [256, 256]
+      count: 85733
+  # raw 1: the 19 DAPI crops taller or wider than 256; no canvas: the snippet measures it at open ([325, 270])
+  - snippet: tiff-csv-manifest-pattern-krokicki-21
+    urls: ["https://nasa-bps-training-data.s3.amazonaws.com/Microscopy/DAPI_MASK_images/meta_DAPI_MASK.csv"]
+    params:
+      column: filename
+      pattern: [
+        P251_73665707362-E4_010_021_DAPI.tif,
+        P278_73668090728-A7_002_012_DAPI.tif,
+        P278_73668090728-C7_031_013_DAPI.tif,
+        P278_73668090728-F5_027_004_DAPI.tif,
+        P279_73668277350-E5_002_022_DAPI.tif,
+        P279_73668277350-E6_017_024_DAPI.tif,
+        P279_73668277350-E6_025_011_DAPI.tif,
+        P280_73668439105-E5_003_019_DAPI.tif,
+        P282_73668608120-C7_014_006_DAPI.tif,
+        P282_73668608120-E6_016_019_DAPI.tif,
+        P284_73668752578-D5_018_009_DAPI.tif,
+        P286_73668871024-E5_011_031_DAPI.tif,
+        P287_73668956345-E5_004_012_DAPI.tif,
+        P287_73668956345-F5_004_038_DAPI.tif,
+        P288_73669012104-E2_015_002_DAPI.tif,
+        P288_73669012104-E2_015_010_DAPI.tif,
+        P288_73669012104-E5_013_004_DAPI.tif,
+        P288_73669012104-E5_014_014_DAPI.tif,
+        P288_73669012104-E6_016_031_DAPI.tif,
+      ]
+      partner: ["_DAPI.tif", "_MASK.tif"]
+      count: 19
+  # raw 2: 77161 53BP1 projections of at most 256 x 256, uint16 (deflate), no labels
+  - snippet: tiff-csv-manifest-pattern-krokicki-21
+    urls: ["https://nasa-bps-training-data.s3.amazonaws.com/Microscopy/train/meta.csv"]
+    params:
+      column: filename
+      pattern: "*_proj.tif"
+      exclude: [
+        P251_73665707362-E4_010_021_proj.tif,
+        P278_73668090728-A7_002_012_proj.tif,
+        P278_73668090728-C7_031_013_proj.tif,
+        P279_73668277350-E5_002_022_proj.tif,
+        P279_73668277350-E6_017_024_proj.tif,
+        P279_73668277350-E6_025_011_proj.tif,
+        P280_73668439105-E5_003_019_proj.tif,
+        P282_73668608120-C7_014_006_proj.tif,
+        P282_73668608120-E6_016_019_proj.tif,
+        P284_73668752578-D5_018_009_proj.tif,
+        P286_73668871024-E5_011_031_proj.tif,
+        P287_73668956345-E5_004_012_proj.tif,
+        P287_73668956345-F5_004_038_proj.tif,
+        P288_73669012104-E2_015_010_proj.tif,
+        P288_73669012104-E5_013_004_proj.tif,
+        P288_73669012104-E5_014_014_proj.tif,
+      ]
+      canvas: [256, 256]
+      count: 77161
+  # raw 3: the 16 projections taller or wider than 256; canvas measured at open
+  - snippet: tiff-csv-manifest-pattern-krokicki-21
+    urls: ["https://nasa-bps-training-data.s3.amazonaws.com/Microscopy/train/meta.csv"]
+    params:
+      column: filename
+      pattern: [
+        P251_73665707362-E4_010_021_proj.tif,
+        P278_73668090728-A7_002_012_proj.tif,
+        P278_73668090728-C7_031_013_proj.tif,
+        P279_73668277350-E5_002_022_proj.tif,
+        P279_73668277350-E6_017_024_proj.tif,
+        P279_73668277350-E6_025_011_proj.tif,
+        P280_73668439105-E5_003_019_proj.tif,
+        P282_73668608120-C7_014_006_proj.tif,
+        P282_73668608120-E6_016_019_proj.tif,
+        P284_73668752578-D5_018_009_proj.tif,
+        P286_73668871024-E5_011_031_proj.tif,
+        P287_73668956345-E5_004_012_proj.tif,
+        P287_73668956345-F5_004_038_proj.tif,
+        P288_73669012104-E2_015_010_proj.tif,
+        P288_73669012104-E5_013_004_proj.tif,
+        P288_73669012104-E5_014_014_proj.tif,
+      ]
+      count: 16
+labels:
+  # label 0: the masks of raw 0, read through the DAPI rows' partners
+  - snippet: tiff-csv-manifest-pattern-krokicki-21
+    urls: ["https://nasa-bps-training-data.s3.amazonaws.com/Microscopy/DAPI_MASK_images/meta_DAPI_MASK.csv"]
+    params:
+      column: filename
+      pattern: "*_DAPI.tif"
+      exclude: [
+        P251_73665707362-E4_010_021_DAPI.tif,
+        P278_73668090728-A7_002_012_DAPI.tif,
+        P278_73668090728-C7_031_013_DAPI.tif,
+        P278_73668090728-F5_027_004_DAPI.tif,
+        P279_73668277350-E5_002_022_DAPI.tif,
+        P279_73668277350-E6_017_024_DAPI.tif,
+        P279_73668277350-E6_025_011_DAPI.tif,
+        P280_73668439105-E5_003_019_DAPI.tif,
+        P282_73668608120-C7_014_006_DAPI.tif,
+        P282_73668608120-E6_016_019_DAPI.tif,
+        P284_73668752578-D5_018_009_DAPI.tif,
+        P286_73668871024-E5_011_031_DAPI.tif,
+        P287_73668956345-E5_004_012_DAPI.tif,
+        P287_73668956345-F5_004_038_DAPI.tif,
+        P288_73669012104-E2_015_002_DAPI.tif,
+        P288_73669012104-E2_015_010_DAPI.tif,
+        P288_73669012104-E5_013_004_DAPI.tif,
+        P288_73669012104-E5_014_014_DAPI.tif,
+        P288_73669012104-E6_016_031_DAPI.tif,
+      ]
+      partner: ["_DAPI.tif", "_MASK.tif"]
+      canvas: [256, 256]
+      count: 85733
+      read: partner
+    pairs_with: 0
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+  # label 1: the masks of raw 1; its canvas is measured from the masks and equals raw 1's
+  - snippet: tiff-csv-manifest-pattern-krokicki-21
+    urls: ["https://nasa-bps-training-data.s3.amazonaws.com/Microscopy/DAPI_MASK_images/meta_DAPI_MASK.csv"]
+    params:
+      column: filename
+      pattern: [
+        P251_73665707362-E4_010_021_DAPI.tif,
+        P278_73668090728-A7_002_012_DAPI.tif,
+        P278_73668090728-C7_031_013_DAPI.tif,
+        P278_73668090728-F5_027_004_DAPI.tif,
+        P279_73668277350-E5_002_022_DAPI.tif,
+        P279_73668277350-E6_017_024_DAPI.tif,
+        P279_73668277350-E6_025_011_DAPI.tif,
+        P280_73668439105-E5_003_019_DAPI.tif,
+        P282_73668608120-C7_014_006_DAPI.tif,
+        P282_73668608120-E6_016_019_DAPI.tif,
+        P284_73668752578-D5_018_009_DAPI.tif,
+        P286_73668871024-E5_011_031_DAPI.tif,
+        P287_73668956345-E5_004_012_DAPI.tif,
+        P287_73668956345-F5_004_038_DAPI.tif,
+        P288_73669012104-E2_015_002_DAPI.tif,
+        P288_73669012104-E2_015_010_DAPI.tif,
+        P288_73669012104-E5_013_004_DAPI.tif,
+        P288_73669012104-E5_014_014_DAPI.tif,
+        P288_73669012104-E6_016_031_DAPI.tif,
+      ]
+      partner: ["_DAPI.tif", "_MASK.tif"]
+      count: 19
+      read: partner
+    pairs_with: 1
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-csv-manifest-pattern-krokicki-21 instead of the draft's image-tiles-glob-krokicki-9: the draft binds the record's three sample files only, because the S3 folders cannot be listed (.../Microscopy/DAPI_MASK_images/ answers 404; a bucket's list API is no directory index). The bucket ships a table of its files in each folder, so this snippet takes the file names from them; all 85,752 DAPI/MASK pairs and all 77,177 projections are bound"
+  - "urls: the manifests, Microscopy/DAPI_MASK_images/meta_DAPI_MASK.csv (8,299,864 bytes, 171,504 rows) and Microscopy/train/meta.csv (3,735,121 bytes, 77,177 rows), both with the header filename,dose_Gy,particle_type,hr_post_exposure. Each row's file is beside its manifest under the name in the cell (files left at its default '{name}'); every one of the 248,681 names is a key of the bucket's listing and no key is missing from the manifests"
+  - "column filename; pattern '*_DAPI.tif' on raw 0/1 and '*_proj.tif' on raw 2/3: meta_DAPI_MASK.csv lists the DAPI crops and their masks interleaved in no order (85,752 names end in _DAPI.tif and 85,752 in _MASK.tif, as the snippet's error for a missing pattern reports), so the rows are chosen by the name's ending"
+  - "partner ['_DAPI.tif', '_MASK.tif'] on raw 0/1 and their labels, read: partner on the labels: *_MASK.tif pairs with the *_DAPI.tif of the same stem (record alignment_notes). The label selects the DAPI rows as its raw does and reads each row's partner, so both hold the same stems in the same order (sorted by name); open fails if a DAPI row has no MASK row, and none does. Checked on the data: all 85,752 masks have their DAPI crop's height and width (every TIFF header read), and in 300 pairs read through the snippet the mask's file number is an id of the mask"
+  - "canvas [256, 256] with exclude on raw 0, raw 2 and label 0: height and width differ per file (DAPI 53x58 to 325x270, median 135x135) and no column gives them, so each plane is a canvas with the file unchanged at its top left and 0 beyond it; the 0 is not data (black in the raw, background in the label). The sizes are from the TIFF header of every file, read once for this binding (the last 4 KB of each of the 248,681 files, where DIPlib wrote the IFD): 85,733 DAPI crops and 77,161 projections fit 256 x 256, and with that canvas a 256 crop is the whole plane, never a cut nucleus. The 19 DAPI crops (and 16 projections) taller or wider than 256 are named in exclude and bound as raw 1 (raw 3), so that they do not enlarge the canvas of the others. A file that did not fit would raise when read, with its size"
+  - "no canvas on raw 1, raw 3 and label 1: for these 19, 19 and 16 files the snippet reads every header at open and takes the largest height and width itself ([325, 270]; masks the same as their DAPI crops). Their planes are larger than a crop, so the harness draws 256 windows on them, and by its rule (volumes weighted by crop positions) draws them more often than their number of files"
+  - "count on every array: 85,733 + 19 = 85,752 DAPI rows and 77,161 + 16 = 77,177 projection rows, so the two size classes hold every row once. Open fails if a manifest changes these numbers, instead of shifting z"
+  - "raw 2 and raw 3 without labels: the projections are the 53BP1 (FITC) channel of the same nuclei (record: unlabelled, no foci masks). All 77,177 have the height and width of the DAPI crop with their stem (headers), but the documentation does not say that they are co-registered, so the nucleus masks are not bound to them"
+  - "label_key unknown-nucleus-instance, segmentation_type instance (from the draft): annotations.source is not stated -> unknown; the masks hold nucleus ids. Differing from the record's note (one nucleus per mask): in 300 masks read, 209 hold background 0 and the id given by the last number of the file name, and 91 hold further ids as well (neighbouring nuclei inside the crop), so the masks are instance ids of the field, not binary"
+  - "dtype uint16 for every array, single page, grey: all 248,681 headers (DAPI and MASK uncompressed, projections deflate); the snippet checks dtype and layout of each file it reads"
+  - "voxel size: none; record voxel_size_nm is null and the TIFF headers carry no calibration (resolution 1 per inch, or none)"
+  - "the file urls are made by the snippet and are not binding urls: `harness fetch` and the stage's prefetch stage the manifests only, and the crops are staged when they are read (README, Known limits)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
