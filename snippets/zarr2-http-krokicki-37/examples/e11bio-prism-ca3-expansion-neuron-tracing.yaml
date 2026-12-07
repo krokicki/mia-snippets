@@ -1,0 +1,53 @@
+record: e11bio-prism-ca3-expansion-neuron-tracing
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: zarr2-http-krokicki-37
+  urls:
+  - https://e11bio-prism.s3.amazonaws.com/ls/models/training_data/instance/crop_0.zarr/raw/.zarray
+  params: {}
+- snippet: zarr2-http-krokicki-37
+  urls:
+  - https://e11bio-prism.s3.amazonaws.com/ls/images/full_dataset.zarr/raw/s0/.zarray
+  params: {}
+labels:
+- snippet: zarr2-http-krokicki-37
+  urls:
+  - https://e11bio-prism.s3.amazonaws.com/ls/models/training_data/instance/crop_0.zarr/labels/.zarray
+  params:
+    grid: https://e11bio-prism.s3.amazonaws.com/ls/models/training_data/instance/crop_0.zarr/raw/.zarray
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: zarr2-http-krokicki-37
+  urls:
+  - https://e11bio-prism.s3.amazonaws.com/ls/images/full_dataset.zarr/local_segmentation/s0/.zarray
+  params:
+    grid: https://e11bio-prism.s3.amazonaws.com/ls/images/full_dataset.zarr/raw/s0/.zarray
+  pairs_with: 1
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+reasons:
+- 'zarr2-http-krokicki-37: the arrays are plain Zarr v2 arrays (no NGFF multiscales in .zattrs, so ome-zarr2-http
+  does not apply) in an S3 bucket read over https with no directory index below models/training_data/ (harness
+  list gives 404); the snippet derives chunk keys from .zarray and needs no listing. zarr2-http reads the arrays
+  but cannot pair them: it refuses a grid of another rank, and without grid the labels do not have their raw''s
+  zyx shape.'
+- URLs in the .zarray form, which is an object with validators (the array directory itself answers 404).
+- 'grid = the paired raw on both labels: each label is an offset crop of its raw, and the snippet compares .zattrs
+  offset and resolution over z, y, x only (the raws are czyx with three numbers, their c axis has none). crop_0
+  labels (200x500x500, offset [263600,1166256,2355528]) against crop_0 raw (18x300x650x650, offset
+  [243600,1153656,2342928]) at resolution [400,168,168] is voxel (50,75,75), presented as zyx 300x650x650;
+  local_segmentation/s0 (1358x10802x21262, offset [4800,4536,4536]) against raw/s0 (18x1382x10856x21316, offset
+  [0,0,0]) is voxel (12,27,27), presented as zyx 1382x10856x21316. Outside the label''s own extent the label reads
+  fill_value 0: the raw''s margin there is not annotated.'
+- Axes left at the default by rank (czyx raw, zyx labels), which is what the record states and what the crop
+  arrays' axis_names [c0^,d0,d1,d2] / [d0,d1,d2] say; grid_axes is left at the same default.
+- 'Voxel size is the files'' own .zattrs resolution, z 400, y 168, x 168 nm, which is the expanded gel; the
+  record''s 80 x 35 x 35 nm is the README''s effective size after ~5x expansion.'
+- 'label_key unknown-cell-instance: annotations.source is mixed -> unknown; the record calls the labelled objects
+  cells (neurons); encoding instance-ids. The full-volume local_segmentation is called automatic by the record ->
+  auto_pred.'
+- 'Only instance/crop_0 of the 14 instance crops is bound; crop_1..crop_13 follow the same pattern. The semantic
+  crops are left out: the record gives no classes for their ids. skeletons/*.nml (graph) and the synapse crops
+  have no array description that a snippet could bind.'
