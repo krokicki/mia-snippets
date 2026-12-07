@@ -1,0 +1,35 @@
+record: lmb-freiburg-tem-immune-cell-segmentation
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+  - snippet: tiff-tarbz2-glob-krokicki-22
+    urls:
+      - "https://lmb.informatik.uni-freiburg.de/resources/datasets/bio/data/BMMCdata.tar.bz2"
+    params:
+      members: "data/BMMC_*.tif"
+      key: "([^/]+)\\.tif$"
+labels:
+  - snippet: tiff-tarbz2-glob-krokicki-22
+    urls:
+      - "https://lmb.informatik.uni-freiburg.de/resources/datasets/bio/data/BMMCmasks.tar.bz2"
+    params:
+      members: "masks/BMMC_*.tif_segmentation.tifnomalized.tif"
+      key: "([^/]+)\\.tif_segmentation\\.tifnomalized\\.tif$"
+      pair_urls:
+        - "https://lmb.informatik.uni-freiburg.de/resources/datasets/bio/data/BMMCdata.tar.bz2"
+      pair_members: "data/BMMC_*.tif"
+      pair_key: "([^/]+)\\.tif$"
+    pairs_with: 0
+    label_key: proofread-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-tarbz2-glob-krokicki-22 for raw and label: every file of the record is a TIFF inside a bzip2-compressed tar, and the catalog's tar readers inflate gzip only (the draft's image-targz-member fails with 'ReadError: not a gzip file'). This snippet stages the tar.bz2, lists it and reads the single-page TIFF members a glob chooses, one per z plane. z is a stack of independent 2D images (record dimensionality 2D), not a volume"
+  - "urls are the archives' plain urls, BMMCdata.tar.bz2 (34,393,518 bytes) and BMMCmasks.tar.bz2 (228,573 bytes): the record's technical.sample, the BMMC cell type. The other five cell types bind the same way, one raw and one label per pair of archives, and are left out of this example; README.md lists their member names"
+  - "members data/BMMC_*.tif on the raw: all 43 regular members of BMMCdata.tar.bz2 (data/BMMC_<n>.tif, n from 1 to 54 with gaps), each a 1024x1024 uint8 single-page TIFF, read as zyx (43, 1024, 1024). members masks/BMMC_*.tif_segmentation.tifnomalized.tif on the label: all 43 regular members of BMMCmasks.tar.bz2, read as zyx (43, 1024, 1024) uint8"
+  - "key ([^/]+)\\.tif$ on the raw and ([^/]+)\\.tif_segmentation\\.tifnomalized\\.tif$ on the label: record alignment_notes pair data/<name>.tif with masks/<name>.tif_segmentation.tifnomalized.tif, so both keys are <name> (BMMC_1 ... BMMC_54) and both arrays are ordered by it, digit runs as numbers: z 0 is BMMC_1, z 1 BMMC_2, z 2 BMMC_4, ..., z 42 BMMC_54. The archives store their members in other orders (the raw from BMMC_54 down, the masks from BMMC_7), so archive order would not pair"
+  - "pair_urls, pair_members and pair_key on the label are the raw's url, members and key: open_array takes the raw's 43 keys from BMMCdata.tar.bz2 and raises unless they equal the label's 43 keys plane for plane, so the pairing is checked at every open and not only argued here. It holds: the 43 keys are equal and in equal order"
+  - "no palette param: the raw TIFFs are palette TIFFs (photometric 3, Gatan Digital Micrograph export) whose colour map is the linear grey ramp entry i = (255 i, 255 i, 255 i) in all 43 members, so the stored index is the grey value and the snippet returns it as uint8 yx, not RGB (all 43 planes compared with tifffile.imread of the member: equal; values 0..255). The masks are greyscale PackBits TIFFs (photometric 1), read as stored: over the 43 masks the values are 85, 170 and 255 only"
+  - "label_key proofread-cell-semantic (from the draft): annotations.source proofread -> proofread; encoding semantic-ids -> semantic. The class slug cell stays provisional: one mask holds three classes (the paper names background, cytoplasm and nucleus) as the values 85, 170 and 255, and the record does not say which value is which. No value is 0, so the harness, which takes nonzero as annotated, counts every pixel of every crop as labelled; the snippet returns the values as stored and renumbers nothing"
+  - "segmentation_type semantic: the three values are classes, not objects"
+  - "no voxel size from the files: the TIFFs state 72 dpi and Digital Micrograph scale tags of 1.0 (uncalibrated), which the snippet does not report; the record's voxel_size_nm is null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

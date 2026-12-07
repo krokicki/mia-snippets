@@ -1,0 +1,15 @@
+name: tiff-tarbz2-glob-krokicki-22
+spec_version: 1
+summary: One single-page TIFF per member from the members of tar.bz2 archives chosen by glob, stacked along z in the order of a key taken from each member's name (a regular expression), so a raw and a label array pair by that key; a page with samples has a c axis (zcyx), and a palette page whose colour map is a linear grey ramp is its stored indices (its grey values). Each archive is staged whole, its bzip2 blocks are indexed at open, and a read inflates only the blocks holding the TIFF strips of the rows asked for.
+formats: [tiff]
+containers: [http, s3]
+params:
+  members: {type: str, required: false, doc: "glob over the tar member names (fnmatch syntax, case-sensitive; `*` also crosses `/`), e.g. data/BMMC_*.tif; applied to every url's archive. Default: every regular member whose name ends in .tif or .tiff, macOS `._` files left out. When nothing matches, the error lists the archive's members by folder"}
+  key: {type: str, required: false, doc: "regular expression (Python re) searched in each chosen member's name; the member's key is what its one group matches (the whole match without a group), e.g. ([^/]+)\\.tif$ for data/BMMC_7.tif and ([^/]+)\\.tif_segmentation\\.tifnor?malized\\.tif$ for its mask, both giving BMMC_7. The members of one url are ordered by key, digit runs as numbers (BMMC_2 before BMMC_10), the urls concatenated in binding order; a chosen member the expression does not match, or a key two members share, raises. Default: the member's whole name is its key; reason required in binding"}
+  pair_urls: {type: list, required: false, doc: "the archive urls of the array this one pairs with (a label's raw), in that array's order. open_array then takes that array's keys from those archives (members chosen by `pair_members`, keys by `pair_key`, with the same defaults and order as `members` and `key`; no TIFF is opened) and raises unless they equal this array's keys plane for plane, listing the keys found on one side only. Costs one pass over those archives, which the paired array staged already; reason required in binding"}
+  pair_members: {type: str, required: false, doc: "glob choosing the members of `pair_urls`, as `members` does; give the paired array's `members`"}
+  pair_key: {type: str, required: false, doc: "regular expression giving the keys of the members of `pair_urls`, as `key` does; give the paired array's `key`"}
+  palette: {type: str, required: false, doc: "'index': a palette (indexed-colour) TIFF whose colour map is not a linear grey ramp is returned as its stored palette indices (the ids of an indexed mask), never as the map's colours. Without it such a member raises, the error quoting the map's first entries. A palette TIFF with a linear grey ramp is read as its indices either way; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [lmb-freiburg-tem-immune-cell-segmentation]
+supersedes: null
