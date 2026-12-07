@@ -1,0 +1,25 @@
+record: czcdp-10316-t2ss-manual-picks-cryoet
+record_commit: 283ddaa076afe60368c3e278661f61045fb017f2
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10077/dga2016-01-12-1/Reconstructions/VoxelSpacing16.800/Tomograms/100/dga2016-01-12-1.mrc
+    params: {}
+labels:
+  - snippet: ndjson-points-mrc-volume-krokicki-35
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10077/dga2016-01-12-1/Reconstructions/VoxelSpacing16.800/Annotations/102/type_ii_protein_secretion_system_complex-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10077/dga2016-01-12-1/Reconstructions/VoxelSpacing16.800/Tomograms/100/dga2016-01-12-1.mrc
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-type_ii_protein_secretion_system_complex-points
+    segmentation_type: instance
+reasons:
+  - "raw: MRC tomogram of the record's sample run (technical.sample.urls), read with mrc-http-3, default params: zyx 300x928x928 float32, voxel 1.68 nm from the header. Unchanged from the draft"
+  - "label with ndjson-points-mrc-volume-krokicki-35: the oriented-points ndjson of the same run and voxel spacing, then the tomogram of raw 0. The snippet reads the tomogram's 1024-byte header for the grid, so the label is zyx 300x928x928 like the raw, and checks that every point lies on it. The file has 6 points (6 lines, 1,918 B; the record's description says 5 picks)"
+  - "no params: each point marks its one voxel (plane = nearest section to location.z, row = floor(location.y) from the first stored MRC row, column = floor(location.x)), which is all the file states as a position; it gives an orientation but no size. The frame was checked on this run: read this way all 6 points lie on the cell envelope of the two cells in the tomogram, and with y, x or z mirrored or x and y swapped they do not (figures in the snippet's README). A human who wants a visible mark can set radius (a ball in voxels); it is a mark size, not the complex's extent"
+  - "label_key manual_gt-type_ii_protein_secretion_system_complex-points: the portal lists the annotations as manual (IMOD) ground truth, class 'type II protein secretion system complex' (GO:0015627, technical.arrays classes), encoding points-table"
+  - "segmentation_type instance: each point is one complex and holds its own id, its 1-based line number in the ndjson (ids restart in every file); the binding schema has no points type. Background 0 means 'no picked complex centre here': all but one voxel of each complex is background, and 6 voxels of the volume are labelled, on 5 of its 300 planes"
+  - "only run dga2016-01-12-1 is bound: the record names file URLs for this run only and the host serves no directory index (harness list: 404 on .../10077/ and on .../Annotations/102/), so the other 5 runs of the deposition cannot be bound from this record"
+  - "the label dtype warning is expected: the record gives the ndjson's dtype as 'unknown'; the painted ids are uint16"
