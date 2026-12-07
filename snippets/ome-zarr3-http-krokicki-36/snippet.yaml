@@ -1,0 +1,13 @@
+name: ome-zarr3-http-krokicki-36
+spec_version: 1
+summary: One resolution level of an OME-Zarr 0.5 image (NGFF multiscales on Zarr v3, zarr.json) at a plain HTTP(S) URL, given as the image group or its zarr.json; axes from t c z y x and voxel size from attributes.ome.multiscales; chunks stored one object each or in shards (sharding_indexed), of which only the index and the inner chunks under the region are read by range; bytes, transpose, blosc, zstd, gzip and crc32c codecs; chunk keys derived from the metadata, so no directory listing is needed (S3 over https). Optionally one level, one timepoint (t), one channel (c) or one z plane (z).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  level: {type: int, required: false, doc: "0-based index into the image's multiscales datasets of the level to read; 0, the default, is the first listed, which is full resolution. An index the image does not have raises an error that lists every level's path and scale; reason required in binding"}
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the image has more than one timepoint (one binding entry per timepoint), not allowed when it has no t axis; a t axis of length 1 is dropped without it. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis. For a label's single channel, or for the one channel of a raw that a label was made from. An index the image does not have raises an error that lists the channels by index with the names the image gives them (omero.channels[].label). Without it the c axis stays and crops are drawn across channels; reason required in binding"}
+  z: {type: int, required: false, doc: "0-based z plane to read; the array then has no z axis. For a label's single plane, or for the one raw plane a 2D label is shown on. Without it the z axis stays; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [spora-spatial-proteomics-atlas]
+supersedes: null

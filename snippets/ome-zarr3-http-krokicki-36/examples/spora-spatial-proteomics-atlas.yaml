@@ -1,0 +1,42 @@
+record: spora-spatial-proteomics-atlas
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: ome-zarr3-http-krokicki-36
+  urls:
+  - https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/allam2022spatially/imc/1_0mpp/images/allam2022spatially_ohiimrai_0000.ome.zarr/zarr.json
+  params: {}
+labels:
+- snippet: image-npy-zip-member
+  urls:
+  - https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/allam2022spatially/segmentations/1_0mpp/cell_masks/instances_virtues/allam2022spatially_ohiimrai_0000.npz::mask.npy
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: image-npy-zip-member
+  urls:
+  - https://livingobjects.ebi.ac.uk/bioimaging-01-pub/spora-submissions/allam2022spatially/segmentations/1_0mpp/tissue_masks/allam2022spatially_ohiimrai_0000.npz::mask.npy
+  params: {}
+  pairs_with: 0
+  label_key: unknown-tissue-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: the record''s sampled IMC store (technical.sample.urls[0]), an OME-Zarr 0.5 image on Zarr v3 (group zarr.json
+  with attributes.ome.multiscales; level 0 a float64 array of 19x630x800 in one sharding_indexed shard of 19x1024x1024
+  with blosc inner chunks of 19x256x256), which ome-zarr3-http-krokicki-36 reads; the Zarr v2 readers stop at the
+  missing .zarray'
+- 'raw url: the store url with /zarr.json appended. The snippet takes the image group either way, but the group''s
+  zarr.json is an object (it has validators, which crop.json then records, and harness fetch can stage it), while the
+  store url itself answers 404 on this S3 endpoint'
+- 'no params on the raw: the image has one level (path 0, scale 1.0 micrometer on y and x, the record''s 1000 nm), so
+  level stays at its default; c is not set, so the array is cyx 19x630x800 as the record describes it, and a crop is
+  one marker''s plane. Both masks describe the tissue and not one marker, so they pair with every channel'
+- 'labels: the record says each .npz was written by np.savez_compressed with the key mask, which is a zip whose one
+  member is mask.npy, so each is bound as <npz>::mask.npy with image-npy-zip-member; both are yx 630x800, the raw''s
+  y and x, and pair with it by tissue_id (same file stem, same 1_0mpp resolution)'
+- 'label_key: provenance unknown because annotations.source is mixed; class cell from the path
+  cell_masks/instances_virtues with encoding instance-ids; class tissue from the path tissue_masks with encoding
+  binary, folded to semantic in the key'
+- 'one file per entry: the S3 endpoint serves no directory index, so no glob url can be used; other tissues bind the
+  same way, one raw entry with its masks per tissue_id'
