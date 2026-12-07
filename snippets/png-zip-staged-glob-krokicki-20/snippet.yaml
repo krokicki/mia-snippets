@@ -1,0 +1,11 @@
+name: png-zip-staged-glob-krokicki-20
+spec_version: 1
+summary: Greyscale PNG members (1, 2, 4, 8 or 16-bit) of a zip that is staged whole with io.fetch(<zip url>) and read locally, for a server that ignores Range and answers 200 with the whole body (where io.open, io.list, io.expand and io.fetch of a zip member all raise NeedsFetch). The members params.glob matches are stacked along z in name order (zyx), all of one height and width - params.size picks the files of one size where they differ. A 1/2/4-bit PNG gives its stored values (a 1-bit mask as 0/1).
+formats: [png]
+containers: [zip]
+params:
+  glob: {type: str, required: true, doc: "fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'specimen_*/specimen_*_tile_*/*_channel_DAPI_type_original_mode_gs.png'; every match is one z plane, sorted by name as strings. A pattern that matches nothing raises an error listing the zip's file names (numbers as #, with counts), which is how the pattern is chosen"}
+  size: {type: list, required: false, doc: "[height, width] in pixels: keep only the files the glob matches that have this size, e.g. [1000, 1000], for a set whose files differ in size (the last row and column of a tiled scan). Without it, files of differing size raise an error listing each size as this param takes it, with its number of files and its first and last name; a size no file has raises the same list. Give a raw and the labels paired with it the same size; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [lha-dlbcl-macrophage-ihc-fluorescence-masks]
+supersedes: null
