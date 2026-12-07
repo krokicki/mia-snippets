@@ -1,0 +1,10 @@
+name: ndjson-points-mrc-volume-krokicki-35
+spec_version: 1
+summary: "A label only. The points of one CryoET Data Portal points file (*_orientedpoint.ndjson or *_point.ndjson: one JSON object per line, {\"type\": \"orientedPoint\", \"location\": {x, y, z}, ...}, in voxels of a tomogram) marked on the grid of that tomogram's MRC volume, as a zyx instance label (uint16) of the tomogram's shape: 0 background and each point's 1-based number in the file at its voxel (plane = nearest section to location.z, row = floor(location.y) from the first stored MRC row, column = floor(location.x)), or in a ball of `radius` voxels around it. Two urls, the points file and the MRC tomogram, in either order; of the MRC only the 1024-byte header is read (grid and voxel size). The rotation matrices are not read."
+formats: [json, mrc]
+containers: [http, s3]
+params:
+  radius: {type: int, required: false, doc: "voxels, >= 0; default 0: a point marks exactly its voxel. With radius r every voxel within r voxels of a point's voxel is marked too (a ball 2r + 1 voxels across, cut at the volume's faces), a voxel in reach of several points taking the nearest (the lower id of two equally near). The file states a position and an orientation but no size, so a ball is the binding's choice of mark, not the extent of what was annotated; in voxels, so it is round only where the voxels are cubic. Reason required in binding"}
+requires: [numpy]
+tested_on: [czcdp-10316-t2ss-manual-picks-cryoet]
+supersedes: null
