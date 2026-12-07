@@ -1,0 +1,11 @@
+name: precomputed-http-krokicki-27
+spec_version: 1
+summary: One scale of a Neuroglancer precomputed image or segmentation layer at a plain HTTP(S) URL (the layer root or its info), presented zyx; chunks read from neuroglancer_uint64_sharded_v1 shard files by range or as one object each, encodings raw, jpeg and compressed_segmentation; voxel size from the scale's resolution; optionally placed on another layer's grid by voxel_offset.
+formats: [precomputed]
+containers: [http, s3]
+params:
+  scale: {type: int, required: false, doc: "which entry of info's `scales` to open, by index: 0 (the default) is the first, normally the finest. A value that names no scale raises an error listing every scale's index, key, resolution, size and encoding; reason required in binding"}
+  grid: {type: str, required: false, doc: "url of another precomputed layer (its root or its info), normally the raw this label pairs with. The array is then presented on that layer's voxel grid: its shape is the size of the grid layer's scale of the same resolution, its voxel 0 sits at index (voxel_offset - grid voxel_offset), and every voxel outside its own extent reads as 0. For a segmentation that covers a sub-box of its image; a grid layer with no scale of this resolution raises an error listing its scales; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [microns-minnie65-cortical-mm3-em]
+supersedes: null
