@@ -1,0 +1,10 @@
+name: jpeg-tiles-canvas-glob-krokicki-58
+spec_version: 1
+summary: JPEG images of differing height and width, one file each, from an HTTP directory or zip members chosen by glob (or plain URLs; several globs, e.g. one per class folder, are concatenated), one image per z plane on a canvas the binding gives - each image's pixels unchanged in the centre of its plane, 0 around them, an image larger than the canvas raises. Without `canvas`, or with one an image does not fit, the error names the largest height and width, measured from every file's JPEG frame header. A colour JPEG's samples (RGB) are the c axis.
+formats: [jpeg]
+containers: [http, zip]
+params:
+  canvas: {type: list, required: false, doc: "[height, width] of every plane, at least the largest height and the largest width among the array's images. The snippet cannot open without it; it is declared optional so that the snippet itself answers a binding that leaves it out: the open then reads the frame header of every file of the array (one read per file, nothing decoded) and raises an error that ends 'canvas: [H, W]', the smallest canvas that holds them all. Copy that. An image sits unchanged in the centre of its plane, at row (height - h) // 2 and column (width - w) // 2, and the rest of the plane is 0. An image larger than the canvas raises at read, naming the file and, measured the same way, the canvas to give; nothing is cropped; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [ncei-0127422-planktonset-1-0-isiis-121-classes]
+supersedes: null
