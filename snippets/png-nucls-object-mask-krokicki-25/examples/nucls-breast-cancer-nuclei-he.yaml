@@ -1,0 +1,71 @@
+record: nucls-breast-cancer-nuclei-he
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: png-image
+  urls:
+  - https://drive.usercontent.google.com/download?id=1avtCBunnZhiU8s71_7BorUXPM6-hCxVo&export=download
+  params: {}
+labels:
+- snippet: png-nucls-object-mask-krokicki-25
+  urls:
+  - https://drive.usercontent.google.com/download?id=1mMvWjjgpdc34vCUd6WiLWvCzdw5uHy51&export=download
+  - https://drive.usercontent.google.com/download?id=1avtCBunnZhiU8s71_7BorUXPM6-hCxVo&export=download
+  params:
+    label: instance
+  pairs_with: 0
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+- snippet: png-nucls-object-mask-krokicki-25
+  urls:
+  - https://drive.usercontent.google.com/download?id=1mMvWjjgpdc34vCUd6WiLWvCzdw5uHy51&export=download
+  - https://drive.usercontent.google.com/download?id=1avtCBunnZhiU8s71_7BorUXPM6-hCxVo&export=download
+  params:
+    label: class
+  pairs_with: 0
+  label_key: unknown-nucleus_class-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  raw, the draft's: png-image without params on the record's sample RGB field (technical.sample.urls[0]), an
+  8-bit RGB PNG of 368 rows x 378 columns, read as cyx; it matches the record's yxc 368x378x3 uint8
+- >-
+  label with png-nucls-object-mask-krokicki-25 instead of the draft's png-image, which returns the mask's three
+  samples as a c axis. In a NuCLS mask sample 0 is the class code and sample 1 x sample 2 the object id (the
+  record; the dataset's data-format page), so the snippet decodes them into one yx plane
+- >-
+  label: instance on the first label: each nucleus pixel holds sample 1 x sample 2 (uint16). On this field 32
+  ids, 3..34, each one connected component, 48.3 % of the pixels. The field of view (class code 253, id 1 x 2,
+  the rectangle the annotators were asked to fill, 44,861 px) is not a nucleus and is 0
+- >-
+  second url of each label, the RGB field: the mask has 367 rows against the image's 368 (378 columns both), and
+  the snippet takes the image's size from its header and places the mask at the top-left corner, so the image's
+  last row (367) is 0. The missing row is the last, not the first: the file name gives the field 300 x 292 slide
+  pixels, the 378 columns are 300 x 1.26, so the rows are 292 x 1.26 = 367.92, rounded up in the image and down
+  in the mask, both starting at the field's top; and the field's coordinate CSV (technical.sample.urls[2], in
+  the image's pixels per the data-format page) has all 32 objects at the mask's own rows: ymin = the object's
+  first mask row and ymax - 1 = its last for 29, as xmin and xmax - 1 for the columns, the other 3 covered at
+  one edge by an object painted over them. The image's content does not decide one row either way (snippet
+  README)
+- >-
+  a second label, label: class, added to the draft, which had none because the record gives no class codes
+  (classes: null): each nucleus pixel holds its sample-0 class code (uint8), the fov 0. The codes are in
+  nucleus_GTcodes.csv, the table the data-format page links: 1 tumor, 2 fibroblast, 3 lymphocyte, 4 plasma_cell,
+  5 macrophage, 6 mitotic_figure, 7 vascular_endothelium, 8 myoepithelium, 9 apoptotic_body, 10 neutrophil,
+  11 ductal_epithelium, 12 eosinophil, 99 unlabeled, 253 fov. This field holds code 1 only (67,203 px, all 32
+  CSV rows are tumor). A reviewer may drop it; it is here so that both values of the param are read on the
+  real file
+- >-
+  label_key unknown-nucleus-instance, the draft's: annotations.source mixed -> unknown; the masks mark nuclei;
+  object ids -> instance. unknown-nucleus_class-semantic for the class codes: same source and structure, the
+  value is the nucleus's class -> nucleus_class, class ids -> semantic
+- >-
+  what the instance label is: the masks do not tell bounding boxes from outlines (data-format page). In this
+  field 15 of the 32 objects are rectangles in the CSV and 17 outlines, so 15 ids fill the box around a nucleus,
+  not the nucleus. Whether such a label may be published as instance is the reviewer's call
+- >-
+  no voxel size: the PNGs state none; the record's 200 nm is from the dataset's page. The instance label is
+  uint16 where the record's mask is uint8 (its three samples); smoke warns of that
+- >-
+  only the record's sample field is bound, as drafted: the QC and noQC folders are on Google Drive, whose
+  listing is not a host the job reaches, and the record names no other file ids

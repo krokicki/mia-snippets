@@ -1,0 +1,10 @@
+name: png-nucls-object-mask-krokicki-25
+spec_version: 1
+summary: "A label only. One NuCLS mask PNG (8-bit RGB whose samples are codes: sample 0 the nucleus class code, sample 1 x sample 2 the object id; a plain URL or a zip member) decoded into one yx plane of nucleus instance ids (uint16) or of class codes (uint8). The field of view (class code 253, the region the annotators were asked to fill, not a nucleus) becomes 0. With the mask's RGB image as a second url, of which only the PNG header is read, the array has the image's size: a mask that lacks its image's last row and/or last column is placed at the top-left corner and that row or column is 0."
+formats: [png]
+containers: [http, zip]
+params:
+  label: {type: str, required: false, doc: "Must be set, 'instance' or 'class'; it is not marked required so that a binding without it gets the snippet's error, which names the two choices, and not the loader's. 'instance': each pixel of a nucleus holds its object id, sample 1 x sample 2 (uint16; binding segmentation_type instance). 'class': each pixel of a nucleus holds its class code, sample 0 (uint8; 1 tumor, 2 fibroblast, 3 lymphocyte, 4 plasma_cell, 5 macrophage, 6 mitotic_figure, 7 vascular_endothelium, 8 myoepithelium, 9 apoptotic_body, 10 neutrophil, 11 ductal_epithelium, 12 eosinophil, 99 unlabeled; binding segmentation_type semantic). In both the field of view (code 253) and pixels without an object are 0. Chosen by what the binding's label is to be, not by the file: every mask holds both. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [nucls-breast-cancer-nuclei-he]
+supersedes: null
