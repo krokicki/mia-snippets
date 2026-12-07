@@ -1,0 +1,13 @@
+name: jpeg-voc-zip-canvas-krokicki-28
+spec_version: 1
+summary: JPEG images of differing height and width, each with a Pascal VOC XML of its name (with <size>, class in <object><name>, <bndbox>), members of one zip (a plain URL) - one image per z plane, or its boxes rasterised on the same plane (`boxes` instance or semantic, `classes`). Every plane is a canvas the snippet measures itself, the largest <size> height and width among the array's XMLs, read at open - a file's pixels unchanged at the top left of its plane, 0 beyond them. A colour JPEG's samples (RGB) are the c axis. A box reaching past its image is cut to it.
+formats: [jpeg, other]
+containers: [zip, http]
+params:
+  images: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error can list the zip's folders): fnmatch pattern over the zip's member names for the JPEGs (`*` also crosses `/`), e.g. '24_chromosomes_object/JEPG/*.jpg'. One folder: two matches of one file name raise. Give the images and their boxes the same `images` and `annotations`; reason required in binding"}
+  annotations: {type: str, required: false, doc: "needed by every array, as `images`: fnmatch pattern for the Pascal VOC XMLs, e.g. '24_chromosomes_object/annotations/*.xml'. It must match the same file names (without folder and extension) as `images`, or open raises and names the files without a partner. The sorted names are the z planes, and the XMLs' <size> give the canvas; reason required in binding"}
+  boxes: {type: str, required: false, doc: "makes the array the boxes instead of the images: 'instance' fills each <object> box with its 1-based object number in its file, 'semantic' with the 1-based position of its <name> in `classes`. 0 is background and the plane beyond the image; where boxes overlap the smaller one is on top. Leave it out for the images; reason required in binding"}
+  classes: {type: list, required: false, doc: "with `boxes`, and required then: every object <name> the XMLs use, in class id order (semantic id = position, from 1). Open reads every XML, and a missing list or a name that is not listed raises with all the names the XMLs use and their object counts; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [cil-54816-metaphase-chromosome-gbanded]
+supersedes: null
