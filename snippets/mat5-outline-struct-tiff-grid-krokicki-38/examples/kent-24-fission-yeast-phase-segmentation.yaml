@@ -1,0 +1,60 @@
+record: kent-24-fission-yeast-phase-segmentation
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+  - snippet: image-tiles-glob-krokicki-9
+    urls: ["https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/100x_oil_QuantEMa/Phase*.TIF"]
+    params: {}
+  - snippet: image-tiles-glob-krokicki-9
+    urls: ["https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/100x_oil_QuantEMb/Phase*.TIF"]
+    params: {}
+  - snippet: image-tiles-glob-krokicki-9
+    urls: ["https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/100x_oil_Zyla/100x*.TIF"]
+    params: {}
+  - snippet: image-tiles-glob-krokicki-9
+    urls: ["https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/60x_air_Zyla/air*.TIF"]
+    params: {}
+labels:
+  - snippet: mat5-outline-struct-tiff-grid-krokicki-38
+    urls:
+      - "https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/100x_oil_QuantEMa/GroundTruthStructure.mat"
+      - "https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/100x_oil_QuantEMa/Phase*.TIF"
+    params: {}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: mat5-outline-struct-tiff-grid-krokicki-38
+    urls:
+      - "https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/100x_oil_QuantEMb/GroundTruthStructure.mat"
+      - "https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/100x_oil_QuantEMb/Phase*.TIF"
+    params: {}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: mat5-outline-struct-tiff-grid-krokicki-38
+    urls:
+      - "https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/100x_oil_Zyla/GroundTruthStructure.mat"
+      - "https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/100x_oil_Zyla/100x*.TIF"
+    params: {}
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: mat5-outline-struct-tiff-grid-krokicki-38
+    urls:
+      - "https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/60x_air_Zyla/GroundTruthStructure.mat"
+      - "https://data.kent.ac.uk/24/4/Phase-Images-with-Ground-Truths.zip::Phase Images with Ground Truths/60x_air_Zyla/air*.TIF"
+    params: {}
+    pairs_with: 3
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "raw (from the draft, unchanged): one entry per folder because the shapes differ by folder (smoke: zyx 70x512x512, 49x512x512, 200x1024x1024, 100x2048x2048; 419 files, the record's n_items), read by image-tiles-glob-krokicki-9 with no params (grey uint16 single-page TIFFs); each glob starts with a letter of the file name so the macOS ._ members are not matched"
+  - "labels: mat5-outline-struct-tiff-grid-krokicki-38 instead of the draft's mat5-variable-zip-glob-i302, which reads top-level numeric variables only. Each folder's GroundTruthStructure.mat holds the struct array frame(k).cell(i).spcv, spcv being the 2 x K points of one cell's closed outline; the new snippet parses the nested structs and fills the outlines as instance ids, id = i, 0 background. No key param: the names frame, cell and spcv are the snippet's own"
+  - "urls: each label entry names its folder's .mat and the same image glob as the raw entry it pairs with. The images give the number of planes (frame's length must equal it: 70, 49, 200, 100) and the plane shape (the first image's: 512x512, 512x512, 1024x1024, 2048x2048); the MAT-file itself holds no image size"
+  - "pairing: frame k is the k-th image in sorted name order, which is the order the raw's glob is stacked in, so plane z of a label is the annotation of plane z of its raw. This is not numeric order (Phase1, Phase10, Phase11, ..., Phase2; 100x_oil_QuantEMb has Phase2..Phase50 and no Phase1) and was measured, the dataset documenting nothing: scoring each frame's outlines by the image gradient along them, all 70 frames of QuantEMa against all 70 images and all 49 of QuantEMb against all 49, the best image is the one at the frame's sorted position for 118 of 119 frames (frame 64 of QuantEMa scores 10.0 there and 11.4 on a second image of the same cells, at most 3.4 elsewhere); 13 images of 100x_oil_Zyla and 8 of 60x_air_Zyla, scored against every frame of their folder, each score best with the frame of their position"
+  - "coordinates: row 1 of spcv is x and row 2 is y, 1-based MATLAB pixels (the snippet's fixed reading). Measured: mean best gradient score 14.8 and 19.7 in the two QuantEM folders, 4.9 and 5.0 with the rows swapped"
+  - "curve: default (spline), the periodic cubic spline MATLAB's cscvn draws through the points; the field is named as getcurve names its cscvn curve, and the points are clicked screen positions (multiples of 512/765 px). On the images the spline lies on stronger gradient than the polygon through the points or a B-spline with the points as control points (mean score 2.71/2.68/2.65, 3.29/3.09/2.95, 0.57/0.51/0.48 in the three 100x folders; the 60x folder's 8 sampled images do not decide, 0.71/0.73/0.76). The curve is inferred, not documented; curve: polygon gives cells 3 to 11% smaller"
+  - "label_key unknown-cell-instance, segmentation_type instance (from the draft): annotations.source is unknown, the outlines mark fission yeast cells, one outline per cell. Ids number the cells of one frame. harness describe --binding: every id on the 20 measured planes is one 4-connected component except one of 49 (outlines of touching cells overlap by a few pixels and the later cell is kept)"
+  - "smoke warns that the labels' dtype uint16 is not the record's float64: the record's dtype is that of the spcv coordinates, the labels are filled instance ids (at most 23 cells in a frame)"
+  - "voxel size: none from the files; the TIFF descriptions and the MAT-files carry no calibration (record: voxel_size_nm null)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
