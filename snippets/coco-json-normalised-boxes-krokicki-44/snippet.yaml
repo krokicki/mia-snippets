@@ -1,0 +1,11 @@
+name: coco-json-normalised-boxes-krokicki-44
+spec_version: 1
+summary: The boxes that a COCO-style JSON at a plain URL holds for the one image named by `file_name`, as filled boxes on that image's width x height grid, yx. The boxes are `bbox` = [x_center, y_center, width, height], each normalised by the image's width and height (0..1), as the annotations.json of the U-2 OS time-lapse cell tracking dataset writes them. Each box is filled with its `cell_id` (instance, uint32; the same id for one cell in every frame of a video) or with its `category_id` (semantic); 0 is background, and where boxes overlap the smaller one is on top. The JSON is never parsed whole and, when its images[] entries state `num_annotations`, not read whole either (about 23 MiB of a 967 MB file).
+formats: [json]
+containers: [http]
+params:
+  file_name: {type: str, required: true, doc: "the images[].file_name of the image this label is for, as the JSON spells it (e.g. 001/images/142.tif: the name the paired raw has as a member of its tar.gz). Exactly one images[] entry must have it; an unknown name raises with the file's first file_names and some of the same folder. Reason required in binding"}
+  boxes: {type: str, required: true, doc: "'instance' fills each box with its cell_id (one cell's id through the frames of a video; two annotations of the image with one cell_id raise); 'semantic' fills it with its category_id, the file's own id, which must be an id of categories[]. 0 is background; where boxes overlap the smaller one is on top, the later one in annotations[] among equals. Reason required in binding"}
+requires: [numpy]
+tested_on: [publisso-6526608-u2os-timelapse-cell-tracking]
+supersedes: null

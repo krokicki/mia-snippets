@@ -1,0 +1,31 @@
+record: publisso-6526608-u2os-timelapse-cell-tracking
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: a184d7361fbee73eb353f585efc58673c9234202
+raw:
+  - snippet: tiff-targz-members
+    urls: ["https://frl.publisso.de/data/frl:6526608/video_1-20.tar.gz"]
+    params: {member: 001/images/142.tif}
+labels:
+  - snippet: coco-json-normalised-boxes-krokicki-44
+    urls: &json ["https://frl.publisso.de/data/frl:6526608/annotations.json"]
+    params: {file_name: 001/images/142.tif, boxes: instance}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: coco-json-normalised-boxes-krokicki-44
+    urls: *json
+    params: {file_name: 001/images/142.tif, boxes: semantic}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (tiff-targz-members, as in the draft, but another archive and member): the label needs a frame that annotations.json covers. Its images[] are frames 049..234 of 275 videos, 001..279; videos 301-309, the draft's archive, have none. So the raw is a member of video_1-20.tar.gz, named in full: 001/images/142.tif. A tar.gz costs every byte before its member and this archive is not in name order: it starts with 001/ctc_files/ (187 man_track*.tif of about 45 KB) and then 001/images/ in the order 142, 193, 229, 066, 139, ... (listed by inflating its first 270 MB), so frame 142 is the first frame of the archive, and frame 049, a video's first annotated one, is not among its first 59. Opened as yxc 1024 x 1024 x 3 uint16 (the record's shape and dtype); values 70..3627"
+  - "label url: annotations.json, 966,899,095 bytes, the one COCO-style JSON for all videos. coco-json-normalised-boxes-krokicki-44 because its bbox is [x_center, y_center, width, height] normalised by the image's width and height (explanations.json), which svs-coco-boxes-i308 cannot read, and because that snippet parses the file whole. This one fetched 22,020,096 bytes for the frame (the 10 MB before annotations[], then bisection on image_id checked against the entry's num_annotations 47)"
+  - "file_name 001/images/142.tif: the raw's member name, which is how the JSON names its images (images[] id 94, video_id 1, frame_id 142, width and height 1024 = the raw's x and y). One frame is bound, as in the draft: one field per array"
+  - "label 0, boxes instance: each box filled with its cell_id (uint32), the id a cell keeps through the frames of a video. Frame 142 has 47 boxes with ids 3..80, all of which keep pixels and are one component each; 6 pairs overlap, the smaller box on top. The boxes cover 17.5% of the frame"
+  - "label 1, boxes semantic: each box filled with its category_id (uint8), the file's ids and the record's classes: 1 living_cell (46 boxes of this frame), 2 dead_cell (1 box); 0 = no box"
+  - "orientation and scale checked on this frame. Against the pixels: channel 0 means 408 inside the boxes and 222 outside; 269 with y flipped, 251 with x mirrored, 280 transposed. Against the dataset's own rendering, 001/ctc_files/man_track142.tif of the same archive (uint16, read outside the harness): the same 47 ids, each a filled rectangle with this label's top-left corner, its far edge equal for even box sizes and one pixel short for odd ones; 99.7% of its pixels have the same id in label 0"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is tracks-table, which has no segmentation_type. As in the catalog's other box bindings (svs-coco-boxes-i308, csv-box-rows-tiff-grid), the frame gets the boxes twice, by instance and by class. They are filled bounding boxes of cells, not outlines: a consumer must not take them for pixel-accurate masks. The CTC files (ctc_files/man_track<frame>.tif) are no finer: on this frame they are the same rectangles, so they are not bound as a further label"
+  - "label_key unknown-cell-instance is the issue's (annotations.source mixed: boxes from computer-generated masks, tracks and class from annotators -> unknown; the boxes mark cells -> cell); unknown-cell-semantic follows it for the class form. A human should confirm both"
+  - "label dtypes uint32 and uint8; the record's label dtype is 'unknown' because a table has none, which smoke reports as a warning"
+  - "other frames bind the same way: file_name <video>/images/<frame>.tif (frames 049..234) with the raw member of the same name in the video's archive video_<a>-<b>.tar.gz. All 51,150 images of the JSON have their num_annotations boxes (checked on a full copy of the file); how deep a member lies in its 20 GB archive is only known for the start of video_1-20.tar.gz"
