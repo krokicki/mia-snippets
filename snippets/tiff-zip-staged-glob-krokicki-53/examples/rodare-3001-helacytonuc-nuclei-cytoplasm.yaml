@@ -1,0 +1,40 @@
+record: rodare-3001-helacytonuc-nuclei-cytoplasm
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: d0c1e88c3a195fdb44d3208f05878a84e94fc396
+raw:
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls:
+      - "https://rodare.hzdr.de/api/files/fae71336-c6d2-45b2-ae65-416c8f57b5a0/HeLaCytoNuc_test.zip::images/*.tif"
+    params:
+      channels: [0, 2]
+labels:
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls:
+      - "https://rodare.hzdr.de/api/files/fae71336-c6d2-45b2-ae65-416c8f57b5a0/HeLaCytoNuc_test.zip::nuclei_masks/*.tif"
+    params:
+      pair_urls:
+        - "https://rodare.hzdr.de/api/files/fae71336-c6d2-45b2-ae65-416c8f57b5a0/HeLaCytoNuc_test.zip::images/*.tif"
+    pairs_with: 0
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls:
+      - "https://rodare.hzdr.de/api/files/fae71336-c6d2-45b2-ae65-416c8f57b5a0/HeLaCytoNuc_test.zip::cytoplasm_masks/*.tif"
+    params:
+      pair_urls:
+        - "https://rodare.hzdr.de/api/files/fae71336-c6d2-45b2-ae65-416c8f57b5a0/HeLaCytoNuc_test.zip::images/*.tif"
+    pairs_with: 0
+    label_key: unknown-cytoplasm-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-zip-staged-glob-krokicki-53 for raw and labels: rodare.hzdr.de ignores Range (status 200), so every snippet that reads a zip member through io.open, io.fetch or io.expand of <zip>::<member> raises NeedsFetch, and tiff-zip-staged-instance-masks, which stages the whole zip, refuses the RGB images and reads one member. This snippet stages the zip with io.fetch(<zip url>) (76,153,291 bytes, once), expands the member globs against the staged zip and stacks the members along z"
+  - "urls are globs over HeLaCytoNuc_test.zip, the zip of the record's technical.sample: images/*.tif, nuclei_masks/*.tif and cytoplasm_masks/*.tif match 268 members each, <n>.tif for n = 2408 ... 2675. The draft bound image 2547 alone; the zip has to be fetched whole for it anyway, so the binding takes all 268 images. 2547 is z 139 (red 7 ... 242, blue 2 ... 252, 76 nuclei, 85 cytoplasm objects, as the record states). z is a stack of independent 2D fields (record dimensionality 2D), not a volume"
+  - "channels [0, 2] on the raw: the images are RGB uint8 TIFFs (520 x 696, samples red, green, blue). Sample 1 (green) is 0 in every pixel of all 268 images of the zip (and of the 2408 images of the train and validation zips), and the record gives 2 channels: red = phalloidin, blue = DAPI. The array is zcyx (268, 2, 520, 696) with c 0 = red (phalloidin) and c 1 = blue (DAPI); without the param it is (268, 3, 520, 696) with an empty c 1, which the content filter rejects whenever a crop is drawn on it"
+  - "no key param: a member's key is its file name without folders, and the three folders hold the same 268 file names (record alignment_notes: same file name as the image in images/). Each array is ordered by it, digit runs as numbers: z 0 is 2408.tif, z 267 is 2675.tif"
+  - "pair_urls on both labels is the raw's url: open_array takes the raw's 268 keys from the same staged zip and raises unless they equal the label's keys plane for plane, so the pairing is checked at every open and not only argued here. It holds for both labels, at no further bytes"
+  - "labels as stored: grey uint8 TIFFs on the images' 520 x 696 grid, 0 = background, ids 1 ... N without gaps in every mask, numbered per image; nuclei and cytoplasm are numbered separately (record alignment_notes). Three images (2495, 2497, 2608) have N = 255 in both folders, the most a uint8 holds; whether they hold more objects than that, the files do not say"
+  - "label_key provenance unknown (from the draft): record annotations.source is mixed. Classes nucleus and cytoplasm: folders nuclei_masks/ and cytoplasm_masks/, record description"
+  - "segmentation_type instance: record arrays give encoding instance-ids for both masks, and the masks read so (one id per object, 0 between them)"
+  - "no voxel size from the files: the TIFFs state resolution 1/1 with no unit, and the record's voxel_size_nm is null"
+  - "the train (434,887,789 bytes, 1873 images) and validation (139,881,304 bytes, 535 images) zips have the same three folders and read the same way with the same params (README.md); they are left out of this example, each binds as one more raw with its two labels"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

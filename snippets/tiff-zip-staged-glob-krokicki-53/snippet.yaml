@@ -1,0 +1,14 @@
+name: tiff-zip-staged-glob-krokicki-53
+spec_version: 1
+summary: Single-page TIFF members of zips that are staged whole with io.fetch(<zip url>) and read locally, for a server that ignores Range (where io.open, io.fetch, io.list and io.expand of a zip member all raise NeedsFetch). The urls are <zip url>::<member or glob>; the globs are expanded against the staged zip itself and the members stacked along z in the order of a key taken from each member's name (default its file name), so a raw and a label array pair by that key. A grey page is zyx as stored (instance-id masks), an RGB page has its samples as a c axis (zcyx), all of them or the ones `channels` / `channel` choose; one member has no z axis.
+formats: [tiff]
+containers: [zip]
+params:
+  key: {type: str, required: false, doc: "regular expression (Python re) searched in each chosen member's name; the member's key is what its one group matches (the whole match without a group), e.g. ([^/]+)_mask\\.tif$ for masks/a7_mask.tif, giving a7. The members of one zip are ordered by key, digit runs as numbers (9.tif before 10.tif), the zips concatenated in the order the urls first name them; a chosen member the expression gives no key, or a key two members of a zip share, raises. Default: the member's file name without its folders (images/2547.tif and nuclei_masks/2547.tif both have 2547.tif); reason required in binding"}
+  pair_urls: {type: list, required: false, doc: "the urls of the array this one pairs with (a label's raw), as that array's binding lists them. open_array then takes that array's keys from those zips (keys by `pair_key`, with the same default and order as `key`; no TIFF is opened) and raises unless they equal this array's keys plane for plane, listing the keys found on one side only. Costs no bytes when the paired array staged the same zips; reason required in binding"}
+  pair_key: {type: str, required: false, doc: "regular expression giving the keys of the members of `pair_urls`, as `key` does; give the paired array's `key`"}
+  channels: {type: list, required: false, doc: "0-based indices of the samples of an RGB page that become the c axis, in this order, e.g. [0, 2] for red and blue where green is empty. Without it (and without `channel`) the c axis holds every sample in file order. An index the files do not have raises, the error giving the files' sample count; grey members take no channels; reason required in binding"}
+  channel: {type: int, required: false, doc: "0-based index of the one sample of an RGB page to present; the array then has no c axis (zyx / yx). Exclusive with `channels`; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [rodare-3001-helacytonuc-nuclei-cytoplasm]
+supersedes: null
