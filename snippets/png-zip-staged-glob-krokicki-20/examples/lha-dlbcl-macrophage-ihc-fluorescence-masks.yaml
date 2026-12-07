@@ -1,0 +1,160 @@
+record: lha-dlbcl-macrophage-ihc-fluorescence-masks
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD14_type_original_mode_gs.png", size: [1000, 1000]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD163_type_original_mode_gs.png", size: [1000, 1000]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_Pax5_type_original_mode_gs.png", size: [1000, 1000]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_DAPI_type_original_mode_gs.png", size: [1000, 1000]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD14_type_original_mode_gs.png", size: [1000, 680]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD163_type_original_mode_gs.png", size: [1000, 680]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_Pax5_type_original_mode_gs.png", size: [1000, 680]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_DAPI_type_original_mode_gs.png", size: [1000, 680]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD14_type_original_mode_gs.png", size: [960, 1000]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD163_type_original_mode_gs.png", size: [960, 1000]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_Pax5_type_original_mode_gs.png", size: [960, 1000]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_DAPI_type_original_mode_gs.png", size: [960, 1000]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD14_type_original_mode_gs.png", size: [960, 680]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD163_type_original_mode_gs.png", size: [960, 680]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_Pax5_type_original_mode_gs.png", size: [960, 680]}
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_DAPI_type_original_mode_gs.png", size: [960, 680]}
+labels:
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD14_type_segment_mode_bw.png", size: [1000, 1000]}
+    pairs_with: 0
+    label_key: auto_pred-cd14_macrophage-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD163_type_segment_mode_bw.png", size: [1000, 1000]}
+    pairs_with: 1
+    label_key: auto_pred-cd163_macrophage-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_Pax5_type_segment_mode_bw.png", size: [1000, 1000]}
+    pairs_with: 2
+    label_key: auto_pred-b_cell-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_DAPI_type_segment_mode_bw.png", size: [1000, 1000]}
+    pairs_with: 3
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD14_type_segment_mode_bw.png", size: [1000, 680]}
+    pairs_with: 4
+    label_key: auto_pred-cd14_macrophage-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD163_type_segment_mode_bw.png", size: [1000, 680]}
+    pairs_with: 5
+    label_key: auto_pred-cd163_macrophage-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_Pax5_type_segment_mode_bw.png", size: [1000, 680]}
+    pairs_with: 6
+    label_key: auto_pred-b_cell-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_DAPI_type_segment_mode_bw.png", size: [1000, 680]}
+    pairs_with: 7
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD14_type_segment_mode_bw.png", size: [960, 1000]}
+    pairs_with: 8
+    label_key: auto_pred-cd14_macrophage-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD163_type_segment_mode_bw.png", size: [960, 1000]}
+    pairs_with: 9
+    label_key: auto_pred-cd163_macrophage-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_Pax5_type_segment_mode_bw.png", size: [960, 1000]}
+    pairs_with: 10
+    label_key: auto_pred-b_cell-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_DAPI_type_segment_mode_bw.png", size: [960, 1000]}
+    pairs_with: 11
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD14_type_segment_mode_bw.png", size: [960, 680]}
+    pairs_with: 12
+    label_key: auto_pred-cd14_macrophage-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_CD163_type_segment_mode_bw.png", size: [960, 680]}
+    pairs_with: 13
+    label_key: auto_pred-cd163_macrophage-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_Pax5_type_segment_mode_bw.png", size: [960, 680]}
+    pairs_with: 14
+    label_key: auto_pred-b_cell-semantic
+    segmentation_type: binary
+  - snippet: png-zip-staged-glob-krokicki-20
+    urls: ["https://www.health-atlas.de/data_files/215/content_blobs/320/download"]
+    params: {glob: "specimen_*/specimen_*_tile_*/*_channel_DAPI_type_segment_mode_bw.png", size: [960, 680]}
+    pairs_with: 15
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+reasons:
+  - "png-zip-staged-glob-krokicki-20: www.health-atlas.de ignores Range (status 200, whole body), so io.open, io.list, io.expand and io.fetch of a member of this zip all raise NeedsFetch and no catalog PNG snippet can read it; this snippet stages the 169,231,682-byte zip once with io.fetch(<zip url>) and reads the members from the local file"
+  - "urls name the zip itself and params.glob the members, not the draft's <zip>::<member>: the harness's own fetch calls io.expand and io.fetch on every binding url, which work on the zip url and raise NeedsFetch on a member url"
+  - "member names confirmed against the staged zip's directory (the draft composed them from the record's layout tree): specimen_01/specimen_01_tile_<row>_<col>/specimen_01_tile_<row>_<col>_channel_<CD14|CD163|Pax5|DAPI>_type_<original_mode_gs|segment_mode_bw|...>.png, rows 01-09, columns 01-08, 72 tiles, 19 PNGs per tile"
+  - "glob per channel and type over every tile, so the whole specimen is bound and not the draft's one tile: each array is a z stack of separate tiles in member-name order (tile_01_01, tile_01_02, ... row by row), not a 3D volume (record dimensionality 2D)"
+  - "size: the tiles are not all 1000x1000 as the record says (shape_varies false): the PNG headers of all 1,368 PNGs give 56 tiles of 1000x1000 (rows 01-08, columns 01-07), 8 of 1000x680 (column 08), 7 of 960x1000 (row 09) and 1 of 960x680 (tile 09_08), the same for every channel and type; an array has one shape, so each channel is bound once per size (raws 0-3: 1000x1000, 4-7: 1000x680, 8-11: 960x1000, 12-15: 960x680; channel order CD14, CD163, Pax5, DAPI within each)"
+  - "each _type_segment_mode_bw stack pairs with the _type_original_mode_gs stack of the same channel and size (record alignment_notes: same tile folder and channel name): both globs match one file per tile folder, so the two sort alike and plane k of the label is the tile of plane k of the raw"
+  - "segmentation_type binary: the masks are 1-bit greyscale PNGs; the snippet returns the stored values 0/1 as uint8 where the record lists the decoder's 0/255, with the same pixels non-zero (all 288 segment masks decode to values {0, 255}, none empty)"
+  - "label keys: annotations.source automatic -> auto_pred; classes from the record description (CD14 and CD163 macrophages, Pax5 B-cells, DAPI all nuclei); binary -> semantic"
+  - "not bound: the _type_cartoon_mode_gs images (ROF-filtered copies of the originals), the _convhull_mode_bw and CD14/CD163 _multiple_mode_bw masks and the DAPI _evalmask_mode_bw evaluation region, which the same glob and size params read"
+  - "voxel size: the snippet reports None (the PNGs carry no pHYs chunk); the record's 450 nm x/y comes from the paper"
