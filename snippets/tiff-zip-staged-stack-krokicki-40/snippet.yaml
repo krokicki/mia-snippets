@@ -1,0 +1,12 @@
+name: tiff-zip-staged-stack-krokicki-40
+spec_version: 1
+summary: One TIFF stack (multi-page or single; ImageJ, OME or plain) that is a member of a zip staged whole with io.fetch(<zip url>) and read locally, for a server that sends no Content-Length (where io.open, io.fetch and io.list of a zip member all raise NeedsFetch). The array has the TIFF's own axes (a z-stack is zyx) and the ImageJ or OME voxel size. The url names the member or a glob that matches one; an url that names none or several raises with the zip's folders and members. `background` returns the id a label file gives its background as 0.
+formats: [tiff, ome-tiff]
+containers: [zip]
+params:
+  axes: {type: str, required: false, doc: "override when the TIFF's own axes are wrong or do not map to czyx: one czyx letter per axis of tifffile's series[0] after size-1 axes (other than y/x) are dropped. The error of a file whose axes do not map names its axes and shape; reason required in binding"}
+  background: {type: int, required: false, doc: "the id an integer label file gives its background (the record's class of that name, e.g. 1 where the cells are 2 and up): every voxel that holds it is returned as 0, which is what the harness takes for unlabelled. No other value is changed, and a 0 the file holds stays 0. Without it the file's values are returned as stored; reason required in binding"}
+  unit: {type: str, required: false, doc: "'nm', 'um' or 'mm': the unit of an ImageJ TIFF's calibration (X/YResolution in pixels per unit, `spacing` between planes) when the file names none or names `pixel`, and the deposit says which it is; voxel_size_nm is then the file's numbers in that unit. Without it such a file has no voxel size. Raises, naming the file's calibration, on a file that names a length unit of its own, is OME, or has no calibration; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [cambridge-17863-cam-7793-arabidopsis-sam-lineage]
+supersedes: null
