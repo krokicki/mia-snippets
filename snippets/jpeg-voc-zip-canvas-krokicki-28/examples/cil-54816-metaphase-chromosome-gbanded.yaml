@@ -1,0 +1,46 @@
+record: cil-54816-metaphase-chromosome-gbanded
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+  - snippet: jpeg-voc-zip-canvas-krokicki-28
+    urls: ["https://cildata.crbs.ucsd.edu/media/images/54816/54816.zip"]
+    params: {images: "24_chromosomes_object/JEPG/*.jpg", annotations: "24_chromosomes_object/annotations/*.xml"}
+  - snippet: jpeg-voc-zip-canvas-krokicki-28
+    urls: ["https://cildata.crbs.ucsd.edu/media/images/54816/54816.zip"]
+    params: {images: "single_chromosomes_object/JEPG/*.jpg", annotations: "single_chromosomes_object/anntations/*.xml"}
+labels:
+  - snippet: jpeg-voc-zip-canvas-krokicki-28
+    urls: ["https://cildata.crbs.ucsd.edu/media/images/54816/54816.zip"]
+    params:
+      images: "24_chromosomes_object/JEPG/*.jpg"
+      annotations: "24_chromosomes_object/annotations/*.xml"
+      boxes: semantic
+      classes: [A1, A2, A3, B4, B5, C6, C7, C8, C9, C10, C11, C12, D13, D14, D15, E16, E17, E18, F19, F20, G21, G22, X, Y]
+    pairs_with: 0
+    label_key: manual_gt-chromosome-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-voc-zip-canvas-krokicki-28
+    urls: ["https://cildata.crbs.ucsd.edu/media/images/54816/54816.zip"]
+    params:
+      images: "single_chromosomes_object/JEPG/*.jpg"
+      annotations: "single_chromosomes_object/anntations/*.xml"
+      boxes: instance
+      classes: [chromosomes]
+    pairs_with: 1
+    label_key: manual_gt-chromosome-instance
+    segmentation_type: instance
+reasons:
+  - "jpeg-voc-zip-canvas-krokicki-28 instead of the draft's tiff-jpeg-voc-zip-glob: nearly every JPEG has its own height and width (4,911 shapes among the 5,000 files of 24_chromosomes_object, 1,967 among the 2,000 of single_chromosomes_object; heights 383 to 1024, widths 360 to 1360), and tiff-jpeg-voc-zip-glob and jpeg-xml-boxes-numbers need one shape per array. This snippet puts each image, and the boxes of the XML of its name, at the top left of a z plane of one canvas"
+  - "the planes are padded: every plane is 1024x1360, the largest <size> height and width among each set's XMLs (one file, 104162, is the tallest and the widest of both sets), which the snippet measures at open; it is not a param. A file's pixels are unchanged at the top left of its plane and the rest is 0: 61% of raw 0 and 59% of raw 1 is fill. NEEDS A HUMAN DECISION: the photographs have a near-white background (mean value 227), so a crop that crosses an image's right or bottom edge shows a black frame the photograph does not have (4 of the 8 crops of a test `harness crop` cross an image edge, two of them with less than a third of the crop being image; 5 further draws were dropped by the content filter). Nothing is cropped or resampled, and one array per shape would be 6,878 arrays"
+  - "urls: the zip itself, with the folders in params.images and params.annotations, not the draft's `<zip>::<glob>` urls: harness fetch and stage fetch every binding url, and the zip is one 1.04 GB download in pieces where the four member globs would be 14,000 requests; read by range, opening all four arrays cost 14.5 MB (the zip's directory, the 7,000 XMLs, which lie together in the zip, and two JPEGs)"
+  - "images and annotations are given alike to each raw and its label, so both hold the same file in the same plane: the snippet pairs JPEG and XML by file name and raises on a file without partner. 24_chromosomes_object/JEPG/*.jpg with 24_chromosomes_object/annotations/*.xml (5,000 names) and single_chromosomes_object/JEPG/*.jpg with single_chromosomes_object/anntations/*.xml (2,000 names; the folder is misspelled in the zip, as is JEPG). Planes are in name order as strings; they are independent photographs, not a volume (record dimensionality 2D)"
+  - "two raws, one per folder, as in the draft: the two sets carry different annotations (24 classes, one class). 1,835 of the 2,000 file names of single_chromosomes_object are also in 24_chromosomes_object (record alignment_notes), so most photographs of raw 1 are in raw 0 as well"
+  - "no samples are dropped: the raws are zcyx with c = R, G, B. The record says grey stored as RGB from one sampled file; decoding all 7,000 files, the three samples are identical in all but 28 files of raw 0 and 4 of raw 1, which hold colour (samples differing by up to 255), so collapsing to one sample would change those"
+  - "classes from record.yaml arrays[].classes: 24 classes A1..Y in the record's order for 24_chromosomes_object (semantic ids 1..24), the single class 'chromosomes' for single_chromosomes_object. The snippet read every XML and found no other <name>: 229,852 boxes over the 24 classes, 92,308 boxes named chromosomes"
+  - "label keys as in the draft: annotations.source manual -> manual_gt; class chromosome (what the boxes mark). NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type. Painted semantic for the 24-class boxes (each box filled with its class id) and instance for the single-class boxes (each box filled with its object number in its file). Both are filled rectangles, not chromosome outlines: 34% and 29% of the image pixels lie in a box, and a consumer must not take them for pixel-accurate masks"
+  - "where boxes overlap (chromosomes touch and cross) the smaller box is on top and a pixel carries one value. In the 24-class set 116 of the 229,852 boxes, in 113 files, are therefore not in the semantic plane at all: 101 have exactly the corners of another box of another class (one chromosome annotated twice, e.g. C7 and X in 1050122.xml; the later <object> is painted) and 15 are covered by smaller boxes. No box of the single-class set is hidden"
+  - "boxes are cut to their image: 77 boxes of the 24-class set and 118 of the single-class set have a corner at -1 or one pixel past <size> (never more), which tiff-jpeg-voc-zip-glob refuses; the snippet paints the part inside the image"
+  - "tested on all files: every one of the 7,000 JPEGs has the height and width of its XML's <size>, and all 7,000 image planes and 7,000 label planes read through the snippet equal a separate reading of a downloaded copy of the zip, among them the files the issue names: 103064 (581x524, plane 0 of both raws), 1057214 (827x553, plane 2500 of raw 0) and 1053093 (959x999, plane 1000 of raw 1)"
+  - "voxel size: none; the snippet reports None (JPEG and VOC XML carry no pixel size) and the record's voxel_size_nm is null"
+  - "not bound: weight/*.pt (model weights), the CSV and TXT files at the zip's top level (karyotype tables, the train/test split and the list of difficult images, which have no representation in the binding format)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
