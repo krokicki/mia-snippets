@@ -1,0 +1,55 @@
+record: livecell-phase-contrast-cell-segmentation
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://livecell-dataset.s3.eu-central-1.amazonaws.com/LIVECell_dataset_2021/images.zip::images/livecell_test_images/*.tif
+  params: {}
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://livecell-dataset.s3.eu-central-1.amazonaws.com/LIVECell_dataset_2021/images.zip::images/livecell_train_val_images/*.tif
+  params: {}
+labels:
+- snippet: coco-url-polygons-krokicki-30
+  urls:
+  - https://livecell-dataset.s3.eu-central-1.amazonaws.com/LIVECell_dataset_2021/annotations/LIVECell/livecell_coco_test.json
+  params:
+    images:
+    - https://livecell-dataset.s3.eu-central-1.amazonaws.com/LIVECell_dataset_2021/images.zip::images/livecell_test_images/*.tif
+    repeated: first
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-krokicki-30
+  urls:
+  - https://livecell-dataset.s3.eu-central-1.amazonaws.com/LIVECell_dataset_2021/annotations/LIVECell/livecell_coco_train.json
+  - https://livecell-dataset.s3.eu-central-1.amazonaws.com/LIVECell_dataset_2021/annotations/LIVECell/livecell_coco_val.json
+  params:
+    images:
+    - https://livecell-dataset.s3.eu-central-1.amazonaws.com/LIVECell_dataset_2021/images.zip::images/livecell_train_val_images/*.tif
+    repeated: first
+  pairs_with: 1
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw 0 and 1: the two image folders of images.zip (record layout: images/livecell_test_images/*.tif, 1512
+  members, and images/livecell_train_val_images/*.tif, 3727 members), one 520x704 uint8 TIFF per z plane, sorted
+  by name; together the record''s 5239 images'
+- 'labels: the record''s label arrays annotations/LIVECell/livecell_coco_{train,val,test}.json, COCO polygons of
+  one category ''cell'', read by coco-url-polygons-krokicki-30 because the files are plain urls outside images.zip
+  and train and val share one image folder. urls: the COCO file(s) of the folder; test.json lists exactly the 1512
+  test images, train.json (3188 names) and val.json (569 names) together exactly the 3727 train_val images'
+- 'params.images: the same glob as the raw each label pairs with, so plane k of both is the k-th member by name;
+  each is found in the COCO files by its file_name, and every entry states height 520, width 704 (the TIFFs'' grid)'
+- 'params.repeated first: 148 images (Huh7 and SKOV3) have two `images` entries with different ids and
+  different annotation lists (52 in test.json; 65 within train.json, 1 within val.json and 30 once in each),
+  which are two separate annotations of the same cells: drawn as two masks, the two overlap with IoU 0.51 to
+  0.96 (median 0.91 in test, 0.86 in train_val; measured on all 148), so painting both would draw every cell
+  twice. The files do not say which of the two is the better one; the first entry is taken, in the order of the
+  urls and of each file''s `images`'
+- 'ids (default instance) with segmentation_type instance: every annotation is one cell (iscrowd 0, one polygon
+  ring), numbered from 1 within its image, up to 3015 cells in one image; the planes hold 453,827 (test) and
+  1,194,123 (train_val) of the files'' 1,662,447 annotations, the rest being the second entries left out'
+- 'label_key manual_gt-cell-instance: annotations.source manual, class cell (record classes), single-cell polygons
+  (annotations.types instance-segmentation)'
