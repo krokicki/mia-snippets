@@ -1,0 +1,10 @@
+name: mat5-outline-struct-tiff-grid-krokicki-38
+spec_version: 1
+summary: Hand-drawn cell outlines kept in a MATLAB v5 MAT-file (.mat, compressed or not; a plain URL or a zip member) as the struct array frame(k).cell(i).spcv, each spcv a 2 x K list of the points (row 1 x, row 2 y, 1-based pixels) a closed curve was drawn through, filled onto the yx grid of the TIFF images the frames were drawn on as instance ids (id = i, 0 background), one z plane per frame in the images' sorted name order (zyx; yx for one image). The images (a glob or a list) give only the number of planes and the shape. `curve` chooses the curve through the points - the periodic cubic spline MATLAB's cscvn draws (default) or the plain polygon. Parsed with numpy and zlib, no scipy.
+formats: [other, tiff]
+containers: [zip, http]
+params:
+  curve: {type: str, required: false, doc: "the closed curve through a cell's points. 'spline' (default): the cubic spline curve MATLAB's cscvn (and getcurve, whose output is named spcv) draws through them, periodic when the last point repeats the first. 'polygon': straight lines between the points, which cuts the rounded cell ends short by up to a few pixels; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [kent-24-fission-yeast-phase-segmentation]
+supersedes: null
