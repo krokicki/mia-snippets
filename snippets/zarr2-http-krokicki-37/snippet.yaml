@@ -1,0 +1,12 @@
+name: zarr2-http-krokicki-37
+spec_version: 1
+summary: One Zarr v2 array at a plain HTTP(S) URL (the array directory or its .zarray), read chunk by chunk with chunk keys derived from .zarray, so no directory listing is needed (S3 over https). As zarr2-http, plus .zattrs resolution / voxel_size and offset with one number per spatial dimension only (funlib.persistence - a czyx array with three numbers, channels named `c^` in axis_names), so a channelled array reports its voxel size, and `grid` places an array on another array's voxel grid over the spatial axes alone - a zyx label that is an offset crop of its czyx raw gets the raw's zyx shape.
+formats: [zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of another Zarr v2 array (directory or .zarray), normally the raw this label pairs with; the two may differ in rank and in channels. The array is then presented on that array's voxel grid: each spatial axis (z, y, x) has the grid array's size, the array's voxel 0 sits at index (offset - grid offset) / resolution taken from both arrays' .zattrs (same resolution and a whole-voxel shift required on every spatial axis), and every voxel outside its own extent reads as fill_value. A channel axis of the array keeps its own size; the grid's channel axis plays no part. For a label that is an offset crop of its raw, or to have a same-shape label's offset checked; reason required in binding"}
+  axes: {type: str, required: false, doc: "one czyx letter per array dimension, in storage order; defaults to yx / zyx / czyx by rank; reason required in binding"}
+  grid_axes: {type: str, required: false, doc: "the same for the array `grid` names, when its default by rank is wrong (normally the `axes` that array is bound with as a raw); reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [e11bio-prism-ca3-expansion-neuron-tracing]
+supersedes: zarr2-http
