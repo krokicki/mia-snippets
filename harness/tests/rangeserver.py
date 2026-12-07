@@ -24,6 +24,8 @@ class RangeServer:
         self.range_unit = "bytes "               # what a Content-Range starts with ("": the GDC's, no unit)
         self.range_shift = 0                     # answer a Range request this many bytes later than asked
         self.gzip = False                        # serve a gzip variant (own ETag) to clients that accept it
+        self.stored_coding = ""                  # a file's bytes are stored coded (S3's gzip objects): name the coding
+        #                                          in Content-Encoding whatever the request accepts
         self.fail = 0                            # answer this many more requests badly, as `fail_mode` says
         self.fail_mode = "truncate"              # "truncate": half the body, then close; "503", "429": that status
         self.fail_modes: list[str] = []          # while not empty, each request for a file takes its first item as its
@@ -147,8 +149,8 @@ class _Handler(BaseHTTPRequestHandler):
             self.send_header(name, value)
         self.send_header("ETag", f'"{etag}"')
         self.send_header("Vary", "Accept-Encoding")
-        if gz:
-            self.send_header("Content-Encoding", "gzip")
+        if gz or s.stored_coding:
+            self.send_header("Content-Encoding", s.stored_coding or "gzip")
         self.send_header("Last-Modified", formatdate(0, usegmt=True))
         if status == 206:
             self.send_header("Content-Range", f"{s.range_unit}{start}-{end - 1}/{len(data)}")

@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import io as stdio
 import json
@@ -145,6 +146,20 @@ def test_validators_describe_the_identity_body(server, make_io):
     assert p.read_bytes() == body
     v = io.validators[server.url("/t.txt")]
     assert v["size"] == len(body) and not v["etag"].endswith('-gzip"')
+
+
+def test_a_body_stored_gzip_coded_is_kept_as_stored(server, make_io):
+    """S3 and GCS send an object stored with Content-Encoding: gzip that way whatever the request accepts
+    (cloud-volume's precomputed chunks). Sizes and ranges count the stored bytes, so those are what a reader gets."""
+    stored = gzip.compress(b"compressible " * 200000, mtime=0)
+    server.files["/whole"] = server.files["/ranged"] = stored
+    server.stored_coding = "gzip"
+    io = make_io()
+    assert io.fetch(server.url("/whole")).read_bytes() == stored
+    with io.open(server.url("/ranged")) as ranged:   # a range that starts inside the gzip stream
+        ranged.seek(100)
+        assert ranged.read(1000) == stored[100:1100]
+    assert server.gets() == ["/whole", "/ranged"]
 
 
 def test_zip64(server, make_io, monkeypatch):
