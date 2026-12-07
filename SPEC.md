@@ -137,6 +137,11 @@ class Array(Protocol):                     # defined in harness/src/mia_harness/
     subdirectories keep their trailing `/`)
   - `io.expand(url)`: a glob url as the plain or member urls it matches, sorted; any other url as itself
 
+  `io` hands on a file's bytes as its server stores them. It asks for no content coding, and a body the server
+  sends coded all the same (`Content-Encoding: gzip` on an object stored that way, as cloud-volume writes
+  precomputed chunks to S3 and GCS) is not decoded: sizes and ranges count the stored bytes, and the snippet
+  that knows the format inflates them.
+
   `io` records each file's validators (ETag, Last-Modified, size) for provenance, and refuses a server that
   answers a range request with the whole body. In a writable dataset cache it also records them in
   `files.json` beside the entries; a job whose hosts do not include the URL's (a re-stage from the cache with no
