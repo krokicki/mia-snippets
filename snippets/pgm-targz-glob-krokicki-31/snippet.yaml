@@ -1,0 +1,11 @@
+name: pgm-targz-glob-krokicki-31
+spec_version: 1
+summary: One PGM image (netpbm grey map, binary P5 or plain P2, 8 or 16 bit) per member of a tar.gz archive, the members chosen by a glob over their names and stacked along z in name order (zyx; yx for one member). The gzip stream is inflated once by range reads, to the last member wanted, never fetched whole; a region of a binary member is read by its rows.
+formats: [other]
+containers: [http, s3]
+params:
+  members: {type: str, required: true, doc: "a glob over the full member names in the tar (fnmatch syntax, case-sensitive, * also crosses /), e.g. CellDetect_v1.0/phasecontrast/trainPhasecontrast/im[0-9][0-9].pgm; or one member's full name, which stops the scan at that member. A glob that matches nothing raises with the archive's PGM members listed by folder"}
+  count: {type: int, required: false, doc: "how many members the glob is to match: the scan stops at the count-th match in archive order instead of reading the archive to its end, and fewer matches raise. Members that match further in are not seen, so give the full number of a folder; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-344888-hela-phase-contrast-gt]
+supersedes: null
