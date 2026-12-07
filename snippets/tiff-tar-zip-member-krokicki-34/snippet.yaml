@@ -1,0 +1,19 @@
+name: tiff-tar-zip-member-krokicki-34
+spec_version: 1
+summary: One TIFF (multi-page or single) that is a member of a zip which is itself a member of a plain, uncompressed tar, the url being the tar's. The tar's headers are walked and the zip's directory and the member are read by range inside the tar, which is never fetched whole; a stored member is read page by page, a deflated one is inflated only as far as it is read. `z_first`/`z_last`, `y_first`/`y_last` and `x_first`/`x_last` present only a box of the file, and `z_step` every n-th plane of it, for a volume whose label covers only its centre or only some of its planes.
+formats: [tiff, ome-tiff]
+containers: [http]
+params:
+  zip: {type: str, required: false, doc: "needed: the zip's name in the tar, as the tar spells it (e.g. dataset.tar/data.zip), or the end of that name after a / (data.zip) when only one member ends so. Left out or not found, open fails and lists the tar's zip members"}
+  member: {type: str, required: false, doc: "needed: the TIFF's full name in the zip, e.g. data/volumes/cube1_188.tif. Left out or not found, open fails and lists the zip's TIFF members"}
+  axes: {type: str, required: false, doc: "override when the TIFF's own axes are wrong: one czyx letter per axis of tifffile's series[0] after size-1 axes (other than y/x) are dropped; reason required in binding"}
+  z_first: {type: int, required: false, doc: "0-based index of the file's z plane that becomes plane 0 of the array; planes before it are left out. Without it the array starts at the file's first plane; reason required in binding"}
+  z_last: {type: int, required: false, doc: "0-based index of the last file z plane the array may hold (included); planes after it are left out. Without it the file's last plane; reason required in binding"}
+  z_step: {type: int, required: false, doc: "the array holds every z_step-th plane of the file from z_first up to z_last: its plane i is the file's plane z_first + i * z_step, and its z voxel size is the file's times z_step. Default 1, every plane; reason required in binding"}
+  y_first: {type: int, required: false, doc: "0-based index of the file's row that becomes row 0 of the array; rows before it are left out. Without it the array starts at the file's first row; reason required in binding"}
+  y_last: {type: int, required: false, doc: "0-based index of the file's row that becomes the array's last row (included). Without it the array ends at the file's last row; reason required in binding"}
+  x_first: {type: int, required: false, doc: "0-based index of the file's column that becomes column 0 of the array; columns before it are left out. Without it the array starts at the file's first column; reason required in binding"}
+  x_last: {type: int, required: false, doc: "0-based index of the file's column that becomes the array's last column (included). Without it the array ends at the file's last column; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [pnnl-33649-trailmap-noradrenergic-axons]
+supersedes: null
