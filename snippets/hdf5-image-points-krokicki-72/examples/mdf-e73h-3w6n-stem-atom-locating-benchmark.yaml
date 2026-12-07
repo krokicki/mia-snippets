@@ -1,0 +1,72 @@
+record: mdf-e73h-3w6n-stem-atom-locating-benchmark
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: c3d3b3a61128e60bdd321ee3f748d206a179461d
+raw:
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [512, 512], dtype: float64, pixel_size_pm: 15.77}
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 15}
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 19}
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 15.46}
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 15.77}
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 21.76}
+labels:
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [512, 512], dtype: float64, pixel_size_pm: 15.77, points: coords}
+    pairs_with: 0
+    label_key: unknown-atom_column-points
+    segmentation_type: instance
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 15, points: coords}
+    pairs_with: 1
+    label_key: unknown-atom_column-points
+    segmentation_type: instance
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 19, points: coords}
+    pairs_with: 2
+    label_key: unknown-atom_column-points
+    segmentation_type: instance
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 15.46, points: coords}
+    pairs_with: 3
+    label_key: unknown-atom_column-points
+    segmentation_type: instance
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 15.77, points: coords}
+    pairs_with: 4
+    label_key: unknown-atom_column-points
+    segmentation_type: instance
+  - snippet: hdf5-image-points-krokicki-72
+    urls: [https://data.materialsdatafacility.org/foundry/foundry_wei_atom_locating_benchmark_v1.1/wei_atom.h5]
+    params: {key: 'raw/*', shape: [256, 256], dtype: float64, pixel_size_pm: 21.76, points: coords}
+    pairs_with: 5
+    label_key: unknown-atom_column-points
+    segmentation_type: instance
+reasons:
+  - "snippet hdf5-image-points-krokicki-72 for raw and labels: the labels are (N, 2) points tables coords/NNNN (x, y in pixels of raw/NNNN), which hdf5-zip-member returns as stored ([647, 2], the draft's failure); this snippet marks them on the grid of their image, and reads many images per entry where hdf5-zip-member needs one entry per key"
+  - "raw key 'raw/*' with shape, dtype and pixel_size_pm: the file's 299 raw images are of 73 kinds (15 shapes, float64 or uint16, pixelsize_pm 2.7 to 60 in metadata/table) and an array has one shape, dtype and voxel size, so each entry is the images of one kind stacked as zyx in name order; the kinds and their counts are the list the snippet's open error gives for key 'raw/*' alone. z is not a spatial axis: every plane is an image of its own"
+  - "6 kinds are bound, 206 of the 299 images: raw 0 = 11 x 512x512 float64 15.77 pm (experimental SrTiO3, with the record's sample raw/0000), raw 1 = 108 x 256x256 float64 15 pm, raw 2 = 47 x 256x256 float64 19 pm, raw 3 = 18 x 256x256 float64 15.46 pm, raw 4 = 14 x 256x256 float64 15.77 pm, raw 5 = 8 x 256x256 float64 21.76 pm: every kind of 8 or more images but one (next reason). 82 further images are 66 kinds of 1 to 3 images (shapes 180x200 to 1024x1024) and are bound the same way, one entry per kind or per key (e.g. key raw/0255), when they are wanted"
+  - "not bound: the kind 256x256 uint16 10.95 pm (raw/0143 and raw/0145..0154). In the file raw/0145..raw/0154 are byte-for-byte copies of raw/0144, while coords/0145..0154 (146 points, the same in all ten) and imgs/0145..0154 are another field of view: the ten raws do not show what their points mark (mean z-score of the raw at the points -0.13, against 1.61 and 1.84 for raw/0143 and raw/0144 at theirs). A defect of the file, not of the reading: these ten have no raw image to pair, only the 8-bit imgs/NNNN. raw/0143, the one sound image of the kind, can be bound by its key"
+  - "known in raw 1: the points of raw/0218 (1 of its 108 images) lie about 4 pixels below and to the right of the atom columns in the file (the raw is brightest at the points when they are moved by -4 rows and -4 columns); the snippet marks them where the file puts them"
+  - "raw/NNNN and not imgs/NNNN: the record's raw array is raw/NNNN (the measured or simulated counts); imgs/NNNN is its contrast-stretched 8-bit copy for display"
+  - "labels: the same key, shape, dtype and pixel_size_pm as the raw each pairs with, so both select the same images in the same order, and points: coords, the group whose dataset coords/NNNN holds the atom columns of raw/NNNN. Column 0 is x (image column) and column 1 is y (row), whole numbers at pixel centres, so a point marks the pixel nearest to it. Checked on the file (snippet README): the raw is brightest at the marked pixels read this way and not with x and y swapped or either axis mirrored, and the intensity centroid around a point lies a median 0.03 px from it"
+  - "no radius: each atom column marks exactly one pixel, which is all a position states; the table gives no size. A human who wants a visible mark can set radius (a disc in pixels); it is a mark size, not the column's extent"
+  - "voxel size: from the file, the pixelsize_pm column of metadata/table (pm per pixel, divided by 1000), one value per kind: 0.01577 nm for raw 0. The record's imaging.voxel_size_nm is null because it differs per image"
+  - "label_key unknown-atom_column-points: annotations.source mixed -> unknown, class 'atom column' from the record's classes, encoding points-table -> points (unchanged from the draft)"
+  - "segmentation_type instance: every point holds its own id, the 1-based number of its row in coords/NNNN (ids restart in every image); the binding schema has no points type. Background 0 means 'no atom column centre here'"
+  - "the label dtype warning is expected: the record gives the points table's dtype (float64); the painted ids are uint16"
