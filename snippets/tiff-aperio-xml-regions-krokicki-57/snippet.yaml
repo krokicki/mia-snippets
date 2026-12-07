@@ -1,0 +1,12 @@
+name: tiff-aperio-xml-regions-krokicki-57
+spec_version: 1
+summary: "A set of single-page TIFF images (grey, or RGB with the samples kept as c), one file per z plane, or of the Aperio ImageScope annotation XML files written for them (root <Annotations MicronsPerPixel>, <Annotation> layers of <Region> outlines with <Vertex X Y> in image pixels; MoNuSeg's nucleus annotations) filled on the grid of the TIFF of the same stem as instance ids: a region's 1-based position in its file, 0 background, the earlier region on top where two overlap. From zip members or an HTTP directory chosen by glob (or plain URLs). Label planes follow the images in the order the binding gives them; the XML states no image size, so the grid is the TIFF header's."
+formats: [tiff, other]
+containers: [zip, http]
+params:
+  images: {type: list, required: false, doc: "annotation files only, and what makes the array a label: the urls (globs included) of the TIFFs the annotation files were drawn on, exactly as the image array's binding lists them. The planes are these images in that order, each with the annotation file of its stem (the name without folders and extension) and on the grid its own TIFF header gives; an image without an annotation file, or an annotation file without an image, raises. Reason required in binding"}
+  negative: {type: str, required: false, doc: "annotation files only: what to do with regions marked NegativeROA=\"1\" (drawn with ImageScope's negative pen). 'fill' paints them as objects like any other region (MoNuSeg's training files hold nuclei drawn that way, and its own conversion script fills them); 'skip' leaves them out, their numbers unused. Without it a file that holds such a region raises at open, saying how many. Reason required in binding"}
+  layers: {type: list, required: false, doc: "annotation files only: the Ids of the <Annotation> layers whose regions are filled, e.g. [1]; regions are numbered through the chosen layers in document order. Needed only when more than one layer of a file holds regions: open then fails and lists each layer's Id, Name and number of regions. Every file must have the layers named. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [monuseg-2018-multiorgan-nuclei-he]
+supersedes: null

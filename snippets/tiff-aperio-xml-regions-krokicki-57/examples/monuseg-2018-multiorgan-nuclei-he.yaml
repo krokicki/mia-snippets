@@ -1,0 +1,52 @@
+record: monuseg-2018-multiorgan-nuclei-he
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: d0c1e88c3a195fdb44d3208f05878a84e94fc396
+raw:
+- snippet: tiff-aperio-xml-regions-krokicki-57
+  urls:
+  - https://drive.usercontent.google.com/download?export=download&confirm=t&id=1NKkSQ5T0ZNQ8aUhh0a8Dt2YKYCQXIViw::MoNuSegTestData/*.tif
+  params: {}
+labels:
+- snippet: tiff-aperio-xml-regions-krokicki-57
+  urls:
+  - https://drive.usercontent.google.com/download?export=download&confirm=t&id=1NKkSQ5T0ZNQ8aUhh0a8Dt2YKYCQXIViw::MoNuSegTestData/*.xml
+  params:
+    images:
+    - https://drive.usercontent.google.com/download?export=download&confirm=t&id=1NKkSQ5T0ZNQ8aUhh0a8Dt2YKYCQXIViw::MoNuSegTestData/*.tif
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+reasons:
+- >-
+  tiff-aperio-xml-regions-krokicki-57 for the raw instead of the draft's image-tiles-glob-krokicki-9: the draft's
+  raw passes smoke as it is, but an example binding names the snippet it tests throughout, and this snippet's
+  image form reads the same 14 members (single-page RGB TIFF, 1000x1000x3 uint8, PackBits; record axes yxs) into
+  the same array, zcyx [14, 3, 1000, 1000] with the samples R, G, B as c 0..2, one image per z plane in name
+  order. z is a stack of independent tissue patches, not depth (record dimensionality 2D)
+- >-
+  label urls are the glob MoNuSegTestData/*.xml in place of the draft's placeholder (one file read by a CVAT
+  snippet that refuses the root element <Annotations>): one Aperio ImageScope annotation file per image, each
+  <Region> the outline of one nucleus in pixel X, Y of its image (record: encoding polygons, same-grid)
+- >-
+  params.images is the raw's url as the raw lists it: the XML states no width or height, so each file is
+  painted on the grid its TIFF header gives (1000x1000), and the label planes are the images in the raw's order,
+  each with the XML of its stem (<TCGA id>.xml beside <TCGA id>.tif; all 14 pair). The label is zyx
+  [14, 1000, 1000] uint16 on the raw's [14, 3, 1000, 1000]
+- >-
+  label_key manual_gt-nucleus-instance, segmentation_type instance (from the draft): hand-drawn nuclear
+  boundaries, one Region per nucleus, filled with the region's 1-based position in its file (the Region Id
+  attributes are unique but not consecutive), ids restarting in every file, 0 background. All 14 planes were
+  read: 6,697 regions, each keeps pixels; plane k holds exactly the ids 1..n of its n regions (249 for
+  TCGA-HT-8564-01Z-00-DX1, 575 for TCGA-2Z-A9J9-01A-01-TS1)
+- >-
+  no negative and no layers param: every file of this zip has one <Annotation> layer, and all its regions are
+  Type 0 with NegativeROA 0, so the defaults read every region. Where outlines of touching nuclei cross (6,667
+  pixels in all, 0.24% of the labelled pixels) the earlier region keeps the pixel, as the dataset's
+  he_to_binary_mask_final.m does; vertices up to one pixel outside the image (16 regions) are cut at its edge
+- >-
+  no voxel size: MicronsPerPixel differs between the 14 files (0.2457 to 0.2527), so the label array states none,
+  the TIFF resolution tags are 72 dpi (a print size), and the record's voxel_size_nm is null
+- >-
+  only the test zip is bound (from the draft): the record gives a file URL for MoNuSegTestData.zip only. The
+  training zip (37 TIFFs in Tissue Images/, 37 XMLs in Annotations/) is read by the same snippet, with
+  params.negative fill for the 21 nuclei its files mark NegativeROA; see the snippet's README
