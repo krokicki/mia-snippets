@@ -1,0 +1,131 @@
+record: datadoi-re-305-ut-gpcr004-cho-k1-segmentation
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/Flat-field corrected fluorescence images/*.tif
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+    partner: U-Net3 training/Manual ground truth/*.png
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/Bright-field images/*.tif
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+    partner: U-Net3 training/Manual ground truth/*.png
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/Flat-field corrected fluorescence images/*.tif
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+    exclude: U-Net3 training/Manual ground truth/*.png
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/Bright-field images/*.tif
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+    exclude: U-Net3 training/Manual ground truth/*.png
+labels:
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/Manual ground truth/*.png
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/Manual ground truth/*.png
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+  pairs_with: 1
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/U-Net3-FL-1 predictions/*.tif
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+    partner: U-Net3 training/Manual ground truth/*.png
+    invert: true
+  pairs_with: 0
+  label_key: auto_pred-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/U-Net3-FL-1 predictions/*.tif
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+    partner: U-Net3 training/Manual ground truth/*.png
+    invert: true
+  pairs_with: 1
+  label_key: auto_pred-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/U-Net3-FL-1 predictions/*.tif
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+    exclude: U-Net3 training/Manual ground truth/*.png
+    invert: true
+  pairs_with: 2
+  label_key: auto_pred-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-staged-glob-krokicki-39
+  urls:
+  - https://datadoi.ee/api/access/datafile/2950::U-Net3 training/U-Net3-FL-1 predictions/*.tif
+  params:
+    key: '([A-Z]\d+)_(\d+)_\d+_(\d+)Z\d+_.+_(\d+)\.\w+'
+    exclude: U-Net3 training/Manual ground truth/*.png
+    invert: true
+  pairs_with: 3
+  label_key: auto_pred-cell-semantic
+  segmentation_type: binary
+reasons:
+- 'snippet tiff-png-zip-staged-glob-krokicki-39 for every array: datadoi.ee (Dataverse) answers HEAD of the zip
+  without Content-Length, so harness list and every snippet that reaches a zip member by range stop with NeedsFetch.
+  This snippet stages the whole zip (776,191,689 bytes, once per job) with io.fetch, expands the member globs against
+  the staged zip, and stacks one single-plane image per member along z. z is a file index here: each plane is another
+  field of view of well F4, not a depth.'
+- 'what the zip holds (read from the staged zip): U-Net3 training/Bright-field images/ 191 .tif, Flat-field corrected
+  fluorescence images/ 191 .tif, U-Net3-FL-1 predictions/ 191 .tif, Manual ground truth/ 10 .png; all 904 x 1224,
+  every member deflated. Every plane of all ten arrays was read once while the snippet was written.'
+- 'key: the dataset README gives the names as <WellID>_<ReadID>_<ChannelID>_<Field of view ID>_<Focal plane ID>_<Channel
+  name>_<kinetic cycle ID>, e.g. F4_02_2_100Z4_RFP_001. The key is (well, read, field of view, kinetic cycle); it leaves
+  out the channel ID and channel name, which differ between the bright-field (1, Bright Field) and the RFP (2, RFP)
+  image of one field, and the focal plane. The fields are numbered 1 to 196 (a 14 x 14 montage by the Cytation metadata,
+  191 of them present), one focal plane each, so the key is unique in every folder. All ten arrays use the same key and
+  are therefore in the same order, by field number (1, 2, ..., 196, not 1, 10, 100).'
+- 'the focal plane is left out of the key because two manual masks name another plane than the images the zip holds:
+  F4_02_2_189Z5_RFP_001.png and F4_02_2_190Z5_RFP_001.png, where the fluorescence, bright-field and prediction folders
+  hold 189Z4 and 190Z4 (the README says a mask is named after the plane that was considered in focus). They are bound
+  to the Z4 images of the same field: there the manual mask and the U-Net3 prediction made from the Z4 image overlap
+  with IoU 0.935 and 0.936 (0.83 to 0.95 on the eight fields whose names agree; 0.03 to 0.21 against the
+  predictions of the fields next to it in the montage), and the RFP image is 3.7 and 3.6 times brighter inside the mask than outside (2.7 to 4.1 on the
+  other eight). Paired by whole name, these two masks have no image and the snippet raises.'
+- 'raws 0 and 1 (partner: the manual masks) are the 10 fields that have a manual mask, 171 to 178, 189 and 190; raws 2
+  and 3 (exclude: the same glob) are the other 181. A label must have its raw''s shape, so the 10 manual masks cannot be
+  bound to a 191-plane raw; with the two disjoint sets every field is in one raw per channel and no field is cropped
+  twice. A manual mask without an image, or a second mask for one field, raises.'
+- 'raws 0 and 2 are the flat-field corrected RFP (DiI) images, raws 1 and 3 the bright-field images of the same fields
+  (README: aligned with the fluorescence images), as in the draft: two raws per field set, not two channels, since the
+  masks were drawn on and predicted from the RFP image and each crop holds one of the two. Both uint16 as the record
+  says. The bright-field TIFFs carry the Cytation metadata, from which the snippet states 321.9 nm per pixel (394 um
+  over 1224 px, 291 um over 904 px); the fluorescence TIFFs were written again without it, so those raws state none.'
+- 'labels 0 and 1, manual_gt-cell-semantic, binary: the 10 PNGs of Manual ground truth/, uint8 with values 0 and 1,
+  hand-drawn cell cytoplasm masks (README), 1 on the cells; bound to the RFP image they were drawn on and to its
+  bright-field partner.'
+- 'labels 2 to 5, auto_pred-cell-semantic, binary: the U-Net3-FL-1 predictions (record: model predictions, not
+  manual), boolean TIFFs named like the RFP image, bound to both raws of each field set (partner / exclude as their
+  raws).'
+- 'invert: true on the predictions: these files store True on the background and False on the cells. In all 191 files
+  True covers 58 to 95 percent of the image; on the 10 fields with a manual mask the stored values overlap the manual
+  cell mask with IoU 0.004 to 0.04 and their complement with 0.83 to 0.95; and the RFP image is 2 to 4.6 times brighter
+  where the file stores False (those 10 fields and every sixth of the other 181). (The files are 1-bit TIFFs written by tifffile, whose default for a boolean array is
+  PhotometricInterpretation MINISWHITE: a TIFF viewer shows the cells white, a reader of the stored bits gets them as
+  False.) Without invert the label would mark the background as cell.'
+- 'not bound: the Ilastik zip (datafile/2949: HDF5 exported_data, class PNGs, 30 manual TIFFs with 0 = unlabelled),
+  which has the same transport problem, was not opened, and holds formats and partial labels this binding does not
+  claim.'
