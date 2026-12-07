@@ -1,0 +1,33 @@
+record: cambridge-17863-cam-7793-arabidopsis-sam-lineage
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: tiff-zip-staged-stack-krokicki-40
+  urls:
+  - https://api.repository.cam.ac.uk/server/api/core/bitstreams/95babfae-ae16-4dae-82f5-8656ceace4d6/content::PNAS/plant4/processed_tiffs/20hrs_plant4_trim-acylYFP.tif
+  params: {unit: um}
+labels:
+- snippet: tiff-zip-staged-stack-krokicki-40
+  urls:
+  - https://api.repository.cam.ac.uk/server/api/core/bitstreams/95babfae-ae16-4dae-82f5-8656ceace4d6/content::PNAS/plant4/segmentation_tiffs/20hrs_plant4_trim-acylYFP_hmin_2_asf_0_s_2.50_clean_3.tif
+  params: {background: 1}
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'tiff-zip-staged-stack-krokicki-40: the record''s data is one zip (PNAS.zip) whose server sends no Content-Length,
+  so no member can be reached by range (tiff-zip-member-krokicki-17: NeedsFetch); this snippet stages the zip
+  whole and presents one multi-page TIFF member as a zyx stack (tiff-zip-staged-instance-masks reads 2-D planes
+  only).'
+- Members bound are the record's technical.sample.urls (plant 4, 20 h, acylYFP and its cell segmentation).
+- 'background: 1 on the label: the record''s classes give id 1 as background (ids 1-328, 68% of the voxels are 1),
+  and the harness takes 0 for unlabelled; the snippet returns 1 as 0 and every cell id as stored.'
+- 'unit: um on the raw: its ImageJ calibration (XResolution 4552758/1000000 pixels per unit, spacing 0.26) names
+  the unit "pixel"; PNAS/plant4/plant4_tiff_resolutions.txt gives the same numbers for 20hrs as (x,y,z)-resolution
+  (0.2196471, 0.2196471, 0.26), and the record says they are um. z is that table''s 0.26, before the z-stretching
+  factor (1.274 for this time point) the deposit''s README divides by to measure cells. The label is a plain TIFF
+  with no calibration, so it takes no unit.'
+- 'label_key unknown-cell-instance: annotations.source is unknown, the label array''s classes name ''cell'',
+  encoding is instance-ids.'
+- 'No axes override: the files give zyx for both (ImageJ ZYX raw; plain multi-page label TIFF, pages are z), as
+  the record does.'
