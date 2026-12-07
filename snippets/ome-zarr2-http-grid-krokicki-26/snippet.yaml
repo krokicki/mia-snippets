@@ -1,0 +1,12 @@
+name: ome-zarr2-http-grid-krokicki-26
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image (NGFF multiscales, axes from t c z y x) at a plain HTTP(S) URL, optionally presented on the voxel grid of another OME-Zarr v2 level (grid), placed by the scale and translation both images' multiscales give that level, so a label that is an offset crop of its raw pairs with it; outside its own extent it reads as fill_value; chunk keys derived from .zarray, so no directory listing is needed (S3 over https).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of a level array of another OME-Zarr v2 image (directory or .zarray), normally the raw level this label pairs with. The array then has that level's spatial shape: its voxel 0 sits at index (translation - grid translation) / scale, both taken from the multiscales coordinateTransformations of the two levels (same scale and a whole-voxel shift required; an error lists every level's scale and translation of both images), and every voxel outside its own extent reads as fill_value. For a label that is an offset crop of its raw, or to have a same-shape label's placement checked; reason required in binding"}
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the image has more than one timepoint, not allowed when it has no t axis; a t axis of length 1 is dropped without it. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis. Without it the c axis stays; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-27075514-jrc-mus-nacc-1-fib-sem]
+supersedes: null

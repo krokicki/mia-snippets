@@ -1,0 +1,21 @@
+record: figshare-27075514-jrc-mus-nacc-1-fib-sem
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+  - snippet: ome-zarr2-http-grid-krokicki-26
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-nacc-1/jrc_mus-nacc-1.zarr/recon-1/em/fibsem-uint8/s0/.zarray"]
+    params: {}
+labels:
+  - snippet: ome-zarr2-http-grid-krokicki-26
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-nacc-1/jrc_mus-nacc-1.zarr/recon-1/labels/groundtruth/crop115/mito/s1/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-nacc-1/jrc_mus-nacc-1.zarr/recon-1/em/fibsem-uint8/s0/.zarray"}
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr2-http-grid-krokicki-26: the record's arrays are levels of OME-Zarr v2 images (NGFF 0.4 multiscales, zstd chunks, dimension_separator '/') in an S3 bucket read over https, which has no directory index, and the label is an offset crop of the raw that only pairs with it when it is placed on the raw's grid by the two images' multiscales"
+  - "urls are level arrays with '/.zarray' appended: the snippet takes a level's directory or its .zarray, and the .zarray is an object that exists, so a whole-file fetch of a binding url gets a file with validators instead of the directory's 404"
+  - "raw: the record's EM image em/fibsem-uint8, level s0 (zyx 563x2442x2361 uint8, scale 4 nm, translation 0 in its multiscales), the full resolution the record describes"
+  - "label: crop115/mito level s1, not s0: s1 is the level with the raw's scale (4 nm, zyx 300x300x300); s0 is 2 nm (600^3), twice the raw's resolution, and the snippet refuses to place it on the 4 nm grid"
+  - "grid on the label = the raw level it pairs with: the multiscales give mito/s1 translation [0, 8000, 6400] nm and the raw s0 translation [0, 0, 0] at scale 4 nm, so the crop's voxel 0 is raw index (z 0, y 2000, x 1600), a whole-voxel shift, and the crop lies inside the raw (z 0-299, y 2000-2299, x 1600-1899); the record's translation [-1, 7999, 6399] nm is that of s0, whose 2 nm voxels start at the same corner. Outside the crop the label reads as fill_value 0: not annotated there"
+  - "label_key manual_gt-mitochondria-instance and segmentation_type instance, as in the issue's draft binding: crop115/mito/.zattrs says cellmap annotation_type instance_segmentation (absent 0, unknown 255) for class mito; s1 holds the ids 0-9 and no 255"
