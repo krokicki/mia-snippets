@@ -1,0 +1,12 @@
+name: png-bmp-zip-canvas-glob-krokicki-74
+spec_version: 1
+summary: RGB images of differing height and width, each an 8-bit RGB PNG or an uncompressed 24-bit BMP told apart by the file's first bytes and not by its name (a set that mixes both under one extension), chosen by glob from the members of a zip - one image per z plane with R, G, B as the c axis (zcyx, uint8), each image's pixels unchanged in the centre of a canvas the binding gives and 0 around them; an image larger than the canvas raises. Without `canvas`, open reads every chosen image's header and its error names the smallest canvas that holds them all.
+formats: [png, other]
+containers: [zip, http, s3]
+params:
+  glob: {type: str, required: false, doc: "needed (not marked required so that the snippet's own error can list the zip's folders when it is missing): fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`; a `[` must be written `[[]`, spaces and parentheses are literal), e.g. 'SMIDS/Normal_Sperm/*.bmp'; every match is one z plane, sorted by name as strings ('x (10).bmp' before 'x (2).bmp'). Anchor it at the folder"}
+  canvas: {type: list, required: false, doc: "needed (not marked required so that the snippet's own error can say what to give): [height, width] of every plane, at least the largest height and the largest width among the array's images. Bind without it first: open then reads the header of every image glob chooses and fails with the range of their heights and widths and the smallest canvas that holds them all. An image sits unchanged in the centre of its plane, at row (height - h) // 2 and column (width - w) // 2, and the rest of the plane is 0. An image larger than the canvas raises at read, naming the file and its size; nothing is cropped; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of images (z planes) the array must have, from a complete listing. Open fails on another number, so a changed zip is noticed instead of shifting z; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [mendeley-6xvdhc9fyb-smids-sperm-morphology]
+supersedes: null

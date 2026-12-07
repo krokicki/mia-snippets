@@ -1,0 +1,28 @@
+record: mendeley-6xvdhc9fyb-smids-sperm-morphology
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: c3d3b3a61128e60bdd321ee3f748d206a179461d
+raw:
+  # raw 0: Normal_Sperm, 1,021 crops (179 PNG, 842 BMP), 107 to 250 high, 144 to 259 wide
+  - snippet: png-bmp-zip-canvas-glob-krokicki-74
+    urls: ["s3://prod-dcd-datasets-public-files-eu-west-1/3aa41f89-5d39-441f-b5c0-41db21f663da"]
+    params: {glob: "SMIDS/Normal_Sperm/*.bmp", canvas: [250, 259], count: 1021}
+  # raw 1: Abnormal_Sperm, 1,005 crops (53 PNG, 952 BMP), 105 to 264 high, 142 to 258 wide
+  - snippet: png-bmp-zip-canvas-glob-krokicki-74
+    urls: ["s3://prod-dcd-datasets-public-files-eu-west-1/3aa41f89-5d39-441f-b5c0-41db21f663da"]
+    params: {glob: "SMIDS/Abnormal_Sperm/*.bmp", canvas: [264, 258], count: 1005}
+  # raw 2: Non-Sperm, 974 crops (248 PNG, 726 BMP), 80 to 262 high, 122 to 253 wide
+  - snippet: png-bmp-zip-canvas-glob-krokicki-74
+    urls: ["s3://prod-dcd-datasets-public-files-eu-west-1/3aa41f89-5d39-441f-b5c0-41db21f663da"]
+    params: {glob: "SMIDS/Non-Sperm/*.bmp", canvas: [262, 253], count: 974}
+labels: []
+reasons:
+  - "png-bmp-zip-canvas-glob-krokicki-74 instead of the draft's image-tiles-glob-krokicki-9: the 3,000 members of SMIDS.zip are all named .bmp, but by their first bytes 2,520 are uncompressed 24-bit BMPs and 480 are 8-bit RGB PNGs, mixed in one numbering per folder (record alignment_notes; the record's probe found 15 PNG and 9 BMP among 24), and their height and width differ from file to file (record shape_varies; 80 to 264 pixels high and 122 to 259 wide over all files). The PNG readers raise on the BMPs, jpeg-bmp-tiles-glob raises on the PNGs, and none of them stacks files of differing size. This snippet goes by each file's first bytes, decodes both formats as R, G, B uint8 and puts each image on a z plane of one canvas (zcyx)"
+  - "the planes are padded: each file's pixels are unchanged in the centre of a plane of params.canvas, at row (H - h) // 2 and column (W - w) // 2, and the rest of the plane is 0. The fill is not data: 55% (Abnormal_Sperm) to 58% (Normal_Sperm) of an array is fill, an image covering 20% to 89% of its plane (41% to 44% in the median). The photographs have a bright background (the median value of an image is 163 to 213, and 799 of the 86 million image pixels are black), so the fill is a black frame the images do not have, and a crop's intensity stretch includes it. A crop (250 to 256 pixels, nearly the whole canvas) holds one sperm crop whole or all but its outer rows; harness crop made 8 of 8 crops with none rejected for content. A human should decide whether crops of this kind are wanted; nothing is cropped or resampled, and one array per file (3,000 binding entries) is the only reading without fill"
+  - "three raws, one per class folder (Normal_Sperm 1,021, Abnormal_Sperm 1,005, Non-Sperm 974 files, 3,000 in all, as the record's layout says), globs anchored at the folder, so the image-level class given by the folder name (record alignment_notes) stays separable. Each raw is a z stack of independent crops in member-name order as strings ('Normal_Sperm (1).bmp', then '(10)', '(100)', '(1000)', ...), not a 3D volume (record dimensionality 2D)"
+  - "urls: the zip itself at the record's data.download_url (s3://, the only data URL the record gives; the harness reads it as https://prod-dcd-datasets-public-files-eu-west-1.s3.amazonaws.com/3aa41f89-5d39-441f-b5c0-41db21f663da), with the folder pattern in params.glob, not the draft's `<zip>::<glob>` urls: harness fetch and stage fetch every binding url, and the zip is one 94.2 MB download where a member glob is 3,000 requests"
+  - "canvas [250, 259], [264, 258] and [262, 253]: the largest height and the largest width among each folder's files, as the snippet's own error names them for a binding without canvas (it reads every chosen file's header; the tallest and the widest are different files in each folder: Normal_Sperm (138) 250x167 and (132) 201x259, Abnormal_Sperm (311) 264x164 and (476) 184x258, Non-Sperm (41) 262x191 and (577) 234x253, height x width). All 3,000 planes were then read through the snippet from S3 and compared with a separate decoding of the downloaded zip by other decoders (pypng for the PNGs, imagecodecs.bmp_decode for the BMPs): each plane holds its file's pixels at the stated place and 0 elsewhere"
+  - "count 1021, 1005 and 974 from the zip's listing (record layout, listing_complete: true), so a changed zip is noticed instead of shifting z"
+  - "c = R, G, B in both formats: a BMP stores B, G, R and its bottom row first, which the snippet reorders, so plane 1 of raw 0 (the BMP 'Normal_Sperm (10).bmp', 166x170, values 28 to 233) and plane 0 (the PNG 'Normal_Sperm (1).bmp', 165x155, values 12 to 240) have the record's shapes and value ranges and the same channel order (red brightest, means 192/178/180 and 203/196/188)"
+  - "no labels bound: the record's annotations are image-level classes given by the folder name, no pixel label array exists; the binding format has no per-image class label"
+  - "voxel size: none; the snippet reports None (the BMP headers' pixels per metre are 0 and the PNGs have no pHYs chunk) and the record's voxel_size_nm is null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
