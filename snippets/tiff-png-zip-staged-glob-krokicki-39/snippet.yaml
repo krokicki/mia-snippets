@@ -1,0 +1,13 @@
+name: tiff-png-zip-staged-glob-krokicki-39
+spec_version: 1
+summary: Single-plane grey TIFF or PNG members (told apart by magic bytes) of a zip that is staged whole with io.fetch(<zip url>) and read locally, for a server that sends no Content-Length (where io.open, io.fetch, io.list and io.expand of a member all raise NeedsFetch). The snippet expands member globs itself and stacks the members along z, ordered by a key taken from each name (`key`, a regular expression), so that folders that name one field differently pair plane for plane; `partner` keeps only the members that have a file in another folder (the images that have a mask), `exclude` only those that have none, and `invert` returns the logical NOT of a boolean mask whose object is stored as False.
+formats: [tiff, png]
+containers: [zip]
+params:
+  key: {type: str, required: false, doc: "a regular expression matched against the whole base name (the member name after its last /, extension included) of every file; a file's key is what its capture groups hold, in order. Planes are ordered by key (digit runs compare as numbers), `partner` and `exclude` compare keys, and arrays that pair are bound with the same key. A name it does not match raises, and so do two members with one key. Without it the key is the base name without its extension; reason required in binding"}
+  partner: {type: str, required: false, doc: "a member name or glob in the same zip (not a url): keep only the members whose key is the key of a file it names, e.g. the images that have a mask. A file it names without a member of this array raises and lists them. Not together with exclude; reason required in binding"}
+  exclude: {type: str, required: false, doc: "a member name or glob in the same zip (not a url): drop the members whose key is the key of a file it names, the complement of partner. A file it names without a member of this array raises and lists them. Not together with partner; reason required in binding"}
+  invert: {type: bool, required: false, doc: "true: the members are boolean (1-bit) masks that store False on the object and True elsewhere; the array is their logical NOT. A member of another dtype raises. Whether a mask needs it is seen in its values against its image, not in the file (the snippet's README says how); reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [datadoi-re-305-ut-gpcr004-cho-k1-segmentation]
+supersedes: null
