@@ -1,0 +1,43 @@
+record: endonuke-endometrium-ihc-nuclei-keypoints
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: 462681ec1d858aaf8a7ff53d94c820433912b4ed
+raw:
+  # raw 0: the 1,566 tiles of 200x200 pixels of the bulk subset (1,740 tiles, each annotated by one of 7 annotators)
+  - snippet: png-zip-xy-class-points-krokicki-85
+    urls: ["https://ispras.ru/conf/endonuke/data.zip"]
+    params: {images: "data/dataset/images/*.png", tiles: "data/dataset/labels/bulk/*/*.txt", size: [200, 200], count: 1566}
+  # raw 1: the 174 tiles of 400x400 pixels of the bulk subset
+  - snippet: png-zip-xy-class-points-krokicki-85
+    urls: ["https://ispras.ru/conf/endonuke/data.zip"]
+    params: {images: "data/dataset/images/*.png", tiles: "data/dataset/labels/bulk/*/*.txt", size: [400, 400], count: 174}
+labels:
+  - snippet: png-zip-xy-class-points-krokicki-85
+    urls: ["https://ispras.ru/conf/endonuke/data.zip"]
+    params: {images: "data/dataset/images/*.png", tiles: "data/dataset/labels/bulk/*/*.txt", size: [200, 200], count: 1566,
+             points: "data/dataset/labels/bulk/*/*.txt", classes: [stroma, epithelium, other]}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-points
+    segmentation_type: semantic
+  - snippet: png-zip-xy-class-points-krokicki-85
+    urls: ["https://ispras.ru/conf/endonuke/data.zip"]
+    params: {images: "data/dataset/images/*.png", tiles: "data/dataset/labels/bulk/*/*.txt", size: [400, 400], count: 174,
+             points: "data/dataset/labels/bulk/*/*.txt", classes: [stroma, epithelium, other]}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-points
+    segmentation_type: semantic
+reasons:
+  - "png-zip-xy-class-points-krokicki-85 for raw and labels instead of the draft's jpeg-png-zip-rgb-glob and png-yolo-zip-glob: the labels are headerless text files of 'x y class' lines (labels/bulk/ptg1/1033.txt starts '35 43 2'), which no catalog snippet reads (png-yolo-zip-glob wants five-field YOLO rows), and they lie in annotator folders apart from the images, each covering some of the tiles. This snippet marks each file's points on the grid of the image of the same file name and chooses the raw's tiles by the same names, so plane k of raw and label is the same tile"
+  - "urls: the zip in data.download_url, read by range (its directory, the points files at its end and the blocks of the chosen tiles, 225 MB in the smoke); the patterns go in params, as in the draft's raw. The draft's label url was a member glob, which this snippet does not take"
+  - "images data/dataset/images/*.png: the annotated tiles (record arrays[0]). images_context/ (the surroundings of each tile, record arrays[1]) has no annotation and is not bound"
+  - "tiles data/dataset/labels/bulk/*/*.txt in raw and label: the bulk subset, 1,740 of the 1,780 tiles, each annotated by exactly one of the seven annotators (ptg1-3 pathologists, stud1-4 students; 90, 90, 88, 330, 684, 308 and 150 files), so one pattern over the seven folders gives one points file per tile. Which annotator made a plane's label is not kept in the array; one annotator's tiles are bound with tiles and points .../bulk/<annotator>/*.txt instead"
+  - "size, one raw per size: the tiles are 200x200 (1,566 of the bulk tiles) or 400x400 pixels (174; a slide has one size) and an array has one shape. Nothing is padded or resampled. The sizes and counts are the list the snippet's open error gives without size, read from every tile's PNG header; the draft's jpeg-png-zip-rgb-glob took the first tile's 200x200 for all 1,780"
+  - "count 1566 and 174: the planes each array has now, so that a changed zip is noticed"
+  - "points data/dataset/labels/bulk/*/*.txt with classes [stroma, epithelium, other]: the label is 0 with class id + 1 at each point's pixel (1 stroma, 2 epithelium, 3 other), so class 0 is not background. The class names are the record's (from the project page; the files hold ids only). x is the column and y the row, counted from 0 (snippet README: the tiles are darkest at the points read this way)"
+  - "segmentation_type semantic: every marked pixel holds a class; label_key manual_gt-nucleus-points as in the draft (annotations.source manual, encoding points-table). The binding schema has no points type: a nucleus is one pixel, and 0 means 'no nucleus centre here', not 'no nucleus'"
+  - "no radius: a point marks exactly its pixel, which is all the files state. A human who wants a visible mark can set radius (a disc in pixels); it is a mark size, not a nucleus's extent"
+  - "the alpha sample of the RGBA tiles is dropped: it is 255 everywhere except in 7 tiles of raw 0 (741-744, 941-943) that reach past the lower edge of their slide, where the rows below it have alpha 0 and RGB 0; those rows are 0 in the array"
+  - "not bound: the 40 agreement tiles (labels/agreement/{hidden,posterior,preliminary}, all 200x200, in no bulk folder), each annotated by all seven annotators. They are one raw with seven labels, each needing its own label_key, and the record names one label; the snippet reads them (README: one raw with tiles data/dataset/labels/agreement/*/*/*.txt and one label per annotator with points .../agreement/*/<annotator>/*.txt; all seven checked against the files). A human decides whether they are wanted and under which keys"
+  - "voxel size: the snippet reports None (the PNGs carry none; record voxel_size_nm null). The project page's 100x100 um per tile would make raw 0 500 nm and raw 1 250 nm per pixel"
+  - "the label dtype warning is expected: the record gives the points table's dtype (int64); the painted class ids are uint8"
+  - "crops: harness crop draws a raw in proportion to its crop positions, and a 200x200 tile is cropped whole (one position) where a 400x400 tile has 145 x 145, so nearly all crops of this binding come from raw 1 (8 of 8 in the test). Smoke reads raw 0"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
