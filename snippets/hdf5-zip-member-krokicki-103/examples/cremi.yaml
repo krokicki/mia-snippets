@@ -1,0 +1,115 @@
+record: cremi
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 6673470e0e23bb62da2b1dfd5cdd83d3b2edbc09
+raw:
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_A_20160501.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_B_20160501.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_C_20160501.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_A%2B_20160601.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_B%2B_20160601.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_C%2B_20160601.hdf
+  params:
+    key: volumes/raw
+labels:
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_A_20160501.hdf
+  params:
+    key: volumes/labels/neuron_ids
+  pairs_with: 0
+  label_key: unknown-neurite-instance
+  segmentation_type: instance
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_B_20160501.hdf
+  params:
+    key: volumes/labels/neuron_ids
+  pairs_with: 1
+  label_key: unknown-neurite-instance
+  segmentation_type: instance
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_C_20160501.hdf
+  params:
+    key: volumes/labels/neuron_ids
+  pairs_with: 2
+  label_key: unknown-neurite-instance
+  segmentation_type: instance
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_A_20160501.hdf
+  params:
+    key: volumes/labels/clefts
+    background: [18446744073709551615]
+  pairs_with: 0
+  label_key: unknown-synapse-instance
+  segmentation_type: instance
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_B_20160501.hdf
+  params:
+    key: volumes/labels/clefts
+    background: [18446744073709551615]
+  pairs_with: 1
+  label_key: unknown-synapse-instance
+  segmentation_type: instance
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://cremi.org/static/data/sample_C_20160501.hdf
+  params:
+    key: volumes/labels/clefts
+    background: [18446744073709551615]
+  pairs_with: 2
+  label_key: unknown-synapse-instance
+  segmentation_type: instance
+reasons:
+- 'File URLs: the record''s only data URL, https://cremi.org/data/, is an HTML page (harness list: directory
+  with 0 entries); harness describe --text of it gives the same-host download links
+  /static/data/sample_A|B|C_20160501.hdf (training) and sample_A+|B+|C+_20160601.hdf (test), which are bound
+  here.'
+- 'Cropped versions bound, not the *_padded_* files: the page calls them cropped and padded versions of the
+  same six volumes (record n_items: 6), so the padded files would duplicate the data.'
+- 'Snippet hdf5-zip-member-krokicki-103 on plain URLs with keys volumes/raw, volumes/labels/neuron_ids and
+  volumes/labels/clefts: the three datasets of each training file that the snippet''s key error lists at [125,
+  1250, 1250], raw uint8 and the labels uint64 (the other numeric datasets, under annotations/, are tables of
+  ids and locations); the record''s annotations.format names them. The test files hold volumes/raw only.'
+- 'axes left at the default zyx: the datasets are stored [125, 1250, 1250] and their resolution attribute is
+  [40, 4, 4], the record''s z=40, y=x=4 nm in that order. The snippet reads voxel_size_nm z 40, y 4, x 4 from
+  that attribute for all twelve arrays.'
+- 'background [18446744073709551615] on clefts: the files store ''no cleft'' as uint64 max, not 0. Read as
+  stored, harness describe --binding gave fraction_nonzero 1.0 and id_max 18446744073709551615 on every
+  measured plane with only 2-11 ids; with the param the same planes measure fraction_nonzero 0.0005-0.011 with
+  1-10 ids between 743 and 10854. No 0 is stored anywhere in the three clefts volumes (every voxel read:
+  99.8%, 99.8% and 99.3% are uint64 max, the rest 123, 131 and 165 ids between 604 and 10877), so 0 is not in
+  the list; the snippet refuses a region that stores one.'
+- 'no background on neuron_ids: dense, every pixel belongs to a neuron. The three volumes store neither 0 nor
+  uint64 max (every voxel read; ids 885-748571), and describe --binding gives fraction_nonzero 1.0 on every
+  plane.'
+- 'Test volumes A+, B+, C+ are raw only (record: three unlabeled test volumes).'
+- 'label_key provenance ''unknown'': annotations.source is unknown.'
+- 'neuron_ids -> class ''neurite'', kind instance: record says neuron segmentation / instance-segmentation;
+  describe --binding on 5 planes per volume gives 86-406 ids per plane, median_components 1.0.'
+- 'clefts -> class ''synapse'' (record: synaptic cleft segmentation), kind instance: describe --binding gives
+  1-10 ids per plane, all but one with one component (max_components 1-2).'

@@ -1,0 +1,14 @@
+name: hdf5-zip-member-krokicki-103
+spec_version: 1
+summary: "One HDF5 dataset (params.key) from a zip member or a plain URL, via h5py, presented in czyx order; deflated members are fetched whole. As hdf5-zip-member-krokicki-94 (axes, MATLAB order, flip), plus: `background` names the stored value(s) of a label that mean no object and returns them as 0 (CREMI's volumes/labels/clefts stores its background as 18446744073709551615, uint64 max, which read as stored makes every pixel an object), and the voxel size is also read from the dataset's `resolution` attribute (CREMI format: nm per dimension in storage order), not from element_size_um alone."
+formats: [hdf5, other]
+containers: [zip, http, s3]
+params:
+  key: {type: str, required: true, doc: "HDF5 path of the dataset to read, e.g. 'volumes/raw', 'volumes/labels/clefts', '/label' or 'mibModel'; one array per key. Missing or not in the file, the error lists the file's numeric datasets with dtype and stored shape"}
+  axes: {type: str, required: false, doc: "one czyx letter per dataset dimension, in STORAGE order (y and x among them). Defaults by rank: yx / zyx / czyx, and xy / zxy for a MATLAB variable (MATLAB_class attribute; MATLAB's (row, column, slice) is stored reversed). The array is presented in czyx order either way. Reason required in binding"}
+  flip: {type: str, required: false, doc: "letters of the dataset's axes whose index is reversed (index i reads stored n-1-i), e.g. 'y'. For a label whose rows, columns or planes run opposite to the paired raw's as that raw's snippet reads them: a MIB model drawn over an MRC volume has row 0 at the MRC's last stored row. Set on evidence only; reason required in binding"}
+  background: {type: list, required: false, doc: "for a label: the stored values that mean no object, each returned as 0, e.g. [18446744073709551615]. Each is a whole number of the dataset's dtype, or the word 'max' for the dtype's largest value (18446744073709551615 for uint64); a single value may be given without the brackets. Set it when `harness describe --binding` measures fraction_nonzero 1.0 with the same id_max on every plane of a label that should be sparse. A value the dtype cannot hold is refused with the dtype's range. A stored 0 met beside a nonzero background is refused at read unless 0 is in the list too. Reason required in binding"}
+  ignore_voxel_size: {type: bool, required: false, doc: "true to report voxel_size_nm None when the file's element_size_um or resolution attribute is known to be wrong; reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [cremi]
+supersedes: hdf5-zip-member-krokicki-94
