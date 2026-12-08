@@ -1,0 +1,44 @@
+record: socr-3d-fibroblast-pc3-nuclei-nucleoli
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: e14ff721406ac90de03e1dcb953f3d5a4ace2a76
+raw:
+  - snippet: tiff-targz-object-masks-krokicki-80
+    urls: ["https://www.socr.umich.edu/data/3d-cell-morphometry-data/157.tar.gz"]
+    params: {member: "157/08_06_NormFibro_Fibrillarin_of_07_31_Slide2_num2_c0_g000.tif"}
+  - snippet: tiff-targz-object-masks-krokicki-80
+    urls: ["https://www.socr.umich.edu/data/3d-cell-morphometry-data/168.tar.gz"]
+    params: {member: "168/05_06_15_EMT_1X1_2nChamber_c0_g000.tif.gz"}
+labels:
+  - snippet: tiff-targz-object-masks-krokicki-80
+    urls: ["https://www.socr.umich.edu/data/3d-cell-morphometry-data/157.tar.gz"]
+    params: {objects: "157/masks_nuclei/*_c0_g000_mask-[0-9][0-9][0-9].tif"}
+    pairs_with: 0
+    label_key: auto_pred-nucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-targz-object-masks-krokicki-80
+    urls: ["https://www.socr.umich.edu/data/3d-cell-morphometry-data/157.tar.gz"]
+    params: {objects: "157/masks_nucleoli/*_c0_g000_mask-[0-9][0-9][0-9]-nucleoli-[0-9][0-9][0-9].tif"}
+    pairs_with: 0
+    label_key: auto_pred-nucleolus-instance
+    segmentation_type: instance
+  - snippet: tiff-targz-object-masks-krokicki-80
+    urls: ["https://www.socr.umich.edu/data/3d-cell-morphometry-data/168.tar.gz"]
+    params: {objects: "168/masks_nuclei/*_c0_g000_mask-[0-9][0-9][0-9].tif.gz"}
+    pairs_with: 1
+    label_key: auto_pred-nucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-targz-object-masks-krokicki-80
+    urls: ["https://www.socr.umich.edu/data/3d-cell-morphometry-data/168.tar.gz"]
+    params: {objects: "168/masks_nucleoli/*_c0_g000_mask-[0-9][0-9][0-9]-nucleoli-[0-9][0-9][0-9].tif.gz"}
+    pairs_with: 1
+    label_key: auto_pred-nucleolus-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-targz-object-masks-krokicki-80: the record's data are per-run tar.gz archives whose sub-volumes are TIFF members, plain .tif in the fibroblast runs and .tif.gz in the PC3 runs, with one full-frame mask TIFF per segmented nucleus and nucleolus (technical.layout, technical.arrays); tiff-targz-members reads one member, refuses a .tif.gz member and fails with a MemoryError before the end of 157.tar.gz, where the nucleus masks lie"
+  - "raw 0, member 157/..._c0_g000.tif: the DAPI sub-volume g000 of run 157 (proliferating fibroblasts), the archive's first TIFF, named in full; read as zyx 31x1024x1024 uint8. raw 1, member 168/..._c0_g000.tif.gz: the DAPI sub-volume of run 168 (PC3, EMT), the record's sample archive and a gzipped member; read as zyx 80x1024x1024 uint8"
+  - "one raw per channel file, c0 only: the record gives c0 as uint8 and c1/c2 as uint16, one file each, and the masks are named after the c0 file (<base>_c0_gNNN_mask-MMM); c1 and c2 of the same sub-volume would be bound as further raws with member */*_c1_g000.tif* and */*_c2_g000.tif*"
+  - "objects <run>/masks_nuclei/*_c0_g000_mask-[0-9][0-9][0-9].tif(.gz) and <run>/masks_nucleoli/*_c0_g000_mask-[0-9][0-9][0-9]-nucleoli-[0-9][0-9][0-9].tif(.gz): the record's label path_patterns, narrowed to the sub-volume g000 the raw is, so each label is all the masks of its raw's field: 3 nuclei and 5 nucleoli in 157 g000, 8 nuclei and 14 nucleoli in 168 g000 (the numbers 0000168_c0.lst and 0000168_c2.lst list). Each mask file is one object on the sub-volume's full grid (zyx 31x1024x1024 and 80x1024x1024 uint16), so the ids are instance ids, 1..n in the order of the file names"
+  - "label keys auto_pred-<class>-instance, segmentation_type instance: the masks come from an automatic segmentation followed by a curation filter (README_168.txt), classes nucleus and nucleolus from the record's arrays, one id per mask file"
+  - "the masks are read in the rows' stored order although their TIFFs carry Orientation 4 (bottom-left): measured on both archives, the nuclei masks as stored lie on the DAPI signal (mean c0 inside the masks 46.7 against 0.2 outside in 157 g000, 62.8 against 2.0 in 168 g000; flipped in y 2.7 and 8.2), and every nucleolus voxel lies inside a nucleus mask"
+  - "voxel size: the c0 files state y and x (ImageJ unit cm with X/YResolution: 131.788 nm, the record's value) and no z spacing; the mask files state none"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
