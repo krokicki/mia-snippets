@@ -1,0 +1,12 @@
+name: nwb-volume-voxel-mask-krokicki-86
+spec_version: 1
+summary: "One image volume of an NWB (HDF5) file at a plain URL (params.key, e.g. acquisition/NeuroPALImageRaw/data: an ndx-multichannel-volume MultiChannelVolume stored x, y, z, channel), returned with its axes in czyx order, values and dtype as stored; and, with params.voxel_mask, a label on the same grid without c from a PlaneSegmentation's voxel_mask table (compound rows x, y, z, weight in voxel indices of the volume, split into ROIs by voxel_mask_index): 0 background and, at each listed voxel, the 1-based number of its ROI (its row in the PlaneSegmentation). Voxel size from grid_spacing of the imaging volume the image links to. Written for DANDI 000714 (NeuroPAL C. elegans, one neuron-centre voxel per ROI)."
+formats: [hdf5]
+containers: [http]
+params:
+  key: {type: str, required: true, doc: "HDF5 path of the image dataset, e.g. 'acquisition/NeuroPALImageRaw/data'. Alone it is the raw array; with voxel_mask it names the grid the label is painted on (give the label the key, and the axes, of the raw it pairs with). A path that is not a dataset raises with the members of the last group reached and the file's image datasets (path, shape, dtype, neurodata_type of the group)"}
+  axes: {type: str, required: false, doc: "storage order of the dataset at key: one of the letters c, z, y, x per dimension, e.g. 'xyzc'. Default: by the neurodata_type of the dataset's group, MultiChannelVolume -> xyzc; any other type raises and asks for it. The array is reported and returned in czyx order whatever the storage order. Reason required in binding"}
+  voxel_mask: {type: str, required: false, doc: "makes the array a label. HDF5 path of the voxel_mask column of a PlaneSegmentation, e.g. 'processing/NeuroPAL/NeuroPALSegmentation/NeuroPALNeurons/voxel_mask': a 1-D compound table with whole-number fields x, y, z, voxel indices (from 0) of the dataset at key; the dataset '<path>_index' beside it gives the row at which each ROI's voxels end (without it every row is one ROI). A path that is not such a table raises with the file's voxel mask tables; a voxel outside the grid of key raises. Reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [dandi-000714-neuropal-celegans-labeled-neurons]
+supersedes: null

@@ -1,0 +1,26 @@
+record: dandi-000714-neuropal-celegans-labeled-neurons
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: 462681ec1d858aaf8a7ff53d94c820433912b4ed
+raw:
+  - snippet: nwb-volume-voxel-mask-krokicki-86
+    urls: [https://api.dandiarchive.org/api/assets/1433e659-efe7-4abc-a3a8-d384e5686e2f/download/]
+    params: {key: acquisition/NeuroPALImageRaw/data}
+labels:
+  - snippet: nwb-volume-voxel-mask-krokicki-86
+    urls: [https://api.dandiarchive.org/api/assets/1433e659-efe7-4abc-a3a8-d384e5686e2f/download/]
+    params: {key: acquisition/NeuroPALImageRaw/data, voxel_mask: processing/NeuroPAL/NeuroPALSegmentation/NeuroPALNeurons/voxel_mask}
+    pairs_with: 0
+    label_key: manual_gt-neuron-points
+    segmentation_type: instance
+reasons:
+  - "snippet nwb-volume-voxel-mask-krokicki-86 for raw and label: NWB is HDF5 (record data.formats hdf5). The label is the voxel_mask table of a PlaneSegmentation, 118 rows of (x, y, z, weight), which hdf5-zip-member returns as stored ([118], no y and x: the draft's two failures); this snippet paints it on the grid of the raw volume. The raw is read by the same snippet so that both have the same axis order: the volume is stored x, y, z, channel, and this snippet returns it as czyx, planes as (y, x), where hdf5-zip-member with axes xyzc (the draft's raw) returns planes as (x, y)"
+  - "url: the record's technical.sample.urls entry (sub-8), the only data file URL the record gives; the DANDI download URL redirects to dandiarchive.s3.amazonaws.com, which serves ranges"
+  - "raw key acquisition/NeuroPALImageRaw/data: the raw dataset path from record technical.layout.tree and arrays[0].path_pattern; it is the only image dataset the snippet's open error lists for the file"
+  - "no axes param: the dataset's group is a MultiChannelVolume, which the snippet reads as stored x, y, z, channel, the record's arrays[0].axes (xyzc). It opens as czyx (4, 28, 388, 563), the record's 563 x 388 x 28 x 4 with the axes reordered and no value changed"
+  - "label key acquisition/NeuroPALImageRaw/data: the same as the raw, the grid the mask is painted on; the label opens as zyx (28, 388, 563)"
+  - "voxel_mask processing/NeuroPAL/NeuroPALSegmentation/NeuroPALNeurons/voxel_mask: the label path from record arrays[1].path_pattern (the draft's label key); x, y, z are voxel indices of the raw volume (record alignment same-grid). Checked on the file (snippet README): the summed channels are brightest at the marks as stored (mean z-score 12.4, against -0.1 with x and y swapped and 9.1 and 10.3 one plane off)"
+  - "each ROI of this dataset is one voxel, the neuron's centre (the PlaneSegmentation's description: 'Neuron centers ... Weight set at 1 for all voxels'), so the label is 118 marked voxels, 0 to 15 on a plane, not the neurons' extents; background 0 means 'no marked centre here'. The value at a mark is the ROI's 1-based row number (id + 1), ROI 1 being the neuron CEPVL in ID_labels"
+  - "voxel size: from the file, grid_spacing [0.33, 0.33, 1.0] micrometers (x, y, z) of general/optophysiology/NeuroPALImVol, which the image links to: z 1000, y 330, x 330 nm, the record's imaging.voxel_size_nm"
+  - "label_key manual_gt-neuron-points: annotations.source manual; the ROIs are neurons; encoding points-table -> points (unchanged from the draft)"
+  - "segmentation_type instance: one ROI per neuron, each with its own number (118 ROIs); the binding schema has no points type"
+  - "the label dtype warning is expected: the record gives 'unknown' for the table; the painted ROI numbers are uint16"
