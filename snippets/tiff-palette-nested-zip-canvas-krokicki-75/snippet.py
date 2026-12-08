@@ -124,10 +124,13 @@ def _measure(z: ZipFile, url: str, pattern: object, io: IO) -> tuple[Files, np.d
         memo = _MEASURED.setdefault(io, {})
     except TypeError:           # an `io` that takes no weak reference: measured anew for each array
         memo = {}
-    if (url, pattern) in memo:
-        return memo[url, pattern]
     names = [n for n in z.namelist() if not n.endswith("/")]
-    matched = sorted(n for n in names if fnmatchcase(n, pattern)) if isinstance(pattern, str) and pattern else []
+    if not isinstance(pattern, str):        # left out, or not a pattern: the error says what the zip holds
+        matched = []
+    elif (url, pattern) in memo:
+        return memo[url, pattern]
+    else:
+        matched = sorted(n for n in names if fnmatchcase(n, pattern))
     if not matched:
         raise ValueError(f"params.members {pattern!r} must be an fnmatch pattern over the zip's member names that "
                          f"matches the TIFF files of the array ('*' also crosses '/'). {url} holds: {_offers(names)}")
