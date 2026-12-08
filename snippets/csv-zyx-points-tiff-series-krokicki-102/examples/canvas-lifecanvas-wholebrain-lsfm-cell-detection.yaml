@@ -1,0 +1,110 @@
+record: canvas-lifecanvas-wholebrain-lsfm-cell-detection
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 6673470e0e23bb62da2b1dfd5cdd83d3b2edbc09
+raw:
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/NeuN_brain_5/image/::*.tif
+    params: {}
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/GFAP_brain_12/image/::*.tiff
+    params: {}
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/IBA1_brain_11/image/::*.tiff
+    params: {}
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/PV_brain_9/image/::*.tif
+    params: {}
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/TH_brain_7/image/::*.tif
+    params: {}
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/cFos_brain_8/image/::*.tif
+    params: {}
+labels:
+  - snippet: csv-zyx-points-tiff-series-krokicki-102
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/NeuN_brain_5/label/TRAIN/NeuN_brain5_region1_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/NeuN_brain_5/label/TRAIN/NeuN_brain5_region2_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/NeuN_brain_5/label/TRAIN/NeuN_brain5_region3_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/NeuN_brain_5/image/::*.tif
+    params:
+      label_values: [1]
+    pairs_with: 0
+    label_key: unknown-cell-points
+    segmentation_type: instance
+  - snippet: csv-zyx-points-tiff-series-krokicki-102
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/GFAP_brain_12/label/TRAIN/GFAP_brain12_region1_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/GFAP_brain_12/label/TRAIN/GFAP_brain12_region2_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/GFAP_brain_12/label/TRAIN/GFAP_brain12_region3_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/GFAP_brain_12/image/::*.tiff
+    params:
+      label_values: [-1]
+    pairs_with: 1
+    label_key: unknown-cell-points
+    segmentation_type: instance
+  - snippet: csv-zyx-points-tiff-series-krokicki-102
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/IBA1_brain_11/label/TRAIN/IBA1_brain11_region1_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/IBA1_brain_11/label/TRAIN/IBA1_brain11_region2_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/IBA1_brain_11/label/TRAIN/IBA1_brain11_region3_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/IBA1_brain_11/image/::*.tiff
+    params:
+      label_values: [-1]
+    pairs_with: 2
+    label_key: unknown-cell-points
+    segmentation_type: instance
+  - snippet: csv-zyx-points-tiff-series-krokicki-102
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/PV_brain_9/label/TRAIN/PV_brain9_region1_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/PV_brain_9/label/TRAIN/PV_brain9_region2_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/PV_brain_9/label/TRAIN/PV_brain9_region3_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/PV_brain_9/image/::*.tif
+    params:
+      label_values: [-1]
+    pairs_with: 3
+    label_key: unknown-cell-points
+    segmentation_type: instance
+  - snippet: csv-zyx-points-tiff-series-krokicki-102
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/TH_brain_7/label/TRAIN/TH_brain7_region1_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/TH_brain_7/label/TRAIN/TH_brain7_region2_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/TH_brain_7/label/TRAIN/TH_brain7_region3_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/TH_brain_7/image/::*.tif
+    params:
+      label_values: [-1]
+    pairs_with: 4
+    label_key: unknown-cell-points
+    segmentation_type: instance
+  - snippet: csv-zyx-points-tiff-series-krokicki-102
+    urls:
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/cFos_brain_8/label/TRAIN/cFos_brain8_region1_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/cFos_brain_8/label/TRAIN/cFos_brain8_region2_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/cFos_brain_8/label/TRAIN/cFos_brain8_region3_gt.csv
+      - https://images.lightsheetdata.com/388u1ei0otxmjkwpebn4/CANVAS-2025/cFos_brain_8/image/::*.tif
+    params:
+      label_values: [-1]
+    pairs_with: 5
+    label_key: unknown-cell-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. One single-page uint16 LZW YX TIFF per z plane, one folder per brain, one raw array per brain (the slice shapes differ per brain, record technical.arrays). image-tiles-glob-krokicki-9 stacks a folder's files in name order; tiff-series-glob cannot, because the names end in a channel tag (642160_445250_000000_Ch3.tif) that it takes for the file's number. Shapes [1869,8818,7487], [2184,10253,7414], [1963,10215,7402], [1921,10294,7428], [1840,10243,7428], [1634,10258,5599]: the plane counts are the record's per-brain slice counts."
+  - "raw globs: GFAP and IBA1 slices end in .tiff, the others in .tif (record layout tree). The glob names the extension, not '*': the NeuN, PV, TH and cFos image folders also hold a Thumbs.db."
+  - "name order is z order in every brain: five brains name their slices <x>_<y>_<zzzzzz>_<ch> with the z field zero-padded to six digits and rising; cFos_brain_8 names them <nnnn>_<x>_<y>_<zzzzzz>_<ch> with a zero-padded running number first (0000_431340_465490_032660_Ch2.tif, 0001_431340_465490_032640_Ch2.tif), its z field falling. The tables' z is the position in that order, measured below."
+  - "labels with csv-zyx-points-tiff-series-krokicki-102: each label is the three tables of one brain (label/TRAIN/<Marker>_brain<n>_region[1-3]_gt.csv) and that brain's series, bound with the raw's own glob so that plane k of the label is plane k of the raw. The snippet takes the listing for the number of planes and the first plane's header for rows and columns, and places the columns by the header's names: NeuN writes id,z,y,x,label, the other five brains id,x,y,z,label (GFAP without, IBA1, PV, TH and cFos with CRLF line ends). All 18 tables of the dataset are bound, 45,745 rows."
+  - "three tables in one label per brain: the tables of a brain are three annotated regions of one volume with one meaning, and a raw takes one label per label_key (the binding schema refuses the same key twice for a raw). A voxel holds the row's 1-based number counted through the brain's three tables in the order bound (region1, region2, region3), not the id column: the ids start at 0 (the background) and start again in every table, and NeuN's have gaps."
+  - "label_values: the label column is 1 in all 17,320 rows of the three NeuN tables and -1 in all 28,425 rows of the other fifteen (read from every table). Nothing in the tables or the record says what it means, and the snippet gives it no meaning: every row is painted. [1] for NeuN and [-1] for the others state what the tables hold; rows of both values are cell centroids by the record (technical.arrays alignment_notes) and by the pixels: the raw is bright at the marked voxels in every table of both kinds (next reasons)."
+  - "placement measured on pixels, one table of each column order (48 consecutive planes of the raw, strips read by range): the raw at the marked voxels is 1.71 sd above the sub-volume's mean for NeuN_brain5_region2 (551 rows on those planes) and 4.11 sd for cFos_brain8_region2 (776 rows); with x mirrored in the region, y mirrored, x and y exchanged or z mirrored it is -0.20 to +0.37 sd, and random voxels give -0.05 to +0.04. One voxel off on any axis is lower than unshifted and equally so in both directions (NeuN z 1.43/1.43, y 1.65/1.69, x 1.66/1.64; cFos z 3.64/3.92, y 3.96/3.92, x 3.92/3.87), and the intensity-weighted centroid of the raw around the marked voxels is within 0.03 voxels of them on every axis. So x is the column, y the row from the first stored row, z the 0-based position in the name-ordered series (for cFos too, whose names' z field runs the other way), all counted from 0."
+  - "every table through the snippet (six planes at each table's median z, the box of its points, against the raw's pixels): the labelled voxels are exactly the table's rows on those planes, with the numbers described, in all 18 tables. The raw at the labelled voxels is above the box's mean by 1.64 to 3.68 sd (NeuN), 1.21 to 6.49 (GFAP), 6.82 to 9.17 (IBA1), 3.38 to 18.42 (PV) and 4.16 to 6.54 (cFos), against -0.25 to +0.34 for the same labels mirrored in x or in y (GFAP region3, ten rows on its planes: +1.83 and +1.15 against +6.49). The snippet's README lists every table."
+  - "TH is a cytoplasmic stain, a cell a bright ring around a dark nucleus, so its centroids are not the bright voxels (as read +1.45, +0.85 and +3.41 sd for the three tables, in tissue that is bright throughout). The mean raw around the marked voxels of TH region1 and region2 rises from the centre to a ring 4 to 5 voxels out (+1.53 to +2.40 sd, 378 rows; +0.90 to +2.10 sd, 160 rows), most on the row's own plane and less with every plane away on both sides; the same rows mirrored in x or in y give flat profiles. The rings are centred on the rows as read."
+  - "no radius: the tables state a position and no size, and the record's encoding is points-table. A point is one voxel."
+  - "label_key unknown-cell-points: annotations.source is mixed -> unknown; the centroids are cell centroids (record description) -> cell; encoding points-table -> points. Unchanged from the draft."
+  - "segmentation_type instance: each row is one cell and holds its own number; the binding schema has no points type. Background 0 means 'no annotated centroid here'. The tables annotate three boxes per brain (300 x 300 x 150 voxels and the like), not the brain: outside them 0 is 'not annotated', and a sample must be taken where the annotations are."
+  - "the label dtype warning is expected: the record gives the tables' dtype as 'unknown'; the painted numbers are uint16."
+  - "label/TEST/ is empty in every brain (the benchmark's test annotations are not public), so nothing of it is bound."
