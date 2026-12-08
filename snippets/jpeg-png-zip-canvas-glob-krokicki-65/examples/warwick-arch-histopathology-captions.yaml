@@ -1,0 +1,24 @@
+record: warwick-arch-histopathology-captions
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: 3c3aa23d6c07ee69a00d6657878a3366e6c64508
+raw:
+  # raw 0: books_set, 4,270 PNGs (1,693 RGB, 2,577 RGBA with alpha 255 everywhere), 201x345 to 1627x1865
+  - snippet: jpeg-png-zip-canvas-glob-krokicki-65
+    urls: ["https://warwick.ac.uk/fac/cross_fac/tia/data/arch/books_set.zip"]
+    params: {glob: "books_set/images/*.png", canvas: [1627, 1865]}
+  # raw 1: pubmed_set, 3,272 JPEGs (4 of them grey) and 37 RGBA PNGs (alpha 255 everywhere), 134x179 to 1068x1050
+  - snippet: jpeg-png-zip-canvas-glob-krokicki-65
+    urls: ["https://warwick.ac.uk/fac/cross_fac/tia/data/arch/pubmed_set.zip"]
+    params: {glob: "pubmed_set/images/*", canvas: [1068, 1050]}
+labels: []
+reasons:
+  - "jpeg-png-zip-canvas-glob-krokicki-65 instead of the draft's jpeg-zip-canvas-glob: the pictures are JPEGs and PNGs (pubmed_set has both in one folder, books_set is PNG, 2,577 of them RGBA), and nearly every file has its own height and width (2,459 different sizes among the 4,270 books pictures, 1,439 among the 3,309 pubmed ones; names are UUIDs, so no glob or file number separates sizes). jpeg-zip-canvas-glob reads JPEGs only; jpeg-png-zip-rgb-glob requires every file to have the first one's size. This snippet tells JPEG from PNG by the first bytes and puts each picture on a z plane of one canvas"
+  - "the planes are padded: each picture's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is 0. The fill is not data: 78% of raw 0 and 73% of raw 1 is fill, and a crop drawn on these planes shows a figure panel, or part of one, with black around it (the panels themselves are mostly bright stained tissue on white, so the fill is a frame they do not have). A human should decide whether crops of this kind are wanted; nothing is cropped or resampled, and one array per file (7,579 binding entries) is the only reading without fill"
+  - "two raws, one per zip: books_set.zip with glob books_set/images/*.png (4,270 files) and pubmed_set.zip with glob pubmed_set/images/* (3,309 files: 3,272 .jpg and 37 .png, each read as what its first bytes say), every picture of the deposit once (the record's n_items 7,579). The globs are anchored at the folder because both zips carry __MACOSX/<folder>/._<name> sidecars that a bare *.png or *.jpg matches. One pubmed array and not one per extension: the snippet reads both kinds and the two canvases would differ little (JPEGs up to 1050x1050, PNGs up to 1068x1044). Each raw is a z stack of independent figures in member-name order (UUIDs, so the order means nothing), not a 3D volume (record dimensionality 2D)"
+  - "urls: the zip itself, with the folder pattern in params.glob, not a `<zip>::<glob>` url: harness fetch and stage fetch every binding url, and a zip is one download in pieces, where a member glob would be one request per picture"
+  - "canvas [1627, 1865] for books_set and [1068, 1050] for pubmed_set: the largest height and the largest width among each array's files (of different files: books 1627x1008 and 1240x1865, pubmed 1068x848 and 791x1050). Measured twice with the same result: by the snippet itself, which reads every matched file's header when params.canvas is left out and names the canvas in its error, and by downloading both zips and decoding all 7,579 members. The draft's [450, 600] was one sample's size. All 7,579 planes were then read through the snippet from the downloaded zips and compared with that separate decoding: each holds its file at rows (H - h) // 2, columns (W - w) // 2 and 0 elsewhere"
+  - "alpha: 2,577 books PNGs and all 37 pubmed PNGs are RGBA. Every one was decoded and its alpha is 255 at every pixel, so the snippet's rule (alpha dropped only when fully opaque, otherwise the file raises) loses nothing and no file of this deposit raises"
+  - "grey: 4 of the 3,272 pubmed JPEGs have one component (13bdf70f-cb8e-436b-b310-3cd6044dcd7e, 39bf41ca-bafc-45f9-a89f-8a25b89a7e98, 7ba64172-ecf2-4b13-a125-f07aa1883fee, e82291b8-9f10-4895-afea-b1e4657a2ccf). The snippet gives them as R = G = B, the grey value in each c plane, so the array stays zcyx with 3 channels as the record says (imaging.channels 3)"
+  - "labels: [] because the only annotation is text captions (captions.json: caption and uuid per picture, books_set also figure_id and letter); they are not spatial and the binding format has no per-image text. The captions are not carried by this binding"
+  - "voxel size: none; the snippet reports None (JPEG density and PNG pHYs are print sizes) and the record's voxel_size_nm is null: the pictures are published figure panels at varying magnification"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
