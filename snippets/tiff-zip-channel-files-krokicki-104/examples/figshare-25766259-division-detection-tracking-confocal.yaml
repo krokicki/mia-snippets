@@ -1,0 +1,61 @@
+record: figshare-25766259-division-detection-tracking-confocal
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 6673470e0e23bb62da2b1dfd5cdd83d3b2edbc09
+raw:
+  # raw 0: Tracking/video_0, 19 frames x 4 channels, zcyx (19, 4, 512, 512) uint8
+  - snippet: tiff-zip-channel-files-krokicki-104
+    urls: ["https://ndownloader.figshare.com/files/46163280::Division Detection and Tracking Dataset/Tracking/video_0/img_t=*_ch=*.tif"]
+    params: {key: 'img_t=(?P<z>\d+)_ch=(?P<c>\d+)\.tif$'}
+  # raw 1: Tracking/video_1, 19 frames x 4 channels, zcyx (19, 4, 512, 512) uint8
+  - snippet: tiff-zip-channel-files-krokicki-104
+    urls: ["https://ndownloader.figshare.com/files/46163280::Division Detection and Tracking Dataset/Tracking/video_1/img_t=*_ch=*.tif"]
+    params: {key: 'img_t=(?P<z>\d+)_ch=(?P<c>\d+)\.tif$'}
+  # raw 2: Tracking/video_2, 19 frames x 4 channels, zcyx (19, 4, 512, 512) uint8
+  - snippet: tiff-zip-channel-files-krokicki-104
+    urls: ["https://ndownloader.figshare.com/files/46163280::Division Detection and Tracking Dataset/Tracking/video_2/img_t=*_ch=*.tif"]
+    params: {key: 'img_t=(?P<z>\d+)_ch=(?P<c>\d+)\.tif$'}
+labels:
+  # the tracking maps of Tracking/video_0: zyx (19, 512, 512) uint16, one pixel per cell holding its track id
+  - snippet: tiff-zip-channel-files-krokicki-104
+    urls: ["https://ndownloader.figshare.com/files/46163280::Division Detection and Tracking Dataset/Tracking/video_0/[0-9]*.tif"]
+    params:
+      key: '/(?P<z>\d+)\.tif$'
+      pair_urls: ["https://ndownloader.figshare.com/files/46163280::Division Detection and Tracking Dataset/Tracking/video_0/img_t=*_ch=*.tif"]
+      pair_key: 'img_t=(?P<z>\d+)_ch=(?P<c>\d+)\.tif$'
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  # the tracking maps of Tracking/video_1: zyx (19, 512, 512) uint16, one pixel per cell holding its track id
+  - snippet: tiff-zip-channel-files-krokicki-104
+    urls: ["https://ndownloader.figshare.com/files/46163280::Division Detection and Tracking Dataset/Tracking/video_1/[0-9]*.tif"]
+    params:
+      key: '/(?P<z>\d+)\.tif$'
+      pair_urls: ["https://ndownloader.figshare.com/files/46163280::Division Detection and Tracking Dataset/Tracking/video_1/img_t=*_ch=*.tif"]
+      pair_key: 'img_t=(?P<z>\d+)_ch=(?P<c>\d+)\.tif$'
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  # the tracking maps of Tracking/video_2: zyx (19, 512, 512) uint16, one pixel per cell holding its track id (stored float32)
+  - snippet: tiff-zip-channel-files-krokicki-104
+    urls: ["https://ndownloader.figshare.com/files/46163280::Division Detection and Tracking Dataset/Tracking/video_2/[0-9]*.tif"]
+    params:
+      key: '/(?P<z>\d+)\.tif$'
+      pair_urls: ["https://ndownloader.figshare.com/files/46163280::Division Detection and Tracking Dataset/Tracking/video_2/img_t=*_ch=*.tif"]
+      pair_key: 'img_t=(?P<z>\d+)_ch=(?P<c>\d+)\.tif$'
+      dtype: uint16
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-zip-channel-files-krokicki-104 for raw and labels: the raw is one single-page 512x512 uint8 TIFF per frame and channel (img_t={T}_ch={C}.tif, T 1..19, C 1..4; both READMEs and the record's alignment_notes: stack by t and ch), deflated members of one zip. The snippet reads T and C from each name and returns zcyx (19, 4, 512, 512), z = frame, c = channel. tiff-zip-staged-glob-krokicki-53 reads one channel at a time as zyx, and tiff-channels-glob returns the 76 files as 76 planes"
+  - "three raws, Tracking/video_0, video_1 and video_2, one array per video folder: these are the folders that hold tracking maps, and a label pairs with the raw of its own folder. The draft bound video_0 alone; the other two read the same way"
+  - "key img_t=(?P<z>\\d+)_ch=(?P<c>\\d+)\\.tif$ on the raws: z is the frame number T and c the channel number C of the file name, each ordered as numbers, so z 0..18 are t=1..19 (the zip's name order is 1, 10, 11, ..., 19, 2) and c 0..3 are ch=1..4. The record names no stain or reporter for the channels, so all four are kept in file-name order"
+  - "key /(?P<z>\\d+)\\.tif$ on the labels, urls [0-9]*.tif: the tracking maps are {T}.tif (Tracking/README.txt: numbered 1 to 19, the timestamp of the frame); the glob takes them and not img_t=* or seg_t=*, and z 0..18 are 1.tif..19.tif"
+  - "pair_urls and pair_key on every label are its raw's urls and key: open_array reads the raw's 19 frame numbers from its file names and raises unless they equal the label's 19, so map N.tif is paired with frame t=N at every open and not only argued here. Checked independently while the snippet was written: every spot of _Tracks.xml at TrackMate frame f (0-based) lies on a dot of map f+1 in all three videos (458, 409 and 513 spots), and the dots lie on bright cells of the raw frame of the same number (mean of the brightest channel under the dots 120 to 152, against 42 to 61 with the image transposed or the frames in name order)"
+  - "dtype uint16 on label 2: the 19 tracking maps of Tracking/video_2 are stored as float32 (those of video_0 and video_1 as uint16, big-endian ImageJ files), holding whole numbers 1..142. The snippet converts and raises on any value that is not the same number as uint16; all 19 maps convert. The record gives uint16 for this array"
+  - "label_key unknown-cell-instance, segmentation_type instance (from the draft): annotations.source is unknown; Tracking/README.txt says each cell is a dot whose value is the number of its track. The labels are point labels: 8 to 51 nonzero pixels per 512x512 plane, one pixel per cell (in video_1, maps 14 and 15 hold one id on two pixels), values up to 207. An id is a track, so it is the same cell across the frames of one video, and ids are numbered per video. The record's encoding for this array is 'other'"
+  - "seg_t=N.tif is left out (as in the draft): values 0/1 with 0 to 339 pixels set per plane (at most 20 on Tracking/video_0), so it is not the cell segmentation the README names, and what it marks cannot be told. The snippet reads it (key seg_t=(?P<z>\\d+)\\.tif$, zyx (19, 512, 512) uint8) if it is wanted"
+  - "Division Detection/video_0..9 are left out: video_0, 1 and 2 are the videos of Tracking/video_0..2 again (the seg files are byte for byte the same; the img files are not, about 90% of their pixels are equal), and video_3..9 have no label this binding reads (seg is nearly empty, the divisions are a CSV). All ten read with the same urls and key as zcyx (19, 4, 512, 512) uint8, compared plane for plane while the snippet was written"
+  - "divisions_annotations.csv (headerless, 12 columns) and _Tracks.xml (TrackMate) are left out: no catalog snippet reads them"
+  - "voxel size: the TIFFs carry none (no resolution tags; the ImageJ maps name no unit), so the arrays report None; the record gives 300 nm in x and y"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
