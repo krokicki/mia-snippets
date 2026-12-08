@@ -1,0 +1,12 @@
+name: png-zip-grey-glob-krokicki-92
+spec_version: 1
+summary: Grey PNG images or masks whose files were saved in differing PNG colour types (grey, grey with alpha, RGB, RGB with alpha, mixed inside one folder), from zip members or an HTTP directory chosen by glob (or plain urls), one file per z plane as zyx with one grey plane per file whatever its colour type - a grey sample as stored, an RGB file's samples as the one value they share (differing samples raise, or `rgb` names the sample to read), an alpha sample left out when it is fully opaque (a pixel that is not raises, or `alpha` ignore leaves it out whatever it holds). 8 and 16 bit. Every file must have the first file's height, width and bit depth; `skip` leaves files out of the array.
+formats: [png]
+containers: [zip, http]
+params:
+  alpha: {type: str, required: false, doc: "'ignore': a file's alpha sample (stored, or made by the decoder from a tRNS chunk) is left out whatever it holds, and the colour samples are read as stored. For masks painted in an image editor, where a few erased or soft-edged pixels are not opaque. Without it a file with a pixel that is not opaque raises at read, saying how many there are, their alpha range and the stored values under them; a fully opaque alpha is always left out. Reason required in binding"}
+  rgb: {type: str, required: false, doc: "'red', 'green' or 'blue': the plane of every RGB (or RGB with alpha) file is that one sample as stored, whatever the other two hold. For grey pictures saved as RGB where a few pixels are not exactly grey. Without it an RGB file's three samples must be identical copies, and the value they share is read; a file where they differ raises at read, saying on how many pixels and showing the first. Grey files are not affected. Reason required in binding"}
+  skip: {type: list, required: false, doc: "file name patterns (fnmatch; `*` also crosses `/`) of files left out of what the urls name, e.g. ['*/196_6615_2.png']: files of another height and width or bit depth than the rest, or files that are not grey pictures. A pattern is matched against a zip member's whole name, folders included, or a plain file's url, and one that matches no file raises. The planes are the files left, in the urls' order. Give the array it pairs with the same skip, so that both leave out the same planes. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [mostwiedzy-segsperm-sperm-segmentation]
+supersedes: null
