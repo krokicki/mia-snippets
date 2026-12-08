@@ -1,0 +1,49 @@
+record: figshare-31894429-anaeramoeba-symbiosome-fib-sem
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: b554fdf5bef2e14a46d0cd112713c85664d25ae3
+raw:
+- snippet: mrc-http-3
+  urls:
+  - https://ndownloader.figshare.com/files/63304135
+  params: {}
+- snippet: mrc-http-3
+  urls:
+  - https://ndownloader.figshare.com/files/63305047
+  params: {}
+labels:
+- snippet: hdf5-zip-member-krokicki-94
+  urls:
+  - https://ndownloader.figshare.com/files/63304084
+  params:
+    key: mibModel
+    flip: y
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+reasons:
+- 'raw 0 = files/63304135: an MRC of 1676x1070x1725 (xyz), mode 0 with the IMOD stamp, 3,093,478,024 B, which is
+  the record''s 9235_1_corrected.mrc; mrc-http-3 with no mode0 param opens it as uint8 zyx [1725,1070,1676],
+  matching the record''s uint8. It is read in stored row order, as every MRC is.'
+- 'raw 1 = files/63305047: an MRC of 2374x1504x1300 (xyz), mode 6 uint16, 9,283,290,624 B, which is the record''s
+  9235_2.mrc.'
+- 'label 0 = files/63304084: 31,575,824 B, a MATLAB v7.3 MAT-file (HDF5 container); the record''s
+  technical.sample names it as the whole-cell model (1 segment) of 9235_1_corrected.mrc, so it pairs with raw 0.'
+- 'key mibModel: the one image dataset of the MIB model file, uint8 stored as [1725,1676,1070]; the others the
+  snippet lists are BoundingBox, modelMaterialColors and modelType. Its one material is named whole_cell
+  (modelMaterialNames).'
+- 'axes left at the default: mibModel carries MATLAB_class, so the snippet takes its stored dimensions as z, x, y
+  (MATLAB''s height x width x depth, written reversed) and presents zyx [1725,1070,1676], raw 0''s shape. The
+  rejected binding set axes zxy on hdf5-zip-member, which returned each crop''s block as (x, y): the crops showed
+  the mask transposed.'
+- 'flip y: the model''s row 0 is the MRC''s last stored row. MIB drew the volume with the MRC''s first stored row
+  at the bottom (the MRC/IMOD origin is bottom-left) and indexes its model from the top, while mrc-http-3 returns
+  rows in stored order. Checked on whole planes z=300, 862 and 1400 of raw 0 with the mask outline drawn over
+  them: with y reversed the outline follows the cell''s plasma membrane all the way round on each plane; without
+  it the outline crosses the resin above the cell and cuts through the cytoplasm. Reversing z as well, or
+  instead, does not fit (z=300 and z=1400 hold different cell profiles), and x is not reversed.'
+- 'segmentation_type binary: the dataset holds the ids 0 and 1 only, and the record says the whole-cell model
+  holds 1 segment.'
+- 'label_key unknown-cell-semantic: annotations.source is ''mixed'' -> unknown; the mask is the whole cell ->
+  cell; binary -> semantic.'
+- 'raw 1 has no label and the publication/symbiosome models are not bound: the record gives a URL for only one of
+  the six .model files (files/63304084).'
