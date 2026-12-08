@@ -1,0 +1,74 @@
+record: duke-zemborain-snp-net-corneal-nerves
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: 3d6e1a12651d4ce540c07ac2f3c550bc7f58ec5d
+raw:
+- snippet: gif-grey-tiles-glob-krokicki-90
+  urls:
+  - https://duke.app.box.com/index.php?rm=box_download_shared_file&shared_name=stk5wnqi39w7fb37rhx3faolxombwejl&file_id=f_2010207256023::Raw/SNP-Net/imgs/*.gif
+  params: {}
+- snippet: gif-grey-tiles-glob-krokicki-90
+  urls:
+  - https://duke.app.box.com/index.php?rm=box_download_shared_file&shared_name=stk5wnqi39w7fb37rhx3faolxombwejl&file_id=f_2010207256023::Raw/SNP-Net/imgs/*.gif
+  params:
+    pair_urls:
+    - https://duke.app.box.com/index.php?rm=box_download_shared_file&shared_name=stk5wnqi39w7fb37rhx3faolxombwejl&file_id=f_2010207256023::Raw/SNP-Net/masks_other/00[!6]_*.gif
+    - https://duke.app.box.com/index.php?rm=box_download_shared_file&shared_name=stk5wnqi39w7fb37rhx3faolxombwejl&file_id=f_2010207256023::Raw/SNP-Net/masks_other/0[!0]?_*.gif
+    unpaired: drop
+labels:
+- snippet: gif-grey-tiles-glob-krokicki-90
+  urls:
+  - https://duke.app.box.com/index.php?rm=box_download_shared_file&shared_name=stk5wnqi39w7fb37rhx3faolxombwejl&file_id=f_2010207256023::Raw/SNP-Net/masks/*.gif
+  params:
+    pair_urls:
+    - https://duke.app.box.com/index.php?rm=box_download_shared_file&shared_name=stk5wnqi39w7fb37rhx3faolxombwejl&file_id=f_2010207256023::Raw/SNP-Net/imgs/*.gif
+  pairs_with: 0
+  label_key: manual_gt-nerve_immune_cell_neuroma-semantic
+  segmentation_type: semantic
+- snippet: gif-grey-tiles-glob-krokicki-90
+  urls:
+  - https://duke.app.box.com/index.php?rm=box_download_shared_file&shared_name=stk5wnqi39w7fb37rhx3faolxombwejl&file_id=f_2010207256023::Raw/SNP-Net/masks_other/00[!6]_*.gif
+  - https://duke.app.box.com/index.php?rm=box_download_shared_file&shared_name=stk5wnqi39w7fb37rhx3faolxombwejl&file_id=f_2010207256023::Raw/SNP-Net/masks_other/0[!0]?_*.gif
+  params: {}
+  pairs_with: 1
+  label_key: manual_gt-nerve_immune_cell_neuroma-semantic
+  segmentation_type: semantic
+reasons:
+- 'gif-grey-tiles-glob-krokicki-90 for every array: the SNP-Net images and masks are GIF files (GIF89a, 384x384,
+  one image, 256-entry global colour table), which no other snippet reads (the issue''s smoke error:
+  image-tiles-glob-krokicki-9 takes PNG, JPEG and TIFF). Raw.zip is the Box shared-file URL of the record''s
+  technical.sample.urls; its members are deflated, so each file is staged whole when its plane is read.'
+- 'Raw 0 Raw/SNP-Net/imgs/*.gif: 207 files, one 2D image each (record dimensionality 2D), stacked as zyx (207, 384,
+  384) uint8 in name order; z is a stack of separate images, not a volume. Two of the 207 are not GIF but uncompressed
+  8-bit grey TIFF under a .gif name (006_OS_000002.gif, 008_OD_000001.gif: 384x384, one MINISBLACK page); the snippet
+  goes by the first bytes and reads them as stored, on the same grid and grey scale as the other 205. No params.'
+- 'Values are the grey level of each pixel''s colour table entry, the snippet''s only reading of a GIF: the record
+  gives the images as greyscale and the mask classes as grey values 0 / 84 / 169 / 254. In all 454 GIF files bound here
+  the colour table is the grey ramp (entry i is (i, i, i)), so grey level and stored index are the same number.'
+- 'Label 0 Raw/SNP-Net/masks/*.gif pairs with raw 0: the record pairs masks/ with imgs/ by identical file name, and
+  the two folders hold the same 207 names. pair_urls (the raw''s glob) on the label makes that a check: plane k is
+  the mask whose stem is the stem of image k, and open fails unless the 207 stems pair one to one. Content agrees:
+  in all 207 the image is brighter under its own nerve mask than elsewhere (by 70 grey levels on average, least 34),
+  and brighter than under the next file''s mask (10 on average).'
+- 'Label values are left as the files hold them, 0 background, 84 nerve, 169 immune cell, 254 neuroma (record classes;
+  the authors divide by 85 to get 0-3): read over all 207 masks, only these four values occur (nerve in 207 files,
+  immune cell in 198, neuroma in 80). label_key manual_gt-nerve_immune_cell_neuroma-semantic and segmentation_type
+  semantic from the draft: annotations by graders, record encoding semantic-ids.'
+- 'Raw 1 and label 1 are the second grader''s set, which the draft left out: Raw/SNP-Net/masks_other holds masks of
+  43 of the 207 images under the images'' file names (record: second grader, inter-grader comparison), with the same
+  four values. A label must be on its raw''s planes, so raw 1 is the images those masks exist for: the imgs glob with
+  pair_urls (the label''s globs) and unpaired: drop, which keeps the images whose stem a mask has, in the masks''
+  order, and fails if a mask has no image. Label 1 is in glob order, the order raw 1 follows. Its label_key is the
+  same as label 0''s (same classes, another grader); the two are on different raws.'
+- 'masks_other/006_OS_000002.gif is left out of the second grader''s set, which is bound by two globs that skip it
+  (00[!6]_*.gif: 8 files, 0[!0]?_*.gif: 34 files; 42 planes): that mask is not drawn on the image of its name. Its
+  nerve pixels overlap the first grader''s mask of that image nowhere (Dice 0.00; the other 42 files have 0.59 to 0.80,
+  each closest to the first grader''s mask of the same name), and the image is not brighter under it (-4 grey levels
+  against +74 under the first grader''s mask; overlaid, its lines run where the image shows no nerve). The first
+  grader''s mask of 006_OS_000002 fits and stays in label 0.'
+- 'Not bound: Raw/SNP-Net/imgs_compression and masks_compression (25 JPEG images with compression artifacts and
+  binary artifact masks) are not arrays of the record. Raw/AAR-Net/*/*/*.jpg (1410 layer-classification images, a
+  record array without masks, the class being the folder name) is JPEG and TIFF, which this snippet does not read and
+  image-tiles-glob-krokicki-9 does (338 of the 1410 are TIFF under a .jpg name); SNP_Segmentation.zip repeats the
+  data as .npy.'
+- 'Voxel size: the files state none (a GIF has no pixel size; the two TIFFs carry 96 dpi), so the arrays report none;
+  the record''s 1040 nm is from the paper.'
