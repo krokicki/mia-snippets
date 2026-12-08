@@ -1,0 +1,11 @@
+name: jpeg-png-zip-canvas-glob-krokicki-65
+spec_version: 1
+summary: Colour pictures of differing height and width stored as JPEG or PNG (told apart by each file's first bytes, not its name) chosen by glob from the members of a zip (a plain URL, or a zip nested in another zip), one picture per z plane with R, G, B as the c axis (zcyx, uint8) on a canvas the binding gives - each picture's pixels unchanged in the centre of its plane, 0 around them, a picture larger than the canvas raises. Without `canvas`, open reads every matched file's header and raises with the canvas that holds them all. 8-bit RGB and RGBA PNGs (alpha dropped only when fully opaque, else the file raises); a grey picture is R = G = B. Open reads the zip's directory only.
+formats: [jpeg, png]
+containers: [zip, http]
+params:
+  glob: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error can list the zip's folders and the files in them): fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'pubmed_set/images/*'; every match is one z plane, sorted by name as strings. The name says nothing about the format: each file is a JPEG or a PNG by its first bytes. Anchor it at the folder: a bare '*.jpg' also matches macOS sidecars such as '__MACOSX/a/._b.jpg', which are neither and raise at read"}
+  canvas: {type: list, required: false, doc: "needed to read (not marked required so that the snippet can measure it): [height, width] of every plane, the largest height and the largest width among the array's pictures. Leave it out once: open then reads the header of every matched file (the bytes of the whole zip, by range) and raises with the sizes found and the canvas to give. A picture sits unchanged in the centre of its plane, at row (height - h) // 2 and column (width - w) // 2, and the rest of the plane is 0. A picture larger than the canvas raises at read, naming the file; nothing is cropped; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [warwick-arch-histopathology-captions]
+supersedes: null
