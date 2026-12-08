@@ -1,0 +1,11 @@
+name: tiff-targz-object-masks-krokicki-80
+spec_version: 1
+summary: TIFF members of a tar.gz, plain or gzipped once more (.tif.gz), one member as its own array (pages as z), or every member a pattern selects, one full-frame mask per object, as one array of instance ids; the archive is inflated in pieces of a few MiB with saved inflate states, so its end is reached in bounded memory and a member is read again without inflating from the start.
+formats: [tiff]
+containers: [http, s3]
+params:
+  member: {type: str, required: false, doc: "one member, read as it is: its full name in the tar, or an fnmatch pattern for it (*, ?, [..]; * also matches /), e.g. */*_c0_g000.tif*; the first regular file in archive order that matches is read. Default, when `objects` is not set either: the first member ending in .tif, .tiff, .tif.gz or .tiff.gz. Excludes `objects`"}
+  objects: {type: str, required: false, doc: "an fnmatch pattern (* also matches /) for the members that are one object's mask each, all on one grid, e.g. */masks_nuclei/*_c0_g000_mask-*.tif*; every member that matches is read and the array is 0 where no mask is nonzero and elsewhere the mask's number, counted from 1 in the sorted order of the members' names. The whole archive is inflated to find them. Excludes `member`; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [socr-3d-fibroblast-pc3-nuclei-nucleoli]
+supersedes: null
