@@ -1,0 +1,13 @@
+name: hdf5-zip-member-krokicki-94
+spec_version: 1
+summary: "One HDF5 dataset (params.key) from a zip member or a plain URL, via h5py; deflated members are fetched whole. As hdf5-zip-member, but the array is presented and read in czyx order whatever order the file stores (hdf5-zip-member returned (x, y) blocks for a dataset stored x before y, which a crop takes for (y, x)), a MATLAB v7.3 variable such as a MIB .model's mibModel defaults to MATLAB's reversed order (xy, zxy), and `flip` reverses axes whose index runs opposite to the paired raw's (y for a MIB model over an MRC read in stored row order)."
+formats: [hdf5, other]
+containers: [zip, http, s3]
+params:
+  key: {type: str, required: true, doc: "HDF5 path of the dataset to read, e.g. 'raw', '/label' or 'mibModel'; one array per key. Missing or not in the file, the error lists the file's numeric datasets with dtype and stored shape"}
+  axes: {type: str, required: false, doc: "one czyx letter per dataset dimension, in STORAGE order (y and x among them). Defaults by rank: yx / zyx / czyx, and xy / zxy for a MATLAB variable (MATLAB_class attribute; MATLAB's (row, column, slice) is stored reversed). The array is presented in czyx order either way. Reason required in binding"}
+  flip: {type: str, required: false, doc: "letters of the dataset's axes whose index is reversed (index i reads stored n-1-i), e.g. 'y'. For a label whose rows, columns or planes run opposite to the paired raw's as that raw's snippet reads them: a MIB model drawn over an MRC volume has row 0 at the MRC's last stored row. Set on evidence only; reason required in binding"}
+  ignore_element_size_um: {type: bool, required: false, doc: "true to report voxel_size_nm None when the file's element_size_um attribute is known to be wrong; reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [figshare-31894429-anaeramoeba-symbiosome-fib-sem]
+supersedes: hdf5-zip-member
