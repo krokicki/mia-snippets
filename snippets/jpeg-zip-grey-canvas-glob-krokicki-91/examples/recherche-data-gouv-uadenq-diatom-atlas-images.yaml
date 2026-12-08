@@ -1,0 +1,45 @@
+record: recherche-data-gouv-uadenq-diatom-atlas-images
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: 3d6e1a12651d4ce540c07ac2f3c550bc7f58ec5d
+raw:
+  # raw 0: diatoms no taller and no wider than 256, 7,493 of 9,772 (35x14 to 256x255), each plane cropped whole
+  - snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/539256"]
+    params: {glob: "data_aishwarya/individual_diatoms/*/*/*.jpg", canvas: [256, 256], skip_larger: true, count: 7493}
+  # raw 1: diatoms 257 to 512 high, at most 256 wide: 1,867
+  - snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/539256"]
+    params: {glob: "data_aishwarya/individual_diatoms/*/*/*.jpg", canvas: [512, 256], skip_fitting: [256, 256], skip_larger: true, count: 1867}
+  # raw 2: diatoms 513 to 1352 high, at most 256 wide: 338
+  - snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/539256"]
+    params: {glob: "data_aishwarya/individual_diatoms/*/*/*.jpg", canvas: [1352, 256], skip_fitting: [512, 256], skip_larger: true, count: 338}
+  # raw 3: diatoms wider than 256 (59x257 to 1082x264 and 149x833): 74
+  - snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/539256"]
+    params: {glob: "data_aishwarya/individual_diatoms/*/*/*.jpg", canvas: [1082, 833], skip_fitting: [1352, 256], count: 74}
+  # raw 4: debris no taller and no wider than 256, 699 of 740 (138 of them three-component JPEGs), each plane cropped whole
+  - snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/539256"]
+    params: {glob: "data_aishwarya/individual_debris/*.jpg", canvas: [256, 256], skip_larger: true, samples: grey, count: 699}
+  # raw 5: the larger debris (198x146 to 764x786): 41
+  - snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/539256"]
+    params: {glob: "data_aishwarya/individual_debris/*.jpg", canvas: [764, 786], skip_fitting: [256, 256], count: 41}
+labels: []
+reasons:
+  - "jpeg-zip-grey-canvas-glob-krokicki-91 instead of the draft's jpeg-zip-canvas-glob: the record's arrays are grey uint8 JPEG crops whose height and width vary (shape_varies: true), members of one zip, and the canvas that jpeg-zip-canvas-glob needs is stated nowhere (the draft's [512, 512] was a guess, and too small: the diatoms reach 1352x102 and 149x833, the debris 764x786). This snippet reads the JPEG frame header of every matched member at open (the zip's 50 MB, once per job), so the sizes below are its own statement and not a guess, and an image that did not fit would fail at open, not at crop or stage"
+  - "every plane is padded: an image's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is 0 (fill left at its default: the crops' own backgrounds differ from image to image, grey levels of about 100 to 215 at their borders, so no one value continues them). The fill is not data; a human should decide whether crops of this kind are wanted. Nothing is cropped or resampled"
+  - "two globs, one per path_pattern of the record (data_aishwarya/individual_diatoms/*/*/*.jpg, 9,772 members in 166 taxon folders; data_aishwarya/individual_debris/*.jpg, 740 members), anchored at the folder. z is the order of the member names within an array, a stack of independent crops (record dimensionality 2D), not depth"
+  - "size classes (canvas with skip_larger and skip_fitting) instead of one canvas per glob: without canvas the snippet's error states 'the 9772 images are 35 to 1352 pixels high and 14 to 833 wide (465 fit 64x64, 3278 fit 128x128, 7493 fit 256x256, 9426 fit 512x512, 9736 fit 1024x1024, 9772 fit 2048x2048) ... canvas: [1352, 833]' and, for the debris, 'the 740 images are 19 to 764 pixels high and 17 to 786 wide (111 fit 64x64, 440 fit 128x128, 699 fit 256x256, 735 fit 512x512, 740 fit 1024x1024) ... canvas: [764, 786]'. On one canvas of 1352x833 a diatom plane would be 99% fill (the median diatom is 166x60) and about one 256x256 box in seven drawn on it would hold enough of an image to pass the harness's content filter; the classes below keep the planes close to their images"
+  - "raw 0, canvas [256, 256], skip_larger true: the 7,493 diatoms that fit 256x256, three quarters of the set; a 256x256 plane is cropped whole, one diatom per crop. The 2,279 larger ones are raws 1 to 3"
+  - "raw 1, canvas [512, 256], skip_fitting [256, 256], skip_larger true: the diatoms are tall and narrow (2,250 are higher than 256, 74 wider), so the next class is 512 high and 256 wide: 1,867 diatoms"
+  - "raw 2, canvas [1352, 256], skip_fitting [512, 256], skip_larger true: the 338 diatoms higher than 512 and at most 256 wide; 1352 is the largest height of the set (UULN/BRG/UULN_00033.jpg, 1352x102)"
+  - "raw 3, canvas [1082, 833], skip_fitting [1352, 256]: the 74 diatoms wider than 256, on the smallest canvas that holds them, as the snippet's error for these params without canvas states it ('the 74 images are 59 to 1082 pixels high and 257 to 833 wide ... canvas: [1082, 833]'). No skip_larger: every remaining image is in this array. 7,493 + 1,867 + 338 + 74 = 9,772, every diatom member in exactly one array"
+  - "raw 4, canvas [256, 256], skip_larger true: the 699 debris crops that fit 256x256, each plane cropped whole. raw 5, canvas [764, 786], skip_fitting [256, 256]: the other 41, on the smallest canvas that holds them (764x786 is debris/462.jpg). 699 + 41 = 740"
+  - "samples grey on raw 4: 138 of its 699 files (602.jpg to 739.jpg) are JPEGs with three components, which the record's three samples did not meet (it says mode L); the snippet's error without the param says so. All 138 were decoded: R, G and B are equal in every pixel, grey images saved as colour, and the snippet checks that on every file it reads. They are read as that one plane, so the array is zyx uint8 like the rest (record channels: 1). raw 5 holds no such file and takes no samples"
+  - "what the classes mean for crops: harness crop draws an array in proportion to its crop positions, and the 256x256 planes of raws 0 and 4 have one each, so raws 3 and 5 (115 of the 10,512 images) have 98% of the positions; all twelve crops of three harness crop --n 4 runs came from them, each a part of a large diatom or debris crop with the fill around it. Raws 0 and 4 alone would be 78% of the images, one whole object per crop. All six are bound so that every image is in an array; a human should decide which weighting is wanted"
+  - "count on every raw: the number of planes each class has now, so that a changed zip fails at open instead of shifting z"
+  - "no labels: the record's annotations are classification only (species = taxon folder, 'debris'), which the binding format does not represent. The taxon is in the member name; a class is not separable by array here, because the arrays are size classes over all 166 taxon folders"
+  - "voxel size: none. The snippet reports None (a JPEG's JFIF density is a print size, and these files state 1:1 with no unit) and the record's voxel_size_nm is null: the crops come from atlas plates of varying magnification"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
