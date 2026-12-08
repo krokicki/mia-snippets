@@ -205,6 +205,21 @@ def test_redirect_to_a_disallowed_host_is_refused_before_the_request(server, mak
     assert io.open(server.url("/ok")).read(10) == DATA[:10]   # allowed hops are followed
 
 
+def test_a_host_under_an_allowed_pattern_is_allowed_and_one_beside_it_is_not(make_io):
+    io = make_io(hosts=("www.example.org", "*.dl.example.org"))
+    assert io.allows("www.example.org") and io.allows("uc1.dl.example.org") and io.allows("a.b.dl.example.org")
+    assert not io.allows("dl.example.org") and not io.allows("evildl.example.org")
+    assert not io.allows("dl.example.org.evil.invalid") and not io.allows("")
+
+
+def test_a_redirect_beside_an_allowed_pattern_is_refused_before_the_request(server, make_io):
+    server.redirects["/r"] = "http://evildl.example.invalid/x"
+    io = make_io(hosts=("127.0.0.1", "*.dl.example.invalid"))
+    with pytest.raises(HostNotAllowed) as e:
+        io.fetch(server.url("/r"))
+    assert e.value.host == "evildl.example.invalid"
+
+
 def test_ftp_and_other_hosts_are_refused(make_io):
     io = make_io()
     for call in (io.open, io.fetch, io.list):
