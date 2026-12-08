@@ -1,0 +1,211 @@
+"""One HDF5 dataset (chosen by `key`) from a zip member or a plain URL, read with h5py and handed on in czyx order.
+
+Supersedes hdf5-zip-member-krokicki-94 and reads every file as it does: io.open with h5py's file-object driver
+(io.fetch for a deflated member or a server without Range), the array presented in czyx order whatever order the
+file stores, MATLAB variables in MATLAB's reversed order, `flip` for an axis that runs against the paired raw's.
+What it adds is for label volumes written the way the CREMI challenge's are:
+
+- `background` names the stored value (or values) that mean "no object", and `read` returns them as 0. CREMI's
+  volumes/labels/clefts stores its background as 18446744073709551615 (uint64 max), so read as stored every
+  pixel was nonzero and the background came out as one more object;
+- the voxel size is also read from the dataset's `resolution` attribute (nm per dimension in storage order, as the
+  CREMI format defines it), where the predecessor knew `element_size_um` only.
+"""
+from pathlib import Path
+from typing import BinaryIO
+
+import h5py
+import numpy as np
+
+from mia_harness.api import IO, Array, NeedsFetch, Source
+
+SPEC_VERSION = 1
+
+CANONICAL = "czyx"                               # the order every array is presented in
+DEFAULT_AXES = {2: "yx", 3: "zyx", 4: "czyx"}   # storage order by rank, unless params.axes says otherwise
+MATLAB_AXES = {2: "xy", 3: "zxy"}                # the same for a MATLAB variable: its dimensions are stored reversed
+UM_TO_NM = 1e3
+LISTED = 40                                      # datasets named in an error
+
+
+class _Dataset:
+    def __init__(self, f: h5py.File, key: str | None, access: str, axes: str | None, flip: str,
+                 background: object, voxel_size: bool) -> None:
+        self._f = f
+        if not isinstance(key, str) or not key:
+            raise ValueError(f"params.key is required, the HDF5 path of the dataset to read; {_offers(f)}")
+        ds = f.get(key)
+        if not isinstance(ds, h5py.Dataset):
+            raise KeyError(f"no dataset {key!r} in the file; {_offers(f)}")
+        if ds.dtype.kind not in "biuf":
+            raise ValueError(f"dataset {key!r} is {ds.dtype} (references, text or a compound), not an array of "
+                             f"numbers; {_offers(f)}")
+        self._ds = ds
+        stored_shape = tuple(int(n) for n in ds.shape)
+        matlab = "MATLAB_class" in ds.attrs
+        if axes is None:
+            axes = (MATLAB_AXES if matlab else DEFAULT_AXES).get(ds.ndim)
+            if axes is None:
+                raise ValueError(f"dataset {key!r} has rank {ds.ndim} {list(stored_shape)}"
+                                 f"{' (a MATLAB variable, its dimensions stored in reverse)' if matlab else ''}; set "
+                                 "params.axes (one czyx letter per dimension in storage order, with a reason in the "
+                                 "binding)")
+        if (not isinstance(axes, str) or len(axes) != ds.ndim or len(set(axes)) != len(axes)
+                or not set(axes) <= set(CANONICAL) or not {"y", "x"} <= set(axes)):
+            raise ValueError(f"params.axes {axes!r} does not fit dataset {key!r}, stored as {list(stored_shape)}: it "
+                             f"takes {ds.ndim} different letters of {CANONICAL!r}, y and x among them, one per "
+                             "dimension in storage order")
+        if not isinstance(flip, str) or len(set(flip)) != len(flip) or not set(flip) <= set(axes):
+            raise ValueError(f"params.flip {flip!r} does not fit dataset {key!r}: it takes letters of the dataset's "
+                             f"axes, each once; the axes are {axes!r} (stored as {list(stored_shape)})")
+        self._key, self._stored, self._flip = key, axes, flip
+        self.axes: str = "".join(a for a in CANONICAL if a in axes)
+        self.shape: tuple[int, ...] = tuple(stored_shape[axes.index(a)] for a in self.axes)
+        self.dtype: np.dtype = np.dtype(ds.dtype)
+        self._background: list[np.generic] = _background(background, self.dtype, key)
+        self.access: str = access if access == "file" else ("chunk" if ds.chunks else "plane")
+        self.voxel_size_nm: dict[str, float] | None = _voxel_size(ds, axes) if voxel_size else None
+
+    def __del__(self) -> None:      # the harness never closes arrays; the file handle goes with the array
+        try:
+            self._f.close()
+        except Exception:
+            pass
+
+    def read(self, region: dict[str, int | slice]) -> np.ndarray:
+        index: list[int | slice] = []
+        kept: list[str] = []            # the axes the block keeps, in storage order
+        undo: list[slice] = []          # per kept axis: reverse what was read forwards
+        for a, n in zip(self._stored, self._ds.shape):
+            sel, backwards = _index(region.get(a, slice(None)), int(n), a in self._flip)
+            index.append(sel)
+            if isinstance(sel, slice):
+                kept.append(a)
+                undo.append(slice(None, None, -1) if backwards else slice(None))
+        block = np.asarray(self._ds[tuple(index)])
+        if self._background:
+            block = self._zeroed(block)
+        return np.array(block[tuple(undo)].transpose([kept.index(a) for a in CANONICAL if a in kept]), order="C")
+
+    def _zeroed(self, block: np.ndarray) -> np.ndarray:
+        """The block with every stored background value as 0. A stored 0 that is not named as background would
+        become background by this, so it is refused."""
+        if not any(v == 0 for v in self._background) and not block.all():
+            named = ", ".join(str(v) for v in self._background)
+            raise ValueError(f"dataset {self._key!r} stores 0 as well as the background {named} in the region read "
+                             f"({int(block.size - np.count_nonzero(block))} of {block.size} values): returning the "
+                             "background as 0 would merge the two. If 0 means no object too, name both: "
+                             f"params.background [{named}, 0]; if 0 is an object's id this snippet cannot keep it "
+                             "apart from the background")
+        for v in self._background:      # in place: the block is h5py's fresh copy of the region
+            if v != 0:
+                block[block == v] = 0
+        return block
+
+
+def _background(value: object, dtype: np.dtype, key: str) -> list[np.generic]:
+    """params.background as values of the dataset's dtype: one number or a list of them, `max` standing for the
+    largest value of an integer dtype. A value the dtype cannot hold is refused with the dtype's range."""
+    if value is None:
+        return []
+    if dtype.kind == "f":
+        lo, hi, takes = None, None, f"numbers ({dtype} is a float type; 'max' is for integer types)"
+    else:
+        lo, hi = (0, 1) if dtype.kind == "b" else (int(np.iinfo(dtype).min), int(np.iinfo(dtype).max))
+        takes = f"whole numbers {lo}..{hi}, or 'max' for {hi}"
+    out: list[np.generic] = []
+    for v in value if isinstance(value, (list, tuple)) else [value]:
+        if isinstance(v, str) and v.strip().lower() == "max" and hi is not None:
+            v = hi
+        elif isinstance(v, str):
+            try:
+                v = int(v.strip(), 0)
+            except ValueError:
+                v = None
+        elif isinstance(v, float) and v.is_integer():   # 255.0, as a binding that went through JSON may write it
+            v = int(v)
+        whole = isinstance(v, int) and not isinstance(v, bool)
+        if hi is not None:
+            fits = whole and lo <= v <= hi
+        else:
+            fits = whole or (isinstance(v, float) and bool(np.isfinite(v)))
+        if fits:
+            try:
+                out.append(dtype.type(v))
+            except OverflowError:       # a whole number beyond what a float dtype holds
+                fits = False
+        if not fits:
+            raise ValueError(f"params.background {value!r} does not fit dataset {key!r} of dtype {dtype}: it takes "
+                             f"{takes}, one value or a list of them, each a value the dataset stores for 'no "
+                             "object'")
+    return out
+
+
+def _index(sel: int | slice, n: int, flipped: bool) -> tuple[int | slice, bool]:
+    """One axis selection as h5py takes it (a non-negative int, or a slice with a positive step), and whether
+    the rows it reads come out in the opposite order to the one asked for. `flipped`: index i is stored at
+    n - 1 - i."""
+    if not isinstance(sel, slice):
+        i = range(n)[sel]           # IndexError when out of range, like numpy
+        return (n - 1 - i if flipped else i), False
+    r = range(n)[sel]
+    if flipped:
+        r = range(n - 1 - r.start, n - 1 - r.stop, -r.step)
+    if len(r) == 0:
+        return slice(0, 0), False
+    if r.step > 0:
+        return slice(r[0], r[-1] + 1, r.step), False
+    return slice(r[-1], r[0] + 1, -r.step), True
+
+
+def _offers(f: h5py.File) -> str:
+    """The datasets a binding can name as `key`: every array of numbers, with its dtype and stored shape."""
+    rows: list[str] = []
+
+    def visit(name: str, obj: h5py.Group | h5py.Dataset) -> None:
+        # '#refs#' is where MATLAB keeps the cells its variables refer to, not variables
+        if isinstance(obj, h5py.Dataset) and obj.dtype.kind in "biuf" and not name.startswith("#refs#"):
+            rows.append(f"{name} ({obj.dtype} {list(obj.shape)})")
+
+    f.visititems(visit)
+    more = f" and {len(rows) - LISTED} more" if len(rows) > LISTED else ""
+    return f"datasets (dtype, stored shape): {', '.join(rows[:LISTED]) or 'none'}{more}"
+
+
+def _voxel_size(ds: h5py.Dataset, axes: str) -> dict[str, float] | None:
+    """The voxel size in nm per spatial axis, from the first of these the file has:
+
+    - `element_size_um` on the dataset (ImageJ HDF5 / ilastik convention: µm per spatial dimension);
+    - `resolution` on the dataset (CREMI format: nm per dimension, as funlib/gunpowder tools write it too);
+    - `element_size_um` on the file root.
+
+    Each is in storage order, one value per spatial dimension or one per dimension. None when there is none, or
+    when the one found has another length or a value that is not a positive number."""
+    for attrs, name, to_nm in ((ds.attrs, "element_size_um", UM_TO_NM), (ds.attrs, "resolution", 1.0),
+                               (ds.file.attrs, "element_size_um", UM_TO_NM)):
+        if name not in attrs:
+            continue
+        try:
+            vals = [float(v) for v in np.ravel(attrs[name])]
+        except (TypeError, ValueError):     # text, or something else that is not numbers
+            return None
+        if len(vals) == len(axes):          # one per dimension: leave the channel's out
+            vals = [v for a, v in zip(axes, vals) if a != "c"]
+        spatial = [a for a in axes if a != "c"]
+        if len(vals) == len(spatial) and all(np.isfinite(v) and v > 0 for v in vals):
+            return {a: v * to_nm for a, v in zip(spatial, vals)}
+        return None
+    return None
+
+
+def open_array(src: Source, io: IO) -> Array:
+    if len(src.urls) != 1:
+        raise ValueError(f"hdf5-zip-member-krokicki-103 reads one file, got {len(src.urls)} urls")
+    try:
+        fh: BinaryIO = io.open(src.urls[0])
+        f, access = h5py.File(fh, "r"), "chunk"
+    except NeedsFetch:      # deflated member, or a server without Range: stage the whole file
+        path: Path = io.fetch(src.urls[0])
+        f, access = h5py.File(path, "r", locking=False), "file"
+    return _Dataset(f, src.params.get("key"), access, src.params.get("axes"), src.params.get("flip", ""),
+                    src.params.get("background"), not src.params.get("ignore_voxel_size", False))
