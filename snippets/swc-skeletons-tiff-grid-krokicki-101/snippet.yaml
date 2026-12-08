@@ -1,0 +1,11 @@
+name: swc-skeletons-tiff-grid-krokicki-101
+spec_version: 1
+summary: "A label only. Neuron tracings in SWC files (text: `id type x y z radius parent` lines in um, parent -1 at a root, and the MouseLight header `# OFFSET x y z` that is added to every node) drawn as a zyx instance label (uint16) on the grid of the low-resolution overview TIFF of a MouseLight brain (images/<date>/default.<channel>.tif, the coarsest level of the brain's image octree). urls, told apart by their content, in any order: exactly one multi-page grey TIFF (read for its shape only), exactly one octree transform.txt (ox, oy, oz: origin in nm; sx, sy, sz: voxel size of the coarsest level in nm) and one or more SWC files. A node marks the voxel floor((((x, y, z) + OFFSET) * 1000 - origin) / voxel size), x the column, y the row, z the page, with the 1-based position of its file among the SWC urls; with `edges` the voxels on the straight line from each node to its parent are marked too. 0 is background. A node outside the grid is refused. Voxel size: sx, sy, sz of the transform.txt."
+formats: [other, tiff]
+containers: [http, s3, zip]
+params:
+  edges: {type: bool, required: false, doc: "default false: only the voxel of each node is marked. true: every voxel that the straight line from a node to its parent passes through is marked as well, so a tracing whose nodes lie more than a voxel apart is a connected line (face to face) instead of separate dots. The SWC states the parent of every node, so the line is the file's; whether to draw it is the binding's choice. Reason required in binding"}
+  ids: {type: str, required: false, doc: "'file' (default) or 'folder'. file: each SWC url has its own id, 1 for the first SWC url of the binding, 2 for the second, ... folder: the SWC urls of one folder (the url up to its last /) share an id, folders numbered in the order their first file appears: a MouseLight neuron is a folder <colour>-<n>/ holding consensus.swc (its axon) and dendrite.swc, and with folder both hold the neuron's id. Where two ids meet in a voxel the lower keeps it. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [aws-janelia-mouselight-neuron-tracings]
+supersedes: null
