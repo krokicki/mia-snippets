@@ -1,8 +1,10 @@
 """JPEG tiles of one size, chosen by glob from the members of one zip, one tile per z plane, or the boxes that a
 CSV table inside the same zip gives for those tiles, filled on the same z stack.
 
-The one url is the zip, or a JSON document whose `url` names it: the UQ RDM download API answers such a document,
-and the link in it is signed for an hour. The table (`params.table`, a member of the zip) has one row per box,
+The one url is the zip, or a JSON document whose `url` names it, or a dataset's page of the UQ RDM web app
+(https://rdm.uq.edu.au/files/<uuid>): the zip of that dataset is asked from the RDM download API
+(https://api.rdm.uq.edu.au/datasets/<uuid>/download), which answers such a document, and the link in it is signed
+for an hour. The table (`params.table`, a member of the zip) has one row per box,
 `img,celltype,xmin,xmax,ymin,ymax`: `img` the file name of a tile, the two x and the two y values the box's edges
 in that tile's pixels, in either order.
 
@@ -12,6 +14,7 @@ its table as well. `read` decodes the tiles it is asked for; a box plane decodes
 import csv
 import json
 import math
+import re
 from fnmatch import fnmatchcase
 from io import StringIO
 from zipfile import BadZipFile, ZipFile
@@ -28,25 +31,35 @@ MODES = ("instance", "semantic")
 LABEL_DTYPE = np.dtype("uint16")
 DOCUMENT_MAX = 1 << 16      # bytes of a url that is no zip that are read as the JSON document naming one
 REFUSED = (400, 401, 403)   # what a store answers a signed link it no longer takes
+APP = re.compile(rb"<meta\s+name=[\"']uqrdm-app[\"']")      # what every page of the UQ RDM web app carries in its head
+PAGE = re.compile(r"(https?)://([^/?#]+)/files/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/?",
+                  re.IGNORECASE)                            # the address of a dataset's page in that app
 Box = tuple[int, int, int, int, int, float]     # left, right, top, bottom (pixels, end exclusive), its id, its area
 
 
 class _Zip:
-    """The zip behind the binding's url: the url itself, or the link that the JSON document at the url gives."""
+    """The zip behind the binding's url: the url itself, or the link that the JSON document at the url gives, or
+    the link that the download API gives for the dataset whose page the url is."""
 
     def __init__(self, url: str, io: IO):
         self.url, self._signed = url, ""
         found = _load(url, io)
         if not isinstance(found, ZipFile):
-            link = _link(url, found)
-            self._signed = _signing(link)
+            document = _api(url, found)         # where the document is: the API's address for a dataset page
+            if document != url:
+                found = _load(document, io)
+                if isinstance(found, ZipFile):
+                    raise ValueError(f"{url}: the download API's address for this page, {document}, answers a zip, "
+                                     "not the JSON document that names one; give that address as the url")
+            link = _link(document, found)
+            self._signed = _signing(link) + ("" if document == url else f", from {document}")
             try:
                 found = _load(link, io)
             except Exception as e:
                 raise self._refusal(e, "") or e
             if not isinstance(found, ZipFile):
-                raise ValueError(f"{url}: the `url` of this JSON document, {_bare(link)}, is not a zip (it starts "
-                                 f"{found[:16]!r})")
+                raise ValueError(f"{document}: the `url` of this JSON document, {_bare(link)}, is not a zip (it "
+                                 f"starts {found[:16]!r})")
         self._zf = found
         self.names = [n for n in found.namelist() if not n.endswith("/")]
 
@@ -65,10 +78,10 @@ class _Zip:
             return None
         what = f"{self.url}::{member}" if member else self.url
         return RuntimeError(
-            f"{what}: the zip's store answered {status} to the link that the document at the url gave ("
-            f"{self._signed}): the link has run out, or the document was a stored one. `io` keeps what a url "
-            "answered for the life of a process, so this snippet cannot ask the url for a new link; a new process "
-            "gets one. A job that reads for longer than a link lasts needs the zip itself as the url (a manual:// "
+            f"{what}: the zip's store answered {status} to the link that the url's document gave ("
+            f"{self._signed}): the link has run out, or the document was a stored one. `io` keeps what an address "
+            "answered for the life of a process, so this snippet cannot ask for a new link; a new process gets "
+            "one. A job that reads for longer than a link lasts needs the zip itself as the url (a manual:// "
             "drop), which this snippet reads the same way")
 
 
@@ -155,14 +168,31 @@ def _load(url: str, io: IO) -> ZipFile | bytes:
                 return fh.read(DOCUMENT_MAX)
 
 
+def _api(url: str, data: bytes) -> str:
+    """Where the JSON document that names the zip is, `data` being the first bytes of `url`: the url itself, or,
+    when `data` is a page of the UQ RDM web app, the download API's address for the dataset the url names. The
+    page is the same for every dataset (the app fills it in the browser), so the dataset is read from the url:
+    https://<host>/files/<uuid> is asked as https://api.<host>/datasets/<uuid>/download."""
+    if not APP.search(data):
+        return url
+    page = PAGE.fullmatch(url)
+    if not page:
+        raise ValueError(f"{url} is a page of the UQ RDM web app, but not a dataset's, so it names no zip: a "
+                         "dataset's page is https://<host>/files/<uuid> (the record's download_url), whose zip the "
+                         "API at https://api.<host>/datasets/<uuid>/download gives a link to")
+    scheme, host, uuid = page.groups()
+    return f"{scheme}://api.{host}/datasets/{uuid}/download"
+
+
 def _link(url: str, data: bytes) -> str:
     """The address of the zip that the JSON document `data`, read from `url`, gives as its `url`."""
     try:
         doc = json.loads(data.decode("utf-8-sig"))
     except ValueError:      # UnicodeDecodeError is one
-        raise ValueError(f"{url} is neither a zip nor a JSON document that names one (it starts {data[:16]!r}); "
-                         "the url is the zip that holds the tiles and the table, or the download API's address "
-                         "for it") from None
+        raise ValueError(f"{url} is neither a zip, nor a JSON document that names one, nor a page of the UQ RDM "
+                         f"web app (it starts {data[:16]!r}); the url is the zip that holds the tiles and the "
+                         "table, the download API's address for it, or the dataset's page "
+                         "https://rdm.uq.edu.au/files/<uuid>") from None
     link = doc.get("url") if isinstance(doc, dict) else None
     if not (isinstance(link, str) and link.startswith(("https://", "http://"))):
         said = {k: v for k, v in doc.items() if k != "url"} if isinstance(doc, dict) else doc
@@ -294,7 +324,8 @@ def open_array(src: Source, io: IO) -> Array:
     urls = list(src.urls)
     if len(urls) != 1 or "::" in urls[0]:
         raise ValueError("urls: one plain url, the zip that holds the tiles and the table, or the address of a JSON "
-                         "document whose `url` is that zip; the tiles go in params.glob and the table in "
+                         "document whose `url` is that zip, or the dataset's page in the UQ RDM web app "
+                         "(https://rdm.uq.edu.au/files/<uuid>); the tiles go in params.glob and the table in "
                          f"params.table. Got {urls}")
     if classes is not None:
         if mode != "semantic":

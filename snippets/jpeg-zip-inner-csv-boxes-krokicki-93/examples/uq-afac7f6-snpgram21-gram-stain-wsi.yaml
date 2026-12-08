@@ -4,18 +4,18 @@ snippets_commit: 3d6e1a12651d4ce540c07ac2f3c550bc7f58ec5d
 raw:
 - snippet: jpeg-zip-inner-csv-boxes-krokicki-93
   urls:
-  - https://api.rdm.uq.edu.au/datasets/f0062280-5d1e-11ee-80c8-11dcca6dca16/download
+  - https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16
   params:
     glob: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Train/images/*.jpeg
 - snippet: jpeg-zip-inner-csv-boxes-krokicki-93
   urls:
-  - https://api.rdm.uq.edu.au/datasets/f0062280-5d1e-11ee-80c8-11dcca6dca16/download
+  - https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16
   params:
     glob: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Test/images/*.jpeg
 labels:
 - snippet: jpeg-zip-inner-csv-boxes-krokicki-93
   urls:
-  - https://api.rdm.uq.edu.au/datasets/f0062280-5d1e-11ee-80c8-11dcca6dca16/download
+  - https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16
   params:
     glob: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Train/images/*.jpeg
     table: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Train/Annotations.csv
@@ -26,7 +26,7 @@ labels:
   segmentation_type: semantic
 - snippet: jpeg-zip-inner-csv-boxes-krokicki-93
   urls:
-  - https://api.rdm.uq.edu.au/datasets/f0062280-5d1e-11ee-80c8-11dcca6dca16/download
+  - https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16
   params:
     glob: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Test/images/*.jpeg
     table: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Test/Annotations.csv
@@ -42,11 +42,15 @@ reasons:
   as a second plain url and the header NAME,x1,y1,x2,y2,class. Here the table is a member of the zip with the
   header img,celltype,xmin,xmax,ymin,ymax, so it is params.table and each array has the one url
 - >-
-  url https://api.rdm.uq.edu.au/datasets/f0062280-5d1e-11ee-80c8-11dcca6dca16/download (the draft's): the only
-  durable address. It answers a JSON document whose `url` is a link to the zip signed for 3600 s; the snippet
-  reads the document once per process and the zip through that link, so no signed link is written here. A
-  process reads for one hour from its first open (io keeps the document for the life of a process); a job that
-  needs longer, or that runs without the hosts, needs the zip dropped as
+  url https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16, the record's data.download_url (the
+  dataset's page in the UQ RDM web app), not the draft's
+  https://api.rdm.uq.edu.au/datasets/f0062280-5d1e-11ee-80c8-11dcca6dca16/download: a binding's urls are on the
+  record's hosts, which are rdm.uq.edu.au alone, and the test crops refused the API's host. The snippet
+  recognises the page and asks the API address above itself (the uuid is the page's; the job is granted
+  api.rdm.uq.edu.au and the store's host). The API answers a JSON document whose `url` is a link to the zip
+  signed for 3600 s; the snippet reads the document once per process and the zip through that link, so no
+  signed link is written here. A process reads for one hour from its first open (io keeps the document for the
+  life of a process); a job that needs longer, or that runs without the hosts, needs the zip dropped as
   manual://uq-afac7f6-snpgram21-gram-stain-wsi/2197f423c591158b_SNPGRAM21_A7984.zip, which the snippet reads
   with the same params
 - >-

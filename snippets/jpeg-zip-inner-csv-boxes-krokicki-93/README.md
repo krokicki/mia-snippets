@@ -8,22 +8,36 @@ for them, one row per box**. An array is either
   number among its tile's rows (`boxes: instance`) or with the id of its cell type (`boxes: semantic`).
 
 The zip may be reached **through a download API**: the url is then the address of a JSON document whose `url` is
-the zip, as the UQ RDM answers, with a link that is signed for one hour.
+the zip, as the UQ RDM answers, with a link that is signed for one hour; or it is **the dataset's page in the UQ
+RDM web app**, the address a record gives, from which the snippet goes to that API.
 
 It exists because `jpeg-zip-csv-box-rows-krokicki-29`, the closest reader, wants the zip and the table as two
-plain urls and the header `NAME,x1,y1,x2,y2,class`. Here the only durable address is the API's, the table is a
-member of the zip, its header is `img,celltype,xmin,xmax,ymin,ymax`, and a quarter of its rows give a pair of
+plain urls and the header `NAME,x1,y1,x2,y2,class`. Here the durable addresses are the dataset's page and the
+API's, the table is a member of the zip, its header is `img,celltype,xmin,xmax,ymin,ymax`, and a quarter of its rows give a pair of
 edges in reverse order.
 
 ## What it reads
 
-- **URL.** Exactly one, plain (no `::`). It is read as a zip; when what is there is no zip, its first 64 KiB are
-  read as a JSON document, and the document's `url` (an http(s) address) is the zip. So the same snippet reads
-  - the API address `https://api.rdm.uq.edu.au/datasets/<uuid>/download`, and
-  - the zip itself: a plain url, or a `manual://<record>/<name>.zip` that a person dropped.
+- **URL.** Exactly one, plain (no `::`). It is read as a zip; when what is there is no zip, its first 64 KiB
+  say what it is. So the same snippet reads
+  - the zip itself: a plain url, or a `manual://<record>/<name>.zip` that a person dropped;
+  - a JSON document whose `url` (an http(s) address) is the zip: the API address
+    `https://api.rdm.uq.edu.au/datasets/<uuid>/download`;
+  - **a dataset's page of the UQ RDM web app**, `https://rdm.uq.edu.au/files/<uuid>`, which is a record's
+    `download_url`. The page is recognised by the `<meta name="uqrdm-app" ...>` in its head. It is an empty shell
+    that the app fills in the browser, the same 1,925 bytes for every address of the site, so it names no file:
+    the dataset is the `<uuid>` of the url, and the document is asked from the API of the same site,
+    `https://<host>/files/<uuid>` becoming `https://api.<host>/datasets/<uuid>/download`. That rule is the UQ
+    RDM's and is written into this snippet: the record's notes give the API's route, and the page's own
+    script names the host (`https://api.rdm.uq.edu.au/auth`). A page of the app whose address is not
+    `/files/<uuid>` raises and says so.
 
-  A document without such a `url` raises and shows what the document says (`canDownload`, `packagingStatus`).
-  A zip is read by range when the server allows it, otherwise staged whole with `io.fetch`.
+  A url that is none of the three raises and says what it starts with. A document without such a `url` raises
+  and shows what the document says (`canDownload`, `packagingStatus`). A zip is read by range when the server
+  allows it, otherwise staged whole with `io.fetch`. The job needs the hosts of all the addresses it passes:
+  the page's, the API's and the store's (`rdm.uq.edu.au`, `api.rdm.uq.edu.au`,
+  `uq-rdm-datasets.s3.ap-southeast-2.amazonaws.com`); one that is not granted is `io`'s `HostNotAllowed`, which
+  names it.
 - **`glob`** picks the tiles: an `fnmatch` pattern over member names (`*` also crosses `/`), every match one z
   plane, sorted by member name as strings (`_cropped_1-10` before `_cropped_1-2`).
 - **Tiles.** Baseline or progressive JPEG, three-sample `(Y, X, 3)` or grey `(Y, X)`, as
@@ -66,13 +80,20 @@ edges in reverse order.
 
 ## The link, and what `io` does with it
 
-Measured on `api.rdm.uq.edu.au` while testing; this is what a reviewer of the transport should know.
+Measured on `rdm.uq.edu.au` and `api.rdm.uq.edu.au` while testing; this is what a reviewer of the transport
+should know.
 
+- The page `https://rdm.uq.edu.au/files/<uuid>` answers 1,925 bytes of HTML and ignores `Range` (200 with the
+  whole body), so `io.open` raises `NeedsFetch` and the snippet takes it with `io.fetch`. Its `ETag` and
+  `Last-Modified` were the same in every answer of the test (`Last-Modified` that day, so they look like the web
+  app's build), and a dataset cache keeps the page for as long as they stay. Nothing but the app's mark is read
+  from it.
 - The API answers a 542-byte JSON document `{id, uuid, packagingStatus, accessType, canDownload, url}`. It
   ignores `Range` (200 with the whole body), so `io.open` raises `NeedsFetch` and the snippet takes the document
   with `io.fetch`. Every answer carries another link and another weak `ETag`, so **each process gets a fresh
   link**: `io` asks for the validators again, the cache key differs, the document is fetched again. A process
-  costs the API three requests (HEAD, the ranged GET whose body is not read, GET).
+  costs the API three requests (HEAD, the ranged GET whose body is not read, GET), whether the binding's url is
+  the API's or the page.
 - The link is signed for 3600 s (`X-Amz-Expires`) on `uq-rdm-datasets.s3.ap-southeast-2.amazonaws.com`, which
   serves it by range; `io` reads its size and validators as for any file.
 - **Within one process the document is read once.** `io` keeps a url's validators, and what it fetched under
@@ -93,11 +114,12 @@ Measured on `api.rdm.uq.edu.au` while testing; this is what a reviewer of the tr
   - with a writable dataset cache, `files.json` gains one row per process for that process's signed link (`io`
     records the validators of every url it asks; read from `io`'s code, the test's cache was not writable).
     The rows are small and never matched again;
-  - `crop.json` records the validators of the binding's url, which here are the document's (542 bytes, an ETag
-    that changes with every answer), not the zip's (`"791bb50fd2df34a83ba564d29afdfb4d-6678"`, Last-Modified
+  - `crop.json` records the validators of the binding's url, which are the page's (1,925 bytes, which say
+    nothing of the data) or, with the API address as the url, the document's (542 bytes, an ETag that changes with every
+    answer), not the zip's (`"791bb50fd2df34a83ba564d29afdfb4d-6678"`, Last-Modified
     28 Sep 2023, 56,015,923,675 bytes);
-  - `harness fetch` of the example stores the document, not the zip, so a job without the hosts (a stage from
-    the raw cache) finds an old link and a host it may not ask. For that, and for jobs that read for more than
+  - `harness fetch` of the example stores the page, not the zip, so a job without the hosts (a stage from
+    the raw cache) finds a host it may not ask (the API's). For that, and for jobs that read for more than
     an hour, the zip is dropped as `manual://uq-afac7f6-snpgram21-gram-stain-wsi/2197f423c591158b_SNPGRAM21_A7984.zip`
     (56 GB) and the binding's url becomes that; params stay as they are.
 
@@ -120,6 +142,9 @@ binding that lacks a required param before the snippet can answer it.
 
 ## Known limits
 
+- The step from a dataset's page to the API is knowledge of one site, the UQ RDM: the app's mark in the page and
+  the two address forms. Should the site change either, open raises (the page is then no longer recognised, or
+  the API's answer is shown); the API address or the zip itself as the url still read.
 - One link per process, above: reads more than an hour after the first open fail, with an error that says why.
   Waiting an hour for a link to run out was not part of the test; the refusal was exercised on a mock server,
   and S3 was seen to answer 403 to a link whose signature was altered.
@@ -136,13 +161,16 @@ binding that lacks a required param before the snippet can answer it.
 - The size and dtype of a tile are checked when it is read (the first tile at open); a box array never
   decodes its tiles beyond the first, so a box row of a tile of another size is found only by the image array.
 - JPEG is lossy. CMYK JPEGs are refused. No nested zips, no member globs in the url.
-- Grey tiles, a document served by range, a server without Range for the zip and the refusals were exercised
-  on synthetic data only.
+- Grey tiles, a document served by range, a server without Range for the zip, the refusals, a page that is no
+  dataset's and an API host that is not granted were exercised on synthetic data only (the last also on the
+  real page, with a job granted `rdm.uq.edu.au` alone: `host_not_allowed` names `api.rdm.uq.edu.au`).
 
 ## Example
 
 `examples/uq-afac7f6-snpgram21-gram-stain-wsi.yaml`: SNPGram21 (University of Queensland), one BagIt zip of
-56 GB behind the RDM download API. Bound are its 2048x1536 RGB `uint8` tiles of Gram-stained smears and their
+56 GB behind the RDM download API. The binding's url is the dataset's page,
+`https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16`, the record's `download_url`: a binding's
+urls are on the record's hosts, and `api.rdm.uq.edu.au` is not one of them. Bound are its 2048x1536 RGB `uint8` tiles of Gram-stained smears and their
 box tables: `data/Tiles/Train/images/*.jpeg` (10,920 tiles; `Annotations.csv` with 6,897 rows on 3,908 of
 them, 5,732 `l` and 1,165 `e`, up to 11 a tile) and `data/Tiles/Test/images/*.jpeg` (3,600 tiles; 3,291 rows on
 1,403 of them, 2,999 `l` and 292 `e`, up to 14 a tile). Raws are `zcyx` (10920, 3, 1536, 2048) and
@@ -158,7 +186,9 @@ rows are 0, and each of the 10,188 boxes has at least one pixel of its own. Twel
 boxes drawn on three tiles, four in the given order and four reversed, lie on the stained cells (small boxes on
 leukocytes, large ones on epithelial cells), and so do the boxes on the harness's preview of two of four crops.
 `harness crop --n 4` and `harness verify` passed but for the licence, which the issue's copy of the record
-does not carry.
+does not carry. That was with the API address as the url. With the page as the url, as the example now has it,
+`harness smoke`, `harness crop --n 4` and `harness verify` gave the same (smoke: the four shapes above, 8.3 MB
+fetched), and the box of a preview lies on its cell.
 
 The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the
 commit that adds it); a binding written by the worker names a commit that contains the snippet.
