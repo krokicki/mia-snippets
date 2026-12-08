@@ -1,0 +1,91 @@
+record: uq-afac7f6-snpgram21-gram-stain-wsi
+record_commit: 08b6d0264f4bfffd6245a6cead78acc722a8abf9
+snippets_commit: 3d6e1a12651d4ce540c07ac2f3c550bc7f58ec5d
+raw:
+- snippet: jpeg-zip-inner-csv-boxes-krokicki-93
+  urls:
+  - https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16
+  params:
+    glob: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Train/images/*.jpeg
+- snippet: jpeg-zip-inner-csv-boxes-krokicki-93
+  urls:
+  - https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16
+  params:
+    glob: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Test/images/*.jpeg
+labels:
+- snippet: jpeg-zip-inner-csv-boxes-krokicki-93
+  urls:
+  - https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16
+  params:
+    glob: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Train/images/*.jpeg
+    table: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Train/Annotations.csv
+    boxes: semantic
+    classes: [l, e]
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: jpeg-zip-inner-csv-boxes-krokicki-93
+  urls:
+  - https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16
+  params:
+    glob: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Test/images/*.jpeg
+    table: 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Test/Annotations.csv
+    boxes: semantic
+    classes: [l, e]
+  pairs_with: 1
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  jpeg-zip-inner-csv-boxes-krokicki-93 for the raws and the labels, instead of the draft's
+  jpeg-zip-csv-box-rows-krokicki-29: that one cannot follow the API's JSON document to the zip, wants the table
+  as a second plain url and the header NAME,x1,y1,x2,y2,class. Here the table is a member of the zip with the
+  header img,celltype,xmin,xmax,ymin,ymax, so it is params.table and each array has the one url
+- >-
+  url https://rdm.uq.edu.au/files/f0062280-5d1e-11ee-80c8-11dcca6dca16, the record's data.download_url (the
+  dataset's page in the UQ RDM web app), not the draft's
+  https://api.rdm.uq.edu.au/datasets/f0062280-5d1e-11ee-80c8-11dcca6dca16/download: a binding's urls are on the
+  record's hosts, which are rdm.uq.edu.au alone, and the test crops refused the API's host. The snippet
+  recognises the page and asks the API address above itself (the uuid is the page's; the job is granted
+  api.rdm.uq.edu.au and the store's host). The API answers a JSON document whose `url` is a link to the zip
+  signed for 3600 s; the snippet reads the document once per process and the zip through that link, so no
+  signed link is written here. A process reads for one hour from its first open (io keeps the document for the
+  life of a process); a job that needs longer, or that runs without the hosts, needs the zip dropped as
+  manual://uq-afac7f6-snpgram21-gram-stain-wsi/2197f423c591158b_SNPGRAM21_A7984.zip, which the snippet reads
+  with the same params
+- >-
+  glob per split (the draft's): 2197f423c591158b_SNPGRAM21_A7984/data/Tiles/Train/images/*.jpeg matches 10,920
+  members and .../Tiles/Test/images/*.jpeg 3,600, one z plane each in member-name order; Train and Test are two
+  raws, each with its own Annotations.csv. The raws are zcyx (10920, 3, 1536, 2048) and (3600, 3, 1536, 2048)
+  uint8 with R, G, B as c (record channels 3), stacks of independent 2D tiles, not volumes (record
+  dimensionality 2D). A label takes its raw's glob, which makes plane k of the label the boxes of plane k of
+  the raw
+- >-
+  no canvas (the draft had [1536, 2048]): this snippet does not pad. Every plane has the size of the first
+  tile, 1536x2048 (record technical.arrays[0].shape, shape_varies false), and a tile of another size would
+  raise at read naming the file; the 24 tiles decoded while testing all have it
+- >-
+  table .../Tiles/Train/Annotations.csv for label 0 and .../Tiles/Test/Annotations.csv for label 1: the table
+  beside each split's images folder. Every row names a tile of its own split (6,897 rows on 3,908 of the 10,920
+  Train tiles, 3,291 rows on 1,403 of the 3,600 Test tiles; the snippet refuses a row that names no tile of
+  the array); the 7,012 and 2,197 tiles without rows are all-background planes
+- >-
+  boxes semantic with classes [l, e] (the draft's): record technical.arrays label classes l = leukocyte,
+  e = epithelial cell, in the record's order, so 1 = l and 2 = e; the tables hold exactly these two values
+  (Train 5,732 l and 1,165 e, Test 2,999 l and 292 e). boxes instance, the box's number among its tile's rows,
+  reads the same tables and is not bound: the draft asks for the class fill only
+- >-
+  box coordinates: xmin, xmax are edges along the columns and ymin, ymax along the rows, in tile pixels from 0
+  at the top left (they reach 2048.0 and 1536.0, the width and the height). 1,749 Train rows and 668 Test rows
+  give a pair in reverse order (xmin > xmax or ymin > ymax); the snippet puts each pair in order, and such
+  boxes, drawn on the tiles, lie on cells like the others. No row has a box without area (the record expected
+  some), none reaches outside its tile
+- >-
+  label_key manual_gt-cell-semantic and segmentation_type semantic (the draft's): annotations.source manual ->
+  manual_gt; both classes are cells (leukocyte, epithelial cell) -> cell; class ids -> semantic. These are
+  boxes, not cell outlines, and many cells carry no box
+- >-
+  not bound (as in the draft): data/WSI/images/*.jpeg (100 slides, 48.4 GB, about 20164x11821 RGB, sizes differ,
+  a JPEG is decoded whole) and data/WSI/WSI_annotations.7z (2.9 GB, never listed)
+- >-
+  voxel size: none; the snippet reports None and the record's voxel_size_nm is null
