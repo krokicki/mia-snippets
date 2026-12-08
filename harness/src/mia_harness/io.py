@@ -214,7 +214,13 @@ class IO:
     def _offline(self, url: str) -> bool:
         """No request may go to this URL: a manual:// one, or a host the job is not allowed (a stage from the raw
         cache). It resolves from files.json and the cache entries alone."""
-        return url.startswith("manual://") or (urlsplit(url).hostname or "").lower() not in self.allowed_hosts
+        return url.startswith("manual://") or not self.allows((urlsplit(url).hostname or "").lower())
+
+    def allows(self, host: str) -> bool:
+        """Whether the job may ask this host (lowercase): it is in the list, or under the domain of an entry
+        `*.<domain>`, which a person approved for a host that names a server per download."""
+        return host in self.allowed_hosts or any(
+            entry.startswith("*.") and host.endswith(entry[1:]) for entry in self.allowed_hosts)
 
     def _bytes(self, url: str, start: int, end: int) -> Iterator[bytes]:
         """Bytes [start, end): from the cached whole file when there is one, else a range GET."""
@@ -418,7 +424,7 @@ class IO:
         for _ in range(MAX_REDIRECTS + 1):
             parts = urlsplit(url)
             host = (parts.hostname or "").lower()
-            if parts.scheme not in ("http", "https") or host not in self.allowed_hosts:
+            if parts.scheme not in ("http", "https") or not self.allows(host):
                 raise HostNotAllowed(host or url, chain)
             if (pause := self._resume.pop(host, 0.0) - time.time()) > 0:
                 self.meter.waited(host, pause, asked=True)
