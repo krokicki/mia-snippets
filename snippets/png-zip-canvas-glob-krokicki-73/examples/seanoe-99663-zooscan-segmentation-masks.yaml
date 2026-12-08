@@ -1,0 +1,87 @@
+record: seanoe-99663-zooscan-segmentation-masks
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: c3d3b3a61128e60bdd321ee3f748d206a179461d
+raw:
+  # raw 0: train, the 11002 vignettes that fit 256x256 (14199 images in the split, 215 larger than 1024x1024 not bound)
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/train/images/img_*.png", canvas: [256, 256], skip_larger: true, count: 11002, samples: grey, fill: 255}
+  # raw 1: train, the 2982 vignettes that fit 1024x1024 but not 256x256 (14199 images in the split, 215 larger than 1024x1024 not bound)
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/train/images/img_*.png", canvas: [1024, 1024], skip_larger: true, skip_fitting: [256, 256], count: 2982, samples: grey, fill: 255}
+  # raw 2: valid, the 1883 vignettes that fit 256x256 (2515 images in the split, 35 larger than 1024x1024 not bound)
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/valid/images/img_*.png", canvas: [256, 256], skip_larger: true, count: 1883, samples: grey, fill: 255}
+  # raw 3: valid, the 597 vignettes that fit 1024x1024 but not 256x256 (2515 images in the split, 35 larger than 1024x1024 not bound)
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/valid/images/img_*.png", canvas: [1024, 1024], skip_larger: true, skip_fitting: [256, 256], count: 597, samples: grey, fill: 255}
+  # raw 4: test, the 1921 vignettes that fit 256x256 (2525 images in the split, 37 larger than 1024x1024 not bound)
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/test/images/img_*.png", canvas: [256, 256], skip_larger: true, count: 1921, samples: grey, fill: 255}
+  # raw 5: test, the 567 vignettes that fit 1024x1024 but not 256x256 (2525 images in the split, 37 larger than 1024x1024 not bound)
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/test/images/img_*.png", canvas: [1024, 1024], skip_larger: true, skip_fitting: [256, 256], count: 567, samples: grey, fill: 255}
+labels:
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/train/images/img_*.png", canvas: [256, 256], skip_larger: true, count: 11002,
+             masks: ["/images/img_", "/masks/msk_"]}
+    pairs_with: 0
+    label_key: manual_gt-plankton-semantic
+    segmentation_type: binary
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/train/images/img_*.png", canvas: [1024, 1024], skip_larger: true, skip_fitting: [256, 256], count: 2982,
+             masks: ["/images/img_", "/masks/msk_"]}
+    pairs_with: 1
+    label_key: manual_gt-plankton-semantic
+    segmentation_type: binary
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/valid/images/img_*.png", canvas: [256, 256], skip_larger: true, count: 1883,
+             masks: ["/images/img_", "/masks/msk_"]}
+    pairs_with: 2
+    label_key: manual_gt-plankton-semantic
+    segmentation_type: binary
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/valid/images/img_*.png", canvas: [1024, 1024], skip_larger: true, skip_fitting: [256, 256], count: 597,
+             masks: ["/images/img_", "/masks/msk_"]}
+    pairs_with: 3
+    label_key: manual_gt-plankton-semantic
+    segmentation_type: binary
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/test/images/img_*.png", canvas: [256, 256], skip_larger: true, count: 1921,
+             masks: ["/images/img_", "/masks/msk_"]}
+    pairs_with: 4
+    label_key: manual_gt-plankton-semantic
+    segmentation_type: binary
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://www.seanoe.org/data/00885/99663/data/109693.zip"]
+    params: {glob: "seg_data_with_5000_solo/test/images/img_*.png", canvas: [1024, 1024], skip_larger: true, skip_fitting: [256, 256], count: 567,
+             masks: ["/images/img_", "/masks/msk_"]}
+    pairs_with: 5
+    label_key: manual_gt-plankton-semantic
+    segmentation_type: binary
+reasons:
+  - "png-zip-canvas-glob-krokicki-73 for raw and labels instead of the draft's image-tiles-glob-krokicki-9: the vignettes are cut to the size of each object (6x12 to 13615x6020 pixels over the 19,239 images, median 122x120; record shape_varies true), and image-tiles-glob-krokicki-9 needs every file of an array to have the first file's shape. This snippet puts each file unchanged in the centre of a z plane of one canvas and reads its mask onto the same plane"
+  - "the planes are padded: each vignette's pixels are unchanged in the centre of a plane of params.canvas, and the rest of the plane is fill, which is not data. 79% of the 256x256 arrays and 86% of the 1024x1024 arrays is fill. A human should decide whether crops of this kind are wanted; nothing is cropped or resampled"
+  - "two size classes per split instead of one canvas: a canvas holding the largest vignette (13615x6020) would make every plane almost entirely fill (the median vignette is 122x120), and crops drawn on it would be empty. Raws 0, 2, 4: the vignettes that fit 256x256 (canvas [256, 256], skip_larger true; 11,002 / 1,883 / 1,921 of train / valid / test), which the harness crops whole, one vignette per crop. Raws 1, 3, 5: those that fit 1024x1024 but not 256x256 (canvas [1024, 1024], skip_larger true, skip_fitting [256, 256]; 2,982 / 597 / 567). The sizes were measured by decoding all 19,239 images of the downloaded zip, and the snippet reads every image's PNG header at open and states the same counts"
+  - "not bound: the 287 vignettes taller or wider than 1024 pixels (215 train, 35 valid, 37 test; 1.5% of the images, up to 13615x6020), which no canvas holds without planes that are nearly all fill. They are the largest objects, so the bound set is biased against them"
+  - "one raw and one label per split folder and size class of the single zip in data.download_url (the draft bound the three splits as one array); a label takes its raw's urls, glob, canvas, skip_larger, skip_fitting and count, so both choose the same images and plane k of both is the k-th of them in member name order. Each array is a stack of independent 2D vignettes, not a volume (record dimensionality 2D)"
+  - "urls: the zip itself with the folder pattern in params.glob, not the draft's `<zip>::<glob>` urls: harness fetch and stage fetch every binding url, and the zip is one 470 MB download where a member glob is one request per file (19,239 images and as many masks)"
+  - "globs anchored at <split>/images/img_*.png, as in the draft, so the 24 copies under .ipynb_checkpoints/ are left out (6 under images/, 18 under masks/); img_solo_<id>.png files match too"
+  - "samples grey: the images are 8-bit RGB PNGs whose three samples are identical in every pixel of all 19,239 files (record: grey vignette stored as RGB, channels 1); the snippet checks it on every file it reads"
+  - "fill 255 for the raws: the vignettes have a white background from ZooProcess's background subtraction (255 is the most frequent border value and the maximum of every one of the 19,239 images), so the plane continues it instead of framing each vignette in black. Labels keep fill 0, their background"
+  - "masks ['/images/img_', '/masks/msk_']: <split>/images/img_<id>.png pairs with <split>/masks/msk_<id>.png and img_solo_<id>.png with msk_solo_<id>.png; all 19,239 images have their mask and every mask has exactly its image's height and width (all decoded)"
+  - "segmentation_type binary, label_key manual_gt-plankton-semantic, as in the draft (record encoding binary; the publisher calls the files binary masks of the objects, touching objects separated by an operator). The snippet returns the stored values and the harness writes value != 0 as the mask. The stored values are 0 for background and 94..254 for objects, not 0/1 (all 19,239 masks; none is empty): the values of a mask count down from 254, the 6,097 msk_solo_ masks hold exactly one nonzero value and every other mask two or more (up to 107), and pixels of different values never touch, also not diagonally (2,500 masks checked), so the binary mask keeps the operator's separation lines as background between objects. The values look like a number per object, which the publisher does not document; a value is one 8-connected region in 86% of cases and several fragments otherwise. A human may prefer segmentation_type instance with the same params"
+  - "count per array from the snippet's own header scan, equal to the counts from the separate decoding, so a changed zip is noticed"
+  - "voxel size: the snippet reports None (the PNGs carry no calibration, as the record notes); the record's 10.6 um is the publisher's stated pixel size (0.0106 mm)"
+  - "crops: harness crop draws a volume in proportion to its crop positions, and a 256x256 plane has one position where a 1024x1024 plane has 769 x 769, so nearly all crops of this binding come from the 1024 arrays (4 of 4 in the test, with 7 draws rejected for content and 1 for overlap). Of the whole-plane crops of the 256 arrays, 54% would pass the content filter (7,993 of 14,806 vignettes); the others are small objects on more than 95% white"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
