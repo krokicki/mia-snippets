@@ -1,0 +1,29 @@
+record: dataversenl-tlgjcm-pytom-er-ribosome-tomograms
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: 3d6e1a12651d4ce540c07ac2f3c550bc7f58ec5d
+raw:
+  - snippet: mrc-http-3
+    urls:
+      - https://dataverse.nl/api/access/datafile/384724
+    params: {}
+labels:
+  - snippet: star-points-mrc-volume-krokicki-89
+    urls:
+      - https://dataverse.nl/api/access/datafile/450099
+      - https://dataverse.nl/api/access/datafile/384724
+    params:
+      first_voxel: 1
+      y_origin: first_row
+      z_origin: first_section
+    pairs_with: 0
+    label_key: unknown-ribosome-points
+    segmentation_type: instance
+reasons:
+  - "raw: tomo200528_100.mrc (record technical.sample.urls[0]) is MRC mode 2 float32 with a 32,000 B extended header; mrc-http-3 with default params reads it as zyx 250x478x462, the record's shape. Unchanged from the draft. The header's cell is 0, so no voxel size is reported (the record gives 1.379 nm)"
+  - "label with star-points-mrc-volume-krokicki-89: tomo200528_100_bin_manual.star (record technical.sample.urls[1]; 146 rows, _rlnMicrographName tomo200528_100_bin in every row), then the tomogram of raw 0. The snippet reads the tomogram's 1024-byte header for the grid, so the label is zyx 250x478x462 like the raw, takes _rlnCoordinateX/Y/Z by column name and checks that every particle lies in the volume. Each particle marks one voxel with its 1-based row number; no radius, because the table states a position and no size and the record's encoding is points-table"
+  - "y_origin first_row and z_origin first_section, measured on this tomogram (fetched whole, 220,869,024 B): the raw averaged around the 146 marked voxels shows a dark ball (mean within 6 voxels minus mean at 14-20 voxels = -0.35 standard deviations of the volume) read this way, and nothing with y mirrored (+0.01), z mirrored (-0.02), both (+0.02), x mirrored (+0.02) or x and y swapped (0.00); 20 draws of 146 random voxels give -0.01 to +0.02"
+  - "first_voxel 1, measured on this tomogram: the density of each particle of the table's 140 whole-number rows was located by correlating its window with a ball of the averaged particle's radial profile. Against the voxels marked with first_voxel 1 it sits at (z, y, x) = (-0.10, -0.36, -0.46) +- (0.19, 0.11, 0.08) voxels (119 particles); with first_voxel 0 at (-0.80, -1.38, -1.48) +- (0.17, 0.11, 0.08) (115 particles). The offset is fixed in the tomogram and does not turn with the particles' orientations. The table does not say that it counts from 1 and the program that wrote it was not consulted: this is where the density is, to about half a voxel (the snippet's README has the method and its limits)"
+  - "only the two sample URLs are bound: the record gives no URL for the other 9 tomograms and their STAR files (Dataverse datafile ids are not in the record)"
+  - "label_key unknown-ribosome-points: annotations.source is mixed -> unknown, class ribosome from the record's classes, encoding points-table -> points. Unchanged from the draft"
+  - "segmentation_type instance: each particle is one ribosome and holds its own id (ids restart in every table); the binding schema has no points type. Background 0 means 'no particle centre here': 146 voxels of the volume are labelled, on 84 of its 250 sections"
+  - "the label dtype warning is expected: the record gives the STAR's dtype as 'unknown'; the painted ids are uint16"
