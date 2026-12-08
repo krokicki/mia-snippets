@@ -153,7 +153,9 @@ class Array(Protocol):                     # defined in harness/src/mia_harness/
   can't be read by range, e.g. a deflated zip member: catch it and use `io.fetch`), `HostNotAllowed` and
   `BudgetExceeded`. Snippets import them from `mia_harness.api`, the only harness module a snippet may import.
 - **`io` follows redirects itself** and checks every hop's host against the hosts the job was granted
-  (`MIA_HARNESS_ALLOWED_HOSTS`, set by the worker) before requesting it. A hop outside that set raises
+  (`MIA_HARNESS_ALLOWED_HOSTS`, set by the worker) before requesting it. An entry `*.<domain>` grants every
+  host under the domain: a person approved it for a dataset whose host names a server per download. A hop
+  outside that set raises
   `HostNotAllowed`, with the host and the redirect chain so far, instead of failing later as a generic proxy or
   connection error. `ftp://` URLs raise the same error. The harness reports it as `host_not_allowed` in the
   command's JSON output, and the match agent's prompt says to report `blocked` with that host rather than
