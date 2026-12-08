@@ -1,0 +1,11 @@
+name: gif-grey-tiles-glob-krokicki-90
+spec_version: 1
+summary: One 8-bit grey image per file, GIF (GIF87a/GIF89a, one image, read as the grey level of each pixel's colour table entry, not the stored palette index) or single-page uint8 grey TIFF, told apart by magic bytes (TIFFs named .gif included), from zip members or an HTTP directory chosen by glob (or plain URLs), stacked along z as uint8 zyx; a GIF whose pixels use a colour that is not grey (R = G = B) or is transparent, or that holds several frames, raises. Planes can be ordered and chosen by file stem to match another array's files, e.g. the images that a second grader's partial mask set covers.
+formats: [other, tiff]
+containers: [zip, http]
+params:
+  pair_urls: {type: list, required: false, doc: "the urls (globs included) of the array this one pairs with, exactly as that array's binding lists them. Plane k is then the file whose stem (name without directories and extension) equals the stem of file k of pair_urls, instead of the k-th file by sorted name. Open fails unless every file of pair_urls has its file here and, without `unpaired`, every file here has one in pair_urls; the error counts and names the stems without a partner. Put it on one of the two arrays and leave the other in glob order; reason required in binding"}
+  unpaired: {type: str, required: false, doc: "with pair_urls only, 'drop': the files here whose stem no file of pair_urls has are left out, so the array holds only the files that pair, in the order of pair_urls. For an array paired with one that covers a part of it (the 43 of 207 images that a second grader's masks exist for). Without it such a file raises; reason required in binding"}
+requires: [numpy, imagecodecs, tifffile]
+tested_on: [duke-zemborain-snp-net-corneal-nerves]
+supersedes: null
