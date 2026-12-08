@@ -1,0 +1,88 @@
+record: mostwiedzy-segsperm-sperm-segmentation
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: 3d6e1a12651d4ce540c07ac2f3c550bc7f58ec5d
+raw:
+  # raw 0: train, 431 of the 432 images (429.png left out: its mask holds a stray strip, see reasons)
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://mostwiedzy.pl/en/open-research-data/segsperm-a-dataset-of-sperm-images-for-blurry-and-small-object-segmentation,21706154024044-0/download::SegSperm/train/images/*.png"]
+    params: {skip: ["*/429.png"]}
+  # raw 1: test, the 114 of the 119 images that are 512x512 (5 are 486 to 510 pixels high)
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://mostwiedzy.pl/en/open-research-data/segsperm-a-dataset-of-sperm-images-for-blurry-and-small-object-segmentation,21706154024044-0/download::SegSperm/test/images/*.png"]
+    params: {skip: ["*/196_6615_2.png", "*/197_356_1.png", "*/198_1175_1.png", "*/199_1026_1.png", "*/199_7586_1.png"]}
+  # raw 2: test_small, 23 images (byte for byte 23 of the test images), the only ones with head and tail masks
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://mostwiedzy.pl/en/open-research-data/segsperm-a-dataset-of-sperm-images-for-blurry-and-small-object-segmentation,21706154024044-0/download::SegSperm/test_small/images/*.png"]
+    params: {}
+labels:
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://mostwiedzy.pl/en/open-research-data/segsperm-a-dataset-of-sperm-images-for-blurry-and-small-object-segmentation,21706154024044-0/download::SegSperm/train/GT1_full/*.png"]
+    params: {alpha: ignore, skip: ["*/429.png"]}
+    pairs_with: 0
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://mostwiedzy.pl/en/open-research-data/segsperm-a-dataset-of-sperm-images-for-blurry-and-small-object-segmentation,21706154024044-0/download::SegSperm/test/GT1_full/*.png"]
+    params: {alpha: ignore, rgb: red, skip: ["*/196_6615_2.png", "*/197_356_1.png", "*/198_1175_1.png", "*/199_1026_1.png", "*/199_7586_1.png"]}
+    pairs_with: 1
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://mostwiedzy.pl/en/open-research-data/segsperm-a-dataset-of-sperm-images-for-blurry-and-small-object-segmentation,21706154024044-0/download::SegSperm/test_small/GT1_full/*.png"]
+    params: {alpha: ignore}
+    pairs_with: 2
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://mostwiedzy.pl/en/open-research-data/segsperm-a-dataset-of-sperm-images-for-blurry-and-small-object-segmentation,21706154024044-0/download::SegSperm/test_small/GT1_head/*.png"]
+    params: {alpha: ignore}
+    pairs_with: 2
+    label_key: manual_gt-sperm_head-semantic
+    segmentation_type: binary
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://mostwiedzy.pl/en/open-research-data/segsperm-a-dataset-of-sperm-images-for-blurry-and-small-object-segmentation,21706154024044-0/download::SegSperm/test_small/GT1_tail/*.png"]
+    params: {}
+    pairs_with: 2
+    label_key: manual_gt-sperm_tail-semantic
+    segmentation_type: binary
+reasons:
+- 'URLs: the record''s download_url is the one SegSperm.zip; harness list shows its members under SegSperm/, so
+  each array is a zip member glob over one folder of the record''s path_patterns, one PNG per z plane (zyx).'
+- 'Snippet: the files are grey pictures saved in four PNG colour types (every file of the eight bound folders was
+  decoded while the snippet was written): train/images grey; test/images and test_small/images grey with alpha,
+  every pixel opaque; train/GT1_full 362 grey and 70 grey with alpha (362.png to 431.png); test/GT1_full grey with
+  alpha and one RGB with alpha (199_1003_1.png); test_small/GT1_full and GT1_head grey with alpha; test_small/GT1_tail
+  RGB, the three samples equal on every pixel. png-zip-grey-glob-krokicki-92 reads each as one uint8 grey plane.'
+- 'Three raw arrays, one per split folder (train/images 432 files, test/images 119, test_small/images 23, counts
+  from harness list), so that each mask folder pairs with the images of its own split. The 23 test_small images
+  are byte for byte 23 of the test images; they are bound again because only test_small has head and tail masks.'
+- 'Pairing: the record''s alignment_notes say <split>/images/<name>.png pairs with <split>/GT1_full/<name>.png
+  (same file name, same grid); every image has a mask of its name and size in each bound mask folder of its split
+  (checked on all files); globs sort by name and a raw and its labels carry the same skip, so planes pair in
+  order.'
+- 'skip on raw 1 and its label: five test pairs are not 512x512 as the record says (shape_varies false) but 486
+  (196_6615_2), 493 (197_356_1), 505 (198_1175_1) and 510 (199_1026_1, 199_7586_1) pixels high, image and mask
+  alike. An array has one shape, so they are left out: 114 of 119 planes.'
+- 'skip on raw 0 and its label: the mask train/GT1_full/429.png holds, besides its sperm (1181 pixels of 255), a
+  strip of 1403 pixels of 3 and 4 along the top edge where the image shows no sperm. Binary encoding would mark
+  the strip as sperm, so the pair is left out: 431 of 432 planes.'
+- 'alpha ignore on the four grey-with-alpha mask arrays: a few pixels of some masks are not opaque (1 to 45 pixels
+  a file: 378, 400, 404 and 417.png of train/GT1_full, 17 files of test/GT1_full, 3 of test_small/GT1_full, 1 of
+  test_small/GT1_head). Every fully transparent pixel stores grey 0, which reads as background; the partly
+  transparent ones (alpha 23 to 254, on the edge of a painted sperm) store 255, 24 or 25, which read as sperm. So
+  the grey sample alone is the mask, as an image library that drops alpha reads it. The raws need no alpha param:
+  their alpha is 255 on every pixel.'
+- 'rgb red on the test label: test/GT1_full/199_1003_1.png is RGB with alpha and one pixel (y 228, x 290) stores
+  123, 119, 123; every other pixel has three equal samples. All three are nonzero there, so the binary mask is
+  the same whichever sample is read. No other bound file is affected by the param.'
+- 'segmentation_type binary: the record gives encoding binary (0 background, 255 sperm) for every label array, so
+  the mask is nonzero = sperm. The stored sperm value is 255, and 244 in 51 train masks. Besides 429.png (left
+  out), a few masks hold stray nonzero values that binary encoding also marks: 15 to 41 pixels of 7 in
+  train/GT1_full 165, 232, 258, 327 and 334.png, and 1 to 6 pixels of other values (1, 24, 25, 123) in 3 test
+  masks and 3 test_small masks.'
+- 'label_key: annotations.source manual -> manual_gt; binary -> semantic. GT*_full marks the whole spermatozoon
+  (head and tail), a cell, so class cell; GT1_head and GT1_tail mark the sperm head and the sperm tail (record
+  classes ''sperm head (GT*_head) or tail (GT*_tail)''), so sperm_head and sperm_tail.'
+- 'Left out: test_small/GT2_* and GT3_* (raters 2 and 3). They mark the same classes on the same 23 images as GT1,
+  and the label_key rule has no rater part, so they would take the same label keys as the GT1 arrays of raw 2; GT1
+  is the rater of the train and test masks.'
