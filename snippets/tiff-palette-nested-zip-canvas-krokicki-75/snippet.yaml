@@ -1,0 +1,14 @@
+name: tiff-palette-nested-zip-canvas-krokicki-75
+spec_version: 1
+summary: Single-page 8-bit grey TIFF files of differing height and width, members of one zip that may itself be a member of another zip (`<outer zip url>::<inner zip member>`; a deflated inner zip is staged whole), one file per z plane, chosen by `members` (fnmatch over the zip's member names). A palette TIFF (photometric 3) is read only when its colormap is the grey ramp (entry i = grey level i), so the stored indices are the grey values; any other colormap raises. The snippet measures every file's header itself at open - every plane is a canvas, the file's pixels unchanged at its top left and 0 beyond them, by default the largest height and width; `canvas` with `oversize` skip and `larger_than` divide the files by size into arrays with tight canvases, `count` pins the number of planes.
+formats: [tiff]
+containers: [zip, http]
+params:
+  members: {type: str, required: false, doc: "Needed (not marked required so that the snippet's own error can list what the zip holds): an fnmatch pattern over the zip's member names (case-sensitive, `*` also crosses `/`) that matches the TIFF files of the array and nothing else, e.g. 'unmasked/*.tif'. The matched names, sorted as strings, are the z planes before the size params; reason required in binding"}
+  canvas: {type: list, required: false, doc: "[height, width] of every plane. A file sits unchanged at the top left of its plane (file pixel (y, x) is plane pixel (y, x)) and the rest of the plane is 0; nothing is cropped. Left out, it is the largest height and the largest width among the array's files, which the snippet measures at open. Given, a file that does not fit raises at open (with the sizes the files have), or is left out with `oversize: skip`; reason required in binding"}
+  oversize: {type: str, required: false, doc: "'skip': the files that do not fit `canvas` are left out instead of raising, for an array that holds the smaller files of a zip while another array (with `larger_than` this canvas) holds the rest. Needs `canvas`; pin the result with `count`; reason required in binding"}
+  larger_than: {type: list, required: false, doc: "[height, width]: only the files that do NOT fit in it (taller than height or wider than width) are read, i.e. the files an array with that canvas and `oversize: skip` leaves out; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of planes the array must have after `members`, `larger_than` and `oversize`. Open fails on another number (and says what sizes the files have), so a changed zip is noticed instead of shifting z; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [pangaea-914544-southern-ocean-diatoms]
+supersedes: null
