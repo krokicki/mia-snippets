@@ -1,0 +1,68 @@
+record: pangaea-914544-southern-ocean-diatoms
+record_commit: 8ce2a800dc5007b1ad979a55157c90974e2e9061
+snippets_commit: c3d3b3a61128e60bdd321ee3f748d206a179461d
+raw:
+  # raw 0: 82 cut-outs with sides up to 128 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [128, 128], oversize: skip, count: 82}
+  # raw 1: 171 cut-outs with sides over 128 and up to 160 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [160, 160], larger_than: [128, 128], oversize: skip, count: 171}
+  # raw 2: 191 cut-outs with sides over 160 and up to 200 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [200, 200], larger_than: [160, 160], oversize: skip, count: 191}
+  # raw 3: 302 cut-outs with sides over 200 and up to 256 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [256, 256], larger_than: [200, 200], oversize: skip, count: 302}
+  # raw 4: 512 cut-outs with sides over 256 and up to 320 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [320, 320], larger_than: [256, 256], oversize: skip, count: 512}
+  # raw 5: 666 cut-outs with sides over 320 and up to 400 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [400, 400], larger_than: [320, 320], oversize: skip, count: 666}
+  # raw 6: 552 cut-outs with sides over 400 and up to 512 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [512, 512], larger_than: [400, 400], oversize: skip, count: 552}
+  # raw 7: 338 cut-outs with sides over 512 and up to 640 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [640, 640], larger_than: [512, 512], oversize: skip, count: 338}
+  # raw 8: 257 cut-outs with sides over 640 and up to 800 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [800, 800], larger_than: [640, 640], oversize: skip, count: 257}
+  # raw 9: 183 cut-outs with sides over 800 and up to 1024 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [1024, 1024], larger_than: [800, 800], oversize: skip, count: 183}
+  # raw 10: 50 cut-outs with sides over 1024 and up to 1280 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [1280, 1280], larger_than: [1024, 1024], oversize: skip, count: 50}
+  # raw 11: 11 cut-outs with sides over 1280 and up to 1600 px
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", canvas: [1600, 1600], larger_than: [1280, 1280], oversize: skip, count: 11}
+  # raw 12: 4 cut-outs with sides over 1600 px (the canvas is the largest, 2027 x 2027)
+  - snippet: tiff-palette-nested-zip-canvas-krokicki-75
+    urls: ["https://hs.pangaea.de/Images/Documentation/KlosterM-etal_2020/KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip"]
+    params: {members: "unmasked/*.tif", larger_than: [1600, 1600], count: 4}
+labels: []
+reasons:
+  - "tiff-palette-nested-zip-canvas-krokicki-75 instead of the draft's tiff-tiles-canvas-glob: the draft binds the record's one sample cut-out (1 of 3,319) and returns palette indices unchecked. This snippet reads all 3,319 cut-outs and returns a palette file's indices only after checking that its colormap is the grey ramp (entry i = grey level i); it is for all 3,319 files (256 entries of exactly i * 257 in red, green and blue), so the indices are the grey values"
+  - "urls: the nested zip KlosterM-etal_2020.zip::KlosterM-etal_2020/unmasked.zip (490,810,533 bytes, a deflated member of the record's download_url, staged whole with io.fetch: 7 s), not the single files' plain urls the issue proposed. Those were tried: hs.pangaea.de answers most requests for single files with 503 Retry-After 7 (37 of 120 files in 3 minutes, so hours for 3,319), 185 names of the B tables (…ANT43-2-B+A…) are 404 as written because the server spells them …B-A…, and the CSV tables hold no shape, so tight canvases would need every file at every open. The zip holds the same files (the record's sample, fetched by its plain url, has the bytes of its member) with their names and sizes"
+  - "members 'unmasked/*.tif': the inner zip holds 3,319 files, all unmasked/<slide>.anId_<id>.x_<x>.y_<y>.tif (record path_pattern unmasked/*.tif, n_items 3319: the 1,376 rows of data.A.100p and the 1,943 of data.B.100p)"
+  - "canvas, larger_than, oversize: height and width differ per cut-out (every one is square, sides 78 to 2,027 px, quartiles 268, 364, 517; measured by the snippet from the TIFF headers, the tables hold no shape), and an array has one shape, so each plane is a canvas with the file at its top left and 0 beyond it; the 0 is not data. To keep that fill small the files are divided into 13 arrays by size, canvases growing by about a quarter per step: 128, 160, 200, 256, 320, 400, 512, 640, 800, 1024, 1280, 1600 and, for the 4 files over 1600, the largest file's 2027 (no canvas given). `oversize: skip` leaves the larger files to the next array and `larger_than` (the previous canvas) leaves out the files the previous arrays hold. The files cover 80% of their canvases on average (72% to 84% per array); one canvas for all would be 2027 x 2027 with 6% covered"
+  - "count: the number of files each array selects, measured: 82 + 171 + 191 + 302 + 512 + 666 + 552 + 338 + 257 + 183 + 50 + 11 + 4 = 3,319, so the size classes hold every file once (checked: all 3,319 planes read and compared with the members decoded apart). Open fails if the zip changes these numbers, instead of shifting z"
+  - "raws 0 to 3 have canvases of at most 256 px (746 cut-outs with sides up to 256): the harness crops such a raw whole, at its own extent"
+  - "unmasked only: the record's second raw array, masked/*.tif (masked.zip), is the same 3,319 cut-outs under the same names and shapes with the background masked (record), i.e. a derived copy of these pixels; binding both would draw the same objects twice. The same params with KlosterM-etal_2020/masked.zip and 'masked/*.tif' read it (smoke ok) if a person wants it"
+  - "no labels: the record's annotations are one taxon class per image (ClassId in the CSV tables of data.zip, 10 classes), not a pixel mask; whether and how a per-image class is delivered is a person's decision (the issue says so)"
+  - "voxel size: none from the files (their resolution fields say 96 dpi, a print size); the record's 98 nm comes from the PANGAEA abstract"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
