@@ -1,0 +1,62 @@
+record: aws-janelia-mouselight-neuron-tracings
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 6673470e0e23bb62da2b1dfd5cdd83d3b2edbc09
+raw:
+  - snippet: tiff-series-glob
+    urls:
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/images/2014-06-24/default.0.tif
+    params: {}
+  - snippet: tiff-series-glob
+    urls:
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/images/2014-06-24/default.1.tif
+    params: {}
+labels:
+  - snippet: swc-skeletons-tiff-grid-krokicki-101
+    urls:
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/images/2014-06-24/default.0.tif
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/images/2014-06-24/transform.txt
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-001/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-001/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-002/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-002/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-003/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-003/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-004/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-004/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-005/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-005/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-006/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-006/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-007/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-007/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-009/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-009/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-010/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-010/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-011/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-011/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-012/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-012/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-013/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-013/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-014/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-014/dendrite.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-015/consensus.swc
+      - https://janelia-mouselight-imagery.s3.amazonaws.com/tracings/tracing_complete/2014-06-24/G-015/dendrite.swc
+    params:
+      edges: true
+      ids: folder
+    pairs_with: 0
+    label_key: proofread-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. tiff-series-glob reads one plain multi-page grey TIFF as zyx, one page per z plane; default.0.tif and default.1.tif of brain 2014-06-24 are the record's images/*/default.[01].tif (one channel per file), each zyx 200x480x480 uint16, bound as two raw arrays because the snippet reads one stack file per array. No count param: the record does not state the page count"
+  - "only brain 2014-06-24 is bound: the bucket gives no HTTP directory index, so the other 65 brain-date folders cannot be enumerated from the record"
+  - "label with swc-skeletons-tiff-grid-krokicki-101 (the draft's catmaid-tiles-skeletons-krokicki-23 reads CATMAID stacks and refused the SWC): urls are the overview TIFF of raw 0 (read for its shape, zyx 200x480x480), images/2014-06-24/transform.txt (ox 70187544, oy 39728257, oz 15550717 nm; sx 19285.985, sy 19464.035, sz 64054.95 nm) and the SWC files. A node goes to voxel floor((((x, y, z) + OFFSET) * 1000 - origin) / voxel size), x the column, y the row, z the page; every one of the 103,107 nodes of the 28 files lies inside the 480x480x200 grid (x 22 to 446, y 210 to 447, z 29 to 148) and on tissue (no marked voxel where the image is 0)"
+  - "the mapping is measured on this brain, which the record left unverified (both TIFFs fetched whole): the 14 somas (the root of each dendrite.swc) land on channel-0 voxels of mean 56,116, 8 of the 14 saturated at 65,520, where the tissue around them is about 16,000; one voxel aside the mean is 33,294 / 43,928 (x -1 / +1), 37,849 / 30,322 (y), 19,667 / 31,806 (z), and with x mirrored 15,699, z mirrored 14,582, y mirrored or x and y swapped outside the brain (0). floor, not rounding: floor(p + 0.5) gives 38,788 with 3 saturated. Over all 63,079 marked voxels channel 0 is 245 above the mean of its 5x5 in-plane surround (1,696 at the dendrites, 204 at the axons) against 1 with x mirrored and 2 to 27 shifted by 2 or 3 voxels on any axis"
+  - "SWC urls: consensus.swc (the axon, the record's path_pattern tracings/tracing_complete/*/*/consensus.swc) and dendrite.swc (the record: dendrite.swc alongside, same format) of every neuron folder of brain 2014-06-24. The record's notes give the folders as G-001..G-015 and name only G-011/consensus.swc as a sample; G-008 does not exist (HTTP 404 on its files, and the bucket's own object listing has 14 folders), the other 14 are bound, in folder order. The bucket has no directory index, so they are plain urls, not a glob. base.swc and uni1/uni2.swc are the annotators' working versions of the same axon and are left out"
+  - "ids folder: consensus.swc and dendrite.swc of one folder are the axon and the dendrite of one neuron, so both hold the neuron's id: 1 for G-001 ... 7 for G-007, 8 for G-009 ... 14 for G-015. With the default (file) the 28 files would be 28 instances"
+  - "edges true: an SWC tracing is the line through its nodes, each node naming its parent. The nodes lie a median 8 to 36 um apart and a voxel is 19.3 x 19.5 x 64.1 um, so nodes alone leave gaps: 1,767 of the edges jump over at least one voxel (up to 9), most in the dendrites. With the edges 63,079 voxels are marked, without 49,453"
+  - "pairs_with 0 only, as in the draft: channel 0 is the one that shows the traced neurons (all are G-, green). Under the same label channel 1 (default.1.tif) is -4 against its 5x5 surround, no different from the mirrored (23) or shifted (-10 to 59) label, so the tracing is not paired with raw 1 although it is on the same grid"
+  - "label_key proofread-neurite-instance, segmentation_type instance: unchanged from the draft (annotations.source proofread; axon and dendrite tracings; one id per neuron). The label is one voxel wide at 19 um a voxel: it says which voxels a traced neurite passes through, not its width, and 0 means 'no traced neurite here', not 'no neuron' (the brain has more labelled neurons than the 14 traced ones). 120 of the 200 pages hold a mark (29 to 148)"
+  - "the label dtype warning is expected: the record gives the SWC's dtype as 'unknown'; the painted ids are uint16"
