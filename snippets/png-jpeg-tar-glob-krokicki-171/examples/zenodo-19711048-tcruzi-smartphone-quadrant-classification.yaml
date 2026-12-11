@@ -1,0 +1,19 @@
+record: zenodo-19711048-tcruzi-smartphone-quadrant-classification
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 1d48c2844ca96f1e2ab883b2f5c9bf5b18d1b71e
+raw:
+  - snippet: png-jpeg-tar-glob-krokicki-171
+    urls: ["https://zenodo.org/records/19711048/files/tcruzi-fpn-dataset-v1.0.tar"]
+    params:
+      members: "dataset_split_fieldlevel/val/positive_images/*.png"
+      count: 188
+labels: []
+reasons:
+  - "png-jpeg-tar-glob-krokicki-171: the record's only data URL is one plain (uncompressed) 16.4 GB tar of RGB PNGs (record technical.arrays[0], path_pattern dataset_split_fieldlevel/*/*_images/*.png); image-targz-glob reads tar.gz only (zlib 'incorrect header check' on this file) and tiff-tar-zip-member-krokicki-34 reads a TIFF in a zip in a tar. The tar's plain URL is bound and the members are named by params.members, because io reads '::' as a zip member"
+  - "raw: the RGB PNG quadrants (1632 x 1224 x 3 uint8 in the record) with the colour samples read as c, so the array is zcyx (188, 3, 1632, 1224), one quadrant per z plane, sorted by member name (field<nnnn>_quad<k>.png)"
+  - "members: val/positive_images is the first image folder in the tar; the snippet's listing (the binding without members) gives, in the tar's order, 'dataset_split_fieldlevel/' (1 file, manifest.txt, header at byte 512), 'dataset_split_fieldlevel/val/positive_images/' (188 .png, first header at byte 2560) and then 'dataset_split_fieldlevel/val/negative_images/' from byte 257157120. One folder is bound, not the tar: the walk reads the tar through from its first byte to the folder's last file (253 MB here), on every job, and the tar whole is 16.4 GB against a 5 GB job cap"
+  - "count 188: the number of .png files the listing shows in val/positive_images before the next folder begins, which is also the record's number for it (technical.layout.tree). It stops the walk at the folder's last file instead of reading headers to the end of the tar; tar stores a folder's files together, so no match lies behind it"
+  - "start is left at its default (0): the folder begins at byte 2560, behind the manifest"
+  - "labels: none. The record's only annotation is the image-level class given by the folder name (positive_images / negative_images; record technical.arrays[1], encoding other); there is no pixel label file to bind, and the snippet paints none from a folder name. Every image of this array is a positive quadrant (at least one parasite centroid somewhere in it)"
+  - "voxel size: none; the PNGs state none and the record gives none for this derivative (voxel_size_nm null: fields of two sensor sizes were both standardized to 1224 x 1632)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
