@@ -1,0 +1,56 @@
+record: zenodo-14614787-hela-fucci-nuclei
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: tiff-7z-canvas-glob-krokicki-122
+    urls:
+      - "https://zenodo.org/records/14614787/files/nuclei_subset.7z"
+    params:
+      members: "*_c[0-2].tiff"
+      channels: [0, 1, 2]
+      fill: 113
+      canvas: [256, 256]
+      skip_larger: true
+  - snippet: tiff-7z-canvas-glob-krokicki-122
+    urls:
+      - "https://zenodo.org/records/14614787/files/nuclei_subset.7z"
+    params:
+      members: "*_c[0-2].tiff"
+      channels: [0, 1, 2]
+      fill: 113
+      canvas: [305, 287]
+      skip_fitting: [256, 256]
+labels:
+  - snippet: tiff-7z-canvas-glob-krokicki-122
+    urls:
+      - "https://zenodo.org/records/14614787/files/nuclei_subset.7z"
+    params:
+      members: "*_c[0-2].tiff"
+      channels: [3]
+      canvas: [256, 256]
+      skip_larger: true
+    pairs_with: 0
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-7z-canvas-glob-krokicki-122
+    urls:
+      - "https://zenodo.org/records/14614787/files/nuclei_subset.7z"
+    params:
+      members: "*_c[0-2].tiff"
+      channels: [3]
+      canvas: [305, 287]
+      skip_fitting: [256, 256]
+    pairs_with: 1
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-7z-canvas-glob-krokicki-122 for raw and label: nuclei_subset.7z is one solid LZMA2 7z archive of 1463 OME-TIFF members (little-endian BigTIFF, CZYX (4, 5, Y, X) uint16, 20 deflate pages each; all 1463 headers read), and the catalog's other 7z snippet reads JPEG and palette PNG members of one shape only (the issue's 'not a JPEG or PNG file' error)"
+  - "urls is the archive's plain url and the members are named by params.members: the <url>::<glob> form is a zip member address, which the harness expands through a zip directory and fails on for a 7z"
+  - "members *_c[0-2].tiff: record technical.arrays path_pattern; it matches all 1463 members, which lie in the archive's root. The _c0/_c1/_c2 suffix is a class of the nucleus (314/716/433 files per the record), not a channel, and is not read"
+  - "raw channels [0, 1, 2]: the three intensity channels of each file (values 71..1715, 70..187 and 71..362 over all members), in file order, as the c axis; which of them is SiR-DNA and which the PIP-FUCCI markers is not stated in the files (the OME-XML names them C:0 to C:3) or the record"
+  - "label channels [3]: channel 3 is the nucleus mask on the same grid (record alignment_notes); it holds exactly the values 0 and 1 in all 1463 members, the same mask on each of a member's 5 planes"
+  - "z is a stack of independent nuclei, not one volume: z plane m * 5 + p is plane p of member m in name order; the record's 1000 nm z spacing holds between the 5 planes of one member only"
+  - "canvas, skip_larger, skip_fitting: the members are 107 to 305 pixels high and 78 to 287 wide (818 sizes; the snippet's error states them), so they cannot be stacked unpadded. Two size classes hold all 1463 with no member left out: raw 0 the 1213 that fit 256x256 on a 256x256 canvas (canvas [256, 256], skip_larger true), each plane one whole crop; raw 1 the other 250 on the smallest canvas that holds every member (canvas [305, 287], skip_fitting [256, 256]). A member sits unchanged in the centre of its planes; about a third of each array is fill"
+  - "fill 113 on the raws: the images have a detector offset (no pixel below 70), and a frame of 0 would take the low end of every crop's intensity stretch; the median of a member's outermost rows and columns is 117, 111 and 113 in channels 0, 1, 2 (median over every seventh member; 101 to 126 between the 1st and 99th percentile), so 113 continues the background of all three. It is not data. The labels keep fill 0, their background"
+  - "labels take their raw's members, canvas, skip_larger and skip_fitting, so label j has the planes of raw j at the same places (pairs_with 0 and 1)"
+  - "label_key unknown-nucleus-semantic: annotations.source mixed -> unknown, mask marks nuclei, binary -> semantic (the draft's key); segmentation_type binary: the mask is 0/1, one nucleus per file"
