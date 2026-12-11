@@ -1,0 +1,41 @@
+record: empiar-11969-mitotic-chromosome-nucleosomes
+record_commit: 061ca28620c4c1cff05493e8251cc119440428ab
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: mrc-http-3
+    urls:
+      - https://ftp.ebi.ac.uk/empiar/world_availability/11969/data/Tomogram/ts_160.mrc
+    params: {}
+labels:
+  - snippet: xyz-text-points-mrc-volume-krokicki-121
+    urls:
+      - https://ftp.ebi.ac.uk/empiar/world_availability/11969/data/picks/TemplateLearning.coords
+      - https://ftp.ebi.ac.uk/empiar/world_availability/11969/data/Tomogram/ts_160.mrc
+    params:
+      first_voxel: 0
+      y_origin: first_row
+      z_origin: first_section
+    pairs_with: 0
+    label_key: auto_pred-nucleosome_template_learning-points
+    segmentation_type: instance
+  - snippet: xyz-text-points-mrc-volume-krokicki-121
+    urls:
+      - https://ftp.ebi.ac.uk/empiar/world_availability/11969/data/picks/TemplateMatching.coords
+      - https://ftp.ebi.ac.uk/empiar/world_availability/11969/data/Tomogram/ts_160.mrc
+    params:
+      first_voxel: 1
+      y_origin: first_row
+      z_origin: first_section
+    pairs_with: 0
+    label_key: auto_pred-nucleosome_template_matching-points
+    segmentation_type: instance
+reasons:
+  - "raw: mrc-http-3 on ts_160.mrc, the record's only tomogram (MRC mode 1 int16, 1023 x 1440 x 375 xyz, axis order 1 2 3), read as zyx [375, 1440, 1023]. Unchanged from the draft"
+  - "labels with xyz-text-points-mrc-volume-krokicki-121, one per pick list of data/picks/: the table (TemplateLearning.coords 18,071 rows of fractional x y z; TemplateMatching.coords 18,070 rows of whole numbers), then the tomogram of raw 0, of which the snippet reads the 1024-byte header for the grid. Each pick marks one voxel with its 1-based row number; no radius, because the tables state a position and no size and the record's encoding is points-table. The .mod files hold the same points (compared value by value) and are not bound"
+  - "the picks are in voxels of this tomogram, y_origin first_row and z_origin first_section for both tables, measured on the tomogram (fetched whole, 1,104,841,024 B): the raw averaged around all picks shows a dark ball about 12 voxels across (mean within 4 voxels minus mean at 14-20 voxels: TemplateLearning -0.099, TemplateMatching -0.123 standard deviations of the volume) read this way, and nothing with y mirrored (-0.000, -0.000), z mirrored (-0.006, -0.009), both (-0.000, -0.001) or x mirrored (-0.001, +0.001); random voxels give -0.001 to +0.001. The 952 x 1373 x 303 that the .mod header states is the extent of its points plus a margin (TemplateMatching.mod states 962 x 1370 x 263 for points reaching 952, 1360, 262), not another frame"
+  - "first_voxel 0 for TemplateLearning.coords, measured: the centre of the averaged particle lies at (x, y, z) = (-0.2 to -0.5, -0.2 to -0.4, +0.1 to +0.5) voxels from the coordinates read as indices from 0 (two estimates, README), so marks from 0 are within half a voxel of it on every axis and marks from 1 would be 0.5 to 0.8, 0.6 to 0.8 and 1.1 to 1.5 off"
+  - "first_voxel 1 for TemplateMatching.coords, measured the same way: the centre of the averaged particle lies at (x, y, z) = (-0.9 to -1.0, -0.4, -1.2 to -1.4) voxels from the coordinates read as indices from 0, so marks from 1 are (0.0 to 0.1, 0.6, 0.2 to 0.4) off and marks from 0 are (0.9 to 1.0, 0.4, 1.2 to 1.4) off. y alone would not decide; x and z do. The two tables come from two programs and neither says how it counts: this is where the density is, to about half a voxel, not a statement about the programs (README, Known limits)"
+  - "label_key: provenance auto_pred (both lists are a program's picks), class nucleosome from the record's title, the picking method from the file name because two labels of one raw need different keys, kind points from encoding points-table. Unchanged from the draft"
+  - "segmentation_type instance: each pick holds its own id (ids restart in every table); the binding schema has no points type. Background 0 means 'no pick centre here'. 19 rows of TemplateLearning.coords fall in a voxel an earlier row already holds (near-duplicate picks under one voxel apart) and are not in the label: 18,052 voxels marked for 18,071 rows; TemplateMatching.coords marks 18,070"
+  - "voxel size, for review: the MRC header gives 4.0 A (cell 4092 x 5760 x 1500 A over 1023 x 1440 x 375), which raw and labels report, and the record gives 0.83 nm. The header value is a placeholder carried through IMOD: the aligned stack ts_160.mrcs (4092 x 5760) has cell = its pixel counts, i.e. 1 A, and the tomogram is that binned by 4. The mdoc gives PixelSpacing 2.075 A and the entry's XML 8.3 A for the tomogram, and the averaged nucleosome is about 12 voxels across (10 nm at 0.83 nm, 5 nm at 0.4 nm; a nucleosome is 10 to 11 nm). The record's 0.83 nm is the right one; no param of mrc-http-3 overrides its header"
+  - "the label dtype warnings are expected: the record gives the tables' dtype as 'unknown'; the painted ids are uint16"
