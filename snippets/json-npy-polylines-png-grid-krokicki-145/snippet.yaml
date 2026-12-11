@@ -1,0 +1,10 @@
+name: json-npy-polylines-png-grid-krokicki-145
+spec_version: 1
+summary: "A label only. Centre lines stored as point coordinates (worm centre line splines), drawn as one pixel wide polylines with one id per line on the grid of the PNG frames they were marked on, one frame per z plane as zyx (uint16, 0 background), in the order of the frame urls, so that it pairs plane for plane with a raw bound to the same frames. The urls are the frames (.png, by glob or one by one: the raw's urls) and the coordinate files, told apart by extension, in one of two forms: a .json table, one object keyed by the name of a frame's folder, whose entry holds 'splines', a list of {x: [...], y: [...]} for the one frame bound from that folder (id = position in the list, from 1); or the .npy arrays that lie in the frames' folders, shaped (frames, lines, points, 2 = x and y), where <n>.png draws frame n (id = position on the lines axis, from 1; never unpickled). x is the column and y the row in pixels of the frame, a pixel's centre on its whole coordinates; what lies outside the frame is cut off; where lines cross the higher id is kept. Of a frame only its PNG header is read."
+formats: [png, json, other]
+containers: [zip, http]
+params:
+  skip: {type: list, required: false, doc: "frames left out of what the urls name, by fnmatch pattern over a zip member's whole name (or a plain file's url), e.g. ['*/005_017/*.png']; '*' also crosses '/'. The same patterns as the skip of the raw this label pairs with (png-zip-grey-glob-krokicki-92 takes them alike), or its planes shift. A pattern that matches no frame raises. Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-8093305-deeptangle-celegans-splines]
+supersedes: null

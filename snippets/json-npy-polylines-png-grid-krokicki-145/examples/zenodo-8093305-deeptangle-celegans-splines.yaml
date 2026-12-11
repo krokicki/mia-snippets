@@ -1,0 +1,64 @@
+record: zenodo-8093305-deeptangle-celegans-splines
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  # raw 0: the labelled real sections, the middle frame 05.png of each of the 178 clips
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls:
+      - https://zenodo.org/records/8093305/files/labeled_data.zip::labeled_data/frames/*/05.png
+    params: {}
+  # raw 1: the synthetic clips, all 11 frames of each of the 900 clips (9900 planes)
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls:
+      - https://zenodo.org/records/8093305/files/syntehthic_dataset.zip::syntehthic_dataset/data/*/[0-9][0-9].png
+    params: {}
+labels:
+  - snippet: json-npy-polylines-png-grid-krokicki-145
+    urls:
+      - https://zenodo.org/records/8093305/files/labeled_data.zip::labeled_data/labels.json
+      - https://zenodo.org/records/8093305/files/labeled_data.zip::labeled_data/frames/*/05.png
+    params: {}
+    pairs_with: 0
+    label_key: unknown-worm_centerline-instance
+    segmentation_type: instance
+  - snippet: json-npy-polylines-png-grid-krokicki-145
+    urls:
+      - https://zenodo.org/records/8093305/files/syntehthic_dataset.zip::syntehthic_dataset/data/*/labels.npy
+      - https://zenodo.org/records/8093305/files/syntehthic_dataset.zip::syntehthic_dataset/data/*/[0-9][0-9].png
+    params: {}
+    pairs_with: 1
+    label_key: unknown-worm_centerline-instance
+    segmentation_type: instance
+reasons:
+- 'raw 0: only the middle frame 05.png of each of the 178 labelled sections carries labels (record
+  alignment_notes; the dataset''s plot_data.py: "labels are always for middle frame (05.png)"), so the glob takes
+  */05.png; harness list shows 178 such files.'
+- 'raw 1: the synthetic clips have a labels.npy covering all 11 frames (record: shape (11, worms, 42, 2)), so
+  every NN.png of every clip is a plane: 900 clips, 9900 planes.'
+- 'label 0: json-npy-polylines-png-grid-krokicki-145 with labels.json and the frames of raw 0. The table is keyed
+  by section folder name and data[name]["splines"] is a list of {x, y} pixel coordinates in that folder''s 05.png
+  (record alignment_notes, from plot_data.py); the snippet draws plane k from the entry named like the folder of
+  the k-th frame, so the label pairs with raw 0 plane for plane. The folder names of the 178 frames are exactly
+  the table''s 178 keys.'
+- 'label 1: the same snippet with data/*/labels.npy and the frames of raw 1. Each labels.npy is (frames, worms, 42
+  points, x/y) in pixel coordinates of its folder''s PNGs (record alignment_notes; plot_data.py plots data[5] on
+  05.png), and the snippet draws frame n of the .npy beside <n>.png, so planes follow raw 1: clip folder, then
+  frame. Read through the snippet: 005_000 (5 worms) and 250_079 (250 worms), all 11 frames each, equal the
+  files'' coordinates and lie on the worms of frames 05 and 10.'
+- 'Lines are cut at the frame: the coordinates run past the 256x256 frames (record: min -17.4, max 286.8 in the
+  arrays; -20.7 to 277.3 in labels.json).'
+- 'No params: no frame is left out, so neither the raws nor the labels carry a skip.'
+- 'segmentation_type instance: one spline per worm, drawn with its own id (labels.json: position in the
+  section''s list; labels.npy: position on the worm axis, the same worm through a clip''s 11 frames). A pixel
+  holds one id, so where centre lines cross the higher id is kept.'
+- 'label_key: annotations.source mixed -> unknown; class ''worm centerline'' from the record''s classes; one
+  spline per worm -> instance.'
+- 'The labels are one pixel wide centre lines, not worm masks. In the labelled sections only the worms around
+  the middle of each section are marked (90% of the spline points lie between 61 and 170 pixels on both axes);
+  worms nearer the border are unmarked and read as background, and 7 sections have no spline at all (empty
+  planes).'
+- 'dtype: the labels are drawn as uint16 ids; the record''s float32 is the dtype of the stored coordinates, so
+  smoke warns about the label dtype.'
+- 'Voxel size: none; the record found none and no file read states one.'
+- 'Left out: frames 00-04 and 06-10 of the labelled sections (no labels) and videos.zip (unlabelled AVI
+  videos).'
