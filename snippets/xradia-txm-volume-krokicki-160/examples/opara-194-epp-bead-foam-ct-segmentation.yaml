@@ -1,0 +1,41 @@
+record: opara-194-epp-bead-foam-ct-segmentation
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: xradia-txm-volume-krokicki-160
+  urls:
+  - https://opara.zih.tu-dresden.de/server/api/core/bitstreams/ae30f94f-1f47-4538-844a-52ad0e86173c/content
+  params: {}
+labels:
+- snippet: tiff-series-glob
+  urls:
+  - https://opara.zih.tu-dresden.de/server/api/core/bitstreams/7a9d39e8-570b-476c-8589-a7c47fb2db3b/content
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-cell_wall-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: EPP120_HRS_ROI_1.txm, a Zeiss / Xradia TXM (OLE2 compound file, version 4, 4096-byte sectors), read by
+  xradia-txm-volume-krokicki-160. Its ImageInfo streams say ImageWidth 988, ImageHeight 1011, ImagesTaken and
+  NoOfImages 995, DataType 5 (uint16), PixelSize 1.00435 um; the directory holds ImageData1..10/Image1..995, each
+  of 1011 x 988 x 2 bytes. Read as zyx [995, 1011, 988] uint16, the grid of the label'
+- 'label: EPP120_HRS_ROI_1_segmented.tif, one multi-page ImageJ TIFF; tiff-series-glob reads one multi-page file
+  as zyx and opens it as 995 x 1011 x 988 uint8, the record''s shape'
+- 'pairs_with 0, same name stem. Grid checked through the two snippets on planes 50, 300, 700 and 940: inside the
+  specimen (label not 0) the raw correlates with the label''s 128 mask at r = 0.30 to 0.35 as read, and at
+  r <= 0.03 with y flipped, x flipped, both, or the planes in reverse order; over z offsets -3..3 the peak is at
+  0. So image k of the .txm is page k of the TIFF, rows and columns as stored, and the snippet flips nothing'
+- 'label values, measured on those planes: 0 lies where the raw is about 0 (mean 110 of 65535; the corners outside
+  the reconstructed cylinder, 26 % of a plane), 128 on the brighter voxels (mean 26500, 15 %) and 255 on the
+  darker ones (mean 24000, 59 %). The record does not state the mapping; by density 128 is the cell walls
+  (polypropylene), 255 the cell volume (air) and 0 the background. The values are returned as stored, so 0 stays
+  background'
+- 'label_key: annotations.source automatic -> auto_pred; encoding semantic-ids -> semantic; class cell_wall from
+  the record''s classes (cell walls, cell volume, background)'
+- 'voxel size: the .txm states 1.00435 um (ImageInfo/PixelSize) and the snippet reports it for z, y and x; the
+  TIFF''s ImageJ calibration is 1.0024 um, 0.2 % less. Both are on the same 995 x 1011 x 988 grid'
+- 'bytes: opara.zih.tu-dresden.de answers HEAD without a Content-Length, so io.open raises NeedsFetch for both
+  files and each is fetched whole, once (2,004,459,520 + 994,060,365 B, the record''s sample size, under the 5 GB
+  cap). The server does answer ranges (206 with Content-Range), which the harness does not get to use here'
+- 'only the HRS ROI 1 pair is bound: the record gives data URLs for these two files only
+  (technical.sample.urls). The coarse scans (headerless .vol in EPP*_CS.zip) have no URL in the record'

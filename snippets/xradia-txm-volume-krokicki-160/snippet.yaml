@@ -1,0 +1,9 @@
+name: xradia-txm-volume-krokicki-160
+spec_version: 1
+summary: "The image stack of one Zeiss / Xradia TXM file (.txm, the reconstructed volume of an X-ray microscope scan: an OLE2 compound file) at a plain URL or in a zip member, as zyx. The snippet reads the compound file itself (header, DIFAT, FAT chains, directory tree, mini stream; versions 3 and 4), takes the size, count, data type (uint16 or float32) and pixel size from the ImageInfo streams and reads image k of ImageData<g>/Image<k> as plane z = k - 1, rows as stored. By range it reads the directory and the rows asked for, never the whole FAT; a server that gives no file size or no ranges has the file fetched whole."
+formats: [other]
+containers: [http, s3, zip]
+params: {}
+requires: [numpy]
+tested_on: [opara-194-epp-bead-foam-ct-segmentation]
+supersedes: null
