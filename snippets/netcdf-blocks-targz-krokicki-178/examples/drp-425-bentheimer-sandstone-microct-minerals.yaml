@@ -1,0 +1,41 @@
+record: drp-425-bentheimer-sandstone-microct-minerals
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: e03ef6034b7f2ed12adcf8a090f536886cfabc43
+raw:
+- snippet: netcdf-blocks-targz-krokicki-178
+  urls:
+  - 'https://web.corral.tacc.utexas.edu/digitalporousmedia/archive/DRP-425/DRP-425_archive.zip::DRP-425/Bentheimer sandstone grey #0/BHG0/BHG0_tomo.tar.gz'
+  params:
+    variable: tomo
+labels:
+- snippet: netcdf-blocks-targz-krokicki-178
+  urls:
+  - 'https://web.corral.tacc.utexas.edu/digitalporousmedia/archive/DRP-425/DRP-425_archive.zip::DRP-425/Bentheimer sandstone grey #0/BHG0/BHG0_seg.nc'
+  params:
+    variable: phase
+  pairs_with: 0
+  label_key: unknown-mineral_phase-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: BHG0_tomo.tar.gz is a tar.gz, itself a deflated member of the zip, of six netCDF classic blocks (BHG0_tomo/block00000000.nc
+  .. block00000005.nc, 200 planes each and 120 in the last); the snippet stacks them along z by their zdim_range attributes
+  into zyx 1120x1120x1120, the grid the record gives (zdim_total 1120)'
+- 'raw variable tomo: each block''s only variable of three dimensions (tomo_zdim, tomo_ydim, tomo_xdim), so the default
+  would choose it too; it is named so the binding says what is read'
+- 'raw dtype: the snippet returns uint16 where the record says int16. The blocks store the variable as NC_SHORT, and their
+  data_description is ''Raw reconstructed tomogram data <ushort>'': netCDF classic has no unsigned 16-bit type. Read as int16,
+  11,081 of the volume''s voxels are negative (down to -32767), the brightest grains wrapped around; as uint16 the 8 planes
+  looked at span 3010..36791. params.unsigned is left to its default, which follows the description'
+- 'label: BHG0_seg.nc is one netCDF-4 file with the whole volume (zdim_range [0, 1119] of zdim_total 1120), variable phase
+  (phase_zdim, phase_ydim, phase_xdim; int8, HDF5 chunks of 160^3), its only variable of three dimensions; values 1, 2 and
+  3 and no other, so every voxel is labelled'
+- 'label on the raw''s grid: same shape 1120^3 and the same coordinate_origin_xyz [419, 510, 454] in both files; voxel size
+  2887.805 nm from voxel_size_xyz in both (0.0028878 mm in the tomogram, 2.887805 um in the label)'
+- 'label_key: annotations.source unknown -> unknown; the mask marks mineral phases (1 macro-pore, 2 clay region, 3 quartz,
+  4 feldspar, 5 high-density mineral; BHG0 has 1-3) -> mineral_phase; semantic-ids -> semantic'
+- 'one sample of five: every member of the zip is deflated, so the tomogram''s tar.gz is fetched whole (2,319,496,110 bytes);
+  the other four tomograms are 2.97-2.98 GB each, and two of them would pass a 5 GB job. BHG0 is also the one sample with
+  mineral phases as its label: the *_seg.tar.gz of BHG1, BHG2, BHYA and BHYB hold a variable ''segmented'' with the values
+  0 and 1'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written
+  by the worker names a commit that contains the snippet
