@@ -1,0 +1,46 @@
+record: idr0051-zebrafish-tailbud-lightsheet-tracking
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_2/Unprocessed%20Image%20Files/2018-06-28_21ss_DMSO_TF_20180628-185945_p00_c00_t0000_reg_preview.ome.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181109-ftp/Dataset_1/Unprocessed%20Image%20Files/embryo_dmso_2_new_17-00-44_p00_c00_t0000_reg_preview.tiff
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_3/Unprocessed%20Image%20Files/180712_H2B_22ss_Courtney1_20180712-150527_p00_c00_t0000_preview.ome.tiff
+    params: {}
+labels:
+  - snippet: tgmm-xml-points-tiff-stack-krokicki-126
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_2/Processed%20Tracking%20Data/GMEMfinalResult_frame0000.xml
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_2/Unprocessed%20Image%20Files/2018-06-28_21ss_DMSO_TF_20180628-185945_p00_c00_t0000_reg_preview.ome.tif
+    params: {}
+    pairs_with: 0
+    label_key: unknown-nucleus-points
+    segmentation_type: instance
+  - snippet: tgmm-xml-points-tiff-stack-krokicki-126
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_1/Processed%20Tracking%20Data/GMEMfinalResult_frame0000.xml
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181109-ftp/Dataset_1/Unprocessed%20Image%20Files/embryo_dmso_2_new_17-00-44_p00_c00_t0000_reg_preview.tiff
+    params: {}
+    pairs_with: 1
+    label_key: unknown-nucleus-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. Each timepoint is one multi-page TIFF (pages = z, record arrays axes zyx), read by plain URL with tiff-zip-member-krokicki-17; shapes 264x426x427, 451x384x472 and 201x333x333, matching the record. Only timepoint 0 of each sample (the record's sample urls) is bound; the full set is 32 (Dataset_2), 147 (Dataset_1, 20181109-ftp copy) and 116 (Dataset_3) files, one raw array each."
+  - "Dataset_3 raw is the unregistered stack; the record says its tracks are on the grid of the KLB stacks, which no snippet reads, so it has no label."
+  - "labels with tgmm-xml-points-tiff-stack-krokicki-126: each label is one TGMM document (GMEMfinalResult_frame0000.xml) and the stack of the same timepoint, bound with the raw's own url, so the label has the raw's grid (the snippet reads the stack's header only, shaped as the raw snippet shapes it). Dataset_1's documents are under 20181025-ftp, its stacks under 20181109-ftp (record)."
+  - "axis order, measured and not as the record's alignment_notes read: TGMM names the centroid m 'x y z', but its x is the row of a TIFF page and its y the column. The snippet marks row = m's first number, column = its second, plane = its third, 0-based, rounded to the nearest. On the pixels of both stacks (3x3x3 mean of the raw at the marked voxels, in sd above the stack's mean): +4.10 sd for Dataset_2 (134 nuclei) and +7.04 sd for Dataset_1 (148 nuclei); random voxels of the box the nuclei span give +2.12 and +3.10. With m read as column, row, plane (the record's x y z) it is +0.79 and +0.65, what random voxels of the box those positions span give (+0.77, +0.58), and every other order of the three is below +2.4. Dataset_1's pages are 384 rows by 472 columns and Dataset_2's 426 by 427, and the centroids fit both ways round, so the stack's bounds do not decide this; the pixels do."
+  - "0-based and whole voxels, measured: one voxel off on any axis is lower than unshifted and equally so in both directions (Dataset_2 z 4.04/4.02, y 3.98/3.96, x 4.01/3.90 against 4.10; Dataset_1 z 6.81/6.76, y 6.75/6.82, x 6.91/6.74 against 7.04), the intensity-weighted centroid of the raw around the marked voxels is within 0.04 voxels of m on every axis, and the nearest local maximum of the smoothed raw is a median 1.5 voxels (Dataset_2) and 0.7 voxels (Dataset_1) from m. Mirroring any axis loses the signal (+0.83 to +2.87 and -0.55 to +1.75)."
+  - "frame i pairs with timepoint t000i (record alignment_notes), measured: the raw of timepoint 0 at the nuclei of frame 0 is +4.10 sd (Dataset_2) and +7.04 (Dataset_1), at those of frames 1, 2 and 5 +3.05, +2.54, +2.45 and +6.73, +5.10, +3.74. At a late timepoint the same holds: Dataset_2 t0030 with frame 30 +4.13 against +2.82 for frame 29; Dataset_1 t0050 with frame 50 +7.99 against +7.35 for frame 49 and +5.63 for frame 48. The snippet refuses a document whose frame number is not the stack's _t#### number."
+  - "values: a marked voxel holds the element's 1-based position in the document (1..134 and 1..148), not the id attribute. The ids are unique in a frame but have gaps (frame 0 of Dataset_2: 1, 2, 8, 9, ... 810 for 134 nuclei; up to 1155 over the sample), and nothing in the format keeps an id off 0, the background. id, lineage and parent stay in the document; element k of it is label id k."
+  - "no radius: the document states a centroid; the record's encoding is tracks-table, a table of centroids. A point is one voxel."
+  - "label_key unknown-nucleus-points: annotations.source is mixed -> unknown; the XML holds one centroid per H2B-GFP nucleus -> nucleus; the record's encoding is tracks-table, a table of centroids, taken as points. Unchanged from the draft."
+  - "segmentation_type instance: each element is one nucleus and holds its own number; the binding schema has no points type. Background 0 means 'no tracked centroid here', not 'no nucleus': the documents hold the tracked nuclei of the tailbud's progenitor zone only (134 and 148 in stacks full of nuclei; all within rows 112-214, columns 208-272, planes 85-155 of Dataset_2), so a sample must be taken where the annotations are."
+  - "only frame 0 of Dataset_1 and Dataset_2 is bound, as their raws are. All 178 documents of the two samples were read through the snippet's parser on their sample's grid: Dataset_2's 31 (frames 0-30, 33 to 191 nuclei each, 3094 in all; t0031 has no document) and Dataset_1's frames 0-50 (26 to 175 nuclei, 4304 in all) open with every centroid inside the stack; Dataset_1's frames 51-146 are documents without a nucleus (its tracks end at frame 50), which the snippet refuses, so they are not to be bound."
+  - "the label dtype warning is expected: the record gives the documents' dtype as 'unknown'; the painted numbers are uint16."
