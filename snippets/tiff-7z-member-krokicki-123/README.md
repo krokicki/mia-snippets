@@ -31,8 +31,7 @@ does not allow.
   byte order. It must be one image series whose axes are z and c before y and x: `zyx`, `zcyx`, `czyx`, or
   `yx`/`cyx` for a single plane. The pages of a multi-page file that names no axis are taken as z. A file with
   a time axis or with colour samples (RGB), and a file of several series, raise with the axes and shapes found.
-  When the planes are uncompressed and lie one after another (every ImageJ stack, including those over 4 GB
-  that have one IFD), a region is read as the bytes of its rows in each plane. Otherwise (compressed pages,
+  When the planes are uncompressed and lie one after another (the ImageJ stacks of the example), a region is read as the bytes of its rows in each plane. Otherwise (compressed pages,
   IFDs between the planes) each page asked for is decoded whole by tifffile and the last one is kept.
 - **Values** are the stored samples in the file's dtype, in native byte order; nothing is scaled or inverted.
 - **Voxel size.** From ImageJ calibration only: the description's `unit` (nm, um, micron, mm, cm, m, inch)
