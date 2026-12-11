@@ -1,0 +1,43 @@
+record: zenodo-23216802-lumina-flim-cell-barcodes
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  # raw 0: LUMINA_datasets.zip, the crops no taller and no wider than 64: 2,730 of 8,649
+  - snippet: tiff-zip-channel-pages-canvas-krokicki-137
+    urls: ["https://zenodo.org/records/23216802/files/LUMINA_datasets.zip"]
+    params: {glob: "LUMINA_datasets/N*_M*/*.tif", canvas: [64, 64], skip_larger: true, samples: pages, count: 2730}
+  # raw 1: LUMINA_datasets.zip, the crops that fit 128x128 and not 64x64: 5,220
+  - snippet: tiff-zip-channel-pages-canvas-krokicki-137
+    urls: ["https://zenodo.org/records/23216802/files/LUMINA_datasets.zip"]
+    params: {glob: "LUMINA_datasets/N*_M*/*.tif", canvas: [128, 128], skip_fitting: [64, 64], skip_larger: true, count: 5220}
+  # raw 2: LUMINA_datasets.zip, the crops that fit 256x256 and not 128x128: 695. Four larger crops are in no array
+  - snippet: tiff-zip-channel-pages-canvas-krokicki-137
+    urls: ["https://zenodo.org/records/23216802/files/LUMINA_datasets.zip"]
+    params: {glob: "LUMINA_datasets/N*_M*/*.tif", canvas: [256, 256], skip_fitting: [128, 128], skip_larger: true, count: 695}
+  # raws 3 to 5: the pretraining delta zip in the same classes: 470, 479 and 18 of its 967 crops
+  - snippet: tiff-zip-channel-pages-canvas-krokicki-137
+    urls: ["https://zenodo.org/records/23216802/files/LUMINA_pretraining_OMM_240528_delta_261008.zip"]
+    params: {glob: "N*_M*/*.tif", canvas: [64, 64], skip_larger: true, count: 470}
+  - snippet: tiff-zip-channel-pages-canvas-krokicki-137
+    urls: ["https://zenodo.org/records/23216802/files/LUMINA_pretraining_OMM_240528_delta_261008.zip"]
+    params: {glob: "N*_M*/*.tif", canvas: [128, 128], skip_fitting: [64, 64], skip_larger: true, count: 479}
+  - snippet: tiff-zip-channel-pages-canvas-krokicki-137
+    urls: ["https://zenodo.org/records/23216802/files/LUMINA_pretraining_OMM_240528_delta_261008.zip"]
+    params: {glob: "N*_M*/*.tif", canvas: [256, 256], skip_fitting: [128, 128], count: 18}
+labels: []
+reasons:
+  - "tiff-zip-channel-pages-canvas-krokicki-137 instead of the draft's tiff-zip-member-krokicki-17: that snippet reads one file per array, and the set is 9,616 files of differing height and width (shape_varies: true). This snippet takes each zip as its url and the files as a member glob, reads the first IFD of every matched file at open, and presents one file per z plane on a canvas, so the set is six binding entries"
+  - "the urls are the zips, not member globs, and the pattern is params.glob: fetch and stage fetch every binding url, and a zip is about 120 requests of 8 MiB where a member glob is one request per file, 8,649 against a host that limits requests (Zenodo answered most requests of the test runs with 429)"
+  - "glob LUMINA_datasets/N*_M*/*.tif and N*_M*/*.tif: the record's path_pattern for the main zip, and the same folders at the top level of the delta zip (967 files in N0_M1 to N0_M7); anchored at the class folders, so mapping.xlsx, README.txt, mapping_delta.csv and DATASET_MANIFEST.json are not matched. z is the order of the member names within an array, a stack of independent crops (record dimensionality 2D), not depth"
+  - "pages as channels (axes zcyx, c = 6): the snippet's reading of these files, as the draft's axes cyx was. Every file is a tifffile array [6, height, width] of float64 whose first axis tifffile calls Q (unnamed); the record says each crop is a six-plane stack (phasor G and S, three spectral ratios, intensity) and imaging.channels is 6. In the files looked at pages 0 and 1 hold values from 0 to 1 that are 0 at the same pixels, pages 2 to 4 ratios from 0 to 1 with NaN at up to 7% of their pixels, and page 5 whole numbers up to several hundred, which is the order the LUMINA README lists them in; the record states no order. Values are returned as stored, NaN included"
+  - "every plane is padded: a file's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is 0, the value the crops themselves hold outside the cell (about half their pixels). The fill is not data; the authors' code pads the crops to 256x256 in the same way. Nothing is cropped or resampled"
+  - "size classes (canvas with skip_larger and skip_fitting) instead of one canvas: without canvas the snippet's error for the main zip states 'the 8649 files are 2 to 303 pixels high and 3 to 301 wide (height x width; 24 fit 32x32, 2730 fit 64x64, 7950 fit 128x128, 8645 fit 256x256, 8649 fit 512x512) ... canvas: [303, 301]; each file has 6 pages (the c axis) of float64'. The median crop is 65x66 and half of it is 0, so on one 256x256 canvas (the authors' padding) a median plane would be 97% zeros and the harness's content filter, which drops a crop of which one value is more than 95%, would reject most planes. On canvases of 64x64, 128x128 and 256x256 the files cover 62%, 36% and 22% of their planes on average"
+  - "raw 0, canvas [64, 64], skip_larger true: the 2,730 files of the main zip that fit 64x64; the larger ones are raws 1 and 2. raw 1, canvas [128, 128], skip_fitting [64, 64], skip_larger true: the 5,220 that fit 128x128 and not 64x64. raw 2, canvas [256, 256], skip_fitting [128, 128], skip_larger true: the 695 that fit 256x256 and not 128x128. Every canvas is no larger than the crop size, so each plane is cropped whole, one cell and channel per crop, and the arrays are drawn in proportion to their files"
+  - "four files of the main zip are in no array (2,730 + 5,220 + 695 = 8,645 of 8,649): N1_M5/Mix6-1-241009-1__cell24 (303x182), N1_M5/Mix6-1-241009-2__cell10 (283x107), N1_M5/Mix6-1-241009-3__cell10 (292x94) and N6_M1/NTOM1-4-10-13-14-NLS-8-240618__cell5 (203x301) are larger than 256x256, and raw 2's skip_larger leaves them out. A fourth class (canvas [303, 301], skip_fitting [256, 256], count 4) would hold them, but its planes would have 2,208 crop positions each where the other planes have one, so those four cells would get about half of all crops. A human should decide whether they are wanted"
+  - "samples pages on raw 0: one of its files, LUMINA_datasets/N5_M2/NLS16-NTOM13-240929-2__cell1_N5_M2.tif, is a crop 33 high and 3 wide that tifffile stored as one RGB page (axes YXS, shape [6, 33, 3]) because the array's last axis has 3 entries; the snippet's error without the param names it. Its description states the saved array's shape [6, 33, 3], the same [pages, height, width] as the other 8,648 files, and it is read as that array. No other raw holds such a file and none takes the param"
+  - "raws 3 to 5: the delta zip (LUMINA_pretraining_OMM_240528_delta_261008.zip, 967 files, 20 to 221 pixels high and 23 to 199 wide) in the same classes: 470 fit 64x64, 479 fit 128x128 and not 64x64, 18 fit 256x256 and not 128x128. raw 5 takes no skip_larger: every remaining file is in it. 470 + 479 + 18 = 967"
+  - "count on every raw: the number of planes each class has now, so that a changed zip fails at open instead of shifting z"
+  - "no labels: the record's annotations are image-level classes (folder name N{nu}_M{mito}, mapping.xlsx, mapping_delta.csv), not a label array on the pixel grid. The class is in each member's name; it is not separable by array here, because the arrays are size classes over all class folders"
+  - "voxel size: none. The files state a resolution of 1/1 with no unit, the snippet reports None and the record's voxel_size_nm is null"
+  - "dtype float64: measured on all 9,616 files at open; the record's dtype is unknown (its inspection could read no header), hence smoke's warnings"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
