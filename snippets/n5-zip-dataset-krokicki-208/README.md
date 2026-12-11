@@ -126,6 +126,9 @@ What was checked on the data, beyond smoke and `harness describe --binding` of t
   that is not cuticle, and 1 the cuticle (1–5 %); with `background: [-1, 0]` each plane measures one id.
   Drawn over the raw of block 01, plane 20, the outline of 1 follows the scalloped band at the animal's
   surface.
+- **Crops.** `harness crop --n 8` over the 14 N5 raws made 8 crops (6 membrane, 2 cuticle; 5 more draws fell
+  on the unlabelled margins and were rejected as unlabelled), 67.5 MB fetched. In their previews the borders
+  of the cell ids run along the membranes and the outline of the cuticle label along the cuticle.
 - **Missing blocks are zeros.** `cuticle/train_data_01.n5/volumes/raw` lacks blocks `0/0/0`, `0/0/1`, `1/0/0`
   and `1/0/1`; that corner reads as 0, as do the rows stored beside it. The label datasets of blocks 02–04
   lack one to three blocks each.
