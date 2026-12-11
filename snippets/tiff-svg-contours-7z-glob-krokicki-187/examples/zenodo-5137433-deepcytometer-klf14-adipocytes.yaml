@@ -1,0 +1,29 @@
+record: zenodo-5137433-deepcytometer-klf14-adipocytes
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: bbdf57d28be4cf40426f701a470528a365e53ada
+raw:
+  - snippet: tiff-svg-contours-7z-glob-krokicki-187
+    urls:
+      - "https://zenodo.org/records/5137433/files/klf14.7z"
+    params:
+      members: "klf14/klf14_b6ntac_training_v2/*_row_*_col_*.tif"
+      pair_members: "klf14/klf14_b6ntac_training_v2/*_row_*_col_*.svg"
+labels:
+  - snippet: tiff-svg-contours-7z-glob-krokicki-187
+    urls:
+      - "https://zenodo.org/records/5137433/files/klf14.7z"
+    params:
+      members: "klf14/klf14_b6ntac_training_v2/*_row_*_col_*.svg"
+      pair_members: "klf14/klf14_b6ntac_training_v2/*_row_*_col_*.tif"
+      contours: ["Cell", "Edge Cell"]
+    pairs_with: 0
+    label_key: manual_gt-white_adipocyte-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-svg-contours-7z-glob-krokicki-187 for raw and label: klf14.7z is a 7z archive of 18 LZMA2 folders (17,294 members with bytes); the catalog's one 7z reader takes JPEG and palette PNG members only and its one SVG reader takes zip members, gives class ids and refuses the curves of these files. This snippet reads TIFF members as the image and fills the paths of the same-stem SVG members as instance ids"
+  - "urls is the archive's plain url and the members are named by params.members: the <url>::<member> form is a zip member's address. The training_v2 members all lie in the archive's last folder (432,549,036 bytes packed, 1,378,551,738 unpacked), which the snippet reads by range with the header: 0.43 GB instead of the archive's 2.3 GB"
+  - "raw members klf14/klf14_b6ntac_training_v2/*_row_*_col_*.tif: the record's raw path pattern for the windows of the cleaned-up contours. All 177 are 1001 x 1001 RGB uint8 TIFFs (deflate, written by tifffile), read as zcyx with R, G, B as c"
+  - "pair_members on the raw (the SVG glob): 177 windows have a TIFF and 131 of them an SVG; the 46 without are windows nobody traced, so they are left out and the raw is (131, 3, 1001, 1001). The 131 stems are the same on both sides"
+  - "label members klf14/klf14_b6ntac_training_v2/*_row_*_col_*.svg with pair_members (the TIFF glob): each SVG is a GIMP path export with viewBox 0 0 1001 1001, the pixel grid of its TIFF, so the label is (131, 1001, 1001) on the raw's grid, plane k the SVG with the stem of raw plane k"
+  - "contours [Cell, Edge Cell]: the 131 files name their paths Cell (1,903), Edge Cell (527), Damaged (481), Other (217), Background (24) and Brown (15). The folder's README calls the set hand traced white adipocytes; Cell is a white adipocyte inside the window and Edge Cell one at its border (379 of the 527 reach within a pixel of it, 23 of the 1,903 Cell paths do), both the record's class. Other and Background outline regions of other tissue and empty slide, Brown brown adipocytes, Damaged cells the tracer marked as damaged: not filled. 60 of the 131 windows hold Cell or Edge Cell paths; the other 71 show other tissue and their label planes are empty, as traced"
+  - "label_key manual_gt-white_adipocyte-instance and segmentation_type instance, as the draft derived them (annotations.source manual; hand-traced white adipocyte contours; instance-segmentation): each path is one cell and gets its own id on its plane (ids restart at 1 on every plane). Where two contours overlap, the one with fewer pixels is on top"
