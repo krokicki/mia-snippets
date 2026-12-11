@@ -1,0 +1,11 @@
+name: amiramesh-lattice-krokicki-117
+spec_version: 1
+summary: "One lattice of an Amira Mesh file (.am, '# AmiraMesh BINARY-LITTLE-ENDIAN 2.1' or big-endian BINARY) from a zip member or a plain URL, presented as zyx in file order (czyx for a vector lattice). The text header is scanned for its first '@1' marker line, whatever its length; 'define Lattice nx ny nz' gives the shape (x fastest), the 'Lattice { byte Data } @1' declaration the type (byte, short, ushort, int, float, double) and encoding. A raw section is read by rows of the planes asked for; HxZip and HxByteRLE sections are decoded whole on the first read. A deflated zip member is fetched whole and read from the staged file plane by plane. Voxel size from the uniform BoundingBox, in the unit the file states (Units.Coordinates, or the pixel size Microscopy Image Browser writes beside it) or the binding gives."
+formats: [other]
+containers: [zip, http, s3]
+params:
+  data: {type: str, required: false, doc: "name of the lattice to read when the file declares more than one, e.g. 'Data' or 'Labels' (the word before the closing brace of 'Lattice { byte Labels } @2'). Not needed for a file with one lattice. Missing where needed, or not a lattice of the file, the error lists every data declaration of the file with its type, section and encoding"}
+  unit: {type: str, required: false, doc: "unit of the file's BoundingBox, for the voxel size: one of nm, um, mm, cm, m, angstrom. Only for a file that states none (no Units.Coordinates and not written by Microscopy Image Browser), where voxel_size_nm is otherwise None; it also overrides a unit the file states. The binding's claim, from the record or the dataset's description; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-21068509-sbf-sem-golgi-nuclei-cell-models]
+supersedes: null
