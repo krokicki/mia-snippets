@@ -1,0 +1,116 @@
+record: zenodo-1182487-mouse-cortex-axons-2p
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: e03ef6034b7f2ed12adcf8a090f536886cfabc43
+raw:
+  - snippet: jpeg-zip-glob
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip
+    params:
+      glob: Images- MAX/*.jpg
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/01.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/02.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/03.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/04.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/05.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/06.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/07.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/08.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/09.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/10.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/11.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/12.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/13.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/14.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/15.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/16.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/17.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/18.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/19.tif
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- TIFF/20.tif
+    params: {}
+labels:
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Labels- binary/*.tif
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-neurite-semantic
+    segmentation_type: binary
+  - snippet: swc-traces-image-grid-glob-krokicki-177
+    urls:
+      - https://zenodo.org/records/1182487/files/dataset.zip::Labels- tracing/*.swc
+      - https://zenodo.org/records/1182487/files/dataset.zip::Images- MAX/*.jpg
+    params:
+      edges: true
+    pairs_with: 0
+    label_key: manual_gt-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "raw 0 is the 20 maximum projections (Images- MAX/01..20.jpg, 512x512 uint8) stacked by name as z by jpeg-zip-glob, unchanged from the draft: the Zenodo description lists Images-MAX as the 2D images of axons and Labels-binary as the manual binary segmentations, and the record says the masks are 2D (512x512, one per stack), projection-level annotations, so the masks pair with the 2D images and not with the 24-plane stacks; z of this array is the image number, not depth"
+  - "raw 0 dtype uint8 differs from the record's uint16 because the record's raw array describes the Images- TIFF stacks; the JPEGs are 8 bit"
+  - "raw 1-20 are the 3D stacks Images- TIFF/01..20.tif, one entry each because the record says the z count may differ per stack (shape_varies: true); axes zyx are the files' own (ImageJ hyperstack), no override; they carry no label because neither the masks nor the tracings are per z plane"
+  - "label 0, unchanged from the draft: Labels- binary/*.tif stacked by file name with tiff-zip-staged-glob-krokicki-53 (default key, digit runs as numbers), the same 01..20 order as the JPEGs. label_key manual_gt-neurite-semantic: annotations.source manual; the record's class 255 is axon, which is a neurite; encoding binary folds to semantic in the key; segmentation_type binary"
+  - "label 1 is the record's second label array, Labels- tracing/01..20.swc (manual Vaa3D centre lines), which the draft could not bind: swc-skeletons-tiff-grid-krokicki-101 needs a MouseLight transform.txt. swc-traces-image-grid-glob-krokicki-177 draws each file on the grid of the image with the same file name, one plane per image. urls: the SWC glob and the glob of the images of raw 0 (Images- MAX/*.jpg, read for their 512x512 header only); the planes follow the image urls, sorted by name as jpeg-zip-glob sorts them, so plane k of the label is plane k of raw 0 (01.swc on 01.jpg ... 20.swc on 20.jpg)"
+  - "pairs_with 0: the tracings are 2D (every z of the 11,409 node lines is 0.000; x and y span 0.00 to 511.00, the 512x512 of a projection), so like the masks they belong to the maximum projections and not to the stacks. Measured on all 20 files: the projection averages 46.6 at the node pixels against 6 to 21 over a whole image, and 14.7 / 15.1 / 14.8 with y mirrored, x mirrored or x and y swapped; the snippet's floor(x), floor(y) is the half-pixel that fits (the brightness under the nodes is centred 0.44 and 0.46 of a pixel below whole-number pixel centres)"
+  - "edges true: an SWC tracing is the line through its nodes, each naming its parent. The nodes lie a median 1.3 to 2.0 pixels apart (up to 5.5), so nodes alone are dots: 11,263 pixels in up to 282 separate pieces a tree. With the edges 24,447 pixels are marked and every tree is one connected line, except for the pixel a crossing tree with a lower id keeps"
+  - "ids left at the default (tree): each tree of a file, the nodes joined through their parents, has its own id from 1 in file order, 1 to 5 trees a file and 41 in all; ids restart in every plane. label_key manual_gt-neurite-instance, segmentation_type instance: annotations.source manual, each tree is one traced axon path. The label is one pixel wide: it says where a traced axon runs, not how wide it is (label 0 has the width), and 0 means not traced"
+  - "the label 1 dtype warning is expected: the record gives the SWC array's dtype as 'unknown'; the drawn ids are uint16"

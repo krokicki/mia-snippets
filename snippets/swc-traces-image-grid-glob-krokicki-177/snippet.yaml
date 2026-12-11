@@ -1,0 +1,11 @@
+name: swc-traces-image-grid-glob-krokicki-177
+spec_version: 1
+summary: "A label only. Centre line tracings in SWC files (text: `id type x y z radius parent` lines, x and y in pixels of an image, parent -1 at a root), one file per image, drawn as instance ids (uint16) on the pixel grid of the image with the same file name, one image per z plane. urls name the tracings and their images together, as files or globs (zip members, plain urls, an HTTP directory), in any order: a name ending .swc is a tracing, every other file an image (JPEG, PNG or TIFF, read for its header only), and plane k is the tracing whose name without folder and extension is that of the k-th image url (Images- MAX/07.jpg and Labels- tracing/07.swc), so the label pairs with a raw that stacks the same images in the same order. A node marks the pixel (row floor(y), column floor(x)) with the number of its tree in the file (the nodes joined through their parents, from 1 in file order); with `edges` every pixel on the straight line from a node to its parent is marked too. 0 is background. z, type and radius are not read; no transform, offset or scale. A node outside the image is refused. Each plane is read when asked for."
+formats: [other, jpeg, png, tiff]
+containers: [zip, http]
+params:
+  edges: {type: bool, required: false, doc: "default false: only the pixel of each node is marked. true: every pixel that the straight line from a node to its parent passes through is marked as well, so a tracing whose nodes lie more than a pixel apart is a connected line (edge to edge) instead of separate dots. The SWC states the parent of every node, so the line is the file's; whether to draw it is the binding's choice. Reason required in binding"}
+  ids: {type: str, required: false, doc: "'tree' (default) or 'file'. tree: the nodes of a file that are joined to one another through their parents are one tree, and each tree has its own id, 1 for the tree of the file's first node line, 2 for the next tree to appear, ...; ids restart in every plane. Where two trees meet in a pixel the lower id keeps it. file: every node and edge of a file is 1, for tracings whose trees are not objects of their own (a binary centre line label). Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [zenodo-1182487-mouse-cortex-axons-2p]
+supersedes: null
