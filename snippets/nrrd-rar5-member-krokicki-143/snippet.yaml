@@ -1,0 +1,10 @@
+name: nrrd-rar5-member-krokicki-143
+spec_version: 1
+summary: One 3D NRRD volume (raw or gzip encoding, integer or float, data attached) that is a member of a RAR 5.0 archive, as zyx, with the voxel size its header states. The archive is read by range requests, its member table from the quick open record at its end or else by walking the block headers; a stored member is read in place, a compressed one (RAR 5.0 methods 1 to 5, not solid, not encrypted) is unpacked in pure Python and checked against its CRC32. One member per array, named by a param.
+formats: [other]
+containers: [http]
+params:
+  member: {type: str, required: true, doc: "the full name of the NRRD member inside the RAR archive, e.g. BrainDataset/Po2f-13/Po2f-13.nrrd (case-sensitive, / between directories, no glob: volumes of different shapes are separate arrays). The url is the archive's plain url, never <url>::<member>. Left out or not in the archive, the error lists the archive's .nrrd members"}
+requires: [numpy]
+tested_on: [zenodo-5794373-pheidole-ant-brain-confocal-labels]
+supersedes: null
