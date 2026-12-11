@@ -1,0 +1,61 @@
+record: empiar-13973-cahra-compositional-heterogeneity
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: mrc-http-3
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13973/data/EMPIAR_upload_CAHRA_comphet/Particles/3228.mrcs
+  params: {}
+- snippet: mrc-http-3
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13973/data/EMPIAR_upload_CAHRA_comphet/Particles/0001.mrcs
+  params: {}
+labels:
+- snippet: star-particle-class-mrc-stack-krokicki-119
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13973/data/EMPIAR_upload_CAHRA_comphet/Particles/source.star
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13973/data/EMPIAR_upload_CAHRA_comphet/Particles/3228.mrcs
+  params: &species
+    class_column: _source_species
+    classes: [ADH, Aldolase, GDH, PKM2, Beta-Amylase, IgG]
+  pairs_with: 0
+  label_key: unknown-particle-semantic
+  segmentation_type: semantic
+- snippet: star-particle-class-mrc-stack-krokicki-119
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13973/data/EMPIAR_upload_CAHRA_comphet/Particles/source.star
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13973/data/EMPIAR_upload_CAHRA_comphet/Particles/0001.mrcs
+  params: *species
+  pairs_with: 1
+  label_key: unknown-particle-semantic
+  segmentation_type: semantic
+reasons:
+- 'labels: star-particle-class-mrc-stack-krokicki-119 instead of the draft''s star-points-mrc-volume-krokicki-89,
+  which refuses source.star (467,007,316 B, over its limit; no _rlnCoordinateZ; a 2D table). The new snippet stages
+  the table once and reads it line by line, and pairs a row with pixels through _rlnImageName (NNNN@particles/XXXX.mrcs
+  = image NNNN, from 1, of Particles/XXXX.mrcs), because the table''s _rlnCoordinateX/Y are on the in-silico mixture
+  micrographs micrographs/NNNN.mrc, which are not shipped.'
+- 'class_column _source_species: the column the record names as the class (alignment_notes: "_source_species is the
+  class"); the snippet lists the loop''s 18 columns when it is left out.'
+- 'classes [ADH, Aldolase, GDH, PKM2, Beta-Amylase, IgG] -> ids 1..6: the order of the record''s classes list (the
+  four targets, then the two decoys). They are all six values the column has in the whole table (GDH 185,201 rows,
+  Beta-Amylase 157,398, Aldolase 213,305, ADH 239,594, IgG 162,065, PKM2 656,101; 1,613,664 in all, the record''s
+  particle count), as the snippet''s error lists them when classes is left out.'
+- 'stack not set: each stack url''s file name (3228.mrcs, 0001.mrcs) is the file name of exactly one path in the
+  table (particles/3228.mrcs, particles/0001.mrcs).'
+- 'label_key unknown-particle-semantic, segmentation_type semantic: annotations.source ''mixed'' -> unknown; class
+  ''particle''; the snippet paints each stack image with the class id of its particle (0 = no row names the image),
+  so the key ends -semantic, not the draft''s -points: the table has no point on any shipped pixel grid, only a class
+  per stack image (snippet README, "Why a filled slice").'
+- 'two labels, one per bound stack, each with the table and its own stack: 3228.mrcs (164 images: 161 GDH, 3 PKM2;
+  the record''s sample, at the end of the table) and 0001.mrcs (500 images: 497 GDH, 3 Beta-Amylase; at its start).
+  Both were compared slice by slice with the table''s rows for the stack.'
+- 'raw: mrc-http-3 with no params for the two stacks, as in the draft (float32, zyx, z = particle index). mrc-http-3
+  takes one url per array and no glob, so only these two of the 3,228 stacks are bound.'
+- 'raw: the draft''s third raw, the F30 motion-corrected micrograph, is left out of this test binding. mrc-http-3
+  reads it (the match''s smoke), but no label exists for it (the table has no coordinates on the shipped micrographs),
+  and the sampler draws a raw in proportion to its crop positions: one 4096 x 4096 micrograph has about 20 times
+  those of both stacks together, so nearly every test crop would be an unlabelled micrograph crop and the label under
+  test would not be drawn. A production binding can add it back.'
+- 'raw: the EER movies (record format ''other'') are not bound; no catalog snippet reads EER.'
+- 'smoke warns "label dtype uint8 is not the record''s [unknown]": the record gives the points table no dtype.'
