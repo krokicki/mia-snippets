@@ -1,0 +1,32 @@
+record: zenodo-7739793-membrain-seg-training-patch
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: e64ee25e2c4e3f9ee6ad0e056c4336eab922d214
+raw:
+- snippet: mrc-zip-member-ids-krokicki-212
+  urls:
+  - https://zenodo.org/records/7739793/files/MemBrain-seg.zip::MemBrain-seg/tomos_raw/tomo02_patch000.mrc
+  params: {}
+labels:
+- snippet: mrc-zip-member-ids-krokicki-212
+  urls:
+  - https://zenodo.org/records/7739793/files/MemBrain-seg.zip::MemBrain-seg/patches_labels/tomo02_patch000_lab.mrc
+  params:
+    ids: true
+  pairs_with: 0
+  label_key: unknown-membrane-semantic
+  segmentation_type: semantic
+reasons:
+- 'mrc-zip-member-ids-krokicki-212 reads one MRC volume that is a deflated member of a zip (fetched whole: 15.2 MB
+  for the raw member, 0.2 MB for the label) and can serve a float volume of ids as integers. mrc-http-3 reads by range
+  only and stops at these members with NeedsFetch; mrc-zip-member-krokicki-142 reads them, but returns the label
+  as float32, which harness stage refuses ("label dtype float32 is not an integer type").'
+- 'raw is tomos_raw/tomo02_patch000.mrc, the record''s raw array, with no params: float32 as stored.
+  patches_preprocessed/tomo02_patch000.mrc is not bound: the record does not list it as an array, and it is
+  equal to the raw voxel for voxel.'
+- 'ids: true on the label: the record gives patches_labels/*_lab.mrc as semantic ids 0/1/2 stored as float32
+  (MRC mode 2). With ids the values come back as int32, unchanged, and a value that is not a whole number would
+  fail the read; the whole volume was read and holds exactly 0, 1 and 2. The dtype is then int32 where the
+  record says float32, which smoke reports as a warning.'
+- 'label_key: annotations.source unknown -> unknown; class membrane from the record description (''membrane
+  label volume''); encoding semantic-ids -> semantic. The record leaves the classes unset, so the ids are
+  passed on as they are stored.'
