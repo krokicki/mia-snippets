@@ -1,0 +1,85 @@
+record: zenodo-20758431-ti-ulc-steel-inclusions-bse
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  # raw 0: train, the 2560 patches that fit 64x64 (2668 in the split)
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_train_public.tar"]
+    params: {members: "*.image.png", canvas: [64, 64], skip_larger: true, count: 2560}
+  # raw 1: train, the 108 patches taller or wider than 64
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_train_public.tar"]
+    params: {members: "*.image.png", canvas: [137, 137], skip_fitting: [64, 64], count: 108}
+  # raw 2: val, the 549 patches that fit 64x64 (563 in the split)
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_val_public.tar"]
+    params: {members: "*.image.png", canvas: [64, 64], skip_larger: true, count: 549}
+  # raw 3: val, the 14 patches taller or wider than 64
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_val_public.tar"]
+    params: {members: "*.image.png", canvas: [137, 137], skip_fitting: [64, 64], count: 14}
+  # raw 4: test, the 587 patches that fit 64x64 (618 in the split)
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_test_public.tar"]
+    params: {members: "*.image.png", canvas: [64, 64], skip_larger: true, count: 587}
+  # raw 5: test, the 31 patches taller or wider than 64
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_test_public.tar"]
+    params: {members: "*.image.png", canvas: [137, 137], skip_fitting: [64, 64], count: 31}
+labels:
+  # ids: 1 = false detection (class file '0'), 2 = true non-metallic inclusion (class file '1'), 0 = canvas around the patch
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_train_public.tar"]
+    params: {members: "*.image.png", canvas: [64, 64], skip_larger: true, count: 2560,
+             class_files: [".image.png", ".label.cls"], classes: ["0", "1"]}
+    pairs_with: 0
+    label_key: manual_gt-inclusion_class-semantic
+    segmentation_type: semantic
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_train_public.tar"]
+    params: {members: "*.image.png", canvas: [137, 137], skip_fitting: [64, 64], count: 108,
+             class_files: [".image.png", ".label.cls"], classes: ["0", "1"]}
+    pairs_with: 1
+    label_key: manual_gt-inclusion_class-semantic
+    segmentation_type: semantic
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_val_public.tar"]
+    params: {members: "*.image.png", canvas: [64, 64], skip_larger: true, count: 549,
+             class_files: [".image.png", ".label.cls"], classes: ["0", "1"]}
+    pairs_with: 2
+    label_key: manual_gt-inclusion_class-semantic
+    segmentation_type: semantic
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_val_public.tar"]
+    params: {members: "*.image.png", canvas: [137, 137], skip_fitting: [64, 64], count: 14,
+             class_files: [".image.png", ".label.cls"], classes: ["0", "1"]}
+    pairs_with: 3
+    label_key: manual_gt-inclusion_class-semantic
+    segmentation_type: semantic
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_test_public.tar"]
+    params: {members: "*.image.png", canvas: [64, 64], skip_larger: true, count: 587,
+             class_files: [".image.png", ".label.cls"], classes: ["0", "1"]}
+    pairs_with: 4
+    label_key: manual_gt-inclusion_class-semantic
+    segmentation_type: semantic
+  - snippet: png-tar-canvas-glob-krokicki-116
+    urls: ["https://zenodo.org/records/20758431/files/features_test_public.tar"]
+    params: {members: "*.image.png", canvas: [137, 137], skip_fitting: [64, 64], count: 31,
+             class_files: [".image.png", ".label.cls"], classes: ["0", "1"]}
+    pairs_with: 5
+    label_key: manual_gt-inclusion_class-semantic
+    segmentation_type: semantic
+reasons:
+  - "png-tar-canvas-glob-krokicki-116 for raw and labels instead of the draft's image-targz-glob: the three files are plain pax tars without a gzip layer (they start './' + './@PaxHeader'), which every PNG-in-tar snippet of the catalog refuses, and the patches differ in size (record shape_varies true), so they cannot be stacked as they are. This snippet walks the tar's headers by range reads, puts each patch unchanged in the centre of a z plane of one canvas, and reads the patch's class file onto the same plane"
+  - "members '*.image.png', as in the draft, from the record's path_pattern features_*_public.tar::*.image.png; the snippet's error for a missing pattern lists the val tar as *.eds.json (563), *.image.png (563), *.label.cls (563). The url is the tar itself and the pattern a param: io.expand does not list a tar"
+  - "all three tars are bound, one raw and one label per tar and size class, not only the draft's validation tar (the record's technical.sample url): the record's layout gives the train and test tars the same member naming, they are 35.7 MB together, and each was read whole and checked. Each array is a stack of independent 2D patches in member name order, not a volume (record dimensionality 2D)"
+  - "the planes are padded: each patch's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is 0, which is not data (no patch holds a 0; values 335..32767 over all 3,849). 55 to 56% of the 64x64 arrays and 74 to 77% of the 137x137 arrays is canvas. A human should decide whether crops of this kind are wanted; nothing is cropped or resampled"
+  - "two size classes per tar instead of one canvas: the patches are 34 to 137 pixels high and 34 to 99 wide over the three tars (the record's 38 to 46 is the range of its 60 samples), and on a canvas that holds the largest the median patch (about 41x41) would be under a tenth of its plane. Raws 0, 2, 4: the patches that fit 64x64 (canvas [64, 64], skip_larger true; 2,560 / 549 / 587 of train / val / test, 96% of the 3,849). Raws 1, 3, 5: the 108 / 14 / 31 patches taller or wider than 64 (canvas [137, 137], skip_fitting [64, 64]; 137 is the largest height of the three tars, so one canvas serves all three). Both canvases are square and smaller than the crop size, so the harness crops each plane whole: one patch per crop. No patch is left out"
+  - "count per array from the snippet's own header scan (smoke's shapes), equal to the counts of a separate decoding of the downloaded tars, so a changed tar is noticed instead of shifting z"
+  - "labels: class_files ['.image.png', '.label.cls']: the class of <key>.image.png is the text of <key>.label.cls, the same WebDataset key (record alignment_notes); every image of the three tars has one. The files hold one class per patch, not a mask, so the label is that class on every pixel of the patch and 0 on the canvas around it"
+  - "classes ['0', '1'], so the ids are 1 = false detection (class file '0') and 2 = true non-metallic inclusion (class file '1'), and 0 = canvas around the patch. This is the record's class id plus 1 (record classes: 0 false detection, 1 true non-metallic inclusion): id 0 is a real class here, not background, and 0 on the plane is taken by the canvas, so a false detection would otherwise be indistinguishable from no patch and a crop of one would count as unlabelled. Counts through the snippet: train 491 x id 1 and 2,177 x id 2, val 111 and 452, test 118 and 500, equal to class_counts in the record's metadata_public.json"
+  - "segmentation_type semantic and label_key manual_gt-inclusion_class-semantic: record encoding semantic-ids, annotations by hand (the issue gives the key as manual_gt-<class>-semantic); the two ids are the two classes of one question, whether a detected feature is a non-metallic inclusion, so they are one label and not one binary label per class. The label says what the whole patch shows; it does not outline the inclusion"
+  - "labels are uint8 (smoke warns that the record's label dtype is 'unknown': the record has no dtype for a text file); raws are uint16 as the record says"
+  - "voxel size: the snippet reports None (the PNGs hold only IHDR, IDAT and IEND, no calibration, as the record notes); the record's 330 nm is from the Zenodo page"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
