@@ -1,0 +1,10 @@
+name: mrc-zip-member-krokicki-142
+spec_version: 1
+summary: "One MRC file (a volume, or a stack of 2D particle images such as CryoSPARC writes) from a zip member or a plain URL, as zyx; the header is parsed by the snippet and a read takes rows of one plane. A stored member or a plain URL is read by range requests; a deflated member is fetched whole when the array is opened (its compressed size, once) and read from the staged file. Modes 0, 1, 2, 6, 12. `stack` says that z counts independent images, not depth, and leaves the z step out of the voxel size."
+formats: [mrc]
+containers: [zip, http, s3]
+params:
+  stack: {type: bool, required: false, doc: "true: z is the index of independent 2D images (a particle stack, a tilt series), so voxel_size_nm gives y and x only. false: z is depth, voxel_size_nm gives z too. Absent: the header's space group decides (ISPG 0 is an image stack in MRC2014, anything else a volume). Set it when the record contradicts the header or the dataset's files disagree with each other: CryoSPARC particle stacks carry ISPG 0 in some files and 1 in others, with a z cell of nz pixels either way; old IMOD wrote volumes with ISPG 0. The record's dimensionality (2D), its array notes, a particle table (.cs, .star) that addresses slices by index, or the extension .mrcs say it is a stack. Changes no pixel. Reason required in binding"}
+requires: [numpy]   # no mrcfile: the header is parsed in snippet.py, so a read is one seek or one range request
+tested_on: [zenodo-17066236-cryo-ief-simulated-particles]
+supersedes: null
