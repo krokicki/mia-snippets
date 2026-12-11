@@ -1,0 +1,93 @@
+record: zenodo-8351731-aimseg-corpus-callosum-tem
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: tiff-rar5-glob-krokicki-133
+    urls:
+      - "https://zenodo.org/api/records/8351731/files/Validation_Dataset_v1.rar/content"
+    params:
+      members: "Validation_Dataset_v1/Images/*.tif"
+  - snippet: tiff-rar5-glob-krokicki-133
+    urls:
+      - "https://zenodo.org/api/records/8351731/files/Control_Dataset.rar/content"
+    params:
+      members: "Control_Dataset/Images/*_0001.tif"
+  - snippet: tiff-rar5-glob-krokicki-133
+    urls:
+      - "https://zenodo.org/api/records/8351731/files/Control_Dataset.rar/content"
+    params:
+      members: "Control_Dataset/Images/*_000[24].tif"
+labels:
+  - snippet: tiff-rar5-glob-krokicki-133
+    urls:
+      - "https://zenodo.org/api/records/8351731/files/Validation_Dataset_v1.rar/content"
+    params:
+      members: "Validation_Dataset_v1/GroundTruth_Instance/*.tif"
+      pair_members: "Validation_Dataset_v1/Images/*.tif"
+      palette: index
+    pairs_with: 0
+    label_key: manual_gt-myelinated_fibre-instance
+    segmentation_type: instance
+  - snippet: tiff-rar5-glob-krokicki-133
+    urls:
+      - "https://zenodo.org/api/records/8351731/files/Validation_Dataset_v1.rar/content"
+    params:
+      members: "Validation_Dataset_v1/GroundTruth_Semantic/*.tif"
+      pair_members: "Validation_Dataset_v1/Images/*.tif"
+      palette: index
+    pairs_with: 0
+    label_key: manual_gt-myelinated_fibre-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rar5-glob-krokicki-133
+    urls:
+      - "https://zenodo.org/api/records/8351731/files/Control_Dataset.rar/content"
+    params:
+      members: "Control_Dataset/GroundTruth_Instance/*_0001.tif"
+      pair_members: "Control_Dataset/Images/*_0001.tif"
+      palette: index
+    pairs_with: 1
+    label_key: manual_gt-myelinated_fibre-instance
+    segmentation_type: instance
+  - snippet: tiff-rar5-glob-krokicki-133
+    urls:
+      - "https://zenodo.org/api/records/8351731/files/Control_Dataset.rar/content"
+    params:
+      members: "Control_Dataset/GroundTruth_Semantic/*_0001.tif"
+      pair_members: "Control_Dataset/Images/*_0001.tif"
+      palette: index
+    pairs_with: 1
+    label_key: manual_gt-myelinated_fibre-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rar5-glob-krokicki-133
+    urls:
+      - "https://zenodo.org/api/records/8351731/files/Control_Dataset.rar/content"
+    params:
+      members: "Control_Dataset/GroundTruth_Instance/*_000[24].tif"
+      pair_members: "Control_Dataset/Images/*_000[24].tif"
+      palette: index
+    pairs_with: 2
+    label_key: manual_gt-myelinated_fibre-instance
+    segmentation_type: instance
+  - snippet: tiff-rar5-glob-krokicki-133
+    urls:
+      - "https://zenodo.org/api/records/8351731/files/Control_Dataset.rar/content"
+    params:
+      members: "Control_Dataset/GroundTruth_Semantic/*_000[24].tif"
+      pair_members: "Control_Dataset/Images/*_000[24].tif"
+      palette: index
+    pairs_with: 2
+    label_key: manual_gt-myelinated_fibre-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-rar5-glob-krokicki-133 for every array: the data are RAR 5 archives (first bytes 52 61 72 21 1a 07 01 00), which no other catalog snippet reads (the draft's tiff-zip-staged-glob-krokicki-53 fails with 'is not a zip file', jpeg-png-7z-glob-krokicki-11 with 'not a 7z archive'). This snippet fetches the archive whole and unpacks the chosen members with its own RAR 5 decoder; both archives are not solid, method 3, and all 24 members unpack to the CRC-32 of their headers"
+  - "urls are the archives' plain urls and the members are named by params.members, not by <url>::<glob> as in the draft: the :: form is a zip member's address, which harness fetch and harness list expand through a zip directory and fail on for a RAR; with the plain url the archive is fetched and cached like any whole file"
+  - "raw 0 members Validation_Dataset_v1/Images/*.tif: the 5 validation images, each an ImageJ TIFF of one page, grey float32 1024 x 1024 (big endian, one uncompressed strip), values about 33,000 to 178,000. The 4 bytes a pixel that the record derived from the unpacked sizes are a 32-bit float sample, not RGB(A), so there is no channel choice. zyx (5, 1024, 1024); z is the order of the files by name with digit runs as numbers (7_EM1_3_10D_N_P_0002, 7_EM1_3_10D_N_P_0004, 8_E72_18_0014, 4946_3_1_72_18_0003, E72_21_0003), a stack of independent 2D fields (record dimensionality 2D), not a volume"
+  - "raw 1 and raw 2 split Control_Dataset/Images: its three images are not one size (exp69_72_EM10N_NOLPC_P5_0001 is 1024 x 1023, _0002 and _0004 are 1023 x 1022), and members Control_Dataset/Images/*.tif raises with these two layouts. *_0001.tif is one member, so raw 1 is yx (1024, 1023); *_000[24].tif is zyx (2, 1023, 1022). Both float32, little endian"
+  - "labels: for each raw the same glob in GroundTruth_Instance/ and GroundTruth_Semantic/ (record arrays 1 and 2; the same file names as in Images/, record alignment_notes). Each mask has the shape of its image, the control masks included"
+  - "pair_members on every label is its raw's members glob: open_array takes the raw's keys (file names without folders) from the archive's headers and raises unless they equal the label's keys plane for plane, so the pairing by file name is checked at every open, at no further bytes. No key or pair_key: the file names are equal across the three folders"
+  - "palette index on every label: the masks are palette (indexed-colour) uint8 TIFFs written by ImageJ, whose stored indices are the label ids and whose colour map only colours them (instance masks: a 256-colour random map; semantic masks: 0 black, 1 blue (50, 50, 200), 2 red (200, 50, 50), 3 yellow (220, 220, 50)). Without the param open raises and shows the map"
+  - "segmentation_type instance for GroundTruth_Instance: indices 0 = background and 1 ... N without gaps in each image (N = 77, 82, 107, 98, 120 in the validation set; 134, 130, 135 in the control set, below the 255 a uint8 holds), one id per myelinated fibre (harness describe --binding: every id has one 4-connected component, apart from one id of two in two images)"
+  - "segmentation_type semantic for GroundTruth_Semantic: indices 0 ... 3 on exactly the pixels the instance mask labels (harness describe --binding: 3 ids of 78 to 718 components each). The files do not name the classes; by their nesting in all 8 images, 1 borders the background, 2 lies inside 1 and 3 inside 2, which with the record's three classes reads 1 = compact myelin, 2 = inner tongue, 3 = axon"
+  - "label_key manual_gt-myelinated_fibre-instance / -semantic, as drafted: provenance manual_gt from annotations.source manual; class myelinated_fibre from the record description (instance segmentation of myelinated fibres; the semantic mask divides the same fibres into axon, inner tongue and compact myelin, one multi-class mask named as a whole). The decoded masks agree with it; the slug is the binding's choice, not read from the files"
+  - "voxel size from the files: XResolution and YResolution in ImageJ's unit µm. The validation members state 8.4182 nm (three of them, the value returned) to 8.4223 nm, the record 8.4182 nm; the control members 8.42 to 8.43 nm, their images having been resized to slightly other sizes. There is no z"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
