@@ -66,12 +66,12 @@ The table has no index, so finding the rows of one stack means reading all of it
 `io.fetch` (once per dataset cache: a second label of the same table, or a later job on the same cache, costs no
 bytes) and read line by line. Nothing but the bound stack's rows and two tallies (rows per stack, rows per class
 value) is kept, so memory does not grow with the table. On the 467 MB, 1.6 million row table it was tested on,
-an open takes about 5 s once the table is staged; every row is checked for its column count and its
+an open took 5 to 11 s once the table was staged; every row is checked for its column count and its
 `NNNN@stack` form on the way. A column with more than 255 different values is refused as soon as the 256th is
 seen. Reads cost no bytes (`access: plane`).
 
 A binding has one label entry per stack, each with the table's url and that stack's url; each entry reads the
-staged table again (5 s). The snippet takes no glob: for thousands of stacks that is thousands of entries, and
+staged table again (those seconds). The snippet takes no glob: for thousands of stacks that is thousands of entries, and
 the raw side (`mrc-http-3`, one url per array) has the same shape.
 
 ## Known limits
