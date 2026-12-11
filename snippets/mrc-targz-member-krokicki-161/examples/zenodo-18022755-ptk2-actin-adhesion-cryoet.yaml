@@ -1,0 +1,22 @@
+record: zenodo-18022755-ptk2-actin-adhesion-cryoet
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 1d48c2844ca96f1e2ab883b2f5c9bf5b18d1b71e
+raw:
+  - snippet: mrc-targz-member-krokicki-161
+    urls: ["https://zenodo.org/records/18022755/files/tomo-ExtDatFig1_03.tar.gz"]
+    params: {}
+labels:
+  - snippet: mrc-targz-member-krokicki-161
+    urls: ["https://zenodo.org/records/18022755/files/actin_seg-ExtDatFig1_03.tar.gz"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-actin_filament-semantic
+    segmentation_type: binary
+reasons:
+  - "mrc-targz-member-krokicki-161: each file is a tar.gz holding one MRC (record technical.arrays, compression gzip), and the tomogram's member is 1.2 GB, more than a reader may hold; this snippet inflates the gzip stream by range reads as far as the rows asked for and keeps an index of inflater states, so neither the archive nor the member is held in memory"
+  - "params empty: each archive holds one .mrc member (tomo-ExtDatFig1_03.mrc, actin_seg-ExtDatFig1_03.mrc), which the default member (the first regular member ending in .mrc) reads; mode0 unset: the segmentation is mode 0 without the IMOD stamp, int8 as the record says, values {0,1}"
+  - "tomogram 03 with its segmentation: the record's sample pair and the smallest tomogram (1.1 GB), same shape 248x1110x1110 and 10.1 A voxel size (alignment_notes)"
+  - "label_key unknown-actin_filament-semantic: annotations.source is mixed -> unknown; classes id 1 'actin filament'; encoding binary -> semantic"
+  - "segmentation_type binary: record says int8 values {0,1}"
+  - "picks-ExtDatFig1_NN.point not bound: the record says their grid is not settled (z reaches 460 in picks 01, tomogram 01 has 344 slices) and does not say what the picks hold"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

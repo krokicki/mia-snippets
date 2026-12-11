@@ -1,0 +1,11 @@
+name: mrc-targz-member-krokicki-161
+spec_version: 1
+summary: "One MRC volume that is a member of a tar.gz archive (tomo.tar.gz holding tomo.mrc), as zyx, for a member of any size: the gzip stream is inflated by range reads only as far as the rows asked for, and the inflater's state is kept every 8 MiB of inflated bytes, so a later read starts from the state before its rows instead of the archive's first byte. Neither the archive nor the member is held in memory. Header parsed by the snippet (modes 0, 1, 2, 6, 12, either byte order, voxel size from the cell); mode 0 as mrc-http-3 reads it."
+formats: [mrc]
+containers: [http, s3]
+params:
+  member: {type: str, required: false, doc: "the member to read: its full name in the tar (./a/tomo.mrc and a/tomo.mrc are one name) or an fnmatch pattern for it (*.mrc; * crosses /), the first regular member in archive order that fits. Default: the first regular member ending in .mrc, .rec or .map. Not needed for an archive that holds one MRC. An archive without such a member fails with the names and sizes of the files it holds. A member further into the archive costs every compressed byte before it"}
+  mode0: {type: str, required: false, doc: "only value: uint8. For a mode 0 member WITHOUT the IMOD header stamp whose bytes are unsigned 8-bit values (0..255) although MRC2014 says int8: return them as stored, dtype uint8. Set it only on evidence that the int8 reading wraps (the record's dtype uint8 with a value range above 127). Refused on a file with the IMOD stamp (its header already decides) and on any other mode. Absent: un-stamped mode 0 is int8. Reason required in binding"}
+requires: [numpy]   # tar, gzip and the MRC header are read with the standard library (tarfile, zlib, struct)
+tested_on: [zenodo-18022755-ptk2-actin-adhesion-cryoet]
+supersedes: null
