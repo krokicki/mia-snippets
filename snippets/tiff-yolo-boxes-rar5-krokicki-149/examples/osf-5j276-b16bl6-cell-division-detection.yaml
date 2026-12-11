@@ -1,0 +1,33 @@
+record: osf-5j276-b16bl6-cell-division-detection
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: ccae1895dde2b5767c76cd0115a261a24f7e9b3b
+raw:
+  - snippet: tiff-yolo-boxes-rar5-krokicki-149
+    urls: ["https://osf.io/download/8dr5s"]
+    params:
+      members: "images/*.tif"
+      exclude: ["0000755"]
+labels:
+  - snippet: tiff-yolo-boxes-rar5-krokicki-149
+    urls: ["https://osf.io/download/hqzd3"]
+    params:
+      members: "labels/*.txt"
+      images: "https://osf.io/download/8dr5s"
+      image_members: "images/*.tif"
+      boxes: semantic
+      classes: [Cell, Division]
+      exclude: ["0000026", "0000755", "0000778", "0000805", "0000823", "0000832", "0001065", "0001208"]
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-yolo-boxes-rar5-krokicki-149 for raw and label: both files are RAR 5 archives (first bytes 526172211a070100; sizes 1313814864 and 1609684 equal the record's layout tree for images.rar and labels.rar) and no other catalog snippet reads a RAR container (the draft's tiff-yolo-boxes-stems failed with BadZipFile). Every member of both archives is packed with RAR's method 3 and not solid, so the snippet unpacks one member per plane; all 1,800 tables and all 1,793 images were unpacked and passed the CRC32 of their headers"
+  - "urls are the archives' plain urls, https://osf.io/download/8dr5s (images.rar) and https://osf.io/download/hqzd3 (labels.rar), from the OSF storage listing of the record's download_url, without a trailing slash and without ::<glob>: the :: form is a zip member address that the harness expands through a zip directory; the members are chosen by params.members instead"
+  - "members images/*.tif and labels/*.txt: the record's path_pattern values, confirmed by listing both archives: images/0000001.tif .. images/0001800.tif (1,793 members) and labels/0000001.txt .. labels/0001800.txt (1,800 members), no leading B16BL6/ folder and no other members"
+  - "raw: 1,792 single-page 8-bit grey TIFFs of 1200 x 1600 (y, x), uncompressed, written by ImageJ 1.49j, read as zyx (1792, 1200, 1600) uint8 in stem order, one frame per z plane (the record's 1600x1200 is width x height). The files carry no resolution tags, so voxel_size_nm is None, as in the record"
+  - "exclude 0000755 on raw and label: images/0000755.tif alone is stored as RGBA (1200 x 1600 x 4 uint8, LZW; R = G = B in every pixel and alpha 255 everywhere), so it cannot be a plane of the grey zyx array; it is left out of both arrays, which keep the same 1,792 planes. The snippet can read it as an array of its own (zcyx, c = R, G, B, A) if that frame is wanted"
+  - "exclude 0000026, 0000778, 0000805, 0000823, 0000832, 0001065, 0001208 on the label: labels.rar holds a table for each of these seven stems (20 to 54 rows each) but images.rar has no image for them (1,793 images for 1,800 tables; the record's n_items 1800 counts the README's figure), so they have no grid to be painted on and no raw plane to pair with. Every image has a table, and the tables of the 1,793 images hold 93,637 rows, the box count the issue gives for the dataset"
+  - "images and image_members on the label: the tables are in labels.rar and their images in images.rar (the raw's url and members glob), paired by stem: labels/<stem>.txt is painted on the 1200 x 1600 grid read from the TIFF header of images/<stem>.tif (record alignment_notes: one YOLO .txt per image, rows class_id x_center y_center width height, normalised to the image width and height), and label plane k is the table of raw plane k"
+  - "classes [Cell, Division] in class id order from the record's arrays[1].classes (id 0 Cell, id 1 Division; metadata/class_map.json). The tables use exactly these two ids: 92,454 rows of class 0 and 1,484 of class 1 in all 1,800 tables"
+  - "boxes: semantic keeps the two classes the record annotates (Cell = 1, Division = 2); segmentation_type semantic. 1,276 of the 93,938 rows reach up to 15 pixels past the image edge (cells cut by the frame; no box centre is outside); the snippet paints the part inside the image"
+  - "label_key unknown-cell-semantic: annotations.source is 'mixed' -> unknown; the boxes mark cells (classes Cell and Division, a dividing cell) -> cell; class ids -> semantic. The labels are filled detection boxes, not cell outlines"
