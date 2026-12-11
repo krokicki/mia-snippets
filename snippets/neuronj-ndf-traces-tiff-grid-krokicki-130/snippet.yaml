@@ -1,0 +1,9 @@
+name: neuronj-ndf-traces-tiff-grid-krokicki-130
+spec_version: 1
+summary: "A label only. The tracings of one NeuronJ data file (.ndf: text, `// NeuronJ Data File` on its first line, then `// Tracing N<k>` blocks of `// Segment <s> of Tracing N<k>` lists of whole-number x, y pixel coordinates, one number a line) drawn as a yx instance label (uint16) on the grid of the single-page TIFF they were traced on. urls, told apart by their first bytes, in either order: exactly one single-page TIFF (read for its height and width only, which the .ndf does not state) and exactly one .ndf. Every vertex (x the column, y the row) and every pixel on the straight line between two successive vertices of a segment (one pixel wide, 8-connected) holds the id k of its tracing, as NeuronJ numbers it (ids can have gaps); where two tracings meet the higher id keeps the pixel; 0 is background. A vertex outside the grid is refused. Types, clusters and labels of the tracings are not used. No voxel size: neither file states one."
+formats: [other, tiff]
+containers: [http]
+params: {}
+requires: [numpy, tifffile]
+tested_on: [figshare-c3950197-corneal-sbp-mosaics-nerve-tracing]
+supersedes: null
