@@ -1,0 +1,15 @@
+name: tiff-yolo-boxes-rar5-krokicki-149
+spec_version: 1
+summary: A set of 2D single-page TIFF images (grey, or RGB samples kept as c), or of the YOLO box tables that belong to them (rows 'class_id x_center y_center width height' as fractions of the image size) rasterised on the grid of the TIFF with the same stem, from the members of a RAR 5 archive at a plain URL, chosen by a glob over the member names, one member per z plane ordered by stem. The tables and their images may be in two archives and must pair one to one by stem; `exclude` leaves stems out. The RAR 5 container and compression are unpacked in the snippet (not solid, not encrypted, single volume), one member per plane by range, each checked against its CRC32.
+formats: [tiff, other]
+containers: [http]
+params:
+  members: {type: str, required: true, doc: "a glob over the full member names in the RAR archive (fnmatch syntax, case-sensitive, * also crosses /), e.g. images/*.tif or labels/*.txt; or one member's full name. The url is the archive's plain url, never <url>::<member>. Unset or matching nothing, the error lists the member names"}
+  exclude: {type: list, required: false, doc: "stems (member name without directories and last extension, as strings: quote a stem of digits, '0000755') left out of the array: a table without an image, an image of another shape, which is then bound as an array of its own. For a table array it leaves out the table and the image of each stem; give a label the stems its raw leaves out, and the reverse, so the two keep the same planes. Every stem must be a matched member's. Reason required in binding"}
+  boxes: {type: str, required: false, doc: "YOLO tables only, and required for them: how the boxes are painted on the yx grid. 'instance' fills each box with its 1-based row number among the table's boxes; 'semantic' fills it with its class id + 1. 0 is background; where boxes overlap the smaller one is on top. Reason required in binding"}
+  classes: {type: list, required: false, doc: "YOLO tables only, and required for them: the class names in class id order (obj.names / the data yaml / a class map; semantic id = class id + 1 = position from 1). A row whose class id has no name raises, in both modes. Reason required in binding"}
+  image_members: {type: str, required: false, doc: "YOLO tables only, and required for them: the glob (as `members`) of the TIFF images the tables were drawn on, normally the `members` of the raw array the label pairs with. Each table is painted on the grid of the image with its stem, and plane k is the table of the k-th image by stem; open fails, listing the stems, unless tables and images pair one to one"}
+  images: {type: str, required: false, doc: "YOLO tables only: the plain url of the RAR 5 archive that holds the images of image_members, when it is not the tables' own archive (normally the raw array's url). Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [osf-5j276-b16bl6-cell-division-detection]
+supersedes: null
