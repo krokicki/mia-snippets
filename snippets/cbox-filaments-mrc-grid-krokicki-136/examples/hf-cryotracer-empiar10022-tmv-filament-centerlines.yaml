@@ -1,0 +1,28 @@
+record: hf-cryotracer-empiar10022-tmv-filament-centerlines
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: mrc-http-3
+    urls: ["https://huggingface.co/datasets/cryotracer/empiar10022-filaments/resolve/main/data/IntermediateImage_20131016_200656_stack.mrc"]
+    params: {}
+labels:
+  - snippet: cbox-filaments-mrc-grid-krokicki-136
+    urls:
+      - "https://huggingface.co/datasets/cryotracer/empiar10022-filaments/resolve/main/data/IntermediateImage_20131016_200656_stack.cbox"
+      - "https://huggingface.co/datasets/cryotracer/empiar10022-filaments/resolve/main/data/IntermediateImage_20131016_200656_stack.mrc"
+    params: {table: filament_vertices, anchor: centre, y_origin: first_row}
+    pairs_with: 0
+    label_key: unknown-filament-points
+    segmentation_type: instance
+reasons:
+  - "raw as in the draft: mrc-http-3 on the record's sample MRC (header: mode 12 float16, 4096 x 4096, one section, cell 4341.76 A, so 0.106 nm/px), read as zyx [1, 4096, 4096]. Only this one pair is bound: mrc-http-3 takes one URL per array and Hugging Face has no directory index to glob, so each of the other 108 micrographs would be one more raw entry of the same form with one label entry of the form below"
+  - "label with the new cbox-filaments-mrc-grid-krokicki-136 instead of the draft's star-points-mrc-volume-krokicki-89, which was a placeholder: the record's label array is a crYOLO CBOX file with 2D columns (_CoordinateX, _CoordinateY, _filamentid, _Width, _Height; no _rln prefix, no Z) that no catalog snippet read. Its two urls are the .cbox and the micrograph of the same stem (record alignment_notes: same stem); the snippet reads the micrograph's 1024-byte header for the grid and none of its pixels, so the label is zyx [1, 4096, 4096] like the raw"
+  - "table: filament_vertices. The file has two tables of the same 21 filaments, as the snippet's error lists them: data_filament_vertices (45 rows: the points each trace runs through) and data_cryolo (352 rows: 400 px boxes laid along the same lines about every 116 px), plus an empty data_cryolo_include. The record's '364 vertex rows' is neither count. filament_vertices is the annotation as it was traced, and the dataset's README names it as the block of ordered trace points; cryolo is derived from it (every box centre lies within 1e-6 px of its filament's polyline, in all 109 files)"
+  - "anchor: centre. The rows of filament_vertices are the points themselves, not corners of their 400 x 400 boxes: read as corners the points span 200..4296 and the snippet refuses them as outside the 4096 px micrograph (in every one of the 109 files); read as centres they span 0..4096, traces being cut at the micrograph's edge. And on pixels (next reason) the filaments are under the lines of centre and not under those of corner"
+  - "y_origin: first_row. Y is the stored MRC row as mrc-http-3 returns it, no flip. Measured on three micrographs read whole (this one, ..._20131017_034808 and ..._20131017_080624): for each stretch between two trace points, the mean of the raw within 60 px of the line minus the mean 140..260 px to either side is negative for 24 of 24, 21 of 22 and 26 of 26 stretches (-6.5, -10.7 and -11.4 counts on a mean of about 1050: the rod is darker than the ice). With last_row, with anchor corner, with x mirrored or with x and y swapped the sign is mixed and the mean within 2 counts of 0 (table in the snippet's README). The dataset's README says the same: x is the column, y is the row, in original MRC pixels"
+  - "width not set: each filament is its trace, a line one pixel wide, which is what the table states (the record: centerline annotations). The intensity profile across the lines is symmetric about them, with the dark walls of a TMV rod out to about 75 px on either side, so the traces are the rods' axes and a mask of the rods would be width 150; that is a human's decision, since it turns a trace into a band of assumed constant width. _Width/_Height 400 is the picking box, more than twice the rod, and is not a width"
+  - "ids: each filament holds its _filamentid + 1 (1..21 here). The ids run on through the dataset (the second file starts at 21; 2,214 filaments, ids 0..2213, over the 109 files), so they are unique across micrographs. Where two traces cross, the pixel takes the nearer line. harness describe --binding counts hundreds of 4-connected components per id on this label: a one-pixel line's diagonal steps touch only at corners. The ids are instances all the same, one per traced filament"
+  - "label_key unknown-filament-points with segmentation_type instance, kept from the draft: annotations.source unknown (neither the record nor the dataset's README says who traced the filaments), class filament from the record's text, kind from the record's encoding points-table. The binding schema has no polyline kind; instance keeps what the label holds, a distinct id per filament. A human should confirm the kind word for a label that is drawn as lines"
+  - "coverage: only traced filaments carry an id; 0 is 'not traced'. With width 1 the label is 0.23 % of the plane"
+  - "smoke warns 'label 0: dtype uint16 is not the record's [float32]': float32 is the record's description of the text table's numbers; the rasterised ids are uint16"
+  - "voxel size: the label reports the micrograph's header cell like the raw (0.106 nm in x and y, and the header's meaningless 0.1 nm z of a single section); the record's 0.1062 nm is EMPIAR's value"
