@@ -1,0 +1,11 @@
+name: npz-image-zip-member-krokicki-120
+spec_version: 1
+summary: One 2D image (yx) per array from a NumPy .npz archive, itself a zip of .npy arrays, that is a zip member or a plain URL - the array named by key, and of a 3-D (n, y, x) stack of independent images the one at index along the first axis. Numeric dtypes, read without pickle; an array np.savez stored is read by rows, one np.savez_compressed deflated is inflated up to the rows asked for.
+formats: [other]
+containers: [zip, http]
+params:
+  key: {type: str, required: false, doc: "name of the array in the .npz to read, as numpy.load names it (e.g. 'arr_0', which is the member arr_0.npy). Not needed when the .npz holds one array. Without it on a file of several, or with a name the file does not have, open raises and lists the file's arrays with dtype and stored shape"}
+  index: {type: int, required: false, doc: "for a 3-D array, stored (n, y, x): which of its n images this array is, a whole number 0..n-1 along the first axis; a mask takes the index of the image it pairs with. Required for a 3-D array and refused for a 2-D one; left out or out of range, open raises and says the array's shape and the indices it takes"}
+requires: [numpy]
+tested_on: [figshare-12153498-xray-microct-thalamocortical]
+supersedes: null
