@@ -42,9 +42,10 @@ unpacks the compression itself, in Python:
   plane the raw array reads from the same member are unpacked once.
 
 What the real data exercised: compression method 3, not solid, on all 1,800 tables and all 1,793 images
-(every one passed its CRC32), the quick open listing (`images.rar`) and the walk (`labels.rar`). Stored members were tested on a hand-made archive. No member of these archives uses a
-filter, so the three filters are written from the format's description and have met no real data; the CRC32
-check is what stands behind them.
+(every one passed its CRC32), the delta filter (53,791 filter blocks in the two archives, all of that type),
+the quick open listing (`images.rar`) and the walk (`labels.rar`). Stored members were tested on a hand-made
+archive. No member of these archives uses the x86 or the ARM filter, so those two are written from the
+format's description and have met no real data; the CRC32 check is what stands behind them.
 
 ## Params
 
