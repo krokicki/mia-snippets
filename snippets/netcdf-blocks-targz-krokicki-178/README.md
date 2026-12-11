@@ -120,7 +120,10 @@ Checked against independent readers: 8 planes of the tomogram (0, 1, 199, 200, 6
 Python's `tarfile` + `gzip` stream with the values cut out by a second header parser; regions of `BHG0_seg.nc`
 equal h5py on the fetched file. Also read, though not bound: `BHG1_seg.tar.gz` (four netCDF-4 blocks of 360, 360,
 360 and 160 planes, `segmented` int8 with the values 0 and 1, zyx 1240x1240x1240), 7 planes at the block
-borders equal to h5py on the extracted blocks, and its tomogram `BHG1_tomo.tar.gz` (four blocks, 1240^3).
+borders equal to h5py on the extracted blocks. Bound to its tomogram `BHG1_tomo.tar.gz` (four netCDF classic
+blocks of 1.1 GB, zyx 1240x1240x1240 uint16) in a binding of its own, `harness smoke` is ok with 2,986,974,433
+bytes fetched and `harness crop --n 4` made 4 crops on plane 1195 (the fourth block of both archives); in the
+overlay the `segmented` outline follows the edge of a bright grain.
 
 The four other samples are not in the example binding: each tomogram is a 2.97 to 2.98 GB fetch, and their
 `*_seg.tar.gz` hold a 0/1 `segmented` variable, not the mineral phases the record describes for BHG0. The
