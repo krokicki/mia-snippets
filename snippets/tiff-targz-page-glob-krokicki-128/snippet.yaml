@@ -1,0 +1,13 @@
+name: tiff-targz-page-glob-krokicki-128
+spec_version: 1
+summary: One page of each TIFF member of a tar.gz archive (e.g. one channel of an OME-TIFF per field that holds the image and its mask as two pages), the members chosen by a glob over their names and stacked along z in name order, numbers ordered as numbers (zyx; yx for one member). The gzip stream is inflated once by range reads, to the last member wanted, never fetched whole; an uncompressed page is read by its rows.
+formats: [tiff, ome-tiff]
+containers: [http, s3]
+params:
+  members: {type: str, required: false, doc: "a glob over the full member names in the tar (fnmatch syntax, case-sensitive, * also crosses /), e.g. PHDFM_dataset/image_*.ome.tif; or one member's full name, which stops the scan at that member. Default: every member named .tif or .tiff. A glob that matches nothing raises with the archive's files listed by folder"}
+  page: {type: int, required: false, doc: "which page of each member the array is, counted from 0 in the file's page order, e.g. 0 for the image and 1 for the mask of an OME-TIFF with the channels 'image' and 'mask'. Needed when a member has more than one page: without it the error lists the pages of a member with shape, dtype and the OME channel name of each. Default 0 for members of one page"}
+  count: {type: int, required: false, doc: "how many members the glob is to match: the scan stops at the count-th match in archive order instead of reading the archive to its end, and fewer matches raise. Members that match further in are not seen, so it reads a part of a folder, the same part for every array that names the same members and count; reason required in binding"}
+  dtype: {type: str, required: false, doc: "'uint8', 'uint16' or 'uint32': the pages hold whole, non-negative numbers in another dtype (class ids or a 0/255 mask saved as float64) and the array has this one. Every value a read returns is compared with its conversion: one that is not whole, is negative, NaN or infinite, or does not fit raises, so no value is changed. Without it the array has the file's own dtype. For labels, which a stage needs as integers, never to round an intensity image; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-5841376-phdfm-root-tissue]
+supersedes: null
