@@ -1,0 +1,41 @@
+record: zenodo-19795530-celegans-gastrulation-meshes
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/api/records/19795530/files/gastsim_dataset_v1.zip/content::gastsim/microscopy/hmr/09/230517-RJ004-TL2_PLC.tif
+    params:
+      t: 0
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/api/records/19795530/files/gastsim_dataset_v1.zip/content::gastsim/microscopy/hmr/09/230517-RJ004-TL2_PLC.tif
+    params:
+      t: 7
+labels:
+  - snippet: vtp-cell-meshes-tiff-grid-krokicki-115
+    urls:
+      - https://zenodo.org/api/records/19795530/files/gastsim_dataset_v1.zip/content::gastsim/microscopy/hmr/09/230517-RJ004-TL2_PLC.tif
+      - https://zenodo.org/api/records/19795530/files/gastsim_dataset_v1.zip/content::gastsim/segmentations/hmr/09/selected_embryo_t01.vtp
+    params:
+      id_array: parentIndex
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: vtp-cell-meshes-tiff-grid-krokicki-115
+    urls:
+      - https://zenodo.org/api/records/19795530/files/gastsim_dataset_v1.zip/content::gastsim/microscopy/hmr/09/230517-RJ004-TL2_PLC.tif
+      - https://zenodo.org/api/records/19795530/files/gastsim_dataset_v1.zip/content::gastsim/segmentations/hmr/09/selected_embryo_t08.vtp
+    params:
+      id_array: parentIndex
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "raw: as in the draft, tiff-zip-member-timepoint presents one frame of the ImageJ TZYX hyperstack hmr/09/230517-RJ004-TL2_PLC.tif (16 frames of zyx 30x475x289 uint8, the membrane channel) as zyx. Two frames are bound, t=0 and t=7, each with the mesh file of its time point"
+  - "labels with vtp-cell-meshes-tiff-grid-krokicki-115 (the draft's tiff-zip-member-timepoint refused the .vtp): urls are the TIFF of the raw, read for its grid (zyx 30x475x289) and its ImageJ calibration (131.79 nm in y and x from XResolution 7.587931 per micron, spacing 0.75 micron), and one mesh file. The .vtp is ascii VTK XML PolyData: 27,599 points in metres and 55,038 triangles for t01"
+  - "id_array parentIndex: the CellData array that numbers the cell of each triangle, 0..39 in t01 (40 cells) and 0..63 in t08 (64 cells); the triangles of every value form a closed surface, which the snippet checks. The label is parentIndex + 1. The other arrays that pass the closed-surface test hold one value for the whole file (reject, filter_analyse) or digits of a lineage code (lineageid0..4); cellName is a string array ('parent000', ...) and cannot be an id. parentIndex numbers the cells of one file: the same cell need not keep its number from t01 to t08"
+  - "the mapping is measured, which the record left open (alignment unknown): mesh coordinates are metres from the corner of the first voxel, x the column, y the row, z the page, no axis mirrored. Mean of the PLC image on the label's in-plane outlines minus its mean inside the cells, frame 0 with t01: 1.04 grey levels as mapped; -0.14, -0.04 and 0.03 with x, y or z mirrored; 0.87 / 0.91 one page down / up and 0.35 / 0.48 three pages; 0.74 to 0.97 three pixels aside in x or y"
+  - "pairing of mesh tNN with TIFF frame NN - 1, which the draft assumed: measured. t01 scores 1.04 on frame 0 and 0.50, 0.38, 0.31 on frames 1, 2, 3; t08 scores 1.17 on frame 7, 0.30 on frame 6, 0.52 on frame 8 and under 0.16 on every other frame. The folder hmr/09 has meshes for t01-t04, t06, t08-t10, t12, t14 and t15 only, so not every frame has a label"
+  - "pairs_with: each label pairs with the frame of its own time point; the grid is the same for every frame, so only the measured score says which frame a mesh belongs to. The HMR channel file of the same embryo is on the same grid and is left out, as in the draft"
+  - "label_key unknown-cell-instance, segmentation_type instance: unchanged from the draft (annotations.source unknown; segmented cell meshes; one id per cell). The label dtype warning is expected: the record gives the meshes' dtype as 'unknown'; the filled ids are uint16"
