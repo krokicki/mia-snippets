@@ -1,0 +1,25 @@
+record: figshare-c3950197-corneal-sbp-mosaics-nerve-tracing
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: tiff-series-http
+    urls:
+      - https://ndownloader.figshare.com/files/9613594
+    params: {}
+labels:
+  - snippet: neuronj-ndf-traces-tiff-grid-krokicki-130
+    urls:
+      - https://ndownloader.figshare.com/files/9613594
+      - https://ndownloader.figshare.com/files/10004407
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. record technical.sample.urls[0] is mosaic 4OD_m8.tif (single-page grey TIFF, uint8 475x1051, axes yx); tiff-series-http without `last` reads the one url as one plane"
+  - "label with neuronj-ndf-traces-tiff-grid-krokicki-130 (the draft's jpeg-neuronj-traces-zip-glob reads NeuronJ's per-tracing text exports beside JPEGs in a zip and refused the plain .ndf url). urls: the mosaic of raw 0, read for its height and width only (475 x 1051), because the .ndf does not state the size of its image; and record technical.sample.urls[1], the NeuronJ 1.4.2 data file 4OD_m8.ndf traced on it (the same stem, figshare: 'corresponding to the subbasal nerve plexus mosaics of the same name'). No params: the snippet has none"
+  - "what the label holds: the file's 25 tracings (105 segments, 1,036 vertices, x 224..1023, y 6..426, all inside the grid) drawn as one pixel wide 8-connected polylines through their vertices, each with its NeuronJ id (1..34 with gaps: N5, N7..N9, N14, N27, N29, N31 and N33 are not in the file), uint16, 0 background; 4,402 marked pixels, 0.9 % of the plane. Where two tracings share a pixel the higher id keeps it: 21 of the 25 are one 8-connected piece, ids 3, 10, 11 and 16 are cut where a higher id crosses them"
+  - "the mapping (x the column, y the row, from 0) is measured, not stated by either file: the mosaic's mean under the label is 161.4 against 122.7 over the imaged area; one pixel aside it is 159.6 / 158.9 (x) and 152.3 / 153.1 (y), mirrored in x 126.8 and in y 126.0, and no marked pixel is on the empty border. Two further mosaics of the collection (4OS_m1, 35OS_m1) give the same: the unmoved label is the brightest position"
+  - "label_key manual_gt-neurite-instance, segmentation_type instance: unchanged from the draft (annotations.source manual -> manual_gt; the tracings mark nerve centre lines -> neurite; one id per tracing -> instance). The label is a centre line, one pixel wide: it says where a traced nerve runs, not how wide it is. All tracings are NeuronJ type Default, so there are no classes to bind"
+  - "only this pair is bound: it is the one mosaic and tracing the record names as file urls (technical.sample.urls). The other 181 traced mosaics are separate figshare ndownloader links that the record does not list; each would be one more raw and label entry of this kind (mosaics differ in size)"
+  - "the label dtype warning is expected: the record gives the .ndf's dtype as 'unknown'; the drawn ids are uint16. `harness describe --binding` reports 0 one-component ids and a median of 40 components per id: it counts 4-connected components, and a diagonal one-pixel line is many of those"
