@@ -1,0 +1,98 @@
+record: zenodo-21068509-sbf-sem-golgi-nuclei-cell-models
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: amiramesh-lattice-krokicki-117
+  urls:
+  - https://zenodo.org/records/21068509/files/01_Cropped_cells_80nm.zip::01_Cropped_cells_80nm/BStem01/180817_Crypt4_R01_Crop_1_bin80nm.am
+  params: {}
+- snippet: amiramesh-lattice-krokicki-117
+  urls:
+  - https://zenodo.org/records/21068509/files/01_Cropped_cells_80nm.zip::01_Cropped_cells_80nm/BStem02/180817_Crypt4_R01_Crop_1_bin80nm.am
+  params: {}
+- snippet: amiramesh-lattice-krokicki-117
+  urls:
+  - https://zenodo.org/records/21068509/files/01_Cropped_cells_80nm.zip::01_Cropped_cells_80nm/BStem03/180817_Crypt4_R01_Crop_1_bin80nm.am
+  params: {}
+- snippet: amiramesh-lattice-krokicki-117
+  urls:
+  - https://zenodo.org/records/21068509/files/02_Complete_models_80nm.zip::02_Complete_models_80nm/190616_PK4605_R01_80nm.am
+  params: {}
+labels:
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://zenodo.org/records/21068509/files/01_Cropped_cells_80nm.zip::01_Cropped_cells_80nm/BStem01/Labels_180817_Crypt4_R01_Crop_1_bin80nm.model
+  params:
+    key: imOut
+  pairs_with: 0
+  label_key: unknown-cell_nucleus_golgi_apparatus-semantic
+  segmentation_type: semantic
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://zenodo.org/records/21068509/files/01_Cropped_cells_80nm.zip::01_Cropped_cells_80nm/BStem02/Labels_180817_Crypt4_R01_Crop_1_bin80nm.model
+  params:
+    key: imOut
+  pairs_with: 1
+  label_key: unknown-cell_nucleus_golgi_apparatus-semantic
+  segmentation_type: semantic
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://zenodo.org/records/21068509/files/01_Cropped_cells_80nm.zip::01_Cropped_cells_80nm/BStem03/Labels_180817_Crypt4_R01_Crop_1_bin80nm.model
+  params:
+    key: imOut
+  pairs_with: 2
+  label_key: unknown-cell_nucleus_golgi_apparatus-semantic
+  segmentation_type: semantic
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://zenodo.org/records/21068509/files/02_Complete_models_80nm.zip::02_Complete_models_80nm/Labels_190616_PK4605_R01_80nm_CellOutlines_as_objects.model
+  params:
+    key: model
+  pairs_with: 3
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://zenodo.org/records/21068509/files/02_Complete_models_80nm.zip::02_Complete_models_80nm/Labels_190616_PK4605_R01_80nm_Nuclei_as_objects.model
+  params:
+    key: model
+  pairs_with: 3
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+- snippet: hdf5-zip-member-krokicki-103
+  urls:
+  - https://zenodo.org/records/21068509/files/02_Complete_models_80nm.zip::02_Complete_models_80nm/Labels_190616_PK4605_R01_80nm_Golgi_as_objects.model
+  params:
+    key: model
+  pairs_with: 3
+  label_key: unknown-golgi_apparatus-instance
+  segmentation_type: instance
+reasons:
+- 'Raw: the four Amira Mesh volumes (.am) of the two zips, read by amiramesh-lattice-krokicki-117 with no params.
+  Each file holds one lattice (Lattice { byte Data } @1, raw), so data is not set; the snippet presents it as zyx
+  uint8 in file order: [327, 192, 181], [294, 213, 167], [292, 245, 122] for BStem01-03 (the record gives the
+  first) and [847, 685, 651] for the complete volume. Every member is deflated, so each is fetched whole.'
+- 'unit not set: the files are written by Microscopy Image Browser, and the snippet takes the unit of the
+  BoundingBox from the pixel size MIB writes beside it (XResolution per inch = 80.3 nm for BStem01, which the
+  bounding box''s x spacing equals in um). voxel_size_nm reads z 79.88, y 80.26, x 80.29 for BStem01 and z 80.00,
+  y 80.07, x 80.08 for the complete volume; the record says 80 x 80 x 80 nm.'
+- 'Labels stay on hdf5-zip-member-krokicki-103 (MIB .model = MATLAB 7.3 HDF5) with its MATLAB default axes
+  (stored z, x, y) and no flip. Checked against the raw as this snippet reads it, for all six models over all 8
+  combinations of z, y and x flips: the mean raw step across label edges, over the mean raw step everywhere, is
+  1.41, 1.41, 1.41 (BStem01-03, every plane), 1.86 (cell outlines) and 1.81 (nuclei; every 6th plane of the
+  complete volume) unflipped against at most 1.12, 1.12,
+  1.07, 1.39 and 1.27 for any flip. The Golgi model is too small to tell by that number (1.47 unflipped, 1.49
+  for z+x); drawn over the raw unflipped, its ribbons lie in the cytoplasm of the cells whose outline and
+  nucleus the other two models trace, and Zenodo states the three share one grid and one numbering.'
+- 'key model, not the draft''s imOut, for the three complete-volume models: they hold no imOut; the reader''s key
+  error lists model (uint16 [847, 651, 685]). The cropped-cell models hold imOut (uint8).'
+- 'The three cropped-cell models (BStem01-03) are added to the draft, each paired with the raw of its folder:
+  the raw now reads and the pairing was checked as above. One semantic mask with three classes, ids 1 CellShape,
+  2 Nucleus, 3 Golgi (modelMaterialNames in the files; the record''s cell outline, nucleus, Golgi apparatus), so
+  the class part of the label_key joins the three: cell_nucleus_golgi_apparatus. harness describe --binding
+  finds 1-3 ids per plane with up to 5 components each.'
+- 'Complete-volume models as instance: one id per cell, the same in all three files (Zenodo; ids between 1001
+  and 5001 on the planes read). describe --binding finds 3-33 ids on each plane that has any, median_components
+  1.0-1.5. Classes cell, nucleus and golgi_apparatus
+  from the file names (CellOutlines, Nuclei, Golgi).'
+- 'label_key provenance unknown: annotations.source is not given in the record.'
