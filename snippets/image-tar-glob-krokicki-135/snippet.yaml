@@ -1,0 +1,13 @@
+name: image-tar-glob-krokicki-135
+spec_version: 1
+summary: One image per member (PNG or JPEG, told apart by magic bytes) of a plain, uncompressed tar, the members chosen by a glob over their names (a leading ./ aside) and stacked along z, ordered by name or by a key taken from the name so two arrays of one tar pair; a colour member's samples are a c axis (zcyx), a grey member is its stored values (zyx, the ids of a mask). The tar's headers are walked by range reads and each plane is read from its own bytes inside the tar; `pair_members`/`pair_key` make a label check at open that its keys are its raw's.
+formats: [png, jpeg]
+containers: [http, s3]
+params:
+  members: {type: str, required: false, doc: "needed: a glob over the full member names in the tar (fnmatch syntax, case-sensitive, * also crosses /; a leading ./ of a name or of the glob is dropped), e.g. pbcseg_final_v1/*_ccrop.jpg; or one member's full name. Left out or matching nothing, open fails and lists the tar's files by folder and extension"}
+  key: {type: str, required: false, doc: "a regular expression searched in each matched member name; the planes are ordered by its groups (the whole match when it has none), compared as text, instead of by the full name. For two arrays whose names share only a part, e.g. ([^/]+)_ccrop\\.jpg$ for the raw and ([^/]+)_ccrop_mask\\.png$ for the label. A name it does not match, or two members with one key, raise; reason required in binding"}
+  pair_members: {type: str, required: false, doc: "on a label: the `members` glob of the raw it pairs with, in the same tar. Open raises unless that glob's members give, by `pair_key`, exactly the keys this array's members give by `key`, so plane k of both is the same key; reason required in binding"}
+  pair_key: {type: str, required: false, doc: "the `key` of the array that `pair_members` names (its full names without it); only with `pair_members`"}
+requires: [numpy, imagecodecs]
+tested_on: [hf-apple2373-wbcattplus-wbc-attributes-segmentation]
+supersedes: null

@@ -1,0 +1,33 @@
+record: hf-apple2373-wbcattplus-wbc-attributes-segmentation
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  # the 10,298 cell images, zcyx (10298, 3, 360, 360) uint8, z in the text order of <id>
+  - snippet: image-tar-glob-krokicki-135
+    urls: ["https://huggingface.co/datasets/apple2373/wbcattplus/resolve/main/pbcseg_final_v1.tar"]
+    params:
+      members: "pbcseg_final_v1/*_ccrop.jpg"
+      key: '([^/]+)_ccrop\.jpg$'
+labels:
+  # the mask of each image, zyx (10298, 360, 360) uint8, ids 0..5
+  - snippet: image-tar-glob-krokicki-135
+    urls: ["https://huggingface.co/datasets/apple2373/wbcattplus/resolve/main/pbcseg_final_v1.tar"]
+    params:
+      members: "pbcseg_final_v1/*_ccrop_mask.png"
+      key: '([^/]+)_ccrop_mask\.png$'
+      pair_members: "pbcseg_final_v1/*_ccrop.jpg"
+      pair_key: '([^/]+)_ccrop\.jpg$'
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "image-tar-glob-krokicki-135 for raw and label: the data is one plain, uncompressed tar (pbcseg_final_v1.tar, 190,085,120 bytes; its first bytes are a tar header, './pbcseg_final_v1'), holding one RGB JPEG and one mask PNG per cell. The draft's image-targz-glob and image-targz-palette-glob read a gzip stream and fail on it (the match agent's report), and tiff-tar-zip-member-krokicki-34 reads a TIFF in a zip in a tar. This snippet walks the tar's headers by range reads and reads each member from its own bytes; z is a stack of independent 2D images (record dimensionality 2D), not a depth"
+  - "members pbcseg_final_v1/*_ccrop.jpg and pbcseg_final_v1/*_ccrop_mask.png (from the draft, the record's path_pattern): the tar spells its members ./pbcseg_final_v1/<id>_ccrop.jpg and ./pbcseg_final_v1/<id>_ccrop_mask.png, and the snippet drops the leading ./ from names and globs. The tar holds 20,596 files, all in that folder: 10,298 match the first glob and 10,298 the second, images and masks interleaved in no order (the snippet's listing error: 'pbcseg_final_v1/*.jpg' (10298), 'pbcseg_final_v1/*.png' (10298))"
+  - "key ([^/]+)_ccrop\\.jpg$ on the raw and ([^/]+)_ccrop_mask\\.png$ on the label (from the draft): both give <id> (e.g. EO_379164), the record's pairing rule <id>_ccrop.jpg <-> <id>_ccrop_mask.png, so both arrays are ordered by <id> as text and z index k of the label is the mask of z index k of the raw"
+  - "pair_members and pair_key on the label are the raw's members and key: open_array reads the raw's 10,298 ids from the tar's names as well and raises unless they are the label's 10,298, so the pairing is checked at every open and not only argued here. Checked independently while the snippet was written: the two id sets are equal, and on every tenth pair (1,030) the mask's nucleus (id 2) overlaps the dark part of its own image with a median IoU of 0.80, against 0.39 for the next image; the overlays of four test crops lie on the nucleus, the cytoplasm and the red blood cells"
+  - "raw is zcyx (10298, 3, 360, 360) uint8: every one of the 10,298 JPEGs is baseline, 8 bit, 3 components, 360x360 (all headers read), c in the file's sample order R, G, B, the record's yxs with s moved in front. No voxel size: the JPEGs carry a 1:1 JFIF density and the record found none, so the arrays report None"
+  - "label is zyx (10298, 360, 360) uint8, the stored values: every one of the 10,298 masks is an 8-bit grey PNG, 360x360, no palette. Over all masks the ids are 0..5 and nothing else, the record's classes: 0 others (background) 49.2% of the pixels, 1 cytoplasm 6.5%, 2 nucleus 5.3%, 3 platelets 0.3%, 4 red blood cells 38.7%, 5 vacuoles 0.1%. The record's value_range 0..4 is from two masks; id 5 is in the data. Background is 0, so the harness's nonzero test for an annotated pixel holds"
+  - "label_key unknown-cell-semantic, segmentation_type semantic (from the draft): the record's annotations.source is mixed, hence unknown; the ids are classes, not instances (encoding semantic-ids), so semantic. The class word cell is the draft's and stays to be confirmed, as the draft says: the one mask holds six classes, parts of the white blood cell in the centre (cytoplasm, nucleus, vacuoles) and the red blood cells and platelets around it, and no single listed class names them all"
+  - "the attribute tables (dataset_txt/pbc_attr_v1_ccrop_*.csv, the record's third array) are left out: they are per-image attributes, not pixels, and are hosted in the GitHub repository, not in the tar"
+  - "the job reaches huggingface.co, which redirects the tar's url to us.aws.cdn.hf.co; both hosts are the ones the issue grants, and the CDN answers range requests. Smoke fetched 190,085,120 bytes, the tar once: its members are small (about 13 kB and 4 kB), so walking its headers reads all of it"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
