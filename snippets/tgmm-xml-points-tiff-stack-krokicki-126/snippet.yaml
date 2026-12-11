@@ -1,0 +1,10 @@
+name: tgmm-xml-points-tiff-stack-krokicki-126
+spec_version: 1
+summary: "A label only. The nuclei of one TGMM tracking document (GMEMfinalResult_frame####.xml, one per timepoint: a <document> of <GaussianMixtureModel m=\"x y z\" dims=\"3\" scale=\"1 1 1\" id lineage parent .../> elements, one per tracked nucleus) marked on the grid of the multi-page TIFF stack of the same timepoint (one page per z plane, as tiff-zip-member-krokicki-17 reads it for the raw), as a zyx instance label (uint16, uint32 from 65536 nuclei) of the stack's shape: 0 background and, at the voxel of each element's centroid m, the element's 1-based position in the document, or that number in a ball of `radius` voxels around it. The first number of m is the row of a page, the second the column, the third the 0-based page, each rounded to the nearest: TGMM's x runs down the rows of the TIFF and its y along the columns (measured on pixels). The urls are the document and the stack, in either order, told apart by their first bytes; of the stack only the header is read. id, lineage and parent are not painted. A document without nuclei, a centroid outside the stack, a scale other than 1 1 1, or a frame number that is not the stack's _t#### timepoint is refused."
+formats: [other, tiff, ome-tiff]
+containers: [http, zip]
+params:
+  radius: {type: int, required: false, doc: "voxels, >= 0; default 0: a nucleus marks exactly the voxel of its centroid. With radius r every voxel within r voxels of that voxel is marked too (a ball 2r + 1 voxels across, cut at the stack's faces), a voxel in reach of several nuclei taking the nearest (the lower number of two equally near). A ball is the binding's choice of mark, not the nucleus's measured extent (the document's W, its fitted Gaussian, is not drawn); in voxels, so it is round only where the voxels are cubic. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [idr0051-zebrafish-tailbud-lightsheet-tracking]
+supersedes: null
