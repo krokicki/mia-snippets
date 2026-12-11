@@ -1,0 +1,11 @@
+name: npz-instance-masks-zip-glob-krokicki-114
+spec_version: 1
+summary: Instance masks kept as NumPy .npz files (key `masks`, a stack (instances, height, width) of binary masks, and key `class_labels`, one string per instance), chosen by glob from the members of a zip that is a plain URL or a member of another zip; the masks of the class `class` names are merged into one uint16 plane of instance ids per file (stack position + 1, 0 background, the smaller mask on top where two overlap), one file per z plane in sorted name order (zyx; yx for one file). A file without the class, or with empty arrays, is an empty plane.
+formats: [other]
+containers: [zip, http]
+params:
+  glob: {type: str, required: true, doc: "fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'VMXi_Detector_Datset/masks/*.npz'; every match is one z plane, sorted by name. Anchor it at the folder, so that planes pair with the raw's files of the same stems. No match raises with the zip's folders and extensions"}
+  class: {type: str, required: false, doc: "the class whose instances to read, spelled as in the files' class_labels, e.g. 'crystal'. Every array needs it; it is not marked required so that a binding without it reaches the snippet, which raises with the classes the files hold and how many instances and files each has (so does a class that no file holds). One array per class: two classes of the same files are two labels entries; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-11110373-chimp-crystallisation-micrographs]
+supersedes: null

@@ -1,0 +1,46 @@
+record: zenodo-11110373-chimp-crystallisation-micrographs
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/records/11110373/files/chimp_detector_datasets.zip"]
+    params: {glob: "VMXi_Detector_Datset/images/*.jpg"}
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/records/11110373/files/chimp_detector_datasets.zip"]
+    params: {glob: "XChem_Detector_Dataset/images/*.jpg"}
+labels:
+  - snippet: npz-instance-masks-zip-glob-krokicki-114
+    urls: ["https://zenodo.org/records/11110373/files/chimp_detector_datasets.zip"]
+    params: {glob: "VMXi_Detector_Datset/masks/*.npz", class: crystal}
+    pairs_with: 0
+    label_key: manual_gt-crystal-instance
+    segmentation_type: instance
+  - snippet: npz-instance-masks-zip-glob-krokicki-114
+    urls: ["https://zenodo.org/records/11110373/files/chimp_detector_datasets.zip"]
+    params: {glob: "VMXi_Detector_Datset/masks/*.npz", class: drop}
+    pairs_with: 0
+    label_key: manual_gt-drop-instance
+    segmentation_type: instance
+  - snippet: npz-instance-masks-zip-glob-krokicki-114
+    urls: ["https://zenodo.org/records/11110373/files/chimp_detector_datasets.zip"]
+    params: {glob: "XChem_Detector_Dataset/masks/*.npz", class: crystal}
+    pairs_with: 1
+    label_key: manual_gt-crystal-instance
+    segmentation_type: instance
+  - snippet: npz-instance-masks-zip-glob-krokicki-114
+    urls: ["https://zenodo.org/records/11110373/files/chimp_detector_datasets.zip"]
+    params: {glob: "XChem_Detector_Dataset/masks/*.npz", class: drop}
+    pairs_with: 1
+    label_key: manual_gt-drop-instance
+    segmentation_type: instance
+reasons:
+  - "raw (from the draft, unchanged): two image folders of different size (VMXi 1352x1688, XChem 1024x1224), so one jpeg-zip-glob array per folder, globs anchored at the folder; zcyx [237, 3, 1352, 1688] and [350, 3, 1024, 1224]"
+  - "labels: npz-instance-masks-zip-glob-krokicki-114 instead of the draft's image-npy-zip-member. The masks are .npz files (a zip of .npy arrays: masks, a boolean stack (instances, height, width), and class_labels, one string per instance), which no other snippet reads; this one merges the masks of one class into a plane of instance ids per file"
+  - "urls and glob: the zip and a glob over its mask folder (VMXi_Detector_Datset/masks/*.npz, XChem_Detector_Dataset/masks/*.npz) instead of the draft's single sample member, so that each label has one plane per plane of its raw. The folder name VMXi_Detector_Datset is spelled as the zip has it"
+  - "class crystal and class drop: the two values of class_labels (record classes; the snippet's error without a class lists them: VMXi 'crystal' 2395 instances in 130 files, 'drop' 233 in 224; XChem 'crystal' 2068 in 177, 'drop' 290 in 289). One labels entry per class and folder, four in all, as the draft's reasons ask"
+  - "pairing: images/<stem>.jpg pairs with masks/<stem>.npz by the same stem (record alignment_notes). Both snippets sort their matches by member name, and in both folders the two listings have the same stems in the same order (237 and 350, compared name by name), so plane k of a label is the annotation of plane k of its raw. pairs_with 0 for the VMXi labels, 1 for the XChem labels"
+  - "empty planes are expected: 13 VMXi and 60 XChem files hold no object (empty arrays), and 107 VMXi and 173 XChem files hold no crystal. A crystal label is nonzero on 130 of 237 and 177 of 350 planes, a drop label on 224 and 289"
+  - "ids: stack position + 1, so the drop is usually 1 and the crystals follow; ids are unique within a plane only. Crystals of one image overlap in 174 files; the smaller mask is on top, and all 4463 crystals keep pixels. dtype uint16 where the record says bool: the record describes the stored stack of binary masks, the array is their merge into ids (smoke warns of it)"
+  - "label_key and segmentation_type (from the draft): annotations.source manual -> manual_gt; classes crystal and drop from the record; one mask per object -> instance"
+  - "voxel size: none from the files (an .npz of masks and a JPEG carry no calibration); the record has none either"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
