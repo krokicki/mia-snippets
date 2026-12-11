@@ -1,0 +1,27 @@
+record: zenodo-10837519-sars-cov-2-virion-membrane-seg
+record_commit: 7954eaea47f3d8011d67f7e61c858f428d734553
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: mrc-http-3
+    urls:
+      - https://zenodo.org/records/10837519/files/TS_004_dose-filt_lp50_bin8.rec
+    params: {}
+labels:
+  - snippet: obj-surface-mrc-grid-krokicki-140
+    urls:
+      - https://zenodo.org/records/10837519/files/TS_004_dose-filt_lp50_bin8_membrain_model.obj
+      - https://zenodo.org/records/10837519/files/TS_004_dose-filt_lp50_bin8.rec
+    params:
+      fill: true
+    pairs_with: 0
+    label_key: auto_pred-membrane-semantic
+    segmentation_type: binary
+reasons:
+  - "raw: unchanged from the draft. mrc-http-3 with default params; the .rec is MRC mode 1 int16, 112x464x480 zyx, voxel 12.256 A per its header and the record, so no mode0 override applies"
+  - "label with obj-surface-mrc-grid-krokicki-140 (the draft's imod-model-mask reads IMOD binary models and refused the OBJ; its params draw and object do not exist here): urls are the OBJ and the .rec of raw 0, whose header gives the grid (zyx 112x464x480) and the voxel size, so the label has the raw's shape. The .rec is read for its 1024-byte header only and is in the cache after the raw's read"
+  - "mesh frame, measured (the deposit does not state it): vertex coordinates are voxel indices of the bin-8 tomogram as stored, x the column, y the row, z the section, without the MRC origin. Raw intensity on the faces' voxels against a shell 3 to 6 voxels away (membranes are dark; volume mean 7190): voxel units, y as stored 5216 against 7234 (-2018, -0.86 sd of the shell); voxel units, y flipped 6893 / 6876 (+17); nm (divided by 1.2256), y as stored 6660 / 7028 (-368); nm, y flipped 6945 / 7028 (-84); x flipped +100, x and y swapped -53, shifted by the header origin (-8.1, +7.9 voxels in x, y) +59, by its negative -50. Only the first frame shows the membrane, and on every section the mask follows the outline of one virion (z 32 to 74, rows 206 to 282, columns 252 to 332)"
+  - "a voxel's centre is at the whole number (voxel i spans i - 0.5 to i + 0.5): moving the mesh by half a voxel or a whole one on any axis weakens the contrast (-2018 as it is; -1837 and -1894 at +0.5 and -0.5 on all axes; -1646 to -1967 at one voxel on one axis), and the translation that minimises the interpolated intensity on the faces is (0.03, -0.08, -0.12) voxels"
+  - "fill true: the issue expected an open sheet through the membrane and asked for the faces only. The file is something else: the closed outline of the segmented membrane. Of its 14,426 edges 14,415 join exactly two triangles (6 border one, 5 join three, all in one spot, x 309 to 317, y 268 to 277, z 60 to 65; the odd face count comes from these), the triangles are wound one way across 14,364 of those edges, and the surface bounds 27,782 voxels under an area of 14,141, a layer 3.9 voxels = 4.8 nm thick, a lipid bilayer. The faces therefore run along the two sides of the membrane and its dark middle lies between them: the 20,673 voxels the faces pass through have mean 5216, the 16,782 voxels they enclose 4633 (shell 7564), all 37,455 together 4955 against 7237 (-2282, -0.98 sd). With fill false the label is two lines either side of the membrane with its middle left 0. The virion's interior is not filled: it is outside the surface (every line from it crosses the faces an even number of times)"
+  - "label_key auto_pred-membrane-semantic, segmentation_type binary: unchanged from the draft (annotations.source automatic, MemBrain-seg; class membrane; one class, 0 and 1)"
+  - "coverage: the mesh covers the membrane of one virion only, and that with gaps where the segmentation has them; 43 of the 112 sections (32 to 74) hold a mark and section 0 is empty. The second virion of the tomogram and the rest of the volume are unlabelled, not background"
+  - "the label dtype warning is expected: the record gives the OBJ's dtype as float64 (its vertex table); the painted mask is uint8"

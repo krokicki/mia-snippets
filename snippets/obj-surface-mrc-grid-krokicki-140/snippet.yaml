@@ -1,0 +1,10 @@
+name: obj-surface-mrc-grid-krokicki-140
+spec_version: 1
+summary: "A label only. A triangle surface in a Wavefront OBJ file (text: `v x y z` vertex lines and `f a b c` face lines) drawn as a zyx uint8 mask on the grid of the MRC/REC volume it was modelled on: 1 in every voxel a face passes through, 0 elsewhere; with `fill: true` also 1 in every voxel whose centre the faces enclose (the surface as the outline of a segmented structure, e.g. the two sides of a membrane a few voxels thick). Two urls, told apart by their content, in either order: the OBJ and the MRC, of which only the header is read (shape, voxel size). Vertex coordinates are voxel indices of the volume as stored, x the column, y the row, z the section, a voxel's centre at the whole number; the MRC origin is not applied. A face outside the grid is refused."
+formats: [other, mrc]
+containers: [http, s3, zip]
+params:
+  fill: {type: bool, required: false, doc: "true or false, and one of them must be given: without it the open is refused with an error that says what the surface is (its open borders, its area and the volume it bounds). false: only the voxels a face passes through are marked; for a surface that is itself the structure, a sheet along a membrane, open or closed. true: the voxels whose centre the faces enclose are marked as well (a line from the centre crosses the faces an odd number of times; a cavity inside a closed shell is not enclosed); for a surface that is the outline of the structure, as the mesh of a membrane segmentation is: closed, and bounding a layer a few voxels thick. Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-10837519-sars-cov-2-virion-membrane-seg]
+supersedes: null
