@@ -1,0 +1,30 @@
+record: seanoe-101948-uvp6net-plankton
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 9e31989dd2fce84135a600481a6dccb1e7e30049
+raw:
+  # raw 0: the 577,435 object images that fit 64x64 (of 634,459), each in the centre of a 64x64 plane
+  - snippet: png-targz-canvas-glob-krokicki-200
+    urls: ["https://www.seanoe.org/data/00908/101948/data/119452.tar"]
+    params: {members: "imgs/*/*.png", canvas: [64, 64], skip_larger: true, fill: 254, planes: 577435}
+  # raw 1: the 46,246 object images that fit 128x128 but not 64x64, each in the centre of a 128x128 plane
+  - snippet: png-targz-canvas-glob-krokicki-200
+    urls: ["https://www.seanoe.org/data/00908/101948/data/119452.tar"]
+    params: {members: "imgs/*/*.png", canvas: [128, 128], skip_larger: true, skip_fitting: [64, 64], fill: 254, planes: 46246}
+  # raw 2: the 8,707 object images that fit 256x256 but not 128x128, each in the centre of a 256x256 plane
+  - snippet: png-targz-canvas-glob-krokicki-200
+    urls: ["https://www.seanoe.org/data/00908/101948/data/119452.tar"]
+    params: {members: "imgs/*/*.png", canvas: [256, 256], skip_larger: true, skip_fitting: [128, 128], fill: 254, planes: 8707}
+labels: []
+reasons:
+  - "png-targz-canvas-glob-krokicki-200 instead of the draft's image-targz-glob: 119452.tar is a gzip tar of 634,459 8-bit grey PNG object images cut to the size of each object (2 to 2056 pixels high and 37 to 2335 wide, median 26x37; record shape_varies true), and image-targz-glob needs every member of an array to have the first member's shape (it fails at imgs/Ctenophora/287270944.png, 32x49). This snippet puts each image unchanged in the centre of a z plane of one canvas"
+  - "the planes are padded: each image's pixels are unchanged in the centre of a plane of params.canvas, at row (H - h) // 2 and column (W - w) // 2, and the rest of the plane is fill, which is not data. On average 73% of a 64x64 plane, 71% of a 128x128 plane and 76% of a 256x256 plane is fill (the objects are small: the median image is 26x37). A human should decide whether crops of this kind are wanted; nothing is cropped or resampled"
+  - "members imgs/*/*.png with no count: every image of the archive's 54 folders (the record's path_pattern; the draft's imgs/*.png matches the same members, since * crosses /). The whole archive is read, 585,603,182 bytes of the job's 5 GB: 80% of the objects are in imgs/detritus/, which lies between 95 and 425 MiB of the compressed stream, and folders lie up to its end, so no count that stops the scan early reaches all taxa. The draft's count 50 was only to stop its scan"
+  - "three size classes instead of one canvas: a canvas that holds the largest image (2056 pixels high, 2335 wide) would make every plane almost entirely fill, and so would 256x256 for the 91% of the images that fit 64x64. Raw 0: the images that fit 64x64 (canvas [64, 64], skip_larger true; 577,435). Raw 1: those that fit 128x128 but not 64x64 (canvas [128, 128], skip_larger true, skip_fitting [64, 64]; 46,246). Raw 2: those that fit 256x256 but not 128x128 (canvas [256, 256], skip_larger true, skip_fitting [128, 128]; 8,707). No canvas is larger than the crop size, so the harness crops every plane whole: one object per crop, of 64x64, 128x128 or 256x256 pixels, drawn in proportion to the number of images in each class. The snippet reads every image's PNG header at open and states how many fit each square when canvas is missing; the numbers equal those of a separate listing of the downloaded archive"
+  - "why 128 as a class of its own: on one 256x256 canvas for everything between 64 and 256 (54,953 images) the planes are 90% fill and only 51% of them pass the harness's content filter (it rejects a crop on which one value holds more than 95% of the pixels); with the three classes 94%, 96% and 93% of the planes pass (8,711, 8,709 and all 8,707 planes read through the snippet)"
+  - "not bound: the 2,071 images taller or wider than 256 pixels (0.33%; 1,700 of them fit 512x512, the largest are 2056x1053 and 1639x1683). On a canvas larger than the crop size a crop is a 256x256 window at a random place of the plane and no longer one object, and the sampler draws a volume in proportion to its crop positions (66,049 on a 512x512 plane, one on the planes bound here), so nearly every crop of the binding would come from these few images. They are the largest objects, so the bound set is biased against them"
+  - "fill 254: the images are dark objects on a near-white background that is 254 in most files (the most frequent border value is 254 in 69% of 3,176 images decoded across the archive, 253 or 252 in nearly all others; none of them holds 255), so the plane continues the background instead of framing each object in black"
+  - "planes 577435, 46246 and 8707: the number of images each array holds, from the snippet's header scan, so a changed archive fails at open instead of shifting z. z is the order of the member names as strings (imgs/<taxon>/<objid>.png, so by taxon folder, then object id), not depth: each array is a stack of independent 2D images (record dimensionality 2D)"
+  - "119453.tar (UVPEC_imgs, the record's second raw array) is not bound: it holds the same objects again (595,595 of its 595,596 object ids are in 119452.tar), regrouped into 20 classes, with every pixel value inverted (255 - value in all 568 images compared), so binding it would yield each object twice"
+  - "no label array bound (as in the draft): the only annotation is a class per object, the taxon folder name of each image and UVP6Net/taxa.csv.gz in 119451.tar; that is an image-level classification, not a mask. A person must decide whether a whole-image class is to be painted as a mask; this snippet does not do it"
+  - "voxel size: the snippet reports None (the PNGs hold only IHDR, IDAT and IEND, no calibration); the record's 73 um is the UVP6 pixel size from the sensor paper"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
