@@ -1,0 +1,10 @@
+name: mat5-samples-variable-zip-glob-krokicki-110
+spec_version: 1
+summary: "One real numeric (rows, columns, samples) variable (params.key, e.g. input) of each MATLAB v5 MAT-file (.mat, as MATLAB -v6/-v7 and scipy.io.savemat write it, compressed or not; not the HDF5-based v7.3), from zip members or an HTTP directory chosen by glob (or plain URLs): the third dimension is c, rows are y and columns x, one file per z plane in sorted name order (zcyx; cyx for one file). Values and the MATLAB class's dtype are returned as stored. Parsed with numpy and zlib, no scipy; a read inflates a compressed variable only as far as the last column of the last sample it is asked for. A 2-D variable is mat5-variable-zip-glob-i302's."
+formats: [other]
+containers: [zip, http]
+params:
+  key: {type: str, required: false, doc: "name of the MAT-file variable to read from every file, e.g. 'input'; it must be a real numeric array of three dimensions (rows = y, columns = x, samples = c) of the same shape and class in every file. Must be set: without it, or when the first file has no such variable or it is not such an array, open_array raises and lists every variable of the first file with its class and dimensions. One array per key: two variables of the same files are two entries of the binding; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-10203424-autopsy-lung-virtual-staining]
+supersedes: null

@@ -1,0 +1,17 @@
+record: zenodo-10203424-autopsy-lung-virtual-staining
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: mat5-samples-variable-zip-glob-krokicki-110
+    urls: ["https://zenodo.org/records/10203424/files/Example_images.zip::Example_images/input/*.mat"]
+    params: {key: input}
+labels: []
+reasons:
+  - "raw: the 10 autofluorescence inputs Example_images/input/001.mat .. 010.mat of Example_images.zip (record technical.arrays role raw), bound as one glob over the zip's members. The glob matches exactly those 10 (the zip's __MACOSX/Example_images/input/._NNN.mat entries do not start with Example_images/), sorted by name, one field of view per z plane: zcyx [10, 2, 2048, 2048] float32"
+  - "snippet: mat5-samples-variable-zip-glob-krokicki-110 instead of the draft's mat5-variable-zip-glob-i302, which reads 2-D variables only and refused `input` (single [2048, 2048, 2]) at open. The files are 'MATLAB 5.0 MAT-file, Platform: PCWIN64' with one zlib-compressed variable each; the new snippet reads a (rows, columns, samples) variable with the samples as c"
+  - "key 'input': the record's alignment_notes name the MAT v5 variable `input` (single, 2048x2048x2); opened without a key, the snippet lists it as the only variable of 001.mat: 'input' (single [2048, 2048, 2]). All 10 files hold it with that class and those dimensions (each was read whole)"
+  - "axes: the variable's dimensions are MATLAB's (rows, columns, channels), read as y, x, c: c 0 is the DAPI-filter and c 1 the TxRed-filter autofluorescence (record: channel 1 and channel 2 of the README). That a MAT variable's rows are y and its third dimension runs in file order was checked on the same zip's ground truth/NNN.mat (variable `target`, single [2048, 2048, 3]) against its PNG twin ground truth/example_image_NNN.png for 001, 006 and 010: target x 255 lies within 1 grey level of the PNG's R, G, B at every pixel as read (mean difference 0.36 to 0.45), and 29 to 53 away on average with x and y swapped"
+  - "values are the stored ones, unnormalised: whole numbers in float32, 391 .. 62104 over the 10 files; 006.mat alone spans 708 .. 62104, the record's value_range (taken from that field of view)"
+  - "labels: none. annotations.types is restoration-pairs: the targets are H&E RGB images (ground truth/*.mat variable `target`, and RGBA PNGs), not segmentation masks, so nothing is bound under labels"
+  - "voxel size: none; the record's voxel_size_nm is null and a MAT-file has no calibration"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
