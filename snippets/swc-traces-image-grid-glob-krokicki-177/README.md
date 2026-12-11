@@ -132,7 +132,7 @@ with raw 0; the 3D stacks are further raws without labels.
 
 The 20 SWC files, the 20 JPEGs and 9 of the masks were fetched and compared with what this snippet draws.
 
-- **The files.** 11,409 nodes in 20 files (270 to 1,017 each), x and y from 0.00 to 511.00, every z 0.000. 41
+- **The files.** 11,409 node lines in 20 files (270 to 1,017 each), x and y from 0.00 to 511.00, every z 0.000. 41
   trees, 1 to 5 a file. `06.swc`, `08.swc` and `16.swc` each have one node id on two lines.
 - **Orientation.** Mean of the projection (0 to 255) at the pixels of the nodes, all 20 images; a whole image
   averages 6 to 21:
@@ -147,17 +147,23 @@ The 20 SWC files, the 20 JPEGs and 9 of the masks were fetched and compared with
   | x and y swapped | 14.8 |
 
   On the masks, 73% of the nodes of the first two files lie inside the mask (which covers 2 to 4% of the image)
-  against 3 to 5% mirrored or swapped.
+  against 5% or less mirrored or swapped.
 - **Half a pixel.** With the image read as samples at whole numbers and interpolated, the brightness under the
   nodes moved by d along one axis is centred on d = -0.44 (x) and -0.46 (y) over the 20 projections, and the mask
   under them on -0.73 and -0.68 over 9 masks. A node at x is thus at x - 0.5 in pixel centres, i.e. in the pixel
   `floor(x)`; rounding would sit half a pixel off.
-- **The label.** Nodes alone mark 11,263 pixels in dots (101 to 282 separate pieces a tree); with `edges` 24,447
+- **The label.** Nodes alone mark 11,263 pixels in dots (up to 282 separate pieces a tree); with `edges` 24,447
   pixels, every tree one 8-connected piece except where a tree with a lower number crosses it (7 trees are cut in
   two). The projection under the drawn lines is 26 to 77, a file, against 6 to 21 for its whole image; 64% of the
   line pixels lie inside the 9 masks.
-- **Harness.** `smoke` on the example binding: see the pull request. Each plane read costs one request for its
-  SWC (and none for its image when the raw has read it).
+- **Harness.** `smoke` on the example binding: ok, raw 0 and both labels 20 x 512 x 512, the stacks 18 to 48
+  planes; 252,019,931 bytes fetched (the zip, which the mask snippet stages whole, and the 20 stacks; the SWC and
+  JPEG members were in the cache from the comparison above). The two warnings are dtypes: raw 0 (the JPEGs are
+  uint8, the record's uint16 is the stacks') and this label (the record says `unknown`). `crop --n 4` on the
+  binding: 4 crops, no errors. `crop --n 4` of raw 0 alone with both labels: 4 crops, each with 1 to 3 ids in 367
+  to 889 line pixels, 79 to 83% of them inside the same crop of the binary mask and on raw pixels 2 to 8 times as
+  bright as the crop's mean; on the preview the line runs along the axon. `verify` reports only `crop.json has no
+  licence`: the Record block of the issue has no licence field.
 - **Synthetic files** over the harness's local range server (21 tests, not part of this directory since a snippet
   PR adds nothing outside it): nodes on `floor`, planes in image order whatever the url order; edges against a
   dense sampling of every segment and a segment-box test of each marked pixel, axis-aligned edges and nodes on
