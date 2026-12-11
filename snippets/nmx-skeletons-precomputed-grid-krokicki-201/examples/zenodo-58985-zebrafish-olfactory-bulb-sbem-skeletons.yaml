@@ -1,0 +1,31 @@
+record: zenodo-58985-zebrafish-olfactory-bulb-sbem-skeletons
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 9e31989dd2fce84135a600481a6dccb1e7e30049
+raw:
+  - snippet: precomputed-http-brotli-krokicki-71
+    urls:
+      - https://open-neurodata.s3.amazonaws.com/wanner16/AA201605/SBEM1/info
+    params: {}
+labels:
+  - snippet: nmx-skeletons-precomputed-grid-krokicki-201
+    urls:
+      - https://open-neurodata.s3.amazonaws.com/wanner16/AA201605/SBEM1/info
+      - https://zenodo.org/records/58985/files/WannerAA201605_SkeletonsGlomeruli.zip
+    params:
+      nmx: "*/Neuron_id*.nmx"
+      members: "*_skeleton__*.nml"
+      edges: true
+    pairs_with: 0
+    label_key: proofread-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. precomputed-http-brotli-krokicki-71 on the record's technical.sample.urls layer root with '/info' appended (the snippet README prefers the info object); record data.formats is precomputed on Open NeuroData's S3 bucket; zyx 5505x14976x13440 uint8, equal to the record's technical.arrays shape"
+  - "scale left at default 0 on the raw and on the label: the record's array is the 9.25_9.25_25 scale (imaging.voxel_size_nm x 9.25, y 9.25, z 25), the finest, and the label is drawn on the grid of the same scale of the same info (size 13440 x 14976 x 5505, voxel_offset 0), so the shapes pair"
+  - "label with nmx-skeletons-precomputed-grid-krokicki-201 (the draft's swc-skeletons-tiff-grid-krokicki-101 reads SWC text and refused the .nmx, a zip of PyKNOSSOS NML documents). urls are the raw's info (read for the grid only) and the record's data.download_url, the whole zip of 1023 .nmx files, as one url instead of the draft's member url: all 1022 neurons are read, and Zenodo answered member-by-member range requests with HTTP 429 at about 10 successful requests a minute (1022 members: over an hour and a half), where the whole 101 MB zip is one file fetched once"
+  - "nmx '*/Neuron_id*.nmx': the 1022 neurons. Glomeruli.nmx is left out, as in the draft: its 17 documents are points marked on the outlines of the glomeruli (81 to 2435 points each, no edges, ids 10001 to 10017), another class and not neurites"
+  - "members '*_skeleton__*.nml': each Neuron_id<N>.nmx holds <experiment>_neuron_id<N>.0_skeleton__<time>.nml (the traced neurites: 910 to 31,697 nodes joined by edges) and ..._soma__<time>.nml (54 to 229 unconnected points on the soma's outline). The soma points are not neurite tracing and would be isolated dots under the same id, so only the skeletons are drawn. (Neuron_id0981.nmx also holds a 34-byte .job file, which no '*.nml' glob matches.)"
+  - "edges true: a tracing is the line through its nodes, and each NML states its edges. The nodes lie a median 99 nm apart (8 voxels; up to 3 um, 252 voxels) and a voxel is 9.25 x 9.25 x 25 nm, so nodes alone are separate dots: with the edges a 512 x 512 x 16 chunk of neuropil holds about 12 times as many marked voxels as it has nodes (96,605 against 7,921 in 24 sampled chunks)"
+  - "the mapping, which the record left unverified (alignment unknown): a node sits at voxel floor((x, y, z) * <scale 1 1 1> / (9.25, 9.25, 25)), x the column, y the row, z the plane, i.e. the coordinates are nm in the frame of the BossDB layer. All 5,319,959 skeleton nodes lie inside the grid (x 2734 to 12728 of 13440, y 477 to 12261 of 14976, z 663 to 5387 of 5505). Measured on the image in 23 full-resolution chunks holding 6,381 nodes: the 3 x 3 mean of the image at the nodes is 114.8 against a flat 104 when the nodes of another chunk are used, falling to 99.3 at 12 voxels below and 102.0 at 6 above in x; the peak (116.5) lies 2 voxels lower in x and in y (about 20 nm; a neurite is wider) and within a plane in z. On the 1184 nm scale 3.8% of the nodes of 16 planes lie on a 0 pixel as mapped against 57% with x mirrored"
+  - "ids: a neuron's label value is the id of its <thing>, which equals the number in its file name and the ID column of WannerAA201605.csv: 1 to 1285 for the 1022 neurons, uint16"
+  - "label_key proofread-neurite-instance, segmentation_type instance: unchanged from the draft (annotations.source proofread; traced neurite paths; one id per neuron). The label is one voxel wide: it says which voxels a traced neurite's centre line passes through, not the neurite's extent, and 0 means 'no traced centre line here', not 'no neuron'"
+  - "the label dtype warning is expected: the record gives the label's dtype as 'unknown'; the painted ids are uint16"
