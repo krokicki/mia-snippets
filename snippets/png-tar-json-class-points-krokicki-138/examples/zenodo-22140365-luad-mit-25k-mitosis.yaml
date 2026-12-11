@@ -1,0 +1,132 @@
+record: zenodo-22140365-luad-mit-25k-mitosis
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: png-tar-json-class-points-krokicki-138
+  urls:
+  - https://zenodo.org/api/records/22140365/files/LUAD-MIT-25K.tar/content
+  params:
+    members: LUAD-MIT-25K/patches/train_patches/*.png
+    count: 1718
+- snippet: png-tar-json-class-points-krokicki-138
+  urls:
+  - https://zenodo.org/api/records/22140365/files/LUAD-MIT-25K.tar/content
+  params:
+    members: LUAD-MIT-25K/patches/test_patches/*.png
+    count: 384
+- snippet: png-tar-json-class-points-krokicki-138
+  urls:
+  - https://zenodo.org/api/records/22140365/files/LUAD-MIT-25K.tar/content
+  params:
+    members: LUAD-MIT-25K/patches/external_patches/*.png
+    count: 189
+labels:
+- snippet: png-tar-json-class-points-krokicki-138
+  urls:
+  - https://zenodo.org/api/records/22140365/files/LUAD-MIT-25K.tar/content
+  params:
+    members: LUAD-MIT-25K/patches/train_patches/*.png
+    count: 1718
+    class: mitosis
+  pairs_with: 0
+  label_key: manual_gt-mitosis-points
+  segmentation_type: instance
+- snippet: png-tar-json-class-points-krokicki-138
+  urls:
+  - https://zenodo.org/api/records/22140365/files/LUAD-MIT-25K.tar/content
+  params:
+    members: LUAD-MIT-25K/patches/train_patches/*.png
+    count: 1718
+    class: tumor_nucleus
+  pairs_with: 0
+  label_key: manual_gt-tumor_nucleus-points
+  segmentation_type: instance
+- snippet: png-tar-json-class-points-krokicki-138
+  urls:
+  - https://zenodo.org/api/records/22140365/files/LUAD-MIT-25K.tar/content
+  params:
+    members: LUAD-MIT-25K/patches/test_patches/*.png
+    count: 384
+    class: mitosis
+  pairs_with: 1
+  label_key: manual_gt-mitosis-points
+  segmentation_type: instance
+- snippet: png-tar-json-class-points-krokicki-138
+  urls:
+  - https://zenodo.org/api/records/22140365/files/LUAD-MIT-25K.tar/content
+  params:
+    members: LUAD-MIT-25K/patches/test_patches/*.png
+    count: 384
+    class: tumor_nucleus
+  pairs_with: 1
+  label_key: manual_gt-tumor_nucleus-points
+  segmentation_type: instance
+- snippet: png-tar-json-class-points-krokicki-138
+  urls:
+  - https://zenodo.org/api/records/22140365/files/LUAD-MIT-25K.tar/content
+  params:
+    members: LUAD-MIT-25K/patches/external_patches/*.png
+    count: 189
+    class: mitosis
+  pairs_with: 2
+  label_key: manual_gt-mitosis-points
+  segmentation_type: instance
+- snippet: png-tar-json-class-points-krokicki-138
+  urls:
+  - https://zenodo.org/api/records/22140365/files/LUAD-MIT-25K.tar/content
+  params:
+    members: LUAD-MIT-25K/patches/external_patches/*.png
+    count: 189
+    class: tumor_nucleus
+  pairs_with: 2
+  label_key: manual_gt-tumor_nucleus-points
+  segmentation_type: instance
+reasons:
+- >-
+  png-tar-json-class-points-krokicki-138 instead of the draft's image-targz-glob: LUAD-MIT-25K.tar is a plain,
+  uncompressed tar (GNU format, 4,584 files), which image-targz-glob tries to inflate. The url is the tar's own
+  and the members are a param, as in the draft, so `harness fetch` takes the tar as one file
+- >-
+  three raws, one per split folder, where the draft had train_patches alone: the record's raw pattern is
+  patches/*/*.png, and train_patches, test_patches and external_patches are the dataset's patient-level
+  training, internal test and external validation sets (its README), so a crop's raw says which set it is from.
+  Each is zcyx, <files> x 3 x 256 x 256 uint8, the samples R, G, B as c 0..2 (record axes yxs); z is the file,
+  sorted by name: a stack of independent patches, not depth (record dimensionality 2D)
+- >-
+  count 1718, 384 and 189 from record technical.layout, kept from the draft for train_patches: the snippet
+  refuses to open unless the glob matches exactly that many members, so a changed archive is noticed. Checked
+  while testing: every one of the 2,291 PNGs is 256x256, 8-bit RGB (from its IHDR), and all were decoded
+  (values 0..255)
+- >-
+  two labels per raw, class mitosis and class tumor_nucleus, where the draft had none: each PNG has a JSON file
+  of the same name beside it (record pairing rule) holding points with coordinates (x, y) in patch pixels and
+  a classification, which is one of those two words in all 25,066 annotations. One label per class, as the
+  match agent's report proposes, so a pixel that holds a point of each class (3 such pixels) loses neither.
+  Each label takes its raw's members and count, so plane k of a label is the JSON of plane k of its raw
+- >-
+  the JSON files have two layouts, which the record does not say: 166 files (all in external_patches) are
+  objects {slide_metadata, annotations}, as the record and the dataset's README describe, and 2,125 (all of
+  train_patches and test_patches, 23 of external_patches) are the bare annotations list, without
+  slide_metadata. The snippet reads both
+- >-
+  placement checked on the data: a point marks pixel (row, column) = (floor(y), floor(x)). All 25,066 points
+  lie inside 0..256 on both axes. The mean of the three samples at the mitosis points of train_patches is 66.5
+  against 109.9 with the points moved 15 px, 144.2 mirrored, 143.3 with x and y exchanged and 149.7 over the
+  images (tumor_nucleus: 90.9 against 117.3, 143.7, 142.2); test_patches and external_patches agree. The
+  points sit on the dark nuclei, with no flip, transpose or offset
+- >-
+  segmentation_type instance: a point's pixel holds the point's 1-based number among its file's points of the
+  class, so two points of a patch are told apart. The label is a points table, not a mask: one pixel per
+  annotation (radius left at 0, since the files give no outline or size and a disc would invent an extent),
+  and 0 means no point here. 565 annotations repeat the coordinates of another of the same file and class
+  exactly; two points in one pixel are one marked pixel, the later one's number, so the planes hold 24,500
+  marked pixels (mitosis 3,152, tumor_nucleus 21,348) for the 3,231 and 21,835 annotations the files hold and
+  the dataset's README counts
+- >-
+  label_key manual_gt-mitosis-points and manual_gt-tumor_nucleus-points, the keys the match agent's report
+  proposes: annotations reviewed by pathologists (source manual; the README says double-reviewed), record
+  encoding points-table, the class the record's class id. Every patch has a mitosis point; 108 patches (71,
+  12 and 25 per folder) have no tumor_nucleus point and give an empty plane
+- >-
+  no voxel size bound: a PNG states none, and only the 166 object-layout JSON files name one
+  (slide_metadata.target_mpp 0.25, the record's 250 nm); the snippet reports None

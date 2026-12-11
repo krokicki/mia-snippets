@@ -1,0 +1,13 @@
+name: png-tar-json-class-points-krokicki-138
+spec_version: 1
+summary: "PNG images (8- or 16-bit grey or colour, the samples kept as c) that are members of one plain, uncompressed tar, chosen by a glob over the member names and stacked along z, one member per plane, sorted by name; or, with `class`, the points of one class from the JSON file beside each of those PNGs (the same name with .json: a list of {coordinates: [x, y] in pixels of the image, classification: <class name>}, bare or as the `annotations` of an object) marked on the PNG's grid as a zyx label, 0 and at each point's pixel its 1-based number among the file's points of the class (a points table, not masks). The tar's headers are walked by range reads, which is the whole archive once where the members are short; nothing is inflated, so a tar.gz needs another snippet."
+formats: [png, json]
+containers: [http, s3]
+params:
+  members: {type: str, required: true, doc: "a glob over the full names of the tar's PNG members (fnmatch syntax, case-sensitive, * also crosses /), e.g. LUAD-MIT-25K/patches/train_patches/*.png; or one member's full name. The planes are the matches sorted by name. The label form takes the same glob as the image it pairs with (the PNGs, not the JSON files). A glob that matches nothing raises and lists the tar's folders and extensions with their file counts; matches of more than one size or dtype raise and list them"}
+  count: {type: int, required: false, doc: "how many members the glob is to match; any other number raises. A check of the binding against the archive, nothing is cut to it; reason required in binding"}
+  class: {type: str, required: false, doc: "what makes the array a label: one class name as the JSON files spell it in `classification`, e.g. mitosis. The pixel holding a point of that class is the point's 1-based number among the file's points of the class, every other pixel 0; points of other classes are left out (bind one label per class). A class that no file beside the chosen members has raises and lists the classes they have with their point and file counts, so any word, e.g. '?', asks for the list. Reason required in binding"}
+  radius: {type: int, required: false, doc: "label form only. Pixels, >= 0; default 0: each point marks exactly the pixel that holds it. With radius r every pixel whose centre is within r pixels of a point's pixel is marked too (a disc 2r + 1 pixels across, cut at the image's edges), a pixel in reach of several points taking the nearest. The files state a position and no size, so a disc is the binding's choice of mark, not the object's extent. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-22140365-luad-mit-25k-mitosis]
+supersedes: null
