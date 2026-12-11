@@ -88,6 +88,8 @@ class _Block:
                 p += 4                              # mtime
             self.crc: int | None = None
             if self.file_flags & 4:
+                if len(b) < p + 4:
+                    raise ValueError(f"{url}: the RAR5 file header at byte {pos} ends before its fields do")
                 self.crc = struct.unpack("<I", b[p:p + 4])[0]
                 p += 4
             self.compression, p = _vint(b, p)
@@ -166,7 +168,10 @@ def _members(fh, url: str) -> dict[str, _Block]:
         raise ValueError(f"{url}: the archive's headers are encrypted")
     if main.type != MAIN:
         raise ValueError(f"{url}: the RAR5 signature is followed by a block of type {main.type}, not the main header")
-    blocks = _quick(fh, main, url)
+    try:
+        blocks = _quick(fh, main, url)
+    except ValueError:
+        blocks = None                               # a damaged record: the headers themselves are read instead
     if blocks is None:
         blocks, pos = [], main.data
         while pos < size:
