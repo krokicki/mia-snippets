@@ -1,0 +1,23 @@
+record: zenodo-21224234-vitaminp-histology-cell-masks
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 98692646326f8d43729f928faf0e5be49f66af35
+raw:
+  - snippet: zarr2-tarzst-member-krokicki-215
+    urls: ["https://zenodo.org/records/21224234/files/VitaminP_cryonuseg_zarr_v1.tar.zst"]
+    params: {array: zarr_data/cryonuseg_test/images.zarr}
+labels:
+  - snippet: zarr2-tarzst-member-krokicki-215
+    urls: ["https://zenodo.org/records/21224234/files/VitaminP_cryonuseg_zarr_v1.tar.zst"]
+    params: {array: zarr_data/cryonuseg_test/nuclei_masks.zarr}
+    pairs_with: 0
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "zarr2-tarzst-member-krokicki-215: every data file of the record is a .tar.zst holding Zarr v2 array directories (record technical.layout), which no other snippet reads; the archives reach 4.41 GB, and this snippet inflates the zstd stream piece by piece and reads only the chunks asked for"
+  - "urls are the archive's own and params.array names the array directory in the tar, not <archive>::<path> as the draft had it: io reads `::` as a zip member, and `harness fetch` would fail on it"
+  - "array zarr_data/cryonuseg_test/images.zarr and .../nuclei_masks.zarr: the test split of the record's sample archive (CryoNuSeg), whose shapes [5, 512, 512, 3] and [5, 512, 512] are the ones the record gives; the label's alignment is same-grid, same leading patch index (alignment_notes)"
+  - "axes left to the default: the record gives axes null; images.zarr is N x 512 x 512 x 3 uint8 (H&E, RGB samples last), read as zyxc and presented as zcyx with the patch index as z; nuclei_masks.zarr is N x 512 x 512, zyx. z here counts independent 2D patches, not depth"
+  - "label_key unknown-nucleus-instance: annotations.source mixed -> unknown; class nucleus from nuclei_masks.zarr; encoding instance-ids -> instance"
+  - "segmentation_type instance: the record's encoding is instance-ids (int32, 126 values in the first test patch)"
+  - "only the test split is bound, as in the draft; cryonuseg_train (20 patches) and cryonuseg_val (5) are further arrays of the same archive and read the same way"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
