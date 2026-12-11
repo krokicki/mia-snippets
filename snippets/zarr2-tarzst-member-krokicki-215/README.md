@@ -80,3 +80,12 @@ bytes are held whole in memory or written anywhere by the snippet.
 window 2 MiB), `zarr_data/cryonuseg_test/images.zarr` (5 x 512 x 512 x 3 uint8, blosc-zstd, read as zcyx) with
 `nuclei_masks.zarr` (5 x 512 x 512 int32 instance ids, zyx). Every array of the archive (test, train, val) was
 compared with an independent decode of the same members.
+
+The same record's larger archives were walked to their end through `harness smoke` with no `array`, for the
+listing: `VitaminP_monuseg_zarr_v1.tar.zst` (147 MB, 102 arrays, `zarr_data/monuseg_<split>/<sample>/{images,
+nuclei_masks}.zarr`) and `VitaminP_xenium_zarr_v1.tar.zst` (2.61 GB, one frame of blocks of about 20 kB, 54
+arrays: `zarr_data/<organ>/{he,mif}/{images, nuclei_masks, cell_masks}.zarr`, the masks uint32, the mIF images
+`N x 512 x 512 x 2` uint16, which the default reads as zcyx with two channels). The Xenium walk took 15 s of CPU
+and 2.0 GB of memory at its peak; the rest of its 9 minutes was the download. Its first 240 MB inflated to the
+same bytes with pieces of 64, 24 and 9 MiB. No array of those archives was bound or compared with another
+decode.
