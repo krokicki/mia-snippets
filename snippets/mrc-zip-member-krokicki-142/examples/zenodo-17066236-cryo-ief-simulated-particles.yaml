@@ -1,0 +1,27 @@
+record: zenodo-17066236-cryo-ief-simulated-particles
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: mrc-zip-member-krokicki-142
+  urls:
+  - https://zenodo.org/records/17066236/files/12_simulated_datasets.zip::EMD-4608_J8/restack/batch_0_restacked.mrc
+  params:
+    stack: true
+- snippet: mrc-zip-member-krokicki-142
+  urls:
+  - https://zenodo.org/records/17066236/files/12_simulated_datasets.zip::EMD-0097_J38/downsample/batch_000000_downsample.mrc
+  params:
+    stack: true
+labels: []
+reasons:
+- 'mrc-zip-member-krokicki-142 reads one MRC that is a member of a zip; the record''s raw arrays are MRC particle
+  stacks stored as deflated members of the one zip, which mrc-http-3 cannot read (NeedsFetch).'
+- 'Two of the 288 stacks are bound, one of each layout the record''s path_pattern names: restack/ (EMD-4608_J8,
+  the draft''s member) and downsample/ (EMD-0097_J38, the record''s sample). A deflated member is fetched whole
+  when it is opened (about 149 MB each), so every further stack bound costs that much.'
+- 'stack: true on both: the record says each file is a stack of 1000 particle images (dimensionality 2D; "z is
+  the particle index, not depth"). The headers do not agree on it: the restack file carries space group 1 (a
+  volume) and the downsample file space group 0, and both give a z cell of nz pixels. With stack: true the voxel
+  size is y and x only: 0.1067 nm for EMD-4608 and 0.1272 nm for EMD-0097, the record''s 1.067 and 1.272 A.'
+- 'no labels bound: the record''s annotations are CryoSPARC .cs particle tables (pose angles, shifts, class ids)
+  and a JSON of pose-cluster ids per particle, not label images or coordinates.'
