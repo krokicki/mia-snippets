@@ -1,0 +1,51 @@
+record: zenodo-5841376-phdfm-root-tissue
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+# the image of every field: page 0 (OME channel 'image') of image_1 .. image_601, zyx (601, 512, 512) float64
+- snippet: tiff-targz-page-glob-krokicki-128
+  urls:
+  - https://zenodo.org/records/5841376/files/root-seg-dataset.tar.gz
+  params:
+    members: PHDFM_dataset/image_*.ome.tif
+    page: 0
+labels:
+# the tissue mask of every field: page 1 (OME channel 'mask') of the same members, zyx (601, 512, 512) uint8
+- snippet: tiff-targz-page-glob-krokicki-128
+  urls:
+  - https://zenodo.org/records/5841376/files/root-seg-dataset.tar.gz
+  params:
+    members: PHDFM_dataset/image_*.ome.tif
+    page: 1
+    dtype: uint8
+  pairs_with: 0
+  label_key: manual_gt-root_tissue_zone-semantic
+  segmentation_type: semantic
+reasons:
+- 'tiff-targz-page-glob-krokicki-128 for raw and label: the dataset is one tar.gz whose 601 members PHDFM_dataset/image_<N>.ome.tif
+  are each a 2-page OME-TIFF, page 0 the image and page 1 its mask (OME-XML: SizeC=2, channels ''image'' and ''mask'',
+  the same in all 601). The draft''s tiff-targz-members has no page selection and returned both pages as c of one
+  array, so its raw carried the mask and its label the image. This snippet reads one page of each member, so raw
+  and label are two arrays on one grid; the archive''s plain URL is bound and the members are named by params.members,
+  because io reads ''::'' as a zip member'
+- 'members PHDFM_dataset/image_*.ome.tif, no count: all 601 members (the archive holds nothing else), stacked along
+  z in the order of their numbers, so plane z is image_<z+1>.ome.tif (the archive stores them in no order: image_582
+  first). Raw and label name the same members, so plane z of the label is the mask of plane z of the raw. The fields
+  are separate 2D images, not a volume: z only counts them. No count because the archive is 94,418,906 bytes and
+  is inflated once for both arrays'
+- 'page 0 on the raw and page 1 on the label: the snippet''s error for a missing page lists them, ''page 0: yx (512,
+  512) float64, OME channel 0 ''image''; page 1: yx (512, 512) float64, OME channel 1 ''mask'''', and the record gives
+  channel 0 as raw and channel 1 as label. The snippet refuses a member whose page is named otherwise'
+- 'dtype uint8 on the label: the mask is stored as float64 holding the class ids as whole numbers, 0 to 4 over the
+  601 members (every plane read: 0 and 1 in all of them, 2 in 215, 3 in 233, 4 in 212), and a stage takes a label
+  only as an integer dtype. The snippet compares every value it returns with its conversion and raises on one that
+  differs, so no id is changed. This is why smoke warns that the label''s dtype uint8 is not the record''s float64'
+- 'no dtype on the raw: it stays float64 as stored (whole numbers 0 to 255, the record''s value_range), an intensity
+  image is not converted'
+- 'label_key manual_gt-root_tissue_zone-semantic, segmentation_type semantic (from the draft): annotations.source
+  manual -> manual_gt; the mask marks root tissue zones, with the record''s classes 0 background, 1 root, 2 EEZ, 3 LEZ,
+  4 MZ; encoding semantic-ids -> semantic'
+- 'voxel size: the files state none (XResolution and YResolution 1/1 with ResolutionUnit none, no PhysicalSize in
+  the OME-XML), so the arrays report None; the record''s 415.133 nm in x and y comes from the paper'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'
