@@ -1,0 +1,21 @@
+record: figshare-24937092-linajea-drosophila-embryo-tracks
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: bd9458301b8260e8381aa6c6d9ca9a975e8321eb
+raw:
+  - snippet: n5-targz-timepoint-krokicki-176
+    urls: ["https://www.dropbox.com/scl/fi/vjaqxf447th926eespjwu/120828_drosophila_sequence.tar.gz?rlkey=lq9f83uhydzesfm8wh6pbpevc&dl=1"]
+    params: {dataset: 120828.n5/raw, axes: tzyx, t: 0}
+  - snippet: n5-targz-timepoint-krokicki-176
+    urls: ["https://www.dropbox.com/scl/fi/vjaqxf447th926eespjwu/120828_drosophila_sequence.tar.gz?rlkey=lq9f83uhydzesfm8wh6pbpevc&dl=1"]
+    params: {dataset: 120828.n5/raw, axes: tzyx, t: 225}
+  - snippet: n5-targz-timepoint-krokicki-176
+    urls: ["https://www.dropbox.com/scl/fi/vjaqxf447th926eespjwu/120828_drosophila_sequence.tar.gz?rlkey=lq9f83uhydzesfm8wh6pbpevc&dl=1"]
+    params: {dataset: 120828.n5/raw, axes: tzyx, t: 449}
+labels: []
+reasons:
+  - "n5-targz-timepoint-krokicki-176: the raw is one N5 dataset (120828.n5/raw, N5 2.0.0) whose chunk files and attributes.json are members of a 24.05 GB tar.gz on Dropbox; no other snippet reads N5, and the tar.gz readers decode image files only. The dataset is rank 4 with a time axis, which an Array cannot present, so each raw entry is one timepoint as zyx"
+  - "dataset 120828.n5/raw: the archive's only N5 dataset (its attributes.json, the archive's last member, says dimensions [1272, 603, 125, 450], blockSize [300, 300, 24, 5], dataType uint16, gzip); named so the binding says what it reads, and it could be left out"
+  - "axes tzyx: N5 names no axes. The dataset's shape in numpy order is (450, 125, 603, 1272), the reverse of its N5 dimensions, and the record's technical.arrays gives that shape as tzyx (from funkelab/linajea_experiments data/120828/attributes.json); the dataset's own resolution attribute [1, 1, 5, 1] in N5 order agrees: the 125-entry axis is the coarse one (z), the 450-entry one is time"
+  - "t 0, 225 and 449: the first, the middle and the last of the recording's 450 timepoints, so crops cover the embryo from the early to the late stage. All three entries name one archive and share one pass over it; more timepoints cost only their own chunks"
+  - "voxel size: none. The dataset's resolution [1, 1, 5, 1] carries no unit (z:y:x = 5:1:1), and the record's imaging.voxel_size_nm is null"
+  - "labels: [] because the record gives no file URL for gt_tracks.zip (only the figshare landing page and an API URL under provenance), and no catalog snippet paints a 3D+t track table (time, z, y, x, cell_id, parent_id, track_id) on the zyx grid of one timepoint; a person must add the URL, and the labels then need a snippet of their own"

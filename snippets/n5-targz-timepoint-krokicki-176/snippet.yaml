@@ -1,0 +1,12 @@
+name: n5-targz-timepoint-krokicki-176
+spec_version: 1
+summary: One N5 dataset (attributes.json and chunk files; raw, gzip, bzip2 or xz chunks) stored as members of a tar.gz archive, at one index of its time axis (t), so a tzyx dataset is presented as zyx; the archive is inflated once per process to index its members and to find the dataset's attributes.json wherever it lies, then each chunk is read by resuming a kept inflater state, with no second pass.
+formats: [n5]
+containers: [http, s3]
+params:
+  dataset: {type: str, required: false, doc: "the N5 dataset's directory in the archive (the one that holds its attributes.json with `dimensions`), e.g. 120828.n5/raw. May be left out when the archive holds one dataset; with several, or a name the archive does not have, open raises and lists every dataset with its dimensions and dataType"}
+  axes: {type: str, required: false, doc: "one letter of t, c, z, y, x per dimension of the dataset in numpy order, i.e. the reverse of the attributes' `dimensions` (N5 counts its first dimension fastest), e.g. tzyx for dimensions [X, Y, Z, T]. N5 names no axes: a rank 2 dataset is read as yx and a rank 3 one as zyx without it; for any other rank it is required, and open raises with the dataset's shape. Take the order from the record or the data's documentation; reason required in binding"}
+  t: {type: int, required: false, doc: "0-based index on the time axis of the one timepoint to present. Required when the time axis is longer than 1 (open raises, naming the range); may be left out when it has one entry; an error when axes has no t. A label gets the same t as the raw it pairs with; reason required in binding"}
+requires: [numpy]
+tested_on: [figshare-24937092-linajea-drosophila-embryo-tracks]
+supersedes: null
