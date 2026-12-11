@@ -1,0 +1,68 @@
+record: zenodo-11198528-giardia-sbf-sem
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 1d48c2844ca96f1e2ab883b2f5c9bf5b18d1b71e
+raw:
+- snippet: imaris-ims-channel-krokicki-169
+  urls:
+  - https://zenodo.org/records/11198528/files/DataSet_03.zip::01_Dataset_03_video_03_model.ims
+  params:
+    channel: 0
+labels:
+- snippet: imaris-ims-channel-krokicki-169
+  urls:
+  - https://zenodo.org/records/11198528/files/DataSet_03.zip::01_Dataset_03_video_03_model.ims
+  params:
+    channel: 1
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: imaris-ims-channel-krokicki-169
+  urls:
+  - https://zenodo.org/records/11198528/files/DataSet_03.zip::01_Dataset_03_video_03_model.ims
+  params:
+    channel: 3
+  pairs_with: 0
+  label_key: manual_gt-nucleus-semantic
+  segmentation_type: binary
+- snippet: imaris-ims-channel-krokicki-169
+  urls:
+  - https://zenodo.org/records/11198528/files/DataSet_03.zip::01_Dataset_03_video_03_model.ims
+  params:
+    channel: 4
+  pairs_with: 0
+  label_key: manual_gt-ventral_disc-semantic
+  segmentation_type: binary
+reasons:
+- 'Snippet imaris-ims-channel-krokicki-169 on the zip member 01_Dataset_03_video_03_model.ims, the record''s only
+  image file: an Imaris 5.5 file (root attribute ImarisVersion 5.5.0, written by Imaris x64 10.0) with five
+  channels, one time point and five resolution levels. The member is deflated, so it is fetched whole
+  (719,137,464 bytes) and every array reports access file. One array per channel; resolution_level and timepoint
+  are left at their defaults (0: full resolution, the only time point).'
+- 'Shape: every array is zyx [276, 1284, 2140], the image size the file states (ImageSizeZ/Y/X on each Channel
+  group, Z/Y/X on DataSetInfo/Image), not the stored [288, 1536, 2304], which Imaris pads to whole chunks of
+  16 x 256 x 256. The padding was read once for this test: 0 in all five channels. 276 planes is the record''s
+  "image series of 276 images".'
+- 'Voxel size from the file: DataSetInfo/Image has ExtMin 0, 0, 0, ExtMax 17.12, 10.272, 13.8 and Unit um, so x
+  17.12 um / 2140 = 8 nm, y 10.272 um / 1284 = 8 nm, z 13.8 um / 276 = 50 nm, as the record says.'
+- 'Raw = channel 0: the only channel that is not a mask. The snippet''s channel list (from the file''s stored
+  histograms) gives it 256 different stored values in 0..255 and each of channels 1-4 the values 0 and 255 only;
+  describe --binding measures p1 16, p50 148, p99 254 on plane 138. The file names no channel (every Name is
+  "(name not specified)"), so channels 1-4 are assigned from the file''s Scene, the description and the voxels.'
+- 'Channel 1 = whole cell: 7.64 % of the voxels, the largest mask (z 3-273, y 470-928, x 282-2118; 14 % of plane
+  143), and it contains every voxel of channel 3. The Scene''s first surface is made from it (CreationParameters
+  mSourceChannelIndex 1) and is shown half transparent. Drawn over channel 0 on whole planes, its outline follows
+  the cell membrane.'
+- 'Channel 3 = nuclei: 0.47 % of the voxels, z 112-202, all inside channel 1. The Scene''s surface made from
+  channel 3 has two objects and is red; the description says "the cell nuclei (red)", and Giardia has two nuclei.
+  Its outline encloses a round organelle in the middle of the cell on the planes looked at. Both nuclei are in one
+  0/255 mask, so the label is semantic, not instance.'
+- 'Channel 4 = ventral disc cytoskeleton: 0.33 % of the voxels, a thin band (z 85-250, y 752-926, x 439-1556) on
+  the side of the cell that faces the substrate. The Scene''s surface made from channel 4 is yellow and shown;
+  the description says "the ventral disc cytoskeleton (yellow)". Channel 2 is an earlier version of the same
+  mask and stays unbound: 2,490,059 voxels are in both, 18,970 only in channel 2 and 995 only in channel 4, and the
+  surface made from channel 2 (yellow too) is hidden in the Scene.'
+- 'segmentation_type binary: each mask stores 0 and 255 only (the file''s histograms, and every voxel of channels
+  1-4 read once).'
+- 'label keys: annotations.source manual -> manual_gt (the description: cells by semi-automatic graph-cut in MIB,
+  nuclei and disc labelled by hand and interpolated, then corrected by hand); classes cell, nucleus, ventral_disc
+  from the record''s "whole cell, nuclei, ventral disc cytoskeleton"; binary masks -> semantic.'

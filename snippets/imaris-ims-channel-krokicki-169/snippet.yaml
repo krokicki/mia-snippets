@@ -1,0 +1,13 @@
+name: imaris-ims-channel-krokicki-169
+spec_version: 1
+summary: "One channel of an Imaris image file (.ims, the HDF5 'Imaris 5.5' format) from a zip member or a plain URL, as zyx: DataSet/ResolutionLevel L/TimePoint T/Channel C/Data, trimmed to the image size the file states (Imaris pads the stored array to whole chunks; the size is ImageSizeZ/Y/X on the Channel group and Z/Y/X on DataSetInfo/Image), with the voxel size from DataSetInfo/Image, (ExtMax - ExtMin) / size in its Unit. One array per channel; deflated members are fetched whole."
+formats: [hdf5, other]
+containers: [zip, http, s3]
+params:
+  channel: {type: int, required: false, doc: "number C of the 'Channel C' group to read, from 0. Required when the file has more than one channel: without it, or with a number the file does not have, the error lists the file's channels, each with the name and description DataSetInfo gives it, its dtype and what Imaris's stored histogram says of its values (an image: '256 different stored values in 0..255'; a mask: 'stored values 0 (0.924 of the voxels), 255 (0.0764 of the voxels) only'). Reason required in binding"}
+  resolution_level: {type: int, required: false, doc: "number L of the 'ResolutionLevel L' group, default 0, the full resolution. Higher levels are Imaris's downsampled copies; a number the file does not have raises an error that lists the levels with their image sizes (z, y, x). Reason required in binding"}
+  timepoint: {type: int, required: false, doc: "number T of the 'TimePoint T' group, default 0. A number the file does not have raises an error that lists the time points. Reason required in binding"}
+  ignore_voxel_size: {type: bool, required: false, doc: "true to report voxel_size_nm None when the extents of DataSetInfo/Image are known to be wrong (an image that was imported without its calibration); reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [zenodo-11198528-giardia-sbf-sem]
+supersedes: null
