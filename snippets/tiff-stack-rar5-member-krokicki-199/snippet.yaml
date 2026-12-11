@@ -1,0 +1,10 @@
+name: tiff-stack-rar5-member-krokicki-199
+spec_version: 1
+summary: One TIFF stack (a grey volume, one page per z plane, zyx) that is a member of a RAR 5 archive (compressed or stored; not solid, encrypted or multi-volume), read by range requests. The url is the archive's plain url and `member` names the member; it is found from the archive's headers (the quick-open record at the archive's end where there is one), and only its own packed bytes are taken, so one volume of a multi-GB archive costs that volume. No allowed dependency reads RAR, so the snippet unpacks with its own RAR 5 decoder, as far as the last page a read asks for. Values as stored; voxel size from the resolution tags in ImageJ's unit, else none.
+formats: [tiff]
+containers: [http]
+params:
+  member: {type: str, required: true, doc: "the full name of one member of the RAR archive, e.g. images/0000-31_37_18-2_1_0.tif, or a glob that exactly one member matches (fnmatch syntax, case-sensitive, * also crosses /). The url is the archive's plain url, never <url>::<member>. When it is missing, matches nothing or matches several members, the error lists the archive's files by folder (count and first names)"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-15372438-fmost-axon-skeleton-volumes]
+supersedes: null
