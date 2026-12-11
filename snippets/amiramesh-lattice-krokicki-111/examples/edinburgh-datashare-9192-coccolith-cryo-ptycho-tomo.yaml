@@ -1,0 +1,42 @@
+record: edinburgh-datashare-9192-coccolith-cryo-ptycho-tomo
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://datashare.ed.ac.uk/server/api/core/bitstreams/ea917506-2d13-4afc-9044-ec910d975d2c/content::tomo_delta_*.tif
+  params: {}
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://datashare.ed.ac.uk/server/api/core/bitstreams/7169a256-3bc6-43c2-9596-9685aac21f01/content::tomo_beta_*.tif
+  params: {}
+labels:
+- snippet: amiramesh-lattice-krokicki-111
+  urls:
+  - https://datashare.ed.ac.uk/server/api/core/bitstreams/1e7119b2-7215-4877-aba1-484d6f51321a/content::Full
+    calcified morphology 26-03-2026-files/tomo_delta_SAM2_FC_id_456_capil2_S00034_to_S01444_FBP_ram-lak_freqscl_1.00_2.labels.am_2.am
+  params: {}
+  pairs_with: 0
+  label_key: unknown-coccolith-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: record arrays say one single-page uint16 1792x1792 TIFF per z slice (_0001.._0480) in each zip; bound as
+  a zip member glob stacked along z (zyx), delta and beta as separate raw volumes; smoke gives [480, 1792, 1792]
+  for each'
+- 'label: snippet amiramesh-lattice-krokicki-111 on the zip member .am, an Avizo AmiraMesh label field (header
+  "# Avizo BINARY-LITTLE-ENDIAN 2.1", Lattice 1792 1792 480, byte Labels, HxByteRLE). The member is deflated, so it
+  is fetched whole (1.85 MB) and read as zyx uint8 [480, 1792, 1792]'
+- 'pairs_with 0 (delta): the label file is named after the delta tomogram and the record puts it on the delta
+  grid. Checked through the two snippets: label planes 100 and 380 drawn over delta planes 100 and 380 lie on
+  the coccolith shells of the same cells, as read, with no flip and no reversed plane order. The beta volume is
+  bound without labels, as the record says it is not segmented'
+- 'no materials param: the stored values are returned as they are, 0 = Exterior (background) and 1..54 the
+  header''s other 54 materials in the order it lists them (1 Extracellular_coccoliths, 2 Stage_4, 3 Stage_2,
+  4 Stage_1, 5 Stage_3, then lettered sub-stages, extracellular, stage_0a-f and six Material<n>). All of them are
+  coccoliths by stage, so none is dropped. The ids 7-11 in the record''s classes are the header''s Id parameters,
+  not the stored values: Extracellular_coccoliths is stored as 1 (4.9M voxels, the record''s "id 1")'
+- 'voxel size: none. The header''s BoundingBox is 0 1791 0 1791 0 479 with Units Coordinates in micrometres, the box Avizo gives a stack
+  loaded without a voxel size; the snippet reports voxel_size_nm null for it, as the record found no calibration'
+- 'label_key: annotations.source unknown -> unknown; classes are coccolith stages (Extracellular_coccoliths,
+  Stage_1..4) -> coccolith; encoding semantic-ids -> semantic (describe --binding: 4-12 ids per plane with a
+  median of 2-6 components each)'
