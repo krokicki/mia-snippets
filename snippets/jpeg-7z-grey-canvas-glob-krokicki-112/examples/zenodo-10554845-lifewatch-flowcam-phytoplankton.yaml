@@ -1,0 +1,39 @@
+record: zenodo-10554845-lifewatch-flowcam-phytoplankton
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  # raw 0: particles no taller and no wider than 64, 37,559 of 337,567 (21x21 to 64x64), each plane cropped whole
+  - snippet: jpeg-7z-grey-canvas-glob-krokicki-112
+    urls: ["https://zenodo.org/records/10554845/files/phytoplankton_images_and_datasplit.7z?download=1"]
+    params: {members: "images_DS/*/*.jpg", canvas: [64, 64], skip_larger: true, samples: grey, count: 37559}
+  # raw 1: those that fit 128x128 and not 64x64: 199,201, each plane cropped whole
+  - snippet: jpeg-7z-grey-canvas-glob-krokicki-112
+    urls: ["https://zenodo.org/records/10554845/files/phytoplankton_images_and_datasplit.7z?download=1"]
+    params: {members: "images_DS/*/*.jpg", canvas: [128, 128], skip_fitting: [64, 64], skip_larger: true, samples: grey, count: 199201}
+  # raw 2: those that fit 256x256 and not 128x128: 87,130, each plane cropped whole
+  - snippet: jpeg-7z-grey-canvas-glob-krokicki-112
+    urls: ["https://zenodo.org/records/10554845/files/phytoplankton_images_and_datasplit.7z?download=1"]
+    params: {members: "images_DS/*/*.jpg", canvas: [256, 256], skip_fitting: [128, 128], skip_larger: true, samples: grey, count: 87130}
+  # raw 3: those that fit 512x512 and not 256x256: 13,208
+  - snippet: jpeg-7z-grey-canvas-glob-krokicki-112
+    urls: ["https://zenodo.org/records/10554845/files/phytoplankton_images_and_datasplit.7z?download=1"]
+    params: {members: "images_DS/*/*.jpg", canvas: [512, 512], skip_fitting: [256, 256], skip_larger: true, samples: grey, count: 13208}
+  # raw 4: the 469 taller or wider than 512 (up to 964x304 and 441x1213), all one-component JPEGs
+  - snippet: jpeg-7z-grey-canvas-glob-krokicki-112
+    urls: ["https://zenodo.org/records/10554845/files/phytoplankton_images_and_datasplit.7z?download=1"]
+    params: {members: "images_DS/*/*.jpg", canvas: [964, 1213], skip_fitting: [512, 512], count: 469}
+labels: []
+reasons:
+  - "jpeg-7z-grey-canvas-glob-krokicki-112 instead of the draft's jpeg-png-7z-glob-krokicki-11: the record's only data file is a solid 7z archive of grey JPEG crops whose height and width vary with the particle (record shape_varies: true; 9x9 to 964x304 and 441x1213 over the 337,567 files), and jpeg-png-7z-glob-krokicki-11 needs every member to have the first member's shape (the issue's error at plane 168783, a 127x85 member after the 63x64 first one). This snippet parses the same container and puts each image unchanged in the centre of a z plane of one canvas. It reads the JPEG frame header of every matched member at open (one pass over the archive's single LZMA2 folder, 17 s), so the sizes below are its own statement, and an image that did not fit would fail at open, not at crop or stage"
+  - "urls: the archive's plain url (record data.download_url), with the pattern in params.members, as in the draft; no member of a solid 7z can be had by range, so the 359 MB archive is fetched whole, once per job"
+  - "members images_DS/*/*.jpg: the record's path_pattern (the draft's images_DS/*.jpg matches the same 337,567 members, since * also crosses /). The three .tsv tables in images_DS/ and the five .txt files in dataset_files_DS/ (class names, AphiaIDs, split lists) are not images and are left out. z is the order of the member names within an array, a stack of independent crops (record dimensionality 2D), not depth"
+  - "every plane is padded: an image's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is 0 (fill left at its default: the crops keep their own background, a light grey that differs from crop to crop, about 136 to 220 at their borders, so no one value continues it). The fill is not data; a human should decide whether crops of this kind are wanted. Nothing is cropped or resampled"
+  - "size classes (canvas with skip_larger and skip_fitting) instead of one canvas: without canvas the snippet's error states 'the 337567 images are 9 to 964 pixels high and 9 to 1213 wide (height x width; 37559 fit 64x64, 236760 fit 128x128, 323890 fit 256x256, 337098 fit 512x512, 337559 fit 1024x1024, 337567 fit 2048x2048) ... canvas: [964, 1213]'. On one canvas of 964x1213 a plane would be 99.2% fill (the median crop is 85x68) and nearly every 256x256 box drawn on it would be empty; the classes below keep the planes close to their images"
+  - "raw 0, canvas [64, 64], skip_larger true: the 37,559 crops that fit 64x64. raw 1, canvas [128, 128], skip_fitting [64, 64], skip_larger true: the 199,201 that fit 128x128 and not 64x64. raw 2, canvas [256, 256], skip_fitting [128, 128], skip_larger true: the 87,130 that fit 256x256 and not 128x128. The planes of these three are no larger than the crop size, so each is cropped whole, one particle per crop; three classes and not one 256x256 canvas because the median of these crops would cover 8% of a 256x256 plane and 62,455 of them less than the 5% the harness's content filter asks for, against 1,697 with the three classes (4 in raw 1, 1,693 in raw 2; none in raw 0)"
+  - "raw 3, canvas [512, 512], skip_fitting [256, 256], skip_larger true: the 13,208 that fit 512x512 and not 256x256. raw 4, canvas [964, 1213], skip_fitting [512, 512]: the 469 taller or wider than 512, on the smallest canvas that holds them, as the snippet's error for these params without canvas states it. No skip_larger there: every remaining image is in this array. 37,559 + 199,201 + 87,130 + 13,208 + 469 = 337,567, every JPEG of the archive in exactly one array"
+  - "samples grey on raws 0 to 3: 244,948 of the 337,567 files are JPEGs with three components, mixed with one-component files in nearly every class folder, which the record could not know (it probed no file; dtype unknown, channels null); the snippet's error without the param says so. All 244,948 were decoded: R, G and B are equal in every pixel, grey images saved as colour, and the snippet checks that on every file it reads. They are read as that one plane, so every array is zyx uint8. raw 4 holds no such file (all 469 have one component) and takes no samples"
+  - "count on every raw: the number of planes each class has now, so that a changed archive fails at open instead of shifting z"
+  - "what the classes mean for crops: harness crop draws an array in proportion to its crop positions, and the planes of raws 0 to 2 have one each, so raws 3 and 4 (13,677 of the 337,567 images, 4%) have 99.97% of the positions; all twelve crops of three harness crop --n 4 runs came from them, each a part of a large particle with the fill around it. Raws 0 to 2 alone would be 96% of the images, one whole particle per crop of 64, 128 or 256 pixels. All five are bound so that every image is in an array; a human should decide which weighting is wanted"
+  - "no labels, as in the draft: the record's annotations are classification only (class = folder name under images_DS/), which the binding format does not represent. The class is in the member name; it is not separable by array here, because the arrays are size classes over all 95 class folders (one array per folder would unpack the solid archive once per folder)"
+  - "voxel size: none. The snippet reports None (a JPEG's JFIF density is a print size) and the record's voxel_size_nm is null (no um/pixel found for the VS-4 FlowCam at 4X)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
