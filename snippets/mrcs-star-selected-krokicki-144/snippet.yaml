@@ -1,0 +1,10 @@
+name: mrcs-star-selected-krokicki-144
+spec_version: 1
+summary: "One MRC image stack (.mrcs, e.g. RELION's run_classes.mrcs of 2D class averages) as zyx with z counting the images, read by rows of one image per range request, pixel size on y and x only; or, given the stack and a STAR table with one _rlnSelected value per image (RELION's backup_selection.star, row i = image i), the per-image category as a uint8 label of the stack's shape, every pixel of image i holding its row's value. `unselected` gives the images whose _rlnSelected is 0 a nonzero id."
+formats: [mrc, other]
+containers: [http]
+params:
+  unselected: {type: int, required: false, doc: "label only (two urls): the id, 1..255, returned for the images whose _rlnSelected is 0, the images RELION's display left uncoloured. Absent: 0 as stored, which the harness reads as 'no annotation'. Set it where 0 is a category of its own that a consumer must see (a dataset that says its uncoloured classes were judged, e.g. 'the worst'), to a value no table of the dataset holds: RELION's display writes 1..6, so 7 is free. A value the table already holds is refused, and the error lists the table's values with their counts. Decide it from the dataset's description of its categories; reason required in binding"}
+requires: [numpy]   # no mrcfile: the header is parsed in snippet.py, so a read is one range request
+tested_on: [empiar-10812-2d-class-selection-training]
+supersedes: null
