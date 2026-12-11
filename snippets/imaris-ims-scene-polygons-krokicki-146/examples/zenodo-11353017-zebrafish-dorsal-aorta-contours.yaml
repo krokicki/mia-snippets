@@ -1,0 +1,52 @@
+record: zenodo-11353017-zebrafish-dorsal-aorta-contours
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: imaris-ims-scene-polygons-krokicki-146
+  urls:
+  - https://zenodo.org/records/11353017/files/eng_wt_data.zip::eng_wt_data/embryo21_72hpf_pecamEGFP_DA.ims
+  params:
+    channel: 0
+labels:
+- snippet: imaris-ims-scene-polygons-krokicki-146
+  urls:
+  - https://zenodo.org/records/11353017/files/eng_wt_data.zip::eng_wt_data/embryo21_72hpf_pecamEGFP_DA.ims
+  params:
+    folder: annotated cell outlines
+    close: true
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- "raw: imaris-ims-scene-polygons-krokicki-146 with channel 0 in place of the draft's hdf5-zip-member-krokicki-103
+  with key DataSet/ResolutionLevel 0/TimePoint 0/Channel 0/Data. It is the same dataset, read as Imaris means it:
+  cut to X 2048, Y 400, Z 32 of DataSetInfo/Image (the dataset is stored [32, 512, 2048]; rows 400 to 511 are
+  padding, all 0), with the voxel size z 1000, y 103.78, x 103.78 nm from ExtMin/ExtMax, which the generic HDF5
+  snippet does not read"
+- "channel 0: the snippet's error lists the file's channels as 0 'Pecam1-EGFP', 1 'T PMT'; the record names
+  channel 0, Pecam1-EGFP (endothelial cell junctions), as the raw"
+- "label: the same file, folder 'annotated cell outlines'. The record says the contours are Imaris scene XML in
+  Scene8/Data of each .ims, which the draft's hdf5-zip-member-krokicki-103 refused as not an array of numbers.
+  The snippet's error lists five scene folders: 'annotated cell outlines' (9 objects 'cell 1' to 'cell 9', 53 to
+  85 points each), 'annotated+enriched cell outlines', 'annotated+enriched+spline cell outlines',
+  'annotated+enriched+spline+projected cell outlines' (the same 9 cells with points added, splined and
+  projected by the authors) and 'orientation' (3 body axes of 2 points). The first holds the points a person
+  clicked, which is what label_key manual_gt names; each object is one cell, ids 1 to 9 in file order"
+- "close true: the objects are cell outlines (the folder's name, and the record's class 'endothelial cell
+  contour', encoding polygons), so the last point is joined to the first. The file itself only joins the points
+  in order (LineMode Polygon). The last point of each of the 9 objects lies 0.3 to 25.5 voxels from its first,
+  where consecutive points are a median 20 voxels apart; closing adds 49 voxels to 13,019"
+- "the mapping is the record's (voxel = (position - ExtMin) / voxel size), taken with floor, and was measured
+  on this file: channel 0 has a mean of 822 at the 13,068 label voxels (265 above the mean of its 15x15
+  in-plane surround) against 139 with y mirrored, 182 with x mirrored, 213 with z mirrored, 464 / 438 shifted 5
+  voxels in y and 363 / 371 shifted 2 planes. All 616 points lie inside the image"
+- "only the record's sample file is bound, as in the draft. The other 27 .ims hold their own channel names
+  and folder names (embryo01_48hpf has a third channel and no 'cell 4'; wt_angiogram_data/Embryo08_72hpf.ims
+  names its folders 'annotated cell outlines (V1)' and '(V2)'), so each is to be bound from what the
+  snippet's error lists for it"
+- "label_key manual_gt-cell-instance, segmentation_type instance, pairs_with 0: unchanged from the draft. The
+  label is the outline of each cell as a line one voxel wide in 3D, not a filled cell: a z plane holds the
+  pieces of the outlines that cross it (z 5 to 26 of 32), and where two cells share a junction voxel the lower
+  id keeps it"
+- "the label dtype warning is expected: the record gives the label's dtype as 'unknown'; the drawn ids are
+  uint16"
