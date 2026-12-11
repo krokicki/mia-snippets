@@ -1,0 +1,49 @@
+record: drp-362-mrccm-complex-carbonates-microct
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://web.corral.tacc.utexas.edu/digitalporousmedia/archive/DRP-362/DRP-362_archive.zip::DRP-362/Indiana
+    Limestone (ILS)/ILS HR (.mat) volumes/ILS1.mat
+  params:
+    key: l1
+labels:
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://web.corral.tacc.utexas.edu/digitalporousmedia/archive/DRP-362/DRP-362_archive.zip::DRP-362/Indiana
+    Limestone (ILS)/ILS HR Segmented Volume (.mat) file/ILS_seg_hr.mat
+  params:
+    key: newl
+    planes: [0, 888]
+  pairs_with: 0
+  label_key: auto_pred-rock_phase-semantic
+  segmentation_type: semantic
+reasons:
+- 'key l1: the only numeric dataset of ILS1.mat (uint16, stored [888, 1520, 1520]), listed by the snippet''s key
+  error; the snippet would read it without the key too'
+- 'key newl: the only numeric dataset of ILS_seg_hr.mat (uint16, stored [3552, 1520, 1520]), listed by the
+  snippet''s key error'
+- 'planes [0, 888] on the label: the segmentation is one volume of 3552 planes and the HR grey volume is cut
+  into files of 888 planes that the dataset''s metadata says to concatenate along z (ILS1, ILS2, ...), so ILS1.mat
+  is the label''s planes 0..887. Measured through this snippet on a 512 x 512 window of planes 0, 37, 444 and 887
+  of ILS1.mat: the label''s three classes explain 83-90 % of the grey value variance when read at planes [0,
+  888) and under 4 % at [888, 1776), [1776, 2664) and [2664, 3552); at most 5 % with y or x reversed or y and x
+  exchanged, and under 1 % with z reversed within [0, 888) (plane 444 apart, which that leaves one plane away);
+  one plane off it drops by 1-3 points'
+- 'only ILS1.mat is bound: each job fetches the deflated members whole (ILS1.mat 3.32 GB, ILS_seg_hr.mat 0.54 GB,
+  3.87 GB together), and a second HR file would pass a 5 GB byte cap. ILS2.mat with planes [888, 1776] and
+  ILS3.mat with planes [1776, 2664] were tested the same way in jobs of their own (README). ILS4.mat is cut
+  short in the archive (427 MB, h5py: truncated file) and cannot be read, so planes [2664, 3552) of the label
+  have no raw'
+- 'axes left at the default: both are MATLAB variables (MATLAB_class uint16) of MATLAB size 1520 x 1520 x 888 /
+  3552, stored reversed, which the snippet presents as zyx; the measurement above fails when the label is
+  transposed against the raw'
+- 'no background: the label stores 1, 2 and 3 and no 0 (every voxel of its 3552 planes counted, README); all
+  three are classes'
+- 'label_key auto_pred-rock_phase-semantic: annotations.source automatic (the metadata: segmented in Avizo with
+  watershed and hysteresis algorithms); encoding semantic-ids; stored value 1 macropores, 2 solid grains, 3
+  microporosity, the order the metadata lists them and the order of their mean grey values (darkest, brightest,
+  between); the class slug rock_phase is the draft''s wording and should be reviewed'
+- 'voxel size: the files carry none (voxel_size_nm None); the dataset''s metadata gives 2.68 um for the HR
+  volumes and their segmentation'
