@@ -1,0 +1,14 @@
+name: png-rgba-jpeg-mask-pairs-zip-krokicki-210
+spec_version: 1
+summary: Picture tiles and their binary masks from one zip, paired by member name without regard to case - the pictures 8-bit RGB PNGs with or without alpha (`read image`, zcyx, uint8; alpha must be 0 or 255, and a pixel with alpha 0 is given as 0 in R, G and B), the masks grey 8-bit JPEGs thresholded at 128 (`read mask`, zyx, uint8 0/1). A plane is a pair whose picture and mask both have `size`; pairs of any other size, and those in `leave_out`, are left out of both arrays, so the two arrays hold the same pairs in the same order. Open reads the zip's directory and each paired file's header; without `size` it raises with the sizes found.
+formats: [png, jpeg]
+containers: [zip, http]
+params:
+  read: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error names the choices): 'image' for the PNG pictures (zcyx, c = red, green, blue) or 'mask' for their JPEG masks as 0/1 (zyx). Bind the zip twice with the same images, masks, size and leave_out, once with each, and pair the mask array with the image array"}
+  images: {type: str, required: false, doc: "needed by every array, the mask array too: the pattern of the pictures' member names with exactly one `*`, which stays inside one folder, e.g. 'source_data/training/images/*.png'. Without it, or when nothing matches, the error lists the zip's folders and the files in them. The planes are the pairs in the order of the pictures' member names, as strings"}
+  masks: {type: str, required: false, doc: "needed by every array, the image array too: the pattern of the masks' member names with exactly one `*`, e.g. 'source_data/training/masks/Binary_*.jpg'. A mask belongs to the picture whose `*` part is the same without regard to case ('Binary_contrast_r6_c0.jpg' pairs with 'Contrast_R6_C0.png'). A matched file without a partner raises, naming it"}
+  size: {type: list, required: false, doc: "needed by every array: [height, width] of a plane. A pair is a plane only when its picture and its mask both have this size; every other pair is left out of both arrays (nothing is padded, cropped or resampled). Without it open raises with each combination of picture and mask size found and how many pairs have it; choose from that. Reason required in binding, naming how many pairs are left out"}
+  leave_out: {type: list, required: false, doc: "pairs to leave out of both arrays, each named by the `*` part of its picture's member name (without regard to case), e.g. ['Contrast_R16_C3']: for pairs that a person found unusable, such as a picture that is transparent everywhere. A name no pair has raises, listing the pairs' names. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-24141816-micp-radial-flow-caco3-microfluidic]
+supersedes: null
