@@ -1,0 +1,31 @@
+record: zenodo-12702199-actin-myosin-cryoet-traces
+record_commit: 061ca28620c4c1cff05493e8251cc119440428ab
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: mrc-zip-cmm-traces-krokicki-129
+    urls:
+      - https://zenodo.org/records/12702199/files/denoised_tomos.zip::tension_04.mrc
+    params: {}
+labels:
+  - snippet: mrc-zip-cmm-traces-krokicki-129
+    urls:
+      - https://zenodo.org/records/12702199/files/denoised_tomos.zip::tension_04.mrc
+      - https://zenodo.org/records/12702199/files/cmm_files.zip::*/tension_04_fil*_smoothed.cmm
+    params:
+      marker_units_per_voxel: 1
+      y_origin: first_row
+      z_origin: first_section
+      lines: true
+    pairs_with: 0
+    label_key: manual_gt-actin_filament-points
+    segmentation_type: instance
+reasons:
+  - "raw with mrc-zip-cmm-traces-krokicki-129 instead of the draft's mrc-http-3: tension_04.mrc (record technical.sample.urls[0]) is a deflated member of denoised_tomos.zip, which mrc-http-3 cannot read by range (NeedsFetch). This snippet stages the member whole (18.5 MB from Zenodo, 1,332,052,024 B inflated) and reads it as mrc-http-3 would: mode 2 float32, zyx 375x926x959, the record's shape. No params. The header's cell is 0, so no voxel size is reported (the record gives 0.96 nm)"
+  - "label with the same snippet: the tomogram again (read for its header: the grid) and the marker files of its filaments, by the glob */tension_04_fil*_smoothed.cmm, which matches the one file tension_04/tension_04_fil1_smoothed.cmm (1,065 markers; record technical.sample.urls[2]). The glob goes by file name, not by folder, because the snippet pairs a marker file with its tomogram by name (folder tension_16/ of the zip holds tension_17_fil1*.cmm). Filament N of the file name holds id N, so the label is 0 and 1 here"
+  - "the smoothed version (tension_04_fil1_smoothed.cmm, the file the issue names for the test): the authors' trace of the filament resampled along a spline, a marker every 0.94 voxel. The picked version (tension_04_fil1.cmm, 74 markers 7 to 26 voxels apart) is the manual clicks it was made from. Both lie on the filament, whose profile is about 10 voxels wide: the raw on the smoothed line is +17.0 standard deviations above the volume's mean, on the straight lines through the picks +19.6. Bound by the glob's _smoothed, so params.traces is not needed; a binding that wants the picks takes the glob */tension_04_fil*.cmm with traces: picked"
+  - "marker_units_per_voxel 1 (the markers are in voxels), measured on this tomogram (staged whole): the markers span x 171 to 841, y 227 to 909, z 134 to 237 against a volume of 959 x 926 x 375 voxels, and the raw on the 1,065 marked voxels minus the raw on a ring 10 to 16 voxels around them is +15.2 standard deviations of the volume (the filament is bright in the denoised tomogram), against 0.00 read as Angstrom (9.6 per voxel), where the marks fall in a corner of the volume; 20 draws of 1,065 random voxels give -0.05 to +0.03. It is also what Chimera writes for this file: the MRC header has cell 0 and origin 0, so Chimera shows the map with a voxel size of 1"
+  - "y_origin first_row and z_origin first_section, by the same measurement: +15.2 as bound, +0.13 with y mirrored, +0.22 with z mirrored, -0.10 with both, +0.08 with x mirrored, +0.02 with x and y swapped. The picked markers give +19.2 against +0.39, +0.43, -0.01, +0.17, +0.11"
+  - "lines true: a trace is a line through its markers in file order (the files have no <link> elements; consecutive markers are 0.90 to 1.01 voxel apart). With the lines every voxel the trace passes through is marked, face to face; markers alone leave diagonal steps and gaps. No radius: the files give a centre line and no width, and the record's encoding is points-table"
+  - "only the record's sample tomogram is bound. The same binding reads each of the 18 tomograms that have traces, one raw and one label per tomogram: denoised_tomos.zip::<tomo>.mrc with cmm_files.zip::*/<tomo>_fil*_smoothed.cmm; a tomogram is staged whole at open, about 24 MB from Zenodo and 1.2 to 1.3 GB inflated (the snippet's README lists them; 9 of the 27 tomograms have no traces)"
+  - "label_key manual_gt-actin_filament-points and segmentation_type instance: the draft's key (annotations.source manual, filament centre-line traces of F-actin, encoding points-table); each filament file holds its own id, and the binding schema has no points type. The label is one voxel wide: it says which voxels a filament's centre line passes through, not the filament's body, and 0 means 'no traced centre line here' (the tomogram holds more filaments than the traced one)"
+  - "the label dtype warning is expected: the record gives the marker files' dtype as 'unknown'; the painted ids are uint16"
