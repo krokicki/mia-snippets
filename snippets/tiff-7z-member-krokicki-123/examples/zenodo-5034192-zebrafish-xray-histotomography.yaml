@@ -1,0 +1,66 @@
+record: zenodo-5034192-zebrafish-xray-histotomography
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  # raw 0: 5dpf_2, zyx (2048, 1000, 900) uint8
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://zenodo.org/api/records/5034192/files/5dpf_1-5_axial_8bit_reconstructions_fig6,8_tiffs_chenglab.7z/content"]
+    params: {members: 5dpf_2_axial_8bit_chenglab.tif}
+  # raw 1: 5dpf_3, zyx (2048, 700, 800) uint8
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://zenodo.org/api/records/5034192/files/5dpf_1-5_axial_8bit_reconstructions_fig6,8_tiffs_chenglab.7z/content"]
+    params: {members: 5dpf_3_axial_8bit_chenglab.tif}
+  # raw 2: 5dpf_4, zyx (2048, 900, 1000) uint8
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://zenodo.org/api/records/5034192/files/5dpf_1-5_axial_8bit_reconstructions_fig6,8_tiffs_chenglab.7z/content"]
+    params: {members: 5dpf_4_axial_8bit_chenglab.tif}
+  # raw 3: 5dpf_5, zyx (2048, 800, 800) uint8
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://zenodo.org/api/records/5034192/files/5dpf_1-5_axial_8bit_reconstructions_fig6,8_tiffs_chenglab.7z/content"]
+    params: {members: 5dpf_5_axial_8bit_chenglab.tif}
+labels:
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://zenodo.org/api/records/5034192/files/5dpf_1-5_axial_8bit_brain_region_segmentations_fig7,8,9_tiffs_chenglab.7z/content"]
+    params: {members: brain_region_segmentations/5dpf_2_Registered_Seg.tif}
+    pairs_with: 0
+    label_key: unknown-brain_region-semantic
+    segmentation_type: semantic
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://zenodo.org/api/records/5034192/files/5dpf_1-5_axial_8bit_brain_region_segmentations_fig7,8,9_tiffs_chenglab.7z/content"]
+    params: {members: brain_region_segmentations/5dpf_3_Registered_Seg.tif}
+    pairs_with: 1
+    label_key: unknown-brain_region-semantic
+    segmentation_type: semantic
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://zenodo.org/api/records/5034192/files/5dpf_1-5_axial_8bit_brain_region_segmentations_fig7,8,9_tiffs_chenglab.7z/content"]
+    params: {members: brain_region_segmentations/5dpf_4_Registered_Seg.tif}
+    pairs_with: 2
+    label_key: unknown-brain_region-semantic
+    segmentation_type: semantic
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://zenodo.org/api/records/5034192/files/5dpf_1-5_axial_8bit_brain_region_segmentations_fig7,8,9_tiffs_chenglab.7z/content"]
+    params: {members: brain_region_segmentations/5dpf_5_Registered_Seg.tif}
+    pairs_with: 3
+    label_key: unknown-brain_region-semantic
+    segmentation_type: semantic
+reasons:
+- 'Raw and label URLs are the two technical.sample.urls of the record: the 7z of the five cropped 5 dpf reconstructions
+  (4,968,961,345 bytes) and the 7z of their brain-region segmentations (9,518,251 bytes). A 7z is the archive''s plain
+  url, the TIFF in it named by params.members.'
+- 'members: the full member names, from the list the snippet''s error gives when members matches nothing. The raw
+  archive keeps its five TIFFs at its top level (5dpf_<n>_axial_8bit_chenglab.tif); the label archive keeps its five
+  under brain_region_segmentations/.'
+- 'Fish 2 to 5 are bound, not fish 1: 5dpf_1_axial_8bit_chenglab.tif is zyx (2048, 1000, 800) uint8 and
+  5dpf_1_Manual_Seg.tif is zyx (1330, 1000, 800) uint16, so the manual segmentation is not on its reconstruction''s grid
+  (718 planes fewer) and no file says where its 1330 planes lie in the 2048. The harness pairs arrays of one shape, so
+  that pair cannot be bound; binding the 5dpf_1 raw alone would give crops without labels.'
+- 'Pairing 5dpf_<n> raw with 5dpf_<n>_Registered_Seg for n = 2..5: the README gives the segmentations as "in the same
+  space as reconstructions/nuclear detections", and each pair has one shape: (2048, 1000, 900), (2048, 700, 800),
+  (2048, 900, 1000), (2048, 800, 800). On the middle plane of each the raw is brighter inside the labelled regions
+  than outside (means 83/47, 95/27, 102/51, 110/55).'
+- 'label_key: annotations.source is ''mixed'' -> unknown; class brain_region from the record''s nine brain-region
+  classes; encoding semantic-ids -> semantic. The Registered_Seg volumes are elastix registrations of the manual
+  segmentation of fish 1, not manual annotations. On the planes looked at their values are region ids between 1 and 103 (0 background); which
+  id is which region is not in the files or the README.'
+- 'No voxel size is bound: the TIFFs carry no ImageJ calibration (no unit, no resolution tags), so the snippet
+  reports none; the record gives 743 nm isotropic for the 5 dpf fish.'

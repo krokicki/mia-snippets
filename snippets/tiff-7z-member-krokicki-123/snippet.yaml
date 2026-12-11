@@ -1,0 +1,10 @@
+name: tiff-7z-member-krokicki-123
+spec_version: 1
+summary: One TIFF member of a 7z archive (solid or not; Copy, LZMA or LZMA2 folders), a grey stack with one page per plane as ImageJ writes volumes (zyx, zcyx, or yx for one page), chosen by member name or glob. The archive is fetched whole; the member is never unpacked whole. An LZMA2 folder is unpacked from the last block start (an empty dictionary, which 7-Zip writes every few hundred MiB) before the bytes a read needs, found by walking the chunk headers at open, and an uncompressed stack is read by the byte offsets of the rows asked for. Voxel size from ImageJ calibration when the file has it.
+formats: [tiff]
+containers: [http]
+params:
+  members: {type: str, required: false, doc: "the full name of the TIFF member in the 7z archive, or a glob over the member names (fnmatch syntax, case-sensitive, * also crosses /) that matches exactly one, e.g. '*5dpf_2_Registered_Seg.tif'. May be left out only when the archive has one member. No match, several matches, or no value in an archive of several members raise an error that lists the archive's members with their sizes: bind any value and choose from that list. The url is the archive's plain url, never <url>::<member>"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-5034192-zebrafish-xray-histotomography]
+supersedes: null
