@@ -1,0 +1,11 @@
+name: n5-zip-dataset-krokicki-208
+spec_version: 1
+summary: "One dataset (params.dataset) of an N5 container that is a directory inside a zip, read block member by block member: attributes.json gives dimensions, blockSize, dataType and compression (raw, gzip, bzip2, xz, zstd, blosc); the file's x,y,z order is presented as zyx (yx for two dimensions), big-endian blocks as native; a block cut at the array's edge is read at the size its header gives, and a block the zip has no member for reads as 0. A dataset that does not fit lists the container's datasets with their shapes and offset attributes."
+formats: [n5]
+containers: [zip]
+params:
+  dataset: {type: str, required: false, doc: "path of the dataset under the N5 root the url names, e.g. 'volumes/raw/s1' or 'volumes/labels/segmentation'; one array per dataset. Required unless the url's directory is itself a dataset. Missing or not a dataset, the error lists the root's datasets with data type, shape as presented (zyx) and their offset attributes as stored"}
+  background: {type: list, required: false, doc: "for a label: the stored values that mean no object (an unlabelled margin stored as -1, say), each returned as 0, e.g. [-1, 0]. Each is a whole number of the dataset's dataType, or the word 'max' for its largest value; a single value may be given without the brackets. Set it when `harness describe --binding` measures fraction_nonzero 1.0 on a label that should be sparse, or a negative id. A value the dataType cannot hold is refused with its range. A stored 0 (or a block the zip does not hold) met beside a nonzero background is refused at read unless 0 is in the list too. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-3675220-platynereis-em-training-data]
+supersedes: null
