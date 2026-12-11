@@ -72,7 +72,8 @@ class _Ole:
         head = self._at(0, min(HEADER, self._length))
         if head[:8] != MAGIC:
             raise ValueError("not an OLE compound file, the container of a Zeiss / Xradia .txm, .txrm or .xrm: the "
-                             f"file starts with {head[:8].hex(' ')}, not {MAGIC.hex(' ')}")
+                             f"file starts with {head[:8].hex(' ')} ({head[:40]!r}), not {MAGIC.hex(' ')}; it has "
+                             f"{self._length} bytes")
         if len(head) < HEADER:
             raise ValueError(f"the file ends inside the compound file header: it has {self._length} bytes")
         major, order, shift, mini_shift = struct.unpack_from("<4H", head, 26)

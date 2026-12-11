@@ -80,6 +80,10 @@ by `tiff-series-glob`), both `[995, 1011, 988]`.
   `NeedsFetch` and the file is fetched whole (2.0 GB), although the server answers a ranged GET with 206 and a
   `Content-Range` that states the size. The range path above was measured on the fetched file and is tested on
   synthetic files over the harness's range server; on this host it is not reached.
+- While testing, the host at times answered a `/content` URL with a 302 to its home page, and cut long bodies
+  short. A whole fetch has no size to check there, so the home page (463,627 B of HTML) was once staged as the
+  file; the snippet then fails at open with `not an OLE compound file ... the file starts with 3c 21 44 4f 43 54
+  59 50 (b'<!DOCTYPE html>...')`, which is the host's answer and not the dataset's file. A rerun reads the file.
 
 ## Limits
 
