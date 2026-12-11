@@ -1,0 +1,85 @@
+record: zenodo-4756361-cretan-pollen-cpd1
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 98692646326f8d43729f928faf0e5be49f66af35
+raw:
+- snippet: jpeg-rar5-csv-box-rows-krokicki-213
+  urls:
+  - https://zenodo.org/api/records/4756361/files/Raw%20Data.rar/content
+  params:
+    glob: Raw Data/Images/*/*.JPG
+labels:
+- snippet: jpeg-rar5-csv-box-rows-krokicki-213
+  urls:
+  - https://zenodo.org/api/records/4756361/files/Raw%20Data.rar/content
+  params:
+    glob: Raw Data/Images/*/*.JPG
+    tables: Raw Data/Annotations/*/labels.csv
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-pollen_grain-instance
+  segmentation_type: instance
+- snippet: jpeg-rar5-csv-box-rows-krokicki-213
+  urls:
+  - https://zenodo.org/api/records/4756361/files/Raw%20Data.rar/content
+  params:
+    glob: Raw Data/Images/*/*.JPG
+    tables: Raw Data/Annotations/*/labels.csv
+    boxes: semantic
+    classes: [1.Thymbra, 2.Erica, 3.Castanea, 4.Eucalyptus, 5.Myrtus, 6.Ceratonia, 7.Urginea, 8.Vitis, 9.Origanum,
+              10.Satureja, 11.Pinus, 12.Calicotome, 13.Salvia, 14.Sinapis, 15.Ferula, 16.Asphodelus, 17.Oxalis,
+              18.Pistacia, 19.Ebenus, 20.Olea]
+  pairs_with: 0
+  label_key: manual_gt-pollen_grain-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  jpeg-rar5-csv-box-rows-krokicki-213 for the raw and the labels, instead of the draft's
+  jpeg-zip-csv-box-rows-krokicki-29: Raw Data.rar is a RAR 5 archive (first bytes 526172211a070100, 154,597,988
+  bytes as in the record's layout), which that snippet and the other zip readers refuse. All 176 members (156
+  JPEGs, 20 tables) are packed with RAR's method 3 and none is solid, so the snippet unpacks one member per
+  plane by range; while testing, every member was unpacked and passed the CRC32 of its header
+- >-
+  url: the archive's plain url (the record's download_url), without ::<glob>, which is a zip member address the
+  harness would expand through a zip directory; the members are chosen by params instead
+- >-
+  glob Raw Data/Images/*/*.JPG (the draft's, the record's path_pattern): confirmed by listing the archive, it
+  matches the 156 JPEGs in the 20 taxon folders Raw Data/Images/<n>.<Taxon>/ (5 to 12 per folder) and nothing
+  else. One z plane each in member name order; raw is zcyx (156, 3, 2304, 3072) uint8 with R, G, B as c (record
+  channels 3), a stack of independent 2D microscope fields, not a volume (record dimensionality 2D)
+- >-
+  no canvas (the draft's canvas [2304, 3072] is not a param of this snippet): all 156 JPEGs were decoded while
+  testing and every one is 2304 x 3072 x 3 uint8 (height x width), which is what the tables' resolution_x 3072
+  and resolution_y 2304 say in all 4,424 rows and the record's shape [2304, 3072, 3]. The snippet takes the
+  planes' size from the first image and raises for an image or a row that says another
+- >-
+  tables Raw Data/Annotations/*/labels.csv on the labels: the 20 tables of the record's label path_pattern, one
+  per taxon folder, header Class,x,y,w,h,file,resolution_x,resolution_y, 4,424 rows in all (22 to 990 per
+  table). The labels take the raw's glob, which makes plane k of a label the boxes of plane k of the raw. A
+  row's image is the JPEG whose file name is its `file`: no file name occurs twice among the 156 images, every
+  row names one of them (in the Images folder named as its table's folder) and every image has rows (2 to 223)
+- >-
+  box coordinates: x, y are the column and row of the box's top left corner in the pixels of the decoded JPEG,
+  from 0, and w, h its width and height, so a box covers columns x to x + w - 1 and rows y to y + h - 1. Settled
+  on the pixels (boxes drawn this way on three images, 1.Thymbra, 11.Pinus and 20.Olea, frame the stained
+  grains; read as centres they would lie up and left of them) and on the numbers: y + h equals the image
+  height 2304 in 12 rows and y is 0 in one, x + w never passes 3072 and y + h never 2304, while y - h/2 would be
+  negative. No box reaches past the image
+- >-
+  label 0, boxes instance: each row's box is filled with its 1-based number among its image's rows in table
+  order (ids restart in every plane; at most 223). label_key manual_gt-pollen_grain-instance from the draft:
+  annotations.source manual -> manual_gt; the boxes mark single pollen grains -> pollen_grain; one box per grain
+  filled with its number -> instance. These are filled detection boxes, not grain outlines, and where two
+  boxes overlap the smaller one is on top
+- >-
+  label 1, boxes semantic, added to the draft (the issue: 'if wanted, as the id of the taxon in Class'): the
+  same boxes filled with the id of the row's Class. classes is the 20 values of the Class column, which are the
+  20 taxon folder names, in the order of the number each carries (id 1 = 1.Thymbra ... 20 = 20.Olea); every
+  table uses one value, its folder's, so all boxes of a plane have one id. label_key
+  manual_gt-pollen_grain-semantic and segmentation_type semantic follow from the fill; whether the catalog
+  wants this second label is a human's decision
+- >-
+  voxel size: none; the snippet reports None, the record's voxel_size_nm is null and its notes say no pixel
+  size was found (file names say X400)
+- >-
+  not bound: the record's other two archives (Cropped / Isolated Pollen Grains.rar, single-grain PNG crops of
+  differing size) carry no label array and are cut from these fields
