@@ -1,0 +1,143 @@
+record: zenodo-22238302-robpicker-cryoet-ribosomes
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 1786ea190cd2fa6b07d774142117f7c3f33c7519
+raw:
+# the six tomograms of D2, each zyx (234, 960, 682) float32, 1.586 nm
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/test/tomo5_denoised.mrc
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/train/tomo0_denoised.mrc
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/train/tomo1_denoised.mrc
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/train/tomo2_denoised.mrc
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/train/tomo3_denoised.mrc
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/valid/tomo4_denoised.mrc
+labels:
+# the 80S ribosomes (class_label 2) of each tomogram's object list, one voxel per particle
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/test/tomo5_denoised.mrc
+    class_label: 2
+    first_voxel: 0
+    y_origin: first_row
+    z_origin: first_section
+  pairs_with: 0
+  label_key: unknown-ribosome-points
+  segmentation_type: instance
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/train/tomo0_denoised.mrc
+    class_label: 2
+    first_voxel: 0
+    y_origin: first_row
+    z_origin: first_section
+  pairs_with: 1
+  label_key: unknown-ribosome-points
+  segmentation_type: instance
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/train/tomo1_denoised.mrc
+    class_label: 2
+    first_voxel: 0
+    y_origin: first_row
+    z_origin: first_section
+  pairs_with: 2
+  label_key: unknown-ribosome-points
+  segmentation_type: instance
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/train/tomo2_denoised.mrc
+    class_label: 2
+    first_voxel: 0
+    y_origin: first_row
+    z_origin: first_section
+  pairs_with: 3
+  label_key: unknown-ribosome-points
+  segmentation_type: instance
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/train/tomo3_denoised.mrc
+    class_label: 2
+    first_voxel: 0
+    y_origin: first_row
+    z_origin: first_section
+  pairs_with: 4
+  label_key: unknown-ribosome-points
+  segmentation_type: instance
+- snippet: mrc-objl-tarzst-member-krokicki-203
+  urls:
+  - https://zenodo.org/records/22238302/files/RobPicker_D2.tar.zst
+  params:
+    member: RobPicker_D2/valid/tomo4_denoised.mrc
+    class_label: 2
+    first_voxel: 0
+    y_origin: first_row
+    z_origin: first_section
+  pairs_with: 5
+  label_key: unknown-ribosome-points
+  segmentation_type: instance
+reasons:
+- 'mrc-objl-tarzst-member-krokicki-203 for raw and label: the record''s arrays are members of .tar.zst archives,
+  which no other snippet reads (the draft''s mrc-http-3 takes a plain MRC url and failed with BadZipFile, because
+  io reads ''::'' as a zip member). The archive''s plain url is bound and the member is named by params.member'
+- 'only RobPicker_D2.tar.zst is bound (1,218,660,000 B, all six tomograms): a tar.zst is read from its first byte,
+  and RobPicker_D1 (35.5 GB) and RobPicker_D5 (21.6 GB) pass the job''s byte cap before their second or third
+  tomogram. Their members can be bound with the same snippet where the cap allows; the snippet''s error lists
+  the names an archive holds'
+- 'members: the six MRC files the snippet''s error lists for the archive, test/tomo5, train/tomo0 to tomo3 and
+  valid/tomo4 (also the lines of RobPicker_D2/MANIFEST.tsv). Each is MRC mode 2, zyx (234, 960, 682) float32;
+  the header''s cell gives 1.586 nm in z and x and 1.583 nm in y, which the record (voxel_size_nm null for D2)
+  does not state'
+- 'class_label 2: the README.md inside the archive says class_label 2 is the 80S ribosome target of D2 and
+  class_label 1 a small number of retained source objects that are not the target. The snippet''s error lists
+  the values: tomo5 ''1'': 20 objects, ''2'': 843 objects; tomo0 4 and 407; tomo1 22 and 818; tomo2 26 and 1045;
+  tomo3 3 and 716; tomo4 19 and 707. Class 1 is not bound: the record does not say what its objects are'
+- 'y_origin first_row and z_origin first_section, measured on test/tomo5 (read whole): the raw averaged around the
+  843 class-2 voxels shows a dark ball (mean within 6 voxels minus mean at 14-20 voxels = -0.51 standard
+  deviations of the volume) read this way, and nothing with y mirrored (-0.01), z mirrored (-0.08), both (0.00)
+  or x mirrored (-0.01); 5 draws of 843 random voxels give -0.01 to 0.00'
+- 'first_voxel 0, not measured: the object list is DeepFinder''s format, whose coordinates index the array as
+  Python does, and the archive''s README calls x, y, z "object-center coordinates in voxels in the paired MRC
+  volume" as MRC readers expose it. The centre of the averaged density sits at (z, y, x) = (+0.8, -0.6, -2.0)
+  voxels from the marked voxel, which is not the (-1, -1, -1) a list counted from 1 would show, but it is the
+  centre of an asymmetric particle and does not settle a single voxel'
+- 'no radius: the list states a centre and no size, and the record''s encoding is points-table; each ribosome
+  marks one voxel with its 1-based number in the list'
+- 'label_key unknown-ribosome-points: annotations.source mixed -> unknown, class ribosome (80S), encoding
+  points-table -> points. segmentation_type instance: each particle holds its own id (ids restart in every
+  list); the binding schema has no points type'
+- 'the label dtype warning is expected: the record gives the label''s dtype as unknown; the painted ids are
+  uint16'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'
