@@ -1,0 +1,10 @@
+name: npy-planes-zip-glob-krokicki-179
+spec_version: 1
+summary: 2-D NumPy .npy arrays (bool, integer or float; C or Fortran order; read without pickle) stacked as zyx, one file per z plane in sorted name order, from zip members or an HTTP directory chosen by glob (or single members and plain urls). Opening reads the first file's header only, so a folder of thousands of files is not fetched to open it; every file must have the first file's shape and dtype, a file that differs raises at read of its plane, and `skip` leaves files out of the array. Values as stored.
+formats: [other]
+containers: [zip, http]
+params:
+  skip: {type: list, required: false, doc: "file name patterns (fnmatch; `*` also crosses `/`) of files left out of what the urls name, e.g. ['*/opd_007.npy']: files of another shape or dtype than the first, or files that are not 2-D .npy arrays. A pattern is matched against a zip member's whole name, folders included, or a plain file's url, and one that matches no file raises with the first and last names the urls give. The planes are the files left, in the urls' order. An array that pairs with this one plane for plane needs the same planes left out. Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-15723128-sw480-sw620-holography-event-camera]
+supersedes: null

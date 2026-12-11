@@ -1,0 +1,43 @@
+record: zenodo-15723128-sw480-sw620-holography-event-camera
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: e03ef6034b7f2ed12adcf8a090f536886cfabc43
+raw:
+  # raw 0, 1: optical path difference maps, one .npy per cell crop, per cell line
+  - snippet: npy-planes-zip-glob-krokicki-179
+    urls: ["https://zenodo.org/api/records/15723128/files/training_dataset_SW480.zip/content::SW480_OPD/*.npy"]
+    params: {}
+  - snippet: npy-planes-zip-glob-krokicki-179
+    urls: ["https://zenodo.org/api/records/15723128/files/training_dataset_SW620.zip/content::SW620_OPD/*.npy"]
+    params: {}
+  # raw 2, 3: amplitude images, one .npy per cell crop, per cell line
+  - snippet: npy-planes-zip-glob-krokicki-179
+    urls: ["https://zenodo.org/api/records/15723128/files/training_dataset_SW480.zip/content::SW480_amplitude/*.npy"]
+    params: {}
+  - snippet: npy-planes-zip-glob-krokicki-179
+    urls: ["https://zenodo.org/api/records/15723128/files/training_dataset_SW620.zip/content::SW620_amplitude/*.npy"]
+    params: {}
+  # raw 4, 5: hologram crops (grey PNG), per cell line
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/api/records/15723128/files/training_dataset_SW480.zip/content::SW480_hologram/*.png"]
+    params: {}
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/api/records/15723128/files/training_dataset_SW620.zip/content::SW620_hologram/*.png"]
+    params: {}
+  # raw 6, 7: event-camera frames (grey stored as RGB), per cell line
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/api/records/15723128/files/training_dataset_SW480.zip/content::SW480_event/*.png"]
+    params: {}
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/api/records/15723128/files/training_dataset_SW620.zip/content::SW620_event/*.png"]
+    params: {}
+labels: []
+reasons:
+  - "No labels (from the draft): the record's only annotation is the class (cell line SW480 or SW620) given by the zip and folder name; there is no per-pixel label file, and hologram_predictions.csv holds model predictions, so nothing is bound under labels."
+  - "Zip URLs are the record's evidence_urls (https://zenodo.org/api/records/15723128/files/training_dataset_SW*.zip/content), with member globs from technical.layout / arrays.path_pattern; the *.png glob leaves out SW480_hologram/hologram_predictions.csv."
+  - "OPD and amplitude .npy (raw 0 to 3): npy-planes-zip-glob-krokicki-179 with a member glob over each folder, instead of the draft's image-npy-zip-member on the two sample files. It stacks the files of a glob as zyx, one file per plane in name order, so the full sets are bound (1308 and 1406 OPD, 1306 and 1406 amplitude files, the record's counts) and opening an array fetches one file. smoke gave 1308x224x224, 1406x224x224, 1306x224x224 and 1406x224x224, float64 as the record says."
+  - "No params on the .npy arrays: the zips' directories give every one of the 5,426 .npy members the same uncompressed size (401,536 bytes: a 128-byte header and 224x224 float64), so no file differs from the first and none is skipped. 24 planes spread through each array were read and equal np.load of their members."
+  - "Hologram PNGs (record: grey, 224x224 uint8) and event PNGs (record: 256x256 RGB with identical samples), raw 4 to 7, are read with png-zip-grey-glob-krokicki-92 without params, one file per z plane, as in the draft; smoke gave zyx 1305x224x224 and 1406x224x224 (holograms) and 794x256x256 and 790x256x256 (events), the record's file counts."
+  - "One array per cell line and modality, because the cell line is the class, and because the folders of a zip do not hold the same cells (SW480: 1308 OPD, 1306 amplitude, 1305 hologram files) and the event frames are not paired with holograms by name: plane k of one array is not the cell of plane k of another, and nothing is paired."
+  - "Order: the .npy arrays come before the draft's PNG arrays, so that smoke's patch (plane 0 of raw 0) is read through the snippet this binding is the example of."
+  - "Voxel size: none from the files (.npy and these PNGs carry no calibration); the record has none either."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."
