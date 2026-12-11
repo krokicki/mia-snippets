@@ -1,0 +1,78 @@
+record: zenodo-7116187-artiax-demo-tomograms
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: mrc-em-zip-member-krokicki-127
+  urls:
+  - https://zenodo.org/api/records/7116187/files/mycoplasma_genitalium.zip/content::mycoplasma_genitalium/tomogram/mycoplasma_genitalium_SART.mrc
+  params: {}
+- snippet: mrc-em-zip-member-krokicki-127
+  urls:
+  - https://zenodo.org/api/records/7116187/files/empiar_10304.zip/content::empiar_10304/tomogram/empiar_10304_tomo_10_SART.em
+  params: {}
+labels:
+- snippet: mrc-em-zip-member-krokicki-127
+  urls:
+  - https://zenodo.org/api/records/7116187/files/mycoplasma_genitalium.zip/content::mycoplasma_genitalium/demo/motivelist_ribosomes.em
+  - https://zenodo.org/api/records/7116187/files/mycoplasma_genitalium.zip/content::mycoplasma_genitalium/tomogram/mycoplasma_genitalium_SART.mrc
+  params: {radius: 7}
+  pairs_with: 0
+  label_key: unknown-ribosome-points
+  segmentation_type: instance
+- snippet: mrc-em-zip-member-krokicki-127
+  urls:
+  - https://zenodo.org/api/records/7116187/files/empiar_10304.zip/content::empiar_10304/particle_list/empiar_10304_tomo_10_particles.em
+  - https://zenodo.org/api/records/7116187/files/empiar_10304.zip/content::empiar_10304/tomogram/empiar_10304_tomo_10_SART.em
+  params: {radius: 12}
+  pairs_with: 1
+  label_key: unknown-70s_ribosome-points
+  segmentation_type: instance
+reasons:
+- 'raw 0: the M. genitalium SART tomogram, the draft''s url, with mrc-em-zip-member-krokicki-127 instead of the
+  draft''s mrc-http-3: the member is deflated in the zip (623,617,024 bytes, 572,650,331 stored), so io.open
+  raises NeedsFetch; this snippet stages it with io.fetch and reads rows from the staged file (access file). It
+  opens as zyx 250x696x896 float32, the record''s shape and dtype. Its MRC header sets nothing but nx, ny, nz
+  and mode 2 (no MAP stamp, no MACHST, mapc/mapr/maps 0 0 0, cell 0), which the snippet reads in the default
+  order, x fastest; voxel_size_nm is None, as the record notes (cell dimensions 0).'
+- 'raw 1: the EMPIAR-10304 tomogram 10, the record''s second raw array, added to the draft: an EM (TOM toolbox)
+  file, also a deflated member (1,392,640,512 bytes, 1,146,962,657 stored). Header bytes 6, 0, 0, 5 (PC byte
+  order, float32) and sizes 1024, 1700, 200: zyx 200x1700x1024 float32, the record''s shape. The snippet reports
+  no voxel size for an EM file (this one''s pixel size field is 0; empiar_10304/NOTE says 8.4 A).'
+- 'label 0: mycoplasma_genitalium/demo/motivelist_ribosomes.em (225 particles) on raw 0. The record gives the
+  pairing as undocumented. The zip''s demo script (demo/myco_script_demo.cxc) sets the lists'' originScaleFactor
+  to 13.0, the pixel size it gives the two terminalOrganelle maps, which have the tomogram''s shape; and it was
+  measured: the mean of the tomogram around the 225 positions is a dark particle (centre minus surround -0.69 of
+  a plane''s standard deviation, -0.77 with the positions counted from 1) that is gone with x, y or z mirrored
+  or x and y swapped (-0.06 to +0.02) and at positions moved 40 voxels (+0.01).'
+- 'label 1: empiar_10304/particle_list/empiar_10304_tomo_10_particles.em (913 particles) on raw 1.
+  empiar_10304/NOTE says tomogram and particle list have the same pixel size, 8.4 A, and all positions lie in
+  the volume (x 33-964, y 240-1552, z 78-169). Measured the same way: -0.63 at the positions, 0.00 to -0.10
+  mirrored or swapped, 0.00 moved 40 voxels.'
+- 'positions as the snippet reads them, no param: columns 8-10 are x, y, z counted from 1 (voxel = position - 1)
+  and the shifts of columns 11-13 are not added. Both were measured: the darkest voxel of the mean around the
+  RNAP, GroEL-ES and EMPIAR positions is at offset (-1, -1, -1) from the position read as an index from 0; adding
+  the ribosome list''s shifts (up to 12 voxels) takes its particle from -0.69 to -0.13.'
+- 'radius 7 on label 0 and 12 on label 1: a motive list gives a centre and no size, so the mark is a ball of
+  about the ribosome''s own radius, 9 to 10 nm of its 20-25 nm across: 7 voxels of 1.3 nm (13 A, the demo
+  script''s pixel size) and 12 voxels of 0.84 nm (NOTE). The measured particles agree: the mean density around
+  the positions falls to half its central darkness at 6-7 voxels in M. genitalium and at about 11 voxels in
+  EMPIAR-10304, and is flat from 9 and 15 voxels on. With radius 0 a particle is one voxel, on one plane.'
+- 'segmentation_type instance, label_key ...-points: each particle is one object with its own id, its row number
+  in the list (1-225, 1-913); the record''s encoding is points-table and the binding schema has no points type.
+  The balls are marks, not outlines of the particles. The lists are not exhaustive: the EMPIAR tomogram shows
+  more ribosomes on a plane than are picked, so background 0 means not picked, not no ribosome.
+  Provenance unknown: the record names no annotation source. Classes ribosome and 70S ribosome from the record.'
+- 'the label dtype warnings are expected: the record gives a motive list''s dtype as the table''s float32; the
+  painted ids are uint16.'
+- 'not bound, mycoplasma_genitalium/demo/segmentation_membrane_mcm.em: the snippet reads it (EM, zyx 125x348x448
+  float32, 0 to 1.05), but it is on a grid of half the tomogram''s size on every axis (the demo script gives it
+  pixel size 26.0 against 13.0) and holds continuous values (the script draws it at level 0.276), not a mask. A
+  reader does not resample or threshold, so it cannot pair with raw 0.'
+- 'not bound, motivelist_nap.em (517), motivelist_RNAP.em (614), motvelist_GroELES.em (364): the snippet reads
+  them on raw 0 and their positions lie on dark density there too (-0.65, -0.64, -0.71), but nothing in the zip
+  or the record gives these particles a size for a mark, and the mean density around the RNAP and GroEL-ES
+  positions is a spot of about 2 voxels radius centred on the darkest voxel, with orientation angles of up to 35,000
+  degrees: lists made for the rendering demo rather than checked picks, as far as the files show. A human who
+  wants them binds them as label 0 is bound, with a radius of their choice.'
+- 'not bound: terminalOrganelle1/2.mrc (masked sub-regions for the demo scene, not listed as arrays by the
+  record), the EMDB maps and the template (not tomograms).'

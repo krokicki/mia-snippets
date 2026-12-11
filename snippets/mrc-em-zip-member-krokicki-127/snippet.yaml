@@ -1,0 +1,10 @@
+name: mrc-em-zip-member-krokicki-127
+spec_version: 1
+summary: "One MRC or EM (TOM toolbox) volume, zyx, from a zip member or a plain URL; the file's own header says which format it is and both headers are parsed by the snippet. A stored member or a plain file is read by range, rows of a plane per read; a deflated zip member is staged whole with io.fetch and the same rows are read from the staged file. With two urls, an EM motive list (20 x N float32 particle table of TOM, AV3, PyTom, ArtiaX) and the volume its positions are in, it is a label instead: zyx instance ids on the volume's grid (uint16), 0 background and each particle's 1-based row number at the voxel of its position (columns 8-10 = x, y, z, counted from 1: position p is voxel p - 1), or in a ball of `radius` voxels around it."
+formats: [mrc, other]
+containers: [zip, http, s3]
+params:
+  radius: {type: int, required: false, doc: "motive list label only (two urls). Voxels, >= 0; default 0: a particle marks exactly the voxel of its position. With radius r every voxel within r voxels of that voxel is marked too (a ball 2r + 1 voxels across, cut at the volume's faces), a voxel in reach of several particles taking the nearest (the lower id of two equally near). A motive list states a position and an orientation but no size, so the ball is the binding's choice of mark: the particle's known radius divided by the volume's voxel size. Refused on a volume (one url). Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-7116187-artiax-demo-tomograms]
+supersedes: null
