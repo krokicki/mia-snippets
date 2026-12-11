@@ -1,0 +1,26 @@
+record: hf-htw-ki-werkstatt-diffumt-irm-microtubule-masks
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  # the real IRM patches: column image, 200 rows, zcyx (200, 3, 256, 256) uint8
+  - snippet: parquet-png-column-krokicki-132
+    urls: ["https://huggingface.co/datasets/HTW-KI-Werkstatt/DiffuMT/resolve/main/data/test-00000-of-00001.parquet"]
+    params: {column: image}
+labels:
+  # the masks of the same rows: column mask, zyx (200, 256, 256) uint8, values 0/1
+  - snippet: parquet-png-column-krokicki-132
+    urls: ["https://huggingface.co/datasets/HTW-KI-Werkstatt/DiffuMT/resolve/main/data/test-00000-of-00001.parquet"]
+    params: {column: mask}
+    pairs_with: 0
+    label_key: manual_gt-microtubule-semantic
+    segmentation_type: binary
+reasons:
+  - "parquet-png-column-krokicki-132 for raw and label: the record's one data file is a Parquet table of 200 rows whose columns image, mask and synthetic hold one PNG file per row (Hugging Face Image columns, structs of bytes and path). The snippet reads one such column with its rows stacked along z; png-image, the draft's snippet, reads one PNG per url and refuses the file (header PAR1)"
+  - "column image on the raw: the real IRM patch of each row (record arrays role raw, alignment_notes: column \"image\"). The array is zcyx (200, 3, 256, 256) uint8: z is the row of the table, c the PNG's samples R, G, B. The patches are 2D and independent; z is not a depth"
+  - "column mask on the label: the binary mask of the same row (record arrays role label: column \"mask\", same row as the real image). zyx (200, 256, 256) uint8, values 0 and 1 in all 200 rows, class 1 = microtubule; 11 masks are empty and the foreground is 1.7% of the pixels"
+  - "raw and label pair by row: both arrays are columns of the same table, and z is the row in both. Checked on the data: in the 189 rows whose mask has at least 50 pixels the contrast between the pixels under the mask and the rest of the patch (absolute difference of the means, samples averaged) is 45.6 grey levels with the row's own mask and 2.5 with the mask of another row (row + 37), and the own mask gives the larger contrast in all 189; the microtubules are the dark structures (G is 155 on the masks, 204 off them)"
+  - "the raw keeps its three samples as c (no samples: grey): G equals B in every pixel, and R is above G in 0.87% of the pixels (114,511 of 13,107,200; by 38 levels at the median, up to 255), in every one of the 200 rows. It is a red tint drawn over the grey image and stored in the PNGs; 38% of the tinted pixels lie on the mask and 19% of the mask pixels are tinted, so the R sample (c 0) is brighter on part of the microtubules than G and B are. The record notes that the samples are not identical. A reviewer may prefer crops of c 1 or 2 only; the snippet returns what is stored"
+  - "column synthetic is left out, as the match agent's report says: it is the output of the diffusion model for the same mask, not microscope data. The snippet reads it (column: synthetic, zcyx (200, 3, 256, 256) uint8) if it is wanted"
+  - "label_key manual_gt-microtubule-semantic, segmentation_type binary (from the draft): annotations.source manual, class microtubule (record arrays classes id 1), encoding binary"
+  - "voxel size: the Parquet table and the PNGs state none, so the arrays report None; the record has voxel_size_nm null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

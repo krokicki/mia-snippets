@@ -1,0 +1,11 @@
+name: parquet-png-column-krokicki-132
+spec_version: 1
+summary: One column of PNG images of an Apache Parquet table (a Hugging Face Image column, or any column of binary values holding PNG files), the rows stacked along z, zyx for grey PNGs and zcyx for colour, so that an image column and a mask column of one table pair row by row. `column` names the column; without it, or with a name the table lacks, the error lists the table's columns. The Parquet file is parsed in the snippet (no Parquet library) and read by range, one data page for a row.
+formats: [png, other]
+containers: [http]
+params:
+  column: {type: str, required: false, doc: "the column that holds the images, e.g. 'image' or 'mask': a struct column with a binary field `bytes` (a Hugging Face Image column) by the struct's name, any other binary column by its name, nested fields joined by dots ('image.bytes' names the same column as 'image'). Must be set: without it, or with a name the table does not have, open_array raises and lists the table's binary columns, which are the ones to choose from, and its other columns with their types; reason required in binding"}
+  samples: {type: str, required: false, doc: "'grey': every row's samples are identical copies (a mask or grey image saved as RGB), so sample 0 is returned and the array has no c axis (zyx); a row whose samples differ raises at read. Without it colour PNGs are read with their samples as c (zcyx) and grey PNGs as zyx; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [hf-htw-ki-werkstatt-diffumt-irm-microtubule-masks]
+supersedes: null
