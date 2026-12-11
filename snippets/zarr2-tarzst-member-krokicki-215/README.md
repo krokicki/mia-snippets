@@ -64,8 +64,8 @@ bytes are held whole in memory or written anywhere by the snippet.
   the first read of a chunk up to that chunk, once per job; arrays near the archive's end cost the archive.
 - The replay grows with the frame's compressed blocks before a piece, so the first walk is quadratic in them.
   That is small where the archive holds data that is compressed already, as a Zarr store with a compressor is
-  (the sample: 184 compressed blocks of 1148, 13 % of the bytes). A frame with more than 16384 compressed
-  blocks (what they inflate to is bounded by 2 GiB) fails with an error that says so: such an archive needs a
+  (the sample: 184 compressed blocks of 1148, 13 % of the bytes; the Xenium archive: 11 %). A frame whose
+  compressed blocks inflate to more than 2 GiB fails with an error that says so: such an archive needs a
   streaming zstd decoder, which is not on the harness allowlist.
 - Windows over 128 MiB (`--long` above 27) and frames that need a dictionary fail at the frame header. A frame's
   content checksum is not verified (the frames built for the decoder carry none).

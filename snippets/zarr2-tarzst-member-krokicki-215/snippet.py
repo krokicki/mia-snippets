@@ -215,12 +215,12 @@ class _Zstd:
             else:
                 plain += n
             last, ended, p, count = p, bool(head & 1), p + 3 + stored, count + 1
-        if (len(frame.cblocks) + len(fresh)) * BLOCK_MAX > REPLAY_MAX and not ended:
-            raise ValueError(f"{self._where}: the zstd frame has more than {REPLAY_MAX // BLOCK_MAX} compressed "
-                             f"blocks before byte {at + p}. This snippet replays a frame's earlier compressed "
-                             "blocks for each piece it inflates, which is bounded only where most of the archive "
-                             "is stored (raw blocks: data that is compressed already); this archive needs a "
-                             "streaming zstd decoder, which the harness environment does not have")
+        if frame.regen > REPLAY_MAX:
+            raise ValueError(f"{self._where}: the zstd frame's compressed blocks before byte {at} inflate to "
+                             f"{frame.regen} bytes, more than {REPLAY_MAX}. This snippet replays a frame's earlier "
+                             "compressed blocks for each piece it inflates, which stays small only where most of "
+                             "the archive is stored (raw blocks: data that is compressed already); this archive "
+                             "needs a streaming zstd decoder, which the harness environment does not have")
         body = bytearray(data[:p])
         body[last] |= 1                         # the piece's last block ends the frame built for it
         out = self._inflate(frame, frame.cblocks, frame.tail, bytes(body), at)
