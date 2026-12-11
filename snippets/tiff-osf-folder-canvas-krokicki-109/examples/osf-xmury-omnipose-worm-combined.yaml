@@ -1,0 +1,26 @@
+record: osf-xmury-omnipose-worm-combined
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  # the 120 images of test/ and train/, zyx (120, 350, 350) uint16: z 0..59 are test/, 60..119 train/
+  - snippet: tiff-osf-folder-canvas-krokicki-109
+    urls: ["https://api.osf.io/v2/nodes/xmury/files/osfstorage/62f581dd5775130708f251d6/"]
+    params: {glob: "*[0-9].tif", pair: [".tif", "_masks.tif"], canvas: [350, 350], count: 120}
+labels:
+  # their 120 instance masks, zyx (120, 350, 350) uint16, the same stems in the same order
+  - snippet: tiff-osf-folder-canvas-krokicki-109
+    urls: ["https://api.osf.io/v2/nodes/xmury/files/osfstorage/62f581dd5775130708f251d6/"]
+    params: {glob: "*_masks.tif", pair: ["_masks.tif", ".tif"], canvas: [350, 350], count: 120}
+    pairs_with: 0
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-osf-folder-canvas-krokicki-109 for raw and labels: the record's download_url is the OSF API's JSON listing of the folder datasets/worm, which no glob url can stand for (harness list finds no entry in it), and the record holds the urls of one pair only. The snippet reads the listing and those of test/ and train/ and takes the files from there, so the binding holds all 120 image/mask pairs where the draft held one (test/celegans_bbc010_73)"
+  - "glob '*[0-9].tif' on the raw and '*_masks.tif' on the labels: an image's name ends in a digit (<src>_<k>.tif), so the first leaves out <src>_<k>_masks.tif and train/<src>_<k>_flows.tif (the precomputed flow targets, which the record does not list as an array), and neither matches .DS_Store. `*` crosses `/`, so each takes test/ and train/ together: the 60 pairs of each"
+  - "pair ['.tif', '_masks.tif'] on the raw and ['_masks.tif', '.tif'] on the labels: an image is kept only with its mask beside it and a mask only with its image, and both arrays are ordered by the stem (test/c_elegans_wormpose_1, test/c_elegans_wormpose_11, ...), so plane z of the labels is the mask of plane z of the raw. The order of the full names would differ (..._1.tif sorts before ..._11.tif, ..._1_masks.tif after ..._11_masks.tif). All 120 images have a mask; each plane is read only when its image and mask have one height and width, and all 120 pairs do (compared while the snippet was written)"
+  - "canvas [350, 350] on both: the files differ in size, 306 to 350 pixels high and 150 to 350 wide in 54 sizes (the record: shape_varies), and an array has one shape. Bound without canvas, the snippet read all 120 headers of each array and gave [350, 350] as the smallest canvas that holds them all (tallest test/c_elegans_wormpose_11.tif 350x347, widest test/c_elegans_wormpose_1.tif 331x350; the masks the same). Each file sits unchanged in the centre of its plane with 0 around it, the mask at the same place as its image"
+  - "count 120 on both: the 60 test and 60 train pairs of the record; a changed folder then fails at open instead of shifting z"
+  - "one array of 120 planes, not one per folder: test/ and train/ are the authors' split of the same kind of image, and a plane's file is found by its stem (z 0..59 test/, 60..119 train/)"
+  - "label_key manual_gt-worm-instance, segmentation_type instance (from the draft): annotations.source manual, the masks mark whole C. elegans worms with one id each (encoding instance-ids); the mask of test/celegans_bbc010_73 holds the ids 1..6, 0 is background, and the 0 around a file on the canvas is background too"
+  - "voxel size: the arrays report None. The TIFFs carry only the 72 dpi default of the program that wrote them, and the record found no pixel size"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
