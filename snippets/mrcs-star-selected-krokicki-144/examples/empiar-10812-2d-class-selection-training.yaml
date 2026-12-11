@@ -1,0 +1,138 @@
+record: empiar-10812-2d-class-selection-training
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+# One raw and one label per job folder: the stacks differ in box size and class count, so each is its own array.
+# 12 of the 233 jobs, chosen to cover what the files hold (reasons). The labels share one parameter set, written
+# out on label 0 (&sel) and repeated as the YAML alias *sel.
+raw:
+  # 100 x 64 x 64, 4.24 A: the record's sample job; _rlnSelected 0 (84), 1 (10), 2 (1), 5 (5)
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Eeheevaoj2qu/run_classes.mrcs"]
+    params: {}
+  # 70 x 46 x 46, 7.08 A: the smallest box
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Ua9aamaineib/run_classes.mrcs"]
+    params: {}
+  # 100 x 48 x 48, 4.16 A: all six values the dataset holds (0, 1, 2, 3, 5, 6)
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/feeCad3atu3f/run_classes.mrcs"]
+    params: {}
+  # 100 x 50 x 50, 5.564 A: every class 0 (job score 0)
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/chaiDeigi6Yo/run_classes.mrcs"]
+    params: {}
+  # 20 x 100 x 100, 2.08 A: the fewest classes
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/rie6Keh3aeph/run_classes.mrcs"]
+    params: {}
+  # 400 x 104 x 104, 2.68 A: the most classes
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/WahChoht2quo/run_classes.mrcs"]
+    params: {}
+  # 100 x 210 x 210, 1.66 A
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Abou5aoshahr/run_classes.mrcs"]
+    params: {}
+  # 200 x 210 x 210, 2.68 A
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Uciebah2aeha/run_classes.mrcs"]
+    params: {}
+  # 100 x 264 x 264, 1.38 A: no class 0; larger than a 256 crop
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/aGhophae7soh/run_classes.mrcs"]
+    params: {}
+  # 150 x 300 x 300: the one stack whose header has a cell of 0, so no pixel size
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/EegieQuee9pu/run_classes.mrcs"]
+    params: {}
+  # 75 x 416 x 416, 1.07 A: seven classes of category 6
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/LeM2googheoG/run_classes.mrcs"]
+    params: {}
+  # 100 x 500 x 500, 0.83 A: the largest box
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/ahP9ii7aedoi/run_classes.mrcs"]
+    params: {}
+labels:
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Eeheevaoj2qu/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Eeheevaoj2qu/backup_selection.star"]
+    params: &sel {unselected: 7}
+    pairs_with: 0
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Ua9aamaineib/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Ua9aamaineib/backup_selection.star"]
+    params: *sel
+    pairs_with: 1
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/feeCad3atu3f/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/feeCad3atu3f/backup_selection.star"]
+    params: *sel
+    pairs_with: 2
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/chaiDeigi6Yo/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/chaiDeigi6Yo/backup_selection.star"]
+    params: *sel
+    pairs_with: 3
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/rie6Keh3aeph/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/rie6Keh3aeph/backup_selection.star"]
+    params: *sel
+    pairs_with: 4
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/WahChoht2quo/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/WahChoht2quo/backup_selection.star"]
+    params: *sel
+    pairs_with: 5
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Abou5aoshahr/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Abou5aoshahr/backup_selection.star"]
+    params: *sel
+    pairs_with: 6
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Uciebah2aeha/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/Uciebah2aeha/backup_selection.star"]
+    params: *sel
+    pairs_with: 7
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/aGhophae7soh/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/aGhophae7soh/backup_selection.star"]
+    params: *sel
+    pairs_with: 8
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/EegieQuee9pu/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/EegieQuee9pu/backup_selection.star"]
+    params: *sel
+    pairs_with: 9
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/LeM2googheoG/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/LeM2googheoG/backup_selection.star"]
+    params: *sel
+    pairs_with: 10
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+  - snippet: mrcs-star-selected-krokicki-144
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/ahP9ii7aedoi/run_classes.mrcs", "https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/ahP9ii7aedoi/backup_selection.star"]
+    params: *sel
+    pairs_with: 11
+    label_key: manual_gt-class_average_category-semantic
+    segmentation_type: semantic
+reasons:
+  - "The issue carried no draft (it was too large) and no match report, so this binding is written from the record and from the files: the first 1024 bytes of every run_classes.mrcs, every backup_selection.star and every folder index of the 233 jobs were fetched and compared"
+  - "raw with mrcs-star-selected-krokicki-144, one url per job: run_classes.mrcs is an MRC image stack, mode 2 float32, read as zyx with z counting the class averages (the record: 'the first axis indexes the 2D class averages, not z'). Raw 0 is 100 x 64 x 64 float32, the record's shape and dtype, and read whole it equals the file fetched separately (min -8.188, max 7.675, the record's value range). mrc-http-3 reads the same pixels but reports no voxel size, since these headers have a z cell of 0; this snippet reports the pixel size on y and x from the header (0.424 nm for raw 0, the record's 4.24 A), which the record leaves unset because it differs per job"
+  - "one raw and one label per job folder, not one array for the dataset: the 233 stacks have 137 different shapes (20 to 400 images of 46 to 500 px), and every file has to be named, because a directory glob does not descend into the job folders"
+  - "12 of the 233 jobs are bound, not all: the binding is the one tested here and is kept small enough to read. They cover what the survey found: the record's sample job (Eeheevaoj2qu), the smallest and largest box (Ua9aamaineib 46 px, ahP9ii7aedoi 500 px), the fewest and most classes (rie6Keh3aeph 20, WahChoht2quo 400), all six values the dataset holds (feeCad3atu3f), a job with nothing but 0 (chaiDeigi6Yo) and one without 0 (aGhophae7soh), the two shapes the record probed besides the sample (Abou5aoshahr 100 x 210 x 210 at 1.66 A, Uciebah2aeha 200 x 210 x 210 at 2.68 A), the one stack whose header has a cell of 0 and so no pixel size (EegieQuee9pu), and stacks above the 256 px crop (aGhophae7soh, EegieQuee9pu, LeM2googheoG, ahP9ii7aedoi). The other 221 jobs hold the same eight files in the same form (all 233 headers and tables were read: mode 2, one _rlnSelected column, as many rows as images) and bind the same way, <job>/run_classes.mrcs and <job>/backup_selection.star under https://ftp.ebi.ac.uk/empiar/world_availability/10812/data/"
+  - "labels with the same snippet, two urls each: the job's stack (for the grid; only its header is read) and its backup_selection.star. Row i of the table's one loop is image i, and every pixel of image i holds its _rlnSelected: the annotation is one category per class average, so the label is uniform over an image. The rows equal the images in number in all 233 jobs. The table names no image; that its rows are in image order was checked on Eeheevaoj2qu, feeCad3atu3f and Ua9aamaineib against run_model.star, which lists the classes as images 000001@ onwards: paired by row, the coloured classes hold a mean particle share of 0.020, 0.031 and 0.025 against 0.008, 0.005 and 0.002 for the uncoloured, higher than in any of 1000 random orders of each table"
+  - "unselected 7: _rlnSelected 0 is a category here, not missing annotation. The EMPIAR entry says 'Yellow classes (6) or non-coloured classes (0) are the worst (score=0)', the record lists id 0 as 'worst (not coloured)', and 0 is 19,264 of the dataset's 26,539 images. The harness reads a label of 0 as no annotation, so left at 0 those images would be skipped by the crops aimed at an annotation and dropped by a labelled filter, and the set would lose its negatives. 7 is outside what relion_display writes (1..6) and outside the values of all 233 tables (0, 1, 2, 3, 5, 6). So the ids are: 1 best (red), 5 second-best (magenta), 2 third-best (green), 3 fourth-best (blue), 4 fourth-best (cyan; in no table), 6 worst (yellow), 7 worst (not coloured; _rlnSelected 0). 6 and 7 are kept apart as the tables keep them"
+  - "label_key manual_gt-class_average_category-semantic and segmentation_type semantic: the categories were assigned by hand (EMPIAR: 'the manually assigned class labels in backup_selection.star'), and the record's encoding is semantic-ids"
+  - "the label dtype warnings are expected: the record gives the STAR's dtype as 'unknown'; the ids are returned as uint8"
+  - "not bound: job_score.txt (one manually assigned score per job, 0 to 1) and features_normalized.star are not arrays on the image grid, and no snippet reads them"
