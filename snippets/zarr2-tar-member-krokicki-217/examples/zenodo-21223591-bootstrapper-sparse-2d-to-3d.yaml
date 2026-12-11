@@ -1,0 +1,45 @@
+record: zenodo-21223591-bootstrapper-sparse-2d-to-3d
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 98692646326f8d43729f928faf0e5be49f66af35
+raw:
+- snippet: zarr2-tar-member-krokicki-217
+  urls:
+  - https://zenodo.org/records/21223591/files/data.tar
+  params:
+    array: data/epi/volume_1.zarr/raw
+labels:
+- snippet: zarr2-tar-member-krokicki-217
+  urls:
+  - https://zenodo.org/records/21223591/files/data.tar
+  params:
+    array: data/epi/volume_1.zarr/labels
+    grid: data/epi/volume_1.zarr/raw
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'zarr2-tar-member-krokicki-217: the record''s single file is a plain tar of Zarr v2 stores, one member per chunk;
+  no other snippet reads a Zarr array inside a tar (zarr2-http-krokicki-37 on <tar>::<path> fails with BadZipFile,
+  the harness reading :: as a zip member).'
+- 'urls: the tar''s own url on every array, and the array''s directory in params.array, instead of the draft''s
+  <tar>::<array path>: the harness reads :: as a zip member (harness fetch and the provenance of a crop split the
+  url there), so the snippet refuses it.'
+- 'array data/epi/volume_1.zarr/raw and .../labels: the pair of the draft, the first store of the tar (its members
+  end at 236 MB of 3,896 MB, so the header walk stops there). The snippet''s error for a missing array lists the
+  tar''s 58 arrays; raw is uint8 320x960x1000 (chunks 40x120x250, . keys), labels uint64 320x960x1000 (chunks
+  20x120x125, . keys), both blosc-lz4.'
+- 'grid = the raw on the label: both .zattrs say voxel_size [235, 75, 75] nm and offset [0, 0, 0], so the label
+  sits at voxel (0, 0, 0) of its raw and keeps its shape; set so that the offsets are checked by the snippet
+  instead of assumed.'
+- 'axes left at the default by rank (zyx), which is the record''s axes and the arrays'' axis_names [z, y, x].'
+- 'voxel size is the files'' own .zattrs voxel_size, z 235, y 75, x 75 nm (units nm), as the Zenodo description
+  states for epi.'
+- 'label_key unknown-cell-instance: annotations.source mixed -> unknown; epi is plant epithelium (cells) per the
+  record''s sample; encoding instance-ids per the record''s arrays.'
+- 'not bound: data/epi/volume_1.zarr/sparse_labels (uint64 1x960x946, offset [57810, 0, 1425] nm) is one annotated
+  section, the labels'' own ids on z plane 246 and columns 19-964 of the raw (with grid = the raw it reads so, 0
+  on the other 319 planes), so it adds no annotation to the dense labels; sparse_labels_mask marks its annotated
+  pixels. The other 16 stores of the tar (epi/volume_2, cremi_a/b/c, cremi_clefts, fib, fluo, harris15, liconn,
+  mitoem, prism) bind the same way; the record does not state their label classes per array.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'
