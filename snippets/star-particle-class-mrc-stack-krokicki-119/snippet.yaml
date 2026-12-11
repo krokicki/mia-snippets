@@ -1,0 +1,12 @@
+name: star-particle-class-mrc-stack-krokicki-119
+spec_version: 1
+summary: "A label only. The class of every particle image of one MRC particle stack (.mrcs), from a STAR particle table (RELION's text format, as RELION and the starfile package write it: data_, loop_, '_rln... #n' column lines, one whitespace-separated row per particle), as a zyx class label (uint8) of the stack's shape: every pixel of slice z holds the class of the row whose _rlnImageName is '<z + 1>@<this stack>' (RELION's NNNN@stack, images counted from 1), 0 where no row names the slice. The class is the 1-based position in `classes` of the row's value in the column `class_column`. Two urls, the table and the stack, in either order; of the stack only the 1024-byte header is read. The table may hold the particles of thousands of stacks (tested on 467 MB, 1.6 million rows): it is staged whole once and read line by line, never held in memory. _rlnCoordinateX/Y, positions on a micrograph, are not read."
+formats: [other, mrc]
+containers: [http, s3]
+params:
+  class_column: {type: str, required: false, doc: "required by the snippet, which names the choices: the column of the particle loop that holds each particle's class, as the table writes it (e.g. _source_species, _rlnClassNumber). Left out or not a column of the table, the error lists the loop's columns. Take the one the record's label describes; reason required in binding"}
+  classes: {type: list, required: false, doc: "required by the snippet, which names the choices: the values of `class_column` in class id order (id = position, from 1; at most 255), each as the table writes it (text; a number in quotes). It must hold every value the column has in the whole table, once, so the ids mean the same in every stack of a dataset; left out or not fitting, the error lists the column's values with their row counts. The table gives no order: take the record's (its classes list); reason required in binding"}
+  stack: {type: str, required: false, doc: "the stack's path as _rlnImageName writes it after the @ (e.g. particles/0001.mrcs). Default: the one path in the table whose file name is the MRC url's file name. Needed only when the error asks for it: the file was renamed, or two stacks in the table share the file name; the error lists the table's stacks"}
+requires: [numpy]
+tested_on: [empiar-13973-cahra-compositional-heterogeneity]
+supersedes: null
