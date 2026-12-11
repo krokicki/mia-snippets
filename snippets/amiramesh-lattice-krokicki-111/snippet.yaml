@@ -1,0 +1,10 @@
+name: amiramesh-lattice-krokicki-111
+spec_version: 1
+summary: "One uniform lattice of a binary Amira / Avizo AmiraMesh file (.am: a label field or an image volume) from a zip member or a plain URL, as zyx. The text header is parsed by the snippet (Lattice size, value type, byte order, Materials, BoundingBox, Units); the data stream is raw or HxByteRLE, and an RLE stream is indexed plane by plane as it is read, so a read decodes its own planes only. A label field's value is the position of its material in the header's Materials list (0 = the first, Exterior), not the material's Id; `materials` selects materials by name."
+formats: [other]
+containers: [zip, http, s3]
+params:
+  materials: {type: list, required: false, doc: "for a label field: the material names to keep, in id order. The id returned is the entry's position, from 1; an entry may be a list of names that share one id; every material that is not named reads as 0. Without it the stored values are returned (a material's position in the header's Materials list, from 0). A name the file does not have raises an error that lists the file's materials with the value stored for each, so `materials: ['?']` shows them. Reason required in binding"}
+requires: [numpy]
+tested_on: [edinburgh-datashare-9192-coccolith-cryo-ptycho-tomo]
+supersedes: null
