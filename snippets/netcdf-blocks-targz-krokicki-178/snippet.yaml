@@ -1,0 +1,11 @@
+name: netcdf-blocks-targz-krokicki-178
+spec_version: 1
+summary: "One 3-D netCDF variable of a volume that ANU's Mango writes as z blocks, as zyx: a tar.gz of block*.nc files (netCDF classic, parsed here, or netCDF-4 read with h5py) stacked along z by their zdim_range / zdim_total attributes, or one .nc file holding the whole volume; plain url or zip member. The gzip stream is inflated once and only as far as a read reaches, with the inflater's state kept every 8 MiB so that later reads start from the nearest one. A tomogram's unsigned short values stored as NC_SHORT (data_description '... <ushort>') are returned as uint16; voxel size from voxel_size_xyz / voxel_unit."
+formats: [hdf5, other]
+containers: [zip, http, s3]
+params:
+  variable: {type: str, required: false, doc: "the netCDF variable to read, e.g. 'tomo', 'segmented' or 'phase'; default: the file's only variable of three dimensions. Named and not in the file, or left out where the file has several, the error lists the file's variables with dtype and dimensions"}
+  unsigned: {type: bool, required: false, doc: "true: return a variable stored as signed integers as the unsigned type of the same width (the same bits); false: return it as stored. Default: unsigned when the variable has the attribute _Unsigned = 'true' or the file's data_description ends in an unsigned C type of the variable's width ('<ushort>' for an int16 variable, Mango's tomograms), else as stored. Set it only against evidence in the file; reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [drp-425-bentheimer-sandstone-microct-minerals]
+supersedes: null
