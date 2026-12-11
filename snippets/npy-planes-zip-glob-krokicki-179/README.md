@@ -109,8 +109,8 @@ What was looked at while the snippet was written:
 - **Pairing is by name, not by position.** The three per-cell folders of a zip do not hold the same cells
   (SW480: 1308 OPD, 1306 amplitude, 1305 hologram files), so plane k of one array is not the cell of plane k of
   another. The binding has no labels and pairs nothing.
-- **Cost.** `harness smoke` of the binding (eight arrays) fetched 2.9 MB: the two zip directories and one file per
-  array.
+- **Cost.** `harness smoke` of the binding (eight arrays) fetched 5.3 MB from an empty cache: the two zips'
+  directories and one file per array.
 
 The snippet's reading of the format was also tested on `.npy` files written for the purpose, through the loader
 and `io` over the harness's range server: deflated and stored members, plain urls, an HTTP directory glob, a
