@@ -91,8 +91,15 @@ Drosophila embryo (linajea), `120828_drosophila_sequence.tar.gz` on Dropbox, 24,
 files written whole by z5py, `attributes.json` last. Bound at `t` 0, 225 and 449, each `zyx`
 (125, 603, 1272) uint16. No labels: the record gives no file URL for the ground-truth tracks.
 
-Tested on that data with `harness smoke` and `harness crop --n 4` under a 100 GB cap (the 5 GB cap of the usual
-smoke is refused at once, see above). Whole planes and x-z cuts at the three timepoints show one continuous
+Tested on that data with `harness smoke` and `harness crop --n 4` under a 100 GB cap (under the 5 GB cap of the
+usual smoke the fetch is refused within seconds, see above). The smoke took 6 min 18 s and fetched
+25,036,229,192 bytes for the 24,046,373,448-byte archive. Dropbox answers a range request with the whole file
+now and then: a first version of this snippet, which read the archive by range through `io.open`, ended there
+with `NeedsFetch: server ignored Range (status 200)` after 2 GB. `io.fetch` takes a file by one plain GET when a
+range piece is refused, and the 1 GB above the archive's size is presumably the range pieces it had before that
+(not looked into further). `crop --n 4` on the cached archive fetched 0 bytes and took 73 s, the
+pass included; its crops (one of them across the chunk border at x = 300) show the nuclei of the embryo's
+surface. Whole planes and x-z cuts at the three timepoints show one continuous
 embryo across the chunk borders, and a chunk decoded apart from the snippet equals the region read through it.
 Checked against synthetic archives written by hand from numpy arrays: every timepoint and random regions
 (stepped and negative slices, integer indices) against the source; edge chunks cut and whole;
