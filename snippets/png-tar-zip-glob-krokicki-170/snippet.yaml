@@ -1,0 +1,12 @@
+name: png-tar-zip-glob-krokicki-170
+spec_version: 1
+summary: Grey PNG images (8 or 16 bit, colour type 0), one file per z plane as zyx, that are members of a zip which is itself a member of a plain, uncompressed tar, the url being the tar's. The tar's headers are walked and the zip's directory and each PNG are read by range inside the tar, which is never fetched whole. `zip` names the zip in the tar, `members` is a glob over the zip's files (every .png without it), and `keep` names a text list in the tar of the identifiers whose images are kept (a deposit's list of clean events). Planes are in name order; every file must have the first file's height, width and bit depth.
+formats: [png]
+containers: [http]
+params:
+  zip: {type: str, required: false, doc: "needed: the zip's name in the tar, as the tar spells it (e.g. data/zips/sample_1.zip), or the end of that name after a / (sample_1.zip) when only one member ends so. With the full name the walk of the tar's headers stops at the zip (and at the keep list, when that is named in full too); with the end of a name the whole tar is walked. Left out or not found, open fails and lists the tar's zip members"}
+  members: {type: str, required: false, doc: "glob (fnmatch; `*` also crosses `/`, `[01]` is a character set) over the zip's member names, folders included, e.g. '*.image_pairs.0.[01].rec_mag.png': the files it matches are the planes, in name order. Without it every member ending in .png. A glob that matches nothing, or a file not ending in .png, fails at open and lists what the zip holds"}
+  keep: {type: str, required: false, doc: "a text member of the tar (full name, or the end of it after a /) that lists the identifiers to keep, one per line as the line's first field (quoted, or up to the first blank, tab, comma or semicolon): of the files `members` chooses, only those whose file name begins with a listed identifier, with no letter or digit following it, are planes. For a deposit that ships every image and lists beside them the ones to keep. A header line keeps nothing, and an identifier without a file is passed over. Not found, open fails and lists the tar's text members; a list that keeps no file fails at open. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-15186184-poleno-pollen-holography-lif]
+supersedes: null

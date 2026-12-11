@@ -1,0 +1,38 @@
+record: zenodo-15186184-poleno-pollen-holography-lif
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 1d48c2844ca96f1e2ab883b2f5c9bf5b18d1b71e
+raw:
+- snippet: png-tar-zip-glob-krokicki-170
+  urls: [https://zenodo.org/records/15186184/files/MCH_datasets_pollen_2023-2024_sub.tar]
+  params:
+    zip: MCH_datasets_pollen_2023-2024_sub/data_zip_files_sub/CH_avenches_ers_2023_04_27_1_sub.zip
+    members: '*_ev.computed_data.holography.image_pairs.0.[01].rec_mag.png'
+    keep: MCH_datasets_pollen_2023-2024_sub/data_clean_ids_sub/CH_avenches_ers_2023_04_27_1_sub.txt
+- snippet: png-tar-zip-glob-krokicki-170
+  urls: [https://zenodo.org/records/15186184/files/MCH_datasets_pollen_2023-2024_sub.tar]
+  params:
+    zip: MCH_datasets_pollen_2023-2024_sub/data_zip_files_sub/CH_boveresse_ers_2023_05_13_1_sub.zip
+    members: '*_ev.computed_data.holography.image_pairs.0.[01].rec_mag.png'
+    keep: MCH_datasets_pollen_2023-2024_sub/data_clean_ids_sub/CH_boveresse_ers_2023_05_13_1_sub.txt
+- snippet: png-tar-zip-glob-krokicki-170
+  urls: [https://zenodo.org/records/15186184/files/MCH_datasets_pollen_2023-2024_sub.tar]
+  params:
+    zip: MCH_datasets_pollen_2023-2024_sub/data_zip_files_sub/CH_payerne_ers_2023_05_04_2_sub.zip
+    members: '*_ev.computed_data.holography.image_pairs.0.[01].rec_mag.png'
+    keep: MCH_datasets_pollen_2023-2024_sub/data_clean_ids_sub/CH_payerne_ers_2023_05_04_2_sub.txt
+- snippet: png-tar-zip-glob-krokicki-170
+  urls: [https://zenodo.org/records/15186184/files/MCH_datasets_pollen_2023-2024_sub.tar]
+  params:
+    zip: MCH_datasets_pollen_2023-2024_sub/data_zip_files_sub/CH_payerne_ers_2023_05_16_2_sub.zip
+    members: '*_ev.computed_data.holography.image_pairs.0.[01].rec_mag.png'
+    keep: MCH_datasets_pollen_2023-2024_sub/data_clean_ids_sub/CH_payerne_ers_2023_05_16_2_sub.txt
+labels: []
+reasons:
+- "png-tar-zip-glob-krokicki-170: the data url is a plain tar (181,810,688 bytes; the full tar is 153.6 GB with the same structure) and the images are PNG members of four zips that are members of that tar. The snippet walks the tar's headers and reads the zip's directory and each PNG by range inside the tar; the draft's tiff-tar-zip-member-krokicki-34 reaches the zip the same way and reads TIFF only"
+- "one raw per zip, the draft bound one image of the first: a zip is one sample dataset (one plant species, record alignment_notes), and its images are its planes in name order, zyx with z counting independent 200x200 particle images, not depth; the record's yx 200x200 is one plane"
+- "zip and keep by their full names in the tar (not the draft's bare CH_avenches_ers_2023_04_27_1_sub.zip): the walk of the tar's headers then stops at the last zip, before the 46 plant and microscope pictures behind it, whose headers cost a 1 MiB block each: opening the four arrays reads 5 blocks (5,242,880 bytes, the smoke's bytes_fetched) with the full names and 38 with the ends of the names. In the 153.6 GB tar the same order puts every zip before the pictures of 59 datasets"
+- "members '*_ev.computed_data.holography.image_pairs.0.[01].rec_mag.png': both reconstructed holography images of an event (the two cameras, 0.0 and 0.1) are planes, each a 16-bit grey 200x200 PNG; the glob states the one kind of image the record describes, should a zip of the full tar hold another, and leaves the <event>_ev.json members out"
+- "keep data_clean_ids_sub/<dataset>_sub.txt: the deposit's README_sub.txt calls these 'TXT lists of IDs to keep for a clean dataset' (record alignment_notes: data_clean_ids lists the event IDs to keep). Its first column is the event base name that begins an event's file names. Measured: 73 of the 95 imaged events of CH_avenches_ers_2023_04_27_1 are listed, 68 of 76 in CH_boveresse_ers_2023_05_13_1, 54 of 76 in CH_payerne_ers_2023_05_04_2 and 8 of 76 in CH_payerne_ers_2023_05_16_2, every listed event has both images, so the arrays are 146, 136, 108 and 16 planes; looked at in CH_payerne_ers_2023_05_16_2, the listed events are round pollen grains and the others small irregular particles"
+- "no labels: record annotations are per-dataset species classification, no masks"
+- "no voxel size: the PNGs state none and the record found none (voxel_size_nm null)"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
