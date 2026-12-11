@@ -1,0 +1,42 @@
+record: zenodo-15372438-fmost-axon-skeleton-volumes
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 9e31989dd2fce84135a600481a6dccb1e7e30049
+raw:
+  - snippet: tiff-stack-rar5-member-krokicki-199
+    urls:
+      - "https://zenodo.org/api/records/15372438/files/images.rar/content"
+    params:
+      member: "images/0006-36_23_14-0_0_0.tif"
+  - snippet: tiff-stack-rar5-member-krokicki-199
+    urls:
+      - "https://zenodo.org/api/records/15372438/files/images.rar/content"
+    params:
+      member: "images/0013-12_23_21-0_1_0.tif"
+labels:
+  - snippet: tiff-stack-rar5-member-krokicki-199
+    urls:
+      - "https://zenodo.org/api/records/15372438/files/mask.rar/content"
+    params:
+      member: "mask/0006-36_23_14-0_0_0.tif"
+    pairs_with: 0
+    label_key: unknown-neurite-semantic
+    segmentation_type: binary
+  - snippet: tiff-stack-rar5-member-krokicki-199
+    urls:
+      - "https://zenodo.org/api/records/15372438/files/mask.rar/content"
+    params:
+      member: "mask/0013-12_23_21-0_1_0.tif"
+    pairs_with: 1
+    label_key: unknown-neurite-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-stack-rar5-member-krokicki-199 for every array: images.rar and mask.rar are RAR 5 archives (first bytes 52 61 72 21 1a 07 01 00), not solid, every member packed with method 3. The draft's tiff-zip-member-krokicki-17 fails with 'File is not a zip file'; tiff-rar5-glob-krokicki-133 fetches an archive whole (images.rar is 6,094,400,208 bytes, over the job's byte cap) and reads members of one page, and these members are stacks of 192 pages. This snippet finds a member from the archive's headers by range requests and takes only that member's packed bytes (7,124,598 and 6,669,740 for the two images, 453,265 and 528,295 for their masks)"
+  - "urls are the archives' plain urls and the member is named by params.member, not by <url>::<member> as in the draft: the :: form is a zip member's address, which harness fetch and harness list expand through a zip directory and fail on for a RAR"
+  - "raw members images/0006-36_23_14-0_0_0.tif and images/0013-12_23_21-0_1_0.tif, two of the 852 blocks (a member that matches nothing lists them). Each is a TIFF written by tifffile (description {\"shape\": [192, 192, 192]}): 192 pages of 192 x 192, uint16 grey, each page LZW-compressed, little endian, read as zyx (192, 192, 192), the block shape the record gives from the paper. One member is one volume, so each block is a raw of its own. Their intensities differ widely (middle plane 2832 to 51520, median 3424, in the first; 69 to 1140, median 103, in the second): the blocks come from several brains"
+  - "not the draft's member 0000-31_37_18-2_1_0: it reads the same way (zyx (192, 192, 192) uint16, mask uint8), but its mask is nonzero in the planes z 179 to 190 only, so a crop of it is most often without a label. The two blocks bound have labelled voxels in all 192 planes (195 of the 852 masks do; the median mask has them in 144 planes)"
+  - "label members mask/<the raw's stem>.tif (record alignment_notes: mask/<stem>.tif pairs with images/<stem>.tif); zyx (192, 192, 192) uint8, the raw's grid. The stems of images/ and mask/ are the same 852, and all 852 masks have this shape and dtype and unpack to the CRC-32 of their headers. In the crops the label follows the bright fibres of the raw"
+  - "segmentation_type binary: the masks are not ids. The stored values are 0 for background and 1 to about 250 in a band around each axon, highest on its centre line and falling to 0 within about 8 voxels (harness describe --binding: 147 to 217 distinct values a plane, 2 to 10 % of a plane nonzero), a soft mask drawn from the skeletons as the record says. The snippet returns the stored values unchanged; binary takes nonzero as foreground, which is that band, wider than the fibre seen in the raw"
+  - "label_key unknown-neurite-semantic, as drafted: annotations.source is mixed -> unknown; the masks mark axons -> neurite. The slug is the binding's choice, not read from the files"
+  - "voxel size: none in the files (XResolution and YResolution 1/1 with ResolutionUnit none, no ImageJ or OME metadata), and the record has none either (voxel_size_nm null)"
+  - "the SWC skeletons (swc.rar, the record's second label) are not bound: this snippet reads TIFF stacks only"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
