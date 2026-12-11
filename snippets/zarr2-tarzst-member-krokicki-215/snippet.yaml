@@ -1,0 +1,11 @@
+name: zarr2-tarzst-member-krokicki-215
+spec_version: 1
+summary: "One Zarr v2 array whose directory is members of a zstd-compressed tar (set.tar.zst holding a/images.zarr/{.zarray, 0.0.0.0, ...}), for an archive of any size: the zstd frame's blocks are walked by range reads and inflated 64 MiB at a time with the one-shot decoder (each piece as a frame of its own, behind the window before it and a replay of the frame's earlier compressed blocks), the tar is indexed as far as the members asked for, and a read inflates only the pieces holding its chunks. A stack of images with samples last (N x Y x X x 3) is zcyx, a 3-d array zyx; chunks blosc, zstd, zlib, gzip or stored. An array path that does not fit lists the archive's array directories with shape and dtype."
+formats: [zarr]
+containers: [http, s3]
+params:
+  array: {type: str, required: false, doc: "the array's directory in the tar, the one holding .zarray, e.g. zarr_data/cryonuseg_test/images.zarr (a leading ./ and a trailing / are dropped). Needed for an archive with more than one array. Left out, or naming no array directory, open walks the whole archive and the error lists every array directory it holds with shape and dtype; an archive with one array reads it without the param"}
+  axes: {type: str, required: false, doc: "the dimensions in the order .zarray stores them, one letter of czyx each (z: a stack of planes or patches, c: channels or colour samples), e.g. zcyx for N x C x Y x X. Default by rank: yx, zyx, and zyxc for 4 dimensions whose last is at most 4 (image samples last); any other shape fails and asks for it. The array is presented with its axes in the order z, c, y, x; reason required in binding"}
+requires: [numpy, imagecodecs]   # zstd and blosc through imagecodecs; tar, zlib and JSON with the standard library
+tested_on: [zenodo-21224234-vitaminp-histology-cell-masks]
+supersedes: null
