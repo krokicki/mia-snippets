@@ -1,0 +1,114 @@
+record: zenodo-10535022-happy-placenta-histology
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: 44eb721bb017c29539caeda0b9abe1232e7533e0
+raw:
+# raw 0: the 49 nuclei patches of the hmc site
+- snippet: png-zip-csv-path-boxes-krokicki-124
+  urls:
+  - https://zenodo.org/records/10535022/files/HAPPYData-20240119T100520Z-001.zip
+  params:
+    glob: HAPPYData/datasets/nuclei/hmc/*.png
+# raw 1: the 141 nuclei patches of the uot site
+- snippet: png-zip-csv-path-boxes-krokicki-124
+  urls:
+  - https://zenodo.org/records/10535022/files/HAPPYData-20240119T100520Z-001.zip
+  params:
+    glob: HAPPYData/datasets/nuclei/uot/*.png
+# raw 2: the 64 patches of the empty site that its tables list (as patches without a nucleus), of the folder's 85
+- snippet: png-zip-csv-path-boxes-krokicki-124
+  urls:
+  - https://zenodo.org/records/10535022/files/HAPPYData-20240119T100520Z-001.zip
+  params:
+    glob: HAPPYData/datasets/nuclei/empty/*.png
+    tables:
+    - HAPPYData/annotations/nuclei/empty/*_nuclei.csv
+    unlisted: leave_out
+labels:
+- snippet: png-zip-csv-path-boxes-krokicki-124
+  urls:
+  - https://zenodo.org/records/10535022/files/HAPPYData-20240119T100520Z-001.zip
+  params:
+    glob: HAPPYData/datasets/nuclei/hmc/*.png
+    tables:
+    - HAPPYData/annotations/nuclei/hmc/*_nuclei.csv
+    boxes: instance
+  pairs_with: 0
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+- snippet: png-zip-csv-path-boxes-krokicki-124
+  urls:
+  - https://zenodo.org/records/10535022/files/HAPPYData-20240119T100520Z-001.zip
+  params:
+    glob: HAPPYData/datasets/nuclei/uot/*.png
+    tables:
+    - HAPPYData/annotations/nuclei/uot/*_nuclei.csv
+    boxes: instance
+  pairs_with: 1
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+- snippet: png-zip-csv-path-boxes-krokicki-124
+  urls:
+  - https://zenodo.org/records/10535022/files/HAPPYData-20240119T100520Z-001.zip
+  params:
+    glob: HAPPYData/datasets/nuclei/empty/*.png
+    tables:
+    - HAPPYData/annotations/nuclei/empty/*_nuclei.csv
+    unlisted: leave_out
+    boxes: instance
+  pairs_with: 2
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+reasons:
+- >-
+  png-zip-csv-path-boxes-krokicki-124 for the raws and the labels, instead of the draft's jpeg-png-zip-rgb-glob
+  (raw) and jpeg-zip-csv-box-rows-krokicki-29 (label): no merged snippet reads these box tables. They are members
+  of the zip, have no header, name each image by its path under HAPPYData/ and are three for each site; the
+  images are PNG. One snippet reads both, so a label has its raw's planes by construction
+- >-
+  urls: the zip alone (the draft's label also had <zip>::HAPPYData/annotations/nuclei/hmc/val_nuclei.csv as a
+  second url); the tables are members of the same zip and go in params.tables. Only zip -001 is bound: every
+  member under HAPPYData/datasets/nuclei/ and HAPPYData/annotations/nuclei/ is in it (its listing; the draft
+  found none in -002)
+- >-
+  glob per site (the draft's for hmc): HAPPYData/datasets/nuclei/hmc/*.png matches 49 members, .../uot/*.png 141
+  and .../empty/*.png 85, one z plane each in member-name order. The raws are zcyx (49, 3, 1200, 1600),
+  (141, 3, 1200, 1600) and (64, 3, 1200, 1600) uint8 with R, G, B as c (record arrays[0]: 1200x1600x3 uint8,
+  shape_varies false; all 275 images were read and have that size), stacks of independent 2D patches, not
+  volumes (record dimensionality 2D). The draft bound hmc alone; uot and empty are the same kind of patch with
+  the same kind of table, and the report asks for the three sites
+- >-
+  tables HAPPYData/annotations/nuclei/<site>/*_nuclei.csv, the train, val and test table of each site, instead
+  of the draft's val_nuclei.csv alone: a site's images are split over its three tables (hmc 35 + 7 + 7 images,
+  uot 103 + 19 + 19), each image in exactly one, so with one table the other images would be planes without a
+  box. With the three, every hmc and uot image has its boxes: 4,576 on the 49 hmc images and 12,307 on the 141
+  uot images, up to 216 and 410 on one image
+- >-
+  no canvas (the draft had [1200, 1600]): this snippet does not pad. Every plane has the size the first
+  image's header gives, 1200x1600, and an image of another size would raise at read naming the file
+- >-
+  boxes instance (the draft's): one box per nucleus and a single class (nucleus), each box filled with its
+  1-based number among its image's boxes in table order, ids restarting in every plane. The boxes are squares
+  of 80x80 pixels set on nuclei, cut at the patch's edge; x1, y1, x2, y2 are edges in patch pixels (x2 reaches
+  1600, y2 1200), so a box fills columns x1 to x2-1 and rows y1 to y2-1. Neighbouring boxes overlap; of two the
+  later row is on top, and 9 of the 16,883 boxes (4 hmc, 5 uot) lie wholly under later ones and leave no pixel
+- >-
+  raw 2 and label 2, the empty site, with unlisted leave_out and the site's tables on the raw as well: its three
+  tables name 64 of the folder's 85 images, each by one row without a box (path,,,,,), which is the dataset's
+  statement that the patch holds no nucleus (the patches looked at are slide background with debris). The
+  other 21 images are in no table, so nothing says what they hold, and leave_out keeps them out of both arrays
+  instead of labelling them background. The label's 64 planes are all 0. hmc and uot keep the default
+  (background): every image there is listed, so it changes nothing
+- >-
+  label_key unknown-nucleus-instance and segmentation_type instance (the draft's): annotations.source mixed ->
+  unknown; class nucleus from the record's classes; boxes filled with per-image numbers are instance ids. These
+  are boxes, not nucleus outlines, and some nuclei carry no box
+- >-
+  not bound (as in the report): the 200x200 cell_class patches (image-level class labels only),
+  annotations/graph/wsi_*.tsv (points of slides that were not released) and slides/sample_wsi.tif (no
+  annotations)
+- >-
+  voxel size: none; the snippet reports None (the tables give none and the PNGs have no pHYs chunk). The
+  record's 110.9 nm is from the paper's Methods
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet
