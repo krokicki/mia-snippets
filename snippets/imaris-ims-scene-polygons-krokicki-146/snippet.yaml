@@ -1,0 +1,13 @@
+name: imaris-ims-scene-polygons-krokicki-146
+spec_version: 1
+summary: "One array of an Imaris file (.ims, HDF5; a zip member or a plain URL, a deflated member fetched whole): with `channel`, that image channel at full resolution as zyx (DataSet/ResolutionLevel 0/TimePoint t/Channel c/Data cut to X, Y, Z of DataSetInfo/Image, without the padding Imaris stores); with `folder`, a zyx instance label (uint16) on the same grid, drawn from the Measurement Points objects of that folder of the file's Surpass scene (XML in Scene8/Data: <Point Position=\"x y z\"> in the image's unit), one id per object in file order, at voxel floor((position - ExtMin) / voxel size) of every point and along the straight lines between consecutive points (LineMode Polygon), with `close` also from the last point to the first. Voxel size for both: (ExtMax - ExtMin) / (X, Y, Z) of DataSetInfo/Image, by its Unit. A missing or unfitting param lists the file's channels with their names and its scene folders with their objects."
+formats: [hdf5, other]
+containers: [zip, http, s3]
+params:
+  channel: {type: int, required: false, doc: "the image: the number c of DataSet/ResolutionLevel 0/TimePoint t/Channel c, from 0. Exactly one of `channel` and `folder` is set; with neither, or a number the file does not have, the error lists the file's channels with the names DataSetInfo/Channel c gives them (0 'Pecam1-EGFP', 1 'T PMT') and its scene folders"}
+  folder: {type: str, required: false, doc: "a label: the name of a folder of the file's Surpass scene (e.g. 'annotated cell outlines'; the scene's top folder is 'Scene'). Each Measurement Points object directly in it is one instance, numbered from 1 in file order. A name the scene does not have lists the folders, each with its objects and their numbers of points. Reason required in binding"}
+  close: {type: bool, required: false, doc: "with `folder`. Default false: an object's points are joined in file order, the line Imaris draws for LineMode Polygon. true: the last point is joined to the first as well, for objects that are outlines of something (a cell); an object of one or two points is unchanged. Reason required in binding"}
+  timepoint: {type: int, required: false, doc: "the time point t: of the image for `channel`, and the TimeIndex of the points drawn for `folder`. Default: the file's only time point; a file with several needs it, and the error lists them. Reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [zenodo-11353017-zebrafish-dorsal-aorta-contours]
+supersedes: null
