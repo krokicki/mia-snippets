@@ -1,0 +1,28 @@
+record: zenodo-21006413-rabbit-vagus-nerve-microct
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  # the micro-CT stack: 1,350 single-page TIFFs, zyx (1350, 385, 345) uint16
+  - snippet: tiff-zip-glob-rgb
+    urls: ["https://zenodo.org/records/21006413/files/rabbit-data.zip::rabbit-data/source/Vagus_Lugol_14_Rabbit_200902_1/*.tiff"]
+    params: {}
+labels:
+  # the nerve marks of the 1,350 mask DICOM files: zyx (1350, 385, 345) uint8, 1 where a file differs from its raw slice
+  - snippet: dicom-burned-mask-zip-glob-krokicki-139
+    urls: ["https://zenodo.org/records/21006413/files/rabbit-data.zip::rabbit-data/derivative/endo_rabbit_mask/*.dcm"]
+    params:
+      raw_urls: ["https://zenodo.org/records/21006413/files/rabbit-data.zip::rabbit-data/source/Vagus_Lugol_14_Rabbit_200902_1/*.tiff"]
+      values: [26825, 46135]
+    pairs_with: 0
+    label_key: unknown-nerve-semantic
+    segmentation_type: binary
+reasons:
+  - "raw (from the draft): record technical.arrays says one single-page uint16 grey TIFF per z slice (1,350 files, yx 385x345) inside rabbit-data.zip; tiff-zip-glob-rgb stacks zip-member TIFFs chosen by glob along z in name order, which is the slice order (suffix _0000 to _1349), and gives zyx (1350, 385, 345)"
+  - "label on dicom-burned-mask-zip-glob-krokicki-139 instead of the draft's tiff-zip-glob-rgb: the masks are DICOM files (endo_mask_rabbitNNNN.dcm; Part 10, implicit VR little endian, 385 rows x 345 columns of uint16, uncompressed), which no TIFF reader opens, and they are not masks: each is the raw slice of the same number again with the label burned into the pixels (record notes). The snippet returns uint8 1 where a DICOM file's stored value differs from its raw slice and 0 elsewhere, zyx (1350, 385, 345) on the raw's grid"
+  - "raw_urls is the raw array's own urls: the snippet pairs endo_mask_rabbitNNNN.dcm with Vagus_Lugol_14_Rabbit_200902_1_NNNN.tiff by the number NNNN (README: masks aligned 1:1 with the image stack), raises unless every number has both files, and orders the planes as the raw files are listed, so label plane z is the mask of raw plane z. The pairing is also checked by the pixels at every read: a DICOM file compared with another slice differs in most of its pixels, with thousands of values, and raises"
+  - "values [26825, 46135]: the two values the record found on the pixels that differ from raw. Read through the snippet, all 1,350 planes hold only these two on their differing pixels. 26825 is a solid fill of the nerve's cross-section and 46135 a one-pixel line around it; both are returned as 1, as stored and nothing filled in. Planes 0 and 1349 hold the line only (514 and 375 pixels, a hand-drawn outline with strokes across it and no fill), so their mask is an outline; the other 1,348 planes are filled regions"
+  - "label_key unknown-nerve-semantic, segmentation_type binary (from the draft): annotations.source is unknown; the README calls the masks a binary segmentation, nerve (foreground) versus background, of a monofascicular nerve"
+  - "smoke warns that the label's dtype uint8 is not the record's uint16: the record describes the stored DICOM pixels, the snippet returns the mask derived from them"
+  - "voxel size: neither the TIFFs nor the DICOM files carry one (the DICOM PixelSpacing 1\\1 is a writer's default), so the arrays report None; the record gives 6000 nm isotropic from the README"
+  - "nerve.stl (the reconstructed surface) is left out: no catalog snippet reads a mesh, and the masks are the labels it was made from"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

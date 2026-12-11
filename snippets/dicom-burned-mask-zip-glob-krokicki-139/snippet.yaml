@@ -1,0 +1,11 @@
+name: dicom-burned-mask-zip-glob-krokicki-139
+spec_version: 1
+summary: "A label only. Binary masks (uint8 0/1) from single-frame grey DICOM files that are copies of the raw slices with the label burned into the pixels as a few fixed values (a fill, an outline), one file per z plane, from zip members or an HTTP directory chosen by glob (or plain urls). A pixel is 1 where the DICOM file's stored value differs from its raw slice, the single-page grey TIFF that `raw_urls` names with the same number in its name; the planes are in the order of the raw files (zyx, on the raw array's grid). Every differing pixel must hold one of `values`, so a file that is not that slice with those marks raises. DICOM is parsed in the snippet (Part 10, implicit or explicit VR little endian, uncompressed, 8/16/32-bit integers)."
+formats: [dicom, tiff]
+containers: [zip, http]
+params:
+  raw_urls: {type: list, required: false, doc: "must be set (the snippet raises without it and lists the zip's folders): the urls of the raw slices the DICOM files are copies of, single-page grey TIFF files, one per plane, written as the binding's raw array writes them (zip members, globs or plain urls). A DICOM file pairs with the raw file that has the same number in its name (the last run of digits before the extension, compared as a number), every plane needs both, and the planes are in the order of the raw files as listed (a glob's matches sorted by name), which is the order of a raw array bound with the same urls. Reason required in binding"}
+  values: {type: list, required: false, doc: "must be set (the snippet raises without it and lists the values that the differing pixels of the first, middle and last plane hold, with their pixel counts): the stored values the label is burned in with, whole numbers, e.g. [26825, 46135]. It is the binding's statement of what marks the label; it changes no pixel of the mask. A plane need not hold each of them, but a pixel that differs from its raw slice and holds any other value raises at read and names the values found. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [zenodo-21006413-rabbit-vagus-nerve-microct]
+supersedes: null
