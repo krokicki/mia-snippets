@@ -1,0 +1,69 @@
+record: kaggle-ethelzq-choledoch-hyperspectral-cholangiocarcinoma
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+- snippet: envi-cubes-labelme-xml-polygons-krokicki-125
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/ethelzq/multidimensional-choledoch-database::L/L/hyper/*-roi*.raw
+  params:
+    pair_urls:
+    - https://www.kaggle.com/api/v1/datasets/download/ethelzq/multidimensional-choledoch-database::L/L/annotation/*.xml
+    header: https://www.kaggle.com/api/v1/datasets/download/ethelzq/multidimensional-choledoch-database::L/L/hyper/030406-20x-roi1.hdr
+labels:
+- snippet: envi-cubes-labelme-xml-polygons-krokicki-125
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/ethelzq/multidimensional-choledoch-database::L/L/annotation/*.xml
+  params:
+    polygons: semantic
+    classes:
+    - [tumor, tumour, tummor, tumot, "tumour‘"]
+    nrows: 1024
+    ncols: 1280
+    pair_urls:
+    - https://www.kaggle.com/api/v1/datasets/download/ethelzq/multidimensional-choledoch-database::L/L/hyper/*-roi*.raw
+  pairs_with: 0
+  label_key: manual_gt-tumor-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw is the ENVI hyperspectral cubes of L (record arrays[0]: cyx 60x1024x1280 int16), one cube per z
+  plane, zcyx. The glob L/L/hyper/*-roi*.raw names the 351 scene cubes and leaves out the 70 per-slide
+  <slide>-20x-blank.raw references and the 2 .sta files. Shape, dtype, interleave and byte order come from
+  each cube''s .hdr (samples 1280, lines 1024, bands 60, data type 2, bsq, byte order 0, header offset 0);
+  values are as stored. z is the scene''s rank by name and has no spatial meaning'
+- 'pair_urls on both entries, each naming the other''s urls: L has 439 XMLs and 351 scene cubes, and the
+  planes are the 351 scenes that have both (every scene cube has an XML; 88 XMLs have no cube). Scenes are
+  matched by file name with letter case ignored: 030406C_2-20x-roi1.raw, 033805A-20x-roi2.raw and
+  033850C-20x-roi6.raw have their .hdr and .xml in lower case, and 033850c-20x-roi3.raw has
+  033850C-20x-roi3.hdr. Both arrays open as 351 planes in the same scene order'
+- 'header L/L/hyper/030406-20x-roi1.hdr for the 26 of the 351 cubes that have no .hdr of their own in the
+  zip (L has 423 .hdr and 421 .raw, but with letter case ignored 30 .raw, 4 of them blanks, lack a header
+  and 32 .hdr lack a cube). All 585 .hdr files
+  of the zip (L, N, P) were read and are byte for byte the same 256 bytes, and all 583 .raw members are
+  157,286,400 B = 60 x 1024 x 1280 x 2 in the zip directory, so the cubes come from one instrument and
+  export; the snippet checks each cube''s length against the header when it is read'
+- 'labels are the LabelMe XML polygons of L/L/annotation, filled on the 1024 x 1280 grid of the cubes
+  (record: same-grid; <imagesize> nrows 1024, ncols 1280 = the header''s lines and samples, not the
+  2304x1728 RGB JPEG). Objects with <deleted>1</deleted> are left out (37 of the 1783 objects in the 439
+  files)'
+- 'polygons semantic with one class, as the draft''s label (record classes: tumor). classes lists the five
+  spellings the objects that are not deleted have in the 351 bound files, all one class, id 1: tumor 1021,
+  tumour 373, tummor 1 (032546-20x-roi2), tumot 1 (032814c-20x-roi3) and tumour followed by U+2018 1
+  (041664-20x-roi5). All 439 XMLs were read to find them; no other name is in use. Read through the
+  snippet with these params, every one of the 351 label planes paints: ids 0 and 1 only, none empty, 1.2%
+  to 95% of a plane tumour (median 24%)'
+- 'nrows 1024, ncols 1280: 13 of the 351 bound XMLs (040186-20x-roi2, -roi4, -roi5, 040483-20x-roi1, -roi2,
+  -roi3, -roi6 and 041845_2-20x-roi1 to -roi6) have an empty <imagesize>; the other 338 state 1024 x 1280,
+  the size of every cube'
+- 'label_key manual_gt-tumor-semantic, segmentation_type semantic: annotations.source manual, class tumor
+  from the record''s classes, filled polygons of one class (annotations.types semantic-segmentation), as
+  in the draft binding'
+- 'scenes are paired by file name, as the record describes (<stem>.xml per L scene). The <filename> element
+  inside the XML is the image''s name in the annotator''s LabelMe collection and differs from the file''s
+  own stem in 110 of the 351 bound files (030406c_2-20x-roi1.xml says 030406c-20x-roi1.jpg); none of them
+  repeats the polygons of the XML that element names, so they are annotations of their own'
+- 'not bound: N/N/hyper (67 scene cubes, all tumour) and P/P/hyper (55, tumour-free) have no annotation
+  file, their class is the folder (record), so no label can be read for them; both open with this snippet
+  as zcyx 67 and 55 x 60 x 1024 x 1280. The RGB JPEGs are on another camera grid (2304x1728) with no
+  registration given and are not bound'
+- 'no voxel size: the ENVI headers carry no pixel size or wavelengths and the record found none
+  (imaging.voxel_size_nm null)'
