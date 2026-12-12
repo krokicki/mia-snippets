@@ -24,9 +24,10 @@ The compressed bytes come through `io.open`, so they are counted and cached by t
 32 MiB past what it needs. `open_array` inflates the TIFF header only (the first block of the member).
 
 Measured on `c02_wholecell.tif` (8,589,957,367 B; pure Python): planes 0 to 139, 1.17 GB inflated from 369 MB
-of the zip, in 221 s with the download; about 6 to 12 MB of TIFF per second of inflating. A whole pass is
-about 20 to 30 minutes, the last plane costs all of it, and a job whose byte cap is below the zip's size cannot
-reach the last planes (`BudgetExceeded` from the harness).
+of the zip, in 221 s with the download; one read up to plane 481, 4.04 GB inflated from 2.38 GB of the zip, in
+859 s with the download (4.7 MB of TIFF per second). A whole pass is about 30 minutes, the last plane costs all
+of it, and a job whose byte cap is below the zip's size cannot reach the last planes (`BudgetExceeded` from the
+harness).
 
 The first pass that reaches the member's end checks its size and CRC-32 against the zip's; planes read before
 that are not checked (a CRC needs the whole member). A damaged stream fails on its Huffman codes long before.
