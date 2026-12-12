@@ -1,0 +1,27 @@
+record: zenodo-10652021-leishmania-whole-cell-et-microtubules
+record_commit: ca4ebc1ce750d59e8d855bb1a941723b5a85cf0c
+snippets_commit: a17fe9dcc074ac1a06587e7d2aee6ee31647349f
+raw:
+  - snippet: tiff-zip-deflate64-imod-lines-krokicki-131
+    urls:
+      - https://zenodo.org/records/10652021/files/c02_wholecell.zip::c02_wholecell.tif
+    params: {}
+labels:
+  - snippet: tiff-zip-deflate64-imod-lines-krokicki-131
+    urls:
+      - https://zenodo.org/records/10652021/files/c02_spjoin.mod
+      - https://zenodo.org/records/10652021/files/c02_wholecell.zip::c02_wholecell.tif
+    params:
+      origin: "94,544,25"
+    pairs_with: 0
+    label_key: manual_gt-sub_pellicular_microtubule-semantic
+    segmentation_type: binary
+reasons:
+  - "raw with tiff-zip-deflate64-imod-lines-krokicki-131 instead of the draft's tiff-zip-member-krokicki-17: c02_wholecell.tif is the only member of c02_wholecell.zip and is compressed with Deflate64 (zip method 9), which Python's zipfile and so every other zip reader here refuses. This snippet inflates it itself from range reads of the zip (5,146,365,130 B, never staged whole). No params"
+  - "what the TIFF is, read from its header (the record had it from the Zenodo description only): an ImageJ 1.48v stack with one IFD and images=1024, big-endian, uncompressed, 16 bits per sample, 4096 x 1024 pixels, 1024 planes of 8,388,608 B one after another from byte 22,775 (22,775 + 1024 x 8,388,608 = 8,589,957,367 B, the member's size). So zyx 1024 x 1024 x 4096 uint16, not the record's uint8: the dtype warning is expected. The header states no pixel size; voxel_size_nm is None"
+  - "label with the same snippet instead of the draft's imod-model-mask: c02_spjoin.mod has one object (number 1, unnamed, open, 142 contours of which one is empty, 5,186 points), whose contours run through sections (z 39 to 1026), which imod-model-mask refuses. They are drawn as 3D lines, 1 on a line and 0 elsewhere. object is left at its default, the model's only object; the draft's draw: outline is not a param of this snippet (lines are all it draws)"
+  - "the label's urls hold the raw's url as well: the model's image is x, y, z = 4284 x 2112 x 1074 (its header) and the stack is 4096 x 1024 x 1024, so the label is drawn on the stack's grid, read from the TIFF header (no plane is inflated for it)"
+  - "origin 94,544,25: the stack is the centre crop of the model's image, (4284-4096)/2, (2112-1024)/2, (1074-1024)/2. Measured on planes 0 to 139 of the stack (32,347 line voxels fall there): the raw, minus its mean over 33 x 33 pixels, taken under the lines for every origin x 86..102, y 538..554, z 21..29. In units of that high-passed raw's standard deviation the lines are darkest at x 94-95 (-1.29; -0.71 at 86, -0.98 at 102) and at z 25 (-1.29; -1.12 at 21, -0.86 at 29); along y the profile is two dark troughs at 540 (-1.14) and 546 (-1.29) with a lighter ridge at 543 (-0.53) between them and +0.8 beyond 552: the two walls of a microtubule on either side of its traced axis. The crop's 544 is within a pixel of that ridge; all model points lie inside the stack with it (x 59..3525, row 57..989, z 14..1001)"
+  - "y_origin left at its default, bottom (IMOD's y counts up from the bottom row; row = 2112 - y - 544): with it the lines are -1.29 standard deviations dark at the origin above; with y_origin top no origin within x 70..118, y 520..568, z 19..31 gives more than 0.09 either way"
+  - "label_key manual_gt-sub_pellicular_microtubule-semantic and segmentation_type binary, the draft's: annotations traced by hand in 3dmod, one class, a {0,1} mask. The mask is the traced axis of each microtubule, one voxel wide, not its body: on a plane a microtubule shows as the short run of pixels where its axis passes that section"
+  - "only the record's sample cell c02 is bound. c01 and c03 read the same way, one raw and one label per cell (c0N_wholecell.zip::c0N_wholecell.tif with c0N_spjoin.mod); their origin must be found again if their shapes differ"
