@@ -1,0 +1,93 @@
+record: zenodo-7657731-cryptosporidium-giardia-yolo
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: jpeg-yolo-boxes-rar5-data-yaml-krokicki-373
+  urls:
+  - https://zenodo.org/api/records/7657731/files/Cryptosporidium_dataset.rar/content
+  params:
+    glob: optical_microscopy_images/*/images/*.jpg
+- snippet: jpeg-yolo-boxes-rar5-data-yaml-krokicki-373
+  urls:
+  - https://zenodo.org/api/records/7657731/files/Cryptosporidium_dataset.rar/content
+  params:
+    glob: phase_contrast_microscopy_images/*/images/*.jpg
+labels:
+- snippet: jpeg-yolo-boxes-rar5-data-yaml-krokicki-373
+  urls:
+  - https://zenodo.org/api/records/7657731/files/Cryptosporidium_dataset.rar/content
+  params:
+    glob: optical_microscopy_images/*/images/*.jpg
+    tables: optical_microscopy_images/*/labels/*.txt
+    tables_without_image: skip
+    boxes: semantic
+    classes: [Giardia, C. parvum]
+  pairs_with: 0
+  label_key: unknown-cryptosporidium_giardia-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-rar5-data-yaml-krokicki-373
+  urls:
+  - https://zenodo.org/api/records/7657731/files/Cryptosporidium_dataset.rar/content
+  params:
+    glob: phase_contrast_microscopy_images/*/images/*.jpg
+    tables: phase_contrast_microscopy_images/*/labels/*.txt
+    boxes: semantic
+    classes: [Giardia, C. parvum]
+  pairs_with: 1
+  label_key: unknown-cryptosporidium_giardia-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  jpeg-yolo-boxes-rar5-data-yaml-krokicki-373 for the raw and the labels, instead of the draft's two snippets:
+  the record's only data URL is one RAR 5 archive (147,486,258 bytes, 3,468 members: 1,876 stored, 1,592 packed
+  with RAR's method 3, none solid) of JPEGs and YOLO tables. tiff-yolo-boxes-rar5-krokicki-149 refuses the JPEGs
+  ('not a TIFF file') and jpeg-rar5-csv-box-rows-krokicki-213 wants CSV tables with a header. This snippet reads
+  both kinds of member, so a label and its raw are listed, ordered and sized by the same code. While testing,
+  every member was unpacked and passed the CRC32 of its header
+- >-
+  url: the archive's plain url (the record's download_url), without ::<glob>, which is a zip member address the
+  harness would expand through a zip directory; the members are chosen by params instead
+- >-
+  raw, two arrays, one per modality folder as in the draft (optical_microscopy_images, 521 images;
+  phase_contrast_microscopy_images, 1,206), each glob <set>/*/images/*.jpg spanning train, valid and test: one z
+  plane per image in member name order, zcyx (n, 3, 640, 640) uint8 with R, G, B as c (record channels 3), a
+  stack of independent 2D fields, not a volume (record dimensionality 2D). All 1,727 JPEGs were decoded while
+  testing and every one is 640 x 640 x 3 (record shape [640, 640, 3]), baseline, without EXIF
+- >-
+  labels, tables <set>/*/labels/*.txt with the glob of the raw each pairs with: a table belongs to the image
+  with its stem in the folder one name away (valid/labels/42color.txt and valid/images/42color.jpg; record
+  alignment_notes), and plane k of a label is the table of plane k of its raw. The rows are 'class_id x_center
+  y_center width height' as fractions of the 640 x 640 image: 2,605 rows in the tables that have an image
+  (optical 1,625, phase contrast 980), every one of five fields. Drawn on the images, the boxes frame the cysts
+  and oocysts, which settles the centre convention
+- >-
+  tables_without_image: skip, on the optical labels only: optical_microscopy_images/valid/labels holds 114
+  tables for 104 images (the record's 10 extra label files). The 10 without an image are 41color(1).txt,
+  429color(1).txt, 42color(1).txt, 432color(1).txt, 435color(1).txt, 438color(1).txt, 440color(1).txt,
+  448color(1).txt, 450color(1).txt and 454color(1).txt; each is byte for byte the table without '(1)' beside it,
+  which has its image, so they are file-manager copies and leaving them out loses no box. Every image has a
+  table, and every phase-contrast table has an image, so those labels carry no such param
+- >-
+  boxes: semantic, as in the draft, so that the two organisms stay apart: a box is filled with its class id + 1;
+  where boxes overlap the smaller one is on top
+- >-
+  classes [Giardia, C. parvum]: read from the archive, not guessed. Both data.yaml (packed members of the
+  archive, optical_microscopy_images/data.yaml and phase_contrast_microscopy_images/data.yaml) say names
+  [Giardia, C. parvum], so class id 0 is Giardia (semantic id 1) and class id 1 is C. parvum, Cryptosporidium
+  parvum (semantic id 2): the reverse of the order in which the record's title names the two. The snippet
+  raises unless `classes` equals the data.yaml's names. It agrees with the pixels: the boxes of class 0 frame
+  large oval cysts (median 65 x 63 pixels optical, 72 x 76 phase contrast), those of class 1 small round oocysts
+  (18 x 17 and 36 x 35)
+- >-
+  empty tables: 590 tables have no row (134 optical, 456 phase contrast) and read as all-background planes. The
+  twelve such images looked at show the counting chamber's grid, debris or an empty field and nothing that
+  plainly is a cyst, so they look like fields without (oo)cysts kept as negatives; the archive does not say so. They stay in the arrays because a label must have the planes of
+  its raw; a crop without a label pixel is rejected by the crop job, so nothing is cropped from them
+- >-
+  label_key unknown-cryptosporidium_giardia-semantic, from the draft: annotations.source unknown; class slug
+  from the record's two organisms; one id per class -> semantic. These are filled detection boxes, not outlines
+- >-
+  voxel size: none; the snippet reports None, the record's voxel_size_nm is null and its notes say no pixel
+  size was found (the images are 640 x 640 exports)
+- >-
+  not bound: the two labels.cache files (Ultralytics caches of the same tables)
