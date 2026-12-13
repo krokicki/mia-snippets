@@ -1,0 +1,10 @@
+name: tiff-zip-name-boxes-krokicki-250
+spec_version: 1
+summary: One box per image that exists only in a file name. Zip members named `<stem>[y1, y2, x1, x2].tif` (each a TIFF copy of an image with the box drawn on it; first and last row, first and last column, 0-based, both included), chosen by glob, as a label stack with the box filled with 1, one file per z plane, paired by stem with the images named in `images`. No pixel is read; one TIFF header gives the grid.
+formats: [tiff]
+containers: [zip]
+params:
+  images: {type: list, required: false, doc: "the urls (globs) of the images the boxes were drawn on, as the paired raw's binding gives them. Their stems (file names without extension) must be the box files' stems (the name before the '['), one to one; a difference raises and lists the stems on either side. The planes then follow the images: each url's files sorted by stem, urls in binding order, which is the order tiff-jpeg-voc-zip-glob gives a raw. Without it the planes are the box files sorted by stem and nothing checks the pairing; reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [figshare-24712389-opisthorchis-viverrini-egg-detection]
+supersedes: null

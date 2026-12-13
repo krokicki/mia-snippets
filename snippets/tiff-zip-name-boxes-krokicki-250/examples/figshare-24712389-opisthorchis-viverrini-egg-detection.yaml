@@ -1,0 +1,22 @@
+record: figshare-24712389-opisthorchis-viverrini-egg-detection
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: tiff-jpeg-voc-zip-glob
+    urls: ["https://ndownloader.figshare.com/files/43420104::03_obj_det_testing_dataset/*.tif"]
+    params: {}
+labels:
+  - snippet: tiff-zip-name-boxes-krokicki-250
+    urls: ["https://ndownloader.figshare.com/files/43420101::04_bounding_box_expert/*.tif"]
+    params: {images: ["https://ndownloader.figshare.com/files/43420104::03_obj_det_testing_dataset/*.tif"]}
+    pairs_with: 0
+    label_key: manual_gt-opisthorchis_viverrini_egg-instance
+    segmentation_type: instance
+reasons:
+  - "raw: the 148 RGB TIFF fields of 03_obj_det_testing_dataset.zip (record technical.arrays: yxs 1920 x 2448 x 3 uint8), one file per z plane with the samples as c, read by tiff-jpeg-voc-zip-glob as in the draft: zcyx [148, 3, 1920, 2448]"
+  - "label snippet tiff-zip-name-boxes-krokicki-250 instead of the draft's tiff-zip-glob-rgb: the expert annotation is one box per field that exists only in the member names of 04_bounding_box_expert.zip, 'Ov(Pt)_NNNN[a, b, c, d].tif', each a copy of the field with the box drawn on it. A reader of those pixels yields a photograph, not a label (the draft's smoke error); this snippet paints the box from the name, zyx [148, 1920, 2448] uint8, 1 inside the box and 0 elsewhere, and reads no pixel"
+  - "the four numbers are read as [y1, y2, x1, x2], first and last row and first and last column, 0-based and inclusive, not the record's guess [y1, x1, y2, x2]: in all 148 files the drawn frame (RGB 237, 28, 36, 5 px thick) has its outer edge exactly on rows a..b and columns c..d and that colour occurs nowhere else in the file (every file fetched and decoded while the snippet was written; see its README). The record's alignment_notes should be corrected"
+  - "params.images is the raw's own url: the snippet pairs each box file with the image of the same stem (the name before the '['), raises when the stems of the two zips differ, and orders its planes as tiff-jpeg-voc-zip-glob orders the raw's files (by stem), so label plane k is the box of raw plane k. The 148 stems of the two zips are the same. Checked on planes 0, 5, 18, 76, 115 and 147: the raw plane equals the box-drawn file of the same stem at every pixel off the frame, and the label's rectangle has the frame's bounding box"
+  - "label_key: annotations.source manual -> manual_gt; class 'Opisthorchis viverrini egg' (the label array's only class, id 1) -> opisthorchis_viverrini_egg, as in the draft"
+  - "NEEDS A HUMAN DECISION, segmentation_type instance: the record's encoding is 'other' (a box in a file name), which has no segmentation_type. Each field carries exactly one expert box, so the one id 1 per plane is that box as an instance, and it equals the class id; semantic or binary would hold the same pixels. It is a filled rectangle around the egg, not the egg's outline (148 to 287 rows by 142 to 289 columns, 0.93% of a field on average): a consumer must not take it for a pixel-accurate mask, and an egg the expert did not box, if a field holds a second one, is background"
+  - "the 7,400 + 40 classification PNG patches (zips 01, 02) are not bound: their only annotation is a whole-image class from the folder name, which is no mask, and most are augmented copies; zips 05-07 are model outputs"
