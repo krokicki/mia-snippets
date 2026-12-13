@@ -1,0 +1,59 @@
+record: mendeley-z6459vntbr-microplastics-sem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: the 173 images no larger than 900x1280 and larger than 561x800 (126 of 900x1280, 39 of 898x1280, 7 of 899x1279, 1 of 850x1280)
+  - snippet: png-zip-canvas-mixed-masks-krokicki-324
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/f8748b29-cb4a-4a83-9c62-957d5b04dddd"]
+    params: {glob: "dataset1/[[]datasets_full[]]_Exp1_Exp4/image/*.png", canvas: [900, 1280], skip_larger: true, skip_fitting: [561, 800], count: 173}
+  # raw 1: the 58 images larger than 1080x1536 (57 of 1800x2560, 1 of 1794x2560)
+  - snippet: png-zip-canvas-mixed-masks-krokicki-324
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/f8748b29-cb4a-4a83-9c62-957d5b04dddd"]
+    params: {glob: "dataset1/[[]datasets_full[]]_Exp1_Exp4/image/*.png", canvas: [1800, 2560], skip_fitting: [1080, 1536], count: 58}
+  # raw 2: the 4 images of 1080x1536
+  - snippet: png-zip-canvas-mixed-masks-krokicki-324
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/f8748b29-cb4a-4a83-9c62-957d5b04dddd"]
+    params: {glob: "dataset1/[[]datasets_full[]]_Exp1_Exp4/image/*.png", canvas: [1080, 1536], skip_larger: true, skip_fitting: [900, 1280], count: 4}
+  # raw 3: the 2 images of 561x800
+  - snippet: png-zip-canvas-mixed-masks-krokicki-324
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/f8748b29-cb4a-4a83-9c62-957d5b04dddd"]
+    params: {glob: "dataset1/[[]datasets_full[]]_Exp1_Exp4/image/*.png", canvas: [561, 800], skip_larger: true, count: 2}
+labels:
+  - snippet: png-zip-canvas-mixed-masks-krokicki-324
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/f8748b29-cb4a-4a83-9c62-957d5b04dddd"]
+    params: {glob: "dataset1/[[]datasets_full[]]_Exp1_Exp4/image/*.png", canvas: [900, 1280], skip_larger: true, skip_fitting: [561, 800], count: 173,
+             masks: ["/image/", "/label/"]}
+    pairs_with: 0
+    label_key: manual_gt-microplastic-semantic
+    segmentation_type: binary
+  - snippet: png-zip-canvas-mixed-masks-krokicki-324
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/f8748b29-cb4a-4a83-9c62-957d5b04dddd"]
+    params: {glob: "dataset1/[[]datasets_full[]]_Exp1_Exp4/image/*.png", canvas: [1800, 2560], skip_fitting: [1080, 1536], count: 58,
+             masks: ["/image/", "/label/"]}
+    pairs_with: 1
+    label_key: manual_gt-microplastic-semantic
+    segmentation_type: binary
+  - snippet: png-zip-canvas-mixed-masks-krokicki-324
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/f8748b29-cb4a-4a83-9c62-957d5b04dddd"]
+    params: {glob: "dataset1/[[]datasets_full[]]_Exp1_Exp4/image/*.png", canvas: [1080, 1536], skip_larger: true, skip_fitting: [900, 1280], count: 4,
+             masks: ["/image/", "/label/"]}
+    pairs_with: 2
+    label_key: manual_gt-microplastic-semantic
+    segmentation_type: binary
+  - snippet: png-zip-canvas-mixed-masks-krokicki-324
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/f8748b29-cb4a-4a83-9c62-957d5b04dddd"]
+    params: {glob: "dataset1/[[]datasets_full[]]_Exp1_Exp4/image/*.png", canvas: [561, 800], skip_larger: true, count: 2,
+             masks: ["/image/", "/label/"]}
+    pairs_with: 3
+    label_key: manual_gt-microplastic-semantic
+    segmentation_type: binary
+reasons:
+  - "png-zip-canvas-mixed-masks-krokicki-324 for raw and labels instead of the draft's png-zip-canvas-glob-krokicki-73: the 237 masks of label/ are 147 8-bit grey, 83 1-bit grey and 7 8-bit RGB-with-alpha PNGs (all 237 decoded), and krokicki-73 wants every mask of an array to have the first one's bit depth and colour type and returns stored values. This snippet reads every layout into one array as a binary mask, 0 and 255"
+  - "urls: dataset1.zip itself (file id f8748b29-... from the record's technical.notes and technical.sample.urls) with the folder pattern in params.glob; glob is the record's raw path_pattern with '[' written '[[]' and ']' written '[]]' (fnmatch), anchored at dataset1/ so that the 103 ._* files under __MACOSX/ are left out"
+  - "the planes are padded: each image's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is 0, which is not data. Four size classes keep that to 0.09% of raw 0, 0.006% of raw 1 and nothing of raws 2 and 3 (at most 50 of 900 rows on one plane, the 850x1280 image); nothing is cropped or resampled"
+  - "four size classes instead of the draft's two, from the sizes the snippet's open error lists (126 of 900x1280, 57 of 1800x2560, 39 of 898x1280, 7 of 899x1279, 4 of 1080x1536, 2 of 561x800, 1 of 850x1280, 1 of 1794x2560; height x width): the draft put the 561x800 images on a 900x1280 canvas and the 1080x1536 images on an 1800x2560 one, planes that are 61% and 64% fill. Raw 0: canvas [900, 1280], skip_larger true, skip_fitting [561, 800] (173 images). Raw 1: canvas [1800, 2560], skip_fitting [1080, 1536] (58). Raw 2: canvas [1080, 1536], skip_larger true, skip_fitting [900, 1280] (4). Raw 3: canvas [561, 800], skip_larger true (2). Every one of the 237 images is in exactly one array"
+  - "count 173, 58, 4 and 2: the planes of each array at record_commit, so that a changed zip fails at open instead of shifting z"
+  - "masks ['/image/', '/label/']: the record's alignment_notes say image and label pair by identical file name in image/ and label/; all 237 images have a mask of their own height and width (the snippet checks every mask's header at open). Each label takes its raw's urls, glob, canvas, skip_larger, skip_fitting and count, so both choose the same images and plane k of both is the k-th of them in member name order"
+  - "threshold left at the snippet's 128, as the record's alignment_notes say (threshold at 128): 79 of the 147 8-bit grey masks hold values between 1 and 254 (0.09% of those masks' pixels, 80% of them within one pixel of the outline), which are smoothed edges; the foreground is 13.499% of the pixels at threshold 1, 13.460% at 128 and 13.412% at 255. The 1-bit and RGB-with-alpha masks hold black and white only. segmentation_type binary then takes the array's 255 as foreground (record classes: 255 microplastic, 0 background)"
+  - "label_key manual_gt-microplastic-semantic and segmentation_type binary: as in the draft (annotations drawn by hand, one class, record encoding binary)"
+  - "each array is a stack of independent 2D micrographs in member name order, not a volume (record dimensionality 2D); voxel size none: the record says the pixel size differs by magnification and is in per-image settings files of dataset3, not in the PNGs"
