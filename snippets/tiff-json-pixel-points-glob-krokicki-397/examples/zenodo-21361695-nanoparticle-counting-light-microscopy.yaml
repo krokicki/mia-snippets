@@ -1,0 +1,99 @@
+record: zenodo-21361695-nanoparticle-counting-light-microscopy
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 30296aa8628bfb0fd7f99ff2e92da9cc7eba4251
+raw:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/img_patch/*.png
+  params: {}
+- snippet: tiff-json-pixel-points-glob-krokicki-397
+  urls:
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/Full_size_image_annotation/IMG/*.tiff
+  params:
+    skip: [Tianle10ng_0210, Tianle1ug_0208, Tianle1ug_0210]
+labels:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/img_mask/*.png
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+- snippet: tiff-json-pixel-points-glob-krokicki-397
+  urls:
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/Full_size_image_annotation/IMG_ANN/*.json
+  params:
+    images:
+    - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/Full_size_image_annotation/IMG/*.tiff
+    skip: [Tianle10ng_0210, Tianle1ug_0208, Tianle1ug_0210]
+    outside: drop
+  pairs_with: 1
+  label_key: manual_gt-nanoparticle-points
+  segmentation_type: instance
+reasons:
+- >-
+  raw 0 / label 0, from the draft unchanged (png-zip-grey-glob-krokicki-92, no params): record arrays
+  Dataset/img_patch/*.png and Dataset/img_mask/*.png, 508 grey uint8 600x960 PNGs each with the same file names,
+  one file per z plane in the urls' order, so patches and masks pair plane for plane. They pass smoke as the
+  draft binds them, so they keep the snippet they were tested with; this snippet reads TIFFs and JSON only
+- >-
+  label 0 key manual_gt-nanoparticle-semantic, segmentation_type binary (from the draft): annotations.source
+  manual; record encoding binary; README: the masks' foreground is the human dot annotation of the particle
+  centre (stored as 255, not the README's 1)
+- >-
+  raw 1: tiff-json-pixel-points-glob-krokicki-397 instead of the draft's tiff-json-class-points-glob-i311. Its
+  image form reads the same members into the same array (single-page grey uint8 TIFFs, 1200x1920, LZW, one
+  file per z plane sorted by name), and it has the skip that the label needs on its raw too. All 130 TIFF
+  headers were read while testing: every one is one page, YX, 1200x1920, uint8
+- >-
+  label 1: the JSON files of Full_size_image_annotation/IMG_ANN, one per TIFF of the same stem, each
+  {"img_name": <str>, "labels": [[a, b], ...]} (record encoding points-table, alignment same-grid). The
+  draft's snippet reads BreCaHAD's layout (class keys holding {x, y} fractions) and refuses these files; this
+  one marks the points of labels on the grid of the TIFF of the same stem, one z plane per image in the
+  image array's order
+- >-
+  images on label 1: the urls of raw 1 exactly as raw 1 lists them, so z index k of the label is the
+  annotation of z index k of the raw; the snippet refuses to open unless images and JSON files pair one to one
+  by stem. Pairing is by file name, not by img_name: of the 130 files, img_name is the JSON's own name in 60,
+  its TIFF's name in 18 and another image's name in 52 (43 of them of images that are not in the deposit).
+  Checked on the pixels: the particles are dark, and the images are on average 11.4 grey levels below their
+  median at the points of the JSON of their own stem; for the 9 files whose img_name names another TIFF of the
+  deposit, -8.4 to -13.5 on the TIFF of the same stem against -1.1 to +0.7 on the TIFF img_name names
+- >-
+  coordinate order (row, column), fixed in the snippet and settled on the data, not taken from the README,
+  which calls the pairs [x, y]: over all files the first value ranges -4..1288.3 and the second 0.4..1921 on
+  1200 (rows) x 1920 (columns) images. The deposit's own dot masks (img_mask/<stem>_<k>.png, patch k being
+  the image's top-left, top-right, bottom-left, bottom-right quarter for k = 0..3, which the 508 patches
+  match pixel for pixel) have a dot at (floor(first), floor(second)) of every one of the 23,948 points that
+  lie inside their image; with the values exchanged 9 dots match. The images are 11.4 grey levels below their
+  median at the points, 0.2 to 0.3 below with the points mirrored in rows or columns or exchanged, and
+  between 1.7 below and 0.4 above with the points moved 15 px: no flip, transpose or offset
+- >-
+  skip [Tianle10ng_0210, Tianle1ug_0208, Tianle1ug_0210] on raw 1 and label 1: the labels of these three
+  JSON files is null, not a list. They are the three images the deposit has no patches and masks of, and other
+  1 ug samples hold hundreds of particles (Tianle1ug_0406: 727), so null means not annotated, not empty; a
+  label plane without points would say the image has no particles. The snippet raises on null and names the
+  stem; with the same skip on both arrays they have the same 127 planes
+- >-
+  outside drop: 11 of the 23,959 points are in no pixel of their 1200x1920 image, in 8 files: rows -4, -2
+  (twice), -1 (twice) and 1200, columns 1920 (twice) and 1921 (twice), and one point at row 1288.3 of
+  10min-1fm21-0.150NPs.json. A centre outside the image has no pixel on its grid, and the last one is 88 px
+  below the image, where clip would put a point on the bottom edge that marks nothing; so they are dropped,
+  and the planes hold 23,948 points. Without the param the snippet raises on these 8 files
+- >-
+  segmentation_type instance, label_key manual_gt-nanoparticle-points (from the draft): a pixel holds the
+  1-based position of its point in the file's labels list, one id per particle (annotations.source manual,
+  encoding points-table). The label is a points table, not a mask: one pixel per particle at its centre, like
+  the deposit's own dot masks (radius left at 0, since the files give no size and a disc would invent an
+  extent), so 0 means no point here, not background
+- >-
+  raw 0 and raw 1 hold the same pixels: the 508 patches are the four quarters of 127 of the TIFFs (the ones
+  not skipped), pixel for pixel, and label 0's dots are label 1's points (plus 20 dots on image edges and in
+  two images that the JSON files do not have). Both pairs are bound as the draft has them, since the record
+  lists them as separate arrays; a production binding that wants each field of view once keeps one pair
+- >-
+  no voxel size bound: the TIFFs' resolution tags are the 72 dpi default and the JSON has none (record
+  voxel_size_nm null). Synthetic_dataset.zip is left unbound, as in the draft
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet
