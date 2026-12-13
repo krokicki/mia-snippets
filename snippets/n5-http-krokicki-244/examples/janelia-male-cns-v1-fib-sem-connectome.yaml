@@ -1,0 +1,23 @@
+record: janelia-male-cns-v1-fib-sem-connectome
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: n5-http-krokicki-244
+    urls: ["https://storage.googleapis.com/flyem_cns_z0720_07m_dvidcoords_n5/s0/attributes.json"]
+    params: {}
+labels:
+  - snippet: precomputed-http-brotli-krokicki-71
+    urls: ["https://storage.googleapis.com/flyem-male-cns/v1.0/segmentation/info"]
+    params: {}
+    pairs_with: 0
+    label_key: proofread-cell-instance
+    segmentation_type: instance
+reasons:
+  - "n5-http-krokicki-244 for the raw: the record's first raw array (technical.arrays[0], format n5, path_pattern flyem_cns_z0720_07m_dvidcoords_n5/s0) is an N5 dataset of plain objects in a public GCS bucket, the aligned EM as acquired ('uncompressed and without CLAHE'); zarr2-http-krokicki-37 answers '.zarray not found' and n5-zip-dataset-krokicki-208 wants a zip, so this snippet reads it"
+  - "raw url is the record's sample url .../flyem_cns_z0720_07m_dvidcoords_n5/s0 with '/attributes.json' appended: the snippet takes the dataset directory or its attributes.json, the directory answers 404 and attributes.json is an object with validators, which `harness fetch` and the prefetch of `harness stage` (they fetch every binding url whole) need"
+  - "no params on the raw: axes zyx is the default, and the container's root attributes.json names the stored dimensions x, y, z; s0 opens as zyx 134576x78317x94088 uint8, the record's shape, and its voxel size 8 nm comes from the root's pixelResolution (8, 8, 8 nm) times scales[0] (1, 1, 1), the record's imaging.voxel_size_nm"
+  - "precomputed-http-brotli-krokicki-71 for the label, as in the issue's draft (record technical.arrays format precomputed, compressed_segmentation); its url is the record's sample url with '/info' appended, the form that snippet's README prefers; scale 0 (default) is zyx 134576x78317x94088 at 8 nm"
+  - "pairs_with 0 and no grid on the label: the segmentation's scale 0 and the N5 s0 have the same shape, the same 8 nm voxels and the label's voxel_offset is 0 (record alignment same-grid: 'same 8 nm extent as the EM, voxel offset 0'), so the two pair shape for shape; checked on crops, where the body outlines follow the membranes of the N5 raw"
+  - "label_key proofread-cell-instance, as in the issue's draft: annotations.source proofread; the record and the bucket README call it the proofread neuron segmentation (body ids) -> cell; record encoding instance-ids -> instance"
+  - "the record's second raw array, the CLAHE jpeg precomputed copy (flyem-male-cns/em/em-clahe-jpeg), is not listed: it is the same tissue on the same grid, contrast-adjusted and lossy, and precomputed-http-brotli-krokicki-71 already reads it (the issue's draft passes smoke with it); listing it beside the N5 would crop every region twice"
+  - "the 16 nm nuclei label (flyem-male-cns/v1.0/malecns-v1.0-nuclei-seg-16nm) is not listed: the issue leaves its kind undecided (record encoding unknown; a few ids with many components each per plane), and it needs a 16 nm raw. When it is decided, note that the N5's s1 is zyx 67288x39158x47044 while the CLAHE layer's 16 nm scale is 67288x39159x47044 and the nuclei layer 67328x39168x47040: the precomputed snippet's `grid` puts the nuclei label on the CLAHE scale, not on the N5 s1, which differs from it by one row in y"

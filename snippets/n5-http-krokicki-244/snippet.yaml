@@ -1,0 +1,10 @@
+name: n5-http-krokicki-244
+spec_version: 1
+summary: "One dataset of an N5 container stored as plain objects under an HTTP(S) URL (the dataset's directory or its attributes.json; a bucket over https, no directory listing needed), read block object by block object, <dataset>/<x>/<y>/<z>: attributes.json gives dimensions, blockSize, dataType and compression (raw, gzip, bzip2, xz, zstd, blosc); the file's x,y,z order is presented as zyx, big-endian blocks as native. Only the start of a block object is fetched and inflated, as far as the planes a read needs; a block the server answers 404 for reads as 0, and a block padded past the array's edge is cut there. Voxel size from pixelResolution times the downsampling factors, on the dataset or on the multiscale group above it (pixelResolution and scales). A url that names a group lists the datasets under it."
+formats: [n5]
+containers: [http, s3]
+params:
+  axes: {type: str, required: false, doc: "one czyx letter per dimension in the order the array is presented in, which is the file's reversed (N5 counts x first): 'zyx' for dimensions x,y,z. The default is what the file's `axes` attribute names (on the dataset or the group above it), else yx or zyx by rank; a dataset of four dimensions, or one whose names are no czyx letters, needs it, and the error then gives the stored dimensions and their names; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [janelia-male-cns-v1-fib-sem-connectome]
+supersedes: null
