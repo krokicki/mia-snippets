@@ -1,0 +1,11 @@
+name: tiff-stack-found-mask-box-krokicki-343
+spec_version: 1
+summary: "One uncompressed TIFF stack whose planes lie in the file one after another (ImageJ stacks, the single-IFD ones past 4 GB included), from a plain url, read by byte range, row by row: an id mask (zyx; float ids as uint32, each value checked to be a whole number >= 0), or an RGB image (zyxc). With `mask_url` the image is cut to the box of its id mask, a stack of the same z count that is smaller in y and x and whose offset inside the image no file states: the offset is found from the data on the first read, as the y/x shift at which the mask's boundaries (outlines of the ids and the gaps between them) correlate best with one channel of the image (a membrane stain, `boundary_channel`) on bands of five mid-stack planes; a search without a clear maximum raises with its scores instead of guessing, and `array.meta` reports the offset found. Bind the image with `mask_url` as raw and the mask with no params as its label: both are then on the mask's grid."
+formats: [tiff]
+containers: [http]
+params:
+  mask_url: {type: str, required: false, doc: "on an image (a file with samples): the plain url of the id mask this image is cut to, the file the paired label entry binds. The array is then the box of the image that the mask covers, at the offset found from the data (see README). Without it the file is presented whole. Which mask belongs to an image is the dataset's naming rule and is read from the file listing, not from this snippet; reason required in binding"}
+  boundary_channel: {type: int, required: false, doc: "with mask_url: 0-based index of the image channel that is bright along the boundaries of the mask's objects (a membrane or wall stain), which places the mask; default 1 (green of RGB). An index the image does not have raises with the image's channels, and a channel that does not follow the boundaries leaves the search without a clear maximum, which raises too; reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [s-biad2102-trout-adipocytes-3d-confocal]
+supersedes: null

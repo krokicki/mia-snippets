@@ -1,0 +1,51 @@
+record: s-biad2102-trout-adipocytes-3d-confocal
+record_commit: f93035c30cceeada87ae8ce65a9fac28ce7c0f02
+snippets_commit: d52416a96aab4fa5d93bec4a59f95d673f592bdf
+raw:
+- snippet: tiff-stack-found-mask-box-krokicki-343
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/102/S-BIAD2102/Files/trout_adipose_tissue/image/2022-04-08_M13_TA%20VISC_1407g_RGB.tif
+  params:
+    mask_url: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/102/S-BIAD2102/Files/trout_adipose_tissue/masks/2022-04-08_M13_TA%20VISC_1407g_RGB_cp_masks_filtre.tif
+- snippet: tiff-stack-found-mask-box-krokicki-343
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/102/S-BIAD2102/Files/trout_adipose_tissue/image/2022-05-02_M16_TA%20visc_833g_RGB.tif
+  params:
+    mask_url: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/102/S-BIAD2102/Files/trout_adipose_tissue/masks/2022-05-02_M16_TA%20visc_833g_RGB_cp_masks_Filtre.tif
+labels:
+- snippet: tiff-stack-found-mask-box-krokicki-343
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/102/S-BIAD2102/Files/trout_adipose_tissue/masks/2022-04-08_M13_TA%20VISC_1407g_RGB_cp_masks_filtre.tif
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-adipocyte-instance
+  segmentation_type: instance
+- snippet: tiff-stack-found-mask-box-krokicki-343
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/102/S-BIAD2102/Files/trout_adipose_tissue/masks/2022-05-02_M16_TA%20visc_833g_RGB_cp_masks_Filtre.tif
+  params: {}
+  pairs_with: 1
+  label_key: auto_pred-adipocyte-instance
+  segmentation_type: instance
+reasons:
+- 'Two of the 24 pairs: raw 1 / label 1 is the sample pair of record.technical.sample (the issue''s acceptance
+  pair, M16 visc 833g), raw 0 / label 0 an ordinary pair read before it (M13 VISC 1407g), so that the test shows
+  each pair getting its own offset. The other 22 pairs bind the same way, one raw and one label entry each (README:
+  all 24 were searched and found).'
+- 'snippet tiff-stack-found-mask-box-krokicki-343 instead of the draft''s tiff-zip-member-box-i90: each mask is
+  15-65 px smaller in y and x than its image and no file states where it lies, so the raw is the image cut to its
+  mask''s box at the offset the snippet finds from the data on the first read, and the label is the mask as it is;
+  both are then zyx 275 x 951 x 1410 (pair 0) and 267 x 932 x 1371 (pair 1), the raw with c = 3 (red Nile Red,
+  green 5-DTAF, blue empty).'
+- 'mask_url on each raw is its own mask, the url of the paired label entry: the record''s pairing rule, mask =
+  image stem + _cp_masks_Filtre.tif or _cp_masks_filtre.tif (both spellings occur; the masks/ listing gives the
+  one each stem has: filtre for M13 VISC 1407g, Filtre for M16 visc 833g).'
+- 'boundary_channel is left at its default 1 (green): 5-DTAF stains the membranes between the adipocytes (record
+  labels_stains), which is what the gaps and outlines of the mask follow. Offsets found: pair 0 y 15, x 10 of the
+  32 x 20 the sizes allow; pair 1 y 15, x 10 of 30 x 20 (README, with the scores).'
+- 'labels are presented as uint32: the masks are float32 files of whole-number ids (record dtype float32,
+  encoding instance-ids), which the snippet checks on every read; 0 is background.'
+- 'label_key auto_pred-adipocyte-instance and segmentation_type instance (from the draft): Cellpose output ->
+  auto_pred; class ''adipocyte (one ID per cell)''; encoding instance-ids -> instance.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'
