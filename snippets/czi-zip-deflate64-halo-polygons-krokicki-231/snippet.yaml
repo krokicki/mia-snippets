@@ -1,0 +1,11 @@
+name: czi-zip-deflate64-halo-polygons-krokicki-231
+spec_version: 1
+summary: "Raw and label of a brightfield slide scanned as a multi-scene Zeiss CZI and annotated in HALO, where both files are Deflate64 (method 9) or Deflate (method 8) members of one zip. Raw: one url <zip>::<member>.czi, a colour Axio Scan mosaic (Bgr24 tiles, JPEG XR) -> one scene (params.scene) as cyx uint8 red, green, blue, each full-resolution tile placed where the subblock directory says; voxel size from the CZI Scaling. The zip is read by range and never staged whole: the snippet inflates the member itself, sequentially, so opening a file costs the member up to its subblock directory once per job, and a read then costs the tiles it touches (access file). Label: urls hold the HALO .annotations member and the raw's CZI member (read for the scene's grid) -> yx uint16 instance ids on that scene: each Polygon region of the chosen annotation layers is filled with its 1-based number in file order, NegativeROA regions cut out. HALO vertices are pixels of the canvas of all scenes, x right and y down from the corner of the box of every scene's tiles."
+formats: [czi, other]
+containers: [zip, http]
+params:
+  scene: {type: int, required: false, doc: "raw and label: the scene (CZI dimension S, counted from 0 as the file's metadata numbers them: ScanRegion0 is 0) to read as one array. Default: the only scene of a file that has one; a file with several needs it, and the error lists them (index, name, size, position on the canvas, tiles, and for a label the polygons in each). A label and the raw it pairs with take the same scene"}
+  layers: {type: list, required: false, doc: "label only: the HALO annotation layer names (Annotation/@Name) whose polygons are the instances, e.g. ['Layer 1']. Default: the only layer of a file that has one; a file with several needs it, and the error lists them with their region counts. Reason required in binding when set"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-7319849-schistosoma-liver-histology-1bh]
+supersedes: null

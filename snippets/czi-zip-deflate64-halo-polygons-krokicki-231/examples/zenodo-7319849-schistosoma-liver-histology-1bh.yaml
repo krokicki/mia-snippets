@@ -1,0 +1,29 @@
+record: zenodo-7319849-schistosoma-liver-histology-1bh
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: czi-zip-deflate64-halo-polygons-krokicki-231
+    urls:
+      - https://zenodo.org/records/7319849/files/1BH_dataset.zip::1BH.5/21-0736_1BH.5_3_HE.czi
+    params:
+      scene: 0
+labels:
+  - snippet: czi-zip-deflate64-halo-polygons-krokicki-231
+    urls:
+      - https://zenodo.org/records/7319849/files/1BH_dataset.zip::1BH.5/21-0736_1BH.5_3_HE.annotations
+      - https://zenodo.org/records/7319849/files/1BH_dataset.zip::1BH.5/21-0736_1BH.5_3_HE.czi
+    params:
+      scene: 0
+    pairs_with: 0
+    label_key: manual_gt-granuloma-instance
+    segmentation_type: instance
+reasons:
+  - "raw with czi-zip-deflate64-halo-polygons-krokicki-231 instead of the draft's wsi-czi-svs-rgb: every member of 1BH_dataset.zip is Deflate64 (zip method 9), which the harness transport and every other CZI reader here refuse ('unsupported compression method 9'). This snippet inflates the member itself from range reads of the zip (36,276,645,001 B, never staged whole): 1BH.5/21-0736_1BH.5_3_HE.czi is 996,533,758 B in the zip and 1,033,276,192 B inflated, and opening it costs the member up to the end of its subblock directory (byte 796 M of the CZI), once per job"
+  - "scene 0, kept from the draft: the CZI holds three scenes (S), one per tissue section: 0 ScanRegion0 32520 x 43360 px at canvas y 1080, x 0 (567 tiles); 1 ScanRegion1 31440 x 43360 at y 0, x 77760 (551); 2 ScanRegion2 28200 x 41920 at y 2160, x 152640 (498). The record's shape 33600 x 194560 is the box of all three with unscanned glass between them (tiles cover about 38 % of it), so one scene is one array: cyx 3 x 32520 x 43360 uint8. The scan follows the tissue's outline, so tiles cover about 62 % of the scene's box and its corners read 0 (black), which the content filter drops. Only scene 0 is bound because the slide's 4 annotation polygons all lie in it; scenes 1 and 2 were not annotated (the dataset's README: generally the first and last sections were analysed)"
+  - "pixels: 1600 x 1200 Bgr24 JPEG XR tiles (quality 85, lossy) placed at the directory's positions, 10 % overlap, the higher M index on top; c is red, green, blue. The stored values are the camera's linear ones: the file's display setting asks for gamma 0.45, which a reader does not apply, so tissue is dark violet (about 130, 70, 175; nuclei 40, 17, 105; glass 210, 207, 222) and not the pink of a displayed H&E slide"
+  - "voxel size 219.595 nm from the CZI's Scaling (X = Y = 2.1959484750635077e-07 m), the record's value"
+  - "label with the same snippet instead of the draft's czi-jxr-mosaic-halo-xml, which gives one semantic id per layer and refuses colour tiles, several scenes and tiles that do not start at 0, 0. Its urls are the .annotations member and the raw's CZI member: the HALO XML holds coordinates only, and the CZI's directory gives the scene's grid; the two arrays share one parse of the CZI. The draft's params.layers is left out: the file has the one layer 'Layer 1', which is the snippet's default; scene 0 as the raw"
+  - "instance ids: each of the 4 Polygon regions (286, 619, 529 and 442 integer vertices, NegativeROA 0) is filled with its number in file order, 1 to 4, uint16; 0 elsewhere. One polygon outlines one granuloma around a single egg (README)"
+  - "coordinate frame, which the record leaves open: vertex X, Y are pixels of the canvas of all scenes (the file's SizeX x SizeY image), x right and y down from its corner; the snippet takes the scene's position (y 1080, x 0) off. Two findings. Extents: over the 11 annotation files of the zip X runs to 201,056 on slides whose scenes are about 43,000 px wide, in three groups that match the scenes, so the frame is not a scene's own. Pixels: for each of the 4 polygons, red minus blue inside the outline minus that in a ring around it (tissue pixels, 1/8 scale) is most negative at zero shift of all shifts on a 120 px grid within +-1440 px in y and x (-5.0, -4.7, -6.7, -3.5; granulomas are packed with nuclei and so bluer than liver), weaker at every 120 px shift (-4.7 to -2.1) and gone in the scene's own frame, 1080 px up (-0.2, +0.7, +0.1, +0.7). At 1/8 scale the outline of polygon 1 follows the edge of a granuloma with the egg at its centre"
+  - "label_key manual_gt-granuloma-instance and segmentation_type instance, the draft's: outlines drawn by hand in HALO, class granuloma, one id per polygon. The labels are not exhaustive: only granulomas around a single egg were outlined, so other granulomas in the section are 0, and the 4 polygons cover 0.6 % of the scene"
+  - "only the record's sample slide is bound, as the issue asks. The other 10 H&E slides bind the same way, one raw and one label per annotated scene (the snippet's error lists a file's scenes with the polygons in each); the 10 *_TRICH.czi slides read as raws with this snippet and have no labels. Their CZIs were not opened here (1.0 to 4.3 GB each), so they are not claimed"
