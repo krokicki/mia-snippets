@@ -1,0 +1,84 @@
+record: zenodo-24809804-nih3t3-hemocytometer-trypan-blue
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d8e14193da87ff2b60596ddf56486a9a6deb22e4
+raw:
+- snippet: csv-image-id-points-tiff-glob-krokicki-389
+  urls:
+  - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_raw_part1of4.zip::*_ch00_SV.tif
+  - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_raw_part2of4.zip::*_ch00_SV.tif
+  - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_raw_part3of4.zip::*_ch00_SV.tif
+  - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_raw_part4of4.zip::*_ch00_SV.tif
+  params: {}
+labels:
+- snippet: csv-image-id-points-tiff-glob-krokicki-389
+  urls:
+  - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_data_annotations_scripts.zip::marks_A1.csv
+  - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_data_annotations_scripts.zip::images.csv
+  params:
+    classes: [live, dead]
+    images:
+    - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_raw_part1of4.zip::*_ch00_SV.tif
+    - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_raw_part2of4.zip::*_ch00_SV.tif
+    - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_raw_part3of4.zip::*_ch00_SV.tif
+    - https://zenodo.org/records/24809804/files/NIH3T3_revalidation_raw_part4of4.zip::*_ch00_SV.tif
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: semantic
+reasons:
+- >-
+  csv-image-id-points-tiff-glob-krokicki-389 for the raw instead of the draft's tiff-json-class-points-glob-i311:
+  the draft's raw passes smoke as it is, but an example binding names the snippet it tests throughout, and this
+  snippet's image form reads the same members into the same array: 53 single-page RGB uint8 TIFFs (record
+  arrays[0]: yxs, 2048x3072x3) at the root of the four raw zips, zcyx [53, 3, 2048, 3072] with the samples R, G,
+  B as c 0..2 and one image per z plane. z is a stack of independent fields of view, not depth (record
+  dimensionality 2D). All 53 files were read while testing: every one is one uncompressed RGB page, 2048x3072,
+  uint8. No params
+- >-
+  raw urls, the draft's four globs in the draft's order: the planes are the members of part1of4 (14), then
+  part2of4, part3of4, part4of4 (13 each), each zip's sorted by name. That is not the order of the image ids
+  (plane 0 is 'h2 2_Image001_ch00_SV.tif' = S23; S01 = 'live dead_90 3_ch00_SV.tif' is plane 28), which is why the
+  label is placed by file name and not by position
+- >-
+  label urls [marks_A1.csv, images.csv] instead of the draft's [marks_A1.csv, one TIFF]: the marks table names an
+  image by id (image_id S01..S53; header image_id,x,y,label) and images.csv gives each id its file (header
+  image_id,file,...), so the second table is the second url. The snippet tells the two apart by their headers
+- >-
+  images: the four raw globs, exactly as the raw lists them, instead of the draft's params.image S01. The label's
+  planes are those 53 images in that order, each with the marks of the id images.csv gives its file name, so z
+  index k of the label is the annotation of z index k of the raw (label shape [53, 2048, 3072]). The snippet
+  refuses to open unless images and marked ids pair one to one; here all 53 images have marks (7 to 164 each)
+  and every id of the table has its image
+- >-
+  classes [live, dead]: the two values of the label column (2047 live and 672 dead rows), in the order of the
+  record's classes (arrays[1].classes), so id 1 is live and id 2 is dead. Checked on the pixels of all 53
+  images: blue minus red (9x9 mean) is 104.7 at the dead marks, 35.3 at the live marks and 70.9 at random
+  places in the counted squares, as Trypan blue staining the dead cells has it
+- >-
+  no origin: the A1 marks are in pixels of the image as written (README: origin top left; record alignment
+  same-grid). Checked on all 53 images: all 2719 marks are inside the image and inside the two counted squares
+  images.csv gives for it, and the local contrast (std of grey in a 15x15 window) is 19.8 at the marks against
+  4.3 to 5.7 with the marks moved 30 px left, right, up or down, 5.4 and 5.9 with the images.csv crop origin
+  subtracted or added, 3.9 and 6.9 mirrored in x or y, 7.0 with x and y exchanged and 4.2 at random places in
+  the squares; over moves of -40..40 px in steps of 4 it peaks at no move. The marks are hand clicks, not
+  centroids: the nearest mark of an observer (marks_O1-O4.csv, on its own frame) is a median 9.5 px away
+- >-
+  segmentation_type semantic: a pixel holds a class id, not an object id. The label is a points table, not a
+  mask: one pixel per marked cell (radius left at 0, since the table gives no outline or size and a disc would
+  invent an extent), so 0 means no mark here, not background. Only the cells inside the two counted corner
+  squares of each image are marked (record alignment_notes; images.csv square1/square2 x ranges and
+  square_y0..y1), so cells elsewhere in an image carry no mark
+- >-
+  7 of the 2719 rows repeat the pixel of an earlier row of their image (S11, S13, S19, S25, S31, S44, S45),
+  three of them with the other class (S13, S25, S45); the later row is kept, so the label holds 2712 marked
+  pixels, 2042 live and 670 dead
+- >-
+  label_key manual_gt-cell-points, the draft's key: annotations by a human annotator (A1) -> manual_gt, the marks
+  are cells, encoding points-table -> points
+- >-
+  marks_O1-O4.csv (record arrays[2]) is left unbound: each of the observers O1..O4 marked 26 or 27 of the 53
+  images, so a label of one observer pairs with a raw of that observer's images only, and binding it here would
+  put the same images into a second raw. The snippet reads it (observer: O1, and origin: [crop_x0, crop_y0],
+  since those marks are written with each image's crop origin added; see the snippet's README), tested on all
+  5829 rows
+- >-
+  no voxel size bound: the TIFFs carry the 72 dpi default and the tables none (record voxel_size_nm null)
