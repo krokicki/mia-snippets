@@ -1,0 +1,9 @@
+name: png-zip-outline-instance-ids-krokicki-371
+spec_version: 1
+summary: Instance outlines drawn in colours - 8-bit RGB PNGs in which every object is an unfilled outline, one pixel wide, in a colour of its own on black, the colours chosen file by file (no colour table) - from zip members or an HTTP directory chosen by glob (or plain urls), one file per z plane as zyx uint16 instance ids. Black is 0 and every other colour is one object, which is its outline and everything the outline encloses. Where another outline was drawn over an outline, its loose ends are joined over the pixels that hide it before it is filled; an outline that ends on the image's edge is closed by the edge. Objects are painted largest first, so a pixel inside several objects has the id of the smallest. Ids run from 1 in reading order of each colour's first pixel, unique within a plane only. Every file must have the first file's height and width.
+formats: [png]
+containers: [zip, http]
+params: {}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-13102958-bcell-fluorescence-contours]
+supersedes: null

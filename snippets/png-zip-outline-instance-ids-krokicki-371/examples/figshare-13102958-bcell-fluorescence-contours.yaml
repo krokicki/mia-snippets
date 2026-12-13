@@ -1,0 +1,61 @@
+record: figshare-13102958-bcell-fluorescence-contours
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 70cf85be34f6e2a018031a38792990878160415e
+raw:
+  # raw 0: F-actin (phalloidin), 21 fields
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://ndownloader.figshare.com/files/25115360::B cell microscopy images/cell[0-9]*.png"]
+    params: {}
+  # raw 1: DAPI, the same 21 fields
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://ndownloader.figshare.com/files/25115360::B cell microscopy images/nucleus[0-9]*.png"]
+    params: {}
+labels:
+  - snippet: png-zip-outline-instance-ids-krokicki-371
+    urls: ["https://ndownloader.figshare.com/files/25115360::B cell microscopy images/cell_gt*.png"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: png-zip-outline-instance-ids-krokicki-371
+    urls: ["https://ndownloader.figshare.com/files/25115360::B cell microscopy images/nucleus_gt*.png"]
+    params: {}
+    pairs_with: 1
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+reasons:
+- 'raw (from the draft): png-zip-grey-glob-krokicki-92 because the record says cell<n>.png and nucleus<n>.png are
+  grey images stored as RGB with identical samples (1040x1388x3 uint8); smoke opens both as (21, 1040, 1388) zyx
+  uint8 with no params. The globs cell[0-9]*.png and nucleus[0-9]*.png keep the *_gt files out (cell000 to
+  cell020, nucleus000 to nucleus020).'
+- 'F-actin and DAPI are bound as two raw arrays (from the draft), since the record says they are separate grey
+  images of the same field, each with its own ground truth.'
+- 'label snippet, instead of the draft''s placeholder png-rgb-colour-class-ids (which wants one colour table for
+  all files and reads a colour as a class): cell_gt<n>.png and nucleus_gt<n>.png are 8-bit RGB PNGs, 1040x1388,
+  with no chunks besides IHDR, IDAT and IEND, in which every object is an unfilled outline one pixel wide, in a
+  colour of its own, on black [0, 0, 0] (record encoding rgb-colors, "coloured outlines (not filled), one colour
+  per object"). All 42 files were decoded while the snippet was written: every pixel with equal R, G and B is
+  black, so the outlines are drawn on black and not over the image, and a file has 37 to 189 colours, 4543 in
+  all, different from file to file. png-zip-outline-instance-ids-krokicki-371 reads each file as one zyx plane
+  of uint16 instance ids made from that file alone, 0 for black, one id per colour, ids unique within a plane.'
+- 'What a label plane holds: every outline filled (the outline and all it encloses), not the outline pixels
+  alone, since the record gives these files as the ground truth of the cells and nuclei and an instance label
+  marks an object, not its edge. The snippet has no param for this. The annotated cells overlap (their outlines
+  cross), and a plane has one id per pixel: objects are painted largest first, so a pixel inside several objects
+  has the id of the smallest (in a file, 3.6 to 11.6 % of the labelled pixels of the cell masks and 0.7 to 5.0 %
+  of the nucleus masks lie in more than one object).'
+- 'Outlines hidden by other outlines: 1756 of the 4543 outlines enclose nothing in their own colour, because an
+  outline drawn later covers their pixels where two cross or touch; the snippet joins their loose ends over the
+  pixels of the covering outlines (7121 pixels in all). After that 4539 outlines enclose pixels; the 4 that do
+  not are remains of 4 to 8 pixels of nucleus outlines that are almost wholly covered (one each in
+  nucleus_gt008, 013, 015 and 016), which keep their own pixels as their object. No colour is used for two
+  objects in one file: every filled object is one connected piece.'
+- 'Pairing: cell<n>.png <-> cell_gt<n>.png and nucleus<n>.png <-> nucleus_gt<n>.png per the record''s
+  alignment_notes, same 1388x1040 grid; both globs sort by the same three-digit number, so plane k of a label is
+  the ground truth of plane k of its raw. As a check of the content, the mean image value under the labelled
+  pixels is 4.9 to 23.7 times the mean elsewhere for the 21 cell pairs and 8.4 to 17.9 times for the 21 nucleus
+  pairs.'
+- 'label_key (from the draft): annotations.source is unknown -> unknown; class cell / nucleus from the file names
+  and the record''s description; one colour per object -> instance.'
+- 'The label dtype is uint16 where the record says uint8 with axes yxs: the record describes the stored RGB
+  samples, and the snippet returns ids, not samples, so smoke warns about the dtype.'
