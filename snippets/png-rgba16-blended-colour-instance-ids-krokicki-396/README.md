@@ -70,6 +70,10 @@ Neither is needed for a mask on black, and neither needs anything but this snipp
   colours; the most frequent, as [r, g, b]: pixels, are [255, 255, 255]: 4434, [200, 30, 30]: 304, ...
   ```
 
+  A file with pixels of other colours than the background's but no flat block raises in the same way (outlines
+  without a filling, a picture without flat colours, or another background); a file that is all background is
+  an empty mask and reads 0.
+
   The ground of a mask is the colour with by far the most pixels. A file where no colour stands out so (a
   photograph, an overlay of the outlines on the image) is not an instance mask and is not bound.
 - **`objects: [n, ...]`**, optional: a check, not a choice. The number of objects each file holds, one integer

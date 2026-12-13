@@ -61,6 +61,14 @@ def _unpack(key: int) -> list[int]:
     return [key >> 32, key >> 16 & 65535, key & 65535]
 
 
+def _common(key: np.ndarray, depth: int) -> str:
+    """What a file offers a background: its number of colours and the most frequent with their pixel counts."""
+    keys, counts = np.unique(key, return_counts=True)
+    most = np.argsort(-counts, kind="stable")[:COMMON]
+    return (f"The file has {len(keys)} colours; the most frequent, as [r, g, b]: pixels, are "
+            + ", ".join(f"{_show(_unpack(int(keys[i])), depth)}: {int(counts[i])}" for i in most))
+
+
 def _flat(key: np.ndarray, ground: int) -> np.ndarray:
     """The centres of the flat blocks of a (Y, X) plane of colours: the pixels that are not `ground` and whose
     eight neighbours have their colour."""
@@ -222,14 +230,10 @@ class _Planes:
         ground = self._ground[0] << 32 | self._ground[1] << 16 | self._ground[2]
         outside = key == ground
         if not outside.any():
-            keys, counts = np.unique(key, return_counts=True)
-            most = np.argsort(-counts)[:COMMON]
             raise ValueError(f"{url}: no pixel has the background colour {_show(self._ground, depth)} "
-                             f"(params.background, black when absent). The file has {len(keys)} colours; the most "
-                             "frequent, as [r, g, b]: pixels, are "
-                             + ", ".join(f"{_show(_unpack(int(keys[i])), depth)}: {int(counts[i])}" for i in most)
-                             + ". Set params.background to the colour that lies between the objects; a file "
-                             "that has none (a photograph, an overlay) is not an instance mask")
+                             f"(params.background, black when absent). {_common(key, depth)}. Set "
+                             "params.background to the colour that lies between the objects; a file that has "
+                             "none (a photograph, an overlay) is not an instance mask")
         flat = _flat(key, ground)
         piece = _pieces(key, np.isin(key, np.unique(key[flat])))        # of the pixels of the colours of flat blocks
         is_object = np.zeros(int(piece.max()) + 1, bool)
@@ -244,6 +248,11 @@ class _Planes:
         colours[1:] = rgb.reshape(-1, 3)[first]
         edge = ~outside & (ids == 0)
         edges = int(np.count_nonzero(edge))
+        if n == 0 and edges:
+            raise ValueError(f"{url}: {edges} pixels are not the background colour {_show(self._ground, depth)} "
+                             "(params.background, black when absent), but no 3x3 block of one other colour exists, "
+                             "so the file holds no object that this snippet can find: outlines without a filling, "
+                             f"a picture without flat colours, or another background. {_common(key, depth)}")
         size = np.bincount(ids.ravel(), minlength=n + 1)        # the pixels of each object's own colour
         joined = _grow(ids, rgb, colours, np.asarray(self._ground), edge) if n and edges else 0
         want = None if self._objects is None else self._objects[k]
