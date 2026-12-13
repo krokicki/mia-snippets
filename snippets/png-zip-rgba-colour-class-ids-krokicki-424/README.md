@@ -134,14 +134,15 @@ adhesions, 3 lamellipodia and lamellar regions, 4 filopodia. The record took the
 colour names in the paper's figure legend, not from a stated RGB table.
 
 `harness smoke` on the binding, from an empty cache: `ok: true`, raws and labels `[267, 1600, 1600]`,
-`[30, 1600, 1600]`, `[30, 1600, 1600]`, `[30, 1600, 1600]`, no warnings, no errors, 1,568,361 bytes fetched, 62 s.
-A `harness crop --n 4` round after it made 4 crops (769,083 bytes, 36 s) with ids 0..4 in the label crops; laid
-over the raw crops, the classes follow the fibres, the bright patches at their ends and the sheets at the cell
-edge.
+`[30, 1600, 1600]`, `[30, 1600, 1600]`, `[30, 1600, 1600]`, no warnings, no errors, 1,568,361 bytes fetched, 70 s.
+Two `harness crop --n 4` rounds made 4 crops each (769,083 and 542,450 bytes, 36 and 30 s) with ids 0..4 in the
+label crops; laid over the raw crops, the classes follow the fibres, the bright patches at their ends and the
+sheets at the cell edge. `harness verify` on the second round reported one finding per crop, `crop.json has no
+licence`: the record block of the issue, which the test ran against, carries no licence.
 
-Zenodo limits requests, not bytes: it answered about one request in two of these runs with a 429 that names a
-wait, which `io` waits out. Every deflated member is a request of its own, so a round costs one raw and one
-label member for each plane it draws from, a few seconds each.
+Zenodo limits requests, not bytes: in these runs more than half of its answers were a 429 that names a wait,
+which `io` waits out. Every deflated member is a request of its own, so a round costs one raw and one label
+member for each plane it draws from, a few seconds each.
 
 The binding's `snippets_commit` is the commit before this snippet's own (a binding cannot name the commit that
 adds it); a binding written by the worker names a commit that contains the snippet.
