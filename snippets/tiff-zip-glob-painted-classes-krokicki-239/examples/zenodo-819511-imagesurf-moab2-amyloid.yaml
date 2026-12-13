@@ -1,0 +1,34 @@
+record: zenodo-819511-imagesurf-moab2-amyloid
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: tiff-zip-glob-rgb
+    urls:
+      - "https://zenodo.org/records/819511/files/imagesurf-moab2-example.zip::imagesurf-moab2-example/training-raw/t[0-9][0-9].tif"
+    params: {}
+  - snippet: tiff-zip-glob-rgb
+    urls:
+      - "https://zenodo.org/records/819511/files/imagesurf-moab2-example.zip::imagesurf-moab2-example/images-raw/[0-9][0-9].tif"
+    params: {}
+labels:
+  - snippet: tiff-zip-glob-painted-classes-krokicki-239
+    urls:
+      - "https://zenodo.org/records/819511/files/imagesurf-moab2-example.zip::imagesurf-moab2-example/training-annotated/t[0-9][0-9].tif"
+    params:
+      classes: [[255, 0, 0], [0, 0, 255]]
+      pair_urls:
+        - "https://zenodo.org/records/819511/files/imagesurf-moab2-example.zip::imagesurf-moab2-example/training-raw/t[0-9][0-9].tif"
+    pairs_with: 0
+    label_key: manual_gt-amyloid-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw 0 and raw 1 (from the draft, unchanged): tiff-zip-glob-rgb reads training-raw/t01 ... t10 and images-raw/01 ... 10, grey uint16 2000 x 2000 pages (record), one file per plane stacked along z by the glob in name order, zyx (10, 2000, 2000) each. raw 1 has no annotations (record: only ImageSURF outputs exist for it) and so no label"
+  - "label snippet tiff-zip-glob-painted-classes-krokicki-239 instead of the draft's tiff-zip-glob-rgb {samples: onehot}: training-annotated/tNN.tif is not a one-hot mask but the intensity-scaled grey image (r = g = b) with the annotations painted over it, so 3,991,297 of t01's 4,000,000 pixels are set in all three samples. This snippet reads a grey pixel as unlabelled, id 0, and a painted pixel as the id of its colour"
+  - "classes [[255, 0, 0], [0, 0, 255]]: red (255, 0, 0) is id 1, signal (amyloid), and blue (0, 0, 255) is id 2, background (record technical.arrays classes, 'red = signal, blue = background, per the record and paper'). All ten members were read: every pixel is grey or exactly one of these two colours, 33,539 red and 26,828 blue pixels of 40,000,000 (0.15% labelled), and no other colour or blend occurs"
+  - "id 0 is unlabelled, not background: the annotation is sparse (record: 'Sparse labels'), a few strokes per image, and the annotated background is its own class, id 2. Black grey pixels (0, 0, 0) are unlabelled like any other grey"
+  - "the colours alone are enough here, checked apart from the snippet: in all ten images every grey pixel of training-annotated/tNN.tif equals training-unannotated/tNN.tif (the 8-bit image the record says the labels differ from), so the painted pixels are exactly the pixels that differ and no label is painted in a grey colour. training-unannotated is therefore not bound"
+  - "pair_urls is raw 0's url: open_array resolves it and raises unless both globs give the same file names plane for plane. They do, t01 ... t10, the record's pairing rule (training-annotated/tNN.tif pairs with training-raw/tNN.tif, same 2000 x 2000 grid); both arrays are in name order, so z k of the label is the annotation of z k of raw 0"
+  - "label_key manual_gt-amyloid-semantic and segmentation_type semantic (from the draft): the annotations were drawn by hand as ImageSURF training input -> manual_gt; class 'signal (amyloid)' -> amyloid; two class ids that are not instances -> semantic"
+  - "voxel_size_nm stays null: the record found no pixel size (TIFF headers without calibration, Zenodo record, paper) and the snippet reports none"
+  - "training-unannotated and segmentation-sample-output are not bound (record role: other): the first is a contrast-stretched 8-bit copy of raw 0, the second ImageSURF's own automatic output whose signal value is not stated"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

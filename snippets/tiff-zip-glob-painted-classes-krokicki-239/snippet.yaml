@@ -1,0 +1,11 @@
+name: tiff-zip-glob-painted-classes-krokicki-239
+spec_version: 1
+summary: Single-page 8-bit RGB TIFF files that are a grey image with sparse class annotations painted over it in colour (ImageJ overlays flattened to RGB, as ImageSURF's training-annotated images), chosen by a zip member glob, an HTTP directory glob or named one by one, stacked along z in name order (zyx, yx for one file) and read as uint8 class ids. A pixel whose samples are equal (r = g = b, black and white included) is the image under the paint, unlabelled, id 0; any other pixel is paint and gets the id `classes` gives its exact colour, e.g. [[255, 0, 0], [0, 0, 255]] for red 1 and blue 2. A painted colour without a class raises, the error counting every colour of the plane. Deflated members are staged whole, stored ones read by range.
+formats: [tiff]
+containers: [zip, http]
+params:
+  classes: {type: list, required: false, doc: "needed (not marked required, so that a binding without it gets the colours listed): a list whose k-th entry is the colour [r, g, b] (integers 0..255, the exact stored samples) of class id k, the first entry being id 1, e.g. [[255, 0, 0], [0, 0, 255]]; an entry may be a list of colours read as one class ([[[255, 0, 0], [255, 128, 0]], [0, 0, 255]]). A grey colour (r = g = b) is refused: grey pixels are the image, id 0. Bound without it, open_array raises and counts the colours of 5 planes spread through the stack, from which the classes are chosen; a plane with a painted colour that no entry lists raises at read, counting that plane's colours. Reason required in binding: which colour is which class and where that is stated"}
+  pair_urls: {type: list, required: false, doc: "the urls of the array this one pairs with (the label's raw), as that array's binding lists them. open_array resolves them as it resolves its own (no file is opened) and raises unless both give the same file names, without folders and extension, plane for plane, listing the names found on one side only. Costs one zip directory or index read, none when the zip is the same; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-819511-imagesurf-moab2-amyloid]
+supersedes: null
