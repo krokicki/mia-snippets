@@ -1,0 +1,10 @@
+name: tiff-tiles-glob-int8-as-uint8-krokicki-300
+spec_version: 1
+summary: One single-page TIFF per file from zip members or an HTTP directory chosen by glob (or plain URLs), stacked along z; a colour page's samples are a c axis (zcyx), a grey page is zyx. For a set of 8-bit images of which some files declare signed samples (SampleFormat 2, int8) over the same unsigned bytes as the others, the param int8_as (uint8) presents those files by their stored bytes, unchanged, so the set is one uint8 array; without it a file that declares another dtype than the first raises at read, the error measuring the file under both readings. read decodes only the strips or tiles of the rows and columns asked for.
+formats: [tiff]
+containers: [zip, http]
+params:
+  int8_as: {type: str, required: false, doc: "'uint8': a file that declares 8-bit signed samples (TIFF SampleFormat 2, int8) is presented as uint8 by its stored bytes, which are not changed (a declared -128 is 128, -1 is 255), and the array is uint8. For files whose signed tag is a mislabel, among files that declare uint8 or on their own; files of any other dtype are untouched. Without it every file is what it declares and must declare what the first does. The error a mixed set raises at read gives the value range and the step between neighbouring pixels of the int8 file under both readings, the evidence to choose by; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-18027599-imamps-microplastics]
+supersedes: null
