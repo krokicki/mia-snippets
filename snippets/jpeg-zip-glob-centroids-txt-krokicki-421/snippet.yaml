@@ -1,0 +1,12 @@
+name: jpeg-zip-glob-centroids-txt-krokicki-421
+spec_version: 1
+summary: "A label only: the point annotations of JPEG images chosen by glob from the members of a zip, one tab-separated text table per image beside it (<stem>Lcentroids.txt for <stem>.jpg), painted on the image grid as zyx uint16, one image per z plane in the order jpeg-zip-glob gives the same urls and glob, each point a pixel or a disc filled with the point's number in its table (ids restart in every plane). A table is an ImageJ Results table (header naming X and Y, a first column numbering the rows, real-valued pixel coordinates) or two headerless columns of whole numbers, x then y. No image is decoded: the grid is the JPEG frame header's size. Written for the stomata centroids of Zenodo 18567387."
+formats: [jpeg, csv]
+containers: [zip, http]
+params:
+  glob: {type: str, required: false, doc: "needed (not marked required so that the snippet's own error can list the zip's folders when it is missing): fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`) that chooses the annotated IMAGES, e.g. 'set/natural/*[0-9].jpg'; every match is one z plane, sorted by member name. The value of the jpeg-zip-glob raw the label pairs with, so both have the same planes. Every match must have its table beside it: a pattern that also matches images without one (the '<stem>L.jpg' marker images) fails at open, naming them"}
+  radius: {type: int, required: false, doc: "pixels, 0 to 255; default 0: a point marks exactly its pixel (floor(y), floor(x)). With radius r every pixel whose centre is at most r pixels from that pixel's is marked too (a disc 2r + 1 pixels across, cut at the image's edge), a pixel in reach of several points taking the nearest (the earlier row of two equally near). The tables state positions and no size, so a disc is the binding's choice of mark, not the extent of what was annotated: choose it smaller than the object; reason required in binding"}
+  suffix: {type: str, required: false, doc: "what a table's file name ends in after its image's stem (the image's name without its last extension), in the image's folder; default 'Lcentroids.txt' (tzn1.jpg - tzn1Lcentroids.txt). From the zip's listing: the open error for images without a table lists the members of their folders that end in the suffix; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-18567387-stomata-centroids-three-species]
+supersedes: null
