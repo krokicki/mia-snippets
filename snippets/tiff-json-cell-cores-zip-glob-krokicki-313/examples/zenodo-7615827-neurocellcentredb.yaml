@@ -1,0 +1,164 @@
+record: zenodo-7615827-neurocellcentredb
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/train/20190420/Images_Part_1_Adhesion/*.tif
+  params: {}
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/train/20190420/Images_Part_3_DcAMP/*.tif
+  params: {}
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/train/20190524/Chip03_15dbm_20perc/*.tif
+  params: {}
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/val/20190515/Chip02_18dbm_20perc_links_t1/*.tif
+  params: {}
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/val/20190515/Chip03_15dbm_20perc_links_t1/*.tif
+  params: {}
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/test/20190511/Chip02_15dbm_30perc_links/*.tif
+  params: {}
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/test/20190511/Chip03_18dbm_30perc_links/*.tif
+  params: {}
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/test/20190511/Chip04_Referenz/*.tif
+  params: {}
+labels:
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/train/20190420/Images_Part_1_Adhesion/*.json
+  params:
+    images:
+    - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/train/20190420/Images_Part_1_Adhesion/*.tif
+    coordinates: pixels
+  pairs_with: 0
+  label_key: unknown-cell-points
+  segmentation_type: semantic
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/train/20190420/Images_Part_3_DcAMP/*.json
+  params:
+    images:
+    - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/train/20190420/Images_Part_3_DcAMP/*.tif
+    coordinates: pixels
+  pairs_with: 1
+  label_key: unknown-cell-points
+  segmentation_type: semantic
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/train/20190524/Chip03_15dbm_20perc/*.json
+  params:
+    images:
+    - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/train/20190524/Chip03_15dbm_20perc/*.tif
+    coordinates: pixels
+  pairs_with: 2
+  label_key: unknown-cell-points
+  segmentation_type: semantic
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/val/20190515/Chip02_18dbm_20perc_links_t1/*.json
+  params:
+    images:
+    - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/val/20190515/Chip02_18dbm_20perc_links_t1/*.tif
+    coordinates: pixels
+  pairs_with: 3
+  label_key: unknown-cell-points
+  segmentation_type: semantic
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/val/20190515/Chip03_15dbm_20perc_links_t1/*.json
+  params:
+    images:
+    - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/val/20190515/Chip03_15dbm_20perc_links_t1/*.tif
+    coordinates: pixels
+  pairs_with: 4
+  label_key: unknown-cell-points
+  segmentation_type: semantic
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/test/20190511/Chip02_15dbm_30perc_links/*.json
+  params:
+    images:
+    - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/test/20190511/Chip02_15dbm_30perc_links/*.tif
+    coordinates: pixels
+  pairs_with: 5
+  label_key: unknown-cell-points
+  segmentation_type: semantic
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/test/20190511/Chip03_18dbm_30perc_links/*.json
+  params:
+    images:
+    - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/test/20190511/Chip03_18dbm_30perc_links/*.tif
+    coordinates: pixels
+  pairs_with: 6
+  label_key: unknown-cell-points
+  segmentation_type: semantic
+- snippet: tiff-json-cell-cores-zip-glob-krokicki-313
+  urls:
+  - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/test/20190511/Chip04_Referenz/*.json
+  params:
+    images:
+    - https://zenodo.org/records/7615827/files/NeuroCellCentreDB.zip::sequence_independent/data_and_cell_center_annotations/test/20190511/Chip04_Referenz/*.tif
+    coordinates: pixels
+  pairs_with: 7
+  label_key: unknown-cell-points
+  segmentation_type: semantic
+reasons:
+- >-
+  tiff-json-cell-cores-zip-glob-krokicki-313 for raw and labels instead of the draft's
+  tiff-json-class-points-glob-i311: that snippet pairs files by bare name, which is not unique here
+  (Chip03-000 exists in three folders), and reads another JSON layout (class keys holding {x, y} fractions),
+  so it refuses the key scaling. This one pairs an annotation file with the image of the same folder and name
+  and reads {"scaling": n, "cell_cores": [[x, y], ...]}. Its image form reads the same members as the draft's
+  raw (single-page uint8 YX ImageJ TIFF, deflated zip members) into zyx, one image per z plane. z is a stack
+  of independent fields of view, not depth (record dimensionality 2D)
+- >-
+  one raw and one label per folder (8 of each) instead of the draft's one glob over */*/*/*.tif: an array has
+  one shape and the image size differs between folders. From the first TIFF header of each folder -
+  train/20190420/Images_Part_1_Adhesion and Images_Part_3_DcAMP 1864x2331, train/20190524/Chip03_15dbm_20perc
+  1779x2106 (the record's sample), val/20190515/Chip02_18dbm_20perc_links_t1 1704x2042,
+  val/20190515/Chip03_15dbm_20perc_links_t1 1639x1964, test/20190511/Chip02_15dbm_30perc_links 1487x1352,
+  Chip03_18dbm_30perc_links 1524x1354, Chip04_Referenz 1582x1356. Within a folder every TIFF has the same
+  uncompressed size in the zip's directory (height x width plus a header of 148 or 220 bytes: the files are
+  not compressed), so one size per folder; the snippet
+  raises on a file that differs. The 8 globs take all 293 images (160, 18, 13, 21, 20, 18, 21, 22). The record
+  gives one shape (1779x2106, shape_varies null) from its one sample
+- >-
+  images on each label: the urls of the raw it pairs with, exactly as that raw lists them. The label's planes
+  are those images in that order, each with the JSON beside it under the same name (record alignment_notes:
+  Chip03-000.tif / Chip03-000.json), so z index k of a label is the annotation of z index k of its raw; the
+  snippet refuses to open unless images and JSON files pair one to one (293 pairs)
+- >-
+  coordinates pixels: an [x, y] pair is (column, row) of the full-resolution TIFF as written, and scaling is
+  not applied. The record leaves this open and the files do not document scaling; the baseline code
+  (github.com/EIHW/CellCenterDetection) could not be read from the job, so the choice rests on the data. All
+  293 files have scaling 2 and whole, even coordinates (14,193 points), which is what positions clicked on a
+  half-size view and doubled look like. times-scaling puts points outside the images (the sample's x reaches
+  3148 of 2106), over-scaling would leave every cell in the top-left quarter, and under pixels the points
+  spread over the images and every one is inside its image. On the pixels: the standard deviation of the
+  21x21 window about a point is far higher at the points as written than at the same points halved, moved
+  60 px, mirrored or transposed (the snippet's README gives the numbers), and drawn on crops the points sit
+  on the cells' dark centres
+- >-
+  segmentation_type semantic, kept from the draft: a marked pixel holds the one class id, 1 = cell centre
+  (record classes: cell centre), not an object id. The label is a points table, not a mask: one pixel per
+  cell at its centre (radius left at 0, since the files give no outlines or sizes and a disc would invent an
+  extent), so 0 means no centre here, not background
+- >-
+  label_key unknown-cell-points, the draft's key kept on all 8 labels (one per raw): the record does not say
+  who made the annotations (source unknown), the points mark cell centres (class cell), encoding points-table
+- >-
+  no voxel size bound: the TIFFs are ImageJ files without a calibration and the JSON has none (record
+  voxel_size_nm null). README.md and the .DS_Store files in the zip are not data and are left unbound
