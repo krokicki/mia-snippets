@@ -1,0 +1,39 @@
+record: osf-uzxpc-al-wire-pitting-corrosion-xct
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 986e1de5beb460707563c763e77a3dc1d56cc0cf
+raw:
+  # scan 02Jy20_1f: the 57 slices of Images/ that are 1014x992, zyx (57, 1014, 992) uint8
+  - snippet: jpeg-png-osf-folder-krokicki-346
+    urls: ["https://api.osf.io/v2/nodes/uzxpc/files/osfstorage/"]
+    params: {glob: "Images/*_1f_*.jpg", partner: "Masks/*_1f_*.jpg", size: [1014, 992], count: 57}
+  # scan 29Jn20_2g: the 43 slices of Images/ that are 1014x988, zyx (43, 1014, 988) uint8
+  - snippet: jpeg-png-osf-folder-krokicki-346
+    urls: ["https://api.osf.io/v2/nodes/uzxpc/files/osfstorage/"]
+    params: {glob: "Images/*_2g_*.jpg", partner: "Masks/*_2g_*.jpg", size: [1014, 988], count: 43}
+labels:
+  # the masks of each scan, 0 and 1, the same names in the same order as its raw
+  - snippet: jpeg-png-osf-folder-krokicki-346
+    urls: ["https://api.osf.io/v2/nodes/uzxpc/files/osfstorage/"]
+    params: {glob: "Masks/*_1f_*.jpg", partner: "Images/*_1f_*.jpg", size: [1014, 992], threshold: 128, count: 57}
+    pairs_with: 0
+    label_key: unknown-pitting_corrosion-semantic
+    segmentation_type: binary
+  - snippet: jpeg-png-osf-folder-krokicki-346
+    urls: ["https://api.osf.io/v2/nodes/uzxpc/files/osfstorage/"]
+    params: {glob: "Masks/*_2g_*.jpg", partner: "Images/*_2g_*.jpg", size: [1014, 988], threshold: 128, count: 43}
+    pairs_with: 1
+    label_key: unknown-pitting_corrosion-semantic
+    segmentation_type: binary
+reasons:
+  - "jpeg-png-osf-folder-krokicki-346 for raw and labels: the files lie in the folders Images/ and Masks/ of an OSF project, whose listing is the OSF API's JSON (harness list finds no entry in it, so no glob url can stand for the files), and the record holds the urls of one pair only. The snippet reads the listing of the project's storage and of the two folders and takes the files from there, so the binding holds all 100 pairs where the draft held one (1100Al_s060_98RH03_02Jy20_1f_165). The url is the API's listing of the storage that the record's download_url, https://osf.io/uzxpc/files/osfstorage, shows as a page; Models/ and Scripts/ are not listed, as no glob can match in them"
+  - "two raws and two label arrays, one per scan, where the record has one array of each role with shape_varies false: the files have two sizes. Bound without size, the snippet read all 100 headers of Images/ and found 1014x992 in the 57 files of scan 02Jy20_1f and 1014x988 in the 43 files of scan 29Jn20_2g (the record's shape is that of its one sample, a 1f slice). An array has one shape and the snippet pads or crops nothing, so each scan is an array of its own, and crops are drawn across the two"
+  - "glob 'Images/*_1f_*.jpg' and 'Images/*_2g_*.jpg' on the raws, 'Masks/*_1f_*.jpg' and 'Masks/*_2g_*.jpg' on the labels: the record's path_pattern of each role (Images/*.jpg, Masks/*.jpg), narrowed to one scan by the part of the name that tells the two sizes apart (1100Al_s060_98RH03_02Jy20_1f_<slice>.jpg, 1100Al_s060_98RH03_29Jn20_2g_<slice>.jpg)"
+  - "size [1014, 992] on the arrays of scan 1f and [1014, 988] on those of scan 2g: what the snippet's measurement gave; a file of another size raises when it is read. All 100 images and all 100 masks were read while the snippet was written, and every one has the size of its array"
+  - "partner on every array, the glob of the other role's files of the same scan: an image is kept only when a mask has its name and a mask only when an image has, and both arrays are ordered by name, so plane z of a label array is the mask of plane z of its raw (the record: Masks/<name>.jpg <-> Images/<name>.jpg, all 100 names match)"
+  - "threshold 128 on the labels: the record gives two classes, background 0 and pitting corrosion 255, but the masks hold values between the two on the edges of the pits (the sample mask 45 values: 337 pixels of 255, 87 from 128 to 254, 106 from 1 to 127; the 100 masks 18 to 55 values each). Read unchanged, each value would be an id of its own (image-tiles-glob-krokicki-9 gave 44 nonzero ids). At 128, the middle, a pixel is 1 where the file holds 128 or more and 0 elsewhere: the sample mask has 424 pixels of 1, and every one of the 100 masks has some (78 to 812). The 1 stands for the record's class id 255"
+  - "the record calls the masks JPEG after their names. The 57 masks of scan 1f are greyscale 8-bit PNG files named .jpg (the sample mask among them: it starts with the PNG signature, and its sha256 is the listing's), the 43 of scan 2g are JPEG files, and all 100 images are JPEG. The snippet tells a file's format by its first bytes, so it reads both; the values between 0 and 255 are stored in the PNG masks and come from the decoding in the JPEG ones, and the threshold treats them alike"
+  - "count 57 and 43: the files of each scan in the record's layout; a changed folder then fails at open instead of shifting z"
+  - "zyx where the record has yx: one file per plane, in the order of the names. z is no depth: the files are chosen slices of a scan (1f: 57 of the slices 165 to 502; 2g: 43 of the slices 190 to 910), mostly not neighbours, so crops are planes"
+  - "label_key unknown-pitting_corrosion-semantic, segmentation_type binary on both label arrays (from the draft): annotations.source unknown, class 'pitting corrosion' (record classes, id 255), encoding binary folds to semantic"
+  - "voxel size: the arrays report None. The JPEGs carry a JFIF density of 1:1 without a unit and the PNGs none; the record gives 1250 nm in x and y"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
