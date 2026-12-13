@@ -1,0 +1,79 @@
+record: zenodo-10875063-fisbe-fly-neurons-mcfo
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f110b47d497b9ca38537e98fb81a4735e8425928
+raw:
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/JRC_SS04989-20160318_24_A2.zarr/volumes/raw/.zarray"]
+    params: {axes: czyx}
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/R14A02-20180905_65_A6.zarr/volumes/raw/.zarray"]
+    params: {axes: czyx}
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/R54A09-20181019_64_H1.zarr/volumes/raw/.zarray"]
+    params: {axes: czyx}
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT011145-20171222_63_I1.zarr/volumes/raw/.zarray"]
+    params: {axes: czyx}
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT027175-20171031_62_H3.zarr/volumes/raw/.zarray"]
+    params: {axes: czyx}
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT027175-20171031_62_H4.zarr/volumes/raw/.zarray"]
+    params: {axes: czyx}
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT050157-20171110_61_C1.zarr/volumes/raw/.zarray"]
+    params: {axes: czyx}
+labels:
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/JRC_SS04989-20160318_24_A2.zarr/volumes/gt_instances/.zarray"]
+    params: {axes: izyx}
+    pairs_with: 0
+    label_key: proofread-neuron-instance
+    segmentation_type: instance
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/R14A02-20180905_65_A6.zarr/volumes/gt_instances/.zarray"]
+    params: {axes: izyx}
+    pairs_with: 1
+    label_key: proofread-neuron-instance
+    segmentation_type: instance
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/R54A09-20181019_64_H1.zarr/volumes/gt_instances/.zarray"]
+    params: {axes: izyx}
+    pairs_with: 2
+    label_key: proofread-neuron-instance
+    segmentation_type: instance
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT011145-20171222_63_I1.zarr/volumes/gt_instances/.zarray"]
+    params: {axes: izyx}
+    pairs_with: 3
+    label_key: proofread-neuron-instance
+    segmentation_type: instance
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT027175-20171031_62_H3.zarr/volumes/gt_instances/.zarray"]
+    params: {axes: izyx}
+    pairs_with: 4
+    label_key: proofread-neuron-instance
+    segmentation_type: instance
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT027175-20171031_62_H4.zarr/volumes/gt_instances/.zarray"]
+    params: {axes: izyx}
+    pairs_with: 5
+    label_key: proofread-neuron-instance
+    segmentation_type: instance
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT050157-20171110_61_C1.zarr/volumes/gt_instances/.zarray"]
+    params: {axes: izyx}
+    pairs_with: 6
+    label_key: proofread-neuron-instance
+    segmentation_type: instance
+reasons:
+  - "snippet zarr2-zip-instance-masks-krokicki-363 for all 14 arrays: plain Zarr v2 arrays (blosc zstd bitshuffle chunks, '.' keys) stored as deflated members of a zip, with only .zgroup files above them; ome-zarr2-zip-i303 (the draft's snippet) needs NGFF multiscales in the parent group's .zattrs, which these stores lack, and zarr2-zip-jpegxr-cz-markers reads JPEG XR chunks"
+  - "the seven stores of completely/test in fisbe_v1.0_completely.zip are bound, one raw and one label each (the draft bound the record's sample store, R54A09-20181019_64_H1, alone, whose single neuron leaves nothing for the fold of the neuron axis to do; the seven have 3, 7, 1, 9, 3, 6 and 5). The other 23 stores of that zip (completely/train, completely/val) and the 71 of fisbe_v1.0_partly.zip have the same layout and take the same two entries each; they are left out to keep the example's cost in requests low (Zenodo limits requests per address, each array costs one to open and each chunk one to read), and in 'partly' only some neurons of an image are marked, which is a choice for the binding that uses it"
+  - "urls are the arrays' .zarray members (the snippet also takes the array directory): .zarray is a member of the zip that harness fetch can fetch, the directory is not"
+  - "raw axes czyx: the stores name no axes, so the param says them. From the record (technical.arrays, notes: czyx by the datasheet) and the dataset's view_data.py, which shows raw[0], raw[1], raw[2] as red, green and blue; shape [3, ~400, ~685, ~685] with 3 channels as the record says. c stays a plane axis, so a crop is one channel of one z plane"
+  - "label axes izyx: the first axis of gt_instances counts neurons (view_data.py adds each gts[k] as one label layer; its length differs per store, 1 to 9 here), so it is the snippet's object axis i, folded into one zyx id volume on the raw's grid: id = index + 1. In the masks read (R14A02-20180905_65_A6, VT027175-20171031_62_H3) mask k holds only 0 and k + 1, so the ids are also the values the stores hold, and they are the numbers gt_instances/.zattrs dim_neurons uses ([3, 5, 7] in R14A02 A6)"
+  - "overlaps: where two neurons' masks share a voxel the id volume keeps the lower-numbered one (the snippet's rule; an id image holds one object per voxel). In the six busiest 64x64x64 boxes of R14A02-20180905_65_A6, 94 of 104,368 labelled voxels were in two masks"
+  - "voxel size: none reported. The stores hold none (.zarray only, .zattrs with dim_neurons only), so the arrays say nothing; the record's 440 nm is from the paper and the snippet does not borrow it"
+  - "label_key proofread-neuron-instance and segmentation_type instance as the draft derived them: annotations.source is proofread, the masks mark manually segmented whole neurons (none of the listed class names fits, the slug is neuron), and one mask per neuron is instances"
+  - "the record's label dtype is uint8 and so is every label here (fewer than 256 neurons); the record's label shape [1, 430, 683, 686] is the stored one, the array read is [430, 683, 686]"
+  - "placement check on the data: in the boxes read from R14A02-20180905_65_A6 and VT027175-20171031_62_H3 the label equals a fold of the same chunk members decoded separately with numcodecs, the raw equals that decode, and the raw is 3.6 to 14 times brighter inside the label than outside it in at least one channel of every box (details in the snippet README)"
