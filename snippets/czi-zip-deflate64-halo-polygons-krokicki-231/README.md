@@ -105,6 +105,10 @@ scene's grid and pixel size. Result: `yx` `uint16` (`uint32` over 65,535 polygon
   pixel off, far below what the frame check resolves.
 - The labels of the tested record are not exhaustive: by its README only granulomas around a single egg were
   outlined.
+- The labels are sparse: the 4 polygons of the tested slide cover 0.61 % of scene 0 (8,574,776 of 1,410,067,200
+  pixels). A scene has more pixels than the harness searches whole for an annotation, so a crop holds a polygon
+  only when its drawn box meets one: `harness crop --n 4` on the example binding made 4 crops, none on a
+  polygon, after 40 draws without one.
 
 ## Tested on
 
