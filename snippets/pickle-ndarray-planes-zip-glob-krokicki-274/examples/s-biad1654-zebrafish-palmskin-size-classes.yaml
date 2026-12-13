@@ -1,0 +1,24 @@
+record: s-biad1654-zebrafish-palmskin-size-classes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: image-tiles-glob-krokicki-9
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/654/S-BIAD1654/Files/AISEC.data/raw_data.zip::*_PalmSkin_preprocess/*_RGB/CenterCropped/03_RGB_direct_max_zproj.W512_H1024.tif"]
+    params: {}
+labels:
+  - snippet: pickle-ndarray-planes-zip-glob-krokicki-274
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/654/S-BIAD1654/Files/AISEC.data/raw_data.zip::*_PalmSkin_preprocess/*_RGB/Cellpose/*/*.seg1.pkl"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "raw (from the draft, unchanged): the record's technical.arrays raw pattern (CenterCropped/03_RGB_direct_max_zproj.W512_H1024.tif, 1024x512x3 uint8, axes yxc), read by image-tiles-glob-krokicki-9 as single-page RGB TIFFs chosen by a zip member glob, stacked along z with the samples as c: the three samples are the three laser channels (record notes), so they are kept as the c axis. smoke opened it as zcyx [722, 3, 1024, 512] uint8."
+  - "label: the cell segmentation of each image is only in <image>_RGB/Cellpose/03_RGB_direct_max_zproj.cp_231_palmskin_CH00_M10/*.seg1.pkl, a pickled 1024x512 uint16 id image beside the raw's CenterCropped file. The .seg1a.png that the record's label pattern names is an RGB mean-colour rendering in which different cells share a value (the match agent's report), so the pickle is bound instead of the record's pattern."
+  - "label snippet pickle-ndarray-planes-zip-glob-krokicki-274: reads pickled 2-D NumPy arrays, one file per z plane, without the pickle module: it reads the stream's opcodes itself, compares the result with the layout of a pickled plain array and refuses anything else. No params: the files are chosen by the glob. smoke opened it as zyx [722, 1024, 512] uint16."
+  - "seg1, not seg2: the record does not say what the two pickles of a folder hold. Each folder's .ana.toml gives cell_count and patch_count; over all 722 images the number of ids in *.seg1.pkl equals cell_count (722 of 722) and the number in *.seg2.pkl equals patch_count (722 of 722, with sorted id sizes equal to patch_sizes), the two have the same zero pixels, and every seg1 id lies inside one seg2 id. So seg1 is the Cellpose cell segmentation and seg2 the same cells merged into patches; the label is the cells."
+  - "pairs_with 0, plane for plane: the sorted *.seg1.pkl members and the sorted raw members run through the same 722 <image>_RGB folders in the same order (compared name by name; each folder holds one file of each glob, and both names start with the folder). Label and raw planes are both 1024x512, and the label outlines follow the cell borders in the preview overlays of test crops."
+  - "label_key unknown-cell-instance and segmentation_type instance (from the draft): annotations.source mixed -> unknown; Cellpose cell segmentation -> cell; one id per cell, 1..n on each plane with 0 outside the cells (harness describe --binding on 8 planes: 58 to 189 ids a plane, all but 1 to 5 of them one connected component)."
+  - "smoke warns 'label 0: dtype uint16 is not the record's [uint8]': the record's label entry describes the 8-bit RGB PNG rendering, not the pickled id image, which is uint16 in all 722 files."
+  - "Voxel size: none from the files (a pickled array and these TIFFs read through image-tiles-glob-krokicki-9 give none); the record gives 454.5455 nm in x and y."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

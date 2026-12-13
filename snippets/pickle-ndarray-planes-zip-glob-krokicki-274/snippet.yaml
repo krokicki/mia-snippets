@@ -1,0 +1,9 @@
+name: pickle-ndarray-planes-zip-glob-krokicki-274
+spec_version: 1
+summary: 2-D NumPy arrays saved one per file with Python's pickle (bool, integer or float; C or Fortran order; pickle protocols 3 to 5), stacked as zyx, one file per z plane in sorted name order, from zip members or an HTTP directory chosen by glob (or single members and plain urls). Nothing is unpickled and the pickle module is not used; the stream's opcodes are read by a reader that knows only those the pickle of a plain array is written with, the result is compared with that layout (the names numpy.core.multiarray._reconstruct or numpy.core.numeric._frombuffer, numpy.ndarray and numpy.dtype, the shape, the dtype string, the byte order, one bytes object) and any other stream is refused. Opening reads the first file only; every file must have the first file's shape and dtype, and one that differs raises at read of its plane. Values as stored.
+formats: [other]
+containers: [zip, http]
+params: {}
+requires: [numpy]
+tested_on: [s-biad1654-zebrafish-palmskin-size-classes]
+supersedes: null
