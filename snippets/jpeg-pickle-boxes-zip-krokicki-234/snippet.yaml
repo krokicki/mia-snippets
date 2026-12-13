@@ -1,0 +1,14 @@
+name: jpeg-pickle-boxes-zip-krokicki-234
+spec_version: 1
+summary: The pixel boxes a Python pickle holds for a set of JPEG tiles (a dict of image file name -> list of ({'x1', 'x2', 'y1', 'y2'}, class label) tuples), rasterised on the grid of the tile each key names, one tile per z plane in the sorted order of a member glob; pickle and tiles are members of one zip. The pickle is not unpickled - its opcodes are walked, and only dicts, lists, tuples, strings, ints and floats are built; any other opcode raises. A tile without boxes is an all-background plane. Labels only - the tiles themselves are read by an image snippet such as jpeg-zip-glob.
+formats: [other, jpeg]
+containers: [zip]
+params:
+  images: {type: str, required: false, doc: "always needed (not marked required so that, left out, the snippet's own error can list the zip's folders with JPEG members): fnmatch pattern over the member names of the url's zip (`*` also crosses `/`) that stands for the JPEG tiles the pickle's keys name, e.g. 'repo/prospective_validation_images/*.jpg'. Every match is one z plane, sorted by member name (the order jpeg-zip-glob gives the same glob); a key is the file name of its tile, and a key without a tile raises. Reason required in binding"}
+  boxes: {type: str, required: true, doc: "'instance' fills each box with its 1-based position in its image's list; 'semantic' fills it with the 1-based position of its class label in `classes`. 0 is background; where boxes overlap the smaller one is on top. Reason required in binding"}
+  classes: {type: list, required: false, doc: "always needed (not marked required so that, left out, the snippet's own error can list the file's labels): every class label string the pickle's boxes carry, in semantic id order (id = position from 1). A label of the file that is not listed raises, in both modes; left out or incomplete, the error lists the file's labels with their box counts. Reason required in binding"}
+  only: {type: list, required: false, doc: "labels out of `classes`: only their boxes are painted, the others are left out (one class per label array). Ids are unchanged: an instance id is still the box's position among all boxes of its image, a semantic id its label's position in `classes`. Default: every box. Reason required in binding"}
+  clip: {type: bool, required: false, doc: "true cuts a box that reaches past its tile's edge at the edge (a box drawn past the picture). Default false: such a box raises at open, the error listing them. A box with no pixel inside the tile raises either way. Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-7944799-amyloid-yolo-prospective-boxes]
+supersedes: null

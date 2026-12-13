@@ -1,0 +1,46 @@
+record: zenodo-7944799-amyloid-yolo-prospective-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: jpeg-zip-glob
+    urls:
+      - https://zenodo.org/api/records/7944799/files/keiserlab/amyloid-yolo-paper-v1.0.0.zip/content
+    params:
+      glob: keiserlab-amyloid-yolo-paper-a5c9ea6/prospective_validation_images/*.jpg
+labels:
+  - snippet: jpeg-pickle-boxes-zip-krokicki-234
+    urls: &consensus
+      - https://zenodo.org/api/records/7944799/files/keiserlab/amyloid-yolo-paper-v1.0.0.zip/content::keiserlab-amyloid-yolo-paper-a5c9ea6/prospective_annotations/consensus_annotations.pkl
+    params:
+      images: &tiles keiserlab-amyloid-yolo-paper-a5c9ea6/prospective_validation_images/*.jpg
+      boxes: instance
+      classes: &classes [Cored, CAA]
+      only: [Cored]
+    pairs_with: 0
+    label_key: manual_gt-cored_plaque-instance
+    segmentation_type: instance
+  - snippet: jpeg-pickle-boxes-zip-krokicki-234
+    urls: *consensus
+    params: {images: *tiles, boxes: instance, classes: *classes, only: [CAA]}
+    pairs_with: 0
+    label_key: manual_gt-caa-instance
+    segmentation_type: instance
+  - snippet: jpeg-pickle-boxes-zip-krokicki-234
+    urls: *consensus
+    params: {images: *tiles, boxes: semantic, classes: *classes}
+    pairs_with: 0
+    label_key: manual_gt-amyloid_pathology_class-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw: jpeg-zip-glob over the record's download_url zip, as the draft has it; glob anchored at prospective_validation_images/ (record technical.arrays raw path_pattern). Smoke opens it as zcyx [200, 3, 1536, 1536] uint8: one RGB tile per z plane in sorted member-name order, a stack of independent 2D tiles (record dimensionality 2D), the samples kept as c 0..2 = R, G, B (record axes yxs)"
+  - "labels: jpeg-pickle-boxes-zip-krokicki-234 instead of the draft's none. The only box annotations of these tiles are Python pickles (prospective_annotations/*.pkl), which no catalog snippet read. This snippet walks the pickle's opcodes without unpickling (it builds dicts, lists, tuples, strings, ints and floats and raises on any other opcode) and paints each image's boxes on the grid of the JPEG tile its key names. What the issue left unverified was read while testing: the file is protocol 3, a dict of 200 keys that are bare file names with the .jpg extension and no folder (e.g. _srv_home_lminaud_tiles_backup_3s-27620-U-FCtx-beta_amyloid_0_37_13.jpg), each value a list of ({'x1', 'x2', 'y1', 'y2'}, class label) tuples whose corners are plain floats and ints (BINFLOAT, BININT*) with two decimals, as the deposit's prospective.py reads them"
+  - "url: the consensus file, <zip>::keiserlab-amyloid-yolo-paper-a5c9ea6/prospective_annotations/consensus_annotations.pkl, one url per label array. images: the raw's glob, so label plane k is the tile of raw plane k: both snippets sort the same member names (checked while testing on a synthetic zip read by both), and the 200 keys of the pickle are exactly the 200 file names the glob matches (the snippet raises on a key without a tile). 63 of the 200 tiles have an empty list and are all-background planes; the harness draws crops where a label is (4 test crops made, 8 draws without a label rejected)"
+  - "pixel coordinates on the tile's own grid, x right and y down: all 2,080 corners of the consensus file lie in 0..1536 (the tile size; some are exactly 0.0 or 1536.0), boxes are 50-1049 px wide and 57-936 px high. Checked on pixels while testing: on eight whole tiles the stain (255 - darkest sample) inside the boxes averages 101 against 88 over the tiles, 95 with the boxes transposed and 87 / 86 with them mirrored in y / x; an overlay of tile 24 (1s-28571-R-VCtx-Abeta42_0_16_14, 15 boxes) shows the boxes round stained vessels, and the 4-crop overlays show a box round a cored plaque. A box is painted over every pixel it touches (floor of x1 / y1, ceiling of x2 / y2). No clip: no consensus box reaches outside its tile"
+  - "classes [Cored, CAA]: the two class label strings of the file, read from it (the snippet's error without classes lists them: 'CAA' 289 boxes, 'Cored' 231 boxes; 520 in all). Order as the issue names them, so semantic id 1 = Cored (cored plaque), 2 = CAA (cerebral amyloid angiopathy), 0 = background"
+  - "labels 0 and 1, only [Cored] / only [CAA] with boxes instance: one label array per class, as the issue's label keys manual_gt-<class>-<kind> with classes cored_plaque and caa ask. Each box is filled with its 1-based position in its tile's list (ids restart per tile; the two arrays of a tile have disjoint ids). label 2, boxes semantic without only: both classes in one array as class ids, which no per-class array carries"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type and no label-key kind. As in the catalog's other box bindings (jpeg-yolo-boxes-glob, png-csv-boxes-table): boxes instance (segmentation_type instance) tells the boxes apart, boxes semantic (segmentation_type semantic) carries the class. All are filled rectangles, not outlines of plaques or vessels: a consumer must not take them for pixel-accurate masks. 39 pairs of consensus boxes overlap, never two of different classes; the smaller box is on top and no box is hidden completely. The boxes cover 3.6 % of the pixels"
+  - "label_key manual_gt-cored_plaque-instance and manual_gt-caa-instance from the issue (annotations.source manual; class words cored_plaque and caa). manual_gt-amyloid_pathology_class-semantic follows the catalog's <thing>_class keys for a class-id array over several classes (manual_gt-spider_mite_five_class-semantic, manual_gt-inclusion_class-semantic); the word amyloid_pathology is this binding's and a human should confirm it. Source manual_gt: every consensus box is, coordinate for coordinate, a box one of the four neuropathologists drew (checked against NP1-NP4: 520 of 520); the consensus only selects among them (prospective.py: boxes that overlap another expert's box of the same class, the larger of such a pair dropped)"
+  - "Left out: NP1_annotations.pkl to NP4_annotations.pkl, the four experts' own boxes of the same 200 tiles (629, 306, 516 and 559 boxes). The label_key rule has no rater part, so they would take the same keys as the consensus arrays of raw 0, and the consensus is the benchmark the deposit scores against. The snippet reads them (all four were decoded and every plane painted while testing); NP1, NP3 and NP4 need clip: true, because five of their boxes were drawn 4 to 88 px past a tile edge"
+  - "Left out: original_data/labels/*.txt (YOLO boxes of training tiles that are not in this archive; no file matches a prospective tile name) and csvs/prospective_validation_images.csv (a git-lfs pointer), as the issue reports"
+  - "voxel size: none bound. The snippet reports None (neither the pickle nor a JPEG header states a pixel size) and the record's voxel_size_nm is null"
+  - "smoke warns that the labels' dtype uint16 is not the record's 'unknown': the record describes a pickle it did not open, the snippet returns the boxes painted as ids"
