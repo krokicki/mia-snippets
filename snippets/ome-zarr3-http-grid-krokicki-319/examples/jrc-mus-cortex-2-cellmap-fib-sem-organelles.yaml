@@ -1,0 +1,23 @@
+record: jrc-mus-cortex-2-cellmap-fib-sem-organelles
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: ome-zarr3-http-grid-krokicki-319
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-2/jrc_mus-cortex-2.zarr/recon-1/em/fibsem-uint16/zarr.json"]
+    params: {}
+labels:
+  - snippet: ome-zarr3-http-grid-krokicki-319
+    urls:
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-2/jrc_mus-cortex-2.zarr/recon-1/labels/groundtruth/crop1116/all/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-2/jrc_mus-cortex-2.zarr/recon-1/labels/groundtruth/crop1117/all/zarr.json"
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-2/jrc_mus-cortex-2.zarr/recon-1/em/fibsem-uint16/zarr.json"}
+    pairs_with: 0
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+reasons:
+  - "ome-zarr3-http-grid-krokicki-319: the record's arrays are levels of OME-Zarr 0.5 images on Zarr v3 (zarr.json, sharding_indexed with zstd and crc32c) in an S3 bucket read over https, which has no directory index, and the labels are 400^3 offset crops of the raw that pair with it only when they are placed on the raw's grid by the two images' multiscales"
+  - "urls are image groups with '/zarr.json' appended: the snippet takes a group or its zarr.json, and the zarr.json is an object that exists, so a whole-file fetch of a binding url gets a file with validators instead of the directory's 404"
+  - "raw: the record's em/fibsem-uint16 group, level 0 by default = s0 (zyx 7452x6110x12526 uint16, scale 8 nm, translation 0), the full resolution the record describes"
+  - "label: both ground-truth crops of the record, crop1116/all and crop1117/all, as one label array, because they are crops of the same raw with the same label_key and the harness refuses one label_key twice for one raw; level 0 by default = s0 of each (zyx 400x400x400 uint8, scale 8 nm), the raw's scale"
+  - "grid on the label = the raw's image group, whose first level s0 is the level the raw is read at: the multiscales give crop1116/all/s0 translation [2800, 28800, 19200] nm and crop1117/all/s0 [29600, 38400, 56400] nm against the raw's 0 at 8 nm, so their voxel 0 is raw index (z 350, y 3600, x 2400) and (z 3700, y 4800, x 7050), whole-voxel shifts; the two blocks lie inside the raw and do not overlap. Outside them the label reads as fill_value 0: not annotated there"
+  - "label_key manual_gt-organelle-semantic and segmentation_type semantic, as in the issue's draft binding: the all arrays hold manual semantic class ids over many organelle classes (class_names in each crop's zarr.json), and the record's encoding is semantic-ids"
