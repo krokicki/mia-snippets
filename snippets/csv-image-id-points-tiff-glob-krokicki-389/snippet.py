@@ -338,12 +338,13 @@ def _labels(src: Source, io: IO, images: list[str]) -> Array:
     homeless = [name_of[i] for i in by_id if i not in given]
     bare = [n for n in names if id_of[n] not in by_id]
     if homeless or bare:
-        raise ValueError(f"params.images and the marks{whose} do not pair one to one: {len(bare)} of the "
-                         f"{len(tiffs)} images have no mark (the first: {_listed(bare[:3])}), and {len(homeless)} "
-                         f"marked image(s) are not among params.images (the first: {_listed(homeless[:3])}). A plane "
-                         "without marks would say that nothing was found where nobody looked, and marks without a "
-                         f"plane would be dropped unseen: give params.images (and the raw) exactly the {len(by_id)} "
-                         f"marked images, whose files are: {_listed([name_of[i] for i in by_id])}")
+        wrong = ([f"{len(bare)} of the {len(tiffs)} images have no mark (the first: {_listed(bare[:3])})"] if bare
+                 else []) + ([f"{len(homeless)} marked image(s) are not among params.images (the first: "
+                              f"{_listed(homeless[:3])})"] if homeless else [])
+        raise ValueError(f"params.images and the marks{whose} do not pair one to one: {', and '.join(wrong)}. A "
+                         "plane without marks would say that nothing was found where nobody looked, and marks "
+                         "without a plane would be dropped unseen: give params.images (and the raw) exactly the "
+                         f"{len(by_id)} marked images, whose files are: {_listed([name_of[i] for i in by_id])}")
 
     grid = _header(io, tiffs[0])[0][-2:]
     planes, most = [], 0
