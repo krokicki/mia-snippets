@@ -1,0 +1,39 @@
+record: github-h26liu-gbm-db-tcga-mitotic-figures
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f110b47d497b9ca38537e98fb81a4735e8425928
+raw:
+  - snippet: wsi-czi-svs-rgb
+    urls: ["https://api.gdc.cancer.gov/data/3188036e-674b-4699-9e6e-a23ee9ea7bed"]
+    params: {}
+labels:
+  - snippet: json-corner-boxes-svs-grid-krokicki-351
+    urls: &urls
+      - "https://raw.githubusercontent.com/h26liu/gbm-db/main/annotations/TCGA-06-0130-DX1.json"
+      - "https://api.gdc.cancer.gov/data/3188036e-674b-4699-9e6e-a23ee9ea7bed"
+    params: &boxes
+      slide_name: TCGA-06-0130-01Z-00-DX1.0391b65f-4e1d-4444-abb0-e5804606d461.svs
+      count: 3
+      boxes: instance
+    pairs_with: 0
+    label_key: unknown-mitotic_figure-instance
+    segmentation_type: instance
+  - snippet: json-corner-boxes-svs-grid-krokicki-351
+    urls: *urls
+    params: {<<: *boxes, boxes: semantic, classes: [normal, atypical, granular, uncertain]}
+    pairs_with: 0
+    label_key: unknown-mitotic_figure-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (unchanged from the draft): the record's only slide url (technical.sample.urls[0]), a GDC data url without a file extension. wsi-czi-svs-rgb reads the first, full-resolution page of the Aperio SVS as cyx (3, 7350, 6000) uint8 (record: yxs [7350, 6000, 3], uint8, JPEG tiles 240x240), by range (access chunk), voxel size 501.5 nm from the file's 'MPP = 0.5015'. The record's voxel_size_nm is null because only this slide's MPP was read; it is this slide's own value"
+  - "label snippet json-corner-boxes-svs-grid-krokicki-351 instead of the draft's svs-coco-boxes-i308: the file is not MS COCO but gbm-db's own {created, name, data: [{isFalse, isNew, className, tl, tr, bl, br}]}, which this snippet reads. The draft's bbox and file_name params are not this snippet's: the four corners are named in the file, and the slide is named by slide_name"
+  - "label urls: the record's only annotation url (technical.sample.urls[1]) and the raw's slide url again, because the JSON states no image size: the snippet takes the yx grid (7350 x 6000) and the voxel size from the first page's tags of the slide (2 MiB read, no pixel decoded). The harness checks the same shape against the raw through pairs_with"
+  - "slide_name TCGA-06-0130-01Z-00-DX1.0391b65f-4e1d-4444-abb0-e5804606d461.svs: taken from the slide's side, not from the JSON. The GDC files API lists file_id 3188036e-674b-4699-9e6e-a23ee9ea7bed (the raw url) with this file_name (project TCGA-GBM, open access, 22,254,773 bytes, which with the JSON's 815 is the record's sample size_bytes 22,255,588), and the record's sample description names the slide TCGA-06-0130-01Z-00-DX1. The snippet requires the JSON's name field to equal it, and it does"
+  - "count 3: data[] holds 3 boxes (the record's sample description: 3 boxes), so a changed file fails at open instead of renumbering the instance ids"
+  - "label 0, boxes instance: each box filled with its 1-based number in data[] (uint32). Read whole, the label holds ids 1, 2, 3 with 3,654, 3,456 and 2,914 pixels (boxes of 58x63, 72x48 and 62x47 px, fractional corners moved outwards) and 0 elsewhere; no two of the three boxes touch"
+  - "label 1, boxes semantic, classes [normal, atypical, granular, uncertain]: the record's four classes in the record's order, which have no numeric ids there (id null), so the id is the position: 1 normal, 2 atypical, 3 granular, 4 uncertain, 0 = no box (uint8). This slide has two atypical boxes and one normal one: 7,110 pixels of 2 and 2,914 of 1. null is not listed because no box of this file lacks a className; the 4 boxes of the set that do (in TCGA-02-0003-DX1 and TCGA-08-0386-DX1) would need null listed as a fifth class when those slides are bound"
+  - "coordinates are pixels of the stored first page, x right and y down, with no offset: the SVS header reads '6120x7450 [0,100 6000x7350]' (the stored image is a cut of the scan), and laid over the stored 6000 x 7350 pixels each of the three boxes frames one cell in mitosis with a few pixels of margin (box 1 a large cell with an irregular metaphase figure, box 2 a metaphase plate, box 3 an anaphase pair). The same holds for the three boxes looked at on a 40x slide of the set, TCGA-02-0047-01Z-00-DX1 (87647 x 73939, 63 boxes)"
+  - "isFalse and isNew: false on all three boxes, as on every box of the 77 annotation files; the snippet refuses a box with either set, because the repository does not say what they mean. Nothing was dropped"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type and no label-key kind. As in the catalog's other box bindings (svs-coco-boxes-i308, csv-box-rows-tiff-grid, png-csv-boxes-table), the raw gets the boxes twice: instance (box number) and semantic (class id). Both are filled rectangles around a mitotic cell, not cell outlines: a consumer must not take them for pixel-accurate masks. Background 0 means 'no box'. The three boxes cover 10,024 of the slide's 44,100,000 pixels (0.023%), so a 256 px crop drawn at random is almost always without a label: harness crop --n 4 rejected 40 unlabelled draws and then wrote four crops whose labels are empty, and harness describe --binding measures fraction_nonzero 0 on the central 1024 px. That is this slide (the smallest annotated one), not a fault of the pairing"
+  - "label_key unknown-mitotic_figure-instance is the draft's (annotations.source mixed -> unknown; the boxes mark mitotic figures; one id per box -> instance); unknown-mitotic_figure-semantic follows it for the class form. A pointer for the reviewer, not a decision made here: the repository's README calls the annotations 'manually curated', which may make the source manual rather than mixed. A human should confirm both keys"
+  - "only this pair is bound: it is the one slide and annotation the record names as urls. The other 76 annotation files (9 of the 77 hold no box) bind the same way, each with its slide's GDC data url (the file id the GDC files API gives for the JSON's name), its slide_name and count; slides differ in size, so each is its own raw. All 77 files open in both modes against the first-page size of their own slides and no box lies outside its slide; their pixels were not looked at beyond the two slides above. For the raw side of those slides: 58 of the 77 have JPEG tiles like this one, 19 have Aperio JPEG 2000 tiles (compression 33003), on which wsi-czi-svs-rgb was not tried here"
+  - "label dtypes uint32 and uint8; the record's label dtype is 'unknown' because boxes have none, which smoke reports as a warning"
