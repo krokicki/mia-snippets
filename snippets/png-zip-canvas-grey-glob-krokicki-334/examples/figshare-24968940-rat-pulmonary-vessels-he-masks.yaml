@@ -1,0 +1,53 @@
+record: figshare-24968940-rat-pulmonary-vessels-he-masks
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 153bc3896e91597aeb773895041f0aa57365928b
+raw:
+  # raw 0: the 609 H&E images of images.zip, 8 bit RGB, 377 to 1920 high and 635 to 2560 wide, each centred on
+  # a 1920x2560 plane
+  - snippet: png-zip-canvas-grey-glob-krokicki-334
+    urls: ["https://ndownloader.figshare.com/files/45585957"]
+    params: {glob: "images/*.png", canvas: [1920, 2560], count: 609}
+labels:
+  # label 0: the 609 vessel masks of masks.zip (277 grey PNGs, 332 RGB PNGs with R = G = B), one grey plane each
+  - snippet: png-zip-canvas-grey-glob-krokicki-334
+    urls: ["https://ndownloader.figshare.com/files/45580221"]
+    params: {glob: "masks/*.png", canvas: [1920, 2560], count: 609, samples: grey}
+    pairs_with: 0
+    label_key: manual_gt-blood_vessel-semantic
+    segmentation_type: binary
+reasons:
+- 'raw: images.zip (files/45585957) holds 609 8 bit RGB PNGs under images/ (glob images/*.png from the record''s
+  path_pattern), 377 to 1920 pixels high and 635 to 2560 wide (the snippet reads every PNG header at open), so
+  each is one z plane (zcyx, R, G, B as c) on a canvas. The planes are independent 2D images in member name
+  order, not a volume (record dimensionality 2D).'
+- 'canvas [1920, 2560] on both arrays: the snippet''s own error without canvas says of masks.zip "the 609 files
+  are 377 to 1920 pixels high and 635 to 2560 wide (height x width; the smallest canvas that holds them all is
+  [1920, 2560]; 29 fit 1024x1024, 279 fit 2048x2048, 609 fit 4096x4096)", and each image has its mask''s size, so
+  this is the smallest canvas that holds them all and nothing is skipped. Each file sits unchanged in the centre of its
+  plane and the rest is fill (0, the default, on both arrays), which is not data: 185 files are 1920x2560 and
+  fill their plane, 90 are 960x1280, and 34% of the array is fill.'
+- 'count 609 on both arrays: record n_items and the number of files each glob matches, so a changed zip is
+  noticed instead of shifting z.'
+- 'label: masks.zip (files/45580221) holds the 609 masks under masks/, in another zip than the images, so the
+  label is an array of its own with the masks'' glob and the raw''s canvas. Planes pair because both globs sort
+  the same names and each array places a file by its own size: every one of the 609 member names of masks/ is
+  that of images/ in the same sorted position, and every mask has exactly its image''s height and width (the 609
+  + 609 PNG headers, read through the snippet).'
+- 'samples grey on the label: masks/ mixes PNG colour types, 277 files are 8 bit grey (the first is
+  masks/JK01_26.04_DA3_21.png) and 332 are 8 bit RGB (the first is masks/JK01_26.04_DA3_16.png), and without the
+  param the snippet''s error at open says so. All 609 were decoded: R = G = B on every pixel of every RGB file,
+  so each file is one grey plane (zyx), the value its samples share. The raw has no samples param: its files are
+  colour images, all RGB.'
+- 'segmentation_type binary: the record gives encoding binary, {0, 255}. The snippet returns the stored values and
+  the harness writes value != 0 as the mask. 590 of the 609 masks hold exactly 0 and 255; the other 19 also hold
+  in-between values on 18 to 872 pixels a file (nearly all on soft edges of the 255 regions, which hold 8,964 to 246,891
+  pixels in those files), which binary reads as vessel. No mask is empty: 0.2% to 37% of a file is nonzero,
+  median 1.5%.'
+- 'label_key manual_gt-blood_vessel-semantic: annotations.source manual; the masks mark the pulmonary vessels
+  that experts outlined (record title and description); encoding binary folds to semantic. The record does not
+  say whether a mask covers the whole vessel or leaves out the lumen. On the one plane a test crop was drawn
+  from (z 328, images/MA2_40L4_7_σ10.png) the mask is the vessel wall, a ring that leaves out the lumen.'
+- 'voxel size left null: the snippet reports None (nothing in a PNG is read as a pixel size), and the record says
+  the sub-sets mix 0.34 and 0.68 um/px and no file says which image has which.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'
