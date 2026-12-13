@@ -1,0 +1,13 @@
+name: jpeg-voc-zip-action-boxes-krokicki-235
+spec_version: 1
+summary: JPEG images of one height and width and the Pascal VOC XMLs of their names in another folder of the same zip (a plain URL; with <size>, the class in <object><action> or, where an object has none, <name>, and <bndbox> corners that may be fractional and reach past the image) - one image per z plane, or its boxes rasterised on the same plane (`boxes` instance or semantic, `classes`). A pixel belongs to a box when its centre lies in it, and a box is cut to <size>. Open reads every XML, so the image size, the pairing of images and XMLs by file name and the classes are checked there. A colour JPEG's samples (RGB) are the c axis. An XML without <object> is an all-background plane.
+formats: [jpeg, other]
+containers: [zip, http]
+params:
+  images: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error can list the zip's folders): fnmatch pattern over the zip's member names for the JPEGs (`*` also crosses `/`), e.g. 'images/plasmodium-*.jpg'. One folder: two matches of one file name raise. Give the images and their boxes the same `images` and `annotations`; reason required in binding"}
+  annotations: {type: str, required: false, doc: "needed by every array, as `images`: fnmatch pattern for the Pascal VOC XMLs, e.g. 'annotation/plasmodium-*.xml'. It must match the same file names (without folder and extension) as `images`, or open raises and names the files without a partner. The sorted names are the z planes, and the XMLs' <size>, which must be one size, gives the plane's height and width; reason required in binding"}
+  boxes: {type: str, required: false, doc: "makes the array the boxes instead of the images: 'instance' fills each <object> box with its 1-based object number in its file, 'semantic' with the 1-based position of its class in `classes`. 0 is background; where boxes overlap the smaller one is on top. Leave it out for the images; reason required in binding"}
+  classes: {type: list, required: false, doc: "with `boxes`, and required then: every class the XMLs use, in class id order (semantic id = position, from 1). An object's class is its <action>, or its <name> where it has no <action>. Open reads every XML, and a missing list or a class that is not listed raises with all the classes the XMLs use and their object counts; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [air-ug-plasmodium-thick-smear-boxes]
+supersedes: null

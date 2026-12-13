@@ -1,0 +1,45 @@
+record: air-ug-plasmodium-thick-smear-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: jpeg-voc-zip-action-boxes-krokicki-235
+    urls: ["https://air.ug/downloads/plasmodium-images.zip"]
+    params: {images: "images/plasmodium-*.jpg", annotations: "annotation/plasmodium-*.xml"}
+labels:
+  - snippet: jpeg-voc-zip-action-boxes-krokicki-235
+    urls: ["https://air.ug/downloads/plasmodium-images.zip"]
+    params:
+      images: "images/plasmodium-*.jpg"
+      annotations: "annotation/plasmodium-*.xml"
+      boxes: instance
+      classes: [Trophozoite, Gamaetocyte, Plasmodium]
+    pairs_with: 0
+    label_key: manual_gt-plasmodium-instance
+    segmentation_type: instance
+  - snippet: jpeg-voc-zip-action-boxes-krokicki-235
+    urls: ["https://air.ug/downloads/plasmodium-images.zip"]
+    params:
+      images: "images/plasmodium-*.jpg"
+      annotations: "annotation/plasmodium-*.xml"
+      boxes: semantic
+      classes: [Trophozoite, Gamaetocyte, Plasmodium]
+    pairs_with: 0
+    label_key: manual_gt-plasmodium-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-voc-zip-action-boxes-krokicki-235 instead of the draft's tiff-jpeg-voc-zip-glob: the XMLs' <bndbox> corners are fractional pixels (all but one of the 49,900 boxes), 3,539 boxes reach past the image, the class is in <object><action> (<name> is 'person' in every object, the VOC template's value) and the XMLs are in another folder than the JPEGs. tiff-jpeg-voc-zip-glob and jpeg-voc-zip-canvas-krokicki-28 refuse a fractional corner, and jpeg-xml-boxes-numbers looks for the JPEG beside the XML"
+  - "urls: the zip itself, with the folders in params.images and params.annotations, not the draft's `<zip>::<glob>` urls. The snippet reads every XML at open (they lie together in the first 2.3 MB of the zip), which is how it checks the image size, the pairing and the classes; opening the raw and both labels cost 4.5 MB over the network (the zip's directory, the XMLs and one JPEG). harness fetch and stage fetch every binding url: the zip is one 148 MB download where two member globs would be 5,406 requests to air.ug"
+  - "images 'images/plasmodium-*.jpg' and annotations 'annotation/plasmodium-*.xml' (record layout), given alike to the raw and its labels, so all hold the same file in the same plane: the snippet pairs JPEG and XML by file name and raises on a file without partner. Both patterns match the same 2,703 names, plasmodium-0000 to plasmodium-2702; the planes are in name order and are independent photographs, not a volume (record dimensionality 2D). The test's pair, annotation/plasmodium-0000.xml (20 boxes) with images/plasmodium-0000.jpg, is plane 0"
+  - "one shape: every one of the 2,703 XMLs has <size> 1024x768 and every JPEG is 768x1024 with three samples, 8-bit baseline (all headers read while testing), so the raw is zcyx (2703, 3, 768, 1024) uint8 with c = R, G, B (Field-stained brightfield colour; record channels 3) and the labels are zyx (2703, 768, 1024) uint16"
+  - "classes [Trophozoite, Gamaetocyte, Plasmodium], not the draft's [person] and not the record's one class: the snippet takes an object's class from <action>, and read over all 2,703 XMLs the 49,900 objects are Trophozoite 49,323 (in 2,383 files), Gamaetocyte 408 (24 files; the files' spelling of gametocyte) and Plasmodium 169 (13 files). The record lists Trophozoite only, from the three XMLs it sampled, and should gain the other two. Order by object count, so semantic ids are 1 Trophozoite, 2 Gamaetocyte, 3 Plasmodium"
+  - "label keys manual_gt-plasmodium-instance and manual_gt-plasmodium-semantic, not the draft's manual_gt-trophozoite-instance: annotations.source manual (as in the draft); the boxes mark 'any visible plasmodium' (the zip's README.txt) and 577 of them are not trophozoites by their <action>, so the label is named for what all boxes mark"
+  - "NEEDS A HUMAN DECISION, boxes as two labels: the record's encoding is boxes-table, which has no segmentation_type. As in the catalog's other box bindings, boxes instance (each box filled with its object number in its file, segmentation_type instance) tells the boxes apart and boxes semantic (each box filled with its class id, segmentation_type semantic) carries the class, so nothing in the table is lost. Both are filled rectangles, not parasite outlines: 44,371 of the 49,900 boxes are exactly 50x50 pixels, a fixed box placed on a parasite a few pixels across, and a consumer must not take them for pixel-accurate masks. 5.6% of the pixels lie in a box"
+  - "fractional corners: a pixel belongs to a box when its centre lies in it (pixel k of an axis is [k, k + 1), so xmin 71.7316, xmax 121.7316 of the first box of plasmodium-0000.xml are pixels 72..121), which keeps a 50x50 box at 50x50 pixels; moving the corners outwards as jpeg-xml-boxes-numbers does would make every box 51x51. The files do not say where their coordinates start; read as 1-based the boxes would lie half a pixel to a pixel further up and left"
+  - "boxes are cut to the image: 3,539 boxes reach up to 25 pixels past <size> (a 50x50 box centred on a parasite near the edge), and the snippet paints the part inside. No box lies wholly outside"
+  - "NEEDS A HUMAN DECISION, boxes that are not 50x50: 536 boxes have a side under 10 pixels, 450 of them under 2 pixels (1.19 pixels is one step of the annotation tool; they look like clicks that were dragged a pixel, and the one looked at, in plasmodium-0005.xml, sits beside a parasite inside its 50x50 box). They are objects of the files like any other and are painted with their own object number, on top of a larger box they lie in; those under 2 pixels come to 1 to 4 pixels. The snippet has no param to leave them out"
+  - "where boxes overlap the smaller one is on top and a pixel carries one value. 47 boxes have exactly the corners of another box of their file (the same object written twice) and are therefore not in a plane at all; the later one is painted. No other box is hidden (49,853 object numbers are in the instance planes)"
+  - "285 XMLs have no <object> (images without a visible parasite) and are all-background planes, in the labels as in the files"
+  - "tested on all files: all 2,703 image planes and all 2,703 planes of both labels, read through the snippet from a downloaded copy of the zip, equal a separate reading of it (plain zipfile, imagecodecs, ElementTree and a rasteriser that tests pixel centres); box outlines drawn on plasmodium-0000 and plasmodium-0005 and on the crops of a test `harness crop` lie around the parasites"
+  - "voxel size: none; the snippet reports None (JPEG and VOC XML carry no pixel size) and the record's voxel_size_nm is null"
+  - "not bound: README.txt (the dataset description). <truncated> (1 in 9 of the 49,900 objects), <pose>, <occluded> and <bad> (0 in every object) are not read"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
