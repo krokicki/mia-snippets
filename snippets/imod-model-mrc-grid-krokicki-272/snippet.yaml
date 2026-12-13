@@ -1,0 +1,11 @@
+name: imod-model-mrc-grid-krokicki-272
+spec_version: 1
+summary: "Objects of an IMOD binary contour model (.mod), or of several models of one tomogram, drawn as lines on the grid of the MRC tomogram they were traced on -> zyx uint8 {0,1}, the shape of the MRC. urls hold the model(s) and the tomogram's MRC file, of which only the header is read. Rows follow the MRC's own row order (row = y), unlike imod-model-mask, which mirrors a model against an MRC read in file order. Reads ordinary models and models saved with the flipped-y/z flag, the latter on a tomogram stored as the model saw it (thickness along the file's y) and on one rotated by -90 degrees about x since (clip rotx); the two headers say which. Contours are drawn in x, y and z, so ones that span sections are read too; nothing is filled."
+formats: [other, mrc]
+containers: [http, s3]
+params:
+  objects: {type: str, required: false, doc: "always needed (not marked required so that the snippet, not the loader, answers when it is missing). 1-based numbers of the model objects to draw, as 3dmod and imodinfo number them (the order of the OBJT chunks), separated by commas: '1,2'. The mask is 1 where a contour of any of them passes. With several models the list holds for each of them, or give one list per model in url order, separated by ';': '2,3;1'. Missing or not in the model: the error lists every object of every model (number, name, open/closed/scattered, contours, points, stored z range). Reason required in binding: say which name each number is"}
+  tomogram: {type: str, required: false, doc: "only for a model with the flipped-y/z flag whose image has as many rows as sections, where the shapes cannot say how the MRC is stored (the error asks for it): 'unrotated' (as the reconstruction wrote it, thickness along the file's y) or 'rotated' (turned by -90 degrees about x since: clip rotx, trimvol -rx). Refused when the shapes decide. Reason required in binding"}
+requires: [numpy]
+tested_on: [empiar-13540-claudin15-tight-junction-cryoet]
+supersedes: null
