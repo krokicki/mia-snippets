@@ -1,0 +1,76 @@
+record: zenodo-22780381-spatialbench-cellpose-spleen
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: the record's sample, a MERSCOPE patch resampled to Xenium resolution (376x376)
+  - snippet: image-npy-zip-member
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/Xenium/train/Ctrl172c_slide6_batch6_patch_6_downsampled.png"]
+    params: {}
+  # raw 1, 2: MERSCOPE patches as annotated (740x740 and 1000x1000)
+  - snippet: image-npy-zip-member
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/MERSCOPE/train/Ctrl172c_slide6_batch6_patch_6.png"]
+    params: {}
+  - snippet: image-npy-zip-member
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/MERSCOPE/train/Ctrl172_slide16_batch10_patch_2584.3_5976.1.png"]
+    params: {}
+  # raw 3: a Xenium patch as annotated (130x143)
+  - snippet: image-npy-zip-member
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/Xenium/train/Ctrl173_slide5_batch3_cX2475.50_cY2163.20.tif_DAPI_Cellbound_intRNA.png"]
+    params: {}
+  # raw 4: an augmented MERSCOPE patch (740x740)
+  - snippet: image-npy-zip-member
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/MERSCOPE/train/Ctrl172c_slide6_batch6_patch_6_aug_11.png"]
+    params: {}
+  # raw 5: an augmented and resampled patch, kept as an RGB TIFF (376x376)
+  - snippet: image-npy-zip-member
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/Xenium/train/Ctrl172c_slide6_batch6_patch_6_aug_11_downsampled.tif"]
+    params: {}
+labels:
+  - snippet: cellpose-seg-npy-zip-member-krokicki-273
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/Xenium/train/Ctrl172c_slide6_batch6_patch_6_downsampled_seg.npy"]
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-273
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/MERSCOPE/train/Ctrl172c_slide6_batch6_patch_6_seg.npy"]
+    params: {}
+    pairs_with: 1
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-273
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/MERSCOPE/train/Ctrl172_slide16_batch10_patch_2584.3_5976.1_seg.npy"]
+    params: {}
+    pairs_with: 2
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-273
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/Xenium/train/Ctrl173_slide5_batch3_cX2475.50_cY2163.20.tif_DAPI_Cellbound_intRNA_seg.npy"]
+    params: {}
+    pairs_with: 3
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-273
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/MERSCOPE/train/Ctrl172c_slide6_batch6_patch_6_aug_11_seg.npy"]
+    params: {}
+    pairs_with: 4
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-273
+    urls: ["https://zenodo.org/api/records/22780381/files/data.zip/content::data/Xenium/train/Ctrl172c_slide6_batch6_patch_6_aug_11_downsampled_seg.npy"]
+    params: {}
+    pairs_with: 5
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+reasons:
+  - "cellpose-seg-npy-zip-member-krokicki-273 on every label instead of the draft's image-npy-zip-member: a Cellpose _seg.npy is a .npy object array holding a pickled dict, which image-npy-zip-member and npy-planes-zip-glob-krokicki-179 refuse (an object array would need pickle). This snippet walks the pickle opcodes without unpickling and reads the 2-D array under the key masks by position."
+  - "No params on the labels: the default key masks is the record's label (uint16 instance ids, 0 background; record alignment_notes). smoke gave the labels 376x376, 740x740, 1000x1000, 130x143, 740x740 and 376x376, each its image's height and width."
+  - "One file per raw and per label entry, not a glob: image sizes differ from file to file (record shape_varies; 376x376, 740x740, 1000x1000 and 130x143 among the six bound) and an array has one shape."
+  - "Pairing is by file name through pairs_with: <stem>.png or <stem>.tif with <stem>_seg.npy in the same folder (record alignment_notes). Outlines of each bound label drawn over its image follow the cells."
+  - "Six pairs of the 188, not all: every array is opened before anything is read and each open stages a deflated member, so 376 arrays would be the whole 938.5 MB in as many requests per job, at a host that limits the requests of a client address. The six cover every kind of file in the zip: the record's sample (raw 0, masks only, 376x376), an as-saved MERSCOPE file with outlines, colors, flows, ismanual and manual_changes written by numpy 2 with pickle protocol 4 (raw 1, the original the issue asks for), an as-saved one written by numpy 1 with protocol 3 and uint32 masks (raw 2), an as-saved Xenium patch (raw 3), an augmented copy (raw 4) and an augmented, resampled copy whose image is an RGB TIFF (raw 5). The other pairs bind the same way."
+  - "Raws 0, 4 and 5 are the dataset's derived copies of raw 1's patch (resampled to Xenium's pixel size, augmented, and both), so the same field of view is bound four times. That is to test each kind of file; a production binding that wants each scene once binds the as-saved files (no _aug_11 or _downsampled in the name) and leaves the copies out."
+  - "Raw (from the draft): image-npy-zip-member without params; the PNGs and the TIFF are RGB composites whose samples differ (record: DAPI and Cellbound stains), read as cyx uint8, so samples stay as c (no samples: grey). It goes by a file's first bytes, so the .tif needs no param."
+  - "label_key manual_gt-cell-instance and segmentation_type instance (from the draft): annotations.source manual -> manual_gt; class 'cell (one ID per cell)' -> cell; encoding instance-ids -> instance. The six labels hold ids 1 to n without gaps (n = 159, 162, 120, 25, 159, 159)."
+  - "smoke warns that label 2's dtype uint32 is not the record's uint16: the file's masks are uint32 (120 cells; Cellpose's choice when saving) and are read as stored."
+  - "Voxel size: none from the files (a _seg.npy, these PNGs and the TIFF carry no calibration); the record's is null because the subsets differ (108 nm MERSCOPE, 212.5 nm Xenium and resampled, from the authors' script)."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

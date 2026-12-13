@@ -1,0 +1,10 @@
+name: cellpose-seg-npy-zip-member-krokicki-273
+spec_version: 1
+summary: One 2-D array of a Cellpose `_seg.npy` file (a .npy object array holding a pickled dict), by default its `masks` (instance ids, 0 background), as yx; a zip member or a plain URL, one file per array. Nothing is unpickled - the pickle opcodes are walked statically to the key's numpy array (shape, dtype, order and where its bytes lie), whose rows are then read by position. Reads both kinds of file, masks only and masks with outlines, colors, flows and the rest, written by numpy 1 or 2 (pickle protocol 3 or 4). A missing or unfit key raises with the keys the file holds.
+formats: [other]
+containers: [zip, http]
+params:
+  key: {type: str, required: false, doc: "the key of the file's dict to read, when not `masks`, e.g. 'outlines' (the cell outlines carrying their cell's id). It must hold a 2-D bool, integer or float array; a key that is missing or holds anything else raises with every key of the file and what it holds (dtype and shape of an array), the ones that fit first; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-22780381-spatialbench-cellpose-spleen]
+supersedes: null
