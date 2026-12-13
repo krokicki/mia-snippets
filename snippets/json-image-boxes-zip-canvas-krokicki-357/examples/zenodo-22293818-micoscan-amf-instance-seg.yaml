@@ -1,0 +1,59 @@
+record: zenodo-22293818-micoscan-amf-instance-seg
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f110b47d497b9ca38537e98fb81a4735e8425928
+raw:
+  # raw 0: the 430 PNGs, all 768x768 (patches and tiles cut from the Keyence images)
+  - snippet: jpeg-png-zip-canvas-glob-krokicki-65
+    urls: ["https://zenodo.org/api/records/22293818/files/DATASET%20MICOSCAN.zip/content"]
+    params: {glob: "dataset_final_export/images/*.png", canvas: [768, 768]}
+  # raw 1: the 70 JPEG tiles labelme_*_r<row>_c<column>.jpg, all 768x768
+  - snippet: jpeg-png-zip-canvas-glob-krokicki-65
+    urls: ["https://zenodo.org/api/records/22293818/files/DATASET%20MICOSCAN.zip/content"]
+    params: {glob: "dataset_final_export/images/labelme_*_r[0-9]*_c[0-9]*.jpg", canvas: [768, 768]}
+labels:
+  - snippet: json-image-boxes-zip-canvas-krokicki-357
+    urls: ["https://zenodo.org/api/records/22293818/files/DATASET%20MICOSCAN.zip/content"]
+    params: {glob: "dataset_final_export/images/*.png", annotations: "dataset_final_export/annotations/*.json", canvas: [768, 768], ids: instance, class: arbuscule}
+    pairs_with: 0
+    label_key: unknown-arbuscule-instance
+    segmentation_type: instance
+  - snippet: json-image-boxes-zip-canvas-krokicki-357
+    urls: ["https://zenodo.org/api/records/22293818/files/DATASET%20MICOSCAN.zip/content"]
+    params: {glob: "dataset_final_export/images/*.png", annotations: "dataset_final_export/annotations/*.json", canvas: [768, 768], ids: instance, class: vesicle}
+    pairs_with: 0
+    label_key: unknown-vesicle-instance
+    segmentation_type: instance
+  - snippet: json-image-boxes-zip-canvas-krokicki-357
+    urls: ["https://zenodo.org/api/records/22293818/files/DATASET%20MICOSCAN.zip/content"]
+    params: {glob: "dataset_final_export/images/*.png", annotations: "dataset_final_export/annotations/*.json", canvas: [768, 768], ids: instance, class: hypha}
+    pairs_with: 0
+    label_key: unknown-hypha-instance
+    segmentation_type: instance
+  - snippet: json-image-boxes-zip-canvas-krokicki-357
+    urls: ["https://zenodo.org/api/records/22293818/files/DATASET%20MICOSCAN.zip/content"]
+    params: {glob: "dataset_final_export/images/labelme_*_r[0-9]*_c[0-9]*.jpg", annotations: "dataset_final_export/annotations/*.json", canvas: [768, 768], ids: instance, class: arbuscule}
+    pairs_with: 1
+    label_key: unknown-arbuscule-instance
+    segmentation_type: instance
+  - snippet: json-image-boxes-zip-canvas-krokicki-357
+    urls: ["https://zenodo.org/api/records/22293818/files/DATASET%20MICOSCAN.zip/content"]
+    params: {glob: "dataset_final_export/images/labelme_*_r[0-9]*_c[0-9]*.jpg", annotations: "dataset_final_export/annotations/*.json", canvas: [768, 768], ids: instance, class: hypha}
+    pairs_with: 1
+    label_key: unknown-hypha-instance
+    segmentation_type: instance
+reasons:
+  - "labels: json-image-boxes-zip-canvas-krokicki-357, written for this deposit's annotations (the draft had labels: [] because no catalog snippet reads them): one JSON per picture in dataset_final_export/annotations/, {image, width, height, source, instances: [{class_id, class_name, bbox [x0, y0, x1, y1], has_mask}]}. It paints each picture's boxes on the plane the raw snippet gives that picture: same glob, same member-name order, same canvas"
+  - "two raws of 500 pictures instead of the draft's one raw of all 610 on a [6070, 20004] canvas. NEEDS A HUMAN DECISION: 110 pictures are left unbound. The JSONs of the 110 whole Keyence pictures (amfinder_CNN2_Keyence_Nbenth_myc_<N>.jpg and labelme_CNN2_Keyence_Nbenth_myc_<N>.jpg, 55 each, the labelme_ ones the same pictures again: equal CRC-32 and size) do not describe their pictures: they state width x height 504x504 (or an edge window: 312x504, 379x504, 400x504, 429x504, 430x504, 504x296, 504x400) with boxes on a 126 px grid, while the pictures are 2220x4832 to 6070x20004. Each is one 504 px window of its picture (the stated edge sizes are the picture's size modulo 504: 5856 = 11 x 504 + 312), and no field says where the window lies; the zip's README counts 1,650 AMFinder records, 30 per picture, but the zip keeps one JSON per picture name. The record's `bbox in image pixels` and the issue's `504x504` for amfinder_CNN2_Keyence_Nbenth_myc_10 are the JSON's frame, not the picture (3204x9560). Their boxes cannot be placed, so painting them at the picture's corner (what a canvas offset from the stated size would do) would put labels on the wrong tissue; the snippet raises at read for such a picture, naming both sizes. If the whole pictures are wanted as raw without labels, they bind with jpeg-png-zip-canvas-glob-krokicki-65, glob dataset_final_export/images/amfinder_*, canvas [6070, 20004]; they would then be over 90% of the bound pixels, all unlabelled"
+  - "glob dataset_final_export/images/*.png (raw 0, 430 pictures) and dataset_final_export/images/labelme_*_r[0-9]*_c[0-9]*.jpg (raw 1, 70 pictures): together exactly the 500 pictures whose JSON states the picture's own size. Checked on every one of the 610 pictures: the header of each (PNG IHDR, JPEG frame header, read by range) against its JSON. All 430 PNGs and the 70 JPEG tiles named _r<row>_c<column> are 768x768 and their JSONs say 768x768; the other 110 JPEGs are the whole pictures above. Two raws because no single pattern separates the JPEG tiles from the whole JPEGs and takes the PNGs too without being obscure. Planes are independent fields of view in member-name order, not a volume (record dimensionality 2D)"
+  - "canvas [768, 768] on both raws and all labels: every bound picture is 768x768, so no plane is padded and no box is moved. jpeg-png-zip-canvas-glob-krokicki-65 is kept from the draft (the match agent smoked it on this zip, and one raw holds JPEGs or PNGs told by their first bytes); it needs canvas to open without reading 500 headers. A label takes its raw's glob and canvas unchanged"
+  - "urls: the zip itself, the member patterns in params (glob, annotations), as the draft's raw: harness fetch and stage fetch every binding url, and the zip is one download where member globs would be a request per file"
+  - "annotations dataset_final_export/annotations/*.json: all 610 JSONs match; the snippet reads the ones named like the pictures of glob (430 and 70). They lie in the first 255 kB of the zip, one 1 MiB request"
+  - "one label per class, ids instance with class arbuscule, vesicle, hypha (raw 0) and arbuscule, hypha (raw 1), as the issue asks; label_key unknown-<class>-instance and segmentation_type instance from the match agent's report (annotations.source mixed in the record, so provenance unknown; every bound JSON has source labelme, and the zip's README calls those manual annotations made with SAM2). Classes 1 arbuscule, 2 vesicle, 3 hypha in the JSONs, in metadata/dataset_metadata.json and in the record. An id is the box's number in its JSON's instances, counted over all classes, so the same box has the same id in whichever label holds it and ids restart in every plane. Raw 0: 1,001 arbuscule boxes in 279 pictures, 1,048 vesicle in 181, 752 hypha in 295 (2,801; 1 to 25 a picture). Raw 1: 158 arbuscule in 51 pictures, 109 hypha in 43 (267; 1 to 10 a picture) and no vesicle, so raw 1 has no vesicle label: the snippet refuses a class no box of the array has"
+  - "class per label although the bound pictures need it less than the issue expected: the boxes of different classes that coincide exactly (437 pairs, among them amfinder_CNN2_Keyence_Nbenth_myc_10's tile [0, 378, 126, 504]) are all in the 110 unbound pictures; none of the 500 bound ones has such a pair. Per class, boxes of different classes that overlap partly do not hide each other, and the class of a box is kept, which instance ids alone would lose. Within a class 196 pairs of boxes overlap (174 in raw 0, 22 in raw 1); the smaller box is on top"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type. The planes hold filled rectangles around the structures, not their outlines; has_mask is true for all 3,068 bound boxes but the zip holds no mask or polygon. A consumer must not take them for pixel-accurate masks, and what lies outside every box is 0 whether or not it was looked at"
+  - "box geometry: bbox [x0, y0, x1, y1] as edges in picture pixels, the pixels whose centre lies inside being filled: columns x0..x1-1, rows y0..y1-1. All corners of all 4,284 boxes of the zip are whole numbers stored as floats, no box is empty and none reaches outside the width and height its JSON states; boxes reach the stated width or height exactly (x1 = 768) and never beyond, so the corners are edges, not last-pixel indices"
+  - "tested: all 430 + 70 planes of each label (and of the same arrays with ids semantic and without class) read through the snippet from zenodo.org equal a separate painting of the JSONs, pixel for pixel, with the picture header of every plane checked against its JSON by the snippet on the way (274 MB of range reads for all 500 headers). On a [6070, 20004] canvas the same box of r0000_c0013 lands at rows 3333..3359, columns 9713..9771, the raw snippet's offset (2651, 9618) added. labelme_CNN1_Keyence_Nbenth_myc_7_r0000_c0013.jpg (the issue's labelme test file, 768x768) is plane 0 of raw 1: one arbuscule box, rows 682..708, columns 95..153, id 1. amfinder_CNN2_Keyence_Nbenth_myc_10.jpg (the issue's amfinder test file) bound on a [6070, 20004] canvas raises at read: the picture is 3204x9560 but its JSON states 504x504; bound without class it fails at open because of its coinciding boxes. harness smoke: ok, 3.7 MB fetched (directory, JSONs, plane 0 of raw 0). harness crop --n 4: 4 crops, no error (4.8 MB); in the one preview overlay looked at, the boxes lie round dark round bodies of the picture. harness verify of those crops reports only `crop.json has no licence`, which a crop made outside the worker lacks"
+  - "dtype uint16 is the snippet's; the record gives the label dtype as unknown (it is a JSON), which smoke reports as a warning"
+  - "voxel size: none; the snippet reports None (the JSONs give none) and the record found none"
+  - "not bound: README.md and metadata/dataset_metadata.json (class names and counts, read for this binding). The deposit has no split files"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
