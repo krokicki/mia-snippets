@@ -1,0 +1,11 @@
+name: ilastik-pixel-labels-zip-krokicki-368
+spec_version: 1
+summary: "The brush labels of an ilastik Pixel Classification project (.ilp, HDF5) that is a member of a zip, as one z plane per image file of the same zip (zyx, the files chosen by glob and sorted by name like the paired raw's). A plane is the sparse blocks of the file's lane (PixelClassification/LabelSets/labelsNNN/blockNNNN) written at their blockSlice into zeros of the image's size, which the project states per lane; values as stored: 0 not labelled, k the k-th of PixelClassification/LabelNames. A file gets the lane that names it by filePath or nickname, never by lane order; an image without labels is a plane of zeros."
+formats: [hdf5]
+containers: [zip]
+params:
+  images: {type: str, required: false, doc: "Always needed (declared optional so that a binding without it reaches the snippet, which raises with the zip's members to choose from). fnmatch pattern over the member names of the zip that holds the project (`*` also crosses `/`), e.g. 'Ilastik1_PixelClass_Edges/*_edges.png': the image files the project was painted on, one z plane each, sorted by name as strings. Give it the paired raw's glob, so that plane k of the label is the labels of plane k of the raw. Each match must be named by a lane of the project (the last part of its 'Input Data/infos/laneNNNN/Raw Data/filePath', or its nickname, which is the file name without extension unless a user changed it); a match no lane names, a missing param or a glob without a match raises with the project's lanes (filePath, nickname, number of label blocks) or the zip's members to choose from"}
+  count: {type: int, required: false, doc: "the number of files `images` must match, from a complete listing (the paired raw's count). Open fails on another number, so a changed zip is noticed instead of shifting z; reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [zenodo-4311473-ilastik-intestinal-organoid-brightfield]
+supersedes: null

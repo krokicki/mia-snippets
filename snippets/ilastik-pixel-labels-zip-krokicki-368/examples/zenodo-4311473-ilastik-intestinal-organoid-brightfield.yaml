@@ -1,0 +1,46 @@
+record: zenodo-4311473-ilastik-intestinal-organoid-brightfield
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://zenodo.org/records/4311473/files/Ilastik1_PixelClass_Edges.zip"]
+    params:
+      glob: "Ilastik1_PixelClass_Edges/*_edges.png"
+      count: 20
+labels:
+  - snippet: ilastik-pixel-labels-zip-krokicki-368
+    urls: ["https://zenodo.org/records/4311473/files/Ilastik1_PixelClass_Edges.zip::Ilastik1_PixelClass_Edges/Ilastik1_Edges_PixelClass.ilp"]
+    params:
+      images: "Ilastik1_PixelClass_Edges/*_edges.png"
+      count: 20
+    pairs_with: 0
+    label_key: manual_gt-object-semantic
+    segmentation_type: semantic
+reasons:
+- 'raw (from the draft): record arrays[0] says the 20 edge-projection PNGs are RGB uint8 1552x2080 (axes yxs), so
+  the RGB zip-glob snippet, anchored at the folder; count 20 from the record''s complete listing. Smoke reads it as
+  zcyx [20, 3, 1552, 2080].'
+- 'label snippet, instead of the draft''s hdf5-zip-member-krokicki-134 with key .../labels000/block0000 and axes yxc
+  (one 60x13 block of one image): record arrays[2] says the pixel labels are sparse blocks under
+  PixelClassification/LabelSets/labelsNNN/blockNNNN, each placed by its blockSlice attribute.
+  ilastik-pixel-labels-zip-krokicki-368 writes every block of an image''s lane at its blockSlice into zeros of the
+  image''s size (1552x2080, from the lane''s shape and axistags) and presents the images as z planes: zyx
+  [20, 1552, 2080] uint8, matching the raw outside c. The draft''s params key and axes are not this snippet''s and
+  are dropped.'
+- 'images: the raw''s glob, so the label''s planes are the raw''s files in the raw''s order (both sort the matches by
+  name). Each file gets the lane that names it by filePath or nickname, not the lane of its position. In this
+  project the two agree: plane k is lane k for all 20. lane0011 carries the nickname of Exp261_03_d01 and the
+  filePath of Exp261_03_d02 (lane0012''s file); it holds no labels, so plane 11 is empty either way and plane 12 is
+  lane0012''s.'
+- 'count 20 on the label as on the raw, from the record''s complete listing, so that a changed zip fails at open
+  instead of shifting planes.'
+- 'label_key manual_gt-object-semantic and segmentation_type semantic (from the draft): annotations.source manual
+  -> manual_gt; the values are class ids, 0 not labelled, 1 Background, 2 Object
+  (PixelClassification/LabelNames), record encoding semantic-ids, value_range [0, 2]. The labels are brush strokes:
+  21450 labelled pixels in all (17228 Background, 4222 Object) on 9 of the 20 images (planes 0, 1, 2, 4, 12, 14,
+  17, 18, 19; 62 blocks), the other 11 planes are zeros.'
+- 'Checked on the whole array: it equals an independent painting of the blocks with h5py, and 209 regions (ints,
+  slices of both directions, steps) equal numpy indexing of it. Alignment with the raw: the mean raw value under
+  the Object strokes is 77 to 122 on each of the 8 planes that have them (image means 218 to 230; Object is the
+  dark ring of an organoid in these edge images), against 195 to 234 with the plane flipped in y or in x and 152
+  to 225 under the next plane''s image.'
