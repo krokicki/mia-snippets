@@ -1,0 +1,52 @@
+record: dataversenl-xskkqv-shrec2019-cryoet-simulated
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: mrc-zip-member-ids-placed-krokicki-286
+  urls:
+  - https://dataverse.nl/api/access/datafile/285770::full_dataset/0/reconstruction_model_0.mrc
+  params: {}
+labels:
+- snippet: mrc-zip-member-ids-placed-krokicki-286
+  urls:
+  - https://dataverse.nl/api/access/datafile/285770::full_dataset/0/hitbox_0.mrc
+  params:
+    ids: true
+    z_offset: 156
+    z_size: 512
+  pairs_with: 0
+  label_key: auto_pred-particle-instance
+  segmentation_type: instance
+- snippet: mrc-zip-member-ids-placed-krokicki-286
+  urls:
+  - https://dataverse.nl/api/access/datafile/285770::full_dataset/0/hitbox_0.mrc
+  - https://dataverse.nl/api/access/datafile/285770::full_dataset/0/particle_locations_model_0.txt
+  params:
+    classes: [1bxn, 1qvr, 1s3x, 1u6g, 2cg9, 3cf3, 3d2f, 3gl1, 3h84, 3qm1, 4b4t, 4d8q]
+    z_offset: 156
+    z_size: 512
+  pairs_with: 0
+  label_key: auto_pred-particle-semantic
+  segmentation_type: semantic
+reasons:
+- 'mrc-zip-member-ids-placed-krokicki-286 for the raw: reconstruction_model_0.mrc has a header that sets
+  nothing but nx, ny, nz (512 each) and mode 2, so mapc/mapr/maps are 0 0 0, which
+  mrc-zip-member-ids-krokicki-212 refuses and this snippet reads as the default order (x fastest). No params:
+  float32 as stored. The member is deflated and fetched whole, 497.7 MB.'
+- 'ids: true on hitbox_0.mrc: the record gives it as instance ids stored as float32 (mode 2), one whole number
+  per particle box, 0..2498. With ids the values come back as int32, unchanged; the dtype is then int32 where
+  the record says float32, which smoke reports as a warning.'
+- 'z_offset 156 and z_size 512 on both labels: the hitbox volume is on the grandmodel grid, 200 sections, and
+  the record''s readme note says to add 156 to z for reconstruction coordinates; the raw has 512 sections. The
+  200 sections become sections 156..355 of a 512 x 512 x 512 label, zero elsewhere. Measured on tomogram 0: the
+  grandmodel correlates with the reconstruction most strongly at offsets 156 and 157 (-0.137 each, against
+  -0.116 at 155 and -0.115 at 158), so 156 is right to within the half voxel the two grids differ by; y and x need no shift.'
+- 'second label, hitbox_0.mrc with particle_locations_model_0.txt: the table''s row k is the particle whose
+  hitbox id is k (the id at every one of the 2498 rows'' z, y, x is the row''s number), so each box is filled
+  with the class of its row. classes: the 12 PDB ids of the table''s first column in sorted order, ids 1..12;
+  the record gives no class order (classes: null).'
+- 'label_key auto_pred-particle-instance as in the draft (annotations.source automatic; hitbox marks particle
+  boxes; encoding instance-ids); auto_pred-particle-semantic for the same boxes by protein class.'
+- 'tomogram 0 only, the record''s sample. Tomograms 1-9 have the same three members under full_dataset/<N>/
+  (the zip lists hitbox_9.mrc and particle_locations_model_9.txt too, though its readme says folder 9 has no
+  ground truth); they were listed, not read, and each raw is another 0.5 GB to fetch.'
