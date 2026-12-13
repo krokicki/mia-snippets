@@ -1,0 +1,39 @@
+record: s-biad1939-ebb-human-brain-hipct
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 70cf85be34f6e2a018031a38792990878160415e
+raw:
+- snippet: ome-zarr3-split-zip-krokicki-377
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z01
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z02
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z03
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z04
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z05
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z06
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z07
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z08
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.zip
+  params:
+    level: 4
+- snippet: ome-zarr3-split-zip-krokicki-377
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z01
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z02
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z03
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z04
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z05
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z06
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z07
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.z08
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/939/S-BIAD1939/Files/EBB/sub-01/ses-01/micr/sub-01_ses-01_sample-brain_XPCT.ome.zarr.zip
+  params:
+    level: 6
+labels: []
+reasons:
+- "raw: the only raw is an OME-Zarr 0.5 image (Zarr v3) packed in a zip that zip -s split into 9 parts (.z01-.z08 of 256 GiB and .zip, which ends with the zip64 central directory: 4944 entries, all stored); ome-zarr3-split-zip-krokicki-377 reads the directory from the .zip and each member by range from the part the directory names, and no other snippet reads a zip of several parts"
+- "urls: all nine parts, not only the .zip the snippet needs to be given: each part read is then a file of the binding, and crop.json records its validators (the levels bound here lie in .z01, their directory in .zip)"
+- "no group param: the image group's zarr.json is at the zip's root (members zarr.json, 0/zarr.json ... 8/zarr.json)"
+- "level 4 (first raw): the group lists 9 levels, 0 at 7.72 um to 8 at 1976.32 um; level 4 has scale 123.52 um = 7.72 um x 16, the resolution the sidecars of the two res-123um masks state. The store keeps its axes x, y, z (18709 x 18709 x 21517 at level 0, the sidecar's VolumeX/Y/Z); the snippet presents them as zyx, so level 4 opens as 1345 x 1170 x 1170 uint16"
+- "level 6 (second raw): scale 494.08 um = 7.72 um x 64, the resolution of the FastSurfer dseg; it opens as zyx 337 x 293 x 293 uint16"
+- "no labels: none of the record's label files is on the grid of a level, so none pairs yet. The store's levels round up (18709 / 16 -> 1170, 21517 / 64 -> 337) and the derivatives round down: the res-123um masks are 1345 x 1169 x 1169 (OME-XML SizeZ/Y/X) against level 4's 1345 x 1170 x 1170, and the FastSurfer dseg is 336 x 292 x 292 in the NIfTI's i, j, k (header dim; i is the raw's z, which nifti-http would present last) against level 6's 337 x 293 x 293. Whether a mask voxel n is the level's voxel n (the last row and column of the level without a label) is not stated in the files; a label reader that places them on the level's grid has to settle it and is not part of this snippet"
+- "the 7 um crops (left hippocampus, blood vessels, zslice10774 WM) are left out: their offsets in the raw grid are not stated in the files or sidecars (record)"
