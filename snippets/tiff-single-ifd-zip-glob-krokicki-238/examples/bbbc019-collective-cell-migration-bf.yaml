@@ -1,0 +1,195 @@
+record: bbbc019-collective-cell-migration-bf
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: tiff-single-ifd-zip-glob-krokicki-238
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/MDCK.zip::MDCK/images/*.tif
+  params: {}
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/TScratch.zip::TScratch/images/PC2[ab]*.jpg
+  - https://data.broadinstitute.org/bbbc/BBBC019/TScratch.zip::TScratch/images/PC2cl24.jpg
+  - https://data.broadinstitute.org/bbbc/BBBC019/TScratch.zip::TScratch/images/PC2cl.jpg
+  - https://data.broadinstitute.org/bbbc/BBBC019/TScratch.zip::TScratch/images/PC2cr*.jpg
+  - https://data.broadinstitute.org/bbbc/BBBC019/TScratch.zip::TScratch/images/PC2l24.jpg
+  params: {}
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/TScratch.zip::TScratch/images/starve*.jpg
+  params: {}
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/Melanoma.zip::Melanoma/images/EXP*
+  params: {}
+- snippet: tiff-single-ifd-zip-glob-krokicki-238
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/SN15.zip::SN15/images/[Dd][Ii][Cc]_SN_15_*.tif
+  params: {}
+- snippet: tiff-single-ifd-zip-glob-krokicki-238
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/SN15.zip::SN15/images/2?_00.tif
+  params: {}
+- snippet: tiff-single-ifd-zip-glob-krokicki-238
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/Microfluidic.zip::Microfluidic/images/*.tif
+  params: {}
+- snippet: tiff-single-ifd-zip-glob-krokicki-238
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/HEK293.zip::HEK293/images/*.tif
+  params: {}
+- snippet: tiff-single-ifd-zip-glob-krokicki-238
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/Init.zip::Init/images/*.tif
+  params:
+    sample: 1
+- snippet: tiff-single-ifd-zip-glob-krokicki-238
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/Scatter.zip::Scatter/images/a[134]*.tif
+  params: {}
+labels:
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/MDCK.zip
+  params:
+    glob: MDCK/manual/*_manual.png
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/TScratch.zip
+  params:
+    glob: TScratch/manual/PC2*_manual.png
+  pairs_with: 1
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/TScratch.zip
+  params:
+    glob: TScratch/manual/starve*_manual.png
+  pairs_with: 2
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/Melanoma.zip
+  params:
+    glob: Melanoma/manual/*_manual.png
+  pairs_with: 3
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/SN15.zip
+  params:
+    glob: SN15/manual/*_manual.png
+    size:
+    - 1024
+    - 1024
+  pairs_with: 4
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/SN15.zip
+  params:
+    glob: SN15/manual/*_manual.png
+    size:
+    - 1024
+    - 1031
+  pairs_with: 5
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/Microfluidic.zip
+  params:
+    glob: Microfluidic/manual/*_manual.png
+  pairs_with: 6
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/HEK293.zip
+  params:
+    glob: HEK293/manual/*_manual.png
+  pairs_with: 7
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/Init.zip
+  params:
+    glob: Init/manual/*_manual.png
+  pairs_with: 8
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-zip-staged-glob-krokicki-20
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC019/Scatter.zip
+  params:
+    glob: Scatter/manual/a[134]*_manual.png
+  pairs_with: 9
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+reasons:
+- 'The draft, corrected. Every raw that holds only TIFF files is read by tiff-single-ifd-zip-glob-krokicki-238
+  (raws 0, 4, 5, 6, 7, 8, 9); the three raws that hold JPEGs (TScratch PC2, TScratch starve, Melanoma) stay with
+  image-tiles-glob-krokicki-9 and the masks with png-zip-staged-glob-krokicki-20, as in the draft.'
+- 'Why the draft failed on Init and Scatter: their TIFFs were saved by an early Zeiss confocal program (Software
+  "ZIF 1.81 MAR-93", Make "Carl Zeiss, Oberkochen, Germany") and carry the private tag 34412 in their one IFD.
+  tifffile takes the tag for the CZ_LSMINFO of an LSM 5 file and looks at a second IFD while opening, hence
+  "IndexError: index out of range" from every reader. Otherwise they are baseline TIFF: uncompressed, 8 bit, one
+  strip per plane. The new snippet reads the IFDs itself and has tifffile decode the one IFD as a plain TIFF.'
+- 'Raw 4 (SN15 DIC) is read by the new snippet too, because one of its 52 files, DIC_SN_15_L2_Sum15.tif (plane
+  32), is such a Zeiss file: image-tiles-glob-krokicki-9 raises the same IndexError at the read of that plane.
+  The draft''s smoke passed because smoke reads plane 0. The other 51 files of the set, and every file of raws 0,
+  5, 6 and 7 (MDCK, SN15 2?_00, Microfluidic, HEK293), were read through both snippets and are equal on every
+  plane, with the same axes, shape and dtype.'
+- 'Raw 8 (Init), sample 1: each of the 22 files has three 8-bit samples stored as separate planes
+  (PhotometricInterpretation 2, PlanarConfiguration 2) that are unlike channels, not a colour image. Sample 1 is
+  the transmitted-light (DIC) image that the mask outlines and the record describes (modality DIC, 1 channel);
+  sample 0 is a fluorescence channel (mean 21 to 37) and sample 2 is zero in all 22 files. Seen in the images,
+  and in the value ranges the snippet lists for a sample the file does not have (a020.tif: "sample 0: values
+  5..255, mean 21.2; sample 1: values 0..255, mean 44.6; sample 2: values 0..0, mean 0.0"). Without sample the
+  array is zcyx with c = 3, a third of whose planes are empty.'
+- 'Raw 9 and label 9 (Scatter) leave out a9b: the globs a[134]* match a10, a11b, a12, a3b and a4b. The archive''s
+  Scatter/manual/a9b_manual.png decodes to the same pixels as a4b_manual.png (it is a4b''s mask), while a9b.tif
+  is another field, so the pair is wrong in the source; its outlines lie across the cells of a9b.tif. The image
+  itself reads (512x512 uint8).'
+- 'Pairing of Init and Scatter: record alignment_notes pair images/<name>.tif with manual/<name>_manual.png;
+  harness list shows the same stems in both folders (Init 22, Scatter 6), no stem is the beginning of another, so
+  both sort alike with and without the suffix, and both readers sort by name. Checked on the pixels of every
+  plane: the image is 2.5 to 6.8 times as textured (mean absolute gradient) inside its mask as outside, and 0.9
+  to 1.3 times with the mask transposed, so y and x are not swapped on these square images.'
+- 'URLs: the record names the eight per-set zips under https://data.broadinstitute.org/bbbc/BBBC019/ (layout
+  tree and sample urls); harness list gave the members. Raws are <Set>/images/*, one file per z plane; z is a
+  file index, not depth. Labels are <Set>/manual/*_manual.png read with png-zip-staged-glob-krokicki-20, which
+  returns 1-bit grey PNGs as stored 0/1 and stages each zip whole (largest 50.9 MB). The glob starts at <Set>/, so
+  the AppleDouble files under __MACOSX/<Set>/images/ (._<name>.tif) are not matched; desktop.ini is left out by
+  the .tif ending.'
+- 'From the draft, unchanged: one pair of TScratch stems sorts differently with and without the suffix
+  (PC2cl.jpg < PC2cl24.jpg but PC2cl24_manual.png < PC2cl_manual.png), so the TScratch PC2 raw lists its files in
+  the mask order (PC2[ab]*, PC2cl24, PC2cl, PC2cr*, PC2l24).'
+- 'From the draft, unchanged: TScratch is two arrays. The PC2* JPEGs have 3 components (zcyx, 12x3x1028x1384)
+  and the starve* JPEGs one (zyx, 12x1028x1384); their masks are split by the same prefixes.'
+- 'From the draft, unchanged: SN15 is two arrays by size. 52 masks are 1024x1024 (DIC_/dic_ names) and 2 are
+  1024x1031 (20_00, 23_00), so the masks carry size and the raws are globbed by the same names.'
+- 'No sample on the colour sets (Melanoma, SN15 2?_00, and TScratch PC2 with image-tiles-glob-krokicki-9): the
+  files keep their c axis although the record says 1 channel (its probe was an MDCK file). Melanoma''s samples
+  differ. The three samples of the two SN15 2?_00 files are identical copies; they are left as c as in the
+  draft, since this snippet''s sample would return sample 0 without checking that the others equal it.'
+- 'From the draft, unchanged: Melanoma mixes 6 TIFF and 14 JPEG images in one array (glob EXP*, which leaves out
+  desktop.ini), all 3x1024x1280; its 6 TIFFs are ordinary and read alike through both snippets.'
+- 'label_key manual_gt-cell-semantic (from the draft): annotations.source manual; the masks mark the
+  cell-covered foreground, class cell; encoding binary (1-bit PNG) folds to semantic, segmentation_type binary.'
+- 'Smoke warns that the labels are uint8, not the record''s bool: png-zip-staged-glob-krokicki-20 returns the
+  1-bit samples as stored 0/1 in uint8.'
+- 'Not bound (from the draft): multiCellSeg/, topman/, tscratch/ (tool outputs), reannotation/ (second
+  annotation of a subset) and the .mat copies; the record lists only images/ and manual/ as arrays.'
+- 'Voxel size: none. The files have no resolution tags, the layout of the Zeiss block (tag 34412, 432 bytes) of
+  this early version is not documented and the snippet does not read it, and the record gives none.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'
