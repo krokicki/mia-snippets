@@ -1,0 +1,62 @@
+record: zenodo-10476880-cochlear-hair-cells-bbox
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f110b47d497b9ca38537e98fb81a4735e8425928
+raw:
+  - snippet: tiff-png-voc-zip-canvas-krokicki-369
+    urls: ["https://zenodo.org/records/10476880/files/hcat_data_v0.3.2.zip"]
+    params: {glob: "to_zip/hcat-data/Confocal/Bird/*.tif", channels: 4}
+  - snippet: tiff-png-voc-zip-canvas-krokicki-369
+    urls: ["https://zenodo.org/records/10476880/files/hcat_data_v0.3.2.zip"]
+    params: {glob: "to_zip/hcat-data/Epifluorescence/Richardson-and-Kros/*.tif", channels: 3}
+  - snippet: tiff-png-voc-zip-canvas-krokicki-369
+    urls: ["https://zenodo.org/records/10476880/files/hcat_data_v0.3.2.zip"]
+    params: {glob: "to_zip/hcat-data/Confocal/Liberman/Rat/*.png"}
+labels:
+  - snippet: tiff-png-voc-zip-canvas-krokicki-369
+    urls: ["https://zenodo.org/records/10476880/files/hcat_data_v0.3.2.zip"]
+    params: {glob: "to_zip/hcat-data/Confocal/Bird/*.tif", channels: 4, boxes: instance, classes: [IHC, OHC]}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-png-voc-zip-canvas-krokicki-369
+    urls: ["https://zenodo.org/records/10476880/files/hcat_data_v0.3.2.zip"]
+    params: {glob: "to_zip/hcat-data/Confocal/Bird/*.tif", channels: 4, boxes: semantic, classes: [IHC, OHC]}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-png-voc-zip-canvas-krokicki-369
+    urls: ["https://zenodo.org/records/10476880/files/hcat_data_v0.3.2.zip"]
+    params: {glob: "to_zip/hcat-data/Epifluorescence/Richardson-and-Kros/*.tif", channels: 3, boxes: instance, classes: [IHC, OHC]}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-png-voc-zip-canvas-krokicki-369
+    urls: ["https://zenodo.org/records/10476880/files/hcat_data_v0.3.2.zip"]
+    params: {glob: "to_zip/hcat-data/Epifluorescence/Richardson-and-Kros/*.tif", channels: 3, boxes: semantic, classes: [IHC, OHC]}
+    pairs_with: 1
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-png-voc-zip-canvas-krokicki-369
+    urls: ["https://zenodo.org/records/10476880/files/hcat_data_v0.3.2.zip"]
+    params: {glob: "to_zip/hcat-data/Confocal/Liberman/Rat/*.png", boxes: instance, classes: [IHC, OHC]}
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-png-voc-zip-canvas-krokicki-369
+    urls: ["https://zenodo.org/records/10476880/files/hcat_data_v0.3.2.zip"]
+    params: {glob: "to_zip/hcat-data/Confocal/Liberman/Rat/*.png", boxes: semantic, classes: [IHC, OHC]}
+    pairs_with: 2
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "NOT THE WHOLE DEPOSIT: three of its 21 folders are bound, the ones the issue names for the test (Bird: ImageJ CYX uint16; Richardson-and-Kros: planar RGB SYX uint8; Liberman/Rat: RGB PNG), 105 of the 636 images. The other folders bind the same way; the snippet's README lists every folder's kinds and sizes as read from all 636 files. Opening an array costs about one request per image (its header), and Zenodo limits requests per address, so the whole deposit is a decision for the production binding"
+  - "tiff-png-voc-zip-canvas-krokicki-369 instead of the draft's tiff-channels-glob and tiff-jpeg-voc-zip-glob: the XMLs have no <size> (tiff-jpeg-voc-zip-glob needs it), the images are CYX stacks, planar RGB and PNG of differing size, and image and boxes must share one placement. This snippet reads all of them and paints each image's XML on the image's own plane"
+  - "urls: the zip itself with the folder in params.glob, not the draft's `<zip>::<glob>` urls: every member is deflated, and the snippet reads headers and XMLs that lie together in one request"
+  - "raw 0, channels 4: Bird holds 34 images of 4 channels and one of 3 (the snippet's error lists them); the 3-channel one is left out here. All are 918x682 uint16, so no plane is padded. c is the page order of the file: DAPI, eGFP, anti-MYO7a, phalloidin by the TXT beside Bird/000"
+  - "raw 1, channels 3: Richardson-and-Kros holds 30 planar RGB images of 720x960 uint8 (bound) and 8 ImageJ stacks of 2 channels and 600x800 to 758x1011 (left out here; they bind with channels: 2). No plane is padded"
+  - "raw 2: the 41 PNGs are 1024 wide and 512 to 1024 high, so every plane is the measured canvas 1024x1024 with the image at its top left and 0 below it: 40% of the array is fill. NEEDS A HUMAN DECISION whether that padding is acceptable; fits: [512, 1024] and exceeds: [512, 1024] would split the folder into two size classes instead"
+  - "each label repeats its raw's glob and channels, so it holds the same images in the same planes on the same canvas; the XML is the member of the image's name with .xml. The 9 XMLs without an image (Stepanyan, Landegger) are never read, since planes come from the images"
+  - "classes [IHC, OHC] in the record's class order; the XMLs of all 636 images use no other <name> (15,204 IHC and 50,807 OHC boxes). boxes instance and semantic so that both the box identity and the class are kept (record encoding is boxes-table). NEEDS A HUMAN DECISION, boxes as labels: they are filled rectangles, not cell outlines, and where two overlap the smaller is on top"
+  - "label_key unknown-cell-*: annotations.source is mixed -> unknown; the boxes mark hair cells -> cell (as in the draft)"
+  - "voxel size: none. The snippet reports None: pixel size differs between the images of an array, and the TXT beside each image states its own (180 nm for Bird/000, where the TIFF's resolution tags give 182.3 nm). The record's voxel_size_nm is null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
