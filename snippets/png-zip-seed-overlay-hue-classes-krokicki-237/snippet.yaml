@@ -1,0 +1,12 @@
+name: png-zip-seed-overlay-hue-classes-krokicki-237
+spec_version: 1
+summary: Seed overlays - 8 bit RGB or RGBA PNGs (mixed in one array, alpha fully opaque) that show a grey image with small marks of bright colours burned in, one colour per class - from zip members or plain urls (globs taken, macOS sidecars left out), one file per z plane in the urls' order as zyx uint8 class ids. A grey pixel (R = G = B) is 0. A mark is a pixel whose every sample is near 255 or near 0 (`tolerance`), such as (255, 9, 8) or (10, 255, 10), and gets the place `classes` gives its hue (red, green, blue, yellow, cyan, magenta). A shade, such as (0, 47, 47) where a program zeroed one sample of the image, is 0 only when `background` lists its hue. Any other coloured pixel, a hue without a class or a missing `classes` raises with the colours the file holds.
+formats: [png]
+containers: [zip, http]
+params:
+  classes: {type: list, required: false, doc: "needed: the hue of the marks of class id 1, 2, ... in turn, e.g. [red, green, blue], an entry being one hue or a list of hues read as one class ([[red, yellow], green]). The hues are red, green, blue, yellow, cyan, magenta: which samples of a mark are near 255, the others being near 0. Without it open raises, counting the mark colours and shades of up to 5 files spread through the urls; a plane with marks of a hue no entry lists raises at read, naming the hues and colours it holds. Reason required in binding"}
+  background: {type: list, required: false, doc: "hues read as 0 whatever their brightness, e.g. [cyan]: the shades of that hue (a sample 0 and the others equal, such as (0, 47, 47)) and its marks. For pixels that are the image with one sample zeroed, not an annotation. Without it a plane with a shade raises at read, saying how many pixels, how bright and where they are. A hue cannot be both a class and background. Reason required in binding"}
+  tolerance: {type: int, required: false, doc: "0 to 126, default 16: a mark is a coloured pixel whose every sample is >= 255 - tolerance or <= tolerance, with at least one of each. A coloured pixel that is neither a mark nor a shade raises at read with its values, and those say whether a larger tolerance reads it. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [bbbc026-hepatocyte-fibroblast-coculture]
+supersedes: null
