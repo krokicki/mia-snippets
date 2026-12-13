@@ -1,0 +1,143 @@
+record: figshare-16869571-emds-7-microorganism-detection
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 143899c2f6b1b4035670a5c3810b7b1090f33402
+raw:
+  - snippet: png-voc-zip-canvas-krokicki-331    # raw 0: the 1088 images of 1536x2048 (height x width)
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [1536, 2048]}
+  - snippet: png-voc-zip-canvas-krokicki-331    # raw 1: the 336 images of 768x1024 (height x width)
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [768, 1024]}
+  - snippet: png-voc-zip-canvas-krokicki-331    # raw 2: the 331 images of 768x1025 (height x width)
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [768, 1025]}
+  - snippet: png-voc-zip-canvas-krokicki-331    # raw 3: the 316 images of 769x1025 (height x width)
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [769, 1025]}
+  - snippet: png-voc-zip-canvas-krokicki-331    # raw 4: the 294 images of 769x1024 (height x width)
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [769, 1024]}
+labels:
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [1536, 2048]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 0
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [1536, 2048]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 0
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [768, 1024]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 1
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [768, 1024]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 1
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [768, 1025]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 2
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [768, 1025]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 2
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [769, 1025]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 3
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [769, 1025]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 3
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [769, 1024]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 4
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-canvas-krokicki-331
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [769, 1024]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 4
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+reasons:
+  - "the images are not one shape (the record says shape_varies false, from one decoded PNG): the 2,365 XMLs, which the snippet reads at open, state five <size>s, 1536x2048 (1,088 files), 768x1024 (336), 768x1025 (331), 769x1025 (316) and 769x1024 (294), height x width, and every PNG read so far has its XML's <size> (the four files of the issue and 150 drawn at random, 30 of each size). An array has one shape, so the set is either split by size or put on one canvas"
+  - "size: five raws, one per <size>, instead of the draft's one array: with `size` the array holds the images of exactly that size and no plane is padded. Left out (the form the issue asks for, which the snippet also reads and was tested in), all 2,365 images are one (2365, 3, 1536, 2048) array with each image at the top left of its plane and 0 beyond it: the 1,277 images of about 768x1024 fill a quarter of their planes, 40.5% of the array is fill, and the photographs are brightfield with a bright background, so a crop across an image's right or bottom edge shows a black frame the photograph does not have. NEEDS A HUMAN DECISION if one array is wanted all the same: drop `size` from every array and keep raw 0 with its two labels"
+  - "images 'EMDS7/*.png' and annotations 'EMDS7xml/*.xml', as in the draft, given alike (with the same size) to each raw and its labels, so that all three hold the same file in the same plane: the snippet pairs PNG and XML by file name (2,365 names in both folders, none without partner) and the planes of an array are its files in name order. They are independent photographs, not a volume (record dimensionality 2D)"
+  - "urls: the zip itself (a plain figshare URL, read by range), with the folders in params: opening all fifteen arrays costs the zip's directory, the 2,365 XMLs, which lie together at the end of the zip (2.3 MB with the directory), and the first PNG of each raw; an image then costs its own bytes (0.7 to 5.7 MB, all members deflated) when a crop reads it"
+  - "snippet png-voc-zip-canvas-krokicki-331 instead of the draft's jpeg-voc-zip-canvas-krokicki-28, which reads JPEG only: the members are 8-bit RGB PNG. The raws are zcyx with c = R, G, B (record channels 3, axes yxs), uint8 as the record says"
+  - "classes G001..G041 then unknown, as in the draft, the same list for all arrays so that a semantic id means the same in each: id = code number, 42 = unknown. The snippet read every XML and found exactly these 42 <name>s (13,216 objects, 8,088 of them 'unknown', G022 1,216, G003 826, ... G021 9); the 41 codes are those of the file names (an image's own code is among its objects in 2,320 of the 2,365 files). The species name of each code is in the paper, not in the files"
+  - "boxes bound twice, instance and semantic, as in the draft: the record's encoding is boxes-table, which has no segmentation_type; instance tells the objects of a photograph apart (ids restart in every plane), semantic carries the 42 categories. NEEDS A HUMAN DECISION, boxes as labels: both are filled rectangles, not outlines of the organisms (on average 21% of an image lies in a box; half the boxes cover less than 1.2% of their image and 11 more than 90%), and a consumer must not take them for pixel-accurate masks"
+  - "box pixels: a box covers [ymin, ymax) x [xmin, xmax). The XMLs are labelImg's (no corner is below 1 and 2,365 boxes end exactly at their image's width or height), no box reaches past its image and none is empty. Where boxes overlap the smaller one is on top and a pixel carries one value; no box of the 13,216 is hidden completely"
+  - "label_key manual_gt-microorganism-instance / -semantic, as in the draft: annotations.source manual -> manual_gt; class 'microorganism' from the record's title and description; kind from the boxes mode. The same two keys for every raw"
+  - "voxel size not set: the snippet reports None (the record found no pHYs in the PNG, and the two PNGs whose chunks were listed here hold IHDR, tIME, IDAT and IEND; VOC XML has no pixel size) and the record's voxel_size_nm is null"
+  - "the XMLs' <filename> and <path> name EMDS6 files (EMDS6-G001-001-0400.png for EMDS7-G001-001-0400), for 577 files with another class code (EMDS6-G054-001-0400.png for EMDS7-G005-001-0400); the snippet does not read them, a plane's image is the PNG whose member name the XML shares"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
