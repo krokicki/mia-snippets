@@ -1,0 +1,88 @@
+record: zenodo-19209795-lung-scc-cell-phenotype-crops
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: tiff-class-folder-points-csv-krokicki-254
+  urls:
+  - https://zenodo.org/records/19209795/files/Patient01.zip::Patient01/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient02.zip::Patient02/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient03.zip::Patient03/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient04.zip::Patient04/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient05.zip::Patient05/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient06.zip::Patient06/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient07.zip::Patient07/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient08.zip::Patient08/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient09.zip::Patient09/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient10.zip::Patient10/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient11.zip::Patient11/*/*.tiff
+  params: {}
+labels:
+- snippet: tiff-class-folder-points-csv-krokicki-254
+  urls:
+  - https://zenodo.org/records/19209795/files/Patient01.zip::Patient01/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient02.zip::Patient02/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient03.zip::Patient03/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient04.zip::Patient04/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient05.zip::Patient05/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient06.zip::Patient06/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient07.zip::Patient07/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient08.zip::Patient08/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient09.zip::Patient09/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient10.zip::Patient10/*/*.tiff
+  - https://zenodo.org/records/19209795/files/Patient11.zip::Patient11/*/*.tiff
+  params:
+    classes: [Chondrocytes, Lymphocytes, Mitotic_SCC_cell, Necrosis, Other_non_neopl_cells, Plasma_cells, SCC_cell]
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: semantic
+reasons:
+- >-
+  tiff-class-folder-points-csv-krokicki-254 for raw and label, replacing the draft's two snippets: the draft's
+  label reader (tiff-pages-glob-txt-points) wants one point file per image, and this deposit has one headerless
+  positions.csv per class folder with no class column. The raw is read by the same snippet (the draft's
+  tiff-json-class-points-glob-i311 passes smoke on it too) because an example binding names the snippet it
+  tests, and because both forms then take the same urls and so have the same planes in the same order
+- >-
+  scope widened from the draft's one class folder of Patient03 to the whole deposit, as one raw and one label:
+  the 11 urls Patient<NN>.zip::Patient<NN>/*/*.tiff are every crop of every class folder (record path_pattern
+  Patient*/*/*.tiff), 19,678 planes. Each glob is sorted by member name, so the planes run patient by patient
+  and, inside a patient, class folder by class folder. z is a stack of independent cell-centred crops, not
+  depth (record dimensionality 2D)
+- >-
+  raw: single-page uncompressed RGB TIFFs, 1000x1000x3 uint8 (record axes yxs), read as zcyx with the samples
+  R, G, B as c 0..2. All 19,678 TIFF members are 3,000,140 bytes in the zips' directories (deflated in the zip,
+  so a crop is staged whole, about 2.3 MB). The record's sample crop
+  (Patient03/SCC_cell/058b5316-0708-4ef6-8ccf-6cdbc3d2678d_237.tiff) read through the snippet equals a direct
+  tifffile read of the same file: values 0..255, mean 203.96 (record: mean 204)
+- >-
+  label urls are the raw's urls, not the tables: the label's planes are the crops, and each crop's point is
+  looked up by its file name in the positions.csv of its own folder (record alignment_notes: rows
+  <crop file name>,<x>,<y>, alignment same-grid). Checked on all 66 tables of the 11 zips: 19,678 rows for
+  19,678 crops, in every folder the row names are exactly the folder's TIFF names, no name twice, three fields a
+  row, CRLF line ends, no header. Read through the snippet, every one of the 19,678 label planes has its one
+  marked pixel at (499, 499)
+- >-
+  classes [Chondrocytes, Lymphocytes, Mitotic_SCC_cell, Necrosis, Other_non_neopl_cells, Plasma_cells,
+  SCC_cell]: the seven class folder names, in the order of the record's classes, so ids 1..7 are the record's
+  classes in turn. The class of a crop is the name of the folder it is in; the table has no class column. Not
+  every patient has all seven folders (Patient03 has five; Chondrocytes is in Patient02, 04 and 05 only), which
+  the snippet allows; a folder that is not listed would raise. Planes per id over the deposit: 1 Chondrocytes
+  676, 2 Lymphocytes 2,767, 3 Mitotic_SCC_cell 1,463, 4 Necrosis 1,554, 5 Other_non_neopl_cells 7,200,
+  6 Plasma_cells 2,320, 7 SCC_cell 3,698, the record's counts
+- >-
+  placement: a row marks pixel (row, column) = (y, x) counted from 0, columns in the record's order x then y.
+  Every row of every table is 499,499, the centre of a 1000x1000 crop (the Zenodo description: cell-centred
+  crops), so the files can tell neither x from y nor a count from 0 from a count from 1; if the authors counted
+  from 1 the mark is one pixel right and below the pixel they meant. No table param is set: the file is
+  positions.csv in every folder, the snippet's default
+- >-
+  segmentation_type semantic: a pixel holds a class id, not an object id. The label is a points table, not a
+  mask: one pixel per crop at the labelled cell (radius left at its default 0, since the table gives no outline
+  or size and a disc would invent an extent), so 0 means no point here, not background, and the other cells in
+  a crop are unlabelled, not negative
+- >-
+  label_key manual_gt-cell-points, the draft's key kept: annotations source manual and encoding points-table
+  are the record's, and the marked object is the cell at the crop centre, whose phenotype is the class
+- >-
+  no voxel size bound: the TIFFs carry no resolution tags and the tables none (the record's 120 nm is from the
+  paper, which does not state the crops' pixel size directly)

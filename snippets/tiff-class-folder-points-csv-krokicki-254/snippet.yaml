@@ -1,0 +1,12 @@
+name: tiff-class-folder-points-csv-krokicki-254
+spec_version: 1
+summary: "Single-page TIFF crops kept in one folder per class (<...>/<class>/<crop>.tiff; grey, or RGB with the samples kept as c; dtype as stored), one crop per z plane, from zip members or an HTTP directory chosen by glob (or plain URLs); or, with `classes`, the point each crop is labelled with, from the one headerless table of its folder (positions.csv, rows '<crop file name>,<x>,<y>' in pixels of that crop), marked on the same planes with a class id that comes from the folder name (a points table, not masks; the table has no class column). Both forms take the same urls, so image and label planes are in one order."
+formats: [tiff, csv]
+containers: [zip, http]
+params:
+  classes: {type: list, required: false, doc: "what makes the array the label: the names of the class folders in id order, e.g. [Chondrocytes, Lymphocytes, SCC_cell]. A crop's class is the name of the folder it is in (the last folder of its url), and its point's pixel holds the 1-based position of that name in this list (uint8, uint16 from 256 classes), every other pixel 0. A crop in a folder that is not listed raises, naming the folders the urls have; a listed class without a folder among the urls marks nothing. From the record's classes, or the folder names `harness list <zip url>` shows. Reason required in binding"}
+  table: {type: str, required: false, doc: "label only. The file name of the table in every class folder; default positions.csv. Headerless rows '<crop file name>,<x>,<y>': x is the column and y the row of the labelled pixel in that crop, whole numbers counted from 0. A folder without that file raises, naming the folder's other files. Reason required in binding"}
+  radius: {type: int, required: false, doc: "label only. Pixels, 0 to 1000; default 0: each point marks exactly the pixel its row names. With radius r every pixel whose centre is within r pixels of it is marked too (a disc 2r + 1 pixels across, cut at the crop's border). The table states no size, so a disc is a drawing aid, not the cell's extent. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-19209795-lung-scc-cell-phenotype-crops]
+supersedes: null
