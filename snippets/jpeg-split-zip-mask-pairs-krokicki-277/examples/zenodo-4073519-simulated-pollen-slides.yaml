@@ -1,0 +1,123 @@
+record: zenodo-4073519-simulated-pollen-slides
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: slides/Chenopodium/, 10,000 slides, (10000, 3, 1280, 1280)
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: &urls      # the 17 parts of the split slides.zip in order, then masks.zip
+      - https://zenodo.org/api/records/4073519/files/slides.z01/content
+      - https://zenodo.org/api/records/4073519/files/slides.z02/content
+      - https://zenodo.org/api/records/4073519/files/slides.z03/content
+      - https://zenodo.org/api/records/4073519/files/slides.z04/content
+      - https://zenodo.org/api/records/4073519/files/slides.z05/content
+      - https://zenodo.org/api/records/4073519/files/slides.z06/content
+      - https://zenodo.org/api/records/4073519/files/slides.z07/content
+      - https://zenodo.org/api/records/4073519/files/slides.z08/content
+      - https://zenodo.org/api/records/4073519/files/slides.z09/content
+      - https://zenodo.org/api/records/4073519/files/slides.z10/content
+      - https://zenodo.org/api/records/4073519/files/slides.z11/content
+      - https://zenodo.org/api/records/4073519/files/slides.z12/content
+      - https://zenodo.org/api/records/4073519/files/slides.z13/content
+      - https://zenodo.org/api/records/4073519/files/slides.z14/content
+      - https://zenodo.org/api/records/4073519/files/slides.z15/content
+      - https://zenodo.org/api/records/4073519/files/slides.z16/content
+      - https://zenodo.org/api/records/4073519/files/slides.zip/content
+      - https://zenodo.org/api/records/4073519/files/masks.zip/content
+    params: {read: image, images: "slides/Chenopodium/Chenopodium_*.jpg", masks: "masks/Chenopodium_masks/Chenopodium_mask_*.jpg"}
+  # raw 1: slides/Corylus/, 10,000 slides, (10000, 3, 1280, 1280)
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: image, images: "slides/Corylus/Corylus_*.jpg", masks: "masks/Corylus_masks/Corylus_mask_*.jpg"}
+  # raw 2: slides/Secale/, 10,000 slides, (10000, 3, 1280, 1280)
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: image, images: "slides/Secale/Secale_*.jpg", masks: "masks/Secale_masks/Secale_mask_*.jpg"}
+  # raw 3: slides/Urtica/, 10,000 slides, (10000, 3, 1280, 1280)
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: image, images: "slides/Urtica/Urtica_*.jpg", masks: "masks/Urtica_masks/Urtica_mask_*.jpg"}
+  # raw 4: slides/bigger_pollen_split/, 10,000 slides, (10000, 3, 1280, 1280)
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: image, images: "slides/bigger_pollen_split/bigger_pollen_split_*.jpg", masks: "masks/bigger_pollen_split_masks/bigger_pollen_split_mask_*.jpg"}
+  # raw 5: slides/equal_split/, 10,000 slides, (10000, 3, 1280, 1280)
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: image, images: "slides/equal_split/equal_split_*.jpg", masks: "masks/equal_split_masks/equal_split_mask_*.jpg"}
+  # raw 6: slides/middle_pollen_split/, 10,000 slides, (10000, 3, 1280, 1280)
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: image, images: "slides/middle_pollen_split/middle_pollen_split_*.jpg", masks: "masks/middle_pollen_split_masks/middle_pollen_split_mask_*.jpg"}
+  # raw 7: slides/smaller_pollen_split/, 10,000 slides, (10000, 3, 1280, 1280)
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: image, images: "slides/smaller_pollen_split/smaller_pollen_split_*.jpg", masks: "masks/smaller_pollen_split_masks/smaller_pollen_split_mask_*.jpg"}
+labels:
+  # label 0: the masks of raw 0, (10000, 1280, 1280), 0/1
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: mask, images: "slides/Chenopodium/Chenopodium_*.jpg", masks: "masks/Chenopodium_masks/Chenopodium_mask_*.jpg"}
+    pairs_with: 0
+    label_key: auto_pred-pollen-semantic
+    segmentation_type: binary
+  # label 1: the masks of raw 1, (10000, 1280, 1280), 0/1
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: mask, images: "slides/Corylus/Corylus_*.jpg", masks: "masks/Corylus_masks/Corylus_mask_*.jpg"}
+    pairs_with: 1
+    label_key: auto_pred-pollen-semantic
+    segmentation_type: binary
+  # label 2: the masks of raw 2, (10000, 1280, 1280), 0/1
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: mask, images: "slides/Secale/Secale_*.jpg", masks: "masks/Secale_masks/Secale_mask_*.jpg"}
+    pairs_with: 2
+    label_key: auto_pred-pollen-semantic
+    segmentation_type: binary
+  # label 3: the masks of raw 3, (10000, 1280, 1280), 0/1
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: mask, images: "slides/Urtica/Urtica_*.jpg", masks: "masks/Urtica_masks/Urtica_mask_*.jpg"}
+    pairs_with: 3
+    label_key: auto_pred-pollen-semantic
+    segmentation_type: binary
+  # label 4: the masks of raw 4, (10000, 1280, 1280), 0/1
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: mask, images: "slides/bigger_pollen_split/bigger_pollen_split_*.jpg", masks: "masks/bigger_pollen_split_masks/bigger_pollen_split_mask_*.jpg"}
+    pairs_with: 4
+    label_key: auto_pred-pollen-semantic
+    segmentation_type: binary
+  # label 5: the masks of raw 5, (10000, 1280, 1280), 0/1
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: mask, images: "slides/equal_split/equal_split_*.jpg", masks: "masks/equal_split_masks/equal_split_mask_*.jpg"}
+    pairs_with: 5
+    label_key: auto_pred-pollen-semantic
+    segmentation_type: binary
+  # label 6: the masks of raw 6, (10000, 1280, 1280), 0/1
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: mask, images: "slides/middle_pollen_split/middle_pollen_split_*.jpg", masks: "masks/middle_pollen_split_masks/middle_pollen_split_mask_*.jpg"}
+    pairs_with: 6
+    label_key: auto_pred-pollen-semantic
+    segmentation_type: binary
+  # label 7: the masks of raw 7, (10000, 1280, 1280), 0/1
+  - snippet: jpeg-split-zip-mask-pairs-krokicki-277
+    urls: *urls
+    params: {read: mask, images: "slides/smaller_pollen_split/smaller_pollen_split_*.jpg", masks: "masks/smaller_pollen_split_masks/smaller_pollen_split_mask_*.jpg"}
+    pairs_with: 7
+    label_key: auto_pred-pollen-semantic
+    segmentation_type: binary
+reasons:
+  - "jpeg-split-zip-mask-pairs-krokicki-277 for every array instead of the draft's jpeg-zip-glob: slides.zip is the last of 17 parts of a split zip (slides.z01 to slides.z16 beside it hold the members' bytes), which zipfile, and so io.list, zip::member urls and every other zip snippet, refuses (BadZipFile: zipfiles that span multiple disks are not supported). This snippet parses the directory at the end of slides.zip, which gives each member's part and offset, and reads the member by range from that part and the next one where it crosses the part's end"
+  - "urls: the 17 parts in order (slides.z01 ... slides.z16, then slides.zip, which holds the directory) and after them masks.zip, the same list for all 16 arrays (a YAML alias). The parts are bound as urls so that the harness fetches and caches each like any other file. All 18 in the api/records/4073519/files/<name>/content form, the address the match agent's harness list read masks.zip at; records/4073519/files/<name> answered the same lengths and ranges for the four files tried here"
+  - "8 raws and 8 labels, one of each per folder (Chenopodium, Corylus, Secale, Urtica, bigger_pollen_split, equal_split, middle_pollen_split, smaller_pollen_split; 10,000 slides each), instead of the draft's Urtica alone: the record's 80,000 items are all of them, four single-species sets and four mixes with artefacts (README). A folder is one array because the pattern's one `*` stays inside a folder"
+  - "images slides/<folder>/<folder>_*.jpg and masks masks/<folder>_masks/<folder>_mask_*.jpg, the record's layout: the text of the `*` (the number n) pairs a slide with its mask, so Urtica_10.jpg goes with Urtica_mask_10.jpg whatever the order of the names. Both patterns are given to the raw and to the label, written out the same, so both hold the same pairs in the same order. The two directories agree: each of the 80,000 slides has a mask of its folder and number and no mask is without a slide"
+  - "plane order: natural order of the number, so plane z of a folder is <folder>_z.jpg (the zips' own order, and the names as strings, are 0, 1, 10, 100, ...). z counts independent slides, not depth (record dimensionality 2D)"
+  - "read: image for the raws (zcyx, c = red, green, blue; the record's axes yxs, 1280x1280x3 uint8) and read: mask for the labels (zyx, uint8)"
+  - "label values: the masks are grey JPEGs of a binary mask, and the snippet gives 1 where the grey is 128 or more. In the three masks decoded whole the greys take 215 to 227 values (the record counted 220 in its sample), 99.6% to 99.9% of the pixels are 0 and 0.01% to 0.02% lie between 64 and 191. segmentation_type binary and label_key auto_pred-pollen-semantic are the draft's: the masks come from the slide generator and mark pollen of every class alike, ignoring the simulated artefacts (README)"
+  - "voxel size: the snippet reports None; the slides are synthetic composites and the record states none"
+  - "not bound: validation_data.zip (one CSV per folder with class names and bounding boxes, record encoding boxes-table), which has no representation in the binding format"
+  - "tested from zenodo.org: harness smoke ok with 8 raws of [10000, 3, 1280, 1280] and 8 labels of [10000, 1280, 1280], 40.1 MB; harness crop --n 4 made 4 crops (43.2 MB) whose preview shows the mask outline on the pollen grain; two slides that cross a part's end (bigger_pollen_split_5154 from part 1 into 2, equal_split_7899 from part 8 into 9) inflate with the directory's CRC"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

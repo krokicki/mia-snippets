@@ -1,0 +1,12 @@
+name: jpeg-split-zip-mask-pairs-krokicki-277
+spec_version: 1
+summary: Colour JPEG pictures that are members of a split (multi-part) zip - parts `.z01`, `.z02`, ... and the `.zip` that ends them, given as the urls in that order - and their binary masks, grey JPEGs in a second zip of one part, the last url. The split zip's directory is parsed from its last part and each member is read by range from the part(s) that hold it, inflated and CRC-checked (`zipfile` refuses such an archive). Pictures and masks are paired by the `*` part of their member names, the planes in its natural order (2 before 10) - `read image` gives the pictures (zcyx, uint8, c = red, green, blue), `read mask` the masks thresholded at 128 (zyx, uint8 0/1), the same pairs in the same order. Without a pattern open raises with the zip's folders.
+formats: [jpeg]
+containers: [zip, http]
+params:
+  read: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error names the choices): 'image' for the JPEG pictures of the split zip (zcyx, c = red, green, blue) or 'mask' for their JPEG masks as 0/1 (zyx). Bind the same urls twice with the same images and masks, once with each, and pair the mask array with the image array"}
+  images: {type: str, required: false, doc: "needed by every array, the mask array too: the pattern of the pictures' member names in the split zip, with exactly one `*`, which stays inside one folder, e.g. 'slides/Urtica/Urtica_*.jpg'. Without it, or when nothing matches, the error lists the zip's folders with the files in them and one name of each. The planes are the pairs in the natural order of the `*` part (Urtica_2 before Urtica_10)"}
+  masks: {type: str, required: false, doc: "needed by every array, the image array too: the pattern of the masks' member names in the masks' zip, with exactly one `*`, e.g. 'masks/Urtica_masks/Urtica_mask_*.jpg'. A mask belongs to the picture whose `*` part is the same ('Urtica_mask_10.jpg' pairs with 'Urtica_10.jpg'). A matched file without a partner raises, naming it"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-4073519-simulated-pollen-slides]
+supersedes: null
