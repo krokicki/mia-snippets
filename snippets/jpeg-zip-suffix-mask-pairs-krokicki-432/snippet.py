@@ -257,7 +257,8 @@ def open_array(src: Source, io: IO) -> Array:
                              f"{'pictures' if key == 'images' else 'masks'} (fnmatch; `*` also crosses `/`), such as "
                              f"{example}. {url} holds: {_folders(members)}")
     masks = [n for n in members if fnmatchcase(n, p["masks"])]
-    pictures = [n for n in members if fnmatchcase(n, p["images"]) and n not in set(masks)]  # one in both is a mask
+    taken_as_mask = set(masks)
+    pictures = [n for n in members if fnmatchcase(n, p["images"]) and n not in taken_as_mask]   # in both: a mask
     for key, found in (("images", pictures), ("masks", masks)):
         if not found:
             raise ValueError(f"no member of {url} matches params.{key} {p[key]!r}"
@@ -310,7 +311,8 @@ def open_array(src: Source, io: IO) -> Array:
                          "that the picture and the mask of a pair both have: those pairs are the planes, every "
                          "other pair is left out")
     want = (size[0], size[1])
-    planes = [k for k in keys if sizes[picture_of[k]] == (want, want) and picture_of[k] not in set(leave_out)]
+    left = set(leave_out)
+    planes = [k for k in keys if sizes[picture_of[k]] == (want, want) and picture_of[k] not in left]
     if not planes:
         raise ValueError(f"no pair has both its picture and its mask at params.size {_show(want)}"
                          f"{' and is not in params.leave_out' if leave_out else ''}: {_offered(sizes)}")
