@@ -1,0 +1,98 @@
+record: zenodo-4751737-deepliif-ihc-mpif-pairs
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 70cf85be34f6e2a018031a38792990878160415e
+raw:
+  # raw 0: DeepLIIF training set, 575 files
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/DeepLIIF_Training_Set.zip/content::DeepLIIF_Training_Set/*.png"]
+    params: {panels: 6, panel: 0}
+  # raw 1: DeepLIIF validation set, 91 files
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/DeepLIIF_Validation_Set.zip/content::DeepLIIF_Validation_Set/*.png"]
+    params: {panels: 6, panel: 0}
+  # raw 2: DeepLIIF testing set, 598 files
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/DeepLIIF_Testing_Set.zip/content::DeepLIIF_Testing_Set/*.png"]
+    params: {panels: 6, panel: 0}
+  # raw 3: breast cancer training set, 385 files
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/BC-DeepLIIF_Training_Set.zip/content::BC-DeepLIIF_Training_Set/*.png"]
+    params: {panels: 6, panel: 0}
+  # raw 4: breast cancer validation set, 66 files
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/BC-DeepLIIF_Validation_Set.zip/content::BC-DeepLIIF_Validation_Set/*.png"]
+    params: {panels: 6, panel: 0}
+labels:
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/DeepLIIF_Training_Set.zip/content::DeepLIIF_Training_Set/*.png"]
+    params: {panels: 6, panel: 5, colours: [[0, 0, 0], [[255, 0, 0], [236, 0, 0]], [0, 0, 255], [0, 255, 0]], unlisted: nearest}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/DeepLIIF_Validation_Set.zip/content::DeepLIIF_Validation_Set/*.png"]
+    params: {panels: 6, panel: 5, colours: [[0, 0, 0], [[255, 0, 0], [236, 0, 0]], [0, 0, 255], [0, 255, 0]], unlisted: nearest}
+    pairs_with: 1
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/DeepLIIF_Testing_Set.zip/content::DeepLIIF_Testing_Set/*.png"]
+    params: {panels: 6, panel: 5, colours: [[0, 0, 0], [[255, 0, 0], [236, 0, 0]], [0, 0, 255], [0, 255, 0]], unlisted: nearest}
+    pairs_with: 2
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/BC-DeepLIIF_Training_Set.zip/content::BC-DeepLIIF_Training_Set/*.png"]
+    params: {panels: 6, panel: 5, colours: [[0, 0, 0], [[255, 0, 0], [236, 0, 0]], [0, 0, 255], [0, 255, 0]], unlisted: nearest}
+    pairs_with: 3
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-stitched-panel-krokicki-378
+    urls: ["https://zenodo.org/api/records/4751737/files/BC-DeepLIIF_Validation_Set.zip/content::BC-DeepLIIF_Validation_Set/*.png"]
+    params: {panels: 6, panel: 5, colours: [[0, 0, 0], [[255, 0, 0], [236, 0, 0]], [0, 0, 255], [0, 255, 0]], unlisted: nearest}
+    pairs_with: 4
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+- 'Snippet, instead of the draft''s jpeg-png-zip-rgb-glob and png-rgb-colour-class-ids: every PNG is 512 rows by
+  3072 columns, six 512x512 panels side by side, and those two read the whole file. png-zip-stitched-panel-krokicki-378
+  presents one panel. All 1715 files of the five zips were staged and decoded while it was written: every one is an
+  8-bit RGB PNG of 512x3072, not interlaced, with no chunks besides IHDR, IDAT and IEND, a deflated zip member.'
+- 'panels 6: the record''s alignment_notes (from the DeepLIIF README) say each PNG is six 512x512 panels stitched
+  horizontally, and 3072 / 512 = 6.'
+- 'raw, panel 0: the IHC image (x 0-511) is the input; panels 1-4 (hematoxylin, mpIF DAPI, mpIF Lap2, mpIF marker)
+  are the images a model is trained to produce from it and are left out. Read as zcyx uint8 (files, 3, 512, 512).
+  The record gives the raw as yxs 512x3072x3, the whole stitched file.'
+- 'label, panel 5: the segmentation mask (x 2560-3071), read as zyx uint8 class ids on the 512x512 grid of the IHC
+  panel. Raw and label of a pair are bound with the same url and the same panels, so plane k of both is the same
+  file and they share a grid by construction; no name rule is involved. As a check of the content, the marker
+  (Ki67 mpIF) panel is brighter under id 1 than under id 2 in 1575 of the 1576 files that have 500 pixels of
+  both.'
+- 'colours: the record does not document the mask''s colour coding (encoding unknown), so the table is taken from
+  the files: the mask panels of all 1715 files hold four pure colours, [0, 0, 0] (58 to 65% of the pixels of a
+  zip), [255, 0, 0] (4 to 10%), [0, 0, 255] (10 to 17%) and [0, 255, 0] (13 to 27%), one further red, and stray
+  pixels (below). What they show: black is background; red fills the nuclei that are brown in the IHC panel and
+  bright in the marker panel (Ki67 positive); blue fills the nuclei that are blue in the IHC panel and dark in the
+  marker panel (negative); green is a line drawn around every nucleus. The record''s notes say the
+  masks mark Ki67 positive and negative cells. Ids: 0 background, 1 positive cell, 2 negative cell, 3 cell
+  boundary. The names are read from the pictures, not from a legend.'
+- 'colours entry 1 lists two reds: in the 11 files 727.png and 727_0.png to 727_9.png of BC-DeepLIIF_Training_Set
+  the positive nuclei are filled with [236, 0, 0] (79535 pixels, up to 3.1% of a panel) and no pixel is
+  [255, 0, 0]; it is the same class in another shade, so both are id 1. No other file holds [236, 0, 0].'
+- 'unlisted nearest: besides the five listed colours the mask panels hold 3830 stray pixels in 144 of the 1715
+  files, at most 359 in one file (0.14% of its panel; DeepLIIF_Training_Set/Lung_24000_26000_1_1.png): shades
+  such as [0, 0, 254], [0, 254, 1], [0, 8, 247], [253, 0, 2], next to blue, green or red pixels. They are read
+  as the nearest listed colour. Per zip: training 690 pixels in 14 files, validation 4 in 3, testing 1 in 1,
+  BC training 2722 in 103, BC validation 413 in 23.'
+- 'Five raw arrays, one per zip, where the draft bound the validation zip only: the five data zips of the record
+  have the same layout (<name>.zip::<name>/*.png) and every file of all five was read. The glob takes every member:
+  each zip holds one folder with PNGs only (575, 91, 598, 385 and 66, the record''s 1715).'
+- 'Files with a suffix are ordinary pairs of their own and are bound. Of the 1264 files of the three DeepLIIF zips,
+  848 are <tile>.png; 250 are <tile>_<a>_<b>.png (e.g. _0.95_0.90), which differ from <tile>.png in the IHC panel
+  and in the mask wherever both exist (200); 117 are <tile>_neg.png, in which the marker panel is black and the
+  mask has no red (every cell negative), with the hematoxylin and DAPI panels of <tile>.png wherever it exists
+  (92); 49 are <tile>_empty.png or _empty2.png. In the BC zips each case is <n>.png and <n>_0.png to <n>_9.png.
+  130 files have no id 1: the 117 _neg files, 12 <tile>.png and 1 _empty.'
+- 'label_key unknown-cell-semantic and segmentation_type semantic (from the draft): annotations.source is mixed
+  -> unknown; the masks mark cells by class (positive, negative) with a boundary class, not one id per cell ->
+  semantic.'
