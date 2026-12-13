@@ -1,0 +1,59 @@
+record: bbbc042-rat-astrocytes-brightfield
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: tiff-jpeg-voc-zip-glob
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC042/images.zip::images/*.tif
+  params: {}
+labels:
+- snippet: kitti-txt-boxes-tiff-grid-krokicki-243
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC042/positions.zip::positions/*.txt
+  params:
+    images:
+    - https://data.broadinstitute.org/bbbc/BBBC042/images.zip::images/*.tif
+    boxes: instance
+    classes:
+    - Cell
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- >-
+  raw: images.zip::images/<n>.tif (record technical.arrays[0]: 708x990x3 uint8 RGB TIFF tiles), as in the draft:
+  tiff-jpeg-voc-zip-glob takes a zip glob and keeps the RGB samples as c (zcyx, 1117x3x708x990); the glob is
+  anchored at images/, so the __MACOSX/images/._<n>.tif sidecars of the zip are not matched. The images are
+  independent 2D fields (record dimensionality 2D), stacked one per z plane
+- >-
+  labels: kitti-txt-boxes-tiff-grid-krokicki-243 instead of the draft's tiff-yolo-boxes-stems, which reads YOLO
+  rows of 5 fields beside a same-stem TIFF in the same zip and failed here (the draft was bound to record its
+  error). positions.zip::positions/<n>.txt is headerless text in the KITTI object-label layout, one row of 15
+  fields per box ('Cell 0 0 0 900 293 975 361 0 0 0 0 0 0 0'), and its images are in the other zip
+- >-
+  params.images = the raw's urls, copied: a table has no image size, so each plane takes its 708x990 grid from
+  the header of the TIFF with its stem (positions/462.txt from images/462.tif; record alignment_notes: the same
+  number), and the planes come in the order of those images, sorted as the raw sorts them (1, 10, 100, 1000,
+  ...). The two zips hold the same 1,117 stems (1 to 1120 without 200, 639 and 1050), so the label is zyx
+  1117x708x990 and matches the raw on every axis but c
+- >-
+  column meaning: the deposit does not document the columns. The snippet reads fields 5-8 as left top right
+  bottom, 0-based pixel indices with the far ones included, and checks every row against its own image. All
+  14,989 rows of the 1,117 tables pass; left and top reach 0 and right and bottom reach 989 and 707, never 990 or
+  708, so a box covers columns left..right and rows top..bottom. Field 2 is 1 in 623 rows, all with a box on the
+  image border (KITTI's truncated); it and the other fields (0 throughout) are not painted
+- >-
+  boxes instance, classes [Cell] (the draft's): one box per annotated astrocyte and a single row type, Cell; each
+  box is filled with its 1-based row number in its file, ids restarting in every plane. Where boxes overlap
+  (2,759 pairs in 818 planes) the smaller one is on top; no box is left without a pixel. A row of another type
+  would raise. With one type a semantic array would only repeat this one as 0/1, so it is not bound
+- >-
+  label_key manual_gt-cell-instance and segmentation_type instance (the draft's): annotations.source manual; the
+  rows are typed 'Cell' (astrocytes); one id per box. These are filled boxes of about 80x73 pixels (median) around the
+  cells, not cell outlines, and whether that may be published as instance is the reviewer's call
+- >-
+  voxel size: none; the snippets report None (the tables give none, TIFF resolution tags are print sizes) and the
+  record has voxel_size_nm null
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet
