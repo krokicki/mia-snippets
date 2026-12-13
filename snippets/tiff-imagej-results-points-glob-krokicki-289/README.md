@@ -110,7 +110,7 @@ four tables were read, not the 1339 tables of the zip.
   TIFFs have a `new posi.csv` and 278 a `new nega.csv`, so those globs need `no_table: empty`. 252 of the
   `Dataset_3` TIFFs have the name, size and CRC of a `Dataset_2` TIFF; the other 36 are named differently
   there (`malewtR50 (10)`), so `Dataset_3` tables do not all pair with `Dataset_2` images by name.
-- **Harness.** `smoke` ok (8,321,422 bytes beyond the files already cached; warnings only: the record gives
+- **Harness.** `smoke` ok (17,982,016 bytes from an empty cache; warnings only: the record gives
   the labels no dtype). `crop --n 4` made 4 crops, two placed on an annotation, and `preview` drew them.
 
 The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the commit
