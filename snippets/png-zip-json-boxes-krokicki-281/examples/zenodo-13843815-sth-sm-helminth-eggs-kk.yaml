@@ -1,0 +1,63 @@
+record: zenodo-13843815-sth-sm-helminth-eggs-kk
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: the 6855 images of 1232x1640
+  - snippet: png-zip-json-boxes-krokicki-281
+    urls: ["https://zenodo.org/records/13843815/files/STH_and_SM_Dataset_v1_0.zip"]
+    params: {glob: "STH_and_SM_Dataset_v1_0/images/image_*.png", annotations: "STH_and_SM_Dataset_v1_0/annotations/image_*.json", size: [1232, 1640], count: 6855}
+  # raw 1: the 3040 images of 1520x2028
+  - snippet: png-zip-json-boxes-krokicki-281
+    urls: ["https://zenodo.org/records/13843815/files/STH_and_SM_Dataset_v1_0.zip"]
+    params: {glob: "STH_and_SM_Dataset_v1_0/images/image_*.png", annotations: "STH_and_SM_Dataset_v1_0/annotations/image_*.json", size: [1520, 2028], count: 3040}
+  # raw 2: the 546 images of 1232x1664
+  - snippet: png-zip-json-boxes-krokicki-281
+    urls: ["https://zenodo.org/records/13843815/files/STH_and_SM_Dataset_v1_0.zip"]
+    params: {glob: "STH_and_SM_Dataset_v1_0/images/image_*.png", annotations: "STH_and_SM_Dataset_v1_0/annotations/image_*.json", size: [1232, 1664], count: 546}
+  # raw 3: the 121 images of 2464x3280
+  - snippet: png-zip-json-boxes-krokicki-281
+    urls: ["https://zenodo.org/records/13843815/files/STH_and_SM_Dataset_v1_0.zip"]
+    params: {glob: "STH_and_SM_Dataset_v1_0/images/image_*.png", annotations: "STH_and_SM_Dataset_v1_0/annotations/image_*.json", size: [2464, 3280], count: 121}
+labels:
+  - snippet: png-zip-json-boxes-krokicki-281
+    urls: ["https://zenodo.org/records/13843815/files/STH_and_SM_Dataset_v1_0.zip"]
+    params: {glob: "STH_and_SM_Dataset_v1_0/images/image_*.png", annotations: "STH_and_SM_Dataset_v1_0/annotations/image_*.json", size: [1232, 1640], count: 6855,
+             ids: semantic, classes: [ASC., TRI., HKW., SCH.]}
+    pairs_with: 0
+    label_key: manual_gt-helminth_egg-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-json-boxes-krokicki-281
+    urls: ["https://zenodo.org/records/13843815/files/STH_and_SM_Dataset_v1_0.zip"]
+    params: {glob: "STH_and_SM_Dataset_v1_0/images/image_*.png", annotations: "STH_and_SM_Dataset_v1_0/annotations/image_*.json", size: [1520, 2028], count: 3040,
+             ids: semantic, classes: [ASC., TRI., HKW., SCH.]}
+    pairs_with: 1
+    label_key: manual_gt-helminth_egg-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-json-boxes-krokicki-281
+    urls: ["https://zenodo.org/records/13843815/files/STH_and_SM_Dataset_v1_0.zip"]
+    params: {glob: "STH_and_SM_Dataset_v1_0/images/image_*.png", annotations: "STH_and_SM_Dataset_v1_0/annotations/image_*.json", size: [1232, 1664], count: 546,
+             ids: semantic, classes: [ASC., TRI., HKW., SCH.]}
+    pairs_with: 2
+    label_key: manual_gt-helminth_egg-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-json-boxes-krokicki-281
+    urls: ["https://zenodo.org/records/13843815/files/STH_and_SM_Dataset_v1_0.zip"]
+    params: {glob: "STH_and_SM_Dataset_v1_0/images/image_*.png", annotations: "STH_and_SM_Dataset_v1_0/annotations/image_*.json", size: [2464, 3280], count: 121,
+             ids: semantic, classes: [ASC., TRI., HKW., SCH.]}
+    pairs_with: 3
+    label_key: manual_gt-helminth_egg-semantic
+    segmentation_type: semantic
+reasons:
+  - "png-zip-json-boxes-krokicki-281 for raw and labels instead of the draft's png-zip-canvas-glob-krokicki-73 and labelme-json-polygons: the label is 10,562 per-image JSONs ({filename, size: {width, height}, objects: [{label, bbox [xmin, ymin, xmax, ymax], area}]}) that no catalog snippet reads, and png-zip-canvas-glob-krokicki-73 reads every PNG header at open, which zenodo.org's rate limit did not let finish. This snippet takes each image's size from its JSON: open reads the zip's directory, the JSONs (the first 4.09 MB of the zip, one request) and one PNG header per array (10.6 MB for all eight arrays), and a PNG is fetched only when its plane is read"
+  - "four raws with four labels, one pair per image size, instead of the draft's one canvas of [1520, 2028]: the 10,562 JSONs state four sizes, not the two the record reports from two probed files: 1232x1640 (6,855 images), 1520x2028 (3,040), 1232x1664 (546) and 2464x3280 (121). A [1520, 2028] canvas cannot hold the 121 images of 2464x3280, and a canvas that holds them would make 6,855 planes three quarters fill. With one array per size no plane is padded or shifted: a plane is its file's pixels and a box's coordinates are plane coordinates. size per array from the snippet's own error, which lists the sizes with their counts"
+  - "urls: the zip itself with the member patterns in params.glob and params.annotations, not the draft label's `<zip>::<glob>` url: harness fetch and stage fetch every binding url, and the zip is one download where two member globs would be 21,124 requests. glob STH_and_SM_Dataset_v1_0/images/image_*.png and annotations STH_and_SM_Dataset_v1_0/annotations/image_*.json match the same 10,562 file names; a raw and its label take the same glob, annotations, size and count, so plane k of both is the k-th image of that size in name order. The planes are independent fields of view, not a volume (record dimensionality 2D)"
+  - "count per array: 6855, 3040, 546 and 121, the numbers of images of each size (10,562 together, record data.n_items), so a changed zip is noticed at open"
+  - "no samples are dropped: the raws are zcyx with c = R, G, B (record: true RGB, channels 3)"
+  - "ids semantic with classes [ASC., TRI., HKW., SCH.]: class ids 1..4 in the order of the zip's documentation/class_map.txt and the record's classes (1 ASC. Ascaris lumbricoides, 2 TRI. Trichuris trichiura, 3 HKW. hookworm, 4 SCH. Schistosoma mansoni; 0 '???' is used by no JSON). The JSONs use exactly these four labels: 8,600 ASC., 4,083 TRI., 4,512 HKW., 3,922 SCH. over 21,117 objects. Every array takes the full list so an id means the same class in all of them (the 1232x1664 and 2464x3280 images hold SCH. only, the 1520x2028 ones HKW. and SCH.)"
+  - "label_key manual_gt-helminth_egg-semantic and segmentation_type semantic, as in the draft: annotations.source manual; the boxes mark helminth eggs of four classes and are filled with class ids. NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type. The planes are filled rectangles around eggs, not egg outlines (3.3% of all pixels lie in a box), and a consumer must not take them for pixel-accurate masks"
+  - "box geometry: bbox is [xmin, ymin, xmax, ymax] (the zip's README) as edges in image pixels; the snippet fills the pixels whose centre lies inside, columns xmin..xmax-1 and rows ymin..ymax-1 for whole-number edges. All 84,468 edges are within 0.0001 of a whole number (543.0000118, 621.9999722), area equals (xmax - xmin) * (ymax - ymin) in every object, and 1,890 boxes have xmax or ymax equal to the image's width or height and none beyond, so they are edges and not last-pixel indices. No box is empty or reaches past its image. Boxes overlap in 893 images; the smaller box is on top and no box is wholly covered"
+  - "every image has at least one box (1 to 13; no JSON has an empty objects list), so no plane is all background, and most of every plane is background: an egg not annotated is background too"
+  - "tested: all 10,562 label planes read through the snippet equal a separate painting of the JSONs; eight raw planes, two of each size, equal their member decoded separately and have the size their JSON states, among them the files the issue names: image_00001 (1520x2028, plane 0 of raw 1, label ids 3 and 4 from annotations/image_00001.json) and after it image_10562 (1232x1640, plane 6854 of raw 0). The snippet raises at read for a PNG whose size is not its JSON's"
+  - "voxel size: none; the snippet reports None (the JSONs give none and the record found none: two devices with different resolutions)"
+  - "not bound: documentation/README.md and class_map.txt. The deposit has no split files"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
