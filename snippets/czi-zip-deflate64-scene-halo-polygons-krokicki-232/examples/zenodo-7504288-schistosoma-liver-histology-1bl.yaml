@@ -1,0 +1,24 @@
+record: zenodo-7504288-schistosoma-liver-histology-1bl
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: czi-zip-deflate64-scene-halo-polygons-krokicki-232
+    urls: ["https://zenodo.org/records/7504288/files/1BL_dataset.zip::1BL.2/21-0737_1BL.2_3_HE.czi"]
+    params: {scene: 2}
+labels:
+  - snippet: czi-zip-deflate64-scene-halo-polygons-krokicki-232
+    urls:
+      - "https://zenodo.org/records/7504288/files/1BL_dataset.zip::1BL.2/21-0737_1BL.2_3_HE.annotations"
+      - "https://zenodo.org/records/7504288/files/1BL_dataset.zip::1BL.2/21-0737_1BL.2_3_HE.czi"
+    params: {scene: 2}
+    pairs_with: 0
+    label_key: manual_gt-granuloma-instance
+    segmentation_type: instance
+reasons:
+  - "urls: the record's technical.sample pair, the smallest H&E slide (1BL.2/21-0737_1BL.2_3_HE.czi, 1,119,128,896 B inflated, 1,085,674,778 B in the zip) and its HALO annotation member. Both are Deflate64 members of the one 44.2 GB zip, which no other snippet reads; this one inflates them from range reads of the zip. The other 10 H&E slides and their annotation members have the same layout by the record and can be bound the same way, one raw and one label per scene that holds polygons; they were not read here, so they are not claimed. The 10 TRICH slides have no annotations"
+  - "scene 2 instead of the draft's scene 0: the file holds three scenes (three sections on the slide; S 0, 1, 2 with 550, 561 and 517 full-resolution 1600 x 1200 Bgr24 JPEG XR tiles), and both polygons of the annotation file lie in scene 2. Scenes 0 and 1 of this slide have no polygon, so a label on them would be empty, and the snippet refuses it with the count per scene"
+  - "raw shape cyx 3 x 42240 x 31840 uint8: the bounding box of scene 2's tiles, at x 151200, y 16200 of the mosaic of all scenes. The record's 59520 x 183040 is that whole mosaic (three sections and the empty glass between them); one scene is one section. c = red, green, blue as the JPEG XR codec returns the Bgr24 tiles: hematoxylin nuclei read blue-violet, the lumen white, pigment brown"
+  - "voxel size 219.595 nm from the CZI's Scaling metadata, the record's value"
+  - "label urls are the .annotations member and the raw's CZI member again: the HALO XML holds coordinates only, and the grid (scene 2's box) comes from the CZI's subblock directory; no CZI pixel is read for the label"
+  - "coordinate frame, which the record leaves open: vertex X, Y count pixels from the corner of the mosaic of all scenes (the smallest X and Y of any full-resolution tile; in the file's own coordinates that corner is x -218880, y 10800). Settled on the data: the vertices span x 176471..178344, y 37523..43029; read as mosaic coordinates both polygons lie inside scene 2, read as the file's absolute tile coordinates or as coordinates of any single scene they lie outside every scene (scenes are at most 37600 px wide). At the mosaic position each polygon follows the border of a dense inflammatory infiltrate in the H&E pixels, a granuloma (looked at both with the outline drawn on the raw; in the second the schistosome egg at its centre is plain to see)"
+  - "label_key manual_gt-granuloma-instance and segmentation_type instance instead of the draft's semantic: the README and the record say one polygon per granuloma, and the snippet's default ids: region gives each polygon its own id (1 and 2 here, in file order). layers is left at its default, every layer of the file: 'Layer 1' is the only one"

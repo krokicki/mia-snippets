@@ -1,0 +1,12 @@
+name: czi-zip-deflate64-scene-halo-polygons-krokicki-232
+spec_version: 1
+summary: One scene of a colour Zeiss CZI mosaic (Bgr24 JPEG XR tiles, e.g. Axio Scan) that is a Deflate64 or Deflate member of a zip, as cyx uint8 (c = red, green, blue); the zip is read by range and the member inflated by the snippet, never staged. Or, with a HALO .annotations member beside the CZI member, the polygons of its annotation layers filled onto that scene's grid as yx ids, one id per polygon (instances) or per layer (semantic).
+formats: [czi, other]
+containers: [zip]
+params:
+  scene: {type: int, required: false, doc: "The scene (S index of the CZI's subblock directory) to read: one scan region of the slide. Required when the file holds several; without it, or with one the file does not have, the error lists the scenes with their size and position. A label takes the scene of the raw it pairs with. Reason required in binding"}
+  layers: {type: list, required: false, doc: "label form only. The HALO annotation layer names (Annotation/@Name) to fill; default: every layer of the file. A name the file does not have is an error that lists its layers with their polygon counts"}
+  ids: {type: str, required: false, doc: "label form only. 'region' (default): each polygon has its own id, from 1 in file order over the chosen layers (instances). 'layer': a polygon has the 1-based position of its layer in params.layers (semantic ids)"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-7504288-schistosoma-liver-histology-1bl]
+supersedes: null
