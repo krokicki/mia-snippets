@@ -108,7 +108,7 @@ Each error names the file and, where there is one, the line.
 - **Counting the pages walks the file.** This TIFF keeps each page's directory after the page's data, about
   2 MB apart, and `io` reads in 1 MiB blocks: the 312 directories cost 313 of the file's 610 blocks (327 MB).
   They are the blocks the raw's reader needs to open the same url, so in a job that binds both the label adds
-  only the zip (64 KB). No pixel data is asked for beyond what shares a block with a directory.
+  only the SWC members (130,430 bytes counted for the four of them and the zip's directory). No pixel data is asked for beyond what shares a block with a directory.
 - The mapping is fixed and was measured on one deposit. A file whose whole numbers are voxel centres (0- or
   1-based) is drawn up to one voxel off; that needs another snippet.
 - One id per file; an SWC holding several trees is one id. `type` and `radius` are not read: the label is one
@@ -159,11 +159,14 @@ percentile 249.
 - **Edges and ids.** Nodes alone mark 1,204 voxels (306, 332, 270, 296 for ids 1 to 4) in 31, 42, 20 and 26
   face-connected pieces; with `edges` 1,319 voxels (336, 373, 289, 321), each trace one piece, except id 2 in
   two: Axon1 crosses Axon2 and the shared voxel keeps id 1. The marks are on pages 241 to 283 (43 of 312).
-- **Harness.** See the smoke summary in the pull request. `crop --n 4` (seed 1) made 4 crops without errors, on
+- **Harness.** `smoke` ok from an empty cache: raw and label both zyx (312, 1024, 1024), 327,365,904 bytes
+  fetched in 18 min 46 s (Zenodo answered about a third of the requests with 429, which `io` waits out):
+  327,235,474 for the 313 blocks of the TIFF that hold its header and page directories, which the raw's reader
+  and this snippet share, and 130,430 for the SWC members. The one warning is the label dtype, which the record
+  gives as `unknown`. `crop --n 4` (seed 1) made 4 crops without errors, on
   planes 259 and 250; one holds ids 1 to 4 in 93 pixels, one ids 1 and 3 in 81, drawn on the axons in the
   preview, and two hold none (the traces cover a small part of the plane). `verify` reports only `crop.json has
-  no licence`: the Record block of the issue has no licence field. The label dtype warning is the record's
-  `unknown`.
+  no licence`: the Record block of the issue has no licence field.
 - **Synthetic files** over the harness's local range server (46 tests, not part of this directory since a
   snippet PR adds nothing outside it): nodes on `floor`, the last voxel of each axis inside and the first
   coordinate past it refused; ids in url order with the urls in any order and the lower id in a shared voxel;
