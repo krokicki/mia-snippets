@@ -12,15 +12,22 @@ whose slices differ in width.
 
 ## What it reads
 
-- **url**: one, the API's listing of a folder: `https://api.osf.io/v2/nodes/<node>/files/<provider>/` for all
-  files of a project's storage (the page `https://osf.io/<node>/files/osfstorage` is
-  `https://api.osf.io/v2/nodes/<node>/files/osfstorage/`), or `.../<provider>/<folder id>/` for one folder. No
-  `::`: the pattern for the files goes in `glob`.
-- **the listing**: the url is fetched as given (so the validators of a crop's source are the bound url's) and
-  every page of it read (`links.next`; the API sends 10 entries a page). A subfolder is listed through its
-  `relationships.files` link, 100 entries a page, when a path in it can match `glob` or `partner`: when its path
-  begins as one of them does before its first wildcard. A file's path is its names below the bound folder,
-  `Images/1100Al_s060_98RH03_02Jy20_1f_165.jpg`.
+- **url**: one, without `::` (the pattern for the files goes in `glob`). Either
+  - the page of a project's storage, `https://osf.io/<node>/files/<provider>`, e.g.
+    `https://osf.io/uzxpc/files/osfstorage`: what a record gives as `download_url`, and the one to bind, because
+    a binding's urls must be on the record's hosts and `api.osf.io` is seldom one of them. The snippet fetches the
+    page (so the validators of a crop's source are the bound url's), sees that it is an HTML document, and asks
+    the API of its host for the listing: `https://<host>/<node>/files/<provider>` is
+    `https://api.<host>/v2/nodes/<node>/files/<provider>/`. The page is the same document for every project (the
+    web app fills it in the browser), so the node and the provider are read from the url, and a node or provider
+    that does not exist is the API's 404; or
+  - the API's listing of a folder: `https://api.osf.io/v2/nodes/<node>/files/<provider>/` for all files of a
+    project's storage, or `.../<provider>/<folder id>/` for one folder, where the record's hosts include the
+    API's.
+- **the listing**: the API url is fetched and every page of it read (`links.next`; the API sends 10 entries a
+  page). A subfolder is listed through its `relationships.files` link, 100 entries a page, when a path in it can
+  match `glob` or `partner`: when its path begins as one of them does before its first wildcard. A file's path
+  is its names below the bound folder, `Images/1100Al_s060_98RH03_02Jy20_1f_165.jpg`.
 - **the files**: what a file is its first bytes say, not its name. A JPEG of one 8-bit component (baseline or
   progressive) or a greyscale 8-bit PNG (colour type 0) is decoded to `(height, width)` uint8. A colour, palette,
   alpha or 16-bit file raises, saying what it is; so does a file that is neither format.
@@ -70,7 +77,8 @@ None needs `harness describe`: bind without a param and the error says what the 
 
 - **Requests.** A file costs files.osf.io two requests (the HEAD and the GET that `io.fetch` makes; the GET is
   redirected to the object storage), in every job that reads it, cached or not. Files are fetched one after
-  another. While this snippet was written files.osf.io answered some 600 requests in 8 minutes and refused none;
+  another. A page url costs osf.io two requests a process (the page's HEAD and, when it is not cached, its
+  GET). While this snippet was written files.osf.io answered some 600 requests in 8 minutes and refused none;
   `tiff-osf-folder-canvas-krokicki-109` met its limit (429 after about 190 requests, for about 5 minutes), which
   the harness waits out. The measurement without `size` and a job that reads every plane are the ones that could
   meet it; a job that reads a few planes does not.
@@ -78,7 +86,12 @@ None needs `harness describe`: bind without a param and the error says what the 
   url, `https://files.osf.io/v1/resources/<node>/providers/<provider>/<id>`), which is where `links.download`
   (`https://osf.io/download/<id>/`) redirects to; an entry without it is read from `links.download`. This spares
   osf.io a request per read. The job needs the hosts `api.osf.io`, `files.osf.io` and the storage host the
-  latter redirects to.
+  latter redirects to, and `osf.io` for a page url: whatever the binding's url, the listing and the files are
+  on these hosts, and a job without one of them fails with `host_not_allowed` naming it.
+- **The page url is a project's storage only**: `https://<host>/<node>/files/<provider>`, with or without a
+  final `/`. One folder of it is chosen by a `glob` that begins with the folder's path (the other folders are
+  then not listed); the address of a folder's or a file's own page is not read. The page's ETag is that of the
+  web app's build, not of the project's files, so it says nothing about a changed folder: `count` and `size` do.
 - **Whole files.** Every file is fetched whole (`io.fetch`) and decoded whole: neither format can be read by
   region, and it suits files of a few MB at most. The dataset cache keeps them, and a job without the hosts
   reads the listing and the files from there.
@@ -97,9 +110,11 @@ None needs `harness describe`: bind without a param and the error says what the 
 ## Tested on
 
 `examples/osf-uzxpc-al-wire-pitting-corrosion-xct.yaml`: one raw and one label array per scan, `zyx
-(57, 1014, 992)` and `(43, 1014, 988)` uint8. Every plane of the four arrays was read and compared with the
-decoded file, each file's sha256 with the one its listing entry states, and every label plane holds 0 and 1 only,
-with 78 to 812 pixels of 1.
+(57, 1014, 992)` and `(43, 1014, 988)` uint8, bound by the storage page `https://osf.io/uzxpc/files/osfstorage`
+(the record's `download_url`; the first binding named the API's listing, and the test crops refused it:
+`host 'api.osf.io' is not one of the record's hosts ['osf.io']`). Every plane of the four arrays was read and
+compared with the decoded file, each file's sha256 with the one its listing entry states, and every label plane
+holds 0 and 1 only, with 78 to 812 pixels of 1.
 
 What the files turned out to be, against the record (which sampled one pair):
 

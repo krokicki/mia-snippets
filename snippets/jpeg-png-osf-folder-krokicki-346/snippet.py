@@ -7,13 +7,17 @@ size, or when a file has another, every file of the array is fetched, its size r
 error states each size found with the number of files and the first names, so that a glob can take the files of
 one size (a folder that holds two scans of different width is bound as two arrays).
 
-The url is the API's listing of a folder, https://api.osf.io/v2/nodes/<node>/files/<provider>/ or
-.../<provider>/<folder id>/: a JSON:API document, not an HTML index, so `io.list` and a glob url cannot read it.
-`open_array` reads the listing (every page, `links.next`) and those of the subfolders `params.glob` or
-`params.partner` can match, and chooses the files whose path below the folder matches the glob. With
-`params.partner`, the glob of the other array of a raw and its labels (`Images/*.jpg` beside `Masks/*.jpg`), it
-keeps the files whose name the partner glob matches too and orders them by name, so both arrays hold the same
-names in the same order.
+The url is the page of a project's storage, https://osf.io/<node>/files/<provider> (a record's download_url), or
+the API's listing of a folder, https://api.osf.io/v2/nodes/<node>/files/<provider>/ or .../<provider>/<folder
+id>/. The page is the same document for every project (the web app fills it in the browser), so it is fetched,
+seen to be an HTML document, and the listing asked of the API of its host: https://<host>/<node>/files/<provider>
+is https://api.<host>/v2/nodes/<node>/files/<provider>/. A binding's urls are on its record's hosts, which are
+the page's and seldom the API's. The listing is a JSON:API document, not an HTML index, so `io.list` and a glob
+url cannot read it. `open_array` reads the listing (every page, `links.next`) and those of the subfolders
+`params.glob` or `params.partner` can match, and chooses the files whose path below the folder matches the glob.
+With `params.partner`, the glob of the other array of a raw and its labels (`Images/*.jpg` beside
+`Masks/*.jpg`), it keeps the files whose name the partner glob matches too and orders them by name, so both
+arrays hold the same names in the same order.
 
 Each file is fetched whole from its storage url (`links.upload` of its listing entry, files.osf.io, the address
 that https://osf.io/download/<id>/ redirects to) when a plane of it is read. What a file is its first bytes say,
@@ -23,6 +27,7 @@ value is at least the threshold and 0 elsewhere: a mask of 0 and 255 that was sm
 values between the two along its edges.
 """
 import json
+import re
 from fnmatch import fnmatchcase
 from typing import NamedTuple
 
@@ -44,10 +49,14 @@ PAGE = 100          # entries asked for per page of a subfolder's listing: the A
 PAGES = 200         # listing pages one open reads at most
 LISTED = 30         # folders an error lists
 NAMED = 4           # file names an error gives per folder
-TAKES = ("this snippet takes the OSF API url of a folder's listing, "
-         "https://api.osf.io/v2/nodes/<node>/files/<provider>/ for all files of a project's storage (the page "
-         "https://osf.io/<node>/files/osfstorage is https://api.osf.io/v2/nodes/<node>/files/osfstorage/) or "
+TAKES = ("this snippet takes the page of an OSF project's storage, https://osf.io/<node>/files/<provider> (the "
+         "record's download_url, e.g. https://osf.io/<node>/files/osfstorage; its files are listed through "
+         "https://api.osf.io/v2/nodes/<node>/files/<provider>/), or the OSF API url of a folder's listing, "
+         "https://api.osf.io/v2/nodes/<node>/files/<provider>/ for all files of a project's storage or "
          "https://api.osf.io/v2/nodes/<node>/files/<provider>/<folder id>/ for one folder")
+# the address of the page of a project's storage in the OSF web app: scheme, host, node, provider
+STORAGE = re.compile(r"(https?)://([^/?#]+)/([A-Za-z0-9]+)/files/([A-Za-z0-9_-]+)/?")
+HTML = re.compile(rb"\s*<(!doctype\s+html|html)[\s>]", re.IGNORECASE)
 
 
 class _File(NamedTuple):
@@ -93,6 +102,23 @@ def _entries(io: IO, url: str, left: list[int]) -> list[dict]:
     return entries
 
 
+def _listing(io: IO, url: str) -> str:
+    """The API url of the listing that `url` stands for: itself, or, when it is the address of the page of a
+    project's storage, the API's listing of that storage. The page is fetched, so that the validators the harness
+    records for the bound url are the page's, and must be an HTML document; it is the same for every project (the
+    web app fills it in the browser), so the node and the provider are read from the url, and whether there is
+    such a project the API says."""
+    page = STORAGE.fullmatch(url)
+    if not page or page[2].lower().startswith("api."):
+        return url
+    data = io.fetch(url).read_bytes()
+    if not HTML.match(data):
+        raise ValueError(f"{url} has the address of the page of an OSF project's storage, but is no HTML page (it "
+                         f"starts {data[:60]!r}); {TAKES}")
+    scheme, host, node, provider = page.groups()
+    return f"{scheme}://api.{host}/v2/nodes/{node}/files/{provider}/"
+
+
 def _literal(glob: str) -> str:
     """The glob's text before its first wildcard: what every path it matches begins with."""
     return glob[:min([glob.find(c) for c in GLOB_CHARS if c in glob] or [len(glob)])]
@@ -101,9 +127,9 @@ def _literal(glob: str) -> str:
 def _walk(io: IO, url: str, globs: list[str]) -> tuple[list[_File], list[str]]:
     """The files below the folder whose listing is at `url`, and the subfolders not listed because no path in
     them can match one of `globs` (those that do not begin as a glob's text before its first wildcard does).
-    Without a glob every subfolder is listed. `url` is fetched as the binding gives it, so that the validators
-    the harness records for a crop's source are those of the bound url; a subfolder's listing is asked for PAGE
-    entries a page."""
+    Without a glob every subfolder is listed. `url` is fetched as it is (an API url is the binding's own, so
+    the validators the harness records for a crop's source are those of the bound url); a subfolder's listing is
+    asked for PAGE entries a page."""
     literals = [_literal(g) for g in globs] or [""]
     files: list[_File] = []
     unlisted: list[str] = []
@@ -322,7 +348,7 @@ def open_array(src: Source, io: IO) -> Array:
         raise ValueError(f"{TAKES}: one url, with no '::' (the pattern for the files below it goes in "
                          f"params.glob), got {list(src.urls)}")
 
-    files, unlisted = _walk(io, src.urls[0], [g for g in (glob, partner) if g is not None] if glob else [])
+    files, unlisted = _walk(io, _listing(io, src.urls[0]), [g for g in (glob, partner) if g is not None] if glob else [])
     if glob is None:
         raise ValueError("params.glob is required: the pattern of the array's files, over their paths below the "
                          f"folder, such as 'Images/*.jpg'; the folder has {_offer(files, unlisted)}")
