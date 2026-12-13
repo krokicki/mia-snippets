@@ -93,7 +93,9 @@ None. Nothing has to be chosen: the file says its size, dtype and layout, and a 
 
 `zenodo-15875785-chlamydomonas-cryoet-fig-segmentations`: all ten tomograms (nine uint8, Tomo_167 float32) and
 all 52 label members (Deflate in zips 50, 167, 298, 909, 2162; Deflate64 in 649, 929, 2803, 2836, 2917) open as
-zyx 512 x 1024 x 1024 and smoke reads a patch of each raw with its labels. Also checked on synthetic files over
+zyx 512 x 1024 x 1024 and smoke reads a patch of each raw with its labels: 108,831,124 B from zenodo.org in
+about 5 minutes, most of them waits on its rate limit (`harness smoke`, cap 5 GB). `harness crop --n 4` then made
+four crops of Tomo_2162 with its membrane and Rubisco masks (28 MB more). Also checked on synthetic files over
 the harness's range server: both byte orders, BigTIFF, uint8/int16/float32, one and many strips, IFD before and
 after the pixels, one page, members stored, Deflate and Deflate64 read back exactly in random plane order, and
 the refusals above.
