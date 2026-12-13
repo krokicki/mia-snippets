@@ -66,11 +66,18 @@ loses its marks, and its next read starts from the top again. Marks live in the 
 Pair 77 of the example (`39.zip`), each file 48844 x 49550 RGB, on one core:
 
 - open: 1 MiB fetched for both files (the zip's directory and the members' first block were one request);
-- staging: 1,786,256,538 bytes for the H&E member, once, about 14 minutes from zenodo.org;
-- the first read that reached the middle of the H&E image took 11.5 s and the one that reached its last row
-  11 s more (22 s for a pass over the 7.26 GB of scanlines), leaving 255 marks;
-- every read after that took 0.04 to 0.3 s for a 256 x 256 box, three channels;
-- peak memory of the process stayed under 280 MB through 30 such reads (the whole decode takes 6.76 GiB).
+- staging: 1,786,256,538 bytes for the H&E member and 1,192,724,203 for the Ki67 member, once, 25 minutes
+  from zenodo.org for the two;
+- a pass over a file's 7.26 GB of scanlines, which the first read that reaches its last row pays: 22 s for the
+  H&E file (11.5 s to its middle) and 47 s for the Ki67 file, leaving 255 marks each;
+- every read after that: 0.04 to 0.3 s for a 256 x 256 box, three channels;
+- peak memory of the process: under 300 MB through 30 such reads of a file (its whole decode takes 6.76 GiB);
+- `harness crop --n 4` on the staged files: 81 s and 275 MB peak, 4 crops made and 8 boxes of slide
+  background rejected by the content filter.
+
+For each file, 30 boxes of 256 x 256 (the corners, the middle and 25 drawn at random) and a strip read with
+steps were compared with `imagecodecs.png_decode` of the whole file, run outside the harness's memory limit:
+all equal.
 
 ## Known limits
 
