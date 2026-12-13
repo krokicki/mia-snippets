@@ -1,0 +1,23 @@
+record: figshare-24033777-anaeramoeba-flamelloides-fib-sem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 153bc3896e91597aeb773895041f0aa57365928b
+raw:
+  - snippet: mrc-http-3
+    urls: ["https://ndownloader.figshare.com/files/42144306"]
+    params: {}
+labels:
+  - snippet: dragonfly-orsobject-roi-krokicki-337
+    urls: ["https://ndownloader.figshare.com/files/42144399"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+reasons:
+  - "raw: 8640_2.mrc (files/42144306) with mrc-http-3 and no params, as in the issue's draft; it opens as zyx 1780 x 1568 x 2040, the record's shape"
+  - "no mode0 param: the file carries the IMOD stamp (imodStamp 1146047817, imodFlags 13; header label 'tif2mrc: Converted to mrc format. 08-Mar-23'), so mrc-http-3 returns uint8 by itself (plane z=890: min 0, p1 4, p50 93, p99 160, max 173). The record's int8 and header min/max -128/83 are the stored value-128 reading"
+  - "voxel size: the MRC header gives 6.744 x 6.744 x 70 nm and the record keeps 6.7 x 6.7 x 7 nm from the deposit description (header z looks like a factor-10 slip); the ROI file's box says 67.44 x 67.44 x 70 nm, ten times the deposit's on every axis. No override is set in the binding; crops take the raw's"
+  - "label: Nucleus.ORSObject (files/42144399) with dragonfly-orsobject-roi-krokicki-337 in place of the draft's placeholder mrc-http-3. The file is an ORSD container whose XML holds one CxvVolume_ROI, a set of voxels stored as sorted runs of linear voxel indices (423,318 runs, 120,919,066 voxels, uncompressed), on a box of 1568 x 2040 x 1780 voxels"
+  - "no orientation param: the file's own box directions (direction 0 = (-0.0054, -1.0000, 0), direction 1 = (1.0000, -0.0054, 0), direction 2 = (0, 0, 1)) give orientation -y+x+z, a zyx array of 1780 x 1568 x 2040 with y = 1567 - i, x = j, z = k, which is the grid of 8640_2.mrc and not the aligned TIFF's (1780 x 1793 x 2055). Checked against raw planes z = 300, 570, 900, 1500: of the eight possible layouts this is the one that puts the nucleus ROI on the nucleus and the whole-cell ROI's outline on the cell's, and the plasma membrane ROI of the same deposit covers the darkest raw pixels at zero offset (within +-12 px searched; z reversed has no minimum). In the crops the mask's edge runs along the nuclear envelope"
+  - "segmentation_type binary and label_key unknown-nucleus-semantic, as in the draft: the object is a CxvVolume_ROI, which holds no ids (the array is 0 and 1), which settles the record's encoding 'unknown' for this file; on planes z = 178, 534, 890 the mask is one connected component (0.9%, 16.6%, 2.7% of the central 1024 x 1024), and it is empty outside z = 162..975. Source 'unknown' follows the record (annotations.source mixed)"
+  - "the other eight ROI files are not bound: the record names no URL for them. They are the same kind of file on the same box (all CxvVolume_ROI, checked with this snippet): 230718_Whole_cell_volume files/42144387, granuels 42144390, hydrogenosomes_clean 42144393, Microtubules 42144396, other_prokaryotes 42144402, Plasma_membrane 42144405, Symbiont_clean 42144408, Symbiont_membranes 42144411 (ids from the figshare file listing). Each would be its own binary label: the whole-cell ROI contains the organelle ROIs"
+  - "the second raw array of the record (Aligned 1780 of 1780.tif, 1780 x 1793 x 2055) is not bound: the record gives no URL for it, and the ROIs are not on its grid"
