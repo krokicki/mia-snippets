@@ -65,7 +65,7 @@ loses its marks, and its next read starts from the top again. Marks live in the 
 
 Pair 77 of the example (`39.zip`), each file 48844 x 49550 RGB, on one core:
 
-- open: 1 MiB fetched for both files (the zip's directory and the members' first block were one request);
+- open: `harness smoke` fetched 1,048,576 bytes to open the two files (the files themselves were staged);
 - staging: 1,786,256,538 bytes for the H&E member and 1,192,724,203 for the Ki67 member, once, 25 minutes
   from zenodo.org for the two;
 - a pass over a file's 7.26 GB of scanlines, which the first read that reaches its last row pays: 22 s for the
