@@ -1,0 +1,41 @@
+record: bbbc026-hepatocyte-fibroblast-coculture
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls:
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_v1_images.zip::ADSASS092408-GHAD2-D6-20x_A03_s1_w12331389C-0911-4C7B-9D9D-CE01CC40B4D1.png
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_v1_images.zip::ADSASS092408-GHAD2-D6-20x_A07_s4_w12416B745-8D8F-486C-BFFE-5F060BE46BBA.png
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_v1_images.zip::ADSASS092408-GHAD2-D6-20x_C09_s2_w118B42D5C-A504-43E4-9B20-251AD03D9D6F.png
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_v1_images.zip::ADSASS092408-GHAD2-D6-20x_E01_s8_w1BB1A6FF4-EFA8-4BDC-9503-D69D2BBCA2CB.png
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_v1_images.zip::ADSASS092408-GHAD2-D6-20x_M19_s6_w1F92DC3C4-AE13-431F-81B3-3F1BE96D2979.png
+    params: {}
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls:
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_v1_images.zip::*.png
+    params: {}
+labels:
+  - snippet: png-zip-seed-overlay-hue-classes-krokicki-237
+    urls:
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_GT_images.zip::A03_s1.png
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_GT_images.zip::A07_s4.png
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_GT_images.zip::C09_s2.png
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_GT_images.zip::E01_s8.png
+      - https://data.broadinstitute.org/bbbc/BBBC026/BBBC026_GT_images.zip::M19_s6.png
+    params:
+      classes: [red, green, blue, yellow]
+      background: [cyan]
+    pairs_with: 0
+    label_key: manual_gt-nucleus-points
+    segmentation_type: semantic
+reasons:
+  - "raw 0 is the five Hoechst images that have a ground-truth overlay, listed in the order of the overlays (record alignment_notes: GT <well>_s<site>.png pairs with the image whose name contains _<well>_s<site>_); raw 1 is all 864 images of the zip by glob. Both read with png-zip-grey-glob-krokicki-92 as (5, 1040, 1392) and (864, 1040, 1392) uint8 (from the draft, unchanged)"
+  - "label snippet png-zip-seed-overlay-hue-classes-krokicki-237 replaces the draft's placeholder: the overlays are colour PNGs showing the grey image with 3x3 marks burned in, which it reads as zyx uint8 class ids, one file per plane in the urls' order. The five urls are the zip's five pictures in name order, the same order as raw 0, so plane k of the label is the overlay of plane k of raw 0 (the glob ::*.png gives the same array; the urls are kept explicit so the order can be read beside raw 0)"
+  - "pairing checked on the pixels: in each of the five pairs, on every pixel where the overlay is grey its value is one nondecreasing function of the raw image's value at the same position - the identity in A07_s4 and M19_s6, a contrast stretch in A03_s1, C09_s2 and E01_s8 - so each overlay was drawn on the image it is paired with, on the same 1040 x 1392 grid"
+  - "classes [red, green, blue, yellow] -> ids 1 hepatocyte, 2 fibroblast, 3 other cell type (record classes red, green, blue) and 4 yellow. All five files were decoded and every coloured pixel counted: red is (255, 10, 10) in A03_s1, (255, 9, 8) in A07_s4, C09_s2 and M19_s6 and (255, 0, 0) in E01_s8; green (10, 255, 10) in A03_s1 and (0, 255, 0) in the others; blue (10, 10, 255) in A03_s1 and (0, 0, 255) in A07_s4, C09_s2 and M19_s6 (E01_s8 has none). Pixels: red 531, 594, 1044, 234, 1080; green 1997, 1963, 1359, 1872, 1689; blue 18, 37, 36, 0, 9 for planes 0 to 4"
+  - "yellow is id 4 and what it means is not stated: E01_s8.png has 48 pixels of (255, 255, 0) in four blobs on small bright nuclei (y 392 to 615, x 746 to 789), a mark colour the record does not name; no other file has it. It is kept as its own class and not folded into red or green or dropped; a person who learns its meaning can merge it ([[red, yellow], green, blue]) or name it in background. The BBBC026 page was out of reach of the job that wrote this"
+  - "background [cyan]: column x 0 of the four RGB files (A07_s4, C09_s2, E01_s8, M19_s6) has its red sample zeroed on rows 1 to 1039 except every 32nd, 1007 pixels a file, with the image's own value left in green and blue: (0, v, v), v 2 to 190. It is a defect of how the files were written, along the picture's edge, not an annotation, and no file has a cyan mark; without the param those planes raise. A03_s1 (plane 0, the one smoke reads) has no such pixels"
+  - "the issue's description of the files is corrected: only A03_s1.png is RGB with alpha (fully opaque); the other four are RGB. Classing by dominant hue, as the issue proposed, would have read the 4028 column-0 pixels as marks; the snippet reads a pixel only when it is exactly grey, a mark (every sample >= 239 or <= 16) or a shade named in background, and raises on anything else. tolerance is left at its default 16: the marks' low samples are 0, 8, 9 or 10 and their high samples 255"
+  - "label_key manual_gt-nucleus-points (from the draft): annotations.source manual -> manual_gt; one mark per nucleus (record) -> nucleus; the marks are seed points, 3x3 squares as stored, not masks -> points. segmentation_type semantic: the values are class ids, not instance ids (marks that touch are one blob). One blue mark of A07_s4 is a single pixel (y 125, x 223, beside a green mark); it is read as id 3 like every blue pixel"
+  - "voxel_size_nm stays null: record imaging.voxel_size_nm is null and the PNGs carry only a print resolution (pHYs 72 or 96 dpi)"
+  - "snippets_commit is the commit before this snippet's own (a binding cannot name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
