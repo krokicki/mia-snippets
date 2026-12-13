@@ -56,7 +56,9 @@ member of another file than the image, the tile size is in that file, and it dif
   tiles and can place a crop on one; with `chunk` it tests only the box it drew, which for a structure on a
   fraction of a percent of the tiles (hyphopodia) is nearly always empty.
 - **Open.** The frame header is read by range from the image's first bytes (64 KiB at a time until it is
-  found). A label also reads the zip's directory and fetches two members, the table and `settings.json`.
+  found; about 1 MiB of network per image, the piece `io` reads). A label also reads the zip's directory and
+  fetches two members, the table and `settings.json`. Opening the example's 69 raws and 289 labels took 93 MB
+  and 14 minutes, most of it waiting on Zenodo's rate limit.
 - **Voxel size.** `None`: neither the JPEG nor the zip gives a pixel size.
 
 ## Choosing the params
