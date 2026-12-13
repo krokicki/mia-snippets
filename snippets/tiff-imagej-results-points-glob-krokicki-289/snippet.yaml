@@ -1,0 +1,14 @@
+name: tiff-imagej-results-points-glob-krokicki-289
+spec_version: 1
+summary: "A set of single-image TIFFs (the first series of each file, one grey or RGB page with the samples kept as c, values as stored; a smaller second series such as a thumbnail is read past), or of the ImageJ Results point tables written for them (text as ImageJ saves it, tab-separated .xls or comma-separated .csv, one point per row with its position in the columns X and Y in image pixels) marked on the grid of the TIFF whose name starts the table's as 1-based point numbers (a points table, not masks), from zip members or an HTTP directory chosen by glob (or plain URLs), one image per z plane. Label planes follow the images in the order the binding gives them."
+formats: [tiff, csv]
+containers: [zip, http]
+params:
+  images: {type: list, required: false, doc: "point tables only, and what makes the array a label: the urls (globs included) of the TIFFs the tables were written for, exactly as the image array's binding lists them. The planes are these images in that order, each on the grid its own TIFF header gives and with the points of every table in the urls whose file name (without extension) is the image's or starts with it, the next character being neither letter nor digit ('#1 osteoclasts.xls' is of '#1.tif', not of '#10.tif'); a table without an image raises. Reason required in binding"}
+  no_table: {type: str, required: false, doc: "point tables only. 'error' (default): an image of params.images without a table in the urls raises at open, with the images concerned. 'empty': such an image is an image without points and its plane is all 0, for a set in which a table was saved only where something was marked. Reason required in binding when set"}
+  x_column: {type: str, required: false, doc: "point tables only. The name of the tables' column that holds a point's x, in image pixels from the left edge; default X, ImageJ's centroid column (XM, BX are others it writes). A name the table does not have raises with the table's columns. Reason required in binding when set"}
+  y_column: {type: str, required: false, doc: "point tables only. The name of the tables' column that holds a point's y, in image pixels down from the top edge; default Y. A name the table does not have raises with the table's columns. Reason required in binding when set"}
+  radius: {type: int, required: false, doc: "point tables only. Pixels, 0 to 64; default 0: each point marks exactly the pixel that holds it. With radius r every pixel whose centre is within r pixels of a point's pixel is marked too (a disc 2r + 1 pixels across), a pixel in reach of several points taking the nearest. The tables state no size, so a disc is a drawing aid, not the object's extent. Reason required in binding when set"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-5022015-oc-finder-osteoclast-points]
+supersedes: null

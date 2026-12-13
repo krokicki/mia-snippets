@@ -1,0 +1,106 @@
+record: zenodo-5022015-oc-finder-osteoclast-points
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: tiff-imagej-results-points-glob-krokicki-289
+  urls:
+  - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_3/female KI R50 day3 (1).tif
+  params: {}
+- snippet: tiff-imagej-results-points-glob-krokicki-289
+  urls:
+  - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_1/#1.tif
+  params: {}
+labels:
+- snippet: tiff-imagej-results-points-glob-krokicki-289
+  urls:
+  - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_3/female KI R50 day3 (1) new posi.csv
+  params:
+    images:
+    - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_3/female KI R50 day3 (1).tif
+  pairs_with: 0
+  label_key: manual_gt-osteoclast-points
+  segmentation_type: instance
+- snippet: tiff-imagej-results-points-glob-krokicki-289
+  urls:
+  - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_3/female KI R50 day3 (1) new nega.csv
+  params:
+    images:
+    - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_3/female KI R50 day3 (1).tif
+  pairs_with: 0
+  label_key: manual_gt-non_osteoclast-points
+  segmentation_type: instance
+- snippet: tiff-imagej-results-points-glob-krokicki-289
+  urls:
+  - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_1/#1 osteoclasts.xls
+  params:
+    images:
+    - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_1/#1.tif
+  pairs_with: 1
+  label_key: manual_gt-osteoclast-points
+  segmentation_type: instance
+- snippet: tiff-imagej-results-points-glob-krokicki-289
+  urls:
+  - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_1/#1 non-osteoclast.xls
+  params:
+    images:
+    - https://zenodo.org/records/5022015/files/OC_Finder.zip::Image data/Dataset_1/#1.tif
+  pairs_with: 1
+  label_key: manual_gt-non_osteoclast-points
+  segmentation_type: instance
+reasons:
+- >-
+  tiff-imagej-results-points-glob-krokicki-289 for the raws instead of the draft's tiff-imagej-points: the draft's
+  raw passes smoke as it is, but an example binding names the snippet it tests throughout, and this snippet's
+  image form reads the same member into the same pixels (series 0, one 1440x1920x3 uint8 RGB page; the second
+  page, a 120x160 thumbnail, is not read; equal to tifffile's decode of page 0). The array is zcyx
+  (1, 3, 1440, 1920) where the draft's was cyx: z is the file, one image per plane, so that a glob of images is
+  one array; it is not depth (record dimensionality 2D)
+- >-
+  raw 0 is the draft's image, the record's sample of Dataset_3. raw 1, Dataset_1/#1.tif, is added so that the
+  tab-separated .xls tables and a member name starting with # are tested as the issue asks; a # in a zip
+  member's name is not a URL fragment to the harness and reads like any other
+- >-
+  labels: the draft's png-mask-csv-points-tiff-grid refuses these files (two series in the TIFF, tables with
+  other columns). Each label's urls are now the table alone and params.images names its TIFF, where the draft
+  listed the TIFF among the urls
+- >-
+  images on each label: the url of the raw it pairs with, exactly as that raw lists it. The snippet gives the
+  table to the image whose name starts the table's (record alignment_notes: "<image> new posi.csv" and
+  "<image> osteoclasts.xls" belong to "<image>.tif"); the Label column of all four tables names that TIFF. The
+  plane has the y and x of the TIFF's series 0 (1440x1920), read from its header
+- >-
+  no x_column, y_column, no_table or radius: the tables have the columns X and Y (comma-separated with the
+  columns " ", Label, X, Y in Dataset_3; tab-separated with " ", Label, Area, Mean, Min, Max, X, Y in Dataset_1),
+  every bound image has its table, and a point marks the one pixel (floor(y), floor(x)) that holds it, since
+  the tables give no size. x=0, y=0 is the upper left corner (the zip's readme.txt)
+- >-
+  checked on the files: 17 points in new posi.csv (the record's 18 counts the header line), 6 in new nega.csv,
+  35 in "#1 osteoclasts.xls" and 39 in "#1 non-osteoclast.xls", each in its pixel with its row number, none
+  outside the image or sharing a pixel. The mean of the three samples at the points is 85 (new nega), 88 and 84
+  (#1) against 164 and 188 over the images, and 152 to 209 with x or y mirrored, x and y exchanged or the
+  points moved 60 px, so there is no flip, transpose or offset. new posi reads 183 because its points lie in
+  the pale cytoplasm of large osteoclasts, as an overlay drawn on the image shows
+- >-
+  NEEDS A HUMAN DECISION, what Dataset_3's points are: the zip's readme says Dataset_3 holds "additional
+  coordination to increase samples" on the images of Dataset_2. On the bound image the 17 new posi points are
+  one to three further points inside large osteoclasts that Dataset_2's "female KI R50 day3 (1) posi.xls" (49
+  points, not bound here) already marks. So in Dataset_3 a point is a sample position on a cell of
+  that class, not one cell: its points are not a count, and the osteoclasts of this image marked only in
+  Dataset_2 carry no point in label 0. In Dataset_1 the tables are the only ones of their image
+- >-
+  label keys and segmentation_type kept from the draft: manual_gt (annotations.source manual), classes
+  osteoclast and non-osteoclast from the record's arrays, encoding points-table -> points. segmentation_type
+  instance is the draft's placeholder for a points table: a pixel holds the 1-based number of its point in the
+  plane, one pixel per point, a position and not the outline of a cell
+- >-
+  only two of the 458 images are bound, one entry each as in the draft: Zenodo answered about four requests a
+  minute while this was tested, so the other tables could not be read, and an example binding lists what was
+  tested. The snippet takes globs, and its pairing was run on the zip's listing (names only): raw
+  "Dataset_1/*.tif" with labels "Dataset_1/* osteoclasts.xls" and "Dataset_1/* non-osteoclast*.xls" (one file is
+  spelt non-osteoclast, 169 non-osteoclasts) pairs all 170 images, and "Dataset_2/*.tif" with "* posi.xls" and
+  "* nega.xls" all 288. Dataset_3 has a new posi.csv for 141 and a new nega.csv for 278 of its 288 TIFFs, so
+  its globs need no_table: empty. Only 252 of Dataset_3's TIFFs have the name, size and CRC of a Dataset_2 TIFF;
+  36 are named differently there, so the record's "Dataset_3 images are byte-identical copies of Dataset_2
+  (same names and sizes)" holds for 252
+- >-
+  no voxel size: the TIFFs carry 96 dpi, a print size, and the tables none (record voxel_size_nm null)
