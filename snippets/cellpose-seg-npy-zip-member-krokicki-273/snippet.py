@@ -260,7 +260,7 @@ def _walk(r: _Reader, url: str) -> object:
                 raise ValueError(f"{url}: pickle opcode {op:#04x}{what} at byte {at} is not read here: this "
                                  "snippet walks what np.save writes for a dict of arrays, lists, strings and "
                                  "numbers, by pickle protocol 3 or 4")
-        except (IndexError, KeyError, TypeError) as e:
+        except (IndexError, KeyError, TypeError, UnicodeDecodeError) as e:
             raise ValueError(f"{url}: the pickle stream is damaged at byte {at} (opcode {op:#04x}): "
                              f"{type(e).__name__}: {e}") from None
     if len(stack) != 1 or marks:
