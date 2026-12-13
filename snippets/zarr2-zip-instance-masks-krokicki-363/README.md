@@ -66,6 +66,10 @@ benchmark (`fisbe_v1.0_completely.zip`, `fisbe_v1.0_partly.zip` on Zenodo: one `
   ids; the label has no second value for "dim".
 - **A channel axis is read with its chunks**: a chunk `[3, 64, 64, 64]` holds all three channels, so one
   channel's patch decodes the others too.
+- **A label has no channel, a crop has one.** The raw keeps `c` as an axis and the harness crops one channel of
+  one plane. MCFO gives each neuron its own mix of the three channels, so a crop's label can mark a neuron
+  that the crop's channel hardly shows (it is bright in another). The snippet does not merge channels: that is
+  not reading.
 - **Only the url's member is in the binding's `urls`.** The chunk members are read through `io` (counted,
   host-checked, the zip's validators recorded) but are not prefetched by `harness fetch`, so an offline
   re-stage from the cache cannot reach them.
@@ -102,6 +106,13 @@ What was checked on the data, beyond `harness smoke` of the binding:
   which channel that is changes with the neuron, as MCFO colours neurons differently.
 - **Overlaps are rare there**: 94 voxels in two masks among 104,368 labelled ones in the six boxes of
   `R14A02-20180905_65_A6`, none among 24,499 in the three of `VT027175-20171031_62_H3`.
+- **`harness crop --n 4`** of the binding made four crops without an error or a warning (40.8 MB, 18 minutes,
+  nearly all of them waits for Zenodo's request window; one draw skipped for holding no annotation), and
+  `harness verify` found nothing but the missing licence, which the issue's record block does not carry. Two
+  crops were placed on annotations. In `R54A09-20181019_64_H1` (z 254, channel 2) the label lies on the bright
+  process of its neuron: 16,371 inside against 7,494 outside, in the crop's stretched values. In
+  `R14A02-20180905_65_A6` (z 316, channel 2) the label marks neurons 2 and 3 where that channel shows only
+  background: they are bright in channel 1 (the boxes above), which is the limit on channels named above.
 
 Other layouts (`/` keys, stored members, `F` order, big-endian, float, zlib, gzip, zstd, uncompressed,
 unwritten chunks with a nonzero `fill_value`, the object axis last, 300 masks as uint16 ids, no mask at all,
