@@ -1,0 +1,9 @@
+name: tiff-spaced-pages-zip-deflate64-krokicki-400
+spec_version: 1
+summary: "One multi-page TIFF whose pages are evenly spaced in the file: uncompressed, single-sample pages of one size and dtype, each page's pixels in one run (one strip or contiguous strips) with its IFD beside them, as the writer of these files lays them (pixels, then the IFD; 512 pages about 1 MiB apart). It is opened from the first IFD alone, three requests for a plain url instead of one per page: the distance to the second IFD is the page spacing and the file's size gives the page count, and every page a read touches is checked against its own IFD (read with the page's rows, in one request) before its pixels are returned. -> zyx (yx for one page) in the file's dtype, access plane. urls is one plain url, read by range, or one <zip>::<member>: stored, Deflate (method 8) or Deflate64 (method 9), which the snippet inflates itself from the zip (fetched whole up to 64 MiB, else read by range), sequentially with restart points, so the inflated member (537 MB for a 1 MB mask) is never staged. No params. Other layouts (compressed, tiled, RGB, pages not evenly spaced) raise, stating what the file has."
+formats: [tiff]
+containers: [zip, http]
+params: {}
+requires: [numpy]
+tested_on: [zenodo-15875785-chlamydomonas-cryoet-fig-segmentations]
+supersedes: null
