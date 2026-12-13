@@ -1,0 +1,72 @@
+record: hf-libreyolo-rf100-liver-disease-histology-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: jpeg-yolo-boxes-hf-listing-krokicki-275
+  urls:
+  - https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true
+  params: {images: 'train/images/*.jpg', count: 2782}
+- snippet: jpeg-yolo-boxes-hf-listing-krokicki-275
+  urls:
+  - https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true
+  params: {images: 'valid/images/*.jpg', count: 794}
+- snippet: jpeg-yolo-boxes-hf-listing-krokicki-275
+  urls:
+  - https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true
+  params: {images: 'test/images/*.jpg', count: 400}
+labels:
+- snippet: jpeg-yolo-boxes-hf-listing-krokicki-275
+  urls:
+  - https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true
+  params: {images: 'train/images/*.jpg', tables: 'train/labels/*.txt', boxes: instance, classes: [ballooning, fibrosis, inflammation, steatosis], count: 2782}
+  pairs_with: 0
+  label_key: unknown-liver_lesion-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-hf-listing-krokicki-275
+  urls:
+  - https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true
+  params: {images: 'train/images/*.jpg', tables: 'train/labels/*.txt', boxes: semantic, classes: [ballooning, fibrosis, inflammation, steatosis], count: 2782}
+  pairs_with: 0
+  label_key: unknown-liver_lesion-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-hf-listing-krokicki-275
+  urls:
+  - https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true
+  params: {images: 'valid/images/*.jpg', tables: 'valid/labels/*.txt', boxes: instance, classes: [ballooning, fibrosis, inflammation, steatosis], count: 794}
+  pairs_with: 1
+  label_key: unknown-liver_lesion-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-hf-listing-krokicki-275
+  urls:
+  - https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true
+  params: {images: 'valid/images/*.jpg', tables: 'valid/labels/*.txt', boxes: semantic, classes: [ballooning, fibrosis, inflammation, steatosis], count: 794}
+  pairs_with: 1
+  label_key: unknown-liver_lesion-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-hf-listing-krokicki-275
+  urls:
+  - https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true
+  params: {images: 'test/images/*.jpg', tables: 'test/labels/*.txt', boxes: instance, classes: [ballooning, fibrosis, inflammation, steatosis], count: 400}
+  pairs_with: 2
+  label_key: unknown-liver_lesion-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-hf-listing-krokicki-275
+  urls:
+  - https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true
+  params: {images: 'test/images/*.jpg', tables: 'test/labels/*.txt', boxes: semantic, classes: [ballooning, fibrosis, inflammation, steatosis], count: 400}
+  pairs_with: 2
+  label_key: unknown-liver_lesion-semantic
+  segmentation_type: semantic
+reasons:
+- "jpeg-yolo-boxes-hf-listing-krokicki-275 for raws and labels, with the repository's repo-info JSON as the one url of every array: the dataset is 3,976 JPEGs and 3,976 YOLO tables kept as single files, huggingface.co serves no directory index under resolve/main/ (the issue's 404 for the glob urls of jpeg-yolo-boxes-2 and jpeg-yolo-boxes-glob), and plain urls would be 7,952. The document names every file (siblings[].rfilename, 7,957 = the record's n_files) and the snippet chooses from it by pattern; it reads the files as jpeg-yolo-boxes-2 does (equal arrays on the draft's four test images and tables)"
+- "url https://huggingface.co/api/datasets/LibreYOLO/liver-disease?blobs=true, as the issue names it (the record's evidence_urls): with ?blobs=true the document also gives each file's size, and the snippet refuses a file of another length. It listed commit c7d83b6cb924fe5f99d58e63174718aa7933e8b5 (`sha`) while testing; each file is read at resolve/<that sha>/<rfilename>, so the files are those the listing names. LFS files redirect to us.aws.cdn.hf.co, the second host the job is granted"
+- "three raws, one per split, as the issue asks: images 'train/images/*.jpg', 'valid/images/*.jpg', 'test/images/*.jpg' (the record's layout and path_pattern '*/images/*.jpg'; data.yaml: train, val, test). z is the file names of the pattern in sorted order: a stack of independent 640x640 images (record dimensionality 2D, shape_varies false), not depth"
+- "count 2782, 794 and 400 on each raw and its labels: the files each pattern matches in the listing, the record's counts for train/images, valid/images and test/images; a repository that gained or lost files fails at open instead of shifting z"
+- "RGB samples kept as c 0..2 (R, G, B; zcyx, uint8; record axes yxs, shape 640x640x3): brightfield colour of stained tissue. Voxel size None (record voxel_size_nm null: Roboflow 640x640 resized exports, no calibration)"
+- "labels: the raw's images pattern plus tables '<split>/labels/*.txt' (record: <split>/labels/<stem>.txt pairs with <split>/images/<stem>.jpg). The snippet pairs by file name stem and refuses to open unless every image has exactly one table and every table an image; all 3,976 pair"
+- "classes [ballooning, fibrosis, inflammation, steatosis] in class id order 0-3, from the record's arrays[1].classes; data.yaml's `names` was read while testing and is the same list. All 3,976 tables were read: 9,777 rows of five fields (train 6,850, valid 1,937, test 990; 0-18 per table), class ids 0..3 only (ballooning 2,187, fibrosis 1,804, inflammation 2,734, steatosis 3,052). On four test planes with the boxes drawn over the image, steatosis boxes frame white fat vacuoles, fibrosis boxes lie on the blue-stained bands and inflammation boxes on clusters of dark nuclei"
+- "no overhang and no drawn_on: measured on all 9,777 boxes, none reaches past its 640x640 image and none is without area; none of the 1,023 images read while testing (all of test, 581 of valid, 42 of train) has an Exif block, so nothing is turned"
+- "12 tables are empty (8 in train, 4 in valid; 0 bytes in the listing): their planes are all background, images without an annotated lesion"
+- "boxes twice per raw, instance (row number in its table, ids restart in every plane) and semantic (class id + 1: 1 ballooning, 2 fibrosis, 3 inflammation, 4 steatosis), as the draft and the catalog's other box bindings do. NEEDS A HUMAN DECISION as there: the record's encoding is boxes-table, which has no segmentation_type; the labels are filled rectangles, not lesion outlines, and where boxes overlap the smaller one is on top (on the 1,023 planes compared every box keeps pixels of its own)"
+- "label_key unknown-liver_lesion-<kind>, from the draft: annotations.source is unknown; class slug from the record title ('lesion detection', four lesion classes of liver tissue)"
+- "the smoke warning that the label dtype uint16 is not the record's float32 is expected: the record describes the table's numbers (and calls float32 nominal), the array is its boxes painted as ids"
