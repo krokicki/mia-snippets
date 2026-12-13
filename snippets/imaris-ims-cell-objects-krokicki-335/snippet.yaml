@@ -1,0 +1,11 @@
+name: imaris-ims-cell-objects-krokicki-335
+spec_version: 1
+summary: "The cells of one Imaris Cells object of an .ims file (the HDF5 'Imaris 5.5' format) from a zip member or a plain URL, as a zyx uint32 instance label on the grid of the file's image (ImageSizeZ/Y/X of DataSet/, padding cut): a voxel is 1 + the ID of the cell it is in, 0 outside every cell. Reads the object's Cell table (Scene8/Content/Cells<K>), the (Label, Color) table of its ImageMasks folder and the newest DataSet<N> mask image named by the object's ImageMasksId; voxel size from DataSetInfo/Image."
+formats: [hdf5, other]
+containers: [zip, http, s3]
+params:
+  object: {type: str, required: false, doc: "the Cells object to read: its folder in Scene8/Content ('Cells0') or the name Imaris shows for it ('Cells 1'; folders count from 0, Imaris's default names from 1, so 'Cells 1' is usually the folder Cells0). Required when the file has more than one Cells object: without it, or with a value that names none, the error lists every Cells object with its folder, name, number of cells and their IDs, the voxels they cover, the mask image it is stored in (ImageMasksId = DataSet<N>) and its label values with the number of cells that carry each. Reason required in binding"}
+  ignore_voxel_size: {type: bool, required: false, doc: "true to report voxel_size_nm None when the extents of DataSetInfo/Image are known to be wrong (an image that was imported without its calibration); reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [zenodo-7675365-maize-ovule-primordia-3d-part-ii]
+supersedes: null

@@ -1,0 +1,60 @@
+record: zenodo-7675365-maize-ovule-primordia-3d-part-ii
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 153bc3896e91597aeb773895041f0aa57365928b
+raw:
+- snippet: imaris-ims-channel-krokicki-169
+  urls:
+  - https://zenodo.org/records/7675365/files/295.ims
+  params:
+    channel: 0
+- snippet: imaris-ims-channel-krokicki-169
+  urls:
+  - https://zenodo.org/records/7675365/files/295.ims
+  params:
+    channel: 1
+labels:
+- snippet: imaris-ims-cell-objects-krokicki-335
+  urls:
+  - https://zenodo.org/records/7675365/files/295.ims
+  params:
+    object: Cells0
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: imaris-ims-cell-objects-krokicki-335
+  urls:
+  - https://zenodo.org/records/7675365/files/295.ims
+  params:
+    object: Cells0
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'Raw: imaris-ims-channel-krokicki-169 on 295.ims, the one file URL the record names (technical.sample.urls); zyx
+  [261, 512, 512] uint16, the image size the file states (ImageSizeZ 261, stored 288); voxel size from the file
+  z 300, y 296.52, x 296.52 nm.'
+- channel 0 = 'NDD R1' and channel 1 = 'NDD R2', the names the snippet's channel list gives; the record's arrays
+  name the same two as raw (cell wall dye, propidium iodide). Channels 2-10 are named 'Masked NDD R1/R2 ...'
+  (copies made during curation) and stay unbound.
+- 'Label: imaris-ims-cell-objects-krokicki-335 reads one Imaris Cells object of the same file as zyx [261, 512, 512]
+  uint32 on the raw''s grid, a voxel being 1 + the ID of its cell and 0 outside every cell. It replaces the draft''s
+  hdf5-zip-member-krokicki-134 on DataSet1: the values of a mask image are not cell ids (each stands for a set of
+  overlapping regions, one of which is the whole volume), and DataSet1 is an old copy, the first of 16, of the mask
+  image that DataSet131 holds as last saved.'
+- 'object Cells0 (named ''Cells 1'' in the scene), chosen from the list the snippet''s error gives for the file''s 10
+  Cells objects: 113 cells of 4,287,670 voxels (6.3 % of the image), and the only object that carries the label
+  values the record describes (group ''ovule'': L1, L2apical, L2basal, L2central, L3, L3central, L4, L4central, MMC
+  contact, Rib zone, dome) on its cells, 105 of the 113. Seven other objects have 1 to 5 cells and Cells4 has 27:
+  single cells picked out for measurements.'
+- 'Not Cells2 (''Cells 1 duplication'', 201 cells): an edited copy of the same segmentation. Read whole, all its
+  voxels are inside Cells0''s cells; 105 of its cells are voxel for voxel cells of Cells0, four cells of Cells0 are
+  cut into 3, 9, 13 and 15 pieces of 100 voxels or more, and 56 of its cells are under 100 voxels. Only 21 of its cells carry a label
+  value, none of group ''ovule''.'
+- 'Checked on the whole volume: the voxels of each of the 113 cells equal Imaris''s own statistic ''Cell Number of
+  Voxels'' for that cell ID. describe --binding on 7 planes: fraction_nonzero 0 on z 18, 205 and 242 and 0.13, 0.13,
+  0.13, 0.06 on z 55, 93, 130, 167 (the cells span z 35-188, the ovule primordium, not the whole section); 24-56
+  ids per plane, median 1-2 components per id. Outlines drawn over channel 0 follow the cell walls.'
+- 'The same label is paired with both raws (pairs_with 0 and 1): the two channels are one acquisition on one grid,
+  and the cells are those of the sample, not of one channel.'
+- 'label_key: annotations.source mixed -> unknown; class cell (Imaris Cell objects; record: segmented into
+  individual cells); encoding instance-ids -> instance.'
