@@ -91,8 +91,9 @@ Every choice can be made from this snippet's own errors (`harness smoke` shows t
   It counts matches before `size` and `bits` leave any out, so the arrays of every size take the same `count`.
   Give it for a large archive and say in the binding what part of the archive it is.
 - `size`: bind without it. If the matched images differ in size the error states them, e.g. `of the 100
-  images, 48 are [1103, 1536] 8 bit RGB with alpha, 23 are [768, 1024] 16 bit grey, 17 are [1103, 1536] 16 bit
-  RGB with alpha, ...`. Bind one array for each `[height, width]`.
+  images, 48 are [1103, 1536] 8 bit RGB with alpha, 17 are [1103, 1536] 16 bit RGB with alpha, 14 are [768,
+  1024] 16 bit grey, 11 are [768, 1024] 16 bit RGB with alpha, 5 are [1536, 2048] 16 bit grey, 5 are [1894,
+  2048] 8 bit grey ([height, width])` (the example with `count: 100`). Bind one array for each `[height, width]`.
 - `bits`: where the images of one size have two bit depths (the same statement shows it, and open says `not of
   one kind` with the numbers of each), bind one array per depth: `bits: 8`, `bits: 16`.
 - `grey`: `true` for a raw whose colour images are grey images stored as RGB or RGBA (a record that says one
@@ -157,7 +158,8 @@ Measured on the two downloaded archives (the record describes two sampled images
   person to confirm it.
 
 Bound as five raws and five labels, one pair per row of the table, with `count: 100`: the first 100 images of
-the archive (181,391,256 bytes of it), 48, 5, 17, 25 and 5 planes. Zenodo answered most range requests with 429
+the archive (they end at byte 181,391,256 of its tar), 48, 5, 17, 25 and 5 planes. A job fetches 201,326,592
+bytes for them (the scan reads ahead in steps of up to 32 MiB, and `masks.tar.gz` to the last mask wanted). Zenodo answered most range requests with 429
 while this was tested, about 20 MB a minute getting through, so the whole archive would take a job well over an
 hour; raising `count` and `pair_count` (and `planes`) adds the rest.
 
