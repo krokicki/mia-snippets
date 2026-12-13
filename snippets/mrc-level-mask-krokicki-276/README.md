@@ -1,12 +1,14 @@
 # mrc-level-mask-krokicki-276
 
-A label only. Reads one or more **MRC density maps** of one grid and returns the voxels **at or above a contour
-level** as a `zyx` mask. Written for EMPIAR-11709, a cryo-electron tomogram of a neutrophil whose segmentation is
-deposited as eleven float32 maps on the tomogram's grid, one per structure,
+Reads one or more **MRC density maps** of one grid and returns the voxels **at or above a contour level** as a
+`zyx` mask; without a level it returns one map as stored, which is how the tomogram under the masks is bound as
+their raw. The maps are named by url, or as **files of an EMPIAR entry whose page is the url**. Written for
+EMPIAR-11709, a cryo-electron tomogram of a neutrophil whose segmentation is deposited as eleven float32 maps on
+the tomogram's grid, one per structure,
 
 ```
 Segmentation/Neutro_tomo087/
-  tomo_087_dose-filt_deconv.mrc   the tomogram, 1024 x 1440 x 450 float32 (raw, mrc-http-3)
+  tomo_087_dose-filt_deconv.mrc   the tomogram, 1024 x 1440 x 450 float32 (the raw: this snippet, no levels)
   087_NE_erased.mrc  087_NPC_erased.mrc  087_ribo.mrc  053_IF1.mrc  053_IF2.mrc  087_glycogen.mrc
   087_vesicles_flt.mrc  087_granuale_flt.mrc  ER1_flt.mrc  ER2_flt.mrc  chromatin_flt2.mrc     the maps, same grid
   3drender.cxs                    the ChimeraX session that draws each map as a surface
@@ -18,18 +20,41 @@ level. This snippet returns the voxels that surface encloses.
 
 ## Urls
 
-One or more MRC maps with one `nx, ny, nz`. Plain URLs or zip members; no globs. Modes 1, 2, 6 and 12 (int16,
-float32, uint16, float16), either byte order, an extended header skipped, axis order 1 2 3: what `mrc-http-3` reads,
-without mode 0. `open_array` reads each map's 1024-byte header and no voxel. A server without Range or a deflated
-zip member has the file staged whole.
+Either of two forms.
+
+- **The maps themselves**: one or more MRC files, plain URLs or zip members; no globs. No `files`.
+- **The page of an EMPIAR entry**, `https://www.ebi.ac.uk/empiar/EMPIAR-<number>/`, as the only url, with the maps
+  in `files`. This is what a record of an EMPIAR dataset gives as its `download_url`, and a binding's urls are on
+  the record's hosts; the page's host serves no file (the same path under `www.ebi.ac.uk` answers 404). The page
+  is a shell that a script fills, and one element of it states where the files are:
+
+  ```
+  <div id="root-empiar-entry" empiar-id="EMPIAR-11709"
+       public-archive-ftp-url="https://ftp.ebi.ac.uk/empiar/world_availability" ...>
+  ```
+
+  The entry's directory is `<public-archive-ftp-url>/<number>/`, and a path of `files` is followed down from it
+  through the archive's directory indexes (`io.list`), one index per directory and process, so a path that is not
+  there is refused with the names of the directory where it stops. Nothing of the address is written into the
+  snippet: a page without the element is not an entry's page, and one without either attribute is refused. The
+  page answers no Range, so its 32 kB are staged whole. **The job needs both hosts**, the page's and the
+  archive's (`www.ebi.ac.uk`, `ftp.ebi.ac.uk`); an archive host that is not granted is `io`'s `HostNotAllowed`,
+  which names it.
+
+Either way the maps have one `nx, ny, nz`. Modes 1, 2, 6 and 12 (int16, float32, uint16, float16), either byte
+order, an extended header skipped, axis order 1 2 3: what `mrc-http-3` reads, without mode 0. `open_array` reads
+each map's 1024-byte header and no voxel. A server without Range or a deflated zip member has the file staged
+whole.
 
 ## The array
 
-- **Axes** `zyx`, shape `(nz, ny, nx)`, the shape `mrc-http-3` gives the same file. `uint8`.
-- **Values.** 0 where no map reaches its level; `k` where map `k` (1-based, in the urls' order) has
-  `value >= levels[k-1]`. A voxel that several maps claim takes the first. NaN is background.
-  One url gives a 0/1 mask. Several urls are for one structure stored in several files: bound as `binary` the
-  harness writes their union, bound as `semantic` the ids say which file.
+- **Axes** `zyx`, shape `(nz, ny, nx)`, the shape `mrc-http-3` gives the same file.
+- **Values with `levels`** (a label), `uint8`: 0 where no map reaches its level; `k` where map `k` (1-based, in
+  the order of the urls or of `files`) has `value >= levels[k-1]`. A voxel that several maps claim takes the
+  first. NaN is background. One map gives a 0/1 mask. Several maps are for one structure stored in several files:
+  bound as `binary` the harness writes their union, bound as `semantic` the ids say which file.
+- **Values without `levels`** (a raw): the one map as stored, in its own dtype and native byte order, the values
+  `mrc-http-3` returns for the file. Several maps without `levels` are refused.
 - **Access** `chunk`: `read` fetches, per map and section, one range holding the rows it is asked for (every
   column of them), compares and returns. A 256 x 256 box of a 1024-column float32 map is 1 MiB a map. Nothing is
   kept between reads.
@@ -38,7 +63,15 @@ zip member has the file staged whole.
 
 ## Params, and how each is chosen
 
-`levels` (required): one finite number per url, in the urls' order. None needs `harness describe`.
+Neither needs `harness describe`.
+
+`files` (with an entry's page, and only then): the maps as their paths within the entry's directory,
+`data/<folder>/<name>.mrc`, without a leading slash and written as the directory indexes name them. They are the
+record's `layout.tree` or `path_pattern`; or ask the snippet: a page bound without `files` (or with `files: []`)
+is refused with the names in the entry's directory, a path that is not there with the names of the directory
+where it stops, and `harness list <directory url>/` shows any directory the same way.
+
+`levels` (for a label): one finite number per map, in the maps' order. Absent, the one map is returned as stored.
 
 **The MRC does not state a level, and a level is not to be guessed from the histogram**: on the tested maps half
 the level or twice the level still gives a plausible mask of another size (table below). Take it from what the
@@ -58,18 +91,23 @@ label no voxel or every voxel, which is what two levels in the wrong order do wh
 
 ## Refused, at open
 
-- `levels` that is not a list of one finite number per url; a level outside a map's stated range. Both list the
-  maps.
-- Maps of different grids (the error lists each grid); no url, or more than 255.
+- `levels` that is not a list of one finite number per map; a level outside a map's stated range; several maps
+  without `levels`. Each lists the maps.
+- An entry's page without `files`, or with `files` that is not a list of relative paths (the error lists the
+  entry's directory); a path that is not in the entry (it lists the directory where the path stops); `files`
+  with urls that are not one entry's page; a page that lacks `empiar-id` or `public-archive-ftp-url`.
+- Maps of different grids (the error lists each grid); no map, or more than 255.
 - A file that is not an MRC of mode 1, 2, 6 or 12 with axis order 1 2 3, or is shorter than its header says.
   Mode 0 is refused by name: its bytes are signed or unsigned by the writer (`mrc-http-3`'s `mode0`), which a
   level cannot be compared across.
 
 ## Binding it
 
-One label per structure, `pairs_with` the tomogram's raw (`mrc-http-3`), `segmentation_type: binary`. Two files of
-one structure are one label with two urls: two labels with one `label_key` are refused by the binding. `reasons`
-names the source of every level.
+One label per structure, `pairs_with` the tomogram's raw, `segmentation_type: binary`. Two files of one structure
+are one label with two maps: two labels with one `label_key` are refused by the binding. `reasons` names the
+source of every level. The raw is the tomogram through `mrc-http-3` where the record's hosts serve the file, and
+through this snippet (the page, `files` with the one path, no `levels`) where the record gives only the entry's
+page, as EMPIAR-11709's does.
 
 ## Known limits
 
@@ -83,14 +121,29 @@ names the source of every level.
   complex. Within one label the first map wins.
 - No instances: touching objects of a map are one foreground. No smoothing, no size filter, no hole filling.
 - `read` takes whole rows, so a narrow box of a very wide map fetches more than it returns.
-- Only MRC, axis order 1 2 3, no mode 0. A level per map for the whole volume.
+- Only MRC, axis order 1 2 3, no mode 0 (for the raw as well: a mode 0 tomogram is `mrc-http-3`'s). A level per
+  map for the whole volume.
+- An entry's page: the files are looked for in the archive of released entries that the page states
+  (`public-archive-ftp-url`), not in the obsolete one, and only through directory indexes as Apache writes them
+  (what `io.list` reads). A name is compared as the index writes it, so a name with a space is given
+  percent-encoded. `harness fetch` of such a binding stages the page alone: the maps are read by range from the
+  archive, and a job without the archive's host cannot read them.
+- Absent `levels` is a raw, so a label bound without them is returned as float densities; `smoke` then warns
+  about nothing but the dtype. The param's doc and this page say that a label states its levels.
+- A crop of a page binding names the page as its source (`crop.json`: the page's url and size; the page has no
+  ETag), not the files it was cut from: the path is in the binding's `files`, and a file replaced in the archive
+  does not show in the crop's validators.
 - Not a reader of the deposit's STAR tables (`fiber_coord/*.star`, `ribo_coord/run_data.star`); see below for
   what was measured about them.
 
 ## Tested on
 
 `examples/empiar-11709-neutrophil-nuclear-concave-tomogram.yaml`: the tomogram and nine labels from the eleven
-maps (`053_IF1` + `053_IF2` as filament, `ER1_flt` + `ER2_flt` as endoplasmic reticulum).
+maps (`053_IF1` + `053_IF2` as filament, `ER1_flt` + `ER2_flt` as endoplasmic reticulum). Every array's url is the
+entry's page, `https://www.ebi.ac.uk/empiar/EMPIAR-11709/`, the record's `download_url` and its only host; the
+files are under `https://ftp.ebi.ac.uk/empiar/world_availability/11709/`, which the snippet finds from the page.
+A first binding gave the files' own urls and the test crops refused it: `host 'ftp.ebi.ac.uk' is not one of the
+record's hosts ['www.ebi.ac.uk']`.
 
 **Levels.** `3drender.cxs` (21,770 B, 208,326 B inflated, written by ChimeraX 1.4 on Windows) holds 13 volumes:
 the eleven maps, each displayed with one surface; the tomogram, hidden and set to the single section 340; and
@@ -148,10 +201,12 @@ faces, and `ER1_flt` was seen only where it is empty.
 
 The example binding leaves the tables out: they would label the same filaments and ribosomes a second time.
 
-**Harness.** `smoke` on the example binding: ok, nine labels of 450 x 1440 x 1024 on the raw's grid, 25,165,824
-bytes fetched (two 1 MiB blocks of each of the twelve files: the header, and the first 256 rows of section 0); the
-warnings are the label dtype, which the record gives as float32 (the stored densities) or unknown. `crop --n 4`
-(seed 1) made 4 crops and fetched 285,212,672 bytes, 7 candidates skipped for holding no label. The two crops
+**Harness**, the job granted `www.ebi.ac.uk` and `ftp.ebi.ac.uk`. `smoke` on the example binding: ok, the raw and
+nine labels of 450 x 1440 x 1024 on one grid, 25,206,927 bytes fetched: two 1 MiB blocks of each of the twelve
+files (the header, and the first 256 rows of section 0) and 41,103 bytes for the page and the five directory
+indexes on the way to the files, each asked once. The warnings are the label dtype, which the record gives as
+float32 (the stored densities) or unknown. `crop --n 4` (seed 1) made 4 crops and fetched 285,253,775 bytes, 7
+candidates skipped for holding no label. The two crops
 placed on an annotation hold labels (section 257: chromatin; section 200: endoplasmic reticulum, filament,
 glycogen, granule and ribosome in one box) and the two placed at random hold none (sections 94 and 72). In the
 overlay of the section 200 crop the endoplasmic reticulum, glycogen and filament masks follow the dark membranes
@@ -159,14 +214,26 @@ and particles of the raw, and the granule mask is grains inside its granule, as 
 nucleus. `verify` reports only `crop.json has no licence` on each crop: the Record block of the issue has no
 licence field. Section 225 of the filament label, read whole through the snippet (two maps, 16 MiB fetched),
 equals the comparison made in numpy on the two planes fetched separately by range: 2,322 voxels with id 1
-(`053_IF1`), 2,160 with id 2 (`053_IF2`), and a 256 x 256 box of it equals the same box of that plane.
+(`053_IF1`), 2,160 with id 2 (`053_IF2`), and a 256 x 256 box of it equals the same box of that plane. Through
+the page the same section is the same array as through the two files' own urls, and the raw read through the page
+equals what `mrc-http-3` returns for the tomogram's own url on a 256 x 256 box of section 225 and on 64 rows of
+sections 199 to 201 (float32, 450 x 1440 x 1024, 0.1 nm from the unset header, both). On the real page: no
+`files` is refused with `['11709.xml', 'data/']`, `087_rib.mrc` with the fifteen names of
+`Segmentation/Neutro_tomo087/`, `data/Neutro_87/...` with `['Neutro_087/']`, and `3drender.cxs` as not an MRC.
+`smoke` of the same binding in a job granted `www.ebi.ac.uk` alone fails with `host_not_allowed` naming
+`ftp.ebi.ac.uk`.
 
-**Synthetic files** over the harness's local range server (11 tests, not part of this directory since a snippet PR
-adds nothing outside it): the whole array and regions (ints, slices, steps, reversed, empty, negative) against the
-comparison done in numpy, for float32, int16, uint16 and float16 in both byte orders with and without an extended
-header; three maps with shared voxels (the first wins, ids follow the urls' order, nonzero is the union); a level
-that equals a value, the float32 values on either side of it and NaN; a 2048 x 1024 map of which a 256-row box
-fetches under 3 MiB; a server without Range; stored and deflated zip members; and every error named above.
+**Synthetic files** over the harness's local range server (23 tests, not part of this directory since a snippet PR
+adds nothing outside it): the mask and the stored values, whole and by region (ints, slices, steps, reversed,
+empty, negative), against numpy for float32, int16, uint16 and float16 in both byte orders with and without an
+extended header; three maps with shared voxels (the first wins, ids follow the maps' order, nonzero is the union);
+a level that equals a value, the float32 values on either side of it and NaN; a 2048 x 1024 map of which a
+256-row box fetches under 3 MiB; a server without Range; stored and deflated zip members; **an entry's page** on a
+server that answers no Range with its directory on another (the raw and a two-map label read through the page
+equal the files; each directory index is asked once and no file that was not named; an archive address with a
+trailing slash), a page bound without `files` or with a path that is absent, that passes through a file, or that
+ends at a directory, a page without `empiar-id` or without `public-archive-ftp-url`, a page among several urls,
+and an archive on a host the job is not granted (`HostNotAllowed` names it); and every other error named above.
 
 The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the commit
 that adds it); a binding written by the worker names a commit that contains the snippet.

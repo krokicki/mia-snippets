@@ -2,87 +2,108 @@ record: empiar-11709-neutrophil-nuclear-concave-tomogram
 record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
 snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
 raw:
-  - snippet: mrc-http-3
+  - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/tomo_087_dose-filt_deconv.mrc
-    params: {}
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
+    params:
+      files: [data/Neutro_087/Segmentation/Neutro_tomo087/tomo_087_dose-filt_deconv.mrc]
 labels:
   - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/087_NE_erased.mrc
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
     params:
+      files:
+        - data/Neutro_087/Segmentation/Neutro_tomo087/087_NE_erased.mrc
       levels: [0.11659740259810247]
     pairs_with: 0
     label_key: unknown-nuclear_envelope-semantic
     segmentation_type: binary
   - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/087_NPC_erased.mrc
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
     params:
+      files:
+        - data/Neutro_087/Segmentation/Neutro_tomo087/087_NPC_erased.mrc
       levels: [0.9969259108143103]
     pairs_with: 0
     label_key: unknown-nuclear_pore_complex-semantic
     segmentation_type: binary
   - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/087_ribo.mrc
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
     params:
+      files:
+        - data/Neutro_087/Segmentation/Neutro_tomo087/087_ribo.mrc
       levels: [0.4038296598569692]
     pairs_with: 0
     label_key: unknown-ribosome-semantic
     segmentation_type: binary
   - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/053_IF1.mrc
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/053_IF2.mrc
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
     params:
+      files:
+        - data/Neutro_087/Segmentation/Neutro_tomo087/053_IF1.mrc
+        - data/Neutro_087/Segmentation/Neutro_tomo087/053_IF2.mrc
       levels: [0.10101802874712063, 0.09817885709508249]
     pairs_with: 0
     label_key: unknown-filament-semantic
     segmentation_type: binary
   - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/087_glycogen.mrc
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
     params:
+      files:
+        - data/Neutro_087/Segmentation/Neutro_tomo087/087_glycogen.mrc
       levels: [0.3602962827866889]
     pairs_with: 0
     label_key: unknown-glycogen-semantic
     segmentation_type: binary
   - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/087_vesicles_flt.mrc
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
     params:
+      files:
+        - data/Neutro_087/Segmentation/Neutro_tomo087/087_vesicles_flt.mrc
       levels: [53.9341519668316]
     pairs_with: 0
     label_key: unknown-vesicle-semantic
     segmentation_type: binary
   - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/087_granuale_flt.mrc
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
     params:
+      files:
+        - data/Neutro_087/Segmentation/Neutro_tomo087/087_granuale_flt.mrc
       levels: [127.48573381457211]
     pairs_with: 0
     label_key: unknown-granule-semantic
     segmentation_type: binary
   - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/ER1_flt.mrc
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/ER2_flt.mrc
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
     params:
+      files:
+        - data/Neutro_087/Segmentation/Neutro_tomo087/ER1_flt.mrc
+        - data/Neutro_087/Segmentation/Neutro_tomo087/ER2_flt.mrc
       levels: [37.92833076668049, 19.26267070529252]
     pairs_with: 0
     label_key: unknown-endoplasmic_reticulum-semantic
     segmentation_type: binary
   - snippet: mrc-level-mask-krokicki-276
     urls:
-      - https://ftp.ebi.ac.uk/empiar/world_availability/11709/data/Neutro_087/Segmentation/Neutro_tomo087/chromatin_flt2.mrc
+      - https://www.ebi.ac.uk/empiar/EMPIAR-11709/
     params:
+      files:
+        - data/Neutro_087/Segmentation/Neutro_tomo087/chromatin_flt2.mrc
       levels: [260.5735696827127]
     pairs_with: 0
     label_key: unknown-chromatin-semantic
     segmentation_type: binary
 reasons:
-  - "raw: the record's raw array is tomo_087_dose-filt_deconv.mrc (MRC mode 2 float32, 1024 x 1440 x 450, axis order 1 2 3), read with mrc-http-3 without params. Unchanged from the draft"
+  - "urls: every array's url is https://www.ebi.ac.uk/empiar/EMPIAR-11709/, the record's data.download_url (the entry's page), with the files in params.files, not the draft's https://ftp.ebi.ac.uk/empiar/world_availability/11709/... urls: a binding's urls are on the record's hosts, which are www.ebi.ac.uk alone, and the test crops refused ftp.ebi.ac.uk. www.ebi.ac.uk serves no file of the entry (the same path there answers 404), so the snippet reads the archive's address from the page (public-archive-ftp-url https://ftp.ebi.ac.uk/empiar/world_availability, empiar-id EMPIAR-11709) and follows each path down the directory indexes of https://ftp.ebi.ac.uk/empiar/world_availability/11709/; the job is granted both hosts"
+  - "raw: the record's raw array is tomo_087_dose-filt_deconv.mrc (MRC mode 2 float32, 1024 x 1440 x 450, axis order 1 2 3), read as stored by mrc-level-mask-krokicki-276 with the one path in files and no levels, instead of the draft's mrc-http-3, which takes the file's own url and so cannot be bound on the record's host. The values are those mrc-http-3 returns for the file (compared on a 256 x 256 box of section 225 and on 64 rows of sections 199 to 201)"
+  - "files: paths within the entry's directory as the record's layout tree and path_pattern give them (data/Neutro_087/Segmentation/Neutro_tomo087/<name>.mrc), each found in the archive's directory index"
   - "labels with mrc-level-mask-krokicki-276: the record's 11 per-structure maps (Segmentation/Neutro_tomo087/*.mrc but the tomogram) are float32 densities on the tomogram's grid, not ids, so each is cut at a contour level: a voxel is labelled when its value >= the level. The draft bound none of them for want of a documented level"
   - "levels: the surface level of each map in the depositors' ChimeraX session Segmentation/Neutro_tomo087/3drender.cxs (21,770 B; an LZ4 frame holding '# ChimeraX Session version 3' and a msgpack stream), where every map but the tomogram is shown as a surface: each map's 'surface' model state gives `level`. 087_NE_erased 0.11659740259810247, 087_NPC_erased 0.9969259108143103, 087_ribo 0.4038296598569692, 053_IF1 0.10101802874712063, 053_IF2 0.09817885709508249, 087_glycogen 0.3602962827866889, 087_vesicles_flt 53.9341519668316, 087_granuale_flt 127.48573381457211, ER1_flt 37.92833076668049, ER2_flt 19.26267070529252, chromatin_flt2 260.5735696827127. These are the surfaces the depositors saved, not levels chosen from a histogram; the session was decoded outside the harness (snippet README)"
   - "one label per structure; 053_IF1 + 053_IF2 are one label (filament) and ER1_flt + ER2_flt one (endoplasmic_reticulum), each pair a single class in two files: the snippet gives the first file id 1 and the second id 2, and segmentation_type binary writes their union. Two labels with one key are refused by the binding ('appears twice for raw 0')"
@@ -91,4 +112,4 @@ reasons:
   - "grid: maps and tomogram have one header grid (1024 x 1440 x 450, mode 2), and the masks lie on the tomogram as stored, measured on section 225: the raw under each mask is darker than the plane by 0.63 to 1.60 standard deviations (087_NE_erased -0.87, 087_ribo -1.10, chromatin_flt2 -1.60) and within +-0.25 of the mean with the mask mirrored in y, in x or in both (ER2_flt, 350 pixels on that section, -0.82 against -0.46, -0.42, -0.11)"
   - "left out: fiber_coord/087_interpo1.star, 087_interpo2.star and ribo_coord/run_data.star. Their structures are bound as the maps made from them: on section 225 all 29 points of 087_interpo1 lie within 2 pixels of the 053_IF1 mask and none near 053_IF2, all 27 of 087_interpo2 within 2 pixels of 053_IF2 and none near 053_IF1, and all 7 ribosomes of run_data.star within 3 sections lie in the 087_ribo mask at coordinate / 4 (the table is in unbinned 3.33 A pixels, the tomogram is bin 4). Binding the tables too would label the same filaments and ribosomes twice, and no catalog snippet reads a table with a coordinate scale or one id per _rlnHelicalTubeID"
   - "the label dtype warnings are expected: the record gives the maps as float32 (the stored densities) and the tables as unknown; the masks are uint8"
-  - "voxel size: the MRC headers state cell = n (1 A per voxel, i.e. unset), so both snippets report 0.1 nm; the record's 1.332 nm (maintainer note: 3.33 A tilt-series pixels, tomogram at bin 4) stands"
+  - "voxel size: the MRC headers state cell = n (1 A per voxel, i.e. unset), so the snippet reports 0.1 nm for every array, as mrc-http-3 does for these files; the record's 1.332 nm (maintainer note: 3.33 A tilt-series pixels, tomogram at bin 4) stands"
