@@ -1,0 +1,26 @@
+record: github-mp-idb-malaria-thin-smear
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - https://raw.githubusercontent.com/andrealoddo/MP-IDB-The-Malaria-Parasite-Image-Database-for-Image-Processing-and-Analysis/b556bddaf3a2bf6c6326eb8c615c467da72212ce/Ovale/img/1707180816-0001-G_R.jpg
+    params: {}
+labels:
+  - snippet: jpeg-binary-mask-glob-krokicki-394
+    urls:
+      - https://raw.githubusercontent.com/andrealoddo/MP-IDB-The-Malaria-Parasite-Image-Database-for-Image-Processing-and-Analysis/b556bddaf3a2bf6c6326eb8c615c467da72212ce/Ovale/gt/1707180816-0001-G_R.jpg
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-parasite-semantic
+    segmentation_type: binary
+reasons:
+  - "raw (from the draft, unchanged): record array */img/*.jpg is JPEG yxs 1944x2592x3 uint8; image-tiles-glob-krokicki-9 takes plain URLs and reads it as cyx (3, 1944, 2592) uint8, c = red, green, blue. smoke ok."
+  - "label snippet jpeg-binary-mask-glob-krokicki-394: record array */gt/*.jpg is a binary mask saved as a grey 8-bit JPEG (encoding binary; 'threshold before use'). The file holds four values (0: 5,017,986 pixels, 1: 123, 254: 129, 255: 20,610), and the snippet returns 1 where the grey is 128 or more and 0 elsewhere: yx (1944, 2592) uint8, 20,739 pixels of 1 (0.41%). image-tiles-glob-krokicki-9, the draft's snippet, returns the greys unchanged, so 1 and 254 counted as ids of their own (harness describe --binding: 3 ids, median 115 components); with this snippet it gives 1 id (id_min 1, id_max 1) with 2 components on the measured plane. No params: the snippet has none."
+  - "pairs_with 0: <species>/gt/<name>.jpg is the mask of <species>/img/<name>.jpg (record alignment_notes, same-grid), here Ovale/gt/1707180816-0001-G_R.jpg and Ovale/img/1707180816-0001-G_R.jpg, both 1944x2592. One file each, so neither array has a z axis and the label's yx is the raw's. In the preview overlays of test crops the mask outline follows the infected cell."
+  - "only the one Ovale image/mask pair is bound (from the draft): these are the only two data file URLs the record names (technical.sample.urls); raw.githubusercontent.com has no directory index (harness list .../Ovale/img/ -> 404) and github.com is not an allowed host, so the other 209 file names cannot be listed. A binding of the whole dataset lists each species' img URLs under the raw and the gt URLs of the same names, in the same order, under the label: both snippets stack plain URLs along z in binding order."
+  - "label_key manual_gt-parasite-semantic (from the draft): annotations.source manual -> manual_gt; the gt masks mark the malaria parasites (record description, classes null) -> parasite; encoding binary -> semantic."
+  - "segmentation_type binary: record encoding binary for */gt/*.jpg, and the array holds 0 and 1 only."
+  - "the record's third array, Falciparum/mp-idb-falciparum.csv (a table of boxes with the parasite stage), is not bound: the draft does not bind it, and it covers Falciparum only, not the Ovale pair bound here."
+  - "Voxel size: none. The record gives none, and the JPEGs' JFIF density (72 dpi) is a print size."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."
