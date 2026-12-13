@@ -1,0 +1,26 @@
+record: air-ug-plasmodium-phonecamera-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: jpeg-xml-boxes-clipped-krokicki-285
+    urls: ["https://air.ug/downloads/plasmodium-phonecamera.zip::plasmodium-phonecamera/plasmodium-phone-*.jpg"]
+    params: {count: 1182}
+labels:
+  - snippet: jpeg-xml-boxes-clipped-krokicki-285
+    urls: ["https://air.ug/downloads/plasmodium-phonecamera.zip::plasmodium-phonecamera/plasmodium-phone-*.xml"]
+    params: {count: 1182, boxes: instance, classes: [plasmodium]}
+    pairs_with: 0
+    label_key: manual_gt-plasmodium-instance
+    segmentation_type: instance
+reasons:
+  - "jpeg-xml-boxes-clipped-krokicki-285 instead of the draft's jpeg-xml-boxes-numbers: the XMLs are the variant that snippet reads (VOC-like, no <size>, class in <label>, fractional <bndbox> corners, grid from the JPEG of the same stem), but 408 of the 7628 boxes in 306 of the 948 annotated files reach past the edge of their 750x750 JPEG (by up to 20 px; the first is object 5 of plasmodium-phone-0001.xml, y 720.4983..760.4983), and that snippet raises on such a box. This one cuts the box to the image. On the 876 files without such a box both snippets give the same plane (compared while testing)"
+  - "one raw over the glob plasmodium-phone-*.jpg, no numbers / skip: the headers of all 1182 JPEGs were read while testing and every one is 750x750, three components, 8 bit, without Exif (record: 750x750x3 uint8, probed on 0001 and 0002). The snippet checks every file it reads against the first file's shape and raises on another"
+  - "count 1182 on raw and label: the record's zip listing is complete with 1182 JPEG and 1182 XML, numbered 0001-1182 without a gap; a changed listing fails at open instead of shifting z"
+  - "RGB samples kept as c 0..2 (R, G, B; zcyx, uint8), as the snippet returns them (record axes yxs, brightfield Field stain)"
+  - "label urls plasmodium-phone-*.xml pair with the JPEG of the same stem (record alignment_notes): the snippet sorts both globs by stem, so z index k of the label annotates z index k of the raw (file number k + 1), and takes each label plane's grid from the header of that JPEG, as the XMLs have no <size>. Box corners are pixels of the stored JPEG: outlines drawn on 0001, 0010 and 0234 while testing surround the stained dots, the boxes cut at the bottom, left and right edge included"
+  - "a box reaching past the image is cut to it, not dropped and not an error: 7186 of the 7628 boxes are 40x40 px squares placed about a parasite, so one near the edge hangs over it. Every cut box keeps at least 20 px of each side, so the middle of the square, where the parasite is, stays in the image. No box of the set lies wholly outside or is empty; the snippet raises on such a box"
+  - "classes [plasmodium]: the record's only class. All 1182 XMLs were read while testing and the 7628 <object>s carry exactly this <label> string; the snippet raises on any other string at read"
+  - "boxes instance, segmentation_type instance, label_key manual_gt-plasmodium-instance: the record's annotations.source manual -> manual_gt, as in the draft; class plasmodium from the record's classes; the record's encoding is boxes-table, which the snippet rasterises as one id per box (its object number in its file; ids restart in every plane), so kind instance. With a single class a semantic rasterisation would add nothing. NEEDS A HUMAN DECISION as in the catalog's other box bindings: the labels are filled rectangles, not parasite outlines, and a consumer must not take them for pixel-accurate masks"
+  - "what the instance planes lose: 321 pairs of boxes overlap, and an overlapped pixel carries the id of the smaller painted rectangle (the later box on a tie). 5 boxes repeat the corners of another box of their file exactly (in 0044, 0208, 0545, 0578, 0967) and are covered by it, so 7623 of the 7628 ids appear in the planes"
+  - "234 XMLs have no <object> (239 B each, as the record says) and are all-background planes, bound so every image has its label file. Whether those images were looked at and found free of parasites or were never annotated the files do not say"
+  - "no voxel size bound: record voxel_size_nm null (not in JPEG header, XML, page or paper), and the snippet reports none"
