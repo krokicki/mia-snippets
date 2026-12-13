@@ -1,0 +1,13 @@
+name: imod-model-mesh-lines-krokicki-242
+spec_version: 1
+summary: "One or several objects of one IMOD binary model (.mod, IMODV1.2; also when the file is named .mrc) as a zyx uint8 {0,1} mask on the model's own image grid, for a raw whose grid that is (an MRC volume read in its stored row order). Planar contours are filled (even-odd) or outlined, and the sections between the drawn ones are taken from the model's own MESH chunks, cut at each section, so a section without a contour is not empty inside an object. Contours that run through z (traced filaments) are drawn as 3D lines. The mask is 1 where any of the chosen objects is."
+formats: [other]
+containers: [http, s3]
+params:
+  objects: {type: str, required: false, doc: "1-based numbers of the model's objects to draw into one mask, as 3dmod and imodinfo number them (the order of the OBJT chunks), comma-separated: '3', or '13,14,15,16' for one class that the model holds as several objects. Left out or not fitting, the error lists every object: number, name, closed/open/scattered, contours, the sections they are on (or that they run through z), and whether it has a mesh"}
+  draw: {type: str, required: false, doc: "'fill' (default): the region the closed, planar contours enclose (even-odd, so a contour nested in another is a hole). 'outline': the lines only: a membrane as a line and not the region it encloses, and the only choice for open contours and for contours that run through z, which are drawn as 3D lines one voxel wide. Reason required in binding when set"}
+  between: {type: str, required: false, doc: "'mesh' (default): a section between drawn ones holds the cut of the object's mesh through it (filled or outlined as draw says), so the mask is continuous in z. 'none': only the sections that carry a contour are drawn and every other section is 0, which then means 'not drawn' and not background; needed for an object without a mesh (the error says so). Objects drawn as 3D lines take no mesh. Reason required in binding when set"}
+  y_origin: {type: str, required: false, doc: "which row of the raw, as its reader returns it, the model's y counts from. 'top' (default): row = y, right for an MRC raw read in its stored row order (mrc-http-3), because IMOD's y starts at the first stored row of an MRC file. 'bottom': row = ny - y, right for a raw whose rows are stored top-down (a TIFF stack, which 3dmod flips at load), as imod-model-mask draws. The wrong choice gives a mask of the right shape, mirrored in y. Reason required in binding when set"}
+requires: [numpy]
+tested_on: [empiar-12955-plasmodium-ookinete-sset]
+supersedes: null

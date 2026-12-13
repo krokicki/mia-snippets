@@ -1,0 +1,116 @@
+record: empiar-12955-plasmodium-ookinete-sset
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_tomogram_bin2_kh.mrc"]
+    params: {}
+labels:
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "1", draw: outline}
+    pairs_with: 0
+    label_key: manual_gt-cell_membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "2", draw: outline}
+    pairs_with: 0
+    label_key: manual_gt-microtubules-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "3"}
+    pairs_with: 0
+    label_key: manual_gt-apicoplast-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "4"}
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "5"}
+    pairs_with: 0
+    label_key: manual_gt-micronemes-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "6"}
+    pairs_with: 0
+    label_key: manual_gt-crystalloid_body-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "7", draw: outline}
+    pairs_with: 0
+    label_key: manual_gt-inner_nucleus_membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "8"}
+    pairs_with: 0
+    label_key: manual_gt-nucleus_pores-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "9,10,11,12"}
+    pairs_with: 0
+    label_key: manual_gt-mtoc-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "13,14,15,16", draw: outline}
+    pairs_with: 0
+    label_key: manual_gt-inmt_mtoc-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "17"}
+    pairs_with: 0
+    label_key: manual_gt-nucleolus-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "18"}
+    pairs_with: 0
+    label_key: manual_gt-condensed_chromatin-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "19", draw: outline}
+    pairs_with: 0
+    label_key: manual_gt-imc-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "20"}
+    pairs_with: 0
+    label_key: manual_gt-vesicle-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "21"}
+    pairs_with: 0
+    label_key: manual_gt-apical_ring-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mesh-lines-krokicki-242
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/12955/data/Pb_ookinete_full_segmentation_bin2_kh.mrc"]
+    params: {objects: "22"}
+    pairs_with: 0
+    label_key: manual_gt-apicoplast_2_0-semantic
+    segmentation_type: binary
+reasons:
+  - "raw: record technical.arrays[0] is one MRC volume at data.download_url + Pb_ookinete_full_tomogram_bin2_kh.mrc; mrc-http-3 with no params opens it as zyx 1423x3789x1477, voxel 2.236 nm, matching the record. It returns uint8 where the record says int8: the file is mode 0 with IMOD's header stamp, which the snippet follows; no mode0 param, which is refused on a stamped file"
+  - "labels with imod-model-mesh-lines-krokicki-242: the record says the segmentation .mrc is an IMOD binary model (it starts IMODV1.2). Its header dims are 1477x3789x1423, the tomogram's grid, and its MINX chunk holds the tomogram header's pixel spacing (22.36 A), origin and tilt angles, so it was saved on this file and each object draws to a zyx 1423x3789x1477 mask that pairs with raw 0"
+  - "object numbers and names from the snippet's own listing (the error of an entry without objects): 1 Cell Membrane, 2 Microtubules, 3 Apicoplast, 4 Mitochondria, 5 Micronemes, 6 Crystalloid Body, 7 Inner Nucleus Membrane, 8 Nucleus Pores, 9-12 MTOC 1-4, 13-16 INMT MTOC 1-4, 17 Nucleolus, 18 Condensed Chromatin, 19 IMC, 20 Vesicel, 21 Apical Ring, 22 Apicoplast 2.0"
+  - "y_origin left at its default (top, row = y): the raw is an MRC read in its stored row order, where IMOD's y is the row. Checked on the data: the raw under the cell membrane outline is 0.7 to 1.0 standard deviations darker than its surroundings on planes 624, 800, 880 and 1149, and not at all (0.0) with y_origin bottom. imod-model-mask, which the draft used, draws row = ny - y and would have mirrored every label"
+  - "draw: outline for objects 2 and 13-16: their open contours run through z (traced microtubules), which the snippet draws as 3D lines one voxel wide; they have no inside. draw: outline for 19 (IMC): open planar contours, a sheet. draw: outline for 1 (Cell Membrane) and 7 (Inner Nucleus Membrane): closed contours named as membranes, so the line is the named class; filled they would be the whole cell and the nucleus. A human should confirm which is wanted"
+  - "draw: fill (default) for 3-6, 8-12, 17, 18 and 20-22: closed contours drawn around bodies, so the class is the enclosed region"
+  - "between left at its default (mesh): the contours are on a subset of sections (cell membrane on 85 of 1404, mitochondria on 222 of 976, vesicle on 12 of 111) and every object has a mesh in the model, which the snippet cuts at each section, so a section without a contour is not read as background inside an object. The meshes are the modellers' own surfaces; on drawn sections a mesh skipped, its cut agrees with the contours at a median IoU of 0.89 to 0.99. Object 20's only mesh is a low-resolution one made from an older set of contours (sections 1100..1208 every 4, against contours on 1099..1209 every 10); it agrees with the 12 contours at IoU 0.98 and is used"
+  - "MTOC 1-4 as one mask (objects 9,10,11,12) and INMT MTOC 1-4 as one mask (13,14,15,16): four numbered objects of one class each, drawn from the one model url"
+  - "Apicoplast (3, sections 744-891) and Apicoplast 2.0 (22, sections 609-909) are kept as separate labels: the inputs do not say whether 2.0 is a second apicoplast or a later version of the same one"
+  - "label_keys manual_gt-<class>-semantic with segmentation_type binary: annotations.source is manual, each mask is {0,1} for one class named by its model object (slug of the object name; 'Vesicel' as the listed class vesicle), and binary folds to semantic in the key. Surfaces between drawn sections come from imodmesh's joining of the manual contours, not from a hand-drawn contour on each section"
+  - "what remains empty: nothing is drawn outside an object's first and last contour; nucleus pores (separate small bodies) are nonzero on 392 of the 593 planes of their range; apicoplast 2.0's mesh ends 5 sections inside its first and last contour, so sections 610-613 and 905-908 are 0 between its end contours and its mesh"
