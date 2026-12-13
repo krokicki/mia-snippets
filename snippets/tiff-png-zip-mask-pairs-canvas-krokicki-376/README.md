@@ -74,8 +74,8 @@ Every choice can be made from this snippet's own errors (`harness smoke` shows t
   with masks whose size is not their picture's, is not for this snippet.
 - A wrong picture is found when it is read, not at open: one with an alpha that is not opaque, of another size
   than its mask, or of another kind. Open reads no picture, so it cannot say. Of the example's 772 pictures, the
-  tests decoded five (`_case551.tif`, `_case582.tif`, `_case583.png`, `_case710.tif`: RGBA with an opaque alpha;
-  `_Case212.tif`: RGB) and the crop job a few more.
+  tests decoded seven: `_case551.tif`, `_case557.tif`, `_case582.tif`, `_case583.png` and `_case710.tif` (RGBA
+  with an opaque alpha), `_Case212.tif` (RGB) and the one a test crop job drew.
 - A read costs the whole member of each plane it meets, 0.25 to 156 MB here, and the planes of the largest class
   are 50 megapixels.
 - The canvas is filled with 0 in both arrays: black beside an H&E picture's white background. It is not data.
