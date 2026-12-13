@@ -1,0 +1,11 @@
+name: jpeg-amfinder-zip-tiles-krokicki-414
+spec_version: 1
+summary: One JPEG image per array (a plain URL; RGB samples as c), or one of the tile tables AMFinder keeps for that image in the zip of the same name beside it (X.jpg and X.zip::col.tsv or ::myc.tsv - tab-separated, columns row, col and one 0/1 column per class) painted on the image's pixel grid, each square tile of settings.json's tile_edge pixels filled with a class id (`classes`, for a one-class-per-tile table) or with one column's 0/1 (`column`, for a multi-label table); 0 where no line names the tile.
+formats: [jpeg, csv]
+containers: [http, zip]
+params:
+  classes: {type: list, required: false, doc: "for a tile label (two urls) whose table sets one class per tile, like col.tsv: every class column of the table, in class id order (id = position, from 1). A tile's pixels hold the id of the column that is 1 in its line; 0 where no line names the tile. Exactly one of `classes` and `column` is given; with neither, or with names that are not the table's, the error lists the table's class columns and says whether its lines set one class or several. A line with several set raises; reason required in binding"}
+  column: {type: str, required: false, doc: "for a tile label (two urls) whose table may set several columns per tile, like myc.tsv: one class column of the table. A tile's pixels are 1 where that column is 1 and 0 elsewhere (the column is 0, or no line names the tile). One array per column; a name that is not a column raises with the table's columns; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-5118948-amfinder-mycorrhiza-roots]
+supersedes: null
