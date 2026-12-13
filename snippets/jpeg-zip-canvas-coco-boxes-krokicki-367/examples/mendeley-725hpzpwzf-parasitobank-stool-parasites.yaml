@@ -1,0 +1,53 @@
+record: mendeley-725hpzpwzf-parasitobank-stool-parasites
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f110b47d497b9ca38537e98fb81a4735e8425928
+raw:
+  # raw 0: the 778 fields of the usual size, 1924x1958 to 2269x2476
+  - snippet: jpeg-zip-canvas-coco-boxes-krokicki-367
+    urls: &zip ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/736dc243-2b34-4faa-a591-94434b55e318"]
+    params: &fields {glob: "parasitoBank/images/*.jpg", exclude: ["parasitoBank/images/parasiteField52.jpg"], coco: parasitoBank/ParasitoBank.json, canvas: [2269, 2476]}
+  # raw 1: parasiteField52.jpg, 4239x4246, on a canvas of its own size (no fill)
+  - snippet: jpeg-zip-canvas-coco-boxes-krokicki-367
+    urls: *zip
+    params: &field52 {glob: parasitoBank/images/parasiteField52.jpg, coco: parasitoBank/ParasitoBank.json, canvas: [4239, 4246]}
+labels:
+  - snippet: jpeg-zip-canvas-coco-boxes-krokicki-367
+    urls: *zip
+    params: {<<: *fields, boxes: semantic}
+    pairs_with: 0
+    label_key: manual_gt-parasite-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-zip-canvas-coco-boxes-krokicki-367
+    urls: *zip
+    params: {<<: *fields, boxes: instance}
+    pairs_with: 0
+    label_key: manual_gt-parasite-instance
+    segmentation_type: instance
+  - snippet: jpeg-zip-canvas-coco-boxes-krokicki-367
+    urls: *zip
+    params: {<<: *field52, boxes: semantic}
+    pairs_with: 1
+    label_key: manual_gt-parasite-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-zip-canvas-coco-boxes-krokicki-367
+    urls: *zip
+    params: {<<: *field52, boxes: instance}
+    pairs_with: 1
+    label_key: manual_gt-parasite-instance
+    segmentation_type: instance
+reasons:
+  - "jpeg-zip-canvas-coco-boxes-krokicki-367 for every array instead of the draft's jpeg-zip-glob + svs-coco-boxes-i308, which bind one picture per array (779 raw and 779 label entries): the 779 JPEGs have 709 different sizes, so they stack only on a canvas, and the labels are bbox-only COCO annotations of all pictures in one JSON inside the same zip. This snippet reads both sides with the same glob, exclude, coco and canvas, so a picture and its boxes get the same place on their plane"
+  - "urls: the zip at the S3 address the record gives in technical.sample.urls. The record's download_url (data.mendeley.com/public-files/...) answers 403 Forbidden to harness list (checked again while writing this binding). The url is the zip itself; the pictures' pattern and the JSON's member name are params"
+  - "glob parasitoBank/images/*.jpg and coco parasitoBank/ParasitoBank.json: chosen from the snippet's own errors, which list the zip as 'parasitoBank/images/ (779 .jpg), parasitoBank/ (1 .json)' and its .json members as 'parasitoBank/ParasitoBank.json (641,645 B)'. The JSON has one images[] entry per JPEG, file_name being the bare file name (record alignment_notes)"
+  - "two raws, split with exclude: parasiteField52.jpg is 4239x4246, twice the size of every other picture (1924x1958 to 2269x2476). The snippet's error without canvas says one array of all 779 would have the canvas [4239, 4246] and be 74.8% fill; with that one file excluded the canvas is [2269, 2476] and 19.5% fill. So raw 0 is the 778 others and raw 1 is parasiteField52.jpg alone on a canvas of its own size (no fill). The draft's match report named the single canvas [4239, 4246]; the split reads the same pictures with far less padding"
+  - "canvas [2269, 2476] and [4239, 4246]: the largest height and the largest width of each array, as the snippet states them from the COCO file's images[] (of different files in raw 0: parasiteField363.jpg 2269x2255 and parasiteField137.jpg 2097x2476). The sizes were checked against the files: the whole zip was downloaded and each of the 779 JPEGs decodes to exactly the height and width its entry states"
+  - "the planes of raw 0 are padded: each picture's pixels are unchanged in the centre of its plane and the rest is 0, up to 172 rows and 259 columns on each side. The fill is not data. The pictures themselves show a round field of view on black, so their own corners are black too. Nothing is cropped or resampled"
+  - "each raw is a z stack of independent microscope fields in member-name order as strings (parasiteField1, parasiteField10, parasiteField100, ...), not a 3D volume (record dimensionality 2D); c is R, G, B (record: axes yxs with 3 samples, uint8)"
+  - "bbox read as COCO's [x, y, width, height] (the snippet reads nothing else; record alignment_notes say 'bbox [x, y, w, h] in image pixels'). Confirmed on the file: area equals bbox[2] * bbox[3] in all 1,620 annotations and no box leaves its picture; and on the pixels: drawn over parasiteField1, parasiteField2 and parasiteField52 each box frames one organism"
+  - "labels 0 and 2, boxes semantic: each box filled with its category_id, the file's own ids, which are the record's classes 1 chillomastix, 2 giardia, 3 entamoebaColi, 4 entamoebaHart, 5 endolimaxNana, 6 iodamoeba, 7 blastocystis, 8 complejoEntamoeba, 9 coccidia, 10 ascarisLumbricoides, 11 taenia, 12 tricocefalo, 13 strongyloides; 0 = no box. uint8. All 13 ids occur in raw 0; raw 1 has three blastocystis boxes (id 7)"
+  - "labels 1 and 3, boxes instance: each box filled with its 1-based number among its picture's annotations in annotations[] order (uint32; 1 to 13 boxes per picture, numbers start again on every plane). It tells apart boxes that touch: 68 pairs of boxes overlap, and no box is hidden under others. The draft had the semantic form only; the instance form is added as in the catalog's other box bindings"
+  - "box edges: the bbox numbers are floats, 5,400 of the 6,480 edges within 0.01 of a whole number (1036.999232, 130.000384) and the rest fractional by 0.25 to 0.46. The snippet fills the pixels whose centres lie in the box, which gives the whole numbers back"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type and no label-key kind. The labels are filled rectangles drawn around an organism (49 to 1795 px on a side), not its outline: a consumer must not take them for pixel-accurate masks. They cover 1.03% of the pictures' pixels. Whether every organism of a field is boxed was not checked, so background 0 means 'no box'"
+  - "label_key manual_gt-parasite-semantic is the draft's (annotations.source manual -> manual_gt; 13 species of intestinal parasites with no fixed class name -> parasite); manual_gt-parasite-instance follows it for the instance form. A human should confirm both keys"
+  - "label dtypes uint8 and uint32; the record's label dtype is 'unknown' because a box table has none, which smoke reports as a warning"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
