@@ -1,0 +1,9 @@
+name: jpeg-binary-mask-glob-krokicki-394
+spec_version: 1
+summary: Binary masks saved as grey 8-bit JPEGs, one file per plane, from plain URLs, zip members or a glob over a zip or an HTTP directory, as uint8 0 and 1 (yx for one file, zyx for several in the order of the urls). A pixel is 1 where the JPEG's grey value is 128 or more; the compression values a JPEG leaves near 0 and near 255 are not returned. A colour or 12-bit JPEG raises at open, and a grey JPEG with more than 1% of its pixels from 64 to 191 (a picture, not a mask) raises at read. Opening reads the first file's header only; every file must have its size.
+formats: [jpeg]
+containers: [http, zip]
+params: {}
+requires: [numpy, imagecodecs]
+tested_on: [github-mp-idb-malaria-thin-smear]
+supersedes: null
