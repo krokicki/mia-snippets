@@ -1,0 +1,54 @@
+record: zenodo-5813229-alvarezsaur-bone-osteons
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 30296aa8628bfb0fd7f99ff2e92da9cc7eba4251
+raw:
+- snippet: png-zip-outline-fill-krokicki-398
+  urls:
+  - https://zenodo.org/records/5813229/files/Supplementary.zip::Supplementary/Sub-images/*.jpg
+  params:
+    exclude: [5xnormal pin_p13_1_1, MD-Experiment-0001_p03_1_0, MD-Experiment-0001_p15_0_1, MD-Experiment-0002_p10_0_1,
+      banykus_p04_0_0, banykus_p11_0_1]
+labels:
+- snippet: png-zip-outline-fill-krokicki-398
+  urls:
+  - https://zenodo.org/records/5813229/files/Supplementary.zip::Supplementary/Labels/*_label.png
+  params:
+    outer_values: [0, 1]
+    inner_values: [2, 3]
+    canvas: 255
+    pair_urls:
+    - https://zenodo.org/records/5813229/files/Supplementary.zip::Supplementary/Sub-images/*.jpg
+    pair_suffix: _label
+    exclude: [5xnormal pin_p13_1_1, MD-Experiment-0001_p03_1_0, MD-Experiment-0001_p15_0_1, MD-Experiment-0002_p10_0_1,
+      banykus_p04_0_0, banykus_p11_0_1]
+  pairs_with: 0
+  label_key: manual_gt-osteon-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: record technical.arrays[0] path_pattern Supplementary/Sub-images/*.jpg, 968x1288x3 uint8 JPEG; the snippet
+  reads colour JPEG zip members by glob as zcyx. It reads the raw as well as the labels so that one exclude list
+  leaves the same files out of both.'
+- 'labels: the PNGs are outline drawings, not class masks (issue 398): closed curves about one pixel wide, many
+  dotted, on a canvas of 255. The snippet fills them: 0 outside every curve, 1 inside an inner curve (vascular
+  canal), 2 inside an outer curve only (circular lamellar bone), as the paper describes its segmentation map
+  (10.3389/feart.2022.783481: "the smaller circle in each larger circle labels the vascular canal").'
+- 'canvas: 255 - measured on all 584 label files: 255 is 98.4-100% of every file, and 198 files hold nothing else.'
+- 'outer_values [0, 1], inner_values [2, 3] - measured on all 584 label files, which store the values 0, 1, 2, 3
+  and 255 (the issue names 0, 1, 2 only; 3 is there too). Value combinations per file: {0, 2}: 275 files, {1, 3}:
+  56, {0, 1, 2, 3}: 53, {0, 1, 3}: 1, {1}: 1, canvas only: 198. Curves of 2 lie inside curves of 0 and curves of 3
+  inside curves of 1; the snippet checks on every read that each inner region lies in an outer curve. 0 and 1 are
+  both outer curves and draw two kinds of object (0 with inner 2, 1 with inner 3, the 1 curves the larger ones).
+  The deposit and the paper do not say which kind is which, so both are class 2 and their canals class 1.'
+- 'exclude, six stems - the drawings this snippet refuses to guess, left out of raw and labels alike, 578 of 584
+  remain (measured by filling all 584 files). Four have one curve open by 20 to 40 pixels, more than the default
+  max_gap of 16 bridges: MD-Experiment-0001_p15_0_1 and MD-Experiment-0002_p10_0_1 (outer curve), 5xnormal
+  pin_p13_1_1 and MD-Experiment-0001_p03_1_0 (inner curve). max_gap 40 closes them but adds false square regions
+  between neighbouring objects in 12 other files, so max_gap stays at its default. Two have nesting that is not
+  inner in outer: banykus_p04_0_0 has an object whose outer curve is drawn with the inner value 3 around an inner
+  curve of 2 (y 672-749, x 1228-1282), banykus_p11_0_1 an inner curve of 2 with no outer curve (y 67-83, x
+  482-501). Reading any of the six needs a person to say what the drawing means.'
+- 'pair_urls / pair_suffix: _label - record alignment_notes: <sub-image stem>_label.png pairs with
+  Sub-images/<sub-image stem>.jpg; plane k of the labels is the drawing of plane k of the raw, same 968x1288 grid.'
+- 'label_key manual_gt-osteon-semantic: annotations.source manual -> manual_gt; class osteon (record description and
+  Zenodo text: labels of primary and secondary osteons); kind semantic for the paper''s region classes background /
+  vascular canal / circular lamellar bone.'

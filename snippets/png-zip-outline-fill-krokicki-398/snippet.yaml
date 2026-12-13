@@ -1,0 +1,17 @@
+name: png-zip-outline-fill-krokicki-398
+spec_version: 1
+summary: Outline drawings in 8-bit PNGs (closed curves about one pixel wide, often dotted, on a canvas of one value; an outer curve around each object and an inner curve inside it), one per zip member or file chosen by glob, read as uint8 class ids on the file's grid - 0 outside every curve, 1 inside an inner curve, 2 inside an outer curve only. Each curve is closed at the smallest gap that closes it; a curve left open, an inner region in no outer curve and a stored value the binding does not name raise. The JPEGs the drawings were made on are read as zcyx, and planes can be ordered by file stem to match them; named files can be left out of both.
+formats: [png, jpeg]
+containers: [zip, http]
+params:
+  outer_values: {type: list, required: false, doc: "PNG outline drawings only, and required for them: the stored values (0..255) of the outer curves, e.g. [0, 1]. A file holding a value that outer_values, inner_values and canvas do not name raises with the values it stores and their pixel counts; reason required in binding"}
+  inner_values: {type: list, required: false, doc: "PNG outline drawings only, and required for them: the stored values of the inner curves, e.g. [2, 3]. An inner region that lies in no outer curve raises, so values named the wrong way round do not pass; reason required in binding"}
+  canvas: {type: int, required: false, doc: "PNG outline drawings only, and required for them: the stored value of the pixels no curve is drawn on (the value nearly every pixel has), e.g. 255; reason required in binding"}
+  max_gap: {type: int, required: false, doc: "the widest gap of a dotted or broken curve that is bridged, in pixels; default 16. A curve is closed at the smallest gap that closes it, so a larger value changes only the curves still open at the smaller one. Reason required in binding"}
+  max_open: {type: int, required: false, doc: "how many curve pixels of one file may enclose nothing and lie away from every region before the read raises; default 100. Reason required in binding"}
+  pair_urls: {type: list, required: false, doc: "the urls (globs included) of the array this one pairs with, exactly as that array's binding lists them. Plane k is then the file whose stem (name without directories and extension), less pair_suffix, equals the stem of file k of pair_urls, instead of the k-th file by sorted name; open fails unless the stems pair one to one. Reason required in binding"}
+  pair_suffix: {type: str, required: false, doc: "with pair_urls: what every file's stem ends with after the paired file's stem, e.g. '_label' for <stem>_label.png beside <stem>.jpg; default '' (same stems). Reason required in binding"}
+  exclude: {type: list, required: false, doc: "file stems (less pair_suffix) to leave out of urls and of pair_urls, e.g. the drawings whose read raises; give the same list to the raw array and to the label array so their planes stay paired. A stem no file has raises. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-5813229-alvarezsaur-bone-osteons]
+supersedes: null
