@@ -1,0 +1,85 @@
+record: zenodo-8162985-multimodal-microscopy-registration-landmarks
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0, 1: renal cancer tissue (H&E), the screening microscope image and the 63x LMD image of each of 107 pairs
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Renal_cancer_tissue.zip"]
+    params: {images: "Renal_cancer_tissue/registration/*.png", tables: "Renal_cancer_tissue/annotations/*.mat", count: 107}
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Renal_cancer_tissue.zip"]
+    params: {images: "Renal_cancer_tissue/LMD63x/*.png", tables: "Renal_cancer_tissue/annotations/*.mat", count: 107}
+  # raw 2, 3: HeLa cells, 119 pairs
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/HeLa.zip"]
+    params: {images: "HeLa/registration/*.png", tables: "HeLa/annotations/*.mat", pair_by: "_m(\\d+)_", count: 119}
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/HeLa.zip"]
+    params: {images: "HeLa/lmd63x/*.BMP", tables: "HeLa/annotations/*.mat", pair_by: "_m(\\d+)_", count: 119}
+  # raw 4, 5: skin tissue (IHC), the 79 pairs that have landmarks
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Skin_tissue.zip"]
+    params: {images: "Skin_tissue/registration/*.png", tables: "Skin_tissue/annotation/*.mat", pair_by: "_m(\\d+)_", count: 79}
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Skin_tissue.zip"]
+    params: {images: "Skin_tissue/lmd63x/*.BMP", tables: "Skin_tissue/annotation/*.mat", pair_by: "_m(\\d+)_", count: 79}
+  # raw 6, 7: the skin images without landmarks (28 screening images, 3 63x images); no label
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Skin_tissue.zip"]
+    params: {images: "Skin_tissue/registration/*.png", tables: "Skin_tissue/annotation/*.mat", pair_by: "_m(\\d+)_", unpaired: true, count: 28}
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Skin_tissue.zip"]
+    params: {images: "Skin_tissue/lmd63x/*.BMP", tables: "Skin_tissue/annotation/*.mat", pair_by: "_m(\\d+)_", unpaired: true, count: 3}
+labels:
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Renal_cancer_tissue.zip"]
+    params: {images: "Renal_cancer_tissue/registration/*.png", tables: "Renal_cancer_tissue/annotations/*.mat", count: 107, points: movingPoints}
+    pairs_with: 0
+    label_key: manual_gt-landmark-points
+    segmentation_type: instance
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Renal_cancer_tissue.zip"]
+    params: {images: "Renal_cancer_tissue/LMD63x/*.png", tables: "Renal_cancer_tissue/annotations/*.mat", count: 107, points: fixedPoints}
+    pairs_with: 1
+    label_key: manual_gt-landmark-points
+    segmentation_type: instance
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/HeLa.zip"]
+    params: {images: "HeLa/registration/*.png", tables: "HeLa/annotations/*.mat", pair_by: "_m(\\d+)_", count: 119, points: movingPoints}
+    pairs_with: 2
+    label_key: manual_gt-landmark-points
+    segmentation_type: instance
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/HeLa.zip"]
+    params: {images: "HeLa/lmd63x/*.BMP", tables: "HeLa/annotations/*.mat", pair_by: "_m(\\d+)_", count: 119, points: fixedPoints}
+    pairs_with: 3
+    label_key: manual_gt-landmark-points
+    segmentation_type: instance
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Skin_tissue.zip"]
+    params: {images: "Skin_tissue/registration/*.png", tables: "Skin_tissue/annotation/*.mat", pair_by: "_m(\\d+)_", count: 79, points: movingPoints}
+    pairs_with: 4
+    label_key: manual_gt-landmark-points
+    segmentation_type: instance
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/8162985/files/Skin_tissue.zip"]
+    params: {images: "Skin_tissue/lmd63x/*.BMP", tables: "Skin_tissue/annotation/*.mat", pair_by: "_m(\\d+)_", count: 79, points: fixedPoints}
+    pairs_with: 5
+    label_key: manual_gt-landmark-points
+    segmentation_type: instance
+reasons:
+  - "png-bmp-zip-mat5-control-points-krokicki-245 for every array instead of the draft's jpeg-png-zip-rgb-glob and mat5-samples-variable-zip-glob-krokicki-110: the labels are cpselect control point tables (fixedPoints, movingPoints, double [N, 2]) that no catalog snippet paints on an image grid, the 63x images of HeLa and skin are 32 bit BMPs that no catalog snippet reads, and a raw must hold the same images in the same order as its label, which only one snippet choosing both by the same params gives. The PNG planes are the ones the draft's snippet gave (same member order, alpha dropped)"
+  - "urls: each zip itself, the patterns in params (images, tables), as the draft's raws; the draft's label url was a member glob, which this snippet does not take"
+  - "one raw per folder and zip: the screening microscope images (registration/, 1024x1024 renal, 1360x1024 HeLa, 1600x1200 skin, height x width) and the 63x LMD images (LMD63x/*.png renal, lmd63x/*.BMP HeLa and skin, all 1440x1920) are the two members of each registration pair and differ in size and field of view, so they cannot be one array. The draft left the HeLa and skin BMPs unbound"
+  - "tables in the raws as well as the labels: the array then holds exactly the images that have a .mat, so raw and label pair plane for plane. Renal and HeLa have a .mat for every image; skin has 107 screening images, 82 BMPs and 79 .mat"
+  - "pair_by '_m(\\d+)_' for HeLa and skin: an image and its .mat are joined by the field number in the file name, because the whole names differ. Skin 63x images are ..._m28_c0_z1_l1_o01.BMP against ..._m28_c1_z1_l1_o0.mat; HeLa 63x images end _1; and 26 HeLa .mat files are named ..._z1_... while every HeLa image is ..._z0_... (whole-name pairing finds 93 of 119, also for registration/). The number is unique within every folder. That a z1 .mat belongs to the z0 images of its number was checked on m192: the moving and fixed images saved inside that .mat (variables M and F) equal HeLa/registration/..._m192_c1_z0_l1_o0.png and HeLa/lmd63x/..._m192_c1_z0_l1_o0_1.BMP pixel for pixel. Renal names are equal in all three folders and need no pair_by"
+  - "points: fixedPoints on the 63x images (labels 1, 3, 5), movingPoints on the screening images (labels 0, 2, 4). Settled on the files (snippet README, Choosing points): over all tables fixedPoints reaches x 1896 / 1756 / 1912 and y 1425 / 1434 / 1422 (renal / HeLa / skin), inside 1920x1440 and outside every screening image, while movingPoints stays inside the screening images; the snippet refuses fixedPoints on registration/ (points outside the image); M and F of the m192 .mat are the screening and the 63x image; and a screening image warped by the map fitted to the tables read as (x, y) lands on its 63x partner (skin m28, HeLa m1). Columns are x, y in MATLAB pixels from 1, as cpselect writes them"
+  - "label ids are the row numbers of the table from 1, so id i of a pair's two labels (labels 0 and 1, 2 and 3, 4 and 5, same plane) is the same landmark; segmentation_type instance is the nearest type the schema has to numbered points. label_key manual_gt-landmark-points as in the draft (annotations.source manual, encoding points-table), the same key for both images of a pair since each label has its own raw"
+  - "no radius: a landmark is painted on exactly its pixel, which is all the files state; most 256x256 crops therefore hold no or one marked pixel. A human who wants visible marks sets radius (a disc in pixels) in the labels"
+  - "count 107, 119, 79, 28, 3: the planes each array has now, so that a changed zip or a pairing that loses files is noticed (HeLa without pair_by would be 93)"
+  - "raw 6 and 7 (unpaired: true), no label: the skin images that have no .mat, 28 screening images and 3 BMPs, bound so that every image of the record is read; 25 of the 28 have no 63x partner either. A human who wants only annotated images drops these two entries"
+  - "a PNG's alpha sample and a 32 bit BMP's fourth byte are dropped: alpha is 255 everywhere in the four RGBA files looked at, and the BMP byte is unused by the format (0 in the three looked at)"
+  - "voxel size: the snippet reports None (no calibration in the PNGs, BMPs or .mat files; record voxel_size_nm null)"
+  - "the label dtype warnings are expected: the record gives the .mat files' dtype as unknown; the painted ids are uint16"
+  - "the 26 long HeLa .mat files (about 15 to 18 MB each, they also hold the session's images) are read when a crop reaches their plane, the short ones at open: a label crop of such a plane costs that download"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
