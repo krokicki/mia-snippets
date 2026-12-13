@@ -1,0 +1,53 @@
+record: zenodo-24416065-scratchseg-wound-healing-masks
+record_commit: f93035c30cceeada87ae8ce65a9fac28ce7c0f02
+snippets_commit: 4742631ef6560ffa05adb5ab61d3bdcbe7cf1ab0
+raw:
+# raw 0: wounds_dataset_v1/images/<cell line>/, 445 frames, (445, 2048, 2048) uint8
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/24416065/files/wounds-dataset.zip
+  params:
+    glob: wounds_dataset_v1/images/*/*.jpg
+labels:
+# label 0: the wound masks of raw 0, (445, 2048, 2048) uint8, 0/1
+- snippet: jpeg-zip-binary-masks-glob-krokicki-416
+  urls:
+  - https://zenodo.org/records/24416065/files/wounds-dataset.zip
+  params:
+    glob: wounds_dataset_v1/masks/*/*.jpg
+    images: wounds_dataset_v1/images/*/*.jpg
+  pairs_with: 0
+  label_key: proofread-wound-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: record technical.arrays path_pattern wounds_dataset_v1/images/*/*.jpg, grey 8-bit JPEG 2048x2048; jpeg-zip-glob
+  with the glob anchored at the folder, no samples (grey files); opens as zyx (445, 2048, 2048) uint8, voxel size
+  null (record: pixel size not stated). Unchanged from the draft: that reader gives the pictures as stored, which is
+  what a raw is'
+- 'labels: jpeg-zip-binary-masks-glob-krokicki-416 instead of the draft''s jpeg-zip-glob. The masks are binary masks
+  saved as lossy grey JPEGs, and jpeg-zip-glob returns the stored greys (15 or 16 non-zero ids per plane). This snippet
+  gives 1 where the stored grey is 128 or more and 0 elsewhere, the record''s threshold. Measured on all 445 masks:
+  each file stores at most 19 distinct values, all of them 0 to 9 or 246 to 255, and no pixel of any
+  file lies between 64 and 191, so the threshold splits two well separated groups'
+- 'glob wounds_dataset_v1/masks/*/*.jpg: record technical.arrays path_pattern; `*` crosses `/`, and the first `*`
+  takes the four folders miapaca2 (147), mrc5 (46), u2os (200), ufh001 (52). One array over all 445 frames
+  (train_ 401 and test_ 44 share the folders), the planes sorted by member name, as jpeg-zip-glob sorts the raw'
+- 'images wounds_dataset_v1/images/*/*.jpg, the raw''s glob: open then checks from the zip''s directory that mask k
+  and picture k are the same name after ''wounds_dataset_v1/masks/'' and ''wounds_dataset_v1/images/'' (and ''.jpg'')
+  are taken off, so plane k of the labels is the mask of plane k of the raw. It holds for all 445, the 200 U-2 OS
+  names with spaces, commas and ''%'' included'
+- 'label_key: annotations.source proofread -> proofread; class wound from the record (''pixel-accurate binary wound
+  mask''); encoding binary -> semantic. segmentation_type binary'
+- '1 is the wound, the cell-free gap. The deposit''s readmes say only ''binary wound masks''; looked at here on five
+  pairs (planes 0, 105, 210, 361, 420) and four test crops: the white of a mask lies on the smooth area between the
+  cell fronts, and in 20 pairs with a wound, spread over the four folders, the picture''s mean absolute gradient
+  along x is 0.6 to 1.2 where the mask is white against 1.4 to 3.7 where it is black. 24 planes are all 0 (z 192,
+  210 to 212, 355 to 374): frames in which the wound has closed, which the snippet reads as planes of 0'
+- 'voxel size: none. The snippet reports None (a JPEG''s density is a print size) and the record found no pixel size'
+- 'tested from zenodo.org: harness smoke ok, raw and labels (445, 2048, 2048), 3.9 MB; harness describe --planes 8
+  gives 1 id on each of the 7 planes that are not empty (z 27, 83, 139, 194, 250, 305, 417; 1 to 3 components, 10%
+  to 81% of the central 1024x1024) and no id on z 361; every one of the 445 planes read through the snippet holds
+  0 and 1 only (share of 1: median 24%, at most 47%); harness crop --n 4 made 4 crops whose preview outlines the
+  cell front'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

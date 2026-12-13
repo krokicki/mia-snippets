@@ -1,0 +1,11 @@
+name: jpeg-zip-binary-masks-glob-krokicki-416
+spec_version: 1
+summary: Binary masks kept as grey 8-bit JPEGs, chosen by glob from the members of a zip (a plain URL or a member of another zip), one mask per z plane in member name order (zyx, uint8) - 1 where the stored grey is 128 or more, 0 elsewhere, so the greys that JPEG leaves around 0 and 255 are not read as classes. `images` names the pictures' pattern and has open check from the zip's directory that mask k belongs to picture k as `jpeg-zip-glob` orders them. Refuses a colour JPEG and a file that is mostly mid greys (a picture, not a mask); without a pattern open raises with the zip's folders.
+formats: [jpeg]
+containers: [zip, http]
+params:
+  glob: {type: str, required: false, doc: "needed (not marked required so that the snippet's own error names the choices): fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'data/masks/*/*.jpg'; every match is one z plane, sorted by member name as `jpeg-zip-glob` sorts the pictures. Without it, or when nothing matches, the error lists the zip's folders that hold .jpg/.jpeg members, with how many and one name of each. Anchor it at the folder: a bare '*.jpg' also matches the pictures, and macOS sidecars such as '__MACOSX/masks/._a.jpg'"}
+  images: {type: str, required: false, doc: "the pattern of the pictures the masks were drawn on, in the same zip: the `glob` the raw array is bound with, e.g. 'data/images/*/*.jpg'. Open then checks, from the zip's directory and without reading a picture, that the masks and the pictures, each sorted by member name, are the same names plane by plane once each pattern's fixed start and end (the text before its first and after its last wildcard: 'data/masks/' and '.jpg') are taken off; a mask without a picture, a picture without a mask or another order raises, naming them. Without it nothing is checked and the planes pair by position only. Give it whenever the labels pair with a raw array read from the same zip"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-24416065-scratchseg-wound-healing-masks]
+supersedes: null
