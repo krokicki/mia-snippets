@@ -1,0 +1,12 @@
+name: geojson-polygons-zip-tiff-grid-krokicki-336
+spec_version: 1
+summary: GeoJSON FeatureCollections of Polygon / MultiPolygon features in image pixel coordinates (a QuPath export, one file per image), chosen by glob among the members of a zip (or an HTTP directory, or plain URLs), one file per z plane, filled onto the grid of the TIFF each file annotates. The TIFFs are named by `image`, a glob url of their own, so they may be members of another zip; a GeoJSON pairs with the image of its name less `suffix` (<roi>_nuclei.geojson with <roi>.tif or <roi>.tiff), and planes are in the images' order. Ids are each feature's 1-based number in its file (uint32), or with `classes` the 1-based position of properties.classification.name (uint8), a class a file lacks being fine and every file's classes checked at open. GeoJSON members are read from their zip by range, those lying together in one request.
+formats: [json, other]
+containers: [zip, http]
+params:
+  image: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error says what it takes): the url of the TIFF images the GeoJSON files annotate, written as a binding url, usually a glob and usually the raw's own url, e.g. 'https://host/images.zip::images/*.tif*'. It may name another zip than the GeoJSONs'. Only the first page header of a TIFF is used (height, width). A pattern that matches nothing raises with what the zip holds; reason required in binding"}
+  suffix: {type: str, required: false, doc: "what a GeoJSON's file name (without extension) carries after its image's: '_nuclei' pairs <name>_nuclei.geojson with <name>.tif. Absent: the two have one name. A GeoJSON that lacks the suffix or has no image raises at open with the files' names; reason required in binding"}
+  classes: {type: list, required: false, doc: "absent: instance ids, each feature filled with its 1-based number in its file (uint32; ids restart in every plane). Given: semantic ids (uint8), each feature filled with the 1-based position of its properties.classification.name in this list; null in the list stands for features without classification. A listed class that a file lacks is fine. Open reads every GeoJSON and raises when one holds a class that is not listed, naming all the classes of all the files with their feature and file counts: bind `classes: []` to get that list. 0 is background either way; reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [zenodo-15050523-puma-melanoma-he]
+supersedes: null
