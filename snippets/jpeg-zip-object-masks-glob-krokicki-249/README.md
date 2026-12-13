@@ -74,9 +74,10 @@ into one plane of instance ids. It is the label for a raw that `jpeg-zip-glob` r
   that the masks are as large as the images: the harness compares the label's shape with its raw's.
 - The pairing of masks and images is by name. Nothing checks that a mask shows an object of its image.
 - JPEG masks only; a PNG or TIFF mask raises and says what the file starts with
-  (`png-zip-canvas-instance-masks-krokicki-56` reads those, with the wildcard after the stem). A list of
-  patterns, the `threshold` param, a single image, nested zips and a server without Range were exercised on
-  synthetic data only, the list apart.
+  (`png-zip-canvas-instance-masks-krokicki-56` reads those, with the wildcard after the stem).
+- Exercised on synthetic zips only: the `threshold` param, a single image (`yx`), an image without masks, a
+  mask of another size, a file that is not a JPEG, a stored (uncompressed) zip. Not exercised at all: a nested
+  zip and a server without Range, whose code is `jpeg-zip-glob`'s.
 
 ## Example
 
@@ -105,6 +106,22 @@ What the zip holds, from its directory (all 54,275 names):
 - The members are in name order, so the masks of one image are spread over its split's whole mask folder
   (18 MiB for test, 122 MiB for train, 9 MiB for val): a first plane costs about one 1 MiB block for each of its
   masks, and the planes after it less and less.
+
+Read through the snippet from `zenodo.org`:
+
+- `harness smoke`: ok, raw `[1908, 3, 2464, 3280]`, label `[1908, 2464, 3280]`, 26.6 MB; its one warning is the
+  label's dtype, `uint16` ids where the record has the mask files' `uint8`.
+- Plane 18 (`dataset/test/img/img_038_id2.jpg`; 34 masks: 29 `m<i>_`, 2 `m<i>pn_ ` with the space, 3
+  `m<digits>n_`) is, pixel for pixel, a separate merge of the 34 files fetched one by one as zip members: ids
+  1 to 34, 13,047 labelled pixels, 96 of them under two masks and holding the smaller one's id. None of the 34
+  files decodes to a value between 32 and 223, so a threshold of 128 is far from both ends. Plane 0
+  (`img_038_id110`) has 34 ids of 137 to 885 pixels.
+- What reading the `n` and `pn` masks as worms rests on, in that one image: its 5 `n` and `pn` masks cover 156 to
+  390 pixels (the 29 plain ones 211 to 710) and lie on objects darker than their surroundings, as the plain ones
+  do (mean of the image under the mask 180 to 197, in a ring of 6 pixels around it 187 to 200; under the plain
+  masks 171 to 197). They are three-sample JPEGs with equal samples, where the plain masks are grey.
+- `harness crop --n 4`: 4 crops of plane 929 (a train image), three with masks; each mask outlines a worm of the
+  raw crop. One crop shows a worm-like object without a mask: not every such object of an image is annotated.
 
 The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the commit
 that adds it); a binding written by the worker names a commit that contains the snippet.
