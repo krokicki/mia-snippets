@@ -133,10 +133,14 @@ def _decode(data: bytes, url: str, sample: int | None, pixels: bool) -> tuple[tu
         # look for while opening (the IndexError this snippet was written for)
         with tifffile.TiffFile(BytesIO(data), is_lsm=False) as tif:
             page = tif.pages[0]
+            if page.dtype is None:
+                raise ValueError("no numpy dtype for its BitsPerSample and SampleFormat")
             axes, shape, dtype = page.axes, tuple(page.shape), np.dtype(page.dtype)
             in_series = sum(s.size for s in tif.series)
             if pixels:
                 a = np.asarray(page.asarray())
+    except MemoryError:                                         # the job's memory limit: reported as it is
+        raise
     except Exception as e:
         raise ValueError(f"{url}: tifffile could not read this file ({type(e).__name__}: {e}). "
                          f"It holds {what}") from e
