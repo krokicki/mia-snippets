@@ -1,0 +1,84 @@
+record: zenodo-8271253-hardwood-populus-stomata-yolo
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params: {resolution: 118, resolution_length_nm: 100000}
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params: {resolution: 239, resolution_length_nm: 100000}
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params: {resolution: 465, resolution_length_nm: 100000}
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params: {resolution: 476, resolution_length_nm: 100000}
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params: {resolution: 930, resolution_length_nm: 100000}
+labels:
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params:
+      resolution: 118
+      resolution_length_nm: 100000
+      boxes: semantic
+      classes: [whole_stomata, inner_guard_cell_walls]
+    pairs_with: 0
+    label_key: unknown-stomata-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params:
+      resolution: 239
+      resolution_length_nm: 100000
+      boxes: semantic
+      classes: [whole_stomata, inner_guard_cell_walls]
+    pairs_with: 1
+    label_key: unknown-stomata-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params:
+      resolution: 465
+      resolution_length_nm: 100000
+      boxes: semantic
+      classes: [whole_stomata, inner_guard_cell_walls]
+    pairs_with: 2
+    label_key: unknown-stomata-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params:
+      resolution: 476
+      resolution_length_nm: 100000
+      boxes: semantic
+      classes: [whole_stomata, inner_guard_cell_walls]
+    pairs_with: 3
+    label_key: unknown-stomata-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-yolo-zip-csv-resolution-krokicki-271
+    urls: ["https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.zip", "https://zenodo.org/records/8271253/files/Labeled%20Stomatal%20Images.csv"]
+    params:
+      resolution: 930
+      resolution_length_nm: 100000
+      boxes: semantic
+      classes: [whole_stomata, inner_guard_cell_walls]
+    pairs_with: 4
+    label_key: unknown-stomata-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-yolo-zip-csv-resolution-krokicki-271 for every array, instead of the draft's jpeg-zip-canvas-glob and jpeg-yolo-boxes-2: the images come in two sizes that interleave along the file names, and the draft put them on a 1536x2048 canvas, where three quarters of each 768x1024 plane (6,704 of the 10,715) is fill and no snippet painted YOLO tables. This snippet takes the issue's other way: it reads the deposit's CSV (Labeled Stomatal Images.csv, 618,010 bytes, starts with a UTF-8 BOM; columns FileName, Species, ScientificName, Magnification, Witdh, Heigth, Resolution) and binds the images of one Resolution value as one array, so nothing is padded"
+  - "five raws, one per Resolution value, not two per shape: the CSV has exactly five combinations of Magnification, Witdh, Heigth and Resolution, and the snippet's own error lists them when params.resolution is left out: 118 (805 images, 1024x768, 100x), 239 (2,572 images, 1024x768, 200x), 465 (3,327 images, 1024x768, 400x), 476 (3,168 images, 2048x1536, 200x), 930 (843 images, 2048x1536, 400x). That is 6,704 images of 1024x768 and 4,011 of 2048x1536, the record's counts, 10,715 in all (record n_items). Each value is one shape and one pixel size, which an array per shape would mix (118 to 465 within 1024x768)"
+  - "urls: the zip whole and the CSV, the same two for every array, not member globs: harness fetch takes every binding url, and the zip is one download in pieces where the globs would be 21,430 requests against a host that answered about 25 requests a minute here (the rest 429). Every member is deflated (zip directory: 10,715 .jpg and 10,715 .txt in 'Labeled Stomatal Images/', STMHD<N> 7,647 and STMPP<N> 3,068), so each plane is one member staged whole. The CSV's 10,715 FileName values are exactly the stems of the 10,715 .jpg and of the 10,715 .txt members, none repeated; the snippet raises on a row without both files"
+  - "z: plane k of an array is the k-th CSV row of its Resolution (the CSV is in file name order). STMHD0001 is plane 0 of raw 0 (Resolution 118) and STMHD4000 plane 268 of raw 4 (Resolution 930)"
+  - "RGB samples kept as c (record axes yxs, channels 3): raws are zcyx uint8. The 31 images read (the first of each array, STMHD0001 among them, STMHD4000 and 25 random planes, five per array) are all 3-component JPEGs of the size their CSV row gives, with R, G, B differing; an image of another size or kind raises at read. The other 10,684 JPEG headers were not read: at the host's request rate that is about seven hours"
+  - "resolution_length_nm 100000, so the voxel size is 100000 / Resolution nm on y and x (847.5, 418.4, 215.1, 210.1, 107.5 nm for 118, 239, 465, 476, 930). NEEDS A HUMAN DECISION: the CSV does not state the unit of Resolution; 'pixels per 0.1 mm' is the record's note (technical.notes: 'Resolution 118-930 pixels per 0.1 mm, so the pixel size varies per image'), whose source (the paper) could not be read from this job (nature.com and doi.org are refused by the proxy). What the files say for it: Resolution doubles with the magnification and with the image width (118, 239, 465 at 100x, 200x, 400x for 1024 px; 476, 930 at 200x, 400x for 2048 px), and with this unit the long side of the outer (class 0) boxes has a median of 22 to 25 um in four of the arrays and 44 um at 100x (352 tables sampled, 17,785 class 0 boxes), the size of hardwood stomata; per 1 mm or per 0.01 mm they would be ten times larger or smaller. The record's voxel_size_nm is null because no single value holds for the set; drop the param to bind without a voxel size"
+  - "boxes semantic, as in the draft: each box filled with its class id + 1 (1 or 2), 0 background, the smaller box on top where two overlap, so an inner box stays visible on the outer box that encloses it; the record's encoding is boxes-table, which has no kind"
+  - "classes [whole_stomata, inner_guard_cell_walls], id 0 first: NEEDS A HUMAN DECISION, this is the reverse of the record (id 0 inner_guard_cell_walls, id 1 whole_stomata) and of the draft. The zip has no classes file, and the names come from the Zenodo description, which gives no ids ('labeled as either inner guard cell walls or whole_stomata (stomatal aperture and guard cells)'). In the files class 0 is the outer box and class 1 the inner one: in 352 tables sampled (seeded random, 29,385 boxes: 17,785 of class 0, 11,600 of class 1) the centre of 11,571 of the 11,600 class 1 boxes lies in a larger class 0 box and no class 0 box lies in a class 1 box; the class 0 boxes are about twice as long (median long side 22 to 44 um against 12 to 24 um); and 44 tables hold class 0 only, none class 1 only. A whole stoma encloses its inner guard cell walls, not the reverse. The pixel values do not depend on the names: 1 is class id 0 and 2 is class id 1 either way"
+  - "boxes that reach past the image edge are cut to the image, with no overhang param: they are routine here, the boxes of stomata that the border cuts. Of the 29,385 boxes sampled, 1,588 (5.4 %, in most tables) reach past the edge by 1 px (861 boxes) up to 24 px (STMHD4014 box 20), a tail that a pixel limit set from a sample would not cover over the 10,715 tables; every box centre is inside its image and at most 18.5 % of a box's width or height is outside. STMHD0001.txt box 9 (1 0.863776 0.021312 0.024075 0.043048: x 872..897, y -1..33 on 1024x768) is painted in rows 0..32. A box with nothing inside the image, or without width or height, raises; none was found in the sample"
+  - "label grid: a label plane is painted on the width and height of its CSV row and reads only its .txt (STMHD0001.txt: 168 box rows), not the JPEG; the JPEG's size is checked against the same row when the raw reads it. Overlays of STMHD0001 (1024x768) and STMHD4000 (2048x1536) were looked at: the boxes lie on the stomata, an inner box within each outer one"
+  - "label_key unknown-stomata-semantic, as in the draft: annotations.source is mixed, so provenance unknown; class slug stomata and kind semantic are the draft's and stay open for a human, as the issue says. The key repeats for the five raws, one label array each"
+  - "not bound: nothing; the CSV's Species, ScientificName and Magnification columns have no place in a binding"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
