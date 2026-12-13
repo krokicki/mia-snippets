@@ -1,0 +1,27 @@
+record: empiar-10010-brome-mosaic-virus-particle-coordinates
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: c3eb275e1a216c292f717653b90fe54537b08f96
+raw:
+  - snippet: tiff-zip-member-box-i90
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10010/data/micrographs/non_gain_corrected/20130109_10497/FinalImage.tif"]
+    params: {}
+labels:
+  - snippet: eman-particle-box-tiff-grid-krokicki-342
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/10010/data/micrographs/non_gain_corrected/box_files/20130109_10497.box"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/10010/data/micrographs/non_gain_corrected/20130109_10497/FinalImage.tif"
+    params: {y_axis: up, mark: centre, radius: 12}
+    pairs_with: 0
+    label_key: unknown-virus_particle-points
+    segmentation_type: instance
+reasons:
+  - "raw (unchanged from the draft): FinalImage.tif of micrograph folder 20130109_10497, the record's sample, a plain-URL single-page uncompressed uint16 TIFF that tiff-zip-member-box-i90 reads without params as yx (4096, 3072), rows as stored. The file states no pixel size (its resolution tags are the 72 dpi print default), so voxel_size_nm is None for raw and label; the record gives 0.099 nm from the EMPIAR API"
+  - "label with eman-particle-box-tiff-grid-krokicki-342 instead of the draft's placeholder image-points-table: 20130109_10497.box is a plain EMAN particle box file, 73 headerless rows of four tab-separated whole numbers x y 420 420 (the corner and size of the box around each particle), which no catalog snippet read. Paired with the raw by the shared name: file stem = micrograph folder name (record)"
+  - "label urls: the .box, then the paired raw's url, of which the snippet reads only the first IFD for the grid: yx (4096, 3072), the raw's. All 73 boxes lie inside it (x 28..3069 of 3072, y 10..4060 of 4096), so clip is not set; they would not fit the 3072 x 4096 frames or .mrcs movies (the draft's reason)"
+  - "y_axis: up, the open question of the match report, decided on the pixels: the file's y counts rows from the last stored row of FinalImage.tif (row = 4095 - y), EMAN's bottom-left origin, and x is the column. The raw, binned 8x and z-scored, averaged around the 73 centres read with y up is a dark particle inside a bright fringe (mean -0.23 within 120 px, +0.22 at 120-220 px); read with y down it is flat (+0.07, +0.04), and so it is with x mirrored. A second micrograph, 20130110_10860 (75 particles), gives +0.01 / +0.36 up and +0.24 / +0.25 down. Circles drawn around the up centres on the binned micrograph sit on the dark discs of the virus particles; around the down centres they do not. The dark disc of the full-resolution average is within 3 px of the centre pixel, so the centre is x + 210, y + 210. Whether the row is 4095 - y or 4096 - y cannot be told from particles this wide"
+  - "mark: centre, not box: a row is a particle pick and the 420 px box is the picker's window, the same in all 35,142 rows of the dataset's 425 box files, around a particle about 250-280 px across (28 nm). The boxes of neighbours overlap for 72 of this file's 73 particles (the closest centres are 266 px apart), so filled boxes would be a plane cut up between neighbours, not one region per particle. The snippet reads mark: box all the same if a human wants the windows"
+  - "radius 12, not the default 0: with the default each particle is a single pixel of a 4096 x 3072 image, which the nearest-neighbour label pyramid drops at the first downsampling and which a 256-pixel preview barely shows (the choice mrc-unpadded-xy-points's binding made for EMPIAR-10017). A 12-pixel radius (a disc 25 pixels across, 2.5 nm at the record's 0.099 nm) stays visible to 8x. It is a centre marker, NOT the particle's outline. No two discs meet: the closest pair of centres in this file is 266 px apart (103 px over the whole dataset). A human should confirm the marker size, or radius 0 for bare points"
+  - "label_key unknown-virus_particle-points and segmentation_type instance, as in the draft: annotations.source unknown -> unknown; class virus_particle from the record (brome mosaic virus particle locations); the record's encoding is boxes-table, which the key rule does not have, and what is bound is each box's centre, so the kind is points. The binding schema has no points type; instance keeps what the label holds, a distinct id per particle (its 1-based row in the .box file, 1..73, restarting in every file)"
+  - "coverage: the file lists the particles that were boxed, not every particle in the micrograph (unboxed dark discs are visible between the boxed ones), so background 0 means 'no boxed particle centre here'. At full resolution a 256 x 256 crop is smaller than one particle and shows mostly shot noise; the particles are seen after binning"
+  - "one micrograph, the record's sample; the rest of the set binds the same way, one raw and one label entry per micrograph folder under non_gain_corrected/ with box_files/<folder name>.box and the same params (all 425 box files have this layout). Two of them, 20130110_10668 and 20130110_10860, hold boxes that reach 7 to 43 px past a 3072 x 4096 grid (5 boxes) and need clip: true; 20130113_11264.box has no micrograph folder"
+  - "the label dtype warning is expected: the record gives the box table's dtype as 'unknown'; the rasterised ids are uint16"

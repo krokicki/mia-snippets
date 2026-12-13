@@ -1,0 +1,13 @@
+name: eman-particle-box-tiff-grid-krokicki-342
+spec_version: 1
+summary: "The particles of one plain EMAN .box file (headerless text, one row `x y width height` per particle, tab or space separated: the corner and size of the box picked around it; no -1/-2 helix flags) as a yx uint16 label on the grid of the single-page TIFF micrograph they were boxed on: 0 background, the particle's 1-based number in the file at its box centre (one pixel, or a disc of `radius` pixels) or over its whole box. Two urls: the .box, then the micrograph, of which only the first page's header is read. `y_axis` says whether the file's y counts rows up from the last stored row or down from the first."
+formats: [csv, other]
+containers: [http, s3]
+params:
+  y_axis: {type: str, required: true, doc: "'up' or 'down': which way the file's y runs against the rows of the TIFF as stored (as tifffile and tiff-zip-member-box-i90 return them). 'down': row = y. 'up': row = ny - 1 - y, y counted from the last stored row, EMAN's bottom-left origin. x is the column either way. The file does not say; decide it by laying the box centres over the micrograph (particles under them one way, none the other). Reason required in binding"}
+  mark: {type: str, required: true, doc: "'centre' or 'box': what a particle marks. 'centre': the pixel holding its box centre (x + width/2, y + height/2), or with `radius` a disc around it. 'box': every pixel of its box, a pixel inside several boxes going to the particle whose centre is nearest. The box is the picker's window, not the particle's outline. Reason required in binding"}
+  radius: {type: int, required: false, doc: "mark: centre only; pixels, 0..2048, default 0: each particle marks its centre pixel only. N > 0: every pixel within N pixels of a centre pixel gets that particle's number, a pixel in reach of several going to the nearest centre (lowest number on a tie); discs are cut at the image edge. It is the size of a marker the binding chooses, not the particle's extent. Reason required in binding"}
+  clip: {type: bool, required: false, doc: "true keeps a box that reaches past the micrograph's edge, cut at the edge (a particle boxed at the border). Default false: such a box raises at open, the error listing them, because a box off the grid is the one sign of a wrong micrograph the reader can see. A box whose centre is off the micrograph raises either way. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [empiar-10010-brome-mosaic-virus-particle-coordinates]
+supersedes: null
