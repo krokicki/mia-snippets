@@ -1,0 +1,29 @@
+record: zenodo-5012116-axon-bouton-2plsm-traces
+record_commit: b9ec6af107f662cb2d305c94c08e2d2925bb2af8
+snippets_commit: 214d8d5166aba699d1acbc3a3eed123cbf54cfb8
+raw:
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/5012116/files/2PLSM_image_stack.tif
+    params: {}
+labels:
+  - snippet: swc-traces-tiff-stack-voxels-krokicki-402
+    urls:
+      - https://zenodo.org/records/5012116/files/2PLSM_image_stack.tif
+      - https://zenodo.org/records/5012116/files/Optimized_traces.zip::Axon1.swc
+      - https://zenodo.org/records/5012116/files/Optimized_traces.zip::Axon2.swc
+      - https://zenodo.org/records/5012116/files/Optimized_traces.zip::Axon3.swc
+      - https://zenodo.org/records/5012116/files/Optimized_traces.zip::Axon4.swc
+    params:
+      edges: true
+    pairs_with: 0
+    label_key: manual_gt-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. tiff-zip-member-krokicki-17 reads one multi-page grey TIFF at a plain URL, pages as z; the record says 312 pages of 1024x1024 uint16, axes zyx, and smoke gives zyx (312, 1024, 1024) uint16. tiff-series-glob failed on the same file with 'TiffFileError: corrupted tag list @2092998' (the match agent, twice)"
+  - "label with swc-traces-tiff-stack-voxels-krokicki-402 (the draft's swc-skeletons-tiff-grid-krokicki-101 wants an octree transform.txt, which the deposit does not have, and reads nodes as um): urls are the stack of raw 0, read for its grid only (the page directories: 312 pages of 1024 rows x 1024 columns), and the four SWC members of Optimized_traces.zip. A node goes to voxel floor(x), floor(y), floor(z), x the column, y the row, z the page; all 3,866 nodes lie inside the 1024x1024x312 grid (x 300.79 to 579.33, y 523.0 to 729.38, z 241.29 to 283.91)"
+  - "the unit and the convention are measured on this stack, which the record left open (alignment unknown; the TIFF and the SWC files fetched whole): the image (mean 20.7, 99th percentile 249) has mean 512 over the 1,319 marked voxels, against 412 to 462 one voxel aside on any axis, 261 to 346 two voxels aside, 19 / 33 / 24 with x / y / z mirrored and 18 with x and y swapped; read as um every node is outside the stack. Whole numbers are voxel corners, not centres: per file the image at floor(x) is 936 / 280 / 475 / 382 (Axon1..4), at the 1-based reading floor(x - 0.5) 894 / 243 / 475 / 335 and at floor(x + 0.5) 843 / 222 / 413 / 352, and with the image interpolated the centre of voxel 0 is at 0.56 in x, 0.53 in y and 0.65 in z (95% intervals 0.44-0.71, 0.45-0.61, 0.60-0.70, which hold neither 0 nor 1)"
+  - "SWC urls: Axon1.swc to Axon4.swc, every member of Optimized_traces.zip (the record's path_pattern Optimized_traces.zip/*.swc), written out so that the ids are plain: 1 = Axon1 ... 4 = Axon4, one id per traced axon segment. The lower id keeps a voxel two traces share (Axon1 crosses Axon2)"
+  - "edges true: the SWC states each node's parent, so a trace is drawn as a connected line. Nodes lie at most 0.25 voxel apart per axis, but two in a row often sit in voxels that touch only at an edge or corner: nodes alone mark 1,204 voxels in 31, 42, 20 and 26 face-connected pieces per trace, with the edges 1,319 voxels, each trace one piece (Axon2 two, cut where Axon1 crosses it)"
+  - "pairs_with 0, label_key manual_gt-neurite-instance, segmentation_type instance: unchanged from the draft (annotations.source manual -> manual_gt; axons -> neurite; one id per traced axon file -> instance). The label is one voxel wide: it says which voxels a traced axon passes through, not its width, and 0 means 'no traced axon here', not 'no axon' (the stack shows many more axons than the four traced). 43 of the 312 pages hold a mark (241 to 283)"
+  - "the label dtype warning is expected: the record gives the SWC's dtype as 'unknown'; the painted ids are uint16"
