@@ -113,5 +113,23 @@ What the files hold, read from all 400 of them: every document is a `FeatureColl
 Coordinates span 0..1024 in x and y, except one tissue outline (`metastasis_image_118`, feature 5) with five
 vertices at x = -1, which is cut at the edge. A file holds 168 to 1,118 nuclei, or 1 to 36 tissue features.
 
+Tested:
+
+- *Against a second rasteriser.* Every plane of both zips was read through the snippet from local copies (the
+  tissue classes and the nucleus instances with `image`, the ten nucleus classes with `shape`) and compared
+  with a separate implementation that counts, row by row, the edge crossings to the right of each pixel centre:
+  0 of 3 x 209,715,200 pixels differ. The tissue polygons leave 6,059 pixels of the 200 planes at 0; the nuclei
+  cover 22.5%, and one of the 95,311 nuclei has no pixel of its own.
+- *On Zenodo.* `harness smoke`: ok, raw `[200, 3, 1024, 1024]`, labels `[200, 1024, 1024]` twice, 8.2 MB fetched.
+  `harness crop --n 4`: 4 of 4 crops (planes 35 and 139, `metastasis_image_136` and `primary_image_040`), none
+  rejected for content or for lacking labels, 19.8 MB. `harness verify` found the PNGs, boxes and checksums in
+  order; its one complaint, `crop.json has no licence`, is about the record block the test was run with.
+- *Alignment.* In the four crops the mean raw value inside the painted nuclei is 0.43, 0.42, 0.68 and 0.66 of
+  the crop's mean (H&E nuclei are dark), and 0.93 to 1.04 of it with the label flipped in y, flipped in x or
+  transposed; shifted by 8 pixels it is already 0.64 to 0.84. The outlines of `harness preview` lie on the
+  nuclei. The two planes are far apart in the stack, so the pairing by name holds as well.
+- Zenodo answered many requests with 429 while this was tested (its limit counts every job behind one address);
+  the harness waits those out, and a smoke took two to five minutes for a few seconds of work.
+
 The example's `snippets_commit` is the commit before this snippet's own (a binding can't name the commit that
 adds it); a binding written by the worker names a commit that contains the snippet.
