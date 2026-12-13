@@ -1,0 +1,101 @@
+record: figshare-33205137-honey-pollen-acacia-sidr-trifolium
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: jpeg-yolo-boxes-rar5-krokicki-251
+  urls:
+  - https://ndownloader.figshare.com/files/67424328
+  params:
+    glob: train/images/*.jpg
+- snippet: jpeg-yolo-boxes-rar5-krokicki-251
+  urls:
+  - https://ndownloader.figshare.com/files/67424328
+  params:
+    glob: valid/images/*.jpg
+- snippet: jpeg-yolo-boxes-rar5-krokicki-251
+  urls:
+  - https://ndownloader.figshare.com/files/67424328
+  params:
+    glob: test/images/*.jpg
+labels:
+- snippet: jpeg-yolo-boxes-rar5-krokicki-251
+  urls:
+  - https://ndownloader.figshare.com/files/67424328
+  params:
+    glob: train/images/*.jpg
+    tables: train/labels/*.txt
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-pollen-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-rar5-krokicki-251
+  urls:
+  - https://ndownloader.figshare.com/files/67424328
+  params:
+    glob: valid/images/*.jpg
+    tables: valid/labels/*.txt
+    boxes: instance
+  pairs_with: 1
+  label_key: manual_gt-pollen-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-rar5-krokicki-251
+  urls:
+  - https://ndownloader.figshare.com/files/67424328
+  params:
+    glob: test/images/*.jpg
+    tables: test/labels/*.txt
+    boxes: instance
+  pairs_with: 2
+  label_key: manual_gt-pollen-instance
+  segmentation_type: instance
+reasons:
+- >-
+  jpeg-yolo-boxes-rar5-krokicki-251 for the raw and the labels, instead of the draft's two snippets: the record's
+  download_url is a RAR 5 archive (first bytes 526172211a070100, 53,849,572 bytes as in the record's layout) of
+  JPEGs and YOLO tables. jpeg-rar5-csv-box-rows-krokicki-213 reads its JPEGs but wants CSV tables with a header,
+  and tiff-yolo-boxes-rar5-krokicki-149 reads YOLO tables but only on TIFF images and only with class names.
+  This snippet reads both kinds of member, so a label and its raw are listed, ordered and sized by the same code.
+  485 JPEGs and 789 tables are packed with RAR's method 3, the rest stored, none solid; while testing, all 1,622
+  members were unpacked and passed the CRC32 of their headers
+- >-
+  url: the archive's plain url (the record's download_url), without ::<glob>, which is a zip member address the
+  harness would expand through a zip directory; the members are chosen by params instead
+- >-
+  raw, glob <split>/images/*.jpg (the draft's globs, the record's path_pattern per split): confirmed by listing
+  the archive, which holds exactly train/images (652), valid/images (105), test/images (54) and a labels folder
+  beside each with as many .txt. One array per split folder, as in the draft, so that each label array pairs
+  with the images of its own folder; one z plane per image in member name order, zcyx (n, 3, 640, 640) uint8 with
+  R, G, B as c (record channels 3), a stack of independent 2D microscope fields, not a volume (record
+  dimensionality 2D). All 811 JPEGs were decoded while testing and every one is 640 x 640 x 3 (record shape
+  [640, 640, 3]), baseline, without EXIF
+- >-
+  labels, tables <split>/labels/*.txt with the glob of the raw each pairs with: a table belongs to the image with
+  its stem, the file name without its last extension only (IMG_0502_jpg.rf.29433aac5997d4627d591b9623a3ab94), and
+  plane k of a label is the table of plane k of its raw (record alignment_notes: <split>/labels/<stem>.txt pairs
+  with <split>/images/<stem>.jpg). The snippet raises unless tables and images pair one to one by stem; all 811
+  do. The rows are 'class_id x_center y_center width height' as fractions of the 640 x 640 image, read from all
+  811 tables: 14,046 rows, every one of five fields, no polygon row, no box past an image edge. Drawn on the
+  images, the boxes frame the pollen grains in focus, which settles the centre convention
+- >-
+  boxes: instance, each box one pollen grain, filled with its 1-based number among its table's rows (ids restart
+  in every plane, at most 39); where boxes overlap the smaller one is on top. No classes: the archive holds no
+  data.yaml or other class-name file, and the tables use six class ids (0: 5 rows, 1: 11, 2: 1, 3: 13,605, 4: 418,
+  5: 6) while the record names three floral sources, so the ids cannot be named and a semantic label is not bound;
+  instance needs no names
+- >-
+  empty tables: 14 tables have no row (9 train, 3 valid, 2 test: the copies of the source photos IMG_0542,
+  IMG_1486, IMG_1487 and IMG_1488) and read as all-background planes. Those images do show pollen grains, of a
+  larger kind than the grains boxed elsewhere, so the photos were left unannotated rather than found empty. They
+  stay in the arrays because a label must have the planes of its raw; a crop without a label pixel is rejected by
+  the crop job, so nothing is cropped from them. Elsewhere blurred grains out of focus are mostly not boxed
+  either: the labels are detections of the grains in focus, not every grain in the field
+- >-
+  label_key manual_gt-pollen-instance, from the draft: annotations.source manual -> manual_gt; class pollen from
+  the record description ('annotated for pollen localization'); one id per box -> instance. These are filled
+  detection boxes, not grain outlines
+- >-
+  voxel size: none; the snippet reports None, the record's voxel_size_nm is null and its notes say no pixel size
+  was found
+- >-
+  not bound: the three loose sample images of the figshare record (IMG_0502_jpg.rf.{5dfee21f,3e1a9033,4a770e4a}.jpg)
+  are copies of archive members and come without tables
