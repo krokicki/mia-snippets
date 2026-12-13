@@ -1,0 +1,10 @@
+name: ndjson-instance-points-mrc-volume-krokicki-240
+spec_version: 1
+summary: "A label only. The points of one CryoET Data Portal instance-points file (*_instancesegmentation.ndjson: one JSON object per line, {\"type\": \"instancePoint\", \"location\": {x, y, z}, \"instance_id\": n}, in voxels of a tomogram) marked on the grid of that tomogram's MRC volume, as a zyx instance label (uint16) of the tomogram's shape: 0 background and instance_id + 1 at each point's voxel (plane = floor(location.z), row = floor(location.y) from the first stored MRC row, column = floor(location.x)), or in a ball of `radius` voxels around it. The file's ids count from 0, which is the label's background, hence the + 1; lines that share an instance_id hold one value. Two urls, the points file and the MRC tomogram, in either order; of the MRC only the 1024-byte header is read (grid and voxel size). orientedPoint and point files are refused (ndjson-points-mrc-volume-krokicki-35 reads those)."
+formats: [json, mrc]
+containers: [http, s3]
+params:
+  radius: {type: int, required: false, doc: "voxels, 0 to 512; default 0: a point marks exactly its voxel. With radius r every voxel within r voxels of a point's voxel is marked too (a ball 2r + 1 voxels across, cut at the volume's faces), a voxel in reach of several points taking the nearest (the lower instance_id of two equally near). The file states a position and an instance but no size, so a ball is the binding's choice of mark, not the extent of what was annotated; in voxels, so it is round only where the voxels are cubic. Reason required in binding"}
+requires: [numpy]
+tested_on: [czcdp-10330-synaptosome-vesicle-synapsenet-cryoet]
+supersedes: null
