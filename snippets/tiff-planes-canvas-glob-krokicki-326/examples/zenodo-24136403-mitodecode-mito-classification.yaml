@@ -1,0 +1,212 @@
+record: zenodo-24136403-mitodecode-mito-classification
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Cold/RT/RT_1hour/*.tif
+  params:
+    canvas: &id001
+    - 512
+    - 512
+    count: 22
+    pair:
+    - /RT_1hour/
+    - /RT_1hour_mask_1/
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Cold/RT/RT_1hour_2/*.tif
+  params:
+    canvas: &id002
+    - 512
+    - 512
+    count: 20
+    pair:
+    - /RT_1hour_2/
+    - /RT_1hour_mask_2/
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Control/Control_ML_individual cell/*.tif
+  params:
+    canvas: &id003
+    - 1500
+    - 1095
+    count: 107
+    stack: c
+    pair:
+    - /Control_ML_individual cell/
+    - /Control_ML_individual cell_mask_all/
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/FCCP/5uM/ML_individual cell/*.tif
+  params:
+    canvas: &id004
+    - 1731
+    - 1908
+    count: 104
+    stack: c
+    pair:
+    - /ML_individual cell/
+    - /ML_individual cell_masks/
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Heat/38/38_1h_Indiv/*.tif
+  params:
+    canvas: &id005
+    - 910
+    - 945
+    count: 61
+    pair:
+    - /38_1h_Indiv/
+    - /38_1h_Indiv_masks/
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/H2O2/100_Indiv/*.tif
+  params:
+    canvas:
+    - 955
+    - 915
+    count: 121
+    samples: grey
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Heat/42/42_1h_Indiv/*.tif
+  params:
+    canvas:
+    - 1137
+    - 1196
+    count: 193
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/Confocal.zip::Confocal/*.tif
+  params:
+    canvas:
+    - 601
+    - 601
+    count: 258
+    exclude:
+    - '*::Confocal/FCCP/repeat1/53.tif'
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/Confocal.zip::Confocal/FCCP/repeat1/53.tif
+  params:
+    canvas:
+    - 1000
+    - 1000
+    count: 1
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/SIM.zip::SIM/*.cxd-fairSIM.tif
+  params:
+    canvas:
+    - 1024
+    - 1024
+    count: 346
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/SHSY5Y.zip::SHSY5Y/*.tif
+  params:
+    canvas:
+    - 1004
+    - 1288
+    count: 2279
+    exclude:
+    - '*::SHSY5Y/plots/*'
+    - '*::SHSY5Y/Control/treated_*'
+    - '*::SHSY5Y/NAC/H2O2_only/*'
+labels:
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Cold/RT/RT_1hour_mask_1/*.tif
+  params:
+    canvas: *id001
+    count: 22
+    pair:
+    - /RT_1hour_mask_1/
+    - /RT_1hour/
+  pairs_with: 0
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Cold/RT/RT_1hour_mask_2/*.tif
+  params:
+    canvas: *id002
+    count: 20
+    pair:
+    - /RT_1hour_mask_2/
+    - /RT_1hour_2/
+  pairs_with: 1
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Control/Control_ML_individual cell_mask_all/*.tif
+  params:
+    canvas: *id003
+    count: 107
+    pair:
+    - /Control_ML_individual cell_mask_all/
+    - /Control_ML_individual cell/
+  pairs_with: 2
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/FCCP/5uM/ML_individual cell_masks/*.tif
+  params:
+    canvas: *id004
+    count: 104
+    pair:
+    - /ML_individual cell_masks/
+    - /ML_individual cell/
+  pairs_with: 3
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Heat/38/38_1h_Indiv_masks/*.tif
+  params:
+    canvas: *id005
+    count: 61
+    pair:
+    - /38_1h_Indiv_masks/
+    - /38_1h_Indiv/
+  pairs_with: 4
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+reasons:
+- 'Every array is read by tiff-planes-canvas-glob-krokicki-326: the files of a folder differ in height and width
+  (also in Confocal.zip and SIM.zip, which the record gives one shape), so each file is one z plane on a canvas,
+  and the files of several planes (ImageJ stacks of 2, planar RGB of 3 samples) have them along c.'
+- 'canvas: for each array the largest height and the largest width among its files, from the TIFF header of every
+  file (ImageWidth and ImageLength of all 942 COS7, 2473 SHSY5Y and 259 Confocal crops; of SIM, the two files whose
+  length is not that of a 1024x1024 float32 page, 633x621 and 709x697, the other 344 being 4194577 to 4194741 bytes
+  long). A label takes its raw''s canvas.'
+- 'pair and count (COS7 raws 0-4 and their labels): the record says a mask has its image''s file name in the sibling
+  *_mask* folder; the zip''s listing holds the same names on both sides (22, 20, 107, 104, 61), and every mask has
+  its image''s height and width. pair keeps the listings in step and count pins them. The other counts (121, 193,
+  258, 1, 346, 2279) pin the listing alone.'
+- 'stack: c (raws 2 and 3, COS7 Control and FCCP 5uM): the files are ImageJ stacks of 2 pages. 196 of them call
+  the pages slices (tifffile axes ZYX) and 15 of the Control files call them channels=2; the two pages have different
+  intensity ranges (e.g. 546-14622 and 205-2168 in Control/treated_30_4.tif), and each file has one 2-D mask. They
+  are read as 2 channels, which is the shape the mask pairs with. Whether they are two stains or two depths is not
+  documented.'
+- 'samples: grey (raw 5, COS7 H2O2/100_Indiv): the 121 files are planar RGB whose 3 samples are identical copies
+  (all 121 compared), so one plane is returned. The 3 samples of the Heat/38, Heat/42 and SHSY5Y files differ and
+  stay 3 channels; what they show is not documented.'
+- 'exclude on raw 7 with raw 8: Confocal/FCCP/repeat1/53.tif is 1000x1000 and the other 258 Confocal files are at
+  most 601x601, so it is its own array and does not turn every other plane into fill. SIM.zip holds a copy of Confocal/
+  that the glob SIM/*.cxd-fairSIM.tif leaves out, with the raw .cxd frames.'
+- 'exclude on raw 10 (SHSY5Y): plots/ holds 14 figures (RGB, LZW), not data; the 112 files of Control/ beside Control/Indiv2/
+  and the 94 of NAC/H2O2_only/ are left out because 111 and 94 of them are the same files (name, length and deflated
+  length) as Control/Indiv2/ and H2O2_concentration/500uM/, which are bound. One Control/ file without a twin is
+  left out with them. 2279 of 2499 remain; 2252 of them fit 768x768 and the canvas [1004, 1288] is set by the largest.'
+- 'label_key unknown-mitochondria-instance, segmentation_type instance: as in the draft. The record''s labels_stains
+  is mitochondria and its masks are instance ids (uint16, 73 to 890 ids in the masks looked at); who or what drew
+  them is not documented (annotations source unknown). The masks exist for Cold/RT, Control, FCCP 5uM and Heat 38
+  only.'
+- 'voxel size: none is reported. The headers disagree: 107.5 nm in Cold/RT, 119.4 nm in a Control image and 65 nm
+  in its mask, 65 nm or none in FCCP 5uM, none in the tifffile-written crops, 100 nm in most of Confocal, 53.75 nm in SIM.'
+- 'The image-level class lists (*.txt, path and class index) are not bound: they are not pixel labels and the record
+  gives no index-to-condition table.'
