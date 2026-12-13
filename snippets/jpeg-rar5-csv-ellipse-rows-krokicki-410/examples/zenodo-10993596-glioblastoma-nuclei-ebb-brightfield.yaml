@@ -1,0 +1,62 @@
+record: zenodo-10993596-glioblastoma-nuclei-ebb-brightfield
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 631dc6c2f9d41d2d7689b5ccc0ac54fbbc068a12
+raw:
+- snippet: jpeg-rar5-csv-ellipse-rows-krokicki-410
+  urls:
+  - https://zenodo.org/records/10993596/files/cell_nuclei_ebb_dataset.rar
+  params:
+    glob: cell_nuclei_ebb_dataset/imgs/*.jpg
+labels:
+- snippet: jpeg-rar5-csv-ellipse-rows-krokicki-410
+  urls:
+  - https://zenodo.org/records/10993596/files/cell_nuclei_ebb_dataset.rar
+  params:
+    glob: cell_nuclei_ebb_dataset/imgs/*.jpg
+    tables: cell_nuclei_ebb_dataset/annotations.csv
+    ellipses: instance
+  pairs_with: 0
+  label_key: auto_pred-nucleus-instance
+  segmentation_type: instance
+reasons:
+- >-
+  jpeg-rar5-csv-ellipse-rows-krokicki-410 for the raw and the label, instead of the draft's
+  jpeg-rar5-csv-box-rows-krokicki-213: that snippet reads the images but refuses annotations.csv, whose header
+  is img_file_name,detection_threshold,cx,cy,width,height,angle,class (a centre, two axes and an angle per
+  row), not its Class,x,y,w,h,file,resolution_x,resolution_y. This snippet reads the same RAR 5 archive the
+  same way (17,459 members listed from the quick open record; 1,420 stored and 16,039 method 3, none solid)
+  and paints the rows as rotated ellipses
+- >-
+  url: the record's download_url, plain; the members are chosen by params (<url>::<member> is a zip address)
+- >-
+  glob cell_nuclei_ebb_dataset/imgs/*.jpg (the draft's, the record's raw path_pattern): the snippet's listing
+  names 'cell_nuclei_ebb_dataset/*.csv' (4 files) and 'cell_nuclei_ebb_dataset/imgs/*.jpg' (17455 files);
+  17,455 is the record's n_items. Grey JPEGs, one per z plane in member name order, zyx (17455, 1040, 1408)
+  uint8 as in the record; a stack of independent 2D fields, not a volume (record dimensionality 2D)
+- >-
+  tables cell_nuclei_ebb_dataset/annotations.csv on the label: the record's label path_pattern, 387,245 rows
+  (the record's count), one per nucleus. The label takes the raw's glob, which makes plane k of the label the
+  ellipses of plane k of the raw. A row's image is the JPEG whose file name without .jpg is its img_file_name:
+  every row names one of the 17,455 images and every image has rows (1 to 735), so no plane is without
+  annotation. The other three CSVs (dataset_description.csv, dataset_splits.csv, lines_and_treatment_info.csv)
+  are metadata and are not bound
+- >-
+  geometry, fixed by the snippet and settled while it was written (its README, 'How the convention was
+  settled'): cx, cy the centre, width and height full axis lengths, angle the direction of the width axis in
+  degrees from x towards y (clockwise as shown; OpenCV fitEllipse, width <= height and 0 <= angle <= 180 in
+  every row), the ellipse filled. On the labels: this reading has the least overlap between nuclei (0.42% of
+  the covered area on the 150 densest images, 0.75 to 1.09% for the three other readings, 12.6% for half
+  axes). On the pixels: the long axes of 515 elongated nuclei on 44 images lie a median 12.7 degrees from the
+  direction of the cell texture around them (29 to 77 degrees for the other readings)
+- >-
+  ellipses instance: each row's ellipse is filled with its 1-based number among its image's rows in table
+  order (ids restart in every plane; at most 735, uint16). Where two overlap the smaller is on top; every row
+  keeps at least one pixel. Not semantic: the class column (LowDamage 322,761 rows, HighDamage 64,484) is not
+  described in the record, so no label is made of it; detection_threshold is 1.0 in every row and is not used
+- >-
+  label_key auto_pred-nucleus-instance, from the draft: annotations.source automatic -> auto_pred (the record:
+  nuclei found by a tool on a fluorescence channel that is not published); the rows are nuclei -> nucleus; one
+  filled ellipse per row with its own number -> instance. The shapes are fitted ellipses, not outlines
+- >-
+  voxel size: none (record voxel_size_nm null, the snippet reports None; the record text gives a 20x objective
+  and no pixel size)
