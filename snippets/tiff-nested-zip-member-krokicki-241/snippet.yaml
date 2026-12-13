@@ -1,0 +1,11 @@
+name: tiff-nested-zip-member-krokicki-241
+spec_version: 1
+summary: One TIFF stack (multi-page or single page; plain, ImageJ or OME) that is a member of a zip which is itself a member of another zip - the url is `<outer zip url>::<inner zip member>` (names with spaces as they are) and `member` names the TIFF in the inner zip. A plain multi-page TIFF's pages are z (zyx); the file's dtype is kept, signed integers included (int32 instance ids, uint32 class ids, uint16 intensities), and deflate-compressed pages are decoded. A deflated inner zip is staged whole with io.fetch; the TIFF, usually deflated in it too, is read in place through inflater states kept every few MiB, so a page costs its own bytes and the inflated file is never held in memory. Without `member`, or with one the zip does not hold, the error lists the inner zip's TIFF files with their sizes.
+formats: [tiff, ome-tiff]
+containers: [zip, http]
+params:
+  member: {type: str, required: false, doc: "needed (not marked required so that the snippet's own error can list the zip's members when it is missing): the full name of the TIFF in the zip the url names, e.g. 'Perinatal/P3-DDX4.tif'. A name the zip does not hold fails at open with the zip's TIFF files and their sizes"}
+  axes: {type: str, required: false, doc: "override when the TIFF's own axes are wrong: one czyx letter per axis of tifffile's series[0] after its size-1 axes (other than y/x) are dropped. Without it a plain multi-page TIFF (tifffile IYX) is zyx; `cyx` when its pages are channels. A wrong number of letters fails at open with the file's axes and shape; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-11521239-oocount-mouse-ovary-oocytes-3d]
+supersedes: null

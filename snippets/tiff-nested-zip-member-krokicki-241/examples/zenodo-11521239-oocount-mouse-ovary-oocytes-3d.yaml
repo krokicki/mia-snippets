@@ -1,0 +1,37 @@
+record: zenodo-11521239-oocount-mouse-ovary-oocytes-3d
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: the perinatal (P3) ovary, DDX4 channel, zyx [278, 819, 819] uint16
+  - snippet: tiff-nested-zip-member-krokicki-241
+    urls: ["https://zenodo.org/api/records/11521239/files/Example_Data_.zip/content::Example Data /Perinatal.zip"]
+    params: {member: "Perinatal/P3-DDX4.tif"}
+  # raw 1: the adult ovary, DDX4 channel, zyx [302, 1921, 1921] uint16
+  - snippet: tiff-nested-zip-member-krokicki-241
+    urls: ["https://zenodo.org/api/records/11521239/files/Example_Data_.zip/content::Example Data /Adult .zip"]
+    params: {member: "Adult /Adult-DDX4.tif"}
+labels:
+  - snippet: tiff-nested-zip-member-krokicki-241
+    urls: ["https://zenodo.org/api/records/11521239/files/Example_Data_.zip/content::Example Data /Perinatal.zip"]
+    params: {member: "Perinatal/P3-StardistOoCountLabels.tif"}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-nested-zip-member-krokicki-241
+    urls: ["https://zenodo.org/api/records/11521239/files/Example_Data_.zip/content::Example Data /Adult .zip"]
+    params: {member: "Adult /Adult-StarDistOoCount_LABELS-Corr.tif"}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-nested-zip-member-krokicki-241 instead of the draft's tiff-zip-member-krokicki-17: each TIFF is a deflated member of a zip (Perinatal.zip, 'Adult .zip') that is itself a deflated member of Example_Data_.zip, and the existing zip-member readers split the url at the first '::' only (smoke: KeyError no member 'Example Data /Perinatal.zip::Perinatal/P3-DDX4.tif'). This snippet stages the inner zip whole with io.fetch and reads the TIFF in place"
+  - "urls and member: the url is the inner zip, '<outer zip url>::<inner zip member>', and params.member the TIFF in it, not the draft's third '::' part: io.fetch and harness fetch take a url with one '::', so the inner zip is what a fetch job stages (482,175,209 B and 2,315,794,940 B inflated; 2,798,803,297 B fetched for both). The names are the zips' own, spaces included: 'Example Data /Perinatal.zip' with the folder 'Perinatal/', 'Example Data /Adult .zip' with the folder 'Adult /'"
+  - "raw 0 and its label are the draft's: the record's sample (Perinatal.zip) with the DDX4 stack as raw and the StarDist oocyte labels the record's alignment_notes pair with it; both zyx [278, 819, 819], raw uint16, label int32 with ids 0..4591"
+  - "raw 1 and its label are added to the draft, which left 'Adult .zip' out because its member names were not listed. The snippet's error lists them: 'Adult /Adult-DDX4.tif' (1,012,468,450 B), 'Adult /Adult-NR5A2.tif', 'Adult /Adult-StarDistOoCount_LABELS.tif', 'Adult /Adult-StarDistOoCount_LABELS-Corr.tif', 'Adult /Adult-APOCOoCount_Prediction.tif', 'Adult /Adult-APOCOoCount_Prediction-CORR.tif'. All six open as zyx [302, 1921, 1921] (raw uint16, StarDist int32, APOC uint32) and read equal to zipfile + tifffile on every plane"
+  - "Adult label: Adult-StarDistOoCount_LABELS-Corr.tif (ids 0..2129, 2,130 distinct values), the manually corrected version (record alignment_notes), not the uncorrected Adult-StarDistOoCount_LABELS.tif (ids 0..2065): one oocyte label per raw, and the corrected one is the better annotation"
+  - "label_key unknown-cell-instance, as the draft: annotations.source is 'mixed' -> unknown; the record's class is oocyte, a cell -> cell; encoding instance-ids -> instance (harness describe --binding: one 4-connected component for nearly every id on each measured plane)"
+  - "axes zyx and dtypes are the files' own, no axes param: tifffile 'shaped' stacks (description {\"shape\": [278, 819, 819]}, axes QYX), one page per z plane, as the record says (README: Z-stack images). int32 labels are returned as int32"
+  - "the NR5A2 stacks (Perinatal/P3-NR5A2.tif, 'Adult /Adult-NR5A2.tif') are left out, as in the draft: the second stain of the same volumes in files of their own, and the labels are oocytes, which DDX4 stains. They read with the same urls and those member names (checked, same shapes) if a person wants them as further raws"
+  - "the APOC arrays are left out, as in the draft: their class names per value are not documented (record: classes null; values 0..2 in P3, 0..4 in the adult files)"
+  - "voxel size: none from the files (no calibration, XResolution 1/1); the record gives it per subset from the README (adult 241x241x3000 nm, perinatal 603x603x996 nm)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
