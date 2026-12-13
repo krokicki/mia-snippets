@@ -1,0 +1,38 @@
+record: zenodo-5090111-zebrafish-embryo-phenotypes
+record_commit: f93035c30cceeada87ae8ce65a9fac28ce7c0f02
+snippets_commit: d52416a96aab4fa5d93bec4a59f95d673f592bdf
+raw:
+- snippet: image-tiles-glob-krokicki-344
+  urls:
+  - https://zenodo.org/records/5090111/files/JeanrayEtAl-Data-PlosOne.zip::JeanrayEtAl-Data-PlosOne/Learning Sets/*/*.tif
+  params: {}
+- snippet: image-tiles-glob-krokicki-344
+  urls:
+  - https://zenodo.org/records/5090111/files/JeanrayEtAl-Data-PlosOne.zip::JeanrayEtAl-Data-PlosOne/Test Sets/*/*.tif
+  params: {}
+- snippet: image-tiles-glob-krokicki-344
+  urls:
+  - https://zenodo.org/records/5090111/files/JeanrayEtAl-Data-PlosOne.zip::JeanrayEtAl-Data-PlosOne/Stressed Set-24 Images/*.tif
+  params: {}
+- snippet: image-tiles-glob-krokicki-344
+  urls:
+  - https://zenodo.org/records/5090111/files/JeanrayEtAl-Data-PlosOne.zip::JeanrayEtAl-Data-PlosOne/Validation Set/*.tif
+  params: {}
+labels: []
+reasons:
+- 'Snippet: image-tiles-glob-krokicki-344, because the zip mixes three kinds of one-page RGB TIFF in the same folders
+  (analySIS without and with an OlympusINI tag, and files saved again by ImageJ; 35, 5 and 5 of 45 files looked at,
+  all YXS 1932x2576x3 uint8 uncompressed). tifffile reads the kind with the INI tag as a series CYXS (3, 1932, 2576, 3)
+  though the file holds one page (measured on Learning Sets/Up_Curved_Fish/tv22-a.tif: 1 page, one 14,930,496 B strip),
+  and image-tiles-glob-krokicki-9 raises on it at read. This snippet reads that page.'
+- 'Four raw arrays, one per top-level folder of the zip: Learning Sets 928, Test Sets 512, Stressed Set-24 Images 24
+  and Validation Set 1191 files (the z extents smoke opened; 2,655 together, the record''s n_items). One file per z
+  plane, in name order: z counts separate 2D images, not depth.'
+- 'No params: c is the three RGB samples (record: axes yxs, 1932x2576x3 uint8, samples not identical), so no samples:
+  grey; every file looked at is uint8, so no dtype.'
+- 'The Validation Set glob relies on fnmatch ''*'' crossing ''/'': its files lie two folders deep (<treatment - date>/<dose>/).'
+- 'labels: [] because the deposit''s annotation is image-level classification only (phenotype = folder name); the zip
+  holds no mask or other pixel-level file.'
+- 'Voxel size: the arrays state none. The OlympusSIS tag of most files states 1677.57 nm per pixel (39 of 45 looked at),
+  the ImageJ files state nothing and one file states another size that its picture contradicts, so the snippet does not
+  report a size for the array (its README has the numbers).'
