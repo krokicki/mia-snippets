@@ -1,0 +1,12 @@
+name: jpeg-zip-masks-green-outlines-krokicki-233
+spec_version: 1
+summary: Labels held as JPEG members of a zip, chosen by glob, one member per z plane, as uint8 0/1 (zyx) - either a two-valued mask saved as a lossy JPEG, grey or with three equal samples, thresholded at 128 (`read mask`), or the thin green lines drawn on a copy of a colour picture, found by reading the overlay together with its picture from the same zip (`read outline`, the line pixels; `read region`, the lines and every pixel they close off). Raw pictures are read by jpeg-zip-glob with the matching glob.
+formats: [jpeg]
+containers: [zip, http]
+params:
+  read: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error names the choices): 'mask' for a two-valued mask JPEG (1 where the grey value is 128 or more), 'outline' for the green marks drawn on an overlay JPEG, 'region' for those marks and every pixel they close off (an outline drawn round an object, filled)"}
+  glob: {type: str, required: false, doc: "needed by every array: fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'IMGS/BW_*.jpg' or 'IMGS/[0-9][0-9]GT.jpg'; every match is one z plane. It picks the masks (sorted by name) or the overlays (in the order of their pictures' names), never the pictures. Without it, or when nothing matches, the error lists the zip's member names with each run of digits written <n>"}
+  suffix: {type: str, required: false, doc: "needed by read 'outline' and 'region', not allowed with 'mask': the text an overlay's member name has before its extension and its picture's lacks, e.g. 'GT' where 'IMGS/1GT.jpg' is drawn on 'IMGS/1.jpg'. An overlay without the suffix or without its picture in the zip raises, naming it"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-20149775-pap-smear-nuclei-segmentation]
+supersedes: null

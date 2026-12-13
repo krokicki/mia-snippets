@@ -1,0 +1,55 @@
+record: zenodo-20149775-pap-smear-nuclei-segmentation
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: the 7 full images, (7, 3, 1536, 2040)
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip/content"]
+    params: {glob: "IMGS/im00*.jpg"}
+  # raw 1-3: the 252 crops 1..252 by digit count, (9 | 90 | 153, 3, 256, 340)
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip/content"]
+    params: {glob: "IMGS/[0-9].jpg"}
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip/content"]
+    params: {glob: "IMGS/[0-9][0-9].jpg"}
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip/content"]
+    params: {glob: "IMGS/[0-9][0-9][0-9].jpg"}
+labels:
+  # the BW masks of the full images, thresholded
+  - snippet: jpeg-zip-masks-green-outlines-krokicki-233
+    urls: ["https://zenodo.org/api/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip/content"]
+    params: {read: mask, glob: "IMGS/BW_00*.jpg"}
+    pairs_with: 0
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+  # the green outlines of the GT overlays of the crops, filled
+  - snippet: jpeg-zip-masks-green-outlines-krokicki-233
+    urls: ["https://zenodo.org/api/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip/content"]
+    params: {read: region, glob: "IMGS/[0-9]GT.jpg", suffix: GT}
+    pairs_with: 1
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+  - snippet: jpeg-zip-masks-green-outlines-krokicki-233
+    urls: ["https://zenodo.org/api/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip/content"]
+    params: {read: region, glob: "IMGS/[0-9][0-9]GT.jpg", suffix: GT}
+    pairs_with: 2
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+  - snippet: jpeg-zip-masks-green-outlines-krokicki-233
+    urls: ["https://zenodo.org/api/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip/content"]
+    params: {read: region, glob: "IMGS/[0-9][0-9][0-9]GT.jpg", suffix: GT}
+    pairs_with: 3
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+reasons:
+  - "urls: download_url from record.yaml (data.download_url); the zip holds one folder IMGS/ with 1022 JPEGs (record technical.layout). Every array names the zip and picks its members by params.glob"
+  - "raw 0 (jpeg-zip-glob, glob IMGS/im00*.jpg): the 7 full 2040x1536 images im00122..im00128.jpg, (7, 3, 1536, 2040), as the match agent's draft; the z axis is a stack of independent images, not depth (record dimensionality 2D)"
+  - "raw 1-3 (jpeg-zip-glob): the 252 crops <n>.jpg as three arrays by digit count (9 + 90 + 153), as the draft: an fnmatch glob such as IMGS/*[0-9].jpg would also match im00122.jpg and BW_00122.jpg, and <n>GT/MS/R.jpg must stay out; (9 | 90 | 153, 3, 256, 340) matches the record's 256x340x3"
+  - "label 0 (read mask, glob IMGS/BW_00*.jpg, pairs with raw 0): BW_00122..00128.jpg pair with im00122..00128.jpg by the record's alignment_notes (same number, identical shape; both globs sort by that number). They are two-valued masks saved as lossy three-sample JPEGs (values 0-2 and 253-255, and a rim of 193-197 round the blobs of BW_00123), which jpeg-zip-glob returned unthresholded (5 to 10 ids per plane); read mask thresholds at 128 and harness describe --binding now finds one id on each of the five planes it measures, 0.3% to 3.4% nonzero, 6 to 157 components in the central 1024x1024"
+  - "labels 1-3 (read region, suffix GT, globs IMGS/[0-9]GT.jpg and so on, pair with raw 1-3): <n>GT.jpg is crop <n>.jpg with the ground truth drawn on it (record alignment_notes), so each overlay is read against the member without 'GT', and the planes come in the order of those pictures, which is the order of the raw array with the same digits. The marks were found to be closed one-pixel green ellipses round the nuclei, not filled regions (decoded all 252: 694 closed outlines, none with a gap, 106 crops without a mark). read region gives the outline and what it closes off, which is the nucleus the label_key names; read outline would label a ring round each nucleus"
+  - "label_key unknown-nucleus-semantic, segmentation_type binary, for all four labels (the draft's key): annotations.source is unknown in the record; class nucleus from the record title. For the GT ellipses the Zenodo description speaks of nuclei localization annotations and expert cytologist identification data. For the BW masks no document says what they mark; drawn on im00122 and im00123 their blobs lie on the dark nuclei. Both are one class with touching objects merged, so binary, not instance"
+  - "the same nuclei are bound twice, for a reviewer to decide: the crops are the 6 x 6 tiles of the full images encoded again (crop n = image 122 + (n-1) div 36, column ((n-1) mod 36) div 6, row (n-1) mod 6; mean difference 0.01 to 1.6 grey levels over all 252), so raw 1-3 show the pixels of raw 0. Both are kept because their labels differ: the BW blobs exist only for the full images and the GT ellipses only for the crops, and the two are different drawings (intersection over union 0.46 to 0.59 per image, a few nuclei in one and not the other)"
+  - "not bound: <n>MS.jpg (grey mean-shift segmentation results) and <n>R.jpg (the method's output drawn as white and red outlines) are results of the paper's method, not ground truth"
+  - "voxel size: the snippets report None (a JPEG carries no pixel size) and the record states none (10x magnification only)"
