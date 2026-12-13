@@ -1,0 +1,66 @@
+record: zenodo-6657260-aitslab-hoechst-nuclei
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: development, 10 images
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/records/6657260/files/development_nuclei.zip::development_nuclei/images/*.png"]
+    params: {}
+  # raw 1: test, 10 images
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/records/6657260/files/test_nuclei.zip::test_nuclei/images/*.png"]
+    params: {}
+  # raw 2: training, 30 images
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/records/6657260/files/training_nuclei.zip::training_nuclei/images/*.png"]
+    params: {}
+labels:
+  - snippet: png-zip-colour-instance-ids-krokicki-287
+    urls: ["https://zenodo.org/records/6657260/files/development_nuclei.zip::development_nuclei/annotations/*_objects.png"]
+    params: {same_colour: split}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: png-zip-colour-instance-ids-krokicki-287
+    urls: ["https://zenodo.org/records/6657260/files/test_nuclei.zip::test_nuclei/annotations/*_objects.png"]
+    params: {same_colour: split}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: png-zip-colour-instance-ids-krokicki-287
+    urls: ["https://zenodo.org/records/6657260/files/training_nuclei.zip::training_nuclei/annotations/*_objects.png"]
+    params: {same_colour: split}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+- 'raw (from the draft): the images are 8-bit grey 1104x1104 PNGs in images/ of each zip, beside the .C01 originals
+  that the glob *.png leaves out; png-zip-grey-glob-krokicki-92 reads them as zyx uint8, one file per plane, matching
+  the record''s yx 1104x1104 uint8. All 50 images were decoded while this snippet was written: every one is colour
+  type 0 (grey), 8 bit, 1104x1104.'
+- 'label snippet, instead of the draft''s placeholder jpeg-png-zip-rgb-glob (which returns the R, G, B samples as
+  zcyx): annotations/<stem>_objects.png are 8-bit RGB PNGs, 1104x1104, in which every object is filled with one flat
+  colour on black [0, 0, 0] (record encoding rgb-colors). The colours differ from file to file (some files use
+  steps of 64 or 32 per sample, others arbitrary colours), so no colour table can name them;
+  png-zip-colour-instance-ids-krokicki-287 reads each file as one zyx plane of uint16 instance ids made from that
+  file alone, 0 for black, ids unique within a plane. All 50 masks were read: 2113 objects, 18 to 84 a mask.'
+- 'same_colour split: in 5 of the 10 development masks a colour is used for more than one object (35 colours, 44
+  pairs of pieces of one colour; F11f10d0 1 colour, A08f09d0 7, K22f14d0 12, A01f04d0 7, I10f05d0 8). The pieces of
+  such a colour are whole nuclei or micronuclei at least 94 pixels apart (the nearest pair is two nuclei of 1521
+  and 1175 pixels in I10f05d0), so they are different objects that were given the same colour, not one object
+  drawn in parts, and each gets its own id. In the test and training masks every colour is one piece, so the param
+  changes nothing there; it is set on all three so that they are read by one rule.'
+- 'Three raw arrays, one per zip (development 10 planes, test 10, training 30), where the draft bound development
+  only: the three zips have the same layout (<split>_nuclei/images/*.png, <split>_nuclei/annotations/*_objects.png)
+  and every image and mask of all three was decoded.'
+- 'Pairing: the record''s alignment_notes say images/<name>.png pairs with annotations/<name>_objects.png on the same
+  grid. Both globs sort by name, and in each zip the mask names with _objects removed are the image names in the
+  same order (checked on all three listings), so plane k of a label is the mask of plane k of its raw. As a check
+  of the content, the mean image value under the labelled pixels is 5.7 to 18 times the mean elsewhere in each of
+  the 50 pairs.'
+- 'segmentation_type instance and label_key manual_gt-nucleus-instance (from the draft): annotations.source manual;
+  the objects are nuclei, nuclear fragments and micronuclei, each outlined by hand and filled with its own colour
+  (286 of the 2113 objects are under 100 pixels, the median nucleus about 1500); class nucleus, one id per object.'
+- 'The label dtype is uint16 where the record says uint8: the record describes the stored RGB samples (yxs, 3
+  samples of uint8), and the snippet returns ids, not samples, so smoke warns about the dtype. Touching nuclei have
+  different colours (62 pairs of objects share an edge) and so different ids.'

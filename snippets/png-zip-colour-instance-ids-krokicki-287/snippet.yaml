@@ -1,0 +1,10 @@
+name: png-zip-colour-instance-ids-krokicki-287
+spec_version: 1
+summary: Instance masks painted in colours - 8-bit RGB PNGs in which every object is filled with one flat colour on black, the colours chosen file by file (no colour table) - from zip members or an HTTP directory chosen by glob (or plain urls), one file per z plane as zyx uint16 instance ids. Black is 0; the pixels of one colour that touch by an edge or a corner are one piece, and ids run from 1 in reading order, unique within a plane only. A colour with several pieces in one file raises until `same_colour` says whether they are several objects (split) or one (merge). Every file must have the first file's height and width.
+formats: [png]
+containers: [zip, http]
+params:
+  same_colour: {type: str, required: false, doc: "'split' or 'merge': what a colour becomes that has several pieces in one file (a piece is the pixels of one colour that touch by an edge or a corner). 'split': every piece gets its own id, for masks whose painter had fewer colours than a picture has objects, so that a colour comes back for another object elsewhere. 'merge': the pieces of one colour get one id, for masks where one object is drawn in parts. Without it a file with such a colour raises at read, listing the colours, and the size and place of their pieces, to choose by; files where every colour is one piece read the same with or without it. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-6657260-aitslab-hoechst-nuclei]
+supersedes: null
