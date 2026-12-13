@@ -1,0 +1,100 @@
+record: zenodo-18135376-fast-actin-structures
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: b3b939e3f5664720b0ee91cecd5f6a7013bfd3f0
+raw:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/train_data/images/*.png
+  params: {}
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/test_data/images/*.png
+  params: {}
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/alternate_cells/3t3/images/*.png
+  params: {}
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/alternate_cells/llcpk1/images/*.png
+  params: {}
+labels:
+- snippet: png-zip-rgba-colour-class-ids-krokicki-424
+  urls:
+  - https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/train_data/ground_truth_masks/*.png
+  params:
+    colours:
+    - [255, 255, 255]   # id 0: background
+    - [0, 178, 79]      # id 1: actin and stress fibers
+    - [255, 84, 255]    # id 2: focal adhesions
+    - [255, 163, 0]     # id 3: lamellipodia and lamellar regions
+    - [48, 119, 178]    # id 4: filopodia
+  pairs_with: 0
+  label_key: unknown-actin_structure-semantic
+  segmentation_type: semantic
+- snippet: png-zip-rgba-colour-class-ids-krokicki-424
+  urls:
+  - https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/test_data/ground_truth_masks/*.png
+  params:
+    colours:
+    - [255, 255, 255]
+    - [0, 178, 79]
+    - [255, 84, 255]
+    - [255, 163, 0]
+    - [48, 119, 178]
+  pairs_with: 1
+  label_key: unknown-actin_structure-semantic
+  segmentation_type: semantic
+- snippet: png-zip-rgba-colour-class-ids-krokicki-424
+  urls:
+  - https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/alternate_cells/3t3/ground_truth_masks/*.png
+  params:
+    colours:
+    - [255, 255, 255]
+    - [0, 178, 79]
+    - [255, 84, 255]
+    - [255, 163, 0]
+    - [48, 119, 178]
+  pairs_with: 2
+  label_key: unknown-actin_structure-semantic
+  segmentation_type: semantic
+- snippet: png-zip-rgba-colour-class-ids-krokicki-424
+  urls:
+  - https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/alternate_cells/llcpk1/ground_truth_masks/*.png
+  params:
+    colours:
+    - [255, 255, 255]
+    - [0, 178, 79]
+    - [255, 84, 255]
+    - [255, 163, 0]
+    - [48, 119, 178]
+  pairs_with: 3
+  label_key: unknown-actin_structure-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw (from the draft): the 8-bit grey phalloidin PNGs the masks were drawn on (record technical.arrays[0], yx
+  1600x1600 uint8), one array per folder that has ground_truth_masks (train_data, test_data, alternate_cells/3t3,
+  alternate_cells/llcpk1), read by png-zip-grey-glob-krokicki-92 as zyx (267, 30, 30 and 30 planes, the record''s
+  counts). Checked for this binding: all 357 image members are 1600x1600 8-bit grey PNGs (colour type 0).'
+- 'the 4-channel ND2 files are not bound: the masks are paired with the PNGs (record alignment_notes), and the ND2
+  names carry a cell-line prefix the alternate_cells PNGs lack.'
+- 'lifeact_3t3 and every predicted_masks folder are left out: model predictions, not ground truth (record notes).'
+- 'labels on png-zip-rgba-colour-class-ids-krokicki-424 instead of the draft''s png-rgb-colour-class-ids: the masks
+  are 8-bit RGBA PNGs (colour type 6), which that snippet refuses. This one leaves out the alpha sample, which is
+  255 on every pixel of all 357 masks (it raises on a pixel that is not opaque), and gives each pixel the position
+  of its [r, g, b] in colours as a uint8 class id, zyx on the raw''s 1600x1600 grid.'
+- 'pairing: ground_truth_masks/<name>.png pairs with images/<name>.png in the same folder (record
+  alignment_notes). Checked on the zip''s listing: in each of the four folders the two sets of file names are
+  identical, so the two globs, both sorted by name, pair plane for plane.'
+- 'colours, ids from record technical.arrays[2].classes: 0 [255,255,255] background, 1 [0,178,79] actin and stress
+  fibers, 2 [255,84,255] focal adhesions, 3 [255,163,0] lamellipodia and lamellar regions, 4 [48,119,178]
+  filopodia. Measured on all 357 masks (913,920,000 pixels): these five colours and no other, so no blended class
+  borders; white 95.20%, green 2.96%, orange 1.47%, magenta 0.33%, blue 0.04%. All 357 hold the first four; 19 hold
+  no blue (13 of alternate_cells/llcpk1, 6 of train_data). The record''s sample test_data/.../
+  hela_data1_x60_4Channel016.png reads as 2,359,397 / 161,273 / 16,721 / 18,752 / 3,857 pixels of ids 0..4, the
+  record''s counts. Which colour is which class is the record''s reading of the figure legend''s colour names
+  (green/cyan, magenta, orange, blue), not a stated RGB table.'
+- 'white is id 0: it is the background (record classes) and 95% of the pixels, and the harness takes 0 as
+  unlabelled.'
+- 'label_key unknown-actin_structure-semantic (from the draft): annotations.source mixed -> unknown; the masks mark
+  four actin structures (record description) -> actin_structure; colour-coded class ids -> semantic.'
