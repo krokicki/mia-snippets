@@ -1,0 +1,43 @@
+record: figshare-30780305-metachrome-metaphase-chromosomes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d2d68d4a7caab8d7c84776e45c80fb45430823d2
+raw:
+  # raw 0: the 26 DAPI fluorescence images (1024x1024 uint16), as in the draft
+  - snippet: image-tiles-glob-krokicki-9
+    urls: ["https://ndownloader.figshare.com/files/60081611::training_fluo/image_[0-9][0-9].tif"]
+    params: {}
+  # raw 1: the 46 G-banded images that have a Cellpose _seg.npy, each in the centre of a 1020x1134 plane
+  - snippet: png-cellpose-seg-zip-canvas-krokicki-471
+    urls: ["https://ndownloader.figshare.com/files/60081614"]
+    params:
+      images: "traiining_GTG/*_inverted.png"
+      count: 46
+labels:
+  - snippet: image-tiles-glob-krokicki-9
+    urls: ["https://ndownloader.figshare.com/files/60081611::training_fluo/image_[0-9][0-9]_masks.tif"]
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-chromosome-instance
+    segmentation_type: instance
+  # label 1: the masks of the same 46 files' _seg.npy, on the same planes
+  - snippet: png-cellpose-seg-zip-canvas-krokicki-471
+    urls: ["https://ndownloader.figshare.com/files/60081614"]
+    params:
+      images: "traiining_GTG/*_inverted.png"
+      count: 46
+      masks: true
+    pairs_with: 1
+    label_key: manual_gt-chromosome-instance
+    segmentation_type: instance
+reasons:
+  - "raw 0 / label 0 (fluorescence set) are the draft's, unchanged: image-tiles-glob-krokicki-9 over training_fluo/image_[0-9][0-9].tif (the record's path_pattern for the 26 DAPI images, 1024x1024 uint16; it leaves out the _masks/_flows files and the __MACOSX/._* resource forks) and over image_[0-9][0-9]_masks.tif (record: instance-ids, one ID per chromosome, same grid; the files sort by the same number, so planes pair). image_*_flows.tif (role other, Cellpose flows) are not bound."
+  - "raw 1 / label 1 (G-banding set): png-cellpose-seg-zip-canvas-krokicki-471 instead of the draft's one-file probe with image-npy-zip-member and npy-planes-zip-glob-krokicki-179. A Cellpose _seg.npy is a .npy object array holding a pickled dict, which both refuse (an object array would need pickle). This snippet walks the pickle opcodes without unpickling, reads the 2-D array under the key masks, and binds the whole set: one url (the zip) and one pattern for the images, the _seg.npy of each found by its name."
+  - "urls name the zip, not members: the snippet reads members through the zip's directory by range, and stops inflating a _seg.npy at the end of its masks (the flows after them are most of each file). The pattern of the images is params.images."
+  - "images 'traiining_GTG/*_inverted.png' is the record's path_pattern for the G-banded images (the folder's name is spelt that way in the zip); the same value in raw 1 and label 1, so their planes are the same files in the same order."
+  - "count 46: the pattern chooses 47 PNGs and 46 of them have a _seg.npy; traiining_GTG/104343_inverted.png has none (zip listing; the record counts 47 images and 46 _seg.npy) and is left out of both arrays, being an image without annotation and not an image without chromosomes. count makes open fail if the zip ever holds another number of pairs."
+  - "no canvas param: the planes are 1020x1134, the largest height (104293_inverted.png, 1020x943) and the largest width (103082_inverted.png, 759x1134) among the 46 images, which the snippet works out from the PNG headers, the same for raw and label. The images are 548 to 1020 pixels high and 551 to 1134 wide (record: shape_varies true, 709x644 for the sample 103071), each unchanged in the centre of its plane with 0 around it; 0 continues the images' dark background (inverted brightfield, border medians 0 to 21 in the six looked at) and is background in the labels."
+  - "masks true on label 1: the array is each file's masks, uint16 instance ids on the image's own grid. Every one of the 46 files holds masks of exactly its PNG's height and width, with ids 1 to n without gaps (n = 43 to 49 chromosomes per spread, 2120 in all), and the mean image value inside the masks is above that outside in all 46 (75 to 158 against 1 to 73). This settles what the record left open (encoding unknown, alignment unknown, the files never opened)."
+  - "label_key manual_gt-chromosome-instance and segmentation_type instance on label 1, as on label 0 (from the draft): annotations.source manual, class chromosome from the record's title; the encoding is instance ids by the files themselves (one id per chromosome, see above), which the draft could not yet confirm."
+  - "smoke warns of nothing: the record gives the G-banding raw as yx 709x644 uint8 with shape_varies true and its label with shape and dtype unknown; the arrays are zyx (46, 1020, 1134), uint8 and uint16."
+  - "Voxel size: none from the files (the PNGs carry no calibration and a _seg.npy states none; its diameter is None in all 46); the record's is null too."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."
