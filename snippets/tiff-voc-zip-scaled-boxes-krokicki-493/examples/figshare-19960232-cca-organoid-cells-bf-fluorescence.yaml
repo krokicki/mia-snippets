@@ -1,0 +1,61 @@
+record: figshare-19960232-cca-organoid-cells-bf-fluorescence
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: fbb06400ebc8075f71f85f6db3f15e625804045f
+raw:
+  - snippet: tiff-voc-zip-scaled-boxes-krokicki-493
+    urls: ["https://ndownloader.figshare.com/files/38630201::CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"]
+    params: {annotations: "CTC_CCA_dataset/Annotations/trainval/*.xml"}
+  - snippet: tiff-voc-zip-scaled-boxes-krokicki-493
+    urls: ["https://ndownloader.figshare.com/files/38630201::CTC_CCA_dataset/raw_images_for_model/fluorescence/*.tiff"]
+    params: {annotations: "CTC_CCA_dataset/Annotations/trainval/*.xml"}
+  - snippet: tiff-voc-zip-scaled-boxes-krokicki-493
+    urls: ["https://ndownloader.figshare.com/files/38630201::CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"]
+    params: {annotations: "CTC_CCA_dataset/Annotations/test/Unioned/*.xml"}
+  - snippet: tiff-voc-zip-scaled-boxes-krokicki-493
+    urls: ["https://ndownloader.figshare.com/files/38630201::CTC_CCA_dataset/raw_images_for_model/fluorescence/*.tiff"]
+    params: {annotations: "CTC_CCA_dataset/Annotations/test/Unioned/*.xml"}
+labels:
+  - snippet: tiff-voc-zip-scaled-boxes-krokicki-493
+    urls: ["https://ndownloader.figshare.com/files/38630201::CTC_CCA_dataset/Annotations/trainval/*.xml"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"
+      boxes: instance
+      classes: [R, G, U]
+      scale_by: height
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-voc-zip-scaled-boxes-krokicki-493
+    urls: ["https://ndownloader.figshare.com/files/38630201::CTC_CCA_dataset/Annotations/trainval/*.xml"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"
+      boxes: semantic
+      classes: [R, G, U]
+      scale_by: height
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-voc-zip-scaled-boxes-krokicki-493
+    urls: ["https://ndownloader.figshare.com/files/38630201::CTC_CCA_dataset/Annotations/test/Unioned/*.xml"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"
+      boxes: instance
+      classes: [R]
+    pairs_with: 2
+    label_key: unknown-tumor-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-voc-zip-scaled-boxes-krokicki-493 instead of the draft's tiff-jpeg-voc-zip-glob: that one paints boxes on the XML's <size> (540 high for a 1080x1080 TIFF), raises on a box that reaches past it (r06c04f01p01.xml, x 522..543) and cannot leave out the 120 images that have no trainval XML; jpeg-voc-zip-canvas-krokicki-28 and jpeg-voc-zip-fractional-boxes-krokicki-457 read JPEG only and raise on those 120. This snippet scales the boxes onto the TIFF grid, cuts them to it and keeps only the images that have an XML"
+  - "urls are member globs of the zip, as in the draft: each TIFF is fetched by itself when a plane is read, and the 3.4 GB zip never whole. raw 0 brightfield/*.tiff (yx 1080x1080 uint16) and raw 1 fluorescence/*.tiff (1080x1080x3 uint8, the RGB samples kept as c: red = cancer cells, green = normal cells), one field per z plane; fields are independent images (record dimensionality 2D)"
+  - "annotations 'CTC_CCA_dataset/Annotations/trainval/*.xml' on raw 0 and raw 1: the brightfield and fluorescence folders hold 1,207 fields each and trainval 1,087 XMLs; the snippet keeps the images whose file name has an XML, sorted by name, so the raws have the 1,087 planes of the labels in the same order (no XML lacks an image; the snippet raises if one does). images 'CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff' on the labels is the glob of the raw they pair with, which gives the same 1,087 names and the 1080x1080 grid"
+  - "raw 2 and raw 3, annotations 'CTC_CCA_dataset/Annotations/test/Unioned/*.xml': the other 120 fields, the paper's test set (record's fourth array), as brightfield and fluorescence, so that all 1,207 fields are bound and the published trainval/test split stays visible as raw 0, 1 / raw 2, 3. The fluorescence raws have no label of their own: the boxes are paired with the brightfield raw of the same planes, as in the draft"
+  - "scale_by height on the trainval labels, NOT what the issue expected from one file: 51 of the 1,087 XMLs state <size> 540x540 (width x height) and 1,036 state 1080x540, while in both the boxes lie in a 540x540 frame (they reach x 579 and y 540; the labelled picture of the 1,036 was twice as wide as the field). Image height / <height> is 2 in all 1,087, image width / <width> is 1 in 1,036, which would squeeze the boxes into the left half. Factor 2 on both axes was checked on overlays of r06c04f01p01 (540x540) and r06c04f100p01 (1080x540): the boxes frame the cells, R boxes on red and G boxes on green fluorescence. The record's alignment note ('<size> 540x540') is true of the first 51 files only"
+  - "no scale_by on the test label: the 120 Unioned XMLs state <size> 1080x1080, both sides give factor 1, and their corners are all even and reach x 1088, y 1080: they are already on the TIFF grid (the record assumed the 540 frame, 'not opened'). Checked on an overlay of r06c04f525p01"
+  - "boxes that reach past the frame are cut to the image: 168 trainval boxes (xmax 541..579 of 540, i.e. up to column 1157 of 1080) and 79 Unioned boxes (xmax 1082..1088); none starts outside it. A corner is a 0-based position and a box fills the pixels it touches: with factor 2, x 522..543 is columns 1044..1079 after the cut"
+  - "classes [R, G, U] for trainval in the order of the record's label classes (R tumor cell 25,623 boxes, G normal cell 27,834, U unknown 27,710; the snippet reads every XML at open and refuses a name that is not listed); semantic ids 1 R, 2 G, 3 U. boxes instance and boxes semantic as two labels, as in the draft, so that both the box identity and the class are kept; ids restart in every plane. classes [R] for Unioned: its 3,338 boxes are all named R (only tumor cells were marked in the test set), so one instance label and no semantic one"
+  - "label_key unknown-cell-instance / unknown-cell-semantic for trainval as in the draft: provenance unknown (record annotations.source 'mixed', detector-proposed boxes corrected by annotators), class cell (every box marks one cell). unknown-tumor-cell-instance for the test set, a different key because it marks tumor cells only: a crop of raw 2 with normal cells left unmarked must not be read as 'every cell is boxed'"
+  - "not bound: Annotations/test/Expert1 and Expert2 (the two annotators' own boxes, named 'w' and 'cancer', <size> 1080x540 in a 540 frame; Unioned is their union and the record's array), the 162,334 single-cell crops in raw_cell_images/ (cut from these fields by these boxes), train.txt / val.txt / test.txt and expert_annotation_id.csv"
+  - "NEEDS A HUMAN DECISION, as for every boxes-table label: the labels are filled rectangles, not cell outlines (record encoding boxes-table); 34% to 46% of a trainval plane lies in a box in the three planes looked at, and where boxes overlap (cells touch) the smaller one is on top. Whether filled boxes may be published as instance and semantic labels is not the snippet's to say"
+  - "voxel size: none; the snippet reports None and the record's voxel_size_nm is null (the TIFF resolution tag, 1550.3 px/cm, is not a sample-plane calibration)"
+  - "tested on all files: all 2,294 box planes (1,087 instance, 1,087 semantic, 120 Unioned) read through the snippet equal a separate rasterisation of the XMLs, r06c04f01p01.xml (plane 0, the file that failed: 105 boxes) among them after the ordinary ones; the images of five fields equal tifffile's reading of the member, whole and by region"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
