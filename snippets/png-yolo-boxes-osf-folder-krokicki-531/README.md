@@ -4,7 +4,8 @@
 box tables that belong to them in a sibling folder, filled as boxes on the pixel grid of their images. The files
 are found through the OSF API's listing of the folder, which is a JSON:API document and not an HTML index:
 `harness list` finds no entry in it, so no glob url can stand for the files, and the record of such a dataset
-holds the url of a sample only.
+holds the url of a sample only. The binding's url is the page of the project's storage on osf.io, the record's
+`download_url`, from whose address the snippet finds the API's listing.
 
 Written for `osf-fp2xe-apacc-pap-cell-classification` (issue #531): the APACC Pap smear slices,
 `dataset_full/smear-slices/{train,test}/images/<slide>_<x>_<y>.png` (RGB, 1984x1984; 17,387 and 3,984 files) with
@@ -12,9 +13,22 @@ Written for `osf-fp2xe-apacc-pap-cell-classification` (issue #531): the APACC Pa
 
 ## What it reads
 
-- **url**: one, the API's listing of a folder, `https://api.osf.io/v2/nodes/<node>/files/<provider>/<folder id>/`,
-  or the storage root `https://api.osf.io/v2/nodes/<node>/files/osfstorage/`. It ends with `/` and has no `::` and
-  no query. It is read once as given (its first page), which checks that it is a listing.
+- **url**: one, with no `::` and no query, in one of two forms:
+  - **the page of the project's storage in the OSF web app**, `https://osf.io/<node>/files/<provider>` (with or
+    without a last `/`), which is a record's `data.download_url`; its folder is the storage root. A binding's
+    urls are on the record's hosts, and for a record that names this page those are `osf.io` alone, so this is
+    the form to bind. The page is the web app's shell: the same 4,207 bytes at every address of osf.io, filled
+    in the browser from the API, so nothing is read from it. The project and the provider are taken from the
+    address, and the root is listed at `https://api.<the page's host>/v2/nodes/<node>/files/<provider>/`. That
+    rule is the OSF's and is written into this snippet (the record's provenance names the listing it gives for
+    this project, `https://api.osf.io/v2/nodes/fp2xe/files/osfstorage/`). The page is fetched all the same, as the binding gives it, so
+    that the harness holds the validators of the url it records for a crop.
+  - **the API's listing of a folder**, `https://api.osf.io/v2/nodes/<node>/files/<provider>/<folder id>/`, or of
+    the storage root, `https://api.osf.io/v2/nodes/<node>/files/osfstorage/`, ending with `/`: for a record whose
+    urls are on `api.osf.io`. It is read once as given (its first page), which checks that it is a listing.
+
+  Any other address raises with the two forms. The web app has no page for a folder (its
+  `<node>/files/<provider>/<id>` is a file's), so a folder further down is named by `folder`, not by the page.
 - **the listings**: only the images' folder (`folder`) and, for labels, the tables' folder (`tables`) are listed,
   and on the way to them the subfolders of each folder of the path (`filter[kind]=folder`). No tree is walked. A
   folder's files are asked for sorted by name, 100 a page (the API's largest), with the text of `glob` as a name
@@ -43,12 +57,13 @@ decoding. A label plane fetches its table and, when the table has rows, its imag
 
 None needs `harness describe`: bind the url without a param and the errors say what the folders offer.
 
-- `folder`: the images' folder as its path below the url's folder (`images`,
-  `dataset_full/smear-slices/train/images`); left out, the url's folder itself. Bound without it on a folder that
-  holds no `.png`, open fails with `its folders are images/, labels/`; a wrong name fails with the folders of the
-  folder before it. Each name of the path costs a listing, so bind the url of the folder just above the images
-  and tables: the id of a folder is in the `relationships.files` link the API gives for it, and the error of a
-  path through the root names the folders of every level.
+- `folder`: the images' folder as its path below the url's folder: from the storage root, which is a page's
+  folder, `dataset_full/smear-slices/train/images`; below an API url of the folder above it, `images`. Left out,
+  the url's folder itself. Bound without it on a folder that holds no `.png`, open fails with the folders of
+  that folder (`its folders are dataset_full/, dataset_sample/` for the page here); a wrong name fails with the
+  folders of the folder before it (`dataset_full/smear-slices/ has no folder 'tests'; its folders are test/,
+  train/`), so a path is found level by level from the errors. Each name of the path costs one listing of
+  subfolders; the listings that the arrays of a binding share are read once a process.
 - `glob`: fnmatch pattern over the file names (no `/`), e.g. `21123_17_*.png`. Its longest plain text before its
   last dot (`21123_17_`) is sent to the API as a filter (it keeps the names that contain it, whatever their
   case), so a glob that begins with text reads only the pages of its matches. Left out, every `.png` is taken. A
@@ -72,8 +87,10 @@ None needs `harness describe`: bind the url without a param and the errors say w
 
 - **Requests.** The API lists 100 names a request and limits the requests of a client (its documentation gives
   100 an hour for a client that is not logged in), and each listing page costs two (the HEAD and the GET of
-  `io.fetch`). A job on the example binding makes 6 listing requests per url: the url, the images' page and the
-  tables' page. So an array is at most the 2000 names of 20 pages, and a whole folder of 17,387 files cannot be
+  `io.fetch`). A job on the example binding reads 9 listings, 18 requests: the subfolders of the root, of
+  `dataset_full/`, of `smear-slices/`, of `train/` and of `test/`, and the first page of the files of the two
+  `images/` and the two `labels/` folders (each read once, whichever array asks first). An API url of the
+  folder above `images/` would spare the three listings on the way down, but is not on the record's hosts. So an array is at most the 2000 names of 20 pages, and a whole folder of 17,387 files cannot be
   one array; bind parts of it by `glob` and `count`. A file costs files.osf.io two requests (HEAD and GET, the
   GET redirected to the object storage); tiff-osf-folder-canvas-krokicki-109 met 429 there after about 190
   requests in 5 minutes. The harness waits and asks again. While this snippet was tested (a few dozen listing
@@ -91,8 +108,15 @@ None needs `harness describe`: bind the url without a param and the errors say w
 - One size per array: no canvas. Tables are paired by stem with `.png` images only, the table's extension is
   `.txt`, and a table with more than five fields a row (polygons) raises. The fractions are taken as of the PNG
   as stored.
-- The job needs the hosts `api.osf.io`, the files host of the project's region (`files.de-1.osf.io` here) and the
-  object storage it redirects to.
+- The job needs the hosts `osf.io` (the page), `api.osf.io`, the files host of the project's region
+  (`files.de-1.osf.io` here) and the object storage it redirects to. With `osf.io` alone, `host_not_allowed`
+  names `api.osf.io`.
+- **The validators of a page say nothing of the data.** `crop.json` records those of the binding's url, which
+  are the web app's shell's (4,207 bytes; its ETag and Last-Modified are those of the app's build on the server
+  that answers: requests of the one address minutes apart got different pairs). A changed file of the project is
+  noticed where it is read (the harness asks the file's own storage url for its validators), not through the
+  page. The step from the page to the API is knowledge of one site, the OSF: should it move its API or its
+  page addresses, open raises (the API's answer is checked to be a listing), and the API url form remains.
 
 ## Tested on
 
@@ -104,9 +128,19 @@ None needs `harness describe`: bind the url without a param and the errors say w
   each raw plane equals the file downloaded with curl and decoded apart from the snippet, and each label plane
   the boxes of its table (in `labels/`, the sibling of `images/`) painted by a separate implementation: 4 boxes,
   ids 1..4, and 2 boxes, ids 1..2.
+- The above was first tested with the API urls of `train/` and `test/` and `folder: images`,
+  `tables: labels`, and again with the example as it is now, on the page `https://osf.io/fp2xe/files/osfstorage`
+  with the paths from the root: `harness smoke` ok (the four shapes above); test planes 0 and 1 compared anew, the
+  raw planes with the curl download decoded by pypng, the label planes with the separate painter; the page with
+  a last `/` and the API url of `test/` with `folder: images` give the same first files.
 - `folder: dataset_full/smear-slices/test/images`, `tables: dataset_full/smear-slices/test/labels` and
-  `glob: 669_15_36000_7*.png` from the storage root: 4 images and their 4 tables, plane 3 with ids 1..11.
-- `harness crop --n 4` and `harness verify`: 4 crops, two of them placed on an annotation; an overlay of
+  `glob: 669_15_36000_7*.png` from the API's storage root: 4 images and their 4 tables, plane 3 with ids 1..11.
+- `harness crop --n 4` on the page url: 4 crops, two of them placed on an annotation, and `crop.json` holds the
+  page's validators. `harness verify` then finds one fault per crop, `crop.json has no licence`: the record block
+  of the issue has no `license` section (the crops are otherwise as verify wants them). An overlay of
   `test/images/11363_16_34000_98000.png` shows its ten boxes on the stained cells.
+- The page without `folder` (the root's folders are listed), a misspelt folder, the project's page
+  `https://osf.io/fp2xe/`, a download url, a query, a `::` glob and two urls each raise as described; a job
+  granted `osf.io` alone reports `host_not_allowed` for `api.osf.io`.
 - An empty table, a table of blank lines, clipped and overlapping boxes, the semantic mode and every error were
   tested on an in-memory folder tree (no table of the first 100 of either split is empty).

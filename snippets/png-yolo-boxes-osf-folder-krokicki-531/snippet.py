@@ -1,12 +1,15 @@
 """8-bit PNG images of one size in a folder of an OSF project (osf.io), or the YOLO box tables that belong to
 them in a sibling folder, found through the OSF API's listing of the folder, one image per z plane.
 
-The url is the API's listing of a folder, https://api.osf.io/v2/nodes/<node>/files/<provider>/<folder id>/ (or
-without a folder id, the project's storage root): a JSON:API document, not an HTML index, so `io.list` and a glob
-url cannot read it. `params.folder` names the folder of the images below it (`images`,
-`dataset_full/smear-slices/train/images`) and `params.tables`, on a label array, the folder of the box tables
-(`labels`). Only these two folders are listed, and the folders on the way to them (their subfolders alone): the
-project may hold a hundred thousand files, and the API hands out 100 names a request.
+The url is the page of the project's storage in the OSF web app, https://osf.io/<node>/files/<provider> (a
+record's download_url), whose folder is the storage root, or the API's listing of a folder,
+https://api.osf.io/v2/nodes/<node>/files/<provider>/<folder id>/ (without a folder id, the storage root). The
+page is the web app's shell and names no file; the files of its project are listed by the API at
+https://api.<the page's host>/v2/nodes/<node>/files/<provider>/, a JSON:API document, not an HTML index, so
+`io.list` and a glob url cannot read it. `params.folder` names the folder of the images below the url's
+(`dataset_full/smear-slices/train/images`) and `params.tables`, on a label array, the folder of the box tables
+(`dataset_full/smear-slices/train/labels`). Only these two folders are listed, and the folders on the way to them
+(their subfolders alone): the project may hold a hundred thousand files, and the API hands out 100 names a request.
 
 The array is the folder's `.png` files that `params.glob` matches, in name order, or the first `params.count` of
 them: the listing is asked for sorted by name, and read no further than the count needs. A label array is given
@@ -40,7 +43,11 @@ SHOWN = 12              # names an error lists
 SAMPLED = 8             # box tables an error reads to say which class ids the tables use
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 SAMPLES = {0: 1, 2: 3, 6: 4}    # PNG colour type -> samples per pixel: grey, RGB, RGB + alpha
-TAKES = ("this snippet takes the OSF API url of a folder's listing, "
+# the page of a project's storage in the OSF web app, and the API's listing of a folder of it
+PAGE_URL = re.compile(r"(https?)://(?!api\.)([^/?#]+)/([A-Za-z0-9]+)/files/([A-Za-z0-9_]+)/?")
+API_URL = re.compile(r"https?://[^/?#]+/v2/nodes/[A-Za-z0-9]+/files/[A-Za-z0-9_]+/(?:[^/?#]+/)?")
+TAKES = ("this snippet takes the page of an OSF project's storage, https://osf.io/<node>/files/<provider> (its "
+         "folder is the storage root), or the OSF API url of a folder's listing, "
          "https://api.osf.io/v2/nodes/<node>/files/<provider>/<folder id>/ (no folder id: the storage root)")
 
 Row = tuple[int, float, float, float, float]    # class id, x_center, y_center, width, height (fractions)
@@ -113,17 +120,29 @@ def _subfolders(io: IO, href: str) -> dict[str, str]:
     return out
 
 
-def _given(io: IO, url: str) -> dict[str, str]:
-    """The subfolders that the url names as the binding gives it (its first page, 10 entries of any kind): name
-    -> the url of its listing. The url is read as given so that it is checked to be a listing, and so that the
-    harness holds the validators of the source it records for a crop."""
+def _root(io: IO, url: str) -> tuple[str, dict[str, str]]:
+    """(the API's listing url of the url's folder, the subfolders of it that are known already: name -> the url
+    of its listing). The url is read as the binding gives it, so that the harness holds the validators of the
+    source it records for a crop.
+
+    A page of the web app, https://<host>/<node>/files/<provider>, is its shell: the same bytes at every address,
+    which the browser fills from the API. So nothing is read from it, and the project and its storage are taken
+    from the address: its listing is https://api.<host>/v2/nodes/<node>/files/<provider>/, the storage root. An
+    API url is the listing itself, and its first page (10 entries of any kind) names subfolders."""
+    if page := PAGE_URL.fullmatch(url):
+        io.fetch(url)
+        scheme, host, node, provider = page.groups()
+        return f"{scheme}://api.{host}/v2/nodes/{node}/files/{provider}/", {}
+    if not API_URL.fullmatch(url):
+        raise ValueError(f"{TAKES}, with no '::' and no query (the folder of the images below it goes in "
+                         f"params.folder, the pattern of their names in params.glob), got {url!r}")
     entries, _, _ = next(_pages(io, url))
     subs = {}
     for e in entries:
         sub = _at(e, "relationships", "files", "links", "related", "href")
         if _at(e, "attributes", "kind") == "folder" and isinstance(sub, str):
             subs[_name(e, url)] = sub
-    return subs
+    return url, subs
 
 
 def _resolve(io: IO, href: str, path: str, param: str, given: dict[str, str]) -> str:
@@ -134,7 +153,8 @@ def _resolve(io: IO, href: str, path: str, param: str, given: dict[str, str]) ->
     for name in path.split("/") if path else []:
         subs = given if name in given else _subfolders(io, href)
         if name not in subs:
-            raise ValueError(f"params.{param} {path!r}: {walked or 'the folder the url lists'} has no folder "
+            above = walked or "the url's folder"
+            raise ValueError(f"params.{param} {path!r}: {above} has no folder "
                              f"{name!r}; its folders are {_shown(sorted(subs), '/') if subs else 'none'}")
         href, walked, given = subs[name], f"{walked}{name}/", {}
     return href
@@ -190,7 +210,7 @@ def _images(io: IO, href: str, folder: str, glob: str | None, count: int | None)
     name, or the first `count` of them."""
     text = _text(glob)
     url = _listing(href, "file", text)
-    where = f"the folder {folder!r}" if folder else "the folder the url lists"
+    where = f"the folder {folder!r}" if folder else "the url's folder"
     narrowed = f" whose names contain {text!r} (the text of params.glob that the listing is asked for)" if text \
         else ""
     found: list[_File] = []
@@ -448,7 +468,7 @@ def _path(value: object, param: str, example: str) -> str:
     if value is None:
         return ""
     if not isinstance(value, str) or not value.strip("/") or "//" in value or "::" in value:
-        raise ValueError(f"params.{param} must be the path of a folder below the folder the url lists, its names "
+        raise ValueError(f"params.{param} must be the path of a folder below the url's folder, its names "
                          f"joined by '/', such as {example!r}, got {value!r}")
     return value.strip("/")
 
@@ -470,17 +490,15 @@ def open_array(src: Source, io: IO) -> Array:
         raise ValueError(f"params.classes must be a list of distinct class names, got {classes!r}")
     if tables is None and (boxes is not None or classes is not None):
         raise ValueError("params.boxes and params.classes belong to a label array, which params.tables makes: the "
-                         "folder of the box tables below the folder the url lists, such as 'labels'")
-    if len(src.urls) != 1 or "::" in src.urls[0] or "?" in src.urls[0] or not src.urls[0].endswith("/"):
-        raise ValueError(f"{TAKES}: one url that ends with '/', with no '::' and no query (the folder of the "
-                         "images below it goes in params.folder, the pattern of their names in params.glob), got "
-                         f"{list(src.urls)}")
+                         "folder of the box tables below the url's folder, such as 'labels'")
+    if len(src.urls) != 1:
+        raise ValueError(f"{TAKES}: one url, got {list(src.urls)}")
 
-    given = _given(io, src.urls[0])
-    images = _images(io, _resolve(io, src.urls[0], folder, "folder", given), folder, glob, count)
+    root, given = _root(io, src.urls[0])
+    images = _images(io, _resolve(io, root, folder, "folder", given), folder, glob, count)
     if tables is None:
         return _Planes(io, images, _header(io, images[0]), None, None, None)
-    paired = _tables(io, _resolve(io, src.urls[0], tables, "tables", given), tables, glob, images)
+    paired = _tables(io, _resolve(io, root, tables, "tables", given), tables, glob, images)
     if boxes is None:
         raise ValueError("params.tables makes this a label array: set params.boxes, 'instance' (each box filled "
                          "with its 1-based number among the rows of its table, which needs no class names) or "
