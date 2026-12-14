@@ -1,0 +1,11 @@
+name: mrc-targz-nested-gzip-member-krokicki-488
+spec_version: 1
+summary: "One MRC volume that is a member of a tar.gz archive, as zyx, where the tar may lie under more than one gzip layer: a tar.gz that was gzipped a second time (tomos.tar.gz whose gzip stream inflates to another gzip stream, and that one to the tar) is read like a plain one, the number of layers taken from the file. For a member of any size: each layer is inflated by range reads only as far as the rows asked for, and each keeps its inflater's state every 8 MiB of inflated bytes, so a later read starts from the states before its rows instead of the archive's first byte. Neither the archive, nor a layer, nor the member is held in memory. Header parsed by the snippet (modes 0, 1, 2, 6, 12, either byte order, voxel size from the cell); mode 0 as mrc-http-3 reads it. Reads everything mrc-targz-member-krokicki-161 reads, with the same params."
+formats: [mrc]
+containers: [http, s3]
+params:
+  member: {type: str, required: false, doc: "the member to read: its full name in the tar (./a/tomo.mrc and a/tomo.mrc are one name) or an fnmatch pattern for it (*.mrc; * crosses /), the first regular member in archive order that fits. Default: the first regular member ending in .mrc, .rec or .map. Not needed for an archive that holds one MRC. An archive without such a member fails with the names and sizes of the files it holds; where the job's byte cap ends the walk first, the cap's error names the files passed before it. A member further into the archive costs every compressed byte before it"}
+  mode0: {type: str, required: false, doc: "only value: uint8. For a mode 0 member WITHOUT the IMOD header stamp whose bytes are unsigned 8-bit values (0..255) although MRC2014 says int8: return them as stored, dtype uint8. Set it only on evidence that the int8 reading wraps (the record's dtype uint8 with a value range above 127). Refused on a file with the IMOD stamp (its header already decides) and on any other mode. Absent: un-stamped mode 0 is int8. Reason required in binding"}
+requires: [numpy]   # tar, gzip and the MRC header are read with the standard library (tarfile, zlib, struct)
+tested_on: [zenodo-10521060-fascin-actin-cryoet-segmentation]
+supersedes: mrc-targz-member-krokicki-161

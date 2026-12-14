@@ -1,0 +1,33 @@
+record: zenodo-10521060-fascin-actin-cryoet-segmentation
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 9e5e5008f2d0c1a8f85548903de7e54b38cfb768
+raw:
+  - snippet: mrc-targz-nested-gzip-member-krokicki-488
+    urls: ["https://zenodo.org/records/10521060/files/tomos.tar.gz"]
+    params:
+      member: starFiles/ts066.st_rec.mrc
+labels:
+  - snippet: mrc-targz-nested-gzip-member-krokicki-488
+    urls: ["https://zenodo.org/records/10521060/files/semSeg_fascin_channel_binarized.tar.gz"]
+    params:
+      member: fascin_channel_binarized/ts066.st_rec_channel1.mrc
+    pairs_with: 0
+    label_key: auto_pred-fascin_cross_bridge-semantic
+    segmentation_type: binary
+  - snippet: mrc-targz-nested-gzip-member-krokicki-488
+    urls: ["https://zenodo.org/records/10521060/files/semSeg_actin_channel_binarized.tar.gz"]
+    params:
+      member: actin_channel_binarized/ts066.st_rec_channel0.mrc
+    pairs_with: 0
+    label_key: auto_pred-actin_filament-semantic
+    segmentation_type: binary
+reasons:
+  - "urls: the record's landing url https://zenodo.org/records/10521060 plus /files/<name> for the archives named in technical.layout (record notes: all direct Zenodo files)"
+  - "mrc-targz-nested-gzip-member-krokicki-488: every array is an MRC member of a tar.gz (record technical.arrays), members 1.4-2.8 GB, and tomos.tar.gz is gzip applied twice (record technical.notes), which mrc-targz-member-krokicki-161 stops at; this snippet takes the number of gzip layers from the file (2 for tomos.tar.gz, 1 for the two label archives) and reads the member by ranged inflation through an index of inflater states per layer, holding neither the archive nor the member"
+  - "member starFiles/ts066.st_rec.mrc: the first member of tomos.tar.gz, so the cheapest to reach, and the one tilt series the record shows in the raw, denoised and fascin archives on one grid, 266x1920x1364 (alignment_notes); axes zyx from the MRC header as the snippet reads it, no override"
+  - "label members ts066.st_rec_channel1.mrc (fascin) and ts066.st_rec_channel0.mrc (actin): the maps of the same tilt series stem (alignment_notes: <ts>.st_rec.mrc and <ts>.st_rec_channel0/1.mrc), both 266x1920x1364 like the tomogram"
+  - "denoised.tar.gz not bound: record role 'other' (network output, not the acquired tomogram)"
+  - "label_key auto_pred-fascin_cross_bridge-semantic / auto_pred-actin_filament-semantic: the labels are network predictions (record notes: annotations.source automatic) -> auto_pred; classes from the record's alignment_notes ('Fascin cross-bridge channel', 'F-actin channel'); encoding binary -> semantic"
+  - "segmentation_type binary: record encoding binary, maps binarized at 0.95, header dmin/dmax 0.0/1.0"
+  - "mode0 unset: every member is MRC mode 2 (float32)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
