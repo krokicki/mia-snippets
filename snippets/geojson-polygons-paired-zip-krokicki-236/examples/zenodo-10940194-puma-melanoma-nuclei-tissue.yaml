@@ -1,0 +1,38 @@
+record: zenodo-10940194-puma-melanoma-nuclei-tissue
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://zenodo.org/records/10940194/files/ROIs_png.zip"]
+    params: {glob: "images/*.png", count: 200}
+labels:
+  - snippet: geojson-polygons-paired-zip-krokicki-236
+    urls: ["https://zenodo.org/records/10940194/files/cell_geojsons.zip"]
+    params:
+      glob: "cell_geojsons/*_cell.geojson"
+      image: "https://zenodo.org/records/10940194/files/ROIs_png.zip::images/*.png"
+      suffix: _cell
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: geojson-polygons-paired-zip-krokicki-236
+    urls: ["https://zenodo.org/records/10940194/files/tissue_geojsons.zip"]
+    params:
+      glob: "tissue_geojsons/*_tissue.geojson"
+      image: "https://zenodo.org/records/10940194/files/ROIs_png.zip::images/*.png"
+      suffix: _tissue
+      classes: [tissue_tumor, tissue_stroma, tissue_blood_vessel, tissue_epidermis, tissue_white_background, tissue_necrosis]
+    pairs_with: 0
+    label_key: manual_gt-tissue-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (unchanged from the draft): jpeg-png-zip-rgb-glob reads the RGBA PNG members images/*.png of ROIs_png.zip as zcyx RGB (record technical.arrays: 200 files, 1024x1024x4 uint8, alpha opaque); count 200 from the record's complete listing (100 primary + 100 metastasis). Smoke: [200, 3, 1024, 1024]"
+  - "labels: geojson-polygons-paired-zip-krokicki-236 instead of the draft's geojson-polygons-png-grid, which looks for each GeoJSON's PNG in the GeoJSON's own zip under the GeoJSON's own name (KeyError: no member 'images/metastasis_image_101_cell.png' in cell_geojsons.zip). The files are QuPath FeatureCollections of Polygon / MultiPolygon features in ROI pixel coordinates (all 400 files read: x and y within 0..1024 but for one tissue outline at x = -1, which is cut at the edge), one file per ROI, rasterised one file per z plane as zyx (200, 1024, 1024) uint16"
+  - "label urls are the zips and params.glob picks the members (cell_geojsons/*_cell.geojson, tissue_geojsons/*_tissue.geojson), where the draft had member glob urls: the harness fetches every binding url, so each label is one download (16.2 MB, 3.0 MB) and not 200 requests to Zenodo, which limits requests per address"
+  - "params.image 'ROIs_png.zip::images/*.png' is the raw's zip and glob: its 200 matches in name order are the label's planes, so plane k of each label is the GeoJSON of the raw's plane k by name and not by the order of two listings, and open raises if an image has no GeoJSON or a GeoJSON no image (all 200 pair in both zips). Each plane's grid is the 1024x1024 of its PNG's header, not a number written here; the header is in a block of ROIs_png.zip that the raw's read of the plane fetches as well"
+  - "params.suffix _cell / _tissue: <roi>.png pairs with <roi>_cell.geojson and <roi>_tissue.geojson (record alignment_notes; the member names of the three zips)"
+  - "coordinates are ROI pixels, x right and y down from the top-left corner, pixel (r, c) covering x in [c, c+1) and y in [r, r+1) (QuPath; record alignment_notes: coordinates 0-1024 = ROI pixels); the snippet paints the pixels whose centres are inside an outline. Checked on 4 crops of planes 35 and 139 against the raw: the mean raw value inside the painted nuclei is 0.42 to 0.68 of the crop's mean, and 0.93 to 1.04 of it when the label is flipped or transposed"
+  - "label 0, no params.classes, so instance ids: one polygon per nucleus (95,311 features with objectType annotation, 168 to 1,118 per file), painted with its 1-based number in its file; ids start again in every plane, each plane being its own image. Where outlines overlap the smaller is on top. label_key manual_gt-nucleus-instance and segmentation_type instance as in the draft (annotations.source manual)"
+  - "label 1, params.classes: semantic ids 1..6 by position, in the order of the record's technical.arrays classes. The names are those of properties.classification.name in the files, which the draft had not checked: all 1,254 tissue features carry one of exactly these six (tissue_tumor 626, tissue_stroma 288, tissue_blood_vessel 273, tissue_epidermis 43, tissue_white_background 15, tissue_necrosis 9). The polygons cover all but 6,059 of the 209,715,200 pixels of the 200 planes (0.003% are 0, slivers between outlines); tissue_white_background (id 5) is a class the annotators drew, kept as the files have it. label_key manual_gt-tissue-semantic and segmentation_type semantic as in the draft"
+  - "not bound, as in the draft: the class of each nucleus. It is one more label on cell_geojsons.zip with params.classes [cell_tumor, cell_lymphocyte, cell_histiocyte, cell_stroma, cell_epithelium, cell_endothelium, cell_apoptosis, cell_melanophage, cell_plasma_cell, cell_neutrophil] (the names in the files, the record's ids, ids 1..10) and segmentation_type semantic; that form was read on all 200 files from a local copy of the zip"
+  - "no voxel size bound from the files: PNG headers and GeoJSON carry none; record voxel_size_nm x/y 230 is from the paper's Methods"
