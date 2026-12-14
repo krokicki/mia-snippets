@@ -1,0 +1,43 @@
+record: figshare-24444937-diptera-wing-interference-patterns
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d7ab2001bc2712ed7d049a52892dba1959a93ce0
+raw:
+  # one raw per family zip of Dataset Cplt.zip; every picture lies two nested zips below it:
+  # <Family>.zip > <Family>/<Genus>.zip > <Genus>/<class>.zip > <class>/<picture number>.jpg
+  # raw 0: Calliphoridae, 34 JPEGs in 9 class zips of 5 genera, 397x837 to 770x1462
+  - snippet: jpeg-nested-zips-canvas-glob-krokicki-453
+    urls: ["https://ndownloader.figshare.com/files/43007683::Dataset Cplt/Calliphoridae.zip"]
+    params: {glob: "*.zip::*.zip::*.jpg", canvas: [770, 1462]}
+  # raw 1: Ceratopogonidae, 28 JPEGs in 3 class zips of 1 genus
+  - snippet: jpeg-nested-zips-canvas-glob-krokicki-453
+    urls: ["https://ndownloader.figshare.com/files/43007683::Dataset Cplt/Ceratopogonidae.zip"]
+    params: {glob: "*.zip::*.zip::*.jpg", canvas: [694, 1548]}
+  # raw 2: Culicidae, 646 JPEGs in 20 class zips of 5 genera
+  - snippet: jpeg-nested-zips-canvas-glob-krokicki-453
+    urls: ["https://ndownloader.figshare.com/files/43007683::Dataset Cplt/Culicidae.zip"]
+    params: {glob: "*.zip::*.zip::*.jpg", canvas: [566, 1574]}
+  # raw 3: Muscidae, 4 JPEGs in 1 class zip (its 4 loose copies in Haematobia/120/ are not matched)
+  - snippet: jpeg-nested-zips-canvas-glob-krokicki-453
+    urls: ["https://ndownloader.figshare.com/files/43007683::Dataset Cplt/Muscidae.zip"]
+    params: {glob: "*.zip::*.zip::*.jpg", canvas: [758, 1382]}
+  # raw 4: Psychodidae, 1,668 JPEGs in 16 class zips of 3 genera
+  - snippet: jpeg-nested-zips-canvas-glob-krokicki-453
+    urls: ["https://ndownloader.figshare.com/files/43007683::Dataset Cplt/Psychodidae.zip"]
+    params: {glob: "*.zip::*.zip::*.jpg", canvas: [1084, 1600]}
+  # raw 5: Tabanidae, 19 JPEGs in 3 class zips of 3 genera
+  - snippet: jpeg-nested-zips-canvas-glob-krokicki-453
+    urls: ["https://ndownloader.figshare.com/files/43007683::Dataset Cplt/Tabanidae.zip"]
+    params: {glob: "*.zip::*.zip::*.jpg", canvas: [596, 1486]}
+labels: []
+reasons:
+  - "jpeg-nested-zips-canvas-glob-krokicki-453 instead of the draft's jpeg-png-zip-canvas-glob-krokicki-65: the JPEGs are not members of a zip a url can name. Dataset Cplt.zip holds six family zips, each holds genus zips, each holds class zips, and those hold <class>/<picture number>.jpg; every level is deflated. The catalog's zip readers glob the direct members of one zip (at most one '::' in a url) and found only the genus zip. This snippet walks every member named *.zip below the url's zip and matches params.glob against the chained path '<genus zip>::<class zip>::<class>/<n>.jpg'"
+  - "six raws, one per family zip (the record's path_pattern 'Dataset Cplt.zip::Dataset Cplt/*.zip', written out in the order io.expand would give), not one raw over all six: the families differ in picture size (heights up to 566 in Culicidae and up to 1084 in Psychodidae), so each gets its own tight canvas. One canvas of [1084, 1600] for all would make the Culicidae planes about three quarters fill instead of 53%. 34 + 28 + 646 + 4 + 1668 + 19 = 2,399 pictures, the record's n_items. Each raw is a z stack of independent photographs in path order, not a 3D volume (record dimensionality 2D)"
+  - "urls: each names one family zip as a member of the deposit's zip ('<zip url>::Dataset Cplt/<Family>.zip'), which is the deepest zip io and harness fetch can name; a family zip is deflated in Dataset Cplt.zip, so it is staged whole (Psychodidae.zip is 2.25 GB of the 2.55 GB). The two levels below it are in params.glob"
+  - "glob '*.zip::*.zip::*.jpg' (the draft's '*.jpg' matched nothing because it was applied to the family zip's direct members): the JPEGs two nested zips below the family zip, '<Family>/<Genus>.zip::<Genus>/<class>.zip::<class>/<n>.jpg'. Not '*.jpg', which here matches at every depth: Muscidae/Haematobia.zip holds its four pictures twice, in Haematobia/120.zip and loose in a folder Haematobia/120/ beside it (3186 to 3189, the same bytes, compared), so '*.jpg' gives 8 planes for Muscidae and 2,403 in all. The same pattern is used for all six families, where the two patterns match the same files. The snippet leaves out the __MACOSX/ sidecars and .DS_Store entries that every one of these zips carries"
+  - "canvas per raw, the largest height and the largest width among its pictures, as the snippet measured them (params.canvas left out, every matched file's frame header read) and as a separate decoding of all 2,399 files gave them: Calliphoridae [770, 1462] (34 pictures, 397x837 to 770x1462), Ceratopogonidae [694, 1548] (28), Culicidae [566, 1574] (646), Muscidae [758, 1382] (4), Psychodidae [1084, 1600] (1,668), Tabanidae [596, 1486] (19). Nearly every picture has its own size (1,630 different sizes among Psychodidae's 1,668), so the record's shape [634, 1280, 3] is one sample's (Muscidae 120/3186.jpg) and shape_varies is true"
+  - "the planes are padded: each picture's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is 0. The fill is not data: 37% of raw 0, 43% of raw 1, 53% of raw 2, 8% of raw 3, 47% of raw 4 and 18% of raw 5. The wings are photographed on a black background, so the fill continues a picture's own dark surround and cannot be told from it by value. Nothing is cropped or resampled. All 2,399 planes were read through the snippet and compared with the separate decoding: each holds its file at rows (H - h) // 2, columns (W - w) // 2 and 0 elsewhere"
+  - "axes zcyx with 3 channels: every file is a three-sample 8-bit JPEG (2,397 progressive, 2 baseline), read as R, G, B (the record's axes yxs, channels 3, dtype uint8). No file has an EXIF orientation other than 1"
+  - "labels: [] because the only annotation is IdentifiantDiptera2.xlsx, a table of image-level classes (order, family, genus, class) by picture number; it is not a pixel label array (record encoding: other). The class is also the innermost folder's number and the family and genus are the zips' names; none of that is carried by this binding"
+  - "voxel size: none; the snippet reports None (the record notes a default 72 dpi tag in the JPEGs, no calibration) and the record's voxel_size_nm is null: magnification varied per wing"
+  - "cost: opening the six arrays stages all six family zips (2,549,960,571 bytes, under the job's 5 GB cap) and inflates their nested zips, which io cannot name, in memory (the largest, Psychodidae/Phlebotomus.zip, is 1.73 GB; the job peaks at 4.15 GB)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
