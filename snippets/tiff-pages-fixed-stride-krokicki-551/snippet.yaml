@@ -1,0 +1,10 @@
+name: tiff-pages-fixed-stride-krokicki-551
+spec_version: 1
+summary: One uncompressed, untiled, multi-page grey TIFF at a plain URL as zyx, one page per z plane, read by computed offsets without visiting the page directories. For a large stack on a slow host whose pages and directories repeat at one stride (a writer that appends page after page, as libtiff, MATLAB and MIB do). Open reads the header, the first directory and the last, which must lie where the stride puts it; a file laid out otherwise is refused. A y range is one range read of those rows; requests that fail in transit (timeouts, dropped connections, proxy errors, 5xx) are retried.
+formats: [tiff]
+containers: [http]
+params:
+  count: {type: int, required: false, doc: "the number of pages (z planes) the file must have, from the record or the writer's note in the file. The snippet derives the number from the file size and the stride and open fails on another, the error giving the number the file has. Without it the derived number is taken; reason required in binding"}
+requires: [numpy]
+tested_on: [s-biad1130-pony-placenta-microct-labels]
+supersedes: null
