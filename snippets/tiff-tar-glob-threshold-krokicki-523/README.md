@@ -114,8 +114,9 @@ strip, with XMP, IPTC and image-resource tags) is the label, `zyx` (74, 1536, 20
 What was checked on the data:
 
 - Smoke of the binding passed: raw `[74, 3, 1536, 2048]`, label `[74, 1536, 2048]`, no warnings, 158,334,976
-  bytes fetched (two walks of 74 headers, a block each, and the patches) in 25 min 50 s. The time is Zenodo's:
-  it answered 5 to 13 range requests a minute and the rest with 429, each of which `io` waits out.
+  bytes fetched (two walks of 74 headers, a block each, and the patches), in 25 min 50 s on one run and 8 min
+  26 s on another. The time is Zenodo's: on the slow run it answered 5 to 13 range requests a minute and the
+  rest with 429, each of which `io` waits out.
 - All 148 directories, read at open: the 74 originals are each 9,437,492 bytes, RGB `uint8` 1536 x 2048,
   uncompressed, 10 strips of 170 rows, one page. The 74 label files are 9,455,964 to 18,971,428 bytes, each
   RGB `uint8` 1536 x 2048 (3 samples, no alpha), uncompressed, one strip, one page; what they hold beyond
@@ -134,6 +135,12 @@ What was checked on the data:
   0.154%, 64..127: 0.039%, 128..191: 0.047%, 192..254: 0.167%, 255: 1.589% and `10.tif` 0: 98.545%, 1..63:
   0.030%, 64..127: 0.011%, 128..191: 0.009%, 192..254: 0.009%, 255: 1.396%. On `1.tif` the mask is 1.80% of
   the pixels at 128, 1.84% at 64 and 1.76% at 192: the cut moves the edge by a fraction of a pixel.
+- `harness crop --n 4` made 4 crops (planes 23, 64, 59 and 50) with no error or warning, for 193,986,560 bytes
+  in 14 min 44 s; 6 draws were set aside because their box of the label held no chromosome. The label PNGs
+  hold 0 and 1 only. In the three crops whose box holds chromosomes the raw is dark under the mask (means of
+  the stretched PNG 14,504, 16,959 and 14,334 against 35,990, 53,852 and 56,023 outside); the fourth, placed
+  at random, holds none. `harness verify` reported one error per crop, `crop.json has no licence`: the record
+  block the test was run with has no licence field.
 - The cutout folders of the same tar are LZW-compressed crops of differing size; they are not bound, and this
   snippet would refuse them.
 
