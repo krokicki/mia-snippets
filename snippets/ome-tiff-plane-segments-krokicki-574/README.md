@@ -120,5 +120,9 @@ Q001 4.2 MB, at c 20 22 MB and at c 44 a further 27 MB (one 1 MiB block per IFD 
 being remembered; the strips of a box are one or two blocks); the STPT box at z 3, c 1 16.8 MB, where a
 page is over 40 MB. `ftp.ebi.ac.uk` served a 1 MiB block in 6 to 16 s during these runs.
 
+`harness crop --n 4` on those three files made four crops, none rejected, all drawn from the STPT volume (z 29
+c 2, z 10 c 2, z 26 c 0, z 27 c 3: tissue), with 138.6 MB fetched in 15 minutes, most of it the walk to page
+118 of the file's 120 for the first crop.
+
 The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the
 commit that adds it); a binding written by the worker names a commit that contains the snippet.
