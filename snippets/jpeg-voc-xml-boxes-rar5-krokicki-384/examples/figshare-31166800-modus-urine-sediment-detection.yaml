@@ -1,0 +1,277 @@
+record: figshare-31166800-modus-urine-sediment-detection
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64393776
+  params:
+    images: 10x_magnification/images/*/*.jpg
+    annotations: 10x_magnification/labels/*/*.xml
+    size: [960, 1280]
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64393776
+  params:
+    images: 10x_magnification/images/*/*.jpg
+    annotations: 10x_magnification/labels/*/*.xml
+    size: [858, 1280]
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64393776
+  params:
+    images: 10x_magnification/images/*/*.jpg
+    annotations: 10x_magnification/labels/*/*.xml
+    size: [853, 1280]
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64396359
+  params:
+    images: 40x_magnification/images/*/*.jpg
+    annotations: 40x_magnification/labels/*/*.xml
+    size: [960, 1280]
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64396359
+  params:
+    images: 40x_magnification/images/*/*.jpg
+    annotations: 40x_magnification/labels/*/*.xml
+    size: [858, 1280]
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64396359
+  params:
+    images: 40x_magnification/images/*/*.jpg
+    annotations: 40x_magnification/labels/*/*.xml
+    size: [853, 1280]
+labels:
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64393776
+  params:
+    images: 10x_magnification/images/*/*.jpg
+    annotations: 10x_magnification/labels/*/*.xml
+    size: [960, 1280]
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-urine_sediment_object-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64393776
+  params:
+    images: 10x_magnification/images/*/*.jpg
+    annotations: 10x_magnification/labels/*/*.xml
+    size: [960, 1280]
+    boxes: semantic
+    classes: &id001
+    - Erythrocyte
+    - Crenated erythrocyte
+    - Leukocyte
+    - Macrophage
+    - Calcium oxalate crystal (bipyramid)
+    - Calcium oxalate crystal (oval)
+    - Calcium oxalate crystal (spindle)
+    - Uric acid crystal
+    - Triple phosphate crystal
+    - Bilirubin crystal
+    - Granular cast
+    - Hyaline cast
+    - Waxy cast
+    - Cellular cast
+    - Muddy brown cast
+    - Fatty cast
+    - Squamous epithelial cell
+    - Transitional epithelial cell
+    - Fungal spore
+    - Sperm
+    - Air bubble
+    - Oval fat body
+  pairs_with: 0
+  label_key: manual_gt-urine_sediment_object-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64393776
+  params:
+    images: 10x_magnification/images/*/*.jpg
+    annotations: 10x_magnification/labels/*/*.xml
+    size: [858, 1280]
+    boxes: instance
+  pairs_with: 1
+  label_key: manual_gt-urine_sediment_object-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64393776
+  params:
+    images: 10x_magnification/images/*/*.jpg
+    annotations: 10x_magnification/labels/*/*.xml
+    size: [858, 1280]
+    boxes: semantic
+    classes: *id001
+  pairs_with: 1
+  label_key: manual_gt-urine_sediment_object-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64393776
+  params:
+    images: 10x_magnification/images/*/*.jpg
+    annotations: 10x_magnification/labels/*/*.xml
+    size: [853, 1280]
+    boxes: instance
+  pairs_with: 2
+  label_key: manual_gt-urine_sediment_object-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64393776
+  params:
+    images: 10x_magnification/images/*/*.jpg
+    annotations: 10x_magnification/labels/*/*.xml
+    size: [853, 1280]
+    boxes: semantic
+    classes: *id001
+  pairs_with: 2
+  label_key: manual_gt-urine_sediment_object-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64396359
+  params:
+    images: 40x_magnification/images/*/*.jpg
+    annotations: 40x_magnification/labels/*/*.xml
+    size: [960, 1280]
+    boxes: instance
+  pairs_with: 3
+  label_key: manual_gt-urine_sediment_object-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64396359
+  params:
+    images: 40x_magnification/images/*/*.jpg
+    annotations: 40x_magnification/labels/*/*.xml
+    size: [960, 1280]
+    boxes: semantic
+    classes: *id001
+  pairs_with: 3
+  label_key: manual_gt-urine_sediment_object-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64396359
+  params:
+    images: 40x_magnification/images/*/*.jpg
+    annotations: 40x_magnification/labels/*/*.xml
+    size: [858, 1280]
+    boxes: instance
+  pairs_with: 4
+  label_key: manual_gt-urine_sediment_object-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64396359
+  params:
+    images: 40x_magnification/images/*/*.jpg
+    annotations: 40x_magnification/labels/*/*.xml
+    size: [858, 1280]
+    boxes: semantic
+    classes: *id001
+  pairs_with: 4
+  label_key: manual_gt-urine_sediment_object-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64396359
+  params:
+    images: 40x_magnification/images/*/*.jpg
+    annotations: 40x_magnification/labels/*/*.xml
+    size: [853, 1280]
+    boxes: instance
+  pairs_with: 5
+  label_key: manual_gt-urine_sediment_object-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-xml-boxes-rar5-krokicki-384
+  urls:
+  - https://ndownloader.figshare.com/files/64396359
+  params:
+    images: 40x_magnification/images/*/*.jpg
+    annotations: 40x_magnification/labels/*/*.xml
+    size: [853, 1280]
+    boxes: semantic
+    classes: *id001
+  pairs_with: 5
+  label_key: manual_gt-urine_sediment_object-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  jpeg-voc-xml-boxes-rar5-krokicki-384 for the raw and the labels, instead of the draft's
+  jpeg-rar5-csv-box-rows-krokicki-213: both files are RAR 5 archives (10x_magnification.rar 138,022,181 bytes,
+  40x_magnification.rar 694,537,446) of JPEGs and Pascal VOC XMLs, one XML per image. The draft's snippet reads
+  the JPEGs but wants CSV tables with a header, and the VOC XML readers open zips only. This snippet reads both
+  kinds of member, so a label and its raw are listed, ordered and sized by the same code. While testing, all 6,362
+  members were unpacked and passed the CRC32 of their headers (2,542 JPEGs stored, 639 JPEGs and all 3,181 XMLs
+  packed with RAR's method 3, none solid)
+- >-
+  url: the archive's plain url, without ::<glob>, which is a zip member address the harness would expand through
+  a zip directory; the members are chosen by params instead
+- >-
+  images <N>x_magnification/images/*/*.jpg and annotations <N>x_magnification/labels/*/*.xml (the draft's globs,
+  renamed from glob and tables; the record's path_patterns): confirmed by listing both archives, which hold
+  images/{train,test}/*.jpg (10x 213 + 148, 40x 1,967 + 853) and as many labels/{train,test}/*.xml. One glob
+  spans train and test, as in the draft: the split is the authors' and no stem occurs in both folders. Every
+  array takes both globs, because an image's size is read from its XML
+- >-
+  size, and six raws instead of the draft's two: the images are NOT all 960 x 1280 as the record's shape (the
+  first JPEG of the 10x archive) and the match's smoke shapes say. The <size> of the XMLs and the frame headers of
+  all 3,181 JPEGs give three sizes, all 1280 wide: 960 high (10x 357 images, 40x 1,926), 858 high (10x 2, 40x 675)
+  and 853 high (10x 2, 40x 219). The draft's raw would have opened as 361 and 2,820 planes of 960 x 1280 (its
+  snippet takes the first image's size) and failed at the first read of a smaller image, about one 40x plane in
+  three. An array has one shape, so each archive is bound as one raw per size: raws 0-2 are the 10x images of
+  960, 858 and 853 rows, raws 3-5 the 40x images. Nothing is padded, resampled or left out: the six raws hold all
+  3,181 images, each once. Planes are the images of a size in member name order (test/ before train/), zcyx
+  (n, 3, H, 1280) uint8 with R, G, B as c; a stack of independent 2D fields, not a volume (record dimensionality
+  2D)
+- >-
+  labels pair by the same images, annotations and size as their raw: an XML belongs to the image with its stem
+  (labels/test/L0004.xml and images/test/L0004.jpg; record alignment_notes), and plane k of a label is the XML of
+  plane k of its raw. The snippet raises unless XMLs and images pair one to one by stem; all 3,181 do, each XML's
+  <filename> names its own image, and every JPEG has the height and width its XML states. A box covers
+  [ymin, ymax) x [xmin, xmax): the corners of the drawn rectangle in 0-based image coordinates (boxes at the
+  right and bottom edge have xmax 1280 and ymax = height). Drawn on the images, the boxes frame the casts,
+  crystals and cells closely. Every plane of every array was compared with a separate reading of the archives
+  (the JPEG decoded directly; a second XML parser and another painting routine) and is equal
+- >-
+  two labels per raw, where the draft has one: the record's encoding is boxes-table, which has no
+  segmentation_type of its own, and the dataset is a detection set of 22 classes, so the class is most of what
+  an annotation says. boxes instance (the draft's label: each box filled with its 1-based object number in its
+  XML, ids restart in every plane, at most 155 at 10x and 1,049 at 40x) tells the objects apart; boxes semantic
+  (each box filled with its class id) carries the class. Both are filled rectangles, not outlines: a consumer
+  must not take them for pixel-accurate masks. Where boxes overlap the smaller one is on top; no box of the
+  63,047 is hidden completely. A reviewer who wants one label per raw can drop either without touching the other
+- >-
+  classes: the record's 22 class names in the record's order (taken there from the deposit's VOC2YOLO.py, so
+  semantic id = the authors' YOLO class id + 1: 1 Erythrocyte ... 22 Oval fat body). The same list for all six
+  semantic labels, so an id means one class at both magnifications; the snippet allows names an archive does not
+  use. The XMLs' <name> values are exactly these names: all 22 in the 40x archive (59,315 objects), 8 of them in
+  the 10x archive (3,732 objects: Hyaline cast, Granular cast, Uric acid crystal, Triple phosphate crystal,
+  Calcium oxalate crystal (bipyramid), Muddy brown cast, Air bubble, Waxy cast), as the record says. VOC2YOLO.py
+  itself was not read here (the job's hosts serve the two archives only), so the id order rests on the record
+- >-
+  label_key manual_gt-urine_sediment_object-instance from the draft (annotations.source manual; boxes over 22
+  urine sediment categories, each box one object), and manual_gt-urine_sediment_object-semantic for the class
+  ids, by the same rule
+- >-
+  the four 10x images that are not 960 x 1280 (L0356 and L0357 at 858 rows, L0345 and L0346 at 853) are bound as
+  raws 1 and 2 of two planes each, not dropped: they are annotated like the others (18 and 14 boxes). Crops are
+  drawn across raws by the number of positions each holds, so they are drawn from as often as any four images
+- >-
+  voxel size: none; the snippet reports None, the record's voxel_size_nm is null and its notes say no pixel size
+  was found. The two archives are two optical magnifications (10x and 40x objectives), so their pixels differ in
+  size (by about four times if the camera is the same, which nothing here states); they are separate raws and
+  are not put on one scale
+- >-
+  not read: <truncated> (3,187 objects marked 1) and <difficult> (57 marked 1) do not change how a box is
+  filled, and <depth> is ignored (10 XMLs of the 40x archive say 1 for three-sample JPEGs)
