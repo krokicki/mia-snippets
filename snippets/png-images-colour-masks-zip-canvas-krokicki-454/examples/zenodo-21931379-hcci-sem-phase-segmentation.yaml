@@ -1,0 +1,41 @@
+record: zenodo-21931379-hcci-sem-phase-segmentation
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3ab640bcc5dc661c3788c14f3d286b2ccab78fb3
+raw:
+  # raw 0: the 774 micrographs Images/<n>.png, 8-bit RGBA holding grey values, 12 sizes from 1762x2476 to 2019x2764
+  - snippet: png-images-colour-masks-zip-canvas-krokicki-454
+    urls: ["https://zenodo.org/records/21931379/files/HCCI%20Dataset%20.zip?download=1"]
+    params: {glob: "Images/[0-9]*.png", canvas: [2019, 2889], alpha: drop}
+labels:
+  # label 0: Masks/<n>_Mask.png of each of those images, 8-bit RGB phase colours, as class ids 1..7
+  - snippet: png-images-colour-masks-zip-canvas-krokicki-454
+    urls: ["https://zenodo.org/records/21931379/files/HCCI%20Dataset%20.zip?download=1"]
+    params:
+      glob: "Images/[0-9]*.png"
+      canvas: [2019, 2889]
+      masks: "Masks/{stem}_Mask.png"
+      colours:
+        - [0, 0, 0]          # id 0: in no mask; the canvas around a mask
+        - [0, 0, 255]        # id 1 Austenite_AsCast
+        - [0, 255, 255]      # id 2 FreshMartensite_AsCast
+        - [255, 0, 255]      # id 3 EutecticCarbides_all
+        - [135, 100, 65]     # id 4 TemperedMartensite_Q980_inclSecCarb
+        - [0, 255, 0]        # id 5 SecondaryCarbides_Q980
+        - [255, 255, 0]      # id 6 TemperedMartensite_Q980_pure
+        - [247, 148, 29]     # id 7 RetainedAustenite_Q980_0h
+    pairs_with: 0
+    label_key: manual_gt-phase-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw on png-images-colour-masks-zip-canvas-krokicki-454 (raw form) instead of the draft's jpeg-png-zip-canvas-glob-krokicki-65: the 774 Images/<n>.png are 8-bit RGBA PNGs of 12 sizes, and 12 of them (99, 100, 158, 163, 188, 189, 196, 198, 273, 426, 433, 434) have an alpha that is not 255 everywhere, on which that snippet raises at read (all 774 were decoded from the downloaded zip; the draft had not read any). This snippet places an image exactly as that one does and equals it on the other 762 planes"
+  - "alpha drop: the non-opaque pixels are few, 112 to 12,036 per image (at most 0.26% of an image, 60,358 in all), and every one lies within 18 pixels of its image's border; the fully transparent ones hold 255 (mostly 0 in image 426), the partly transparent ones grey values in the image's range. The stored samples are returned as they are, so a crop at the border of one of these 12 images can show a thin white or dark band there. The deposit does not say what these pixels are (they look like the edge left by aligning an image stack; that is a guess), and the masks label them like any other pixel. A human may prefer to leave the 12 images out; no param does that"
+  - "the raw is zcyx with 3 channels although the micrographs are grey: every image has R = G = B at every pixel (all 774 decoded), saved as RGBA; the three c planes are equal. The snippet has no one-plane form"
+  - "label on png-images-colour-masks-zip-canvas-krokicki-454 (label form) instead of the draft's png-rgb-colour-class-ids: the masks are 8-bit RGB colour-coded PNGs of the same 12 sizes as the images, and that snippet needs one size per array and has no canvas. The label gets the raw's url, glob and canvas, so plane k of both is the k-th image and each mask lies on its image's pixels; a mask that is not its image's size raises at read (all 774 pairs have equal sizes)"
+  - "urls: the zip itself for raw and label, with the patterns in params, not the draft's `<zip>::Masks/[0-9]*_Mask.png`: harness fetch and stage fetch every binding url and a zip is one download, and the label's planes must not follow the mask names"
+  - "glob Images/[0-9]*.png for both: anchored at the folder and a digit because the zip holds macOS sidecars inside the picture folders (Images/._8.png and five more, Masks/._91_Mask.png and one more) besides those under __MACOSX/; it matches the 774 images. Planes are sorted by image name as strings: Images/1.png, Images/100.png, Images/101.png, ... The z axis is a stack of independent micrographs, not depth (record dimensionality 2D)"
+  - "masks Masks/{stem}_Mask.png: the record's pairing rule, Images/<n>.png with Masks/<n>_Mask.png; all 774 images have their mask in the zip (checked at open). The masks are found from the image names because their own names sort differently: Masks/100_Mask.png comes first and Masks/1_Mask.png after Masks/19_Mask.png, so the draft's mask glob would have paired image 1 with mask 100"
+  - "canvas [2019, 2889] for both: the largest height and the largest width among the 774 files (of different files: 2019x2764 and 1974x2889), heights 1762 to 2019 and widths 1959 to 2889, measured on the image headers and the mask headers of the downloaded zip, the same values as the draft's. Sizes do not follow number runs, so one array per size is not practical. 13.8% of each array is fill: an image and its mask sit unchanged in the centre of their plane with 0 around them, so a crop near a plane's edge shows a black frame in the raw and unlabelled pixels in the label"
+  - "colours: the PALETTE of the zip's Classes.txt in its order, which is the order of the record's technical.arrays[1].classes: 1 Austenite_AsCast [0,0,255], 2 FreshMartensite_AsCast [0,255,255], 3 EutecticCarbides_all [255,0,255], 4 TemperedMartensite_Q980_inclSecCarb [135,100,65], 5 SecondaryCarbides_Q980 [0,255,0], 6 TemperedMartensite_Q980_pure [255,255,0], 7 RetainedAustenite_Q980_0h [247,148,29]. [0,0,0] is first as id 0 and occurs in no mask: all 774 masks were decoded and hold these 7 colours only (2 to 4 per mask, no in-between colours), so every image pixel has a class 1..7 and id 0 is the canvas fill alone"
+  - "label_key manual_gt-phase-semantic (from the draft): annotations.source manual -> manual_gt; the masks mark the microstructure phases of cast iron, no listed class fits -> phase; one colour per phase class, not per object -> semantic"
+  - "voxel size: none; the snippet reports None and the record's voxel_size_nm is null: the pixel size differs from image to image (13.3 to 104 nm in the deposit's spreadsheet, which this binding does not carry)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
