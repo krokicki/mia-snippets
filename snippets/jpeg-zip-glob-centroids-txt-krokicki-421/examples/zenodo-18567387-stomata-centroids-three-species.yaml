@@ -1,0 +1,79 @@
+record: zenodo-18567387-stomata-centroids-three-species
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f7fd6c37b5ac564ef28d20037f08ab019532a4fa
+raw:
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Ctenanthe)/24h/*10x.jpg"}
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Ctenanthe)/4h/cala4h[!3]*10x.jpg"}
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Ctenanthe)/4h/cala4h3.[!3]10x.jpg"}
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Trandescantia)/*h[0-9].jpg"}
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Trandescantia)/natural/*[!5L].jpg"}
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Trandescantia)/natural/tzn5.jpg"}
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/C02 (Callisia Repens)/*[0-9].jpg"}
+labels:
+  - snippet: jpeg-zip-glob-centroids-txt-krokicki-421
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Ctenanthe)/24h/*10x.jpg", radius: 12}
+    pairs_with: 0
+    label_key: manual_gt-stoma-points
+    segmentation_type: instance
+  - snippet: jpeg-zip-glob-centroids-txt-krokicki-421
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Ctenanthe)/4h/cala4h[!3]*10x.jpg", radius: 12}
+    pairs_with: 1
+    label_key: manual_gt-stoma-points
+    segmentation_type: instance
+  - snippet: jpeg-zip-glob-centroids-txt-krokicki-421
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Ctenanthe)/4h/cala4h3.[!3]10x.jpg", radius: 12}
+    pairs_with: 2
+    label_key: manual_gt-stoma-points
+    segmentation_type: instance
+  - snippet: jpeg-zip-glob-centroids-txt-krokicki-421
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Trandescantia)/*h[0-9].jpg", radius: 4}
+    pairs_with: 3
+    label_key: manual_gt-stoma-points
+    segmentation_type: instance
+  - snippet: jpeg-zip-glob-centroids-txt-krokicki-421
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Trandescantia)/natural/*[!5L].jpg", radius: 4}
+    pairs_with: 4
+    label_key: manual_gt-stoma-points
+    segmentation_type: instance
+  - snippet: jpeg-zip-glob-centroids-txt-krokicki-421
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/Light (Trandescantia)/natural/tzn5.jpg", radius: 4}
+    pairs_with: 5
+    label_key: manual_gt-stoma-points
+    segmentation_type: instance
+  - snippet: jpeg-zip-glob-centroids-txt-krokicki-421
+    urls: ["https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content"]
+    params: {glob: "StomataImagesCentroidsDataset/C02 (Callisia Repens)/*[0-9].jpg", radius: 4}
+    pairs_with: 6
+    label_key: manual_gt-stoma-points
+    segmentation_type: instance
+reasons:
+  - "raw: jpeg-zip-glob as in the draft (one image per z plane in member-name order, RGB samples as c), on seven globs instead of three. An array has one image size and the deposit has three: Ctenanthe 1920x2560 (36 images), Tradescantia and Callisia 1038x1388, and one Tradescantia image, natural/tzn5.jpg, 1034x1336 (the frame header of all 102 JPEGs of the zip was read; its marker image tzn5L.jpg has that size too). The draft's 'Light (Trandescantia)/*[0-9].jpg' opened, since open decodes the first image only, and failed when tzn5.jpg was read ('uint8 (1034, 1336, 3) differs from the first file's uint8 (1038, 1388, 3)'). Tradescantia is therefore three raws: '*h[0-9].jpg' (the 12 images of 24h/ and 4h/, tzn24h1..6 and tzn4h1..6), 'natural/*[!5L].jpg' (tzn1, tzn2.0, tzn3, tzn4, tzn6: not tzn5 and no marker image) and 'natural/tzn5.jpg' alone (cyx, its label yx). Smoke: zcyx (18, 3, 1920, 2560), (15, 3, 1920, 2560), (2, 3, 1920, 2560), (12, 3, 1038, 1388), (5, 3, 1038, 1388), cyx (3, 1034, 1336), zcyx (15, 3, 1038, 1388)"
+  - "LEFT OUT, one image: 'Light (Ctenanthe)/4h/cala4h3.310x.jpg' is byte for byte 'Light (Ctenanthe)/24h/cala24h3.310x.jpg' (same CRC 2652508780 and length 2,861,188 in the zip's directory), and its table cala4h3.310xLcentroids.txt (39 points) is not that image's: drawn on it the points lie between the stomata (greenness around them 37.8, the image's mean 44.9), while the 68 points of 24h/cala24h3.310xLcentroids.txt lie on them (103.8). The 4h image the 39 points belong to is not in the deposit. fnmatch has no 'all but one', so Ctenanthe 4h is two raws that together leave it out: '4h/cala4h[!3]*10x.jpg' (leaves 1, 2, 4, 5, 6: 15 images) and '4h/cala4h3.[!3]10x.jpg' (cala4h3.1 and cala4h3.2). 68 of the record's 69 images are bound"
+  - "globs end in 10x.jpg, [0-9].jpg or [!5L].jpg so that the *L.jpg marker images (record role: other; 33 of them, none for Ctenanthe) are not planes; the label snippet refuses a glob that matches one (it has no table)"
+  - "labels: jpeg-zip-glob-centroids-txt-krokicki-421, one per raw with the raw's urls and glob, which is what makes z index k of a label the points of z index k of its raw (the member names of each pair were compared: equal for all 68 planes). The table of <stem>.jpg is <stem>Lcentroids.txt in its folder (default suffix): tzn1.jpg - tzn1Lcentroids.txt, tzn2.0.jpg - tzn2.0Lcentroids.txt, cala24h2.110x.jpg - cala24h2.110xLcentroids.txt. Both variants are read: Tradescantia and Callisia tables are ImageJ Results tables (CRLF, header ' <tab>X<tab>Y', a first column numbering the rows from 1, coordinates with three decimals), Ctenanthe tables two columns of whole numbers without a header (LF). All 68 tables were read through the snippet: 18,055 points (1,261 + 761 + 73 Ctenanthe, 5,123 + 1,893 + 294 Tradescantia, 8,650 Callisia), every one inside its image, each plane's ids exactly 1..its table's row count"
+  - "x then y in both variants, x the column and y the row: in the headed tables the header says so, and each point is the centroid of a dot of the marker image as ImageJ measures it, pixel k spanning k to k+1 (tzn1L, tzn2.0L and CO2H3L: the dark dots' centroids equal the table's values to 0.000 pixel for all 301, 398 and 644 points), so the marked pixel is floor(y), floor(x). The headerless Ctenanthe tables are x, y as well: first column up to 2548, second up to 1907, on images 2560 wide and 1920 high, and the points lie on the stomata of the images looked at (cala24h2.110x, cala4h2.110x, cala4h2.210x). Whether those whole numbers count from 0 or 1 is not stated; they are used as 0-based indices, at most one pixel off on stomata about 90 pixels across"
+  - "the pairing of every image with its table was tested on the pixels: for each of the 68 planes, the image's local contrast (greenness and brightness, small box minus large box) at its own table's points against the same image at the points of every other table of that image size. The own table stands out by more than 4 standard deviations of the others on 67 planes and by 3.6 on the last (4h/cala4h2.210x.jpg), which was looked at: its points are on its stomata. The left-out pair above is the only one that fails"
+  - "radius 12 for Ctenanthe, 4 for Tradescantia and Callisia: the tables give one point per stoma and no outline, so each point is painted as a disc, a marker and not the stoma's extent. Ctenanthe stomata are about 90 pixels across (record: 347 nm per pixel; a red 100 um scale bar is drawn into the images, 288 pixels long in the three measured, which agrees), and a disc 25 pixels across stays inside one and shows in a 256-pixel crop. Tradescantia and Callisia stomata are 10 to 15 pixels across (record: 4659.35 nm per pixel), and the authors' own marker dots in the *L.jpg images are discs of 69 pixels (Tradescantia) and 89 pixels (Callisia), radius 4.7 and 5.3; radius 4 (49 pixels) stays inside those. No two points of one image are within two radii of each other, so no disc touches another; 13 of the 18,055 discs are cut by the image's edge"
+  - "label_key manual_gt-stoma-points and segmentation_type instance, from the draft (annotations.source manual, record class 'stoma centroid', encoding points-table): ids are the points' numbers in their table, restarting in every image. The discs are point markers, not stoma masks"
+  - "the label dtype warning is expected: the record gives the tables' dtype as 'unknown'; the painted ids are uint16. voxel size: both snippets report None (JPEG and tables state none); the record's page gives 347 nm (Ctenanthe) and 4659.35 nm (the others)"
+  - "not bound: the *L.jpg marker images (derived, the tables hold their content) and StomataNetworksDataset.zip (edge lists derived from the centroids)"
