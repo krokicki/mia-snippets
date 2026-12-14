@@ -1,0 +1,80 @@
+record: zenodo-11126431-pollen-traps-yolo-detection
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f7fd6c37b5ac564ef28d20037f08ab019532a4fa
+raw:
+- snippet: jpeg-yolo-boxes-canvas-krokicki-420
+  urls:
+  - https://zenodo.org/records/11126431/files/IMAGES.zip::IMAGES/*.jpg
+  params:
+    canvas: [2048, 2048]
+labels:
+- snippet: jpeg-yolo-boxes-canvas-krokicki-420
+  urls:
+  - https://zenodo.org/records/11126431/files/IMAGES.zip::IMAGES/*.jpg
+  - https://zenodo.org/records/11126431/files/ANNOTATIONS.zip::ANNOTATIONS/all_5taxa/*.txt
+  params:
+    canvas: [2048, 2048]
+    images_without_table: background
+    boxes: semantic
+    classes: [lycopodium, pinaceae, buxus, quercus, poaceae, oleaceae, pollen_other, edge]
+  pairs_with: 0
+  label_key: manual_gt-pollen-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  jpeg-yolo-boxes-canvas-krokicki-420 for the raw and the label, instead of the draft's jpeg-yolo-boxes-2, which
+  refuses the label at open (608 images without a table) and would refuse the raw at read: the images are not of
+  one size. Both arrays are listed, ordered and sized by the same code
+- >-
+  raw: IMAGES.zip::IMAGES/*.jpg, the record's raw array, 4,098 grey 8-bit JPEGs (all members deflated), one
+  image per z plane in member name order; zyx uint8 (record channels 1), a stack of independent fields of view
+  (record dimensionality 2D), not a volume
+- >-
+  canvas [2048, 2048] on both arrays: the record gives one image's shape (2042 x 2038) and does not say whether
+  the others share it. They do not: the frame headers of all 4,098 members were read while testing (range reads
+  of each member's first 6 kB) and give 178 sizes, 1830 to 2048 pixels high and 1876 to 2048 wide; 118 images
+  are 2048 high, 139 are 2048 wide, none larger, so 2048 x 2048 is the smallest canvas that holds them all. Each
+  image lies unchanged at the top left of its plane, and the strip beyond it (0 to 218 rows, 0 to 172 columns;
+  at most 18 for 3,899 of the images) is 0, which is fill and not data
+- >-
+  label urls: the raw's image glob plus ANNOTATIONS.zip::ANNOTATIONS/all_5taxa/*.txt. A table belongs to the
+  image with its file name stem in the other zip (record alignment_notes), so plane k of the label is the table
+  of image k of the raw. The glob also matches the folder's classes.txt, which the snippet reads as the class
+  list and never as a table (the draft's *_*.txt left it out for jpeg-yolo-boxes-2)
+- >-
+  images_without_table: background: 608 of the 4,098 images have no table in all_5taxa, and the deposit's
+  README.txt says 'For each image, a text file was created if at least one bounding-box was manually annotated
+  in the image. An absence of text file for an image indicates that no bounding-box was annotated'. They are
+  true negatives and read as all-background planes; all 3,490 tables have an image
+- >-
+  classes [lycopodium, pinaceae, buxus, quercus, poaceae, oleaceae, pollen_other, edge]: the names of
+  ANNOTATIONS/all_5taxa/classes.txt in its order (labelImg's class list, the first is id 0), which the snippet
+  reads and requires the binding to repeat; they are the 8 labels the README gives for 'all-5taxa'. The record
+  left classes null. Semantic ids: 1 lycopodium, 2 pinaceae, 3 buxus, 4 quercus, 5 poaceae, 6 oleaceae,
+  7 pollen_other, 8 edge (grains cut by the edge of the field). The tables use every id (919, 581, 712, 1,731,
+  466, 1,859, 4,615 and 1,648 rows)
+- >-
+  boxes: semantic on all_5taxa, as in the draft: the scheme with the most classes; all_0taxon holds the same
+  12,531 boxes with 3 classes and the five 1taxon_ folders subsets of them with 2. A box is filled with its
+  class id + 1, and where boxes overlap the smaller one is on top. label_key manual_gt-pollen-semantic:
+  annotated by hand with labelImg (README), the boxes frame pollen grains and Lycopodium marker spores, one id
+  per class. The record's encoding is boxes-table: these are filled rectangles around the grains, not their
+  outlines, and painting them as a semantic mask is a decision a human should confirm
+- >-
+  box geometry: a row's fractions are of its own image's width and height, read from that image's frame header.
+  All 12,531 rows were painted on their images' sizes while testing: none leaves its image and each keeps
+  pixels; the edges lie on pixel boundaries (99% within 0.0014 px), as labelImg writes pixel rectangles. Drawn
+  on IMAGES/MAU2_2020A_zone1_58.jpg, the two boxes (classes 4 and 0) frame a round one-pored grain and a
+  Lycopodium spore
+- >-
+  smoke warns that the label's dtype uint16 is not the record's float32: the record describes the table's
+  numbers, the array is the boxes painted as ids
+- >-
+  voxel size: none; the snippet reports None and the record's voxel_size_nm is null (the README gives the field
+  of view, 214 x 214 um per image, but no pixel size, and the images differ in size)
+- >-
+  not bound: the other six annotation folders (coarser groupings of the same boxes; each could be a further
+  label of the same raw with its own classes.txt) and YOLOv5_trainedmodels_lastweights.zip (model weights)
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet
