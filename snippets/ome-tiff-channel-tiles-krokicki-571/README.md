@@ -105,8 +105,8 @@ overlaps 1 to 4 tiles of 256 x 256. The file is re-opened for each `read`, from 
 ## Tested on
 
 `s-biad4192-prism-edx-pancreas-em` (BioImage Archive S-BIAD4192): five BigTIFF OME-TIFFs written by tifffile,
-uncompressed 256 x 256 tiles, uint8, one page per channel (26, 26, 21, 11, 5 channels), each page with 5 to 7
-SubIFD levels. The example binds the EM channel of every file, the five GT masks of Figures 2 and 3 whole
+uncompressed 256 x 256 tiles, uint8, one page per channel (26, 26, 21, 11, 5 channels), each page with its
+reduced copies in SubIFDs (5 in Figure 2, 7 in Figure 4_5). The example binds the EM channel of every file, the five GT masks of Figures 2 and 3 whole
 (they are 0 and 255 over the whole image) and the five Expert 1 masks of Figure 4_5 each in its annotated
 rectangle. Reads through the snippet were compared with `tifffile`'s `page.asarray()` on whole pages of
 Figure 2 and on sub-regions (stepped, reversed, integer, empty and windowed selections).
