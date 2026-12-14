@@ -1,0 +1,372 @@
+record: zenodo-15765514-maskterial-2d-material-flakes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: afcaf4ad220cb34e61f33ec02ac4828619e7e53d
+raw:
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneH.zip
+  params:
+    glob: train_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneH.zip
+  params:
+    glob: test_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneM.zip
+  params:
+    glob: train_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneM.zip
+  params:
+    glob: test_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneL.zip
+  params:
+    glob: train_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneL.zip
+  params:
+    glob: test_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_hBN_Thin.zip
+  params:
+    glob: train_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_hBN_Thin.zip
+  params:
+    glob: test_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_MoSe2.zip
+  params:
+    glob: train_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_MoSe2.zip
+  params:
+    glob: test_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WS2.zip
+  params:
+    glob: train_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WS2.zip
+  params:
+    glob: test_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2.zip
+  params:
+    glob: train_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2.zip
+  params:
+    glob: test_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2L.zip
+  params:
+    glob: train_images/*.jpg
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2L.zip
+  params:
+    glob: test_images/*.jpg
+labels:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneH.zip::train_semantic_masks/*.png
+  params: {}
+  pairs_with: 0
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneH.zip::test_semantic_masks/*.png
+  params: {}
+  pairs_with: 1
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneM.zip::train_semantic_masks/*.png
+  params: {}
+  pairs_with: 2
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneM.zip::test_semantic_masks/*.png
+  params: {}
+  pairs_with: 3
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneL.zip::train_semantic_masks/*.png
+  params: {}
+  pairs_with: 4
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneL.zip::test_semantic_masks/*.png
+  params: {}
+  pairs_with: 5
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_hBN_Thin.zip::train_semantic_masks/*.png
+  params: {}
+  pairs_with: 6
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_hBN_Thin.zip::test_semantic_masks/*.png
+  params: {}
+  pairs_with: 7
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_MoSe2.zip::train_semantic_masks/*.png
+  params: {}
+  pairs_with: 8
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_MoSe2.zip::test_semantic_masks/*.png
+  params: {}
+  pairs_with: 9
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WS2.zip::train_semantic_masks/*.png
+  params: {}
+  pairs_with: 10
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WS2.zip::test_semantic_masks/*.png
+  params: {}
+  pairs_with: 11
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2.zip::train_semantic_masks/*.png
+  params: {}
+  pairs_with: 12
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2.zip::test_semantic_masks/*.png
+  params: {}
+  pairs_with: 13
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2L.zip::train_semantic_masks/*.png
+  params: {}
+  pairs_with: 14
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2L.zip::test_semantic_masks/*.png
+  params: {}
+  pairs_with: 15
+  label_key: unknown-flake-semantic
+  segmentation_type: semantic
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneH.zip::RLE_annotations/train_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_GrapheneH.zip::train_images/*.jpg
+  pairs_with: 0
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneH.zip::RLE_annotations/test_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_GrapheneH.zip::test_images/*.jpg
+  pairs_with: 1
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneM.zip::RLE_annotations/train_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_GrapheneM.zip::train_images/*.jpg
+  pairs_with: 2
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneM.zip::RLE_annotations/test_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_GrapheneM.zip::test_images/*.jpg
+  pairs_with: 3
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneL.zip::RLE_annotations/train_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_GrapheneL.zip::train_images/*.jpg
+  pairs_with: 4
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_GrapheneL.zip::RLE_annotations/test_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_GrapheneL.zip::test_images/*.jpg
+  pairs_with: 5
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_hBN_Thin.zip::RLE_annotations/train_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_hBN_Thin.zip::train_images/*.jpg
+  pairs_with: 6
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_hBN_Thin.zip::RLE_annotations/test_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_hBN_Thin.zip::test_images/*.jpg
+  pairs_with: 7
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_MoSe2.zip::RLE_annotations/train_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_MoSe2.zip::train_images/*.jpg
+  pairs_with: 8
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_MoSe2.zip::RLE_annotations/test_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_MoSe2.zip::test_images/*.jpg
+  pairs_with: 9
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WS2.zip::RLE_annotations/train_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_WS2.zip::train_images/*.jpg
+  pairs_with: 10
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WS2.zip::RLE_annotations/test_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_WS2.zip::test_images/*.jpg
+  pairs_with: 11
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2.zip::RLE_annotations/train_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_WSe2.zip::train_images/*.jpg
+  pairs_with: 12
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2.zip::RLE_annotations/test_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_WSe2.zip::test_images/*.jpg
+  pairs_with: 13
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2L.zip::RLE_annotations/train_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_WSe2L.zip::train_images/*.jpg
+  pairs_with: 14
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+- snippet: coco-rle-planes-krokicki-530
+  urls:
+  - https://zenodo.org/records/15765514/files/Real_WSe2L.zip::RLE_annotations/test_annotations_300.json
+  params:
+    images:
+    - https://zenodo.org/records/15765514/files/Real_WSe2L.zip::test_images/*.jpg
+  pairs_with: 15
+  label_key: unknown-flake-instance
+  segmentation_type: instance
+reasons:
+- 'Only the 8 Real_*.zip are bound: the record''s layout and arrays describe their members; the 7 Synthetic_*.zip
+  were not inspected by the record and are left out.'
+- 'One raw per zip and split (train, test), 16 raws, each with two labels: the record says train and test come from
+  independent exfoliation runs, and each folder''s globs are anchored at the folder (train_images/*.jpg with <split>_semantic_masks/*.png),
+  which pair by the shared <uuid> stem in name order (record alignment_notes).'
+- 'jpeg-zip-glob glob per folder: RGB JPEGs become zcyx; smoke on Real_MoSe2 train gave raw [63, 3, 1200, 1920]
+  and labels [63, 1200, 1920], 63 being the record''s MoSe2 train count.'
+- 'segmentation_type semantic for the *_semantic_masks PNGs, not the record''s binary: they hold class ids (the
+  record''s layer classes 1-Layer, 2-Layer, up to 4-Layer in the graphene zips), not 0/1 and not instance ids; the
+  record''s value_range 0..1 came from one sampled mask. In Real_MoSe2 train all 63 PNGs equal, pixel for pixel,
+  the category ids of train_annotations_with_class_300.json as coco-rle-planes-krokicki-530 reads them with ids:
+  semantic.'
+- 'label_key unknown-flake-semantic and unknown-flake-instance: annotations.source is unknown; the masks mark exfoliated
+  2D material flakes (record title and description).'
+- 'The instance label of each raw is the COCO run-length masks of RLE_annotations/<split>_annotations_300.json in
+  the same zip, read by coco-rle-planes-krokicki-530: one uint16 plane per image, each flake its 1-based number
+  among the image''s annotations, an image without annotations a background plane. The file is a zip member, so
+  its url is <zip>::<member>.'
+- 'params.images of each instance label is its raw''s zip and glob written as one glob url (<zip>::<split>_images/*.jpg):
+  it expands to the members jpeg-zip-glob stacks, in the same name order, and each is found by its file name (<uuid>.jpg)
+  among the COCO file''s `images` entries, so plane k of label and raw is the same image. Every image of the 16
+  folders has exactly one entry.'
+- '<split>_annotations_300.json and not another file of RLE_annotations: every zip has it (Real_GrapheneH has no
+  _200 or _full file without classes); it holds the same masks as <split>_annotations_with_class_300.json under
+  one category `foreground`; and its masks cover exactly the nonzero pixels of the *_semantic_masks PNGs bound beside
+  it (all 63 planes of Real_MoSe2 train, the first 40 of Real_GrapheneL train), which the _200 and _full variants
+  of Real_GrapheneL and Real_WSe2L do not (they add smaller flakes). The <n>_shot/run_<k> files are few-shot subsets
+  of the train file and are not bound.'
+- 'ids left at its default instance and no categories: the file has the one category `foreground`, and the layer
+  classes are already bound from the PNGs.'
