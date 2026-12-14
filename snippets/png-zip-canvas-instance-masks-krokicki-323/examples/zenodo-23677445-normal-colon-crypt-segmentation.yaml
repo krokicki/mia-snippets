@@ -1,0 +1,144 @@
+record: zenodo-23677445-normal-colon-crypt-segmentation
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: the 131 camera photos 50HD####.png, all 1536x2048: no fill
+  - snippet: png-zip-canvas-instance-masks-krokicki-323
+    urls:
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/50HD*.png"
+    params: {canvas: [1536, 2048], count: 131}
+  # raw 1: the 86 ROIs of slides 1005466.svs, 1005467, 1005474.svs and 1005475 (379x1378 to 1834x2244)
+  - snippet: png-zip-canvas-instance-masks-krokicki-323
+    urls:
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/10054[67][4-7]*.png"
+    params: {canvas: [1834, 2244], count: 86}
+  # raw 2: the other 76 images: ROIs of slides 1005479.svs, 1005481.svs, 1005491.svs and 2019_*, and multi*, im*, sonni*, 1 to 5 (1490x495 to 6281x5143 and 4292x5773)
+  - snippet: png-zip-canvas-instance-masks-krokicki-323
+    urls:
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/1005479*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/1005481*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/1005491*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/2019_*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/multi*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/im*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/sonni*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/[1-5].png"
+    params: {canvas: [6281, 5773], count: 76}
+labels:
+  # the crypt masks of raw 0's images: 695 files
+  - snippet: png-zip-canvas-instance-masks-krokicki-323
+    urls:
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/50HD*.png"
+    params:
+      canvas: [1536, 2048]
+      count: 131
+      images:
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/50HD*.png"
+    pairs_with: 0
+    label_key: manual_gt-crypt-instance
+    segmentation_type: instance
+  # the gland masks of raw 0's images: 1252 files
+  - snippet: png-zip-canvas-instance-masks-krokicki-323
+    urls:
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/50HD*.png"
+    params:
+      canvas: [1536, 2048]
+      count: 131
+      images:
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/50HD*.png"
+    pairs_with: 0
+    label_key: manual_gt-gland-instance
+    segmentation_type: instance
+  # the crypt masks of raw 1's images: 124 files, 2 of them without an image
+  - snippet: png-zip-canvas-instance-masks-krokicki-323
+    urls:
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/10054[67][4-7]*.png"
+    params:
+      canvas: [1834, 2244]
+      count: 86
+      unpaired: 2
+      images:
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/10054[67][4-7]*.png"
+    pairs_with: 1
+    label_key: manual_gt-crypt-instance
+    segmentation_type: instance
+  # the gland masks of raw 1's images: 36 files, 1 of them without an image
+  - snippet: png-zip-canvas-instance-masks-krokicki-323
+    urls:
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/10054[67][4-7]*.png"
+    params:
+      canvas: [1834, 2244]
+      count: 86
+      unpaired: 1
+      images:
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/10054[67][4-7]*.png"
+    pairs_with: 1
+    label_key: manual_gt-gland-instance
+    segmentation_type: instance
+  # the crypt masks of raw 2's images: 225 files, 4 of them without an image
+  - snippet: png-zip-canvas-instance-masks-krokicki-323
+    urls:
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/1005479*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/1005481*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/1005491*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/2019_*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/multi*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/im*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/sonni*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation/[1-5]_*.png"
+    params:
+      canvas: [6281, 5773]
+      count: 76
+      unpaired: 4
+      images:
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/1005479*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/1005481*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/1005491*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/2019_*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/multi*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/im*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/sonni*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/[1-5].png"
+    pairs_with: 2
+    label_key: manual_gt-crypt-instance
+    segmentation_type: instance
+  # the gland masks of raw 2's images: 157 files
+  - snippet: png-zip-canvas-instance-masks-krokicki-323
+    urls:
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/1005479*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/1005481*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/1005491*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/2019_*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/multi*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/im*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/sonni*.png"
+      - "https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip::Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Annotation_gland/[1-5]_*.png"
+    params:
+      canvas: [6281, 5773]
+      count: 76
+      images:
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/1005479*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/1005481*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/1005491*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/2019_*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/multi*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/im*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/sonni*.png"
+        - "Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/*/Images/[1-5].png"
+    pairs_with: 2
+    label_key: manual_gt-gland-instance
+    segmentation_type: instance
+reasons:
+  - "png-zip-canvas-instance-masks-krokicki-323 for raw and labels instead of the draft's png-instance-masks-zip: the 293 training images differ in height and width (379x1378 to 6281x5143 and 4292x5773), every mask file has its own image's height and width, and 3 images have no crypt mask and 104 no gland mask, which gave the draft's labels 292 and 131 planes against 293. This snippet puts each image on a z plane of one canvas, places its masks' ids exactly as the image, and gives an image without a mask file a background plane"
+  - "raw: training/raw_patches_wsi (original colours, record) and not training/color_normalized, a derived copy with the same masks; Inference/ is unlabelled and not bound. The three split folders (train 221, valid 24, test 48) are bound together, as in the draft: urls with */Images/"
+  - "three raws by image name instead of one, so that planes are not mostly fill: on one canvas for all 293 ([6281, 5773]) 89% of the pixels would be fill. raw 0: the 131 camera photos 50HD####.png, every one 1536x2048, canvas [1536, 2048], no fill. raw 1: the 86 ROIs of slides 1005466.svs, 1005467, 1005474.svs and 1005475 (glob 10054[67][4-7]*), canvas [1834, 2244], the largest height and width among them. raw 2: the other 76 images (slides 1005479.svs, 1005481.svs, 1005491.svs, 2019_*, and multi*, im*, sonni*, 1.png to 5.png), canvas [6281, 5773], 76% fill. A human may prefer other groups; a group is only a set of urls"
+  - "canvas: each image sits unchanged at row (H - h) // 2 and column (W - w) // 2 of its plane with 0 around it, which is not data; its masks' ids are placed the same way. The sizes are those of every image's mask files (all 2,489 read; the masks of one image agree), and the snippet checks at read that a mask has the size its image's header states (checked on the 7 planes read through it)"
+  - "the images are 8 bit RGB; the three camera photos looked at (test/50HD0003.png, train/50HD0065.png, valid/50HD0084.png, the record's sample) are JPEG files with Exif (orientation 1) under a .png name, where the record says png/deflate, so they are lossy; the two WSI ROIs looked at are RGB PNGs. The snippet goes by the first bytes. How many of the 293 are JPEG was not counted (one request per file on a host that limits requests)"
+  - "labels: one binary grey PNG per object in Annotation/ (crypts) and Annotation_gland/ (glands), beside Images/, named <image stem>_<n>.png; 171 gland masks are named <image stem>_<n>_.png instead and are read as the same thing (no image has both an _<n> and an _<n>_ of one number). The instance id is <n>, the dataset's own numbering, so ids have gaps where a number is missing (50HD0069 glands start at 2). segmentation_type instance; ids restart in every plane"
+  - "mask values: 2,457 of the 2,489 files hold {0, 255}, 19 hold {0, 249} or {0, 251}, 2 are all 0 (50HD0126_22 and 50HD0143_34 in Annotation_gland: an id without pixels), and 11 have a soft edge (values between 0 and 255 on at most 0.09% of their pixels). A pixel is in the object when its value is more than half the file's largest value"
+  - "overlap: 0.75% of the pixels a crypt mask covers and 0.55% of those a gland mask covers are covered by more than one mask (82 and 66 images); such a pixel gets the id of the mask covering fewer pixels, so the smaller object is whole"
+  - "unpaired 2 (label 2), 1 (label 3), 4 (label 4): seven mask files have no image in Images/ and so no plane; they are left out knowingly. Annotation/: '1005466.svs (1, 12899, 8752, 1199, 798)_1.png', '1005481.svs (1, 50813, 53122, 1714, 1619)_1.png' to '_4.png', and '1005467 (1, 8330, 22110, 1367, 609).png', which has no _<n>: it is a mask (609x1367 grey, 0 and 255, one object of 84,915 pixels), not a copy of an image, and no image of that name exists in any split, so there is no plane of it to read. Annotation_gland/ (valid): '1005465 (1, 10761, 27004, 1602, 634) 1_.png'"
+  - "count 131 / 86 / 76 (293 together) from the zip's listing (record: listing_complete), on raws and labels, so a changed zip is noticed instead of shifting z. z is the order of member names (test, train, valid, then file name), not depth: each array is a stack of independent 2D images (record dimensionality 2D)"
+  - "label_key: annotations.source manual -> manual_gt; classes crypt and gland from the record's array classes; one instance per file -> instance. Label dtype uint16 (ids) where the record says uint8 (the binary files): smoke warns, nothing is wrong"
+  - "voxel size: none; the snippet reports None and the record's voxel_size_nm is null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
