@@ -73,8 +73,8 @@ reasons:
   B, 512 uncompressed float32 pages of 1024x1024 in strips, an IFD after every page (record technical.arrays; the
   match report). tiff-series-glob reads the same content but opens a file over 64 MB by walking all 512 IFDs (one
   request per IFD, hundreds of MB) and gives up after four tries, and ftp.ebi.ac.uk refuses about 4 in 10 new
-  connections as reached from the job ('ProxyError: 502 Bad Gateway'); this snippet opens from the first, second and last IFD, reads the IFD and
-  the rows of the planes it is asked for, and tries each step up to 12 times.'
+  connections as reached from the job (ProxyError: 502 Bad Gateway); this snippet opens from the first, second
+  and last IFD, reads the IFD and the rows of the planes it is asked for, and tries each step up to 12 times.'
 - 'The same snippet for the five masks, for its retries: each is one deflated uint32 TIFF of 5.0-6.3 MB (record
   technical.arrays), under the snippet''s 64 MiB, so it is read whole in one request and decoded a page at a time,
   as tiff-series-glob would read it.'
