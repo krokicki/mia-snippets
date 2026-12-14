@@ -1,0 +1,11 @@
+name: swc-centrelines-tiff-voxel-centres-krokicki-524
+spec_version: 1
+summary: "A label only. Centre lines in SWC files (text: `id type x y z radius parent` lines, parent -1 at a root, no offset and no transform file) whose coordinates are voxel indices of one TIFF stack, drawn as a zyx label on the grid of that stack. urls, told apart by their content, in any order: exactly one TIFF (read for its grid only: tifffile's first series, a stack of grey pages, never a pixel; a deflated zip member is fetched whole) and one or more SWC files (plain urls, zip members or a glob over a zip's members). x is the column, y the row, z the page, and a whole number is the CENTRE of a voxel: a node marks the voxel floor((x, y, z) + 0.5), counted from 0 (voxel i holds i - 0.5 <= x < i + 0.5; measured, not voxel corners and not 1-based); with `edges` the voxels on the straight line from each node to its parent are marked too. A marked voxel holds 1 (`ids` one, the default: semantic, uint8) or the number of its tree (`ids` tree: uint16). 0 is background. A node outside the grid is refused. No voxel size (the SWC states no unit)."
+formats: [other, tiff]
+containers: [http, s3, zip]
+params:
+  edges: {type: bool, required: false, doc: "default false: only the voxel of each node is marked. true: every voxel that the straight line from a node to its parent passes through is marked as well, so a centre line is connected face to face even where two nodes in a row lie in voxels that only touch at an edge or a corner, or further apart. The SWC states the parent of every node, so the line is the file's; whether to draw it is the binding's choice. Reason required in binding"}
+  ids: {type: str, required: false, doc: "'one' (default) or 'tree'. one: every marked voxel is 1, whatever its file or tree: a semantic centre line (uint8). tree: a marked voxel holds the number of its tree, a root (parent -1) and every node below it, the trees numbered from 1 in the order of their root lines, through the SWC urls in their order (uint16); where two trees meet in a voxel the lower number keeps it. Choose tree only where a source says that a tree is one object (a neuron, a vessel): a line that leaves the stack and comes back is several trees. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [zenodo-15589145-pointtree-axon-training-blocks]
+supersedes: null
