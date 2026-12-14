@@ -1,0 +1,43 @@
+record: zenodo-3229434-crcn-ne-metaphase-chromosomes
+record_commit: f93035c30cceeada87ae8ce65a9fac28ce7c0f02
+snippets_commit: afcaf4ad220cb34e61f33ec02ac4828619e7e53d
+raw:
+  # the 74 metaphase images, zcyx (74, 3, 1536, 2048) uint8, z in the order of the file number (1.tif is z 0)
+  - snippet: tiff-tar-glob-threshold-krokicki-523
+    urls: ["https://zenodo.org/api/records/3229434/files/CRCN_NE_chromosomes_dataset.tar/content"]
+    params:
+      read: samples
+      members: "CRCN_NE_chromosomes_dataset/original_images/*.tif"
+      start: 527881216
+      count: 74
+      key: '/(\d+)\.tif$'
+labels:
+  # the labelled image of each metaphase as a mask, zyx (74, 1536, 2048) uint8 0/1
+  - snippet: tiff-tar-glob-threshold-krokicki-523
+    urls: ["https://zenodo.org/api/records/3229434/files/CRCN_NE_chromosomes_dataset.tar/content"]
+    params:
+      read: mask
+      threshold: 128
+      members: "CRCN_NE_chromosomes_dataset/rotulated_images/*.tif"
+      start: 1226309120
+      count: 74
+      key: '/(\d+)\.tif$'
+      pair_members: "CRCN_NE_chromosomes_dataset/original_images/*.tif"
+      pair_key: '/(\d+)\.tif$'
+      pair_start: 527881216
+    pairs_with: 0
+    label_key: unknown-chromosome-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-tar-glob-threshold-krokicki-523 for raw and label: the record's only data URL is one plain, uncompressed tar of 1,944,609,280 bytes whose members are single-image TIFFs, and no other snippet decodes TIFF members of a plain tar (png-jpeg-tar-glob-krokicki-171, the draft's, walks the tar the same way but fails on 'not a PNG or JPEG file: header=II*'). The tar's plain URL is bound and the members are named by params.members, because io reads '::' as a zip member. z is a stack of independent 2D images (record dimensionality 2D), not a depth"
+  - "members CRCN_NE_chromosomes_dataset/original_images/*.tif (raw) and CRCN_NE_chromosomes_dataset/rotulated_images/*.tif (label), from the draft and the record's path_pattern: the metaphase images and their labelled ('rotulated') images"
+  - "start 527881216 (raw) and 1226309120 (label), from the draft: the bytes of the tar headers of original_images/1.tif and rotulated_images/1.tif, the first file of each folder. Both were read here and are those headers (members of 9,437,492 and 9,459,640 bytes). They are needed because a walk from the tar's first byte passes the cutout folders first, about 200 MB of requests on a host that answers 5 to 13 range requests a minute"
+  - "count 74 on both, from the draft: the record says 74 originals and 74 label images. The walk from each start found 74 matches and stopped at the 74th; tar stores a folder's files together, so none lies behind it"
+  - "key /(\\d+)\\.tif$ on both, from the draft: the record says label and raw pair by file number. Each array is ordered by that number, naturally (1, 2, ..., 74; the tar stores them as text, 1, 10, 11, ...), so z index k of both is file k+1"
+  - "pair_members, pair_key and pair_start on the label are the raw's members, key and start: open_array walks the raw's folder as well and raises unless its 74 file numbers are exactly the label's 74, so the pairing by name is checked at every open and not only argued here. Checked on pixels as well: over the middle 768 rows of planes 0, 36 and 73 the raw's green sample has a mean of 78.6, 101.1 and 92.9 under its own mask against 159.3, 137.6 and 155.9 outside it, and 133.3 to 155.8 under the mask of another of the three planes"
+  - "read samples on the raw: RGB uint8 2048 x 1536 per file (record technical.arrays[0], axes yxs), the samples read as c, so the array is zcyx (74, 3, 1536, 2048). Every one of the 74 files is uncompressed, in 10 strips of 170 rows (all 74 directories read at open). No voxel size: the files carry only 300 per inch and the record found none"
+  - "read mask on the label: the label images are RGB pictures, not ids (record: 6,411 colours in rotulated_images/1.tif, black ground, white chromosomes, anti-aliased near-white edges, saved by Adobe Photoshop), so they are bound as a 0/1 mask, zyx (74, 1536, 2048) uint8, and never as samples. All 74 are RGB uint8 2048 x 1536 with 3 samples, uncompressed, one strip and one page (directories read at open); they are 9,455,964 to 18,971,428 bytes, the excess being editor metadata in tags the snippet skips"
+  - "threshold 128 is the binder's choice, not the authors': the deposit states no cut. The snippet's count of the grey values (binding without threshold) gave for rotulated_images/1.tif 0: 98.003%, 1..63: 0.154%, 64..127: 0.039%, 128..191: 0.047%, 192..254: 0.167%, 255: 1.589%, and for 10.tif 0: 98.545%, 1..63: 0.030%, 64..127: 0.011%, 128..191: 0.009%, 192..254: 0.009%, 255: 1.396%: nearly every pixel is pure black or pure white and the cut decides only the 0.06% to 0.4% of edge pixels between. 128 is the midpoint: an edge pixel counts to the chromosome when it is at least half white"
+  - "segmentation_type binary and label_key unknown-chromosome-semantic, from the draft: the Zenodo description calls the rotulated images the labeling of the metaphases; touching chromosomes are one white region, so the mask is neither instance ids nor several classes. annotations.source is unknown -> unknown; class chromosome; binary folds to semantic in the key"
+  - "cutout folders (adaptative_segmentation_cutouts, colorful_cutouts) are left unbound, as in the draft: per-crop class examples of differing size whose crop coordinates are not stored (record technical.arrays[2]), so they pair with no raw plane; they are also LZW-compressed, which this snippet does not read"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
