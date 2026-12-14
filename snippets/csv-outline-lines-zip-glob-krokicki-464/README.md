@@ -59,8 +59,8 @@ range raises `NeedsFetch` and is staged whole with `io.fetch`.
 
 - A pixel belongs to an outline when its **centre** lies inside the closed polygon (even-odd rule), vertex
   (x, y) taken as a point of the continuous image plane in which pixel `(row, col)` spans
-  `[col, col + 1) x [row, row + 1)`. A centre exactly on an edge belongs to the polygon whose interior is to
-  its right.
+  `[col, col + 1) x [row, row + 1)`. A centre exactly on an edge is inside when the interior is to its right
+  or below it, so two outlines that share an edge never both claim a pixel.
 - Outlines are painted largest first, so where two overlap the smaller one is on top.
 - `access` is `plane`: a region of a plane costs parsing and filling that plane's whole CSV (and reading its
   image's header, to check it has the array's (Y, X)); the last plane is kept.
