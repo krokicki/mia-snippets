@@ -1,0 +1,67 @@
+record: zenodo-15210103-md-as-2025-activated-sludge-microfauna
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f87632af25962a22c772c7ed28598c0b3b5807ef
+raw:
+  - snippet: jpeg-voc-zip-empty-boxes-krokicki-482    # raw 0: the 3989 images of 1216x1824 (height x width)
+    urls: ["https://zenodo.org/records/15210103/files/annotated%20dataset.zip"]
+    params: {images: "train_val_test/images/*.JPG", annotations: "train_val_test/labels/*.xml", size: [1216, 1824]}
+  - snippet: jpeg-voc-zip-empty-boxes-krokicki-482    # raw 1: the 11 images of 1824x2736 (height x width)
+    urls: ["https://zenodo.org/records/15210103/files/annotated%20dataset.zip"]
+    params: {images: "train_val_test/images/*.JPG", annotations: "train_val_test/labels/*.xml", size: [1824, 2736]}
+labels:
+  - snippet: jpeg-voc-zip-empty-boxes-krokicki-482
+    urls: ["https://zenodo.org/records/15210103/files/annotated%20dataset.zip"]
+    params:
+      images: "train_val_test/images/*.JPG"
+      annotations: "train_val_test/labels/*.xml"
+      size: [1216, 1824]
+      boxes: instance
+      classes: [Ar, Do, Eu, Mo, Ne]
+    pairs_with: 0
+    label_key: manual_gt-microfauna-instance
+    segmentation_type: instance
+  - snippet: jpeg-voc-zip-empty-boxes-krokicki-482
+    urls: ["https://zenodo.org/records/15210103/files/annotated%20dataset.zip"]
+    params:
+      images: "train_val_test/images/*.JPG"
+      annotations: "train_val_test/labels/*.xml"
+      size: [1216, 1824]
+      boxes: semantic
+      classes: [Ar, Do, Eu, Mo, Ne]
+    pairs_with: 0
+    label_key: manual_gt-microfauna-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-voc-zip-empty-boxes-krokicki-482
+    urls: ["https://zenodo.org/records/15210103/files/annotated%20dataset.zip"]
+    params:
+      images: "train_val_test/images/*.JPG"
+      annotations: "train_val_test/labels/*.xml"
+      size: [1824, 2736]
+      boxes: instance
+      classes: [Ar, Do, Eu, Mo, Ne]
+    pairs_with: 1
+    label_key: manual_gt-microfauna-instance
+    segmentation_type: instance
+  - snippet: jpeg-voc-zip-empty-boxes-krokicki-482
+    urls: ["https://zenodo.org/records/15210103/files/annotated%20dataset.zip"]
+    params:
+      images: "train_val_test/images/*.JPG"
+      annotations: "train_val_test/labels/*.xml"
+      size: [1824, 2736]
+      boxes: semantic
+      classes: [Ar, Do, Eu, Mo, Ne]
+    pairs_with: 1
+    label_key: manual_gt-microfauna-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-voc-zip-empty-boxes-krokicki-482 instead of the draft's jpeg-voc-zip-canvas-krokicki-28, which raises at open on a box that keeps no pixel: train_val_test/labels/230220095405.xml, box 2, 'Ar', x 766..766, y 110..111 has zero width. This snippet leaves such a box out of its plane and counts them at open: it is the only one among the 5,821 boxes of the 4,000 XMLs. It lies in the bottom right corner of box 3 of the same file ('Ar', x 697..768, y 40..113), a stray click. The file is plane 3284 of raw 0; its instance plane holds ids 1 and 3 (the objects keep their numbers in the file), its semantic plane id 1"
+  - "size, two raws instead of the draft's one: the XMLs state two image sizes, 1216x1824 (height x width; 3,989 files, 5,804 boxes) and 1824x2736 (11 files, 17 boxes; names 220624154723_* and 220624160824_*), which the snippet lists when `size` fits no file. The record's shape 1216x1824 is that of the one image it sampled (shape_varies null). With `size` each array holds the images of one size and nothing is added; on one canvas (no `size`) every plane would be 1824x2736 and 55% of the array would be fill"
+  - "urls: the zip itself, with the folders in params.images and params.annotations, as the snippet requires: harness fetch and stage fetch every binding url, and the zip is one download where two member globs would be 8,000 requests. Record technical.layout gives train_val_test/images (4000 .JPG) and train_val_test/labels (4000 .xml)"
+  - "images and annotations are given alike to each raw and its labels, so all hold the same file in the same plane: the snippet pairs JPEG and XML by file name (record alignment_notes: labels/<stem>.xml pairs with images/<stem>.JPG) and raises on a file without partner; all 4,000 names have both. Planes are in name order as strings (220614141750_1200 is plane 0 of raw 0); they are independent photographs, not a volume (record dimensionality 2D)"
+  - "no samples are dropped: the raws are zcyx with c = R, G, B (record channels 3, axes yxs)"
+  - "classes [Ar, Do, Eu, Mo, Ne]: the record has none (classes null; the abbreviation key is not in the archive, record technical.notes). They are every <name> the 4,000 XMLs use, as the snippet's error lists them with their object counts, in alphabetical order: 'Ar' (2808), 'Do' (1352), 'Eu' (432), 'Mo' (669), 'Ne' (560). Semantic ids 1..5 are these positions. The same list for both sizes (the 11 larger images use only 'Do' and 'Mo'), so an id means one class in both"
+  - "two labels per raw, instance (each box filled with its object number in its file) as in the draft and semantic (each box filled with its class id). The draft left semantic out because the names were not known: its snippet stopped at the empty box before it could list them. Label keys: annotations.source manual -> manual_gt; class microfauna from the record title (boxes mark microfauna of five classes); kind instance and semantic"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the annotations are bounding boxes, and the labels are filled rectangles, not outlines of the organisms: 2.0% of the pixels of raw 0 and 2.9% of raw 1 lie in a box, and a consumer must not take them for pixel-accurate masks. The meaning of the five abbreviations is not in the archive either"
+  - "where boxes overlap the smaller box is on top and a pixel carries one value: 166 of the 5,803 painted boxes of raw 0 lose some pixels to a smaller box, none is hidden completely, and no box of raw 1 overlaps another. No box reaches past its image, so none is cut"
+  - "voxel size: none; the snippet reports None (JPEG and VOC XML carry no pixel size) and the record's voxel_size_nm is null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
