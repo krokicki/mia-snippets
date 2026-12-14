@@ -97,6 +97,9 @@ on their objects in `harness preview`'s overlays. None of this needs `harness de
 - Blank tiles are told by their byte count, after one of them was decoded. A tile outside the block with data
   that happens to compress to exactly the blank tile's size would be left out; inside the block nothing is
   judged, every tile is read as stored.
+- Padding of a value other than the writer's fill (white around a brightfield image, say) is not a single
+  value in the partial tiles at the image's right and bottom edge. Those tiles count as data and the cutout
+  then reaches those edges: more is kept, nothing is lost. The example pads with 0.
 - The cutout is of whole tiles: blank pixels inside the block's tiles stay (the example's block has empty
   corners, and a crop there is rejected by the harness's content filter as before).
 - Crop boxes are in the cutout's frame. Canvas coordinates are the box plus the cutout's first row and column.
