@@ -1,0 +1,63 @@
+record: empiar-10201-microglia-sbem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d93420a515187754f864751df4b87a04e8dae3bd
+raw:
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10201/data/Dataset1.tif"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10201/data/Dataset2.tif"]
+    params: {}
+labels:
+  - snippet: imod-model-mask-krokicki-494
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10201/data/Dataset1Model"]
+    params: {objects: "3", y_origin: bottom}
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-494
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10201/data/Dataset1Model"]
+    params: {objects: "1", y_origin: bottom}
+    pairs_with: 0
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-494
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10201/data/Dataset1Model"]
+    params: {objects: "6", y_origin: bottom}
+    pairs_with: 0
+    label_key: manual_gt-phagolysosome-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-494
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10201/data/Dataset2Model"]
+    params: {objects: "1", y_origin: bottom}
+    pairs_with: 1
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-494
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10201/data/Dataset2Model"]
+    params: {objects: "2", y_origin: bottom}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-494
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10201/data/Dataset2Model"]
+    params: {objects: "3", y_origin: bottom}
+    pairs_with: 1
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-494
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/10201/data/Dataset2Model"]
+    params: {objects: "6", y_origin: bottom}
+    pairs_with: 1
+    label_key: manual_gt-phagolysosome-semantic
+    segmentation_type: binary
+reasons:
+  - "raw: Dataset1.tif and Dataset2.tif are uncompressed ImageJ stacks at plain https URLs (classic TIFF, uint8, one page per section; record: zyx 389 and 515 x 2380 x 3172), so tiff-zip-member-krokicki-17 with default params; smoke opens them as (389, 2380, 3172) and (515, 2380, 3172)"
+  - "labels with imod-model-mask-krokicki-494: the record's label arrays are IMOD binary contour models (IMODV1.2, 13 objects each, 140,544,763 B). Each model states the image of its own file (x, y, z = 3172, 2380, 389 and 3172, 2380, 515) and holds the contours of the whole 904-section stack, shifted to that file: Dataset1Model's z run 0..903, Dataset2Model's -389..514. The snippet draws the sections 0..nz-1 and drops the others, so DatasetNModel pairs with DatasetN.tif as the record's alignment_notes say"
+  - "objects are chosen by number from the list the snippet gives in its error for objects: '99' (number, name, colour): 1 'Microglia' rgb(249,204,130) is the record's class 'microglia cell body' -> cell; 2 'Nucleus' rgb(0,0,14) -> nucleus; 3 'Mitochondria' rgb(228,88,39) -> mitochondria; 6 'Phagolysosomes' rgb(127,70,150) is the record's 'lyso-phagosomes' -> phagolysosome. The names decide: additional_details.txt gives colours of the Blender video (cell body dark grey), which are not the colours of the model for objects 1 and 2. Objects 4, 5 and 7..13 (Golgi apparatus, endosomes, centrioles, vesicles and others) are no class of the record and are not bound"
+  - "y_origin: bottom for every label: the raws are TIFF stacks, whose rows are stored top-down and which 3dmod turns over at load, so row = ny - y. Measured on Dataset2.tif plane 230 (README): the nucleus outline lies on the dark envelope at -0.93 sd with bottom and at -0.04 sd with top, and falls off on the planes before and after (231: -0.77, 225: -0.35, 240: -0.01), so z needs no shift either"
+  - "draw and between are left at their defaults (fill; mesh): every object is closed and meshed, each class is a body (cell, nucleus, mitochondrion, phagolysosome), and the mesh fills the sections where a contour of a body was not drawn"
+  - "object 1 holds one contour of 58 points whose first point sits on the section below the other 57 (the contour imod-model-mask refused the object for); the snippet draws it on the section of the 57, and the opened array lists it as `stray`. On sections 167 and 171 of Dataset2Model the mesh of object 1 has a hole (23 and 50 rows): there the section's own contours are drawn"
+  - "Dataset1Model object 2 'Nucleus' is not bound to Dataset1.tif: its contours are on z 432..803 of the whole stack, none in the 389 sections of Dataset1.tif (the snippet refuses it, naming those sections), which is why the mask of object 2 measured 0 on every plane. The same holds for objects 4 and 7"
+  - "annotations.source manual -> manual_gt; one {0,1} mask per class -> segmentation_type binary, key kind semantic. Only one cell of the volume is modelled: 0 means 'not this cell's', other cells and their organelles are unlabelled"
+  - "the label entries of Dataset1Model start with an ordinary object (3) before object 1, as the issue asks"
