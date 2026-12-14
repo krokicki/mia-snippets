@@ -1,0 +1,49 @@
+record: s-biad1989-colopola-colorectal-polarimetry
+record_commit: f93035c30cceeada87ae8ce65a9fac28ce7c0f02
+snippets_commit: 185fafd87f98c767404d14010b575e9acfd0d436
+raw:
+  # raw 0: normal, 288 slice folders x 36 polarization states = 10,368 files; czyx (36, 288, 1024, 1280)
+  - snippet: tiff-tsv-manifest-folder-channels-krokicki-472
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/989/S-BIAD1989/Files/full_list2.tsv"]
+    params:
+      column: Files
+      where: {Label: "0"}
+      sample: 0
+      channels: [HH, HL, HM, HP, HR, HV, LH, LL, LM, LP, LR, LV, MH, ML, MM, MP, MR, MV, PH, PL, PM, PP, PR, PV, RH, RL, RM, RP, RR, RV, VH, VL, VM, VP, VR, VV]
+      count: 288
+  # raw 1: cancer, the 283 slice folders that hold all 36 states = 10,188 files; czyx (36, 283, 1024, 1280)
+  - snippet: tiff-tsv-manifest-folder-channels-krokicki-472
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/989/S-BIAD1989/Files/full_list2.tsv"]
+    params:
+      column: Files
+      where: {Label: "1"}
+      exclude: "cancer/CLC12007/*"
+      sample: 0
+      channels: [HH, HL, HM, HP, HR, HV, LH, LL, LM, LP, LR, LV, MH, ML, MM, MP, MR, MV, PH, PL, PM, PP, PR, PV, RH, RL, RM, RP, RR, RV, VH, VL, VM, VP, VR, VV]
+      count: 283
+  # raw 2: cancer/CLC12007, the one slice folder without HM.tif, 35 files; czyx (35, 1, 1024, 1280)
+  - snippet: tiff-tsv-manifest-folder-channels-krokicki-472
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/989/S-BIAD1989/Files/full_list2.tsv"]
+    params:
+      column: Files
+      where: {Label: "1"}
+      pattern: "cancer/CLC12007/*"
+      sample: 0
+      channels: [HH, HL, HP, HR, HV, LH, LL, LM, LP, LR, LV, MH, ML, MM, MP, MR, MV, PH, PL, PM, PP, PR, PV, RH, RL, RM, RP, RR, RV, VH, VL, VM, VP, VR, VV]
+      count: 1
+labels: []
+reasons:
+  - "tiff-tsv-manifest-folder-channels-krokicki-472 instead of the draft's tiff-jpeg-voc-zip-glob: the draft binds 2 of the 572 slice folders, because one glob url per folder needs 572 directory listings, which failed smoke twice in round 1 (502 Bad Gateway, then an empty listing of normal/NCL1103/). This snippet takes every file's path from the deposit's manifest and lists nothing: open fetches the manifest and one file. Every TIFF file the manifest names is bound"
+  - "urls: the manifest, https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/989/S-BIAD1989/Files/full_list2.tsv (529,824 bytes; tab-separated, header Files<TAB>Label, 20,592 rows such as normal/NCL0101/HH.tif<TAB>0). The files are below the manifest's folder, at <folder of the manifest>/<Files>; delimiter is left at its default, tab"
+  - "column Files: the column that holds each file's path, <class>/<slice folder>/<state>.tif. The snippet takes the path up to its last '/' as the z plane's folder and the name without .tif as the channel"
+  - "layout czyx, one z plane per slice folder and one channel per polarization-state file (the issue's suggested layout): the 36 files of a folder are images of one field of one tissue section under the 36 input/output polarization-state pairs (each of H, V, P, M, L, R), which is the record's imaging.channels 36. z is not depth: the planes are separate sections, ordered by folder name as strings (normal/NCL0101 is z 0 of raw 0, normal/NCL1103 z 48, normal/NCL1103.2 z 49). The harness draws each crop from one (c, z) plane, i.e. one file"
+  - "where {Label: \"0\"} / {Label: \"1\"}: one group of arrays per class, the record's only annotation (Label 0 = top folder normal/, 288 folders; Label 1 = cancer/, 284 folders; every row's Label agrees with its top folder). There is no label array"
+  - "exclude 'cancer/CLC12007/*' on raw 1 and pattern 'cancer/CLC12007/*' on raw 2: that folder has no HM.tif. The manifest's lines 11056 and 11066 both name cancer/CLC12007/MH.tif (line 11056 stands where the other folders have HM.tif), the folder's directory index lists 35 files and cancer/CLC12007/HM.tif answers 404; full_list2.json has the same two MH.tif entries with one size (1,561,046 B, the served file's). An array has one set of channels, so the folder is left out of raw 1 (the snippet's open error names it) and bound as raw 2 with its 35 states; a path named twice is one file. Whether the served MH.tif is the MH or the HM image cannot be told from the deposit"
+  - "channels: the 36 state names sorted as strings (HH, HL, HM, HP, HR, HV, LH ... VV) on raws 0 and 1, and the same without HM on raw 2, where c 2 is therefore HP and every later state sits one index lower than in raws 0 and 1. Given so that c is pinned by name: open fails if a folder of the manifest holds other names"
+  - "sample 0: the files are RGBA (YXS (1024, 1280, 4) uint8, photometric RGB, extra sample unassociated alpha) and c is taken by the files, so one stored sample is read: the first (red), which holds the signal (record alignment_notes; the issue's 4-file measurement). Measured through this snippet on all 215 files of six folders (normal/NCL0101, NCL1103, NCL3905, cancer/CLC11001, CLC23029.3, CLC12007): sample 0 spans 0..255 in every folder (file maxima 78 to 255); sample 2 never exceeds 21; sample 3 (alpha) is 255 everywhere; sample 1 is the next reason's"
+  - "sample 0 is clipped in bright files, and what sample 1 holds is the part above the clip, which this binding does not read: sample 1 exceeds 20 in 0.31% of the 215 files' pixels (113 files have such a pixel, 50 have more than 0.1% of them; the most is 6.8%, normal/NCL3905/RL.tif), and only where sample 0 is at the top of its range: in normal/NCL1103.2/RL.tif, where 16% of sample 0 is 255, 86% of those pixels have sample 0 = 255; in normal/NCL3905/LR.tif, where sample 0 ends at 250, their sample 0 is 219 or more in 95% and never below 114. 1.4% of the 215 files' pixels have sample 0 = 255. So a crop shows saturated highlights as the red sample stores them; no sample is added to another, a reader does not combine values"
+  - "count 288, 283 and 1: the folders each array selects; 288 x 36 + 283 x 36 + 35 = 20,591 files, which is every TIFF the manifest names (its 20,592 rows less the repeated one; the record's n_items counts rows). Open fails if the manifest changes these numbers, instead of shifting z"
+  - "shape (36, 288, 1024, 1280), (36, 283, 1024, 1280) and (35, 1, 1024, 1280) uint8: the record's 1024 x 1280 uint8, shape_varies false. The first file of each array gives height, width and dtype; a file that differs raises when it is read, naming it. Read through the snippet and compared with files downloaded apart and decoded with tifffile, sample 0 equal in every pixel: normal/NCL0101/HH, then normal/NCL1103/HH and VV (the folder whose listing came back empty in round 1), normal/NCL1103.2/RL, cancer/CLC23029.3/PM, cancer/CLC11001/HM, cancer/CLC12007/MH and HP"
+  - "voxel size: none; record voxel_size_nm is null and the TIFF resolution tags are the 96 dpi default, not a calibration"
+  - "the file urls are made by the snippet and are not binding urls: `harness fetch` and the stage's prefetch stage the manifest only, and the images are staged when they are read (README, Known limits)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
