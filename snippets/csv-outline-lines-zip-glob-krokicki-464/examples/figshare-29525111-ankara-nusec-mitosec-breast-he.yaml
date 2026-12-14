@@ -1,0 +1,97 @@
+record: figshare-29525111-ankara-nusec-mitosec-breast-he
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: bc7a20b8577a4486a758747d8c52dd2c80db28de
+raw:
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/train nuclei/*.tif
+  params: {}
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/test nuclei/*.tif
+  params: {}
+- snippet: jpeg-bmp-tiles-glob
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/MiDeSeC/train images/*.bmp
+  params: {}
+- snippet: jpeg-bmp-tiles-glob
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/MiDeSeC/test images/*.bmp
+  params: {}
+labels:
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/mask of train nuclei/*.tif
+  params:
+    pair_urls:
+    - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/train nuclei/*.tif
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/mask of test nuclei/*.tif
+  params:
+    pair_urls:
+    - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/test nuclei/*.tif
+  pairs_with: 1
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: csv-outline-lines-zip-glob-krokicki-464
+  urls:
+  - https://ndownloader.figshare.com/files/56111276
+  params:
+    glob: Ankara university datasets/MiDeSeC/train images/*.csv
+    image: bmp
+    pair_glob: Ankara university datasets/MiDeSeC/train images/*.bmp
+  pairs_with: 2
+  label_key: manual_gt-mitosis-instance
+  segmentation_type: instance
+- snippet: csv-outline-lines-zip-glob-krokicki-464
+  urls:
+  - https://ndownloader.figshare.com/files/56111276
+  params:
+    glob: Ankara university datasets/MiDeSeC/test images/*.csv
+    image: bmp
+    pair_glob: Ankara university datasets/MiDeSeC/test images/*.bmp
+  pairs_with: 3
+  label_key: manual_gt-mitosis-instance
+  segmentation_type: instance
+reasons:
+- All data is in the record's one zip (data.download_url, files/56111276); member folders are from harness list
+  and the record's layout tree.
+- 'NuSeC (raw 0-1, label 0-1) is the issue''s draft unchanged: tiff-zip-staged-glob-krokicki-53 stacks the
+  single-page TIFF members along z, RGB images as zcyx (all 3 samples kept, H&E RGB per the record) and the grey
+  float32 masks as stored (whole ids, record encoding instance-ids); one raw/label pair per split, the default key
+  (file name) pairing ''<split> nuclei/<name>.tif'' with ''mask of <split> nuclei/<name>.tif'' (the record''s
+  pairing rule), and pair_urls on each label so the snippet checks the mask names equal the image names plane for
+  plane. label_key manual_gt-nucleus-instance and segmentation_type instance as the draft reasoned them; smoke
+  gives raw (75,3,1024,1024) and (25,3,1024,1024), labels (75,1024,1024) and (25,1024,1024).'
+- 'CHANGED FROM THE DRAFT, for a human to confirm: the MiDeSeC raws (raw 2 train, raw 3 test) are the .bmp
+  members read with jpeg-bmp-tiles-glob, not the .jpg read with jpeg-zip-glob. Every one of the 50 .jpg has its
+  CSV''s outlines painted on it in red, about 3 pixels wide: 90-100% of each file''s CSV vertices lie on a
+  saturated red pixel of the .jpg and none on one of the .bmp, which is otherwise the same 1024x1024 RGB picture
+  (mean absolute difference 1.4-4.4 grey levels, all 50 pairs decoded). A raw read from the .jpg carries its own
+  label; the record lists only the .jpg as raw and notes the .bmp as ''an image, not a mask''. To bind the .jpg as the
+  draft did, give raws 2-3 back to jpeg-zip-glob (glob ''.../<split> images/*.jpg'') and set image: jpg and
+  pair_glob to that glob on labels 2-3: the label planes are identical and in the same order.'
+- 'jpeg-bmp-tiles-glob for the .bmp: uncompressed 24-bit BMP (35 with a 40-byte header, 15 with a 124-byte one),
+  R, G, B as c, one zip member per z plane in member-name order; one raw per split, the globs anchored at the
+  folder and at .bmp. Smoke gives (35,3,1024,1024) and (15,3,1024,1024).'
+- 'csv-outline-lines-zip-glob-krokicki-464 for the MiDeSeC mitosis CSVs (label 2 train, label 3 test): no header,
+  one closed outline per line as x1,y1,x2,y2,... in pixels from the top-left corner, lines padded with empty
+  fields; each CSV is filled on the grid of the image of its stem as ids equal to the line number. glob is
+  anchored at the split''s folder and at .csv. All 50 CSVs read: 163 outlines, 2-7 per image, every id present
+  in its plane, none overlapping; x first and y down checked against the red lines of the .jpg (README).'
+- 'image: bmp on labels 2-3: the folder holds a .jpg and a .bmp of every CSV''s stem, and the label must take its
+  grid and its plane order from the images its raw reads, here the .bmp (1024x1024 from each BMP header).'
+- 'pair_glob on labels 2-3 is the member pattern of the paired raw''s url: the snippet checks at open that the
+  members it matches are exactly the CSVs'' images (35 and 15), so label plane k is the annotation of raw plane k;
+  the check passed in smoke.'
+- 'label_key manual_gt-mitosis-instance, segmentation_type instance: record class mitosis, encoding polygons with
+  one line per mitosis (MiDeSeC.pdf per the record), the key the match report names; ids are line numbers and
+  restart in every plane.'
+- 'smoke warns that labels 2-3 are uint16 where the record says float32 (the NuSeC masks) and int64 (the CSV
+  table''s numbers as the record probed them): the mitosis label is a raster of ids made by this snippet, for
+  which uint16 is its choice; not an error.'
+- 'voxel size: none of the snippets reports one and the record found none (voxel_size_nm null).'
