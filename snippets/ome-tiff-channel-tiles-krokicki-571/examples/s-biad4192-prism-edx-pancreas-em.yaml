@@ -1,0 +1,234 @@
+record: s-biad4192-prism-edx-pancreas-em
+record_commit: 2bb3409cf2bffde285db4b1d7b026011899bc95a
+snippets_commit: e28054a2891f34b5f8aa647d821ceea766be2a05
+raw:
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure2_Multichannel.ome.tif
+  params:
+    channel: 0 - EM (Talos F200i)
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure3_Multichannel.ome.tif
+  params:
+    channel: 0 - EM (Talos F200i)
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 0 - EM (Supra55)
+    window: [20480, 34816, 10240, 14336]
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 0 - EM (Supra55)
+    window: [14336, 34816, 0, 10240]
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 0 - EM (Supra55)
+    window: [10240, 14336, 28672, 34816]
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 0 - EM (Supra55)
+    window: [14336, 34816, 14336, 20480]
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 0 - EM (Supra55)
+    window: [0, 10240, 0, 14336]
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure6A_Multichannel.ome.tif
+  params:
+    channel: 0 - EM (Supra55)
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure6B_Multichannel.ome.tif
+  params:
+    channel: EM (Digitized)
+labels:
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure2_Multichannel.ome.tif
+  params:
+    channel: 1 - Glucagon Mask (GT)
+  pairs_with: 0
+  label_key: unknown-glucagon_granule-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure2_Multichannel.ome.tif
+  params:
+    channel: 2 - Nuclei Mask (GT)
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure2_Multichannel.ome.tif
+  params:
+    channel: 3 - Insulin Mask (GT)
+  pairs_with: 0
+  label_key: unknown-insulin_granule-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure2_Multichannel.ome.tif
+  params:
+    channel: 4 - Telolysosome Mask (GT)
+  pairs_with: 0
+  label_key: unknown-telolysosome-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure2_Multichannel.ome.tif
+  params:
+    channel: 5 - Zymogen Mask (GT)
+  pairs_with: 0
+  label_key: unknown-zymogen_granule-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure3_Multichannel.ome.tif
+  params:
+    channel: 1 - Glucagon Mask (GT)
+  pairs_with: 1
+  label_key: unknown-glucagon_granule-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure3_Multichannel.ome.tif
+  params:
+    channel: 2 - Nuclei Mask (GT)
+  pairs_with: 1
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure3_Multichannel.ome.tif
+  params:
+    channel: 3 - Insulin Mask (GT)
+  pairs_with: 1
+  label_key: unknown-insulin_granule-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure3_Multichannel.ome.tif
+  params:
+    channel: 4 - Telolysosome Mask (GT)
+  pairs_with: 1
+  label_key: unknown-telolysosome-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure3_Multichannel.ome.tif
+  params:
+    channel: 5 - Zymogen Mask (GT)
+  pairs_with: 1
+  label_key: unknown-zymogen_granule-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 1 - Glucagon Mask (Expert 1)
+    window: [20480, 34816, 10240, 14336]
+    unannotated: 128
+  pairs_with: 2
+  label_key: unknown-glucagon_granule-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 2 - Nuclei Mask (Expert 1)
+    window: [14336, 34816, 0, 10240]
+    unannotated: 128
+  pairs_with: 3
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 3 - Insulin Mask (Expert 1)
+    window: [10240, 14336, 28672, 34816]
+    unannotated: 128
+  pairs_with: 4
+  label_key: unknown-insulin_granule-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 4 - Telolysosome Mask (Expert 1)
+    window: [14336, 34816, 14336, 20480]
+    unannotated: 128
+  pairs_with: 5
+  label_key: unknown-telolysosome-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-channel-tiles-krokicki-571
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/192/S-BIAD4192/Files/Tian_2026/Figure4_5_Multichannel.ome.tif
+  params:
+    channel: 5 - Zymogen Mask (Expert 1)
+    window: [0, 10240, 0, 14336]
+    unannotated: 128
+  pairs_with: 6
+  label_key: unknown-zymogen_granule-semantic
+  segmentation_type: binary
+reasons:
+- 'What was wrong with the rejected crops: tiff-pyramid-tiles read the right pages, and the Figure 2 and Figure
+  3 GT masks were right (measured here on the whole pages: values 0 and 255 only, 0.7 to 15.6 % foreground, lying
+  on the nuclei and granules of the EM when overlaid). The fault was Figure4_5_Multichannel.ome.tif: its five Expert
+  1 mask channels hold three values, 255 on the structure, 0 on annotated background and 128 on every pixel nobody
+  annotated. Each class was annotated in one rectangle of the 34816 x 34816 image and the rest of its page is 128
+  (83 to 98 % of the page). Bound whole as binary, 128 became foreground: masks filling a crop over cytoplasm, masks
+  ending on a straight line (a rectangle''s edge), four classes filled at once (a crop inside one class''s rectangle
+  and outside the other four).'
+- 'Figure 4_5 is therefore bound as five raws (indices 2 to 6), one per class: the EM channel with params.window
+  set to that class''s annotated rectangle, and the class''s Expert 1 mask with the same window and unannotated:
+  128. window is [y0, y1, x0, x1] in page pixels: glucagon [20480, 34816, 10240, 14336], nuclei [14336, 34816, 0,
+  10240], insulin [10240, 14336, 28672, 34816], telolysosome [14336, 34816, 14336, 20480], zymogen [0, 10240, 0,
+  14336]. Each is what the snippet''s own error gives when the mask is bound with unannotated: 128 and no window,
+  and each was then read whole at full resolution: inside, the values are 0 and 255 only (no 128); the 300 pixels
+  outside every edge that is not the image''s edge are 128 only. The rectangles do not overlap, so no pixel is bound
+  twice.'
+- 'unannotated: 128 on the Expert 1 masks is a guard, not a mapping: a read that meets 128 raises, so a window that
+  did not fit could not come back as a label. It is not set on the GT masks of Figures 2 and 3, which were measured
+  to hold no 128 (their PRISM channels do, and are not bound).'
+- 'The rest of the Figure 4_5 EM (about 53 % of the image, annotated for no class) is not bound: as a raw without
+  labels beside the five windows it would give crops of the same pixels with and without labels. Inside a class''s
+  window only that class is labelled: the other four classes were not annotated there, so the crop carries one label
+  and says nothing about the others.'
+- 'params.channel is the channel''s name in each file''s OME-XML and selects its page (one page per channel, SizeZ
+  1, SizeT 1, written by tifffile); the snippet''s error lists the names. Raw: ''0 - EM (Talos F200i)'' in Figures
+  2 and 3 (3104 x 11424), ''0 - EM (Supra55)'' in Figure 4_5 and Figure 6A (12288 x 12288), ''EM (Digitized)'' in
+  Figure 6B (6000 x 5342).'
+- 'Bound the multichannel OME-TIFFs, not the per-channel TIFFs of the record''s path_patterns: the record''s notes
+  say they hold the same channels, and the per-channel files are untiled single-strip files, so every patch read
+  would fetch a whole file (35 MB for a 3104 x 11424 page; an earlier crop job died after 6.77 GB). The multichannel
+  files are tiled (256 x 256, uncompressed), so a patch costs the tiles it overlaps. The Figure 2 pages read through
+  this snippet equal the per-channel values the record states (EM 0-255; masks 0 and 255).'
+- 'Figure 2 and Figure 3 labels (pairs_with 0 and 1) are the five ''(GT)'' mask channels, whole pages on the EM''s
+  grid: ''1 - Glucagon Mask (GT)'', ''2 - Nuclei Mask (GT)'', ''3 - Insulin Mask (GT)'', ''4 - Telolysosome Mask
+  (GT)'', ''5 - Zymogen Mask (GT)''.'
+- 'Figure 4_5 labels are the Expert 1 masks. Expert 2 (''1 - Glucagon Mask (Expert 2)'', ''2 - Nuclei mask (Expert
+  2)'', ...) is left out: it would give the same label_key on the same raw, and the record does not rank the experts.'
+- 'Not bound: PRISM and ResNet50 mask channels (record notes: model predictions, not training labels; they also
+  hold 128) and all ''Structure Map'' channels (record: encoding other, continuous EDX-derived maps, not ids). Figures
+  6A and 6B therefore have a raw array and no labels.'
+- 'segmentation_type binary: the record gives encoding binary, and every bound mask array measures 0 and 255 only.'
+- 'label_key provenance ''unknown'': annotations are mixed (GT EDX-derived for Figures 2 and 3, Expert masks manual
+  for Figure 4_5). Classes from the record''s classes list and the channel-name prefixes 1-5: glucagon_granule,
+  nucleus, insulin_granule, telolysosome, zymogen_granule; kind semantic because the encoding is binary.'
+- 'Voxel size: the record sets none (voxel_size_nm null, parts differ). The snippet reports what each file''s OME-XML
+  states: 8 nm in y and x for Figures 2, 3, 4_5 and 6A, 1.545 nm for Figure 6B. Nothing is overridden in the binding.'
+- 'The .ome.zarr.zip copies are not used: the only zip-zarr snippet has no channel param and would give one cyx
+  array mixing EM and masks.'

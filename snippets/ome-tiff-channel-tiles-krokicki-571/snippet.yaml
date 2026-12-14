@@ -1,0 +1,14 @@
+name: ome-tiff-channel-tiles-krokicki-571
+spec_version: 1
+summary: One page of a tiled TIFF at a plain URL, read by range requests for only the tiles (or strips) a region overlaps, never a whole page; the page is chosen by number (level, as tiff-pyramid-tiles did) or, in a multichannel OME-TIFF with one page per channel, by the channel's name (channel), and the array may be a rectangle of the page (window), for a mask channel that was annotated in part only and marks the rest with a value of its own (unannotated), which a read refuses to return. An RGB page is cyx, a grey page yx. One file per array.
+formats: [tiff, ome-tiff]
+containers: [http]
+params:
+  channel: {type: str, required: false, doc: "the name of the channel to read, exactly as the file's OME-XML writes it (Channel/@Name, e.g. '2 - Nuclei Mask (Expert 1)'); for an OME-TIFF with one grey page per channel (SizeZ 1, SizeT 1), where it selects the page. Needed when such a file has more than one channel and level is not given; a missing or unknown name raises an error that lists every channel's page and name. Not together with level"}
+  level: {type: int, required: false, doc: "0-based index of the TIFF page to read, in file order, for a file that is not such an OME-TIFF: in a pyramidal TIFF page 0 is full resolution and the following pages are its reduced copies, and the binding's voxel size has to be scaled to the level. Default 0 when the file has no channels to choose from; reason required in binding"}
+  window: {type: list, required: false, doc: "[y0, y1, x0, x1], four integers: the array is rows y0..y1 and columns x0..x1 (y1 and x1 not included) of the page, and nothing else of it. For a file annotated in a rectangle only: the mask channel and the raw channel it pairs with get the same window. A window outside the page raises an error with the page's shape; with unannotated and no window, open raises with the window to set when the mask's annotated part is not the whole page. Reason required in binding"}
+  unannotated: {type: int, required: false, doc: "for a mask channel: the pixel value by which the file marks pixels nobody annotated (128 in the Expert masks of S-BIAD4192 Figure 4_5, beside 0 background and 255 structure). A read that meets it raises instead of returning it, so it cannot become a label; the window has to keep it out. Reason required in binding"}
+  index: {type: int, required: false, doc: "0-based position, among the sorted files the urls stand for, of the one file this array reads. Needed when a glob matches more than one file; a changed listing moves it, so one plain url per array is the safer binding; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad4192-prism-edx-pancreas-em]
+supersedes: tiff-pyramid-tiles
