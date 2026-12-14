@@ -1,0 +1,12 @@
+name: tiff-zip-glob-rgb-fei-scan-krokicki-570
+spec_version: 1
+summary: Single-page TIFF tiles from zip members or an HTTP directory chosen by glob (or plain URLs), stacked along z, with the RGB sample axis collapsed to one plane (grey copy, one-hot class ids, or one sample) - tiff-zip-glob-rgb, and for micrographs saved by an FEI / Thermo Fisher electron microscope (tag 34682 or 34680) only the scanned rows, without the data bar drawn below them, and the pixel size the microscope states.
+formats: [tiff]
+containers: [zip, http]
+params:
+  samples: {type: str, required: false, doc: "how a file's sample (RGB) axis is collapsed to one plane: 'grey' (all samples identical, sample 0 is returned; differing samples raise) or 'onehot' (each pixel non-zero in exactly one sample; returns uint8 class ids 1..S in sample order, 0 where no sample is set, raises when several are). Needed when the files have a sample axis and `sample` is not given: open then fails and says which of the two fits the first file; reason required in binding"}
+  sample: {type: int, required: false, doc: "0-based index of the one sample to return, e.g. one class's one-hot plane for a binary mask; exclusive with `samples`; reason required in binding"}
+  databar: {type: str, required: false, doc: "'exclude' (default): a file with FEI metadata is read without its data bar, i.e. rows 0..ResolutionY-1 of the page as its [Image] section states them; a file without FEI metadata is read whole. 'keep': every page whole, the data bar read as pixels - only where open fails because a file's FEI metadata does not fit its page (the error states both), or where a paired array was drawn on the whole page; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-18347668-lycoperdioid-spore-sem]
+supersedes: tiff-zip-glob-rgb
