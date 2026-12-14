@@ -1,0 +1,12 @@
+name: tiff-yolo-boxes-sibling-folder-krokicki-291
+spec_version: 1
+summary: Single-page TIFF tiles (grey, or RGB samples kept as c), or the YOLO box tables that annotate them (rows 'class_id x_center y_center width height' as fractions of the image size) rasterised on the grid of the TIFF with the same stem in the sibling images folder (<split>/labels/<stem>.txt -> <split>/images/<stem>.tif, labels/<split>/ -> images/<split>/, or the TIFF beside the table), from zip members or an HTTP directory chosen by glob (or plain URLs), one file per z plane. `skip` leaves files out by stem, e.g. an image that has no table. A table without rows is an all-background plane.
+formats: [tiff, other]
+containers: [zip, http]
+params:
+  boxes: {type: str, required: false, doc: "YOLO tables only, and required for them (with it and `classes` the urls are tables, without both they are images): how the boxes are painted on the yx grid. 'instance' fills each box with its 1-based row number among the file's boxes; 'semantic' fills it with its class id + 1. 0 is background; where boxes overlap the smaller one is on top. Reason required in binding"}
+  classes: {type: list, required: false, doc: "YOLO tables only, and required for them: every class name in class id order (the dataset's data.yaml `names`, classes.txt or obj.names; semantic id = class id + 1 = position from 1). A row whose class id has no name raises, in both modes. Reason required in binding"}
+  skip: {type: list, required: false, doc: "files left out of the files the urls stand for, each named by its stem (file name without folder and last extension, 'image_56' for image_56.tif) or by the end of its path without the extension ('train/images/image_56') where one stem lies in several folders. Each entry must name exactly one file. For an image that has no table (so the raw keeps the planes of its tables), a table that has no image, or a file of another shape; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-15106534-mole-rat-oocyte-yolo]
+supersedes: null
