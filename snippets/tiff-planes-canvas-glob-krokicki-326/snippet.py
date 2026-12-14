@@ -9,7 +9,8 @@ with several samples per pixel (SYX planar, YXS interleaved). An array has one s
 
 z is the file, so the planes of a file can only be c. Pages that a file calls Z or T are read that way only when
 the binding says `stack: c`; samples are channels as they are, or one plane with `samples: grey` when they are
-identical copies.
+identical copies. `plane: k` returns plane k of every file alone (zyx): the one a 2-D mask was drawn on, when the
+other planes of its image show something else.
 
 `pair` keeps only the files that also exist, under the same name, in a partner folder, so a raw array and the
 array of its single-page masks hold the same files in the same order; `exclude` leaves files out by pattern and
@@ -99,7 +100,8 @@ def _load(io: IO, url: str) -> bytes:
 
 
 def _decode(data: bytes, url: str, stack: str | None, samples: str | None) -> tuple[np.ndarray, str]:
-    """The file as (planes, height, width) in its own dtype, native byte order, and its layout in words."""
+    """The file as (planes, height, width) in its own dtype, native byte order, and its layout in words. `stack`
+    is 'c' wherever the pages of a Z or T stack may be told apart: with stack: c, with `plane`, when measuring."""
     try:
         with tifffile.TiffFile(BytesIO(data)) as tif:
             series = len(tif.series)
@@ -127,8 +129,9 @@ def _decode(data: bytes, url: str, stack: str | None, samples: str | None) -> tu
     if axes[0] in STACKED and stack != "c":
         raise ValueError(f"{url}: the file is a stack of {shape[0]} pages that it calls {axes[0]} ({layout}). z is "
                          "the file here, so the pages of a file can only be c: give stack: c to read them as "
-                         f"channels, [{shape[0]}, {shape[1]}, {shape[2]}] per file, when they are that (or when "
-                         "one 2-D mask per file belongs to all of them), and say so in the binding's reasons")
+                         f"channels, [{shape[0]}, {shape[1]}, {shape[2]}] per file, when they are that, or plane: "
+                         f"k (0 to {shape[0] - 1}) to read page k alone, when the array is one of them (the page "
+                         "a 2-D mask was drawn on), and say which in the binding's reasons")
     if "S" in axes and samples == "grey":
         if not all(np.array_equal(a[0], plane) for plane in a[1:]):
             raise ValueError(f"{url}: the {a.shape[0]} samples differ ({layout}), so this is not a grey image "
@@ -169,25 +172,62 @@ def _measured(io: IO, urls: list[str], stack: str | None, samples: str | None) -
             f"({hs[kw]}x{ws[kw]}); the smallest canvas that holds them all is canvas: [{hs[kh]}, {ws[kw]}]. Planes "
             f"per file: {counted(planes)}; dtype: {counted(dtypes)}; tifffile axes: {counted(kinds)}"
             + (f". {stacks} of the files are stacks of pages they call Z or T, read as channels only with "
-               "stack: c" if stacks and stack is None else ""))
+               "stack: c, or one page of each with plane: k" if stacks and stack is None else ""))
+
+
+def _offered(io: IO, url: str, a: np.ndarray, layout: str, pair: tuple[str, str] | None) -> str:
+    """What a file offers `plane`: each plane's range and mean and, with `pair`, its mean where the partner file
+    (the mask of this image) is nonzero and where it is 0, with their correlation: the plane a mask was drawn on
+    is brighter under the mask."""
+    other, why = None, ""
+    if pair:
+        try:
+            b, _ = _decode(_load(io, _swap(url, pair)), _swap(url, pair), "c", None)
+            if b.shape == (1, *a.shape[1:]) and 0 < np.count_nonzero(b) < b.size:
+                other = b[0] != 0
+            else:
+                why = (f"; its partner {_swap(url, pair)} is not compared: it is {list(b.shape)} (planes, height, "
+                       f"width) with {np.count_nonzero(b)} nonzero pixels, not one plane of this size with both")
+        except ValueError as e:
+            why = f"; its partner is not compared ({e})"
+    rows = []
+    for k, plane in enumerate(a):
+        row = f"plane {k}: {plane.min()} to {plane.max()}, mean {plane.mean():.0f}"
+        if other is not None:
+            r = np.corrcoef(plane.ravel().astype(np.float64), other.ravel())[0, 1] if np.ptp(plane) else 0.0
+            row += (f", {plane[other].mean():.0f} where the partner is nonzero and {plane[~other].mean():.0f} "
+                    f"where it is 0 (correlation {r:.2f})")
+        rows.append(row)
+    return (f"{url} holds {a.shape[0]} plane{'s' if a.shape[0] > 1 else ''} ({layout}), so plane is 0"
+            + (f" to {a.shape[0] - 1}" if a.shape[0] > 1 else "") + ": " + "; ".join(rows)
+            + (f" (partner: {_swap(url, pair)})" if other is not None else why))
 
 
 class _Canvas:
-    """One file per z plane, its planes along c, in the centre of a canvas of zeros. A file is fetched and decoded
-    when a region of its plane is read; the last one is kept, so the channels and patches of a file cost one
-    decoding."""
+    """One file per z plane, its planes along c (or its plane `plane` alone), in the centre of a canvas of zeros.
+    A file is fetched and decoded when a region of its plane is read; the last one is kept, so the channels and
+    patches of a file cost one decoding."""
     access = "plane"            # one file per z plane: any region of it costs the whole file
     # The files of one array, and a raw and its masks, state different pixel sizes or none (see README), so none
     # is reported.
     voxel_size_nm = None
 
-    def __init__(self, io: IO, urls: list[str], canvas: tuple[int, int], stack: str | None, samples: str | None):
-        self._io, self._urls, self._canvas, self._stack, self._samples = io, urls, canvas, stack, samples
+    def __init__(self, io: IO, urls: list[str], canvas: tuple[int, int], stack: str | None, samples: str | None,
+                 plane: int | None, pair: tuple[str, str] | None):
+        # choosing one page of a Z or T stack tells its pages apart as stack: c does
+        self._io, self._urls, self._canvas, self._samples = io, urls, canvas, samples
+        self._stack, self._plane = "c" if plane is not None else stack, plane
         self._last: tuple[int, np.ndarray] | None = None
         self._seen: dict[int, tuple[int, int]] = {}         # (height, width) of the files read so far
-        first, layout = _decode(_load(io, urls[0]), urls[0], stack, samples)
-        self._planes, self._layout = first.shape[0], layout
+        first, layout = _decode(_load(io, urls[0]), urls[0], self._stack, samples)
+        self._held, self._layout = first.shape[0], layout   # the planes a file holds, before `plane` takes one
         self.dtype = np.dtype(first.dtype)
+        if plane is not None:
+            if not 0 <= plane < self._held:
+                raise ValueError(f"params.plane {plane} is not a plane of the files: "
+                                 + _offered(io, urls[0], first, layout, pair))
+            first = first[plane:plane + 1]
+        self._planes = first.shape[0]
         self.axes = "zyx" if self._planes == 1 else "zcyx"
         self.shape = (len(urls), *canvas) if self._planes == 1 else (len(urls), self._planes, *canvas)
         self._keep(0, first)
@@ -217,12 +257,12 @@ class _Canvas:
         if self._last is None or self._last[0] != k:
             url = self._urls[k]
             a, layout = _decode(_load(self._io, url), url, self._stack, self._samples)
-            if a.shape[0] != self._planes or a.dtype != self.dtype:
-                raise ValueError(f"{url}: {a.shape[0]} planes of {a.dtype} ({layout}), but the array has "
-                                 f"{self._planes} of {self.dtype}, as its first file {self._urls[0]} does "
+            if a.shape[0] != self._held or a.dtype != self.dtype:
+                raise ValueError(f"{url}: {a.shape[0]} planes of {a.dtype} ({layout}), but the array's files hold "
+                                 f"{self._held} of {self.dtype}, as its first file {self._urls[0]} does "
                                  f"({self._layout}); the files of one array must hold one number of planes and one "
                                  "dtype: give urls that choose the files of one kind, or params.exclude")
-            self._keep(k, a)
+            self._keep(k, a if self._plane is None else a[self._plane:self._plane + 1])
         return self._last[1]
 
     def _keep(self, k: int, a: np.ndarray) -> None:
@@ -251,6 +291,7 @@ def _int(value: object) -> bool:
 def open_array(src: Source, io: IO) -> Array:
     p = src.params
     canvas, count, stack, samples = p.get("canvas"), p.get("count"), p.get("stack"), p.get("samples")
+    plane = p.get("plane")
     if canvas is not None and not (isinstance(canvas, list) and len(canvas) == 2 and all(_int(v) for v in canvas)):
         raise ValueError(f"params.canvas must be [height, width], two positive whole numbers, got {canvas!r}")
     if count is not None and not _int(count):
@@ -259,12 +300,20 @@ def open_array(src: Source, io: IO) -> Array:
         raise ValueError(f"params.stack must be 'c' (or absent), got {stack!r}")
     if samples not in (None, "grey"):
         raise ValueError(f"params.samples must be 'grey' (or absent), got {samples!r}")
+    if plane is not None and (not isinstance(plane, int) or isinstance(plane, bool)):
+        raise ValueError(f"params.plane must be a whole number, the 0-based index of one plane of every file (or "
+                         f"absent), got {plane!r}")
+    if plane is not None and (stack is not None or samples is not None):
+        raise ValueError("params.plane takes one plane of each file, so it goes without params.stack (which reads "
+                         "all pages as channels) and params.samples (which makes one plane of identical samples): "
+                         "drop one of them")
     pair = _strings(p["pair"], "pair", 2) if p.get("pair") is not None else None
     exclude = _strings(p["exclude"], "exclude") if p.get("exclude") is not None else []
     if not src.urls:
         raise ValueError("the binding gives no url")
-    files = _files(src.urls, io, (pair[0], pair[1]) if pair else None, exclude, count)
+    both = (pair[0], pair[1]) if pair else None
+    files = _files(src.urls, io, both, exclude, count)
     if canvas is None:
         raise ValueError("params.canvas is required: [height, width] of every plane; "
                          + _measured(io, files, stack, samples))
-    return _Canvas(io, files, (canvas[0], canvas[1]), stack, samples)
+    return _Canvas(io, files, (canvas[0], canvas[1]), stack, samples, plane, both)

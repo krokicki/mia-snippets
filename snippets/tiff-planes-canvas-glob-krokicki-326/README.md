@@ -4,7 +4,8 @@ Reads a set of TIFF files that **differ in height and width** and may hold **mor
 array: one file per z plane, the planes of a file along c. It is `tiff-tiles-canvas-glob` (single pages, `pair`,
 `count`) for files of several planes, and `tiff-zip-channel-pages-canvas-krokicki-137` (pages as channels) for
 files that an ImageJ header calls a z stack or that hold their planes as RGB samples, with labels: the 2-D masks
-that sit under the same names in a sibling folder pair with the multi-plane images.
+that sit under the same names in a sibling folder pair with the multi-plane images, or with the one plane of
+them that they were drawn on (`plane`).
 
 **This snippet adds pixels the files do not hold.** An array has one shape, so every plane is a canvas of
 `params.canvas` (height, width). A file's pixels sit unchanged in the centre of its plane; the rest of the plane
@@ -27,7 +28,7 @@ is 0, in a raw array and in a label array alike. See *What the fill means*.
   Anything else raises and says what tifffile reads: a file with two axes beside y and x (a hyperstack, pages of
   RGB), several series, a file that is not a TIFF, a 0-byte file.
 - **Axes.** `zcyx` when the first file holds several planes, `zyx` when it holds one (a mask, a grey image, or
-  `samples: grey`). z is the file, in the order above; c is the plane within the file, in file order. All files
+  `samples: grey`) or when `plane` takes one. z is the file, in the order above; c is the plane within the file, in file order. All files
   of an array hold the first file's number of planes and its dtype; another one raises at `read`, naming both
   files. The dtype is the files' own, in native byte order (ImageJ writes big-endian).
 - **`canvas: [height, width]`** (needed). A file of `h x w` occupies rows `(height - h) // 2` to `+ h` and columns
@@ -51,11 +52,19 @@ is 0, in a raw array and in a label array alike. See *What the fill means*.
   as slices, and it is the only shape under which one 2-D mask per file pairs with all the pages of its image
   (the harness compares a label with its raw on every axis but c). Without the param such a file raises with the
   number of pages and the ImageJ metadata (`slices`, `spacing`), and the binding's reasons say why c is right.
-  Files of other layouts in the same array (`CYX`, `YX`) are read as they are.
+  Files of other layouts in the same array (`CYX`, `YX`) are read as they are. When the mask belongs to one of
+  the pages, the raw is that page: `plane`, without `stack`.
 - **`samples: grey`**. For files whose samples are identical copies (a grey image saved as RGB): sample 0 is
   the file's one plane and the array is `zyx`. Every file read is checked; samples that differ raise, so a
   colour or multi-channel file is never reduced to its first sample. A file without samples passes through. Without the param the samples are channels,
   which for identical copies means three equal channels.
+- **`plane: k`**. Plane k (0-based) of every file is the array, which is then `zyx`: page k of a stack (also of
+  one the file calls Z or T) or sample k. It is for files whose planes show different things when the array is
+  one of them. The harness pairs a label with every channel of its raw and crops any of them, so a 2-D mask
+  that was drawn on one plane must not be paired with a `zcyx` raw: its outlines would be laid over the other
+  planes as well. Bind the mask's plane as the labelled raw and the other planes as raw arrays of their own,
+  without labels. See *How `plane` is chosen*. All files must hold the first file's number of planes. `plane`
+  goes without `stack` and `samples`.
 - **Voxel size:** `None`. In the set this was written for, the files of one folder, and an image and its mask on
   the same pixel grid, state different pixel sizes or none (see *Example*), so the snippet reports none rather
   than the first file's.
@@ -85,7 +94,28 @@ treated_3_cell_2.tif (1016x850), the widest ... (910x1010); the smallest canvas 
 and, where files are Z or T stacks, that they need `stack: c`. That read costs the bytes of the whole array, once
 (a writable dataset cache keeps the members for the later reads). `harness describe` is not needed for any
 param: `pair` and `exclude` come from `harness list`, `count` from smoke's `shapes`, `stack` and `samples` from
-the errors above.
+the errors above, `plane` from the error below.
+
+## How `plane` is chosen
+
+A file does not say what its planes show, nor which of them a mask in another folder was drawn on. Bind the raw
+once with `pair` and a plane that no file has (`plane: 99`). Open reads the first file and its partner and fails
+with what the file offers:
+
+```
+params.plane 99 is not a plane of the files: ...::COS7/Heat/38/38_1h_Indiv/treated_13_cell_1.tif holds 3 planes
+(SYX (3, 601, 559)), so plane is 0 to 2: plane 0: 2731 to 56546, mean 11696, 9667 where the partner is nonzero
+and 12064 where it is 0 (correlation -0.09); plane 1: 129 to 1299, mean 528, 726 where the partner is nonzero and
+492 where it is 0 (correlation 0.51); plane 2: 2239 to 40924, mean 10742, 10082 where the partner is nonzero and
+10862 where it is 0 (correlation -0.05) (partner: ...::COS7/Heat/38/38_1h_Indiv_masks/treated_13_cell_1.tif)
+```
+
+A mask of bright structures was drawn on the plane that is brighter under it than beside it: plane 1 here. Where
+every plane is (one stain seen at two depths, a mask of whole cells), the mask may belong to all of them and the
+array stays `zcyx`; where none is, the files may not pair at all. The comparison is of one file, by the mean and
+the correlation of the plane with mask > 0, and it is evidence, not proof: look at the pictures (the crops'
+overlays) and say in the binding's reasons what was found. Without `pair`, or when the partner is not one plane
+of the file's size, the error gives the planes' ranges and means alone.
 
 ## What the fill means
 
@@ -111,6 +141,10 @@ the errors above.
 - No size classes (`skip_larger` and the like): sizes are not known at open.
 - c is the order of the planes in the file and says nothing about what they are. A `ZYX` file read with
   `stack: c` may really be two depths; the snippet cannot tell, and the binding's reasons must.
+- The snippet does not know which plane a mask belongs to, and reads what the binding says. A label bound to a
+  `zcyx` raw is taken by the harness to hold for every channel. `plane` is one number for the whole array: a set
+  whose files order their planes differently is not read correctly by it, and the error that helps to choose it
+  looks at the first file only.
 - `pair` matches whole urls: `cells/7.tif` pairs with `cells_masks/7.tif`, not with `cells_masks/7_mask.tif`. It
   compares listings; it cannot tell whether same-named files show the same thing.
 - Each file is read whole into memory: for sets of small files (single cells, fields of view), not for large
@@ -126,9 +160,9 @@ deflated members, every file uncompressed TIFF.
 | array | files | layout | read as |
 |---|---|---|---|
 | COS7 `Cold/RT/RT_1hour`, `RT_1hour_2` | 22, 20 | ImageJ, one page, 512x512 uint16 | `zyx`, with masks |
-| COS7 `Control/...individual cell` | 107 | ImageJ stacks of 2 pages, 324x375 to 1500x1095 | `zcyx` (c = 2) with `stack: c`, with masks |
-| COS7 `FCCP/5uM/ML_individual cell` | 104 | ImageJ stacks of 2 pages, up to 1731x1908 | `zcyx` (c = 2) with `stack: c`, with masks |
-| COS7 `Heat/38/38_1h_Indiv` | 61 | tifffile planar RGB, 3 differing samples | `zcyx` (c = 3), with masks |
+| COS7 `Control/...individual cell` | 107 | ImageJ stacks of 2 pages, 324x375 to 1500x1095 | `zyx` twice: `plane: 1` with masks, `plane: 0` without |
+| COS7 `FCCP/5uM/ML_individual cell` | 104 | ImageJ stacks of 2 pages, up to 1731x1908 | `zyx` twice: `plane: 1` with masks, `plane: 0` without |
+| COS7 `Heat/38/38_1h_Indiv` | 61 | tifffile planar RGB, 3 differing samples | `zyx` three times: `plane: 1` with masks, `plane: 0` and `plane: 2` without |
 | COS7 `H2O2/100_Indiv` | 121 | tifffile planar RGB, 3 identical samples | `zyx` with `samples: grey` |
 | COS7 `Heat/42/42_1h_Indiv` | 193 | tifffile planar RGB, 3 differing samples | `zcyx` (c = 3) |
 | Confocal | 258 + 1 | one page, 282x304 to 601x601, and one of 1000x1000 | `zyx`, two arrays (`exclude`) |
@@ -136,6 +170,9 @@ deflated members, every file uncompressed TIFF.
 | SHSY5Y | 2279 | tifffile planar RGB, 3 differing samples, up to 1004x1288 | `zcyx` (c = 3) |
 
 The five label arrays are the single-page uint16 instance masks of the first five COS7 folders (`pair`, `count`).
+In Control, FCCP and Heat 38 they are paired with plane 1 of their images, the plane that shows the mitochondria
+they outline. The other planes show other structures (bright puncta in plane 0 of Control and FCCP; nuclei in
+plane 0 and fibres in plane 2 of Heat 38; none is documented) and are raw arrays of their own.
 
 What was checked on the real files:
 
@@ -150,8 +187,20 @@ What was checked on the real files:
   each of the 314 masks has its image's height and width, and all 121 H2O2 files hold three identical samples.
   Of SIM, only the two files shorter than a 1024x1024 float32 page were measured.
 - The Control and FCCP stacks: 196 of the 211 files call their two pages `slices=2`, 15 Control files (ImageJ
-  1.54p) call them `channels=2`; the pages differ in intensity range. They are bound as channels; whether they
-  are two stains or two depths is not documented.
+  1.54p) call them `channels=2`. The pages are two stains, not two depths: they show different structures.
+- Which plane the masks belong to, on all 272 images of Control, FCCP and Heat 38 and their masks, fetched
+  through the harness `io` and decoded with tifffile apart from the snippet. Correlation of mask > 0 with the log
+  of each plane: plane 1 gives 0.44 to 0.60 (Control), 0.21 to 0.53 (FCCP), 0.43 to 0.59 (Heat 38); the other
+  planes give -0.27 to 0.33. Plane 1 is the best in 271 files, and in the other one (FCCP `treated_5_2.tif`, 0.26
+  against 0.27) the overlay shows the outlines on the mitochondria of plane 1 as well. No shift or flip of the
+  mask fits plane 1 better than the mask as stored (18 images of these three sets), nor the single plane of
+  the Cold/RT images (12 images, with the transpose too; the masks follow them at 0.36 to 0.56). An earlier binding read all planes of these
+  files as channels of one labelled array, and its crops of planes 0 and 2 showed masks that follow nothing in
+  the picture; that is why `plane` exists.
+- `plane` through the harness: the 42 planes that the binding's raws 2 to 4 and 11 to 14 return for 18 files
+  (six each of Control, FCCP and Heat 38) equal tifffile's decoding of the files, each with its mask at the same
+  place on the canvas; `harness crop` of the labelled arrays with `harness preview`, whose overlays show the
+  outlines on the mitochondria; and the error of `plane: 99` on the Heat 38 and Control arrays (above).
 - Pixel sizes: the headers state 107.5 nm (Cold/RT, image and mask), 119.4 nm in a Control image against 65 nm in
   its mask, 65 nm or none in FCCP, none in the tifffile-written files, 100 nm in most Confocal files
   and 53.75 nm in SIM. The snippet reports none.

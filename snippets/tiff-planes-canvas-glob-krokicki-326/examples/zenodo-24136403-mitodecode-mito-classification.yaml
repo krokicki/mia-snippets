@@ -32,7 +32,7 @@ raw:
     - 1500
     - 1095
     count: 107
-    stack: c
+    plane: 1
     pair:
     - /Control_ML_individual cell/
     - /Control_ML_individual cell_mask_all/
@@ -44,7 +44,7 @@ raw:
     - 1731
     - 1908
     count: 104
-    stack: c
+    plane: 1
     pair:
     - /ML_individual cell/
     - /ML_individual cell_masks/
@@ -56,6 +56,7 @@ raw:
     - 910
     - 945
     count: 61
+    plane: 1
     pair:
     - /38_1h_Indiv/
     - /38_1h_Indiv_masks/
@@ -114,6 +115,46 @@ raw:
     - '*::SHSY5Y/plots/*'
     - '*::SHSY5Y/Control/treated_*'
     - '*::SHSY5Y/NAC/H2O2_only/*'
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Control/Control_ML_individual cell/*.tif
+  params:
+    canvas: *id003
+    count: 107
+    plane: 0
+    pair:
+    - /Control_ML_individual cell/
+    - /Control_ML_individual cell_mask_all/
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/FCCP/5uM/ML_individual cell/*.tif
+  params:
+    canvas: *id004
+    count: 104
+    plane: 0
+    pair:
+    - /ML_individual cell/
+    - /ML_individual cell_masks/
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Heat/38/38_1h_Indiv/*.tif
+  params:
+    canvas: *id005
+    count: 61
+    plane: 0
+    pair:
+    - /38_1h_Indiv/
+    - /38_1h_Indiv_masks/
+- snippet: tiff-planes-canvas-glob-krokicki-326
+  urls:
+  - https://zenodo.org/records/24136403/files/COS7.zip::COS7/Heat/38/38_1h_Indiv/*.tif
+  params:
+    canvas: *id005
+    count: 61
+    plane: 2
+    pair:
+    - /38_1h_Indiv/
+    - /38_1h_Indiv_masks/
 labels:
 - snippet: tiff-planes-canvas-glob-krokicki-326
   urls:
@@ -178,7 +219,8 @@ labels:
 reasons:
 - 'Every array is read by tiff-planes-canvas-glob-krokicki-326: the files of a folder differ in height and width
   (also in Confocal.zip and SIM.zip, which the record gives one shape), so each file is one z plane on a canvas,
-  and the files of several planes (ImageJ stacks of 2, planar RGB of 3 samples) have them along c.'
+  and the files of several planes (ImageJ stacks of 2, planar RGB of 3 samples) have them along c, or are bound
+  one plane at a time (plane) where masks belong to one of them.'
 - 'canvas: for each array the largest height and the largest width among its files, from the TIFF header of every
   file (ImageWidth and ImageLength of all 942 COS7, 2473 SHSY5Y and 259 Confocal crops; of SIM, the two files whose
   length is not that of a 1024x1024 float32 page, 633x621 and 709x697, the other 344 being 4194577 to 4194741 bytes
@@ -187,14 +229,24 @@ reasons:
   *_mask* folder; the zip''s listing holds the same names on both sides (22, 20, 107, 104, 61), and every mask has
   its image''s height and width. pair keeps the listings in step and count pins them. The other counts (121, 193,
   258, 1, 346, 2279) pin the listing alone.'
-- 'stack: c (raws 2 and 3, COS7 Control and FCCP 5uM): the files are ImageJ stacks of 2 pages. 196 of them call
-  the pages slices (tifffile axes ZYX) and 15 of the Control files call them channels=2; the two pages have different
-  intensity ranges (e.g. 546-14622 and 205-2168 in Control/treated_30_4.tif), and each file has one 2-D mask. They
-  are read as 2 channels, which is the shape the mask pairs with. Whether they are two stains or two depths is not
-  documented.'
+- 'plane: 1 (raws 2, 3 and 4: COS7 Control, FCCP 5uM and Heat 38): a label is paired with every channel of its
+  raw, and these masks were drawn on one plane of their images. The files hold 2 pages (Control and FCCP: ImageJ
+  stacks, 196 call the pages slices and 15 Control files channels=2) or 3 samples (Heat 38, planar RGB) that show
+  different structures; the masks outline the tubules and fragments of plane 1 (the mitochondria of labels_stains),
+  and not the bright puncta of plane 0 in Control and FCCP, nor the nuclei (plane 0) and fibres (plane 2) of Heat
+  38. What the other planes stain is not documented. Measured on all 272 images against their masks, as the
+  correlation of mask > 0 with the log of the plane: plane 1 gives 0.44 to 0.60 (Control), 0.21 to 0.53 (FCCP) and
+  0.43 to 0.59 (Heat 38), the other planes -0.27 to 0.33, and of the brightest 2% of a plane''s pixels the mask
+  covers a median of 70%, 53% and 80% in plane 1 against 17%, 7% and 2 to 5% in the others. Plane 1 is the best
+  in 271 files; in the other one (FCCP treated_5_2.tif, 0.26 against 0.27) the outlines lie on the round
+  mitochondria of plane 1 too. The snippet''s own error for a plane that does not exist states the same for the
+  first file of each array (Heat 38: correlation -0.09, 0.51, -0.05).'
+- 'raws 11 to 14: plane 0 of the Control and FCCP 5uM files and planes 0 and 2 of the Heat 38 files, the planes the
+  masks do not belong to, as raw arrays of their own without labels, so that no pixel of the files is left out.
+  They take the canvas, count and pair of raws 2, 3 and 4, and so hold the same files in the same order.'
 - 'samples: grey (raw 5, COS7 H2O2/100_Indiv): the 121 files are planar RGB whose 3 samples are identical copies
-  (all 121 compared), so one plane is returned. The 3 samples of the Heat/38, Heat/42 and SHSY5Y files differ and
-  stay 3 channels; what they show is not documented.'
+  (all 121 compared), so one plane is returned. The 3 samples of the Heat/42 and SHSY5Y files differ and
+  stay 3 channels; what they show is not documented, and they have no masks.'
 - 'exclude on raw 7 with raw 8: Confocal/FCCP/repeat1/53.tif is 1000x1000 and the other 258 Confocal files are at
   most 601x601, so it is its own array and does not turn every other plane into fill. SIM.zip holds a copy of Confocal/
   that the glob SIM/*.cxd-fairSIM.tif leaves out, with the raw .cxd frames.'
