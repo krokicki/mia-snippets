@@ -1,0 +1,74 @@
+record: figshare-8266484-fecral-stem-defect-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: jpeg-txt-corner-boxes-krokicki-246
+  urls:
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/*.jpg
+  params:
+    exclude: &not_1024
+    - g1_backonzone_GBtowardsfrom_0005
+    - g1_backonzone_GBtowardsfrom_0007
+    - g1_frontonzone_GBtowardsback_0006
+    - g2_midonzone_GBtowardsfront_0005
+    - g2_midonzone_GBtowardsfront_0010
+    - g2_midonzone_GBtowardsfront_0034
+    - g2_midonzone_GBtowardsmmiddle_0003
+    - g2_midonzone_GBtowardsmmiddle_0005
+    - grid1_roi1_500kx_0p5nm_haadf1_0027
+    count: 156
+- snippet: jpeg-txt-corner-boxes-krokicki-246
+  urls:
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/g[12]_*.jpg
+  params:
+    count: 8
+labels:
+- &boxes_1024
+  snippet: jpeg-txt-corner-boxes-krokicki-246
+  urls:
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/*.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/bounding_boxes/*.txt
+  params: &params_1024
+    order: yxyx
+    boxes: instance
+    classes: &classes [class 0, class 1, class 2]
+    overhang: 6
+    exclude: *not_1024
+    count: 156
+  pairs_with: 0
+  label_key: manual_gt-defect-instance
+  segmentation_type: instance
+- <<: *boxes_1024
+  params: {<<: *params_1024, boxes: semantic}
+  label_key: manual_gt-defect-semantic
+  segmentation_type: semantic
+- &boxes_2048
+  snippet: jpeg-txt-corner-boxes-krokicki-246
+  urls:
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/g[12]_*.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/bounding_boxes/g[12]_*.txt
+  params: &params_2048
+    order: yxyx
+    boxes: instance
+    classes: *classes
+    overhang: 4
+    count: 8
+  pairs_with: 1
+  label_key: manual_gt-defect-instance
+  segmentation_type: instance
+- <<: *boxes_2048
+  params: {<<: *params_2048, boxes: semantic}
+  label_key: manual_gt-defect-semantic
+  segmentation_type: semantic
+reasons:
+- "jpeg-txt-corner-boxes-krokicki-246 for raws and labels. The labels need it: the box files are '<class> <four pixel coordinates>' per line, not YOLO fractions (the issue's errors of jpeg-yolo-boxes-2 and jpeg-yolo-boxes-glob). The raws are read by it too, instead of the draft's jpeg-zip-glob, because the images are not one array: all 165 JPEG headers were read while testing and 157 are 1024 x 1024, 8 are 2048 x 2048 (the record's shape is from two samples; jpeg-zip-glob opens [165, 1024, 1024] from the first image and fails on reading one of the 8), and one image has to be left out with its table (exclude, below), which jpeg-zip-glob's single glob cannot say. With one snippet a raw and its labels take the same urls, exclude and count, so their planes cannot drift apart"
+- "Two raws by image size, since one array has one shape. raw 0: glob DataSetFinal/images/*.jpg (anchored at the folder; the snippet also leaves out the __MACOSX/._* sidecars and .DS_Store) without the 9 stems of exclude, 156 images of 1024 x 1024 in member name order, the order the draft's jpeg-zip-glob gives. raw 1: glob DataSetFinal/images/g[12]_*.jpg, the 8 images of 2048 x 2048 (g1_backonzone, g1_frontonzone, g2_midonzone; the grid1_* names are not matched). All are 8-bit grey JPEGs, read as zyx uint8; z is a stack of independent micrographs (record dimensionality 2D), voxel size None (record voxel_size_nm null)"
+- "exclude on raw 0 and its labels: the 8 stems of raw 1 (another size), and grid1_roi1_500kx_0p5nm_haadf1_0027, whose table does not belong to its image: the image is 1024 x 1024 but 100 of its 126 boxes have coordinates past 1030, up to 2052 (a table of a 2048 grid). Drawn on the image at full and at half scale, in both orders, the boxes do not lie on its defects, so the plane has no usable label and is left out of raw and labels alike (164 of the record's 165 images are bound). A HUMAN SHOULD CONFIRM that dropping this image is right"
+- "count 156 and 8 on each raw and its labels: the files the globs match in the zip's directory less the excluded stems (165 = 156 + 8 + 1); a changed listing fails at open instead of shifting z"
+- "label urls: the raw's image glob, then the tables' glob under DataSetFinal/bounding_boxes/. The snippet pairs each image with the .txt of the same file name stem (stems with spaces, commas and parentheses included) and refuses to open unless every image has exactly one table and every table an image; all 165 pair. The split lists (allimages.txt, trainimages.txt, testimages.txt) are outside the folder and not matched"
+- "order yxyx (rows are 'class ymin xmin ymax xmax'), decided by looking, not by the folder name alone: on grid1_roi1_500kx_0p5nm_haadf1_0013, 'BF X500K, 05 (3)' and g1_backonzone_GBtowardsfrom_0005 the boxes drawn in this order frame the loops and dots one by one; drawn as xmin ymin xmax ymax on 0013 they lie on empty matrix beside them. It agrees with the hint the issue gives (the training code reads a folder named Data3TypesYminXminYmaxXmax10). The numbers alone do not settle it: both orders stay inside these square images"
+- "overhang 6 on the 1024 labels and 4 on the 2048 labels: the largest overhang in the files, rounded up, measured on all 12,591 boxes of the bound tables. 211 boxes in 66 tables of the 1024 set reach past an edge, the furthest by 5.92 px (grid1_roi1_500kx_0p5nm_haadf1_0011, box '0 897.92 574.11 1029.92 684.11'); 23 boxes in 7 tables of the 2048 set, the furthest by 3.80 px. They are boxes of defects cut by the frame and are clipped to the image; none is left without pixels inside it"
+- "classes [class 0, class 1, class 2]: the record's three ids with its names (mapping unconfirmed in the record). All bound tables were read: 11,586 rows in the 1024 set and 1,005 in the 2048 set, five fields in every row, ids 0, 1 and 2 only, 14 to 415 boxes per image, no empty table. What the overlays show, FOR A HUMAN TO CONFIRM against the paper's three defect types: class 0 boxes hold open loops (rings with a clear centre), class 1 small black dots (median box 21 x 21 px on the 1024 images, against about 38 x 38 for the other two), class 2 solid dark ellipses and edge-on lines"
+- "Two labels per raw, as in the catalog's other box bindings. boxes instance (label_key manual_gt-defect-instance from the draft: annotations.source manual, the defects, one id per box): each box is filled with its 1-based row number in its table, ids restart in every plane (at most 415). boxes semantic (manual_gt-defect-semantic): each box is filled with class id + 1, so the planes hold 1 = class 0, 2 = class 1, 3 = class 2, NOT the record's ids 0..2, because 0 is background. Rows per class: 3,937 / 5,107 / 2,542 in the 1024 set and 161 / 592 / 252 in the 2048 set"
+- "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type. The planes are filled rectangles, not defect outlines (12% of the pixels of the 1024 set and 16% of the 2048 set lie in a box), and a consumer must not take them for pixel-accurate masks. Boxes of neighbouring defects overlap; where they do the smaller box is on top. 256 rows in 23 tables repeat an earlier row of their table exactly; in the instance planes the later row covers the earlier one, so those 256 ids have no pixels, and every other box has pixels of its own"
+- "The smoke warning that the label dtype uint16 is not the record's float32 is expected: the record describes the table's numbers, the array is its boxes painted as ids"
