@@ -192,11 +192,16 @@ What was tested:
   disc, 0 outside it (21.3% of the pixels) with R = G = B = 0 there, and 1 to 254 on a rim one pixel wide; the
   two pictures the match agent probed are the same. Their `eXIf` chunks carry no orientation. The other 1,955
   pictures were not decoded.
+- **The boxes on the pixels.** The boxes of one picture (`Listeria monocytogenes/images/8cc84adf-03.png`,
+  1025x1025) were drawn over its plane as read: the picture's round field lies in the centre of the canvas, the
+  five morphology boxes frame bands of cells inside it and the Gram box spans the stained part of the field.
+  One picture only; that `bbox` is `[x, y, width, height]` rests on `area` and on no box leaving its picture.
 - **From zenodo.org through the harness's `io`:** `harness smoke` (ok, the shapes above; opening all eight
   arrays and reading one patch cost 2.1 MB, the 32 COCO files being 0.67 MB deflated), the snippet's errors
   that choose the params, raised on the real files (no params, `larger_than` alone, a canvas that is too small,
   `semantic` without `classes`, no `alpha`, urls without `.json`), and `harness crop --n 4` with `harness
-  verify` and `harness preview`.
+  verify` and `harness preview` (4 crops written; verify passes all four once the record names a licence, and
+  reports `crop.json has no licence` with the issue's record excerpt, which has none).
   Zenodo answers each request slowly: the first open of a job took about two minutes for the 32 COCO files.
 - **Synthetic zips over the harness's range server** cover the rest: RGB, grey and grey-with-alpha PNGs,
   `alpha: channel`, stored members, COCO files that number their categories differently, a file name that
