@@ -1,0 +1,121 @@
+record: zenodo-18661323-lung-mito-mitosis-subphases
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 74cc559246efd997cd339ad9a8acfc3e237e3f6c
+raw:
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip
+  params:
+    glob: Lung_mito_extended/*.png
+    count: 3526
+labels:
+- snippet: coco-url-polygons-unsized-krokicki-550
+  urls:
+  - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended.json
+  params:
+    images:
+    - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png
+    shape: [1024, 1024]
+    categories:
+    - Prophase
+  pairs_with: 0
+  label_key: manual_gt-prophase-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-unsized-krokicki-550
+  urls:
+  - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended.json
+  params:
+    images:
+    - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png
+    shape: [1024, 1024]
+    categories:
+    - Prometaphase
+  pairs_with: 0
+  label_key: manual_gt-prometaphase-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-unsized-krokicki-550
+  urls:
+  - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended.json
+  params:
+    images:
+    - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png
+    shape: [1024, 1024]
+    categories:
+    - Metaphase
+  pairs_with: 0
+  label_key: manual_gt-metaphase-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-unsized-krokicki-550
+  urls:
+  - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended.json
+  params:
+    images:
+    - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png
+    shape: [1024, 1024]
+    categories:
+    - Anaphase
+  pairs_with: 0
+  label_key: manual_gt-anaphase-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-unsized-krokicki-550
+  urls:
+  - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended.json
+  params:
+    images:
+    - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png
+    shape: [1024, 1024]
+    categories:
+    - Telophase
+  pairs_with: 0
+  label_key: manual_gt-telophase-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-unsized-krokicki-550
+  urls:
+  - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended.json
+  params:
+    images:
+    - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png
+    shape: [1024, 1024]
+    categories:
+    - Negative
+  pairs_with: 0
+  label_key: manual_gt-non_mitotic-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-unsized-krokicki-550
+  urls:
+  - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended.json
+  params:
+    images:
+    - https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png
+    shape: [1024, 1024]
+    categories:
+    - Atypical
+  pairs_with: 0
+  label_key: manual_gt-atypical_mitotic_figure-instance
+  segmentation_type: instance
+reasons:
+- 'raw: jpeg-png-zip-rgb-glob with glob Lung_mito_extended/*.png reads the PNG tiles of the zip as zcyx uint8, one
+  tile per z plane sorted by name; count 3526 from the record''s complete listing (n_items 3526). The tiles 000001-002070
+  are RGB; from 002071 on they are RGBA (the 8 decoded while the snippet was written, 002071 to 003526, have alpha
+  255 everywhere), which that snippet reads as their three colour samples'
+- 'raw reader chosen over png-zip-canvas-glob-krokicki-73, which reads every PNG header at open and did not finish
+  in 20 minutes on this 7.6 GB zip; the tiles are one size (record: 1024x1024, shape_varies false), so no canvas
+  is needed, and jpeg-png-zip-rgb-glob raises at the read of a tile of another size'
+- 'labels: the record''s label array Lung_mito_extended.zip::Lung_mito_extended.json, COCO polygons, lies at the
+  zip root and not beside the images, so coco-url-polygons-unsized-krokicki-550 takes it as url and the raw''s images
+  as params.images'
+- 'params.images: the raw''s zip url and glob joined by `::` (<zip>::Lung_mito_extended/*.png), the same 3526 members
+  in the same order by name, so plane k of raw and label is the k-th tile; each is found in the COCO file by its
+  file_name (000001.png ... 003526.png, each listed once)'
+- 'params.shape [1024, 1024]: the `images` entries of 002071.png-003526.png (1456 of 3526) state width 0 and height
+  0, so the COCO file does not give their grid; the other 2070 entries state 1024x1024, the snippet''s error without
+  shape reports 002071.png, 002799.png and 003526.png as PNGs of height 1024 and width 1024 by their own headers
+  and the unsized images'' polygons as spanning x -2.03..1031.55, y -4.42..1025.3, and the record gives the tiles
+  as 1024x1024. This is why coco-url-polygons-krokicki-30 and coco-json-polygons could not read the file'
+- 'params.categories, one instance label array per COCO category: the record lists 7 classes (Prophase, Prometaphase,
+  Metaphase, Anaphase, Telophase, Negative, Atypical), the COCO file''s categories 1-7, of manually outlined objects;
+  ids default to instance (each annotation is one object, iscrowd 0, one ring), numbered from 1 within its tile,
+  with segmentation_type instance'
+- 'label_key manual_gt-<class>-instance: annotations.source manual; class slugs from the record''s classes, with
+  Negative as non_mitotic and Atypical as atypical_mitotic_figure per the record''s description (non-mitotic hard
+  negative, atypical mitotic figure)'
