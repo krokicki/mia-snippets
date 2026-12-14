@@ -1,0 +1,34 @@
+record: zenodo-14327165-malaria-rouleaux-rbc-coco
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 185fafd87f98c767404d14010b575e9acfd0d436
+raw:
+  # the 291 smear images of the three splits, 2284x2278 to 2452x2452, each centred on its plane
+  - snippet: jpeg-zip-canvas-glob
+    urls: &zip ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params: {glob: &glob "ROLEX_COCO_V4_TWO_CLASSES/*_images/*.jpeg", canvas: &canvas [2452, 2452]}
+labels:
+  - snippet: coco-zip-canvas-category-boxes-krokicki-474
+    urls: *zip
+    params: &boxes {glob: *glob, coco: ["ROLEX_COCO_V4_TWO_CLASSES/*_images/*.json"], canvas: *canvas, categories: [Parasite]}
+    pairs_with: 0
+    label_key: unknown-parasite-instance
+    segmentation_type: instance
+  - snippet: coco-zip-canvas-category-boxes-krokicki-474
+    urls: *zip
+    params: {<<: *boxes, categories: [WBC]}
+    pairs_with: 0
+    label_key: unknown-white_blood_cell-instance
+    segmentation_type: instance
+reasons:
+  - "labels: coco-zip-canvas-category-boxes-krokicki-474 instead of the draft's coco-url-polygons-krokicki-30, which (like coco-json-polygons) draws on each image's own grid and refuses images of differing height and width. The 291 JPEGs have 268 different sizes, so the raw stacks only on a canvas, and this snippet moves each image's boxes to where jpeg-zip-canvas-glob puts the image: row (2452 - h) // 2, column (2452 - w) // 2"
+  - "label urls: the zip itself, as the raw's, not the draft's three JSON members. The snippet takes the zip and names the members by params: glob and canvas are the raw's own (YAML anchors, so they cannot drift apart), which gives the label the raw's planes in the raw's order (member names sorted as strings: test_images/353.jpeg ... train_images/1.jpeg ... val_images/351.jpeg)"
+  - "raw: jpeg-zip-canvas-glob because the 291 JPEGs differ in size (record shape_varies); glob ROLEX_COCO_V4_TWO_CLASSES/*_images/*.jpeg is the record's path_pattern, anchored at the folder so that the __MACOSX/ sidecars of the same names (291 '._<n>.jpeg' members) are not matched"
+  - "canvas [2452, 2452]: the largest height (204.jpeg, 2452x2450) and the largest width (197.jpeg, 2435x2452) among the 291 images, as the label snippet states them from the COCO files' images[] when canvas is left out; 7.8% of the array is fill. The sizes were checked against the files: the whole zip was downloaded and each of the 291 JPEGs decodes to exactly the height and width its entry states (all baseline, three samples, 8 bit, no EXIF)"
+  - "the planes are padded: each image's pixels are unchanged in the centre of its plane and the rest is 0, up to 84 rows and 87 columns on each side. The fill is not data. Nothing is cropped or resampled. z is a stack of independent smear images (record dimensionality 2D), c is R, G, B (record axes yxs, uint8)"
+  - "coco ['ROLEX_COCO_V4_TWO_CLASSES/*_images/*.json']: the three COCO files, one per split beside its JPEGs (test_images/test.json 30 images, train_images/train.json 232, val_images/val.json 29), chosen from the snippet's error without coco, which lists the zip's .json members; anchored at the folder because the __MACOSX/ sidecars '._test.json' etc. are not JSON. Image ids restart at 1 in every file; the snippet keeps an annotation with the images of its own file. Every JPEG has exactly one entry (file_name is the bare name, unique across the splits)"
+  - "categories: one label array per COCO category, [Parasite] (id 2 in all three files; 4,999 boxes, 1 to 55 on every one of the 291 images) and [WBC] (id 1; 130 boxes on 97 images, the other 194 planes are 0), as the snippet's error without categories lists them and as the record's classes say. Only boxes of the named category are painted and numbered"
+  - "values: each box is filled with its 1-based number among its image's boxes of that category, in annotations[] order (uint32; numbers start again on every plane), so segmentation_type instance. bbox is read as COCO's [x, y, width, height] (record alignment_notes); a pixel belongs to a box when its centre lies in it. Checked on the file: in all 5,129 annotations segmentation is the same rectangle as bbox (one 4-corner polygon), area is width * height rounded down, and no box leaves its image. Checked on the pixels: drawn over val_images/326.jpeg the Parasite boxes frame the stained dots inside red cells"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table. The labels are filled rectangles drawn around a parasite (8 to 108 px on a side) or a white blood cell (68 to 242 px), not outlines: a consumer must not take them for pixel-accurate masks. 4 pairs of Parasite boxes and 1 pair of WBC boxes overlap (the smaller is on top; no box is hidden). Parasite boxes cover 0.26% of the images' pixels and WBC boxes 0.16%. Whether every parasite of an image is boxed was not checked, so 0 means 'no box'"
+  - "label_key: the draft's, unknown-parasite-instance and unknown-white_blood_cell-instance (annotations.source unknown -> unknown; classes Parasite -> parasite and WBC -> white_blood_cell; one id per box -> instance). A human should confirm both keys"
+  - "label dtype uint32; the record's label dtype is 'unknown' because a box table has none, which smoke reports as a warning"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
