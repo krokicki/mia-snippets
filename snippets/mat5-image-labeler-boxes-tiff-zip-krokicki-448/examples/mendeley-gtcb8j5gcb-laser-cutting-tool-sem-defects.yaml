@@ -1,0 +1,239 @@
+record: mendeley-gtcb8j5gcb-laser-cutting-tool-sem-defects
+record_commit: f93035c30cceeada87ae8ce65a9fac28ce7c0f02
+snippets_commit: d7ab2001bc2712ed7d049a52892dba1959a93ce0
+raw:
+- snippet: tiff-zip-channel-pages-canvas-krokicki-137
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  params:
+    glob: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.tif
+    canvas:
+    - 1536
+    - 2048
+    count: 49
+- snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  params:
+    glob: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.jpeg
+    canvas:
+    - 1576
+    - 2048
+    count: 17
+    samples: grey
+- snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  params:
+    glob: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.jpg
+    canvas:
+    - 1536
+    - 2048
+    count: 12
+labels:
+- snippet: mat5-image-labeler-boxes-tiff-zip-krokicki-448
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat
+  params:
+    images: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.tif
+    boxes: instance
+    labels:
+    - dissociation
+    pair_by: '[lL]([0-9.]+)_?[fF]r?([0-9.]+)'
+    renamed:
+      fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif
+  pairs_with: 0
+  label_key: manual_gt-dissociation-instance
+  segmentation_type: instance
+- snippet: mat5-image-labeler-boxes-tiff-zip-krokicki-448
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat
+  params:
+    images: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.tif
+    boxes: instance
+    labels:
+    - spherical_pore
+    pair_by: '[lL]([0-9.]+)_?[fF]r?([0-9.]+)'
+    renamed:
+      fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif
+  pairs_with: 0
+  label_key: manual_gt-spherical_pore-instance
+  segmentation_type: instance
+- snippet: mat5-image-labeler-boxes-tiff-zip-krokicki-448
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat
+  params:
+    images: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.tif
+    boxes: instance
+    labels:
+    - splatter
+    pair_by: '[lL]([0-9.]+)_?[fF]r?([0-9.]+)'
+    renamed:
+      fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif
+  pairs_with: 0
+  label_key: manual_gt-splatter-instance
+  segmentation_type: instance
+- snippet: mat5-image-labeler-boxes-tiff-zip-krokicki-448
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat
+  params:
+    images: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.tif
+    boxes: instance
+    labels:
+    - crack
+    pair_by: '[lL]([0-9.]+)_?[fF]r?([0-9.]+)'
+    renamed:
+      fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif
+  pairs_with: 0
+  label_key: manual_gt-crack-instance
+  segmentation_type: instance
+- snippet: mat5-image-labeler-boxes-tiff-zip-krokicki-448
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat
+  params:
+    images: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.tif
+    boxes: instance
+    labels:
+    - balling
+    pair_by: '[lL]([0-9.]+)_?[fF]r?([0-9.]+)'
+    renamed:
+      fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif
+  pairs_with: 0
+  label_key: manual_gt-balling-instance
+  segmentation_type: instance
+- snippet: mat5-image-labeler-boxes-tiff-zip-krokicki-448
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat
+  params:
+    images: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.tif
+    boxes: instance
+    labels:
+    - voids
+    pair_by: '[lL]([0-9.]+)_?[fF]r?([0-9.]+)'
+    renamed:
+      fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif
+  pairs_with: 0
+  label_key: manual_gt-voids-instance
+  segmentation_type: instance
+- snippet: mat5-image-labeler-boxes-tiff-zip-krokicki-448
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat
+  params:
+    images: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.tif
+    boxes: instance
+    labels:
+    - porosity
+    pair_by: '[lL]([0-9.]+)_?[fF]r?([0-9.]+)'
+    renamed:
+      fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif
+  pairs_with: 0
+  label_key: manual_gt-porosity-instance
+  segmentation_type: instance
+- snippet: mat5-image-labeler-boxes-tiff-zip-krokicki-448
+  urls:
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image
+    DataSet R-CNN training sample.zip
+  - https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat
+  params:
+    images: Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.tif
+    boxes: semantic
+    labels:
+    - dissociation
+    - spherical_pore
+    - splatter
+    - crack
+    - balling
+    - voids
+    - porosity
+    pair_by: '[lL]([0-9.]+)_?[fF]r?([0-9.]+)'
+    renamed:
+      fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif
+  pairs_with: 0
+  label_key: manual_gt-defect_class-semantic
+  segmentation_type: semantic
+reasons:
+- 'URL (as the draft): the record''s download_url (data.mendeley.com/public-files/.../file_downloaded) answers 403
+  Forbidden; the same deposit is read through Mendeley''s whole-deposit zip on the same host, https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1,
+  which holds the record''s four files. This URL is not written in record.yaml (a record fix data.download_url is
+  proposed in the issue); a person should confirm it. The image zip is a member of it (deflated, so it is staged
+  whole once, 381 MB), and every image url is <outer zip>::<inner zip> with the member pattern as a param'
+- 'raw order changed against the draft: the 49 TIFFs are raw 0 (the draft had them last), because they are the only
+  images the labeling session names, so every label pairs with them, and harness smoke reads a label patch only
+  for labels of raw 0. Their params are the draft''s: tiff-zip-channel-pages-canvas-krokicki-137, glob .../*.tif,
+  canvas [1536, 2048] equal to every file''s size (no fill), count 49; zcyx [49, 1, 1536, 2048] uint16 (single-page
+  LZW TIFFs, one page = one channel)'
+- 'raw 1 and 2 (the draft''s raw 0 and 1, unchanged): the 29 JPEGs as two arrays by extension because their sizes
+  differ, 17 .jpeg of 1576x2048 and 12 .jpg of 1536x2048, each on a canvas equal to its files'' size (no fill);
+  samples: grey on the .jpeg array because those files store grey as three equal components (the snippet raises
+  at read if a pixel''s samples differ); count 17 and 12 pin the planes. They have NO labels: the session names
+  no JPEG (see below), so the issue''s question whether box coordinates of the 1576-row .jpeg files refer to all
+  1576 rows does not arise. What the 40 extra rows of the .jpeg files hold was not looked at'
+- 'labels: mat5-image-labeler-boxes-tiff-zip-krokicki-448 instead of the draft''s none. ''SEM Labeling Session.mat''
+  is a MATLAB Image Labeler session (v5 MAT-file, one variable imageLabelingSession of class vision.internal.imageLabeler.tool.Session,
+  an MCOS object whose contents are in the file''s subsystem; saved by Computer Vision Toolbox 9.3 (R2020b)). The
+  snippet parses the object tables and reads from the session itself: 49 image file names, 7 label definitions and
+  1,991 ROIs. urls: the image zip and the .mat (the snippet tells them apart by their first bytes)'
+- 'what the session says (read from the file, not from the paper): labels, with LabelID, type and ROI count: dissociation
+  (1, Rectangle, 51 ROIs in 28 images), spherical_pore (2, Rectangle, 110 in 21), splatter (3, Rectangle, 268 in
+  24), crack (4, Rectangle, 829 in 39), balling (5, Rectangle, 506 in 36), voids (6, Rectangle, 102 in 20), porosity
+  (7, Rectangle, 125 in 17). These are the paper''s seven classes under the file''s own names (crack for cracks,
+  spherical_pore for spherical pores). Every ROI is a rectangle [x y w h] of whole numbers; all 49 images have at
+  least one'
+- 'images: the raw''s glob (.../*.tif), so label plane k is the image of raw plane k: both snippets sort the same
+  member names as strings. Which of the 78 images carry labels: exactly the 49 TIFFs. The session stores 49 paths,
+  all C:\Users\wskh2\OneDrive - Loughborough University\Matlab\Crack Density\SEMtif\fl<L>fr<F>.tif, i.e. only .tif
+  files, and 7 values of L (0.030 to 0.200) times 7 of F (5 to 100): the same grid as the deposit''s 49 L<L>_F<F>_V500_D0.02*.tif.
+  No session entry is without a file and no TIFF without an entry; the 29 JPEGs (other V and D settings, or second
+  pictures of a setting) are not in the session'
+- 'pair_by ''[lL]([0-9.]+)_?[fF]r?([0-9.]+)'': the deposit renamed the files, so base names do not pair (session
+  fl0.030fr17.5.tif, deposit L0.030_F17.5_V500_D0.02.tif, some with a suffix such as '' (2)'', '' (3)'' or '' (2_'').
+  The expression finds the two laser settings in both names and pairs 48 of the 49; plane order differs from the
+  session''s order (fr5 sorts before fr52.5 in the session, F52.5 before F5 in the zip), so pairing by position
+  would be wrong'
+- 'renamed {fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif}: the one pair the settings do not give. After the 48 pairs
+  these two are the only entry and the only TIFF left, the other six L values all have F75 and none has 78, so the
+  session''s name is taken for a slip of the labeller''s. Checked on pixels: an overlay of this entry''s 44 rectangles
+  on L0.149_F75_V500_D0.02.tif shows them tight round balls, cracks and a pit of that image. NEEDS A HUMAN LOOK
+  if in doubt'
+- 'pairing and coordinates checked on pixels while testing: for 36 of the 49 entries the mean contrast between the
+  inside of its rectangles and a 12 px ring round them is highest on the image it is paired with, out of all 49
+  images (the others are images of dense texture or of thin cracks, where that measure says little); overlays of
+  fl0.050fr100 (33 crack boxes on cracks), fl0.050fr17.5 on ''L0.050_F17.5_V500_D0.02 (2).tif'' (boxes round pores
+  and voids) and fl0.149fr78 were looked at. [x y w h] is painted as columns x..x+w-1 and rows y..y+h-1 counted
+  from 1 (the Computer Vision Toolbox''s box convention): all 1,991 lie inside 2048x1536, and the largest y+h-1
+  is exactly 1536, the last row'
+- 'labels 0-6, boxes instance with labels [<one class>]: one array per class, label keys manual_gt-<class>-instance
+  as the issue asks, class words the session''s label names. A rectangle''s id is its 1-based position among all
+  rectangles of its image (labels in definition order), so the seven arrays of an image have disjoint ids; ids restart
+  per image. label 7, boxes semantic with all seven labels: the class of every rectangle as the session''s LabelID
+  (1 dissociation, 2 spherical_pore, 3 splatter, 4 crack, 5 balling, 6 voids, 7 porosity; 0 background)'
+- 'NEEDS A HUMAN DECISION, boxes as labels: these are the training boxes of an R-CNN detector, filled rectangles
+  and not outlines of the defects; the binding schema has no segmentation_type for boxes, so, as the catalog''s
+  other box bindings do, instance tells the boxes apart and semantic carries the class. A consumer must not take
+  them for pixel-accurate masks. Rectangles overlap: 155 pairs of one class and 140 pairs of different classes;
+  the smaller one is painted on top, no rectangle is hidden completely, and in the semantic array an overlapped
+  pixel carries the smaller rectangle''s class. The rectangles cover 18.7 % of the pixels'
+- 'label_key manual_gt-<class>-instance: annotations.source manual (boxes drawn in the Image Labeler app). manual_gt-defect_class-semantic
+  follows the catalog''s <thing>_class keys for a class-id array over several classes; the word defect is this binding''s
+  and a human should confirm it'
+- 'No voxel size: the record gives none (TIFF header 96 dpi is a default), the session states none and the snippets
+  report none'
+- 'smoke warns that the labels'' dtype uint16 is not the record''s ''unknown'': the record describes a .mat it could
+  not open, the snippet returns the rectangles painted as ids'
