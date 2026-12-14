@@ -1,0 +1,10 @@
+name: tiff-stack-ifd-stride-krokicki-568
+spec_version: 1
+summary: One multi-page grey TIFF at a plain HTTP(S) URL as zyx, one page per z plane, for a file of gigabytes on a host that drops connections. A file over 64 MiB whose pages are uncompressed strips is opened without walking its IFD chain (the first and second IFD give the stride between IFDs, the last IFD must lie where the stride puts it and end the chain); read then reads the IFD of each page asked for at its derived offset, checks it, and reads only the rows asked for by range. A file up to 64 MiB (a deflated label stack) is read whole and decoded a page at a time. Every step that makes requests is tried up to 12 times, with waits up to 30 s, when it fails in transit (a dropped connection, a proxy's 502, a timeout, a 5xx).
+formats: [tiff]
+containers: [http]
+params:
+  count: {type: int, required: false, doc: "the number of pages (z planes) the file must have, from the record's shape or a listing. Open fails on another number and names the file's own. Without it the count is what the file gives; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad3427-chlamydomonas-axoneme-cryoet-doublet-masks]
+supersedes: null
