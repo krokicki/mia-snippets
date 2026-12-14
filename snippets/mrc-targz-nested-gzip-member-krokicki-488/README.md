@@ -110,3 +110,27 @@ fascin and F-actin bundles with their network segmentations (Zenodo 10521060). `
 three of them: the tomogram `starFiles/ts066.st_rec.mrc` (the first member of its archive) and, paired with it,
 the fascin and the actin map, all `zyx` 266x1920x1364, float32 (mode 2), no voxel size in the header (cell 0),
 access `chunk` (a plane is 10.5 MB).
+
+Tested while it was written:
+
+- `harness smoke`: ok, the three arrays 266x1920x1364, 25,165,824 bytes (plane 0 of each; the actin map of
+  ts066 lies behind other members of its archive, the tomogram and the fascin map are their archives' first), in
+  6 minutes: zenodo.org answered most requests with 429.
+- One process, the plain archive before the twice-gzipped ones, as a job opens them: the fascin archive
+  (`gzip_layers` 1), then `tomos.tar.gz` (2), the fascin array read again, then `denoised.tar.gz` (2, default
+  member). Opening each cost one 1 MiB block. Rows 0..400 of plane 0 of the tomogram and rows 0..300 of the
+  denoised one equal, value for value, what a plain inflate of the archive's first 3 MiB, twice, holds behind
+  the member's header; header dmin/dmax there are -127/128 and 0/1.9386, as the record says.
+- A member that is not there, on the fascin archive: the error lists its 26 files with their sizes
+  (`fascin_channel_binarized/ts066.st_rec_channel1.mrc (2786489344 bytes)` first), for the archive's 93 MB.
+- Over a local range server, on archives made for the test: 1 to 4 layers read alike in scattered order and 5
+  are refused; a plain archive, a twice-gzipped one and the plain one again on one `io`; the same result as
+  `mrc-targz-member-krokicki-161` on a plain `tar.gz` (default member, pattern, `mode0`, AppleDouble records);
+  several gzip members and padding in either layer; a cut or damaged layer named in the error; the cap met on
+  the walk; a pass through 60 planes inflating each layer once; a walk to the fourth of five 12.6 MB members in
+  14 requests at most.
+- Not run here: `harness crop` on the tomogram, which fetches up to 2.5 GB from a host that was refusing most
+  requests; the mia-data worker runs it on the pull request.
+
+The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the
+commit that adds it); a binding written by the worker names a commit that contains the snippet.
