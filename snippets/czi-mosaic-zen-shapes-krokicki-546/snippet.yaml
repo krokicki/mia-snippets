@@ -1,0 +1,12 @@
+name: czi-mosaic-zen-shapes-krokicki-546
+spec_version: 1
+summary: "One tiled Zeiss CZI mosaic at a plain URL (one scene, one z, one time; uncompressed Gray8/Gray16/Gray32Float tiles), stitched as cyx by placing each full-resolution tile where the file says, read tile by tile by byte range with its own ZISRAW parser, the channels in file order or in the order of `channels` (Fluor or channel names). Or, with `stroke_ids`, the closed shapes ZEN stored in that file's own metadata XML (Metadata/Layers: Bezier 'spline contour', Polygon, MultiPolygon with its ChildPolygon holes), filled by the even-odd rule onto the mosaic's grid as yx uint16 ids chosen by each shape's stroke colour (semantic), 0 elsewhere; a stroke colour without an id is an error that lists the file's colours."
+formats: [czi]
+containers: [http, s3]
+params:
+  stroke_ids: {type: dict, required: false, doc: "its presence selects the label form. {stroke colour: id}: the id (1 to 65535) written inside every closed shape whose Attributes/Stroke is that colour, as the file writes it (#AARRGGBB, e.g. {'#FFFF6600': 3}; letter case is ignored; 'DEFAULT' for a shape without a Stroke). Colours the file does not use may be listed, so one mapping serves a dataset. A shape whose colour has no id raises an error that lists the file's stroke colours with their numbers of shapes, so `stroke_ids: {}` shows them. Which colour is which class is the dataset's convention: take it from the record. Reason required in binding"}
+  skip_elements: {type: list, required: false, doc: "label form only. Names of graphics elements other than Bezier, Polygon and MultiPolygon (e.g. [Line, Text]) that are left out of the label; names the file does not have may be listed. Without it such an element is an error that lists the file's elements by name and number. Reason required in binding"}
+  channels: {type: list, required: false, doc: "image form only. The channels to read, in this order, each by its Fluor or else its Name in the file's XML (e.g. [DRAQ5, Eosin Y]), for datasets whose files store the same stains in different order. Default: every channel in the file's C order. A name the file does not have raises an error that lists each channel's index, Fluor and Name, so `channels: ['?']` shows them. Reason required in binding"}
+requires: [numpy]
+tested_on: [kaggle-michailpapachristos-draq5-eosin-prostate-gleason]
+supersedes: null
