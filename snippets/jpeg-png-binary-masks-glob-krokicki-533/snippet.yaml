@@ -1,0 +1,10 @@
+name: jpeg-png-binary-masks-glob-krokicki-533
+spec_version: 1
+summary: Binary masks saved as 8-bit JPEG or PNG pictures, grey or grey kept in three colour samples, JPEG and PNG mixed in one array and told apart by their first bytes, one file per plane from plain URLs, zip members or globs over a zip or an HTTP directory (several urls, concatenated in binding order), as uint8 0 and 1 (yx for one file, zyx for several). A pixel is 1 where the value is 128 or more, so the greys JPEG leaves near 0 and near 255 are not read as ids; a three-sample file is read when its samples give the same mask (they need not be equal) and raises when they do not. `images` has open check from the names that mask k belongs to picture k. A picture (more than 5% of its pixels from 64 to 191), a CMYK or 12-bit JPEG, a palette, 16-bit or 1/2/4-bit PNG and a PNG with transparent pixels raise. Opening reads the first file's header only; every file must have its size.
+formats: [jpeg, png]
+containers: [zip, http]
+params:
+  images: {type: list, required: false, doc: "the urls of the pictures the masks were drawn on, exactly as the raw array's binding lists them (plain urls, zip members `<zip url>::<member>` or globs), in the same order. Open then checks, from the names alone and without reading a picture, that mask k and picture k have the same file name up to the extension (`mark/sperm_010.png` and `img/sperm_010.jpg`), plane by plane; a mask without a picture, a picture without a mask, a name that occurs twice or another order raises and names them. Without it nothing is checked and the planes pair by position only. Give it whenever the labels pair with a raw array bound with a snippet that orders its files as this one does (each url's files sorted by name, the urls in binding order); reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [kaggle-lijiajin521314-shseghr-sperm-head]
+supersedes: null
