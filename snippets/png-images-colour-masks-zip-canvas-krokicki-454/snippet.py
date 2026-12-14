@@ -279,7 +279,8 @@ def _folders(z: ZipFile) -> str:
             folder = folder + "/" if folder else "(top level)"
             found.setdefault(folder, Counter())[
                 "." + file.rpartition(".")[2].lower() if "." in file.strip(".") else "(no extension)"] += 1
-            first.setdefault(folder, file)
+            if folder not in first or (first[folder].startswith(".") and not file.startswith(".")):
+                first[folder] = file        # a picture's name rather than a sidecar's ('._1.png')
     # macOS sidecar folders last: their files have the images' names and are not images
     order = sorted(found, key=lambda d: (d.startswith("__MACOSX/"), -sum(found[d].values()), d))
     lines = [f"{d} ({', '.join(f'{c} {e}' for e, c in found[d].most_common(4))}; e.g. {first[d]})"

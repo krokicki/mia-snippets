@@ -82,8 +82,8 @@ Raw and label take the same urls, `glob` and `canvas`. The label form is selecte
 needs both.
 
 1. Bind the zip's URL with no params. The error lists the zip's folders with the number of files of each
-   extension and one file name of each (`Images/ (774 .png; e.g. 1.png); Masks/ (774 .png; e.g. 100_Mask.png);
-   ...`, `__MACOSX` folders last). Choose `glob` from it: the image folder, anchored at the folder and the start
+   extension and one file name of each (`Images/ (780 .png; e.g. 1.png); Masks/ (776 .png; e.g. 100_Mask.png);
+   ...` in the example, sidecars counted; `__MACOSX` folders last). Choose `glob` from it: the image folder, anchored at the folder and the start
    of the file name, so that neither the masks nor macOS sidecars (`__MACOSX/Images/._1.png`) match. It is the
    same glob for the raw and the label.
 2. Label: with `colours` and no `masks`, the error names the first image and its stem and lists the folders again; write
@@ -177,14 +177,20 @@ What was tested:
   elsewhere, each label plane the ids of its image's mask there (mapped by a separate comparison per colour) and
   0 elsewhere, with no difference; a 256x256 region of each label plane likewise. Without `alpha` the same 12
   planes raise and the other 762 equal the planes of `jpeg-png-zip-canvas-glob-krokicki-65`.
-- From zenodo.org through the harness's `io`: `harness smoke` (ok, both shapes, 7,575,523 bytes), and the
+- From zenodo.org through the harness's `io`: `harness smoke` (ok, both shapes, 7,575,523 bytes), `harness
+  crop --n 4` (4 crops, none rejected, 10,721,251 bytes), and the
   pairs 828 (1792x1959, an ordinary one), then 1 (1922x2860, plane 0, another size), 99 and 434 (non-opaque
   alpha) and 830 compared with the downloaded copy, raw and label, with no difference. Opening both arrays cost
   235,491 bytes (the zip's directory); a label plane 1 to 3 MiB, a raw plane 2 to 5 MiB.
+- The snippet's own errors on the downloaded zip, one missing param at a time: the folder list, the first
+  image and its stem, the colours of `Masks/1_Mask.png` (3 of the 7), and the canvas `[2019, 2889]`, the same
+  from the 774 mask headers (label form) and from the 774 image headers (raw form). Against zenodo.org the
+  measuring open of the label form was stopped after 19 minutes, at 35 of the about 85 blocks of 1 MiB the mask
+  folder lies in: the host's 429 answers (below), not an error.
 - Synthetic zips over the harness's range server cover the rest: the order of planes against the mask names,
   regions, every error and its list, the kinds of file not read, nested zips, a server without Range.
 
-zenodo.org answers many range requests with 429 and the harness waits as told: smoke took 3.5 minutes and the
+zenodo.org answers many range requests with 429 and the harness waits as told: smoke took 3.5 and 4.5 minutes and the
 five pairs 9.5 minutes for 32 MB.
 
 The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the commit
