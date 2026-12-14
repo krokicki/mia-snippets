@@ -1,0 +1,95 @@
+record: s-biad3427-chlamydomonas-axoneme-cryoet-doublet-masks
+record_commit: 2bb3409cf2bffde285db4b1d7b026011899bc95a
+snippets_commit: 74cc559246efd997cd339ad9a8acfc3e237e3f6c
+raw:
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Tomograms_annotated/tilt1-dose_filt_rec.mrc_deconv.tif
+  params:
+    count: 512
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Tomograms_annotated/tilt2-dose_filt_rec.mrc_deconv.tif
+  params:
+    count: 512
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Tomograms_annotated/tilt3-dose_filt_rec.mrc_deconv.tif
+  params:
+    count: 512
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Tomograms_annotated/tilt4-dose_filt_rec.mrc_deconv.tif
+  params:
+    count: 512
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Tomograms_annotated/tilt5-dose_filt_rec.mrc_deconv.tif
+  params:
+    count: 512
+labels:
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Instance_masks/tilt1_semantic_map_tilt1-dose_filt_rec.tif
+  params:
+    count: 512
+  pairs_with: 0
+  label_key: unknown-microtubule_doublet-instance
+  segmentation_type: instance
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Instance_masks/tilt2_semantic_map_tilt2_dose_filt_rec.tif
+  params:
+    count: 512
+  pairs_with: 1
+  label_key: unknown-microtubule_doublet-instance
+  segmentation_type: instance
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Instance_masks/tilt3_semantic_map_tilt3_dose_filt_rec.tif
+  params:
+    count: 512
+  pairs_with: 2
+  label_key: unknown-microtubule_doublet-instance
+  segmentation_type: instance
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Instance_masks/tilt4_semantic_map_tilt4-dose_filt_rec.tif
+  params:
+    count: 512
+  pairs_with: 3
+  label_key: unknown-microtubule_doublet-instance
+  segmentation_type: instance
+- snippet: tiff-stack-ifd-stride-krokicki-568
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/427/S-BIAD3427/Files/Instance_masks/tilt5_semantic_map_tilt5-dose_filt_rec.tif
+  params:
+    count: 512
+  pairs_with: 4
+  label_key: unknown-microtubule_doublet-instance
+  segmentation_type: instance
+reasons:
+- 'tiff-stack-ifd-stride-krokicki-568 for the five tomograms: each is one classic little-endian TIFF of 2,149,686,280
+  B, 512 uncompressed float32 pages of 1024x1024 in strips, an IFD after every page (record technical.arrays; the
+  match report). tiff-series-glob reads the same content but opens a file over 64 MB by walking all 512 IFDs (one
+  request per IFD, hundreds of MB) and gives up after four tries, and ftp.ebi.ac.uk refuses about 4 in 10 new
+  connections as reached from the job (ProxyError: 502 Bad Gateway); this snippet opens from the first, second
+  and last IFD, reads the IFD and the rows of the planes it is asked for, and tries each step up to 12 times.'
+- 'The same snippet for the five masks, for its retries: each is one deflated uint32 TIFF of 5.0-6.3 MB (record
+  technical.arrays), under the snippet''s 64 MiB, so it is read whole in one request and decoded a page at a time,
+  as tiff-series-glob would read it.'
+- 'One raw and one label per tomogram, paired by tilt number (pairs_with 0..4): record technical.arrays
+  alignment_notes (same grid, the mask name embeds the tomogram stem); file names from harness list of
+  Tomograms_annotated/ and Instance_masks/ (the tilt2 and tilt3 masks end ''_dose_filt_rec'', those of tilt1, 4
+  and 5 ''-dose_filt_rec'').'
+- 'count: 512 on every array: record technical.arrays shape [512, 1024, 1024] for raw and label. For a tomogram it
+  agrees with the file''s size, 2,149,686,280 = 8 + 512 x (4,194,304 + 4,302) B, which the snippet checks at open
+  (the IFD of page 511 must lie where the stride puts it and end the chain); open fails on any other page count,
+  so a raw and its mask cannot pair at different depths.'
+- 'Axes zyx with pages as z: record technical.arrays axes zyx (the pages of a reconstructed tomogram are its z
+  slices; the files do not name the axis). The snippet has no axis param: a page is a z plane.'
+- 'label_key unknown-microtubule_doublet-instance: annotations.source is ''mixed'' -> unknown; class from the
+  record''s classes, ''microtubule doublet (one ID per doublet)''; encoding instance-ids -> instance.
+  segmentation_type instance for the same reason (values 0-24, one ID per doublet).'
+- 'No voxel size: record imaging.voxel_size_nm is null and the TIFFs carry no calibration (record
+  technical.notes); the snippet reports none.'
