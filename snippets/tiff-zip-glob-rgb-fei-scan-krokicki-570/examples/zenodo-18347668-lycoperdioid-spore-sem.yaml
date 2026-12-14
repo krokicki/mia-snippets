@@ -1,0 +1,36 @@
+record: zenodo-18347668-lycoperdioid-spore-sem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 2cee37e27ea2d13f7efdd7c2ab15a70317404c53
+raw:
+- snippet: tiff-zip-glob-rgb-fei-scan-krokicki-570
+  urls:
+  - https://zenodo.org/records/18347668/files/SEM_fungal_spore_images.zip::SEM_fungal_spore_images/*/*.tif
+  params:
+    samples: grey
+labels: []
+reasons:
+- 'tiff-zip-glob-rgb-fei-scan-krokicki-570 instead of the rejected tiff-zip-glob-rgb, which it supersedes: that
+  snippet returned the whole 943-row page, and rows 884 to 942 of every page are the microscope''s data bar (date,
+  det ETD, HV 30.00 kV, mag, spot, WD, a scale bar and the laboratory''s name), drawn as pixels. Both crops the
+  reviewer rejected (b0-000, b0-009) showed it. Each file states where the scan ends: FEI tag 34682 has [Image]
+  ResolutionX=1024, ResolutionY=884 and [PrivateFei] DatabarHeight=59, and 884 + 59 = 943. The snippet reads
+  ResolutionY from each file and returns rows 0 to 883 only, so the array is zyx 800 x 884 x 1024, not the record''s
+  943 rows.'
+- 'databar is left at its default (exclude). Checked on 16 files, the first, a middle and the last of each of the
+  five folders and 1_002.tif: all state 1024 x 884 with a 59-row bar, page row 884 is black in each (the bar''s top
+  edge), and the planes equal rows 0 to 883 of a separate decoding of the page. The other 784 files state their own
+  ResolutionY when they are read; one that gave another number of rows would raise and name both.'
+- 'one glob over the zip, as in the rejected binding: record.technical.arrays gives the raw path_pattern
+  SEM_fungal_spore_images/*/*.tif, which matches the 800 TIFF members (160 in each of the five species folders; the
+  zip''s other 5 members are the folders). They are stacked along z in member-name order; z is a list of independent
+  micrographs (record dimensionality 2D), not depth.'
+- 'samples: grey because the files are RGB (axes yxs, photometric 2) whose 3 samples are identical (record
+  samples_identical: true; equal at every pixel of the 16 files read), so s is not a channel axis and
+  record.imaging.channels is 1. The snippet returns sample 0 and raises on a region whose samples differ.'
+- 'voxel size from the files, not a param: [Scan] PixelWidth = PixelHeight = 7.28516e-09 m in each of the 16 files,
+  reported as y and x 7.28516 nm, the record''s 7.285. It fits the scan: in 1_001.tif HorFieldsize 7.46e-06 m / 1024
+  columns and VerFieldsize 6.44008e-06 m / 884 rows are both 7.285 nm. No z: the planes are separate pictures.'
+- 'No labels: annotations are classification only (species = folder name), there is no label array or mask file in
+  the deposit.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'
