@@ -1,0 +1,31 @@
+record: figshare-c-4960286-cric-cervix-pap-smear-cells
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 74cc559246efd997cd339ad9a8acfc3e237e3f6c
+raw:
+  - snippet: png-image
+    urls: ["https://ndownloader.figshare.com/files/22491374"]
+    params: {}
+labels:
+  - snippet: csv-class-points-png-grid-krokicki-544
+    urls:
+      - "https://ndownloader.figshare.com/files/22494383"
+      - "https://ndownloader.figshare.com/files/22491374"
+    params:
+      image: f0f7dd54c926f100051df6361d0fbeac.png
+      classes: [Negative for intraepithelial lesion, ASC-US, ASC-H, LSIL, HSIL, SCC]
+    pairs_with: 0
+    label_key: manual_gt-nucleus-points
+    segmentation_type: semantic
+reasons:
+  - "raw (unchanged from the draft): the one slide image url the record names (technical.sample.urls, slide image #326, f0f7dd54c926f100051df6361d0fbeac.png, 958,287 bytes); png-image reads it as cyx (3, 1020, 1376) uint8, c = R, G, B, without params"
+  - "label: csv-class-points-png-grid-krokicki-544 instead of the draft's placeholder png-mask-csv-points-tiff-grid, which wants a TIFF grid and another table. The label is classifications.csv (record technical.arrays label, encoding points-table): one comma-separated table with the rows of all 400 images, which this snippet places on the grid of the PNG bound beside it"
+  - "label urls: classifications.csv (files/22494383) and, for the grid, the raw's PNG again (files/22491374; only its header is read). The snippet tells the two apart by their first bytes, so their order does not matter"
+  - "image f0f7dd54c926f100051df6361d0fbeac.png: the figshare url carries no file name, so the rows are chosen by the table's image_filename. The record's sample description names this file for files/22491374 (slide image #326), and the table's rows for it say image_id 326, image_doi 10.6084/m9.figshare.12230642: six rows, cell_id 2408 to 2413. The snippet cannot check that the PNG is that image; drawn on the decoded PNG while testing, all six points lie on the nucleus of a cell"
+  - "classes in the record's order (the dataset README's order of the Bethesda classes), spelled as the table's bethesda_system column spells them, so the label values are 1 Negative for intraepithelial lesion (the record's NILM), 2 ASC-US, 3 ASC-H, 4 LSIL, 5 HSIL, 6 SCC, and 0 where there is no point. The table holds these six values and no other (6,779, 606, 925, 1,360, 1,703 and 161 rows). Image #326 has four LSIL points (4) and two negative ones (1)"
+  - "positions: nucleus_x is the pixel column and nucleus_y the pixel row, counted from 1 (the dataset README: 'Integer between 1 and 1384'; the table's values are x 3..1278, y 1..1019 on images of 1376 x 1020), so a row marks pixel [nucleus_y - 1, nucleus_x - 1]. The six points of #326 are at [450, 764], [420, 487], [651, 784], [461, 958] (LSIL) and [511, 1113], [569, 518] (negative). Whether the count starts at 1 or 0 is one pixel inside a nucleus of 20 to 45 pixels and rests on the README alone"
+  - "no radius: a point marks exactly its pixel, which is all the table states. NEEDS A HUMAN DECISION if a visible mark is wanted: a single pixel is hard to see in a 256-pixel preview and is lost when a label is downsampled; radius (a disc in pixels) is available from the same snippet. It would be a mark size, not a nucleus's extent"
+  - "label_key manual_gt-nucleus-points and segmentation_type semantic, as in the draft: annotations placed by hand (annotations.source manual), on cell nuclei (nucleus_x, nucleus_y), encoding points-table; every marked pixel holds a Bethesda class. The binding schema has no points type: 0 means 'no classified cell marked here', not 'no cell'"
+  - "one image only: the record names the download url of slide image #326 alone. The other 399 PNGs are separate figshare articles whose file urls are not in the record (the table gives each image's image_doi, not a file url). Each is bound as one more raw (png-image) and one more label with the same table url and classes and its own image, once the record lists the urls; all 400 images' rows were opened on this 1376 x 1020 grid while testing"
+  - "voxel size: neither snippet reports one (the PNG's pHYs chunk is 5905 pixels per metre, a 150 dpi print density); the record's 228 nm is from the paper"
+  - "the label dtype warning is expected: the record gives the points table's dtype as unknown; the painted class ids are uint8"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
