@@ -49,6 +49,16 @@ a table of its files, where the paths hold spaces or other characters that a url
   decodes in about 10 ms). `open_array` stages the table and the first file and reads that file's 29 header
   bytes. `read` stages the files of the planes it is asked for, one after the other. The last decoded file is
   kept, so several boxes or the `c` planes of one file decode it once.
+- **Retries.** A file that fails in transit (the table or an image) is asked for again: `io.fetch` is called
+  up to 8 times, 1, 2, 4, 8, 16, 30 and 30 s apart, and not again once 300 s have passed since its first call.
+  In transit means one of the HTTP client's transport errors (a connection refused, dropped or cut inside a
+  body, a proxy's `502 Bad Gateway` for a host that did not answer it, a timeout) or an HTTP 5xx answer, told by
+  class name. `io` asks one request four times in 21 s and then gives up; this deposit's host, `ftp.ebi.ac.uk`,
+  refused 21 of 45 connections in two minutes, up to seven in a row, and 2 of the 30 requests of three crop
+  runs outlasted the four tries: a crop job, which needs a dozen answered, often ended early. A 404, a 429
+  (`io` has waited as the host asked), `BudgetExceeded`, `HostNotAllowed` and every error of the snippet itself
+  are raised at once; when the tries are used up, the host's last error is raised as it is. A try that fails
+  costs no bytes of the job's cap.
 
 ## Choosing params
 
@@ -80,6 +90,9 @@ No param needs `harness describe`: each is chosen from the table (it is text) an
   string order (`10`, `10.25`, ... `9.75`), so z is not time.
 - Each file costs a HEAD and a GET and is fetched whole (0.1 to 0.9 MB here), also for a small region; a region
   across many planes is read one file after the other into memory.
+- A host that is down keeps a read waiting before it fails: about 4 minutes for a file whose connections are
+  refused at once (8 calls of `io.fetch`, each 21 s of `io`'s own waits, and 91 s between them), and about 9
+  minutes for one that does not answer at all (two calls, each four 60 s timeouts of `io`).
 - PNG only, one image per file; no JPEG or TIFF, no palette, no 1, 2 or
   4 bit files. A PNG whose `tRNS` chunk makes the decoder add an alpha sample that its header does not count
   raises when read. Samples are exposed as stored (an RGBA file has 4 `c` planes); there is no param to pick one.
@@ -103,6 +116,14 @@ Tested on the deposit:
   the first file of each array (2,636,667 + 822,795 + 852,230 B) and makes no listing.
 - `harness crop --n 4` with two seeds (crops from planes 1449 and 4370 of `Dataset_C` and 10679 of `Dataset_D`)
   and `harness describe --binding` (the middle planes, 8256 and 8448).
+- The retries, on the host as it was on 2026-12-14 (about every second connection refused, as
+  `ProxyError: 502 Bad Gateway`). Without them `harness crop --n 8` ended with that error at the first plane it
+  drew, after `io`'s four tries; the crop job of the pull request's first head made 7 crops from two planes and
+  ended before a third. With them, two runs of `harness crop --n 8` with seeds of their own made 8 crops each,
+  from three planes (5272 of `Dataset_C`, 340 and 3972 of `Dataset_D`; 13505 and 11307 of `Dataset_C`, 14189 of
+  `Dataset_D`; 6.9 and 6.2 MB fetched, 68 and 94 s): 8 and 10 of their 20 and 22 requests were not answered, one
+  of them not in `io`'s four tries either, and the snippet's second call got the file. `harness verify` passes
+  the 16 crops on all but the licence, which the issue's record block does not carry.
 - Five planes read through the snippet are equal in every pixel, whole and by box, to the same files downloaded
   apart with their urls written by hand and decoded with `imagecodecs`: `Dataset_C/10/...-0-26.png` (z 0), then
   `Dataset_C/14/...-0-42.png` (z 1536; the folder whose directory listing came back empty) and
@@ -113,7 +134,10 @@ Tested on the deposit:
   `Princeton_Data/Dataset_C/` 16512 rows, `Dataset_D/` 16896, `Raw/` 2), no `base` (404 on the first file, names
   `.../S-BIAD840/Files/` as the likely base), a pattern that matches nothing and a wrong `count`.
 - On synthetic files over a local server: the percent-encoding (spaces, `+`, `%`, `#`, `?`, `&`, non-ASCII), that
-  open asks for the table and one file and nothing else, region reads against numpy indexing, `where`, `pattern`,
+  open asks for the table and one file and nothing else (no request more when none fails), runs of 503 and 502
+  answers and of bodies cut short that are longer than `io`'s four tries (at open and at read), a host that stays
+  down (8 calls, then its 503), the 300 s, that a 404, a 429 and the byte cap are raised at the first call, region
+  reads against numpy indexing, `where`, `pattern`,
   `exclude`, `count`, a path named twice, a comma-separated table with quoted cells, paths that would leave
   `base`, RGB, RGBA, grey + alpha and 16-bit files, and the files it refuses (palette, 2-bit, not a PNG, a later
   file of another size, depth or colour type, a `tRNS` chunk).

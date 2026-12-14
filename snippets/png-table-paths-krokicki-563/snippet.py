@@ -9,11 +9,18 @@ spaces (`Dataset_C/10/20232103 ZF 15 mins 28.5 C.nd2-0-26.png`). No directory is
 A plane is one file, staged whole with `io.fetch` and decoded whole. Every file must have the first file's
 height, width, bit depth and colour type, or its read raises naming it. `open_array` stages the table and the
 first file, and reads that file's header only.
+
+A file the host does not serve in transit (a refused, dropped or cut connection, a timeout, a 5xx answer) is
+asked for again, up to ATTEMPTS times within PATIENCE seconds: this deposit's host refuses about every second
+connection, in runs that outlast the four tries the harness gives one request, and a crop job of 8 needs a
+dozen requests answered.
 """
 import csv
 import re
+import time
 from fnmatch import fnmatchcase
 from io import StringIO
+from pathlib import Path
 
 import imagecodecs
 import numpy as np
@@ -28,6 +35,9 @@ COLOUR = {0: "grey", 2: "RGB", 3: "palette", 4: "grey + alpha", 6: "RGBA"}
 UNRESERVED = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
 BASE = re.compile(r"https?://[^/?#\s]+/(?:[^?#\s]*/)?")
 DELIMITERS = {"tab": "\t", "comma": ","}
+ATTEMPTS = 8                                    # times a file is asked for while the host fails in transit
+PATIENCE = 300.0                                # seconds after a file's first try at which it is not tried again
+LONGEST = 30.0                                  # the longest wait before a further try: 1, 2, 4, 8, 16, 30, 30 s
 SHOWN = 5                                       # paths, or values, an error spells out before it counts the rest
 GROUPS = 12                                     # folders an error lists when it says where the table's paths lie
 
@@ -176,6 +186,31 @@ def _status(error: BaseException) -> int | None:
     return getattr(getattr(error, "response", None), "status_code", None)
 
 
+def _transient(error: Exception) -> bool:
+    """Whether the file may be there on another try: one of the HTTP client's transport errors (a connection
+    refused, dropped or cut inside a body, a proxy's 502 for a host that did not answer it, a timeout) or a 5xx
+    answer. Told by class name, since a snippet may not import the client. A 429 is not: `io` has waited as the
+    host asked. Nor is a 404, `BudgetExceeded`, `HostNotAllowed` or any error that is no answer of the host."""
+    names = {c.__name__ for c in type(error).__mro__}
+    status = _status(error)
+    return "TransportError" in names or ("HTTPStatusError" in names and isinstance(status, int) and status >= 500)
+
+
+def _fetch(io: IO, url: str) -> Path:
+    """`io.fetch(url)`, asked again while it fails in transit: up to ATTEMPTS times, and not after PATIENCE
+    seconds. `io` has by then asked a request four times itself; a host that refuses connections in runs
+    (ftp.ebi.ac.uk, about every second one) outlasts that. The last error is raised as it is."""
+    began = time.monotonic()
+    for attempt in range(ATTEMPTS):
+        try:
+            return io.fetch(url)
+        except Exception as e:
+            if attempt == ATTEMPTS - 1 or not _transient(e) or time.monotonic() - began > PATIENCE:
+                raise
+        time.sleep(min(2.0 ** attempt, LONGEST))
+    raise AssertionError("unreachable")
+
+
 class _Planes:
     access = "plane"            # one file per z plane: PNG has no random access, any region costs the whole file
     voxel_size_nm = None        # the table states none
@@ -199,7 +234,7 @@ class _Planes:
         self._last: tuple[int, np.ndarray] | None = None        # the last file decoded: c planes are read one by one
 
     def _head(self, url: str) -> bytes:
-        with self._io.fetch(url).open("rb") as fh:              # the header only: no pixel is decoded at open
+        with _fetch(self._io, url).open("rb") as fh:            # the header only: no pixel is decoded at open
             return fh.read(29)
 
     def _plane(self, z: int) -> np.ndarray:
@@ -207,7 +242,7 @@ class _Planes:
         if self._last is not None and self._last[0] == z:
             return self._last[1]
         url = self._base + self._files[z][1]
-        data = self._io.fetch(url).read_bytes()
+        data = _fetch(self._io, url).read_bytes()
         layout = _layout(data[:29], url)
         if layout != self._layout:
             raise ValueError(f"{url} (line {self._files[z][0]} of the table): {_said(layout)} differs from the "
@@ -303,7 +338,7 @@ def open_array(src: Source, io: IO) -> Array:
     if count is not None and (not isinstance(count, int) or isinstance(count, bool) or count < 1):
         raise ValueError(f"params.count must be a whole number, at least 1, got {count!r}")
 
-    header, rows = _table(io.fetch(url).read_text(encoding="utf-8-sig"), url, DELIMITERS[delimiter])
+    header, rows = _table(_fetch(io, url).read_text(encoding="utf-8-sig"), url, DELIMITERS[delimiter])
     chosen = _select(header, rows, url, column, where, pattern, exclude)
     if count is not None and len(chosen) != count:
         raise ValueError(f"{url}: {len(chosen)} files are chosen, not params.count {count}: the table changed, or "
