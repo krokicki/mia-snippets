@@ -1,6 +1,6 @@
 name: zarr2-zip-instance-masks-krokicki-363
 spec_version: 1
-summary: One plain Zarr v2 array (no NGFF metadata) whose store is a directory inside a zip, read chunk member by chunk member; the binding names the axes (the store has none), and an axis of one mask per object (i, as in FISBe's gt_instances; nonzero is inside) is folded into instance ids, index + 1, the lowest index winning where masks overlap; null, blosc (any inner codec), zlib, gzip or zstd chunks; a chunk member the zip lacks reads as fill_value; no voxel size.
+summary: One plain Zarr v2 array (no NGFF metadata) whose store is a directory inside a zip; a region's chunk members that lie together in the zip (a whole FISBe label array) are read from the zip by range in one request, the others member by member; the binding names the axes (the store has none), and an axis of one mask per object (i, as in FISBe's gt_instances; nonzero is inside) is folded into instance ids, index + 1, the lowest index winning where masks overlap; null, blosc (any inner codec), zlib, gzip or zstd chunks; a chunk member the zip lacks reads as fill_value; no voxel size.
 formats: [zarr]
 containers: [zip]
 params:

@@ -7,15 +7,26 @@ The url is `<zip url>::<array dir>/.zarray` (or `<zip url>::<array dir>`), e.g. 
 `<array dir>/<i>.<j>.<k>.<l>` (or `<i>/<j>/<k>/<l>`); a chunk member the zip does not hold is an unwritten chunk
 and reads as `fill_value`.
 
+A read gets the chunk members of its region together. Those that lie near each other in the zip, and every small
+one, are read from the zip itself by range (`io.open(<zip url>)`): one request brings them all, and what it
+brought stays in the job's block cache for the members beside them. A host that limits requests (Zenodo) counts
+each one, and FISBe's label chunks are a few hundred bytes each, a whole label array within 0.5 MB of the zip. For
+that the snippet reads the zip's directory itself (offsets, sizes, CRCs), inflates those members and checks each
+one's length and CRC-32. A large member with no needed neighbour is still one `io.fetch`.
+
 Nothing in such a store names the axes, so the binding does (`axes`, one letter per stored dimension). The
 letter `i` marks an axis that counts objects, each index the mask of one (any nonzero value is inside it; FISBe
 writes k + 1 into mask k): it is not an axis of the array this snippet presents, which holds, per voxel, the
 1-based index of the first mask that is nonzero there and 0 where none is. Where masks overlap, the lowest index
 wins.
 """
+import bisect
 import json
+import struct
+import weakref
+import zipfile
 import zlib
-from typing import Callable
+from typing import BinaryIO, Callable, NamedTuple
 
 import imagecodecs
 import numpy as np
@@ -29,12 +40,112 @@ AXES = "czyx"                                    # the axis names the harness kn
 MASKS = "i"                                      # the axis of one mask per object, folded into ids
 CACHE_BYTES = 128 << 20                          # decoded chunks kept per array (most recently used)
 LISTED = 20                                      # arrays or attribute keys named in an error
+GAP_BYTES = 256 << 10                            # members of one read this near in the zip are one range read of it
+SMALL_BYTES = 64 << 10                           # a member shorter than this is read by range even on its own
+RUN_BYTES = 64 << 20                             # the most one range read spans
 DECODERS: dict[str, Callable[[bytes], bytes]] = {
     "zlib": zlib.decompress,
     "gzip": lambda b: zlib.decompress(b, 31),
     "blosc": lambda b: bytes(imagecodecs.blosc_decode(b)),
     "zstd": lambda b: bytes(imagecodecs.zstd_decode(b)),
 }
+
+
+class _Member(NamedTuple):
+    """A zip member as the zip's directory describes it."""
+    name: str
+    offset: int         # of its local header in the zip
+    end: int            # where the next member's header, or the directory, starts
+    method: int         # 0 stored, 8 deflated
+    stored: int         # bytes in the zip
+    size: int           # bytes of content
+    crc: int
+    encrypted: bool
+
+
+class _Zip:
+    """A zip's directory, and the contents of several members at once, read from the zip by range."""
+
+    def __init__(self, io: IO, url: str):
+        self.url = url
+        with _open(io, url) as fh, zipfile.ZipFile(fh) as z:    # the end record and the directory: the zip's tail
+            infos = sorted(z.infolist(), key=lambda i: i.header_offset)
+            bounds = sorted({i.header_offset for i in infos} | {z.start_dir})
+        self.members: dict[str, _Member] = {
+            i.filename: _Member(i.filename, i.header_offset, bounds[bisect.bisect_right(bounds, i.header_offset)],
+                                i.compress_type, i.compress_size, i.file_size, i.CRC, bool(i.flag_bits & 1))
+            for i in infos}
+
+    def read(self, io: IO, names: list[str]) -> dict[str, bytes]:
+        """The contents of the named members. Members at most GAP_BYTES apart in the zip are read as one run of
+        it, at most RUN_BYTES long, and a member shorter than SMALL_BYTES is read so on its own too: `io` asks
+        for a run in as few requests as its block cache leaves to ask. Any other member is one `io.fetch`."""
+        wanted = sorted((self.members[n] for n in dict.fromkeys(names)), key=lambda m: m.offset)
+        runs: list[list[_Member]] = []
+        for m in wanted:
+            if runs and m.offset - runs[-1][-1].end <= GAP_BYTES and m.end - runs[-1][0].offset <= RUN_BYTES:
+                runs[-1].append(m)
+            else:
+                runs.append([m])
+        ranged = [run for run in runs if len(run) > 1 or run[0].stored < SMALL_BYTES]
+        out = {run[0].name: _member(io, f"{self.url}::{run[0].name}")
+               for run in runs if len(run) == 1 and run[0].stored >= SMALL_BYTES}
+        if ranged:
+            with _open(io, self.url) as fh:
+                for run in ranged:
+                    fh.seek(run[0].offset)
+                    data = fh.read(run[-1].end - run[0].offset)
+                    for m in run:
+                        out[m.name] = self._content(m, data, m.offset - run[0].offset)
+        return out
+
+    def _content(self, m: _Member, data: bytes, at: int) -> bytes:
+        """One member's contents from bytes of the zip, its local header `at` their index: inflated, and its
+        length and CRC-32 checked against the directory's."""
+        where = f"{self.url}::{m.name}"
+        head = data[at:at + 30]
+        if len(head) != 30 or head[:4] != b"PK\x03\x04":
+            raise zipfile.BadZipFile(f"{where}: no local file header at offset {m.offset} of the zip")
+        if m.encrypted:
+            raise zipfile.BadZipFile(f"{where} is encrypted")
+        name_length, extra_length = struct.unpack("<2H", head[26:30])
+        begin = at + 30 + name_length + extra_length
+        stored = data[begin:begin + m.stored]
+        if len(stored) != m.stored:
+            raise zipfile.BadZipFile(f"{where}: {len(stored)} of its {m.stored} bytes are where the zip's "
+                                     "directory says")
+        if m.method == zipfile.ZIP_STORED:
+            body = stored
+        elif m.method == zipfile.ZIP_DEFLATED:
+            body = zlib.decompressobj(-15).decompress(stored, m.size + 1)    # no more than it says it holds
+        else:
+            raise zipfile.BadZipFile(f"{where}: zip compression method {m.method}; this snippet reads stored and "
+                                     "deflated members")
+        if len(body) != m.size or zlib.crc32(body) != m.crc:
+            raise zipfile.BadZipFile(f"{where}: its length or CRC-32 is not the zip directory's")
+        return body
+
+
+_ZIPS: "weakref.WeakKeyDictionary[IO, dict[str, _Zip]]" = weakref.WeakKeyDictionary()    # per job: the zips it read
+
+
+def _zip(io: IO, url: str) -> _Zip:
+    """The zip at `url`, its directory parsed once for all the arrays a job opens in it."""
+    try:
+        zips = _ZIPS.setdefault(io, {})
+    except TypeError:                               # an io that cannot be a weak key: parsed again per array
+        zips = {}
+    if url not in zips:
+        zips[url] = _Zip(io, url)
+    return zips[url]
+
+
+def _open(io: IO, url: str) -> BinaryIO:
+    """The zip as a seekable file: by range, or staged whole where its server gives no ranges."""
+    try:
+        return io.open(url)
+    except NeedsFetch:
+        return io.fetch(url).open("rb")
 
 
 class _Meta:
@@ -45,6 +156,7 @@ class _Meta:
         url = url.rstrip("/")
         self.url = url[:-len("/.zarray")] if url.endswith("/.zarray") else url
         zip_url, sep, prefix = self.url.partition("::")
+        self._zip_url, self._prefix = zip_url, prefix
         if not sep or not prefix:
             raise ValueError(f"{url}: the url must be <zip url>::<array dir>/.zarray, a Zarr v2 array that is a "
                              "directory of the zip")
@@ -77,6 +189,11 @@ class _Meta:
         fill = meta.get("fill_value")
         self.fill = np.zeros((), self.stored.newbyteorder("="))[()] if fill is None else \
             np.array(float(fill) if isinstance(fill, str) else fill).astype(self.stored.newbyteorder("="))[()]
+
+    def read(self, keys: list[str]) -> dict[str, bytes]:
+        """The stored bytes of the chunks with these keys, all of them members of the zip."""
+        found = _zip(self._io, self._zip_url).read(self._io, [f"{self._prefix}/{k}" for k in keys])
+        return {k: found[f"{self._prefix}/{k}"] for k in keys}
 
     def describe(self) -> str:
         """What the array says about itself, for the error that asks for `axes`. Its `.zattrs` is read here only:
@@ -123,9 +240,12 @@ class _ZipZarrArray:
         m = self._m
         out = np.full([h - l for l, h in zip(lo, hi)], m.fill, self.dtype)
         spans = [range(l // c, (h - 1) // c + 1) for l, h, c in zip(lo, hi, m.chunks)]
-        for idx in np.ndindex(*[len(s) for s in spans]):
-            cidx = [s[i] for s, i in zip(spans, idx)]
-            chunk = self._chunk(cidx)
+        grid = [[s[i] for s, i in zip(spans, idx)] for idx in np.ndindex(*[len(s) for s in spans])]
+        keys = [m.separator.join(str(k) for k in cidx) for cidx in grid]
+        # the region's chunks that are written and not held decoded, read from the zip together
+        stored = m.read([k for k in keys if k in m.members and k not in self._cache])
+        for cidx, key in zip(grid, keys):
+            chunk = self._chunk(key, stored.pop(key, None))
             if chunk is None:
                 continue
             src, dst = [], []
@@ -136,16 +256,17 @@ class _ZipZarrArray:
             out[tuple(dst)] = chunk[tuple(src)]
         return out
 
-    def _chunk(self, cidx: list[int]) -> np.ndarray | None:
-        """One decoded chunk (always the full chunk shape, as Zarr v2 stores it), or None when it was never written."""
+    def _chunk(self, key: str, data: bytes | None) -> np.ndarray | None:
+        """One decoded chunk (always the full chunk shape, as Zarr v2 stores it), or None when it was never
+        written. `data` is its member's bytes where the caller read them."""
         m = self._m
-        key = m.separator.join(str(k) for k in cidx)
         if key not in m.members:
             return None
         if key in self._cache:
             self._cache[key] = self._cache.pop(key)     # most recently used last
             return self._cache[key]
-        data = _member(self._io, f"{m.url}/{key}")
+        if data is None:                                # held decoded when the region was read, dropped since
+            data = m.read([key])[key]
         if m.decode is not None:
             data = m.decode(data)
         if len(data) != int(np.prod(m.chunks)) * m.stored.itemsize:

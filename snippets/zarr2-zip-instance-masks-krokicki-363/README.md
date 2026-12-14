@@ -40,22 +40,43 @@ benchmark (`fisbe_v1.0_completely.zip`, `fisbe_v1.0_partly.zip` on Zenodo: one `
   Anything else raises at open, naming what was found.
 - **Access.** `plane` when one chunk spans the whole yx plane, else `chunk` (every FISBe array). `open_array`
   reads the zip's directory (`io.list`, cached by the harness) and `.zarray`: one zip member per array, no
-  chunk. `read` gets the chunk members its region intersects, each whole: by range when the zip stores the
-  member, staged through `io.fetch` when it is deflated (FISBe's zips deflate every member, the blosc chunks
-  included). A label region is folded mask by mask, so it holds one mask's region in memory at a time. Up to
-  128 MiB of decoded chunks are kept per array, and always the last one.
+  chunk. `read` gets the chunk members its region intersects, each whole. A label region is folded mask by
+  mask, so it holds one mask's region in memory at a time. Up to 128 MiB of decoded chunks are kept per array,
+  and always the last one.
+- **How the chunk members are read.** A region's members are read together, in the fewest requests the zip's
+  layout allows, because a host that limits requests (Zenodo) counts each one:
+  - members that lie within 256 KiB of each other in the zip, and any member shorter than 64 KiB, are read
+    **from the zip itself by range** (`io.open(<zip url>)`, one read per run of such members). The harness
+    caches what a range read brings in 1 MiB blocks for the job, so the members beside them cost nothing
+    later. A whole FISBe `gt_instances` array is 64 to 405 KB of the zip, its chunks a few hundred bytes
+    each: **one or two requests bring all of it**, whatever is read of it afterwards;
+  - a larger member with no needed neighbour (a FISBe raw chunk, 0.3 to 0.6 MB) is one request as before:
+    `io.fetch` of the member when it is deflated, a range read when it is stored.
+
+  For the range reads the snippet parses the zip's directory itself on the first read (offsets, sizes and
+  CRCs, which `io.list` does not give; zip64 included), finds each member behind its local header, inflates
+  it and **checks its length and CRC-32** against the directory, raising `BadZipFile` when they differ. The
+  directory comes through `io.open` too: from the job's block cache when `io.list` read it in this job,
+  otherwise once per job (7.3 MB for the `completely` zip).
 - **Missing chunks.** A chunk the zip has no member for was never written and reads as `fill_value` (`null`
   reads as 0), as in Zarr. Whether a member exists is read from the zip's directory, so it costs no request.
 
 ## Known limits
 
-- **One request per chunk member.** A zip member is one range request, and Zenodo limits requests per address
-  (133 a window when this was written, shared by every job there; the harness waits when the window is nearly
-  used). Most FISBe stores are chunked 64³ with all channels (or all masks) in a chunk: a 256×256 patch of one
-  plane crosses 16 to 25 raw chunks (about 0.3 MB each in the zip) and as many label chunks (about 100 bytes
-  each where empty). The stores chunked `[1, 54, 171, 172]` cost 4 to 9 raw chunks a patch (about 0.6 MB each)
-  and that many label chunks **per mask**. Opening costs one request per array, so a binding of all 101
-  stores opens with 202 requests and two zip directories (9 MB for the `completely` zip's).
+- **One request per raw chunk.** Zenodo limits requests per address (133 a window when this was written,
+  shared by every job there; the harness waits when the window is nearly used, and a job among others can wait
+  minutes for a few requests). FISBe's zips hold an array's chunk members **in no order** (the order the
+  directory was listed in when it was zipped), so the raw chunks of a region are scattered over the array's
+  160 to 290 MB and each is a request of its own. Most stores are chunked 64³ with all channels in a chunk: a
+  256×256 patch of one plane crosses 16 to 25 raw chunks (about 0.3 MB each in the zip). The stores chunked
+  `[1, 54, 171, 172]` cost 4 to 9 raw chunks a patch (about 0.6 MB each). The snippet cannot lower that: it
+  is the dataset's chunking and the zip's order. A binding that has to be cheap to crop lists stores of the
+  second kind (the example does, see below). Label chunks do not add to it (above). Opening costs one request
+  per array, so a binding of all 101 stores opens with 202 requests and two zip directories (7.3 MB for the
+  `completely` zip's).
+- **Range reads come in 1 MiB blocks**, the harness's unit: a label array costs 1 to 2 MiB of the job's bytes
+  for its 64 to 405 KB, and two raw chunks that happen to be neighbours in the zip 1 to 2 MiB for their
+  0.6 MB.
 - **Overlaps are not kept**, and nothing counts them (above). Masks cannot be read one by one: there is no
   param that selects a mask.
 - **ids are positions on the object axis**, not stored values. In the FISBe masks read, mask `k` holds only 0
@@ -80,10 +101,19 @@ benchmark (`fisbe_v1.0_completely.zip`, `fisbe_v1.0_partly.zip` on Zenodo: one `
 
 ## Example
 
-`examples/zenodo-10875063-fisbe-fly-neurons-mcfo.yaml`: the seven stores of `completely/test/` in
-`fisbe_v1.0_completely.zip` on `zenodo.org` (49,384 members), `volumes/raw` (`czyx`, 3 channels,
-uint16) as the raw and `volumes/gt_instances` (`izyx`, 1 to 9 neurons, uint8) as its instance label, on the
-same zyx grid in every store: 377 to 430 planes of about 685×685.
+`examples/zenodo-10875063-fisbe-fly-neurons-mcfo.yaml`: two of the seven stores of `completely/test/` in
+`fisbe_v1.0_completely.zip` on `zenodo.org` (49,384 members), `R54A09-20181019_64_H1` (the record's sample
+store, 1 neuron) and `VT027175-20171031_62_H3` (3 neurons): `volumes/raw` (`czyx`, 3 channels, uint16) as the
+raw and `volumes/gt_instances` (`izyx`, uint8) as its instance label, on the same zyx grid in each store, 430
+and 425 planes of about 685×685.
+
+**Why two stores.** An earlier head of this example bound all seven stores of `completely/test/` and read
+every chunk member, label chunks included, with a request of its own; its crop job ran out of time after 7
+crops, waiting for Zenodo. The label chunks no longer cost requests (above), and the example now binds the
+two stores of that directory whose raw is chunked `[1, 54, 171, 172]`, 4 to 9 requests a crop instead of the
+16 to 25 of a store chunked 64³. By the chunk keys in the zip's directory, 4 of its 30 stores are chunked that
+way (these two, `train/VT047848-20171020_66_I3` and `val/R22C03-20180918_66_J2`) and 26 are 64³. Those read
+through the same code, and were read in the tests below, at about four times the requests.
 
 What was checked on the data, beyond `harness smoke` of the binding:
 
@@ -106,19 +136,38 @@ What was checked on the data, beyond `harness smoke` of the binding:
   which channel that is changes with the neuron, as MCFO colours neurons differently.
 - **Overlaps are rare there**: 94 voxels in two masks among 104,368 labelled ones in the six boxes of
   `R14A02-20180905_65_A6`, none among 24,499 in the three of `VT027175-20171031_62_H3`.
-- **`harness crop --n 4`** of the binding made four crops without an error or a warning (40.8 MB, 18 minutes,
-  nearly all of them waits for Zenodo's request window; one draw skipped for holding no annotation), and
-  `harness verify` found nothing but the missing licence, which the issue's record block does not carry. Two
-  crops were placed on annotations. In `R54A09-20181019_64_H1` (z 254, channel 2) the label lies on the bright
-  process of its neuron: 16,371 inside against 7,494 outside, in the crop's stretched values. In
-  `R14A02-20180905_65_A6` (z 316, channel 2) the label marks neurons 2 and 3 where that channel shows only
-  background: they are bright in channel 1 (the boxes above), which is the limit on channels named above.
+- **`harness smoke`** of the binding: ok, no warning, 12.6 MB (7.3 MB of it the zip's directory), about 13 requests
+  served.
+- **`harness crop --n 8`** of the binding made 8 crops without an error or a warning: 48.7 MB and about 55
+  requests served in all (the directory, 4 `.zarray`, 9 raw patches, one of them refused for its content),
+  in 31 minutes. 21 draws were skipped for holding no annotation, at no request: their label boxes came from
+  blocks already read. Nearly all the time was waiting: Zenodo served this address about 2 requests a minute
+  while other jobs used it, and answered 690 others with 429. `harness verify` found nothing but the missing
+  licence, which the issue's record block does not carry. Four crops were placed on annotations; in the six
+  crops that hold a label, the raw is 1.8 to 29 times brighter inside it than outside (means of the crop's
+  stretched values, e.g. 60,701 against 4,538 for neuron 2 of `VT027175-20171031_62_H3` at z 101, channel 0).
+- **The same test with a 64³ store bound too** (`R14A02-20180905_65_A6`, 7 neurons, beside the two above)
+  made 8 crops without an error or a warning in 27 minutes: 87.7 MB, 100 requests served (534 refused), three
+  of the crops in that store, at about 20 requests each. Its two crops placed on annotations hold neurons 4
+  and 7 (z 255, channel 0: 44,427 inside the label against 15,649 outside) and 1, 5 and 6 (z 249, channel 1:
+  41,423 against 11,392). With the first reader, a crop there (z 316, channel 2) marked neurons 2 and 3
+  where that channel shows only background: they are bright in channel 1 (the boxes above), which is the
+  limit on channels named above.
 
-Other layouts (`/` keys, stored members, `F` order, big-endian, float, zlib, gzip, zstd, uncompressed,
-unwritten chunks with a nonzero `fill_value`, the object axis last, 300 masks as uint16 ids, no mask at all,
-strided and reversed regions) and every error above were checked against arrays written by zarr-python 3.4.1
-(Zarr v2), zipped stored and deflated, over a local range server: every read equal to the numpy array, with
-the label compared to a fold written separately.
+**The member reader** was checked over a local range server (the harness's own `IO`) against Zarr v2 stores
+written by hand, zipped with each array's chunk members together and in shuffled order, as FISBe's are: a
+raw of noise (chunks of 0.4 MB, `[3, 16, 64, 64]`) and five overlapping masks (`[5, 16, 64, 64]`, and one
+mask per chunk), deflated and stored members, with and without zip64 local headers. Every read (25 random
+label regions, the whole label, 6 raw regions, the whole raw) equals the numpy array, the label compared to a
+fold written separately; after the two arrays are opened, all the label reads together cost one request
+(deflated) or none (stored: the block came with `.zarray`); a member with a flipped byte raises `BadZipFile`;
+a cache too small to hold a region's chunks still reads it. `/` keys, `F` order, big-endian, zlib,
+uncompressed, unwritten chunks with a nonzero `fill_value`, strided and reversed regions and the two errors
+that list choices were checked the same way.
+
+With the first reader (one `io.fetch` per member), float, gzip and zstd chunks, the object axis last, 300
+masks as uint16 ids and no mask at all were also checked, against arrays written by zarr-python 3.4.1; the
+decoders and the fold have not changed since, and those were not run again.
 
 The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the
 commit that adds it).
