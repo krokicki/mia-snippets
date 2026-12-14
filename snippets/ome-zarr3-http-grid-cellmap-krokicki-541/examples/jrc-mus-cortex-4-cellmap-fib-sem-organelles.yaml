@@ -1,0 +1,50 @@
+record: jrc-mus-cortex-4-cellmap-fib-sem-organelles
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 018e3c31d7541d5d484d0fe8e6f129aff59d66f4
+raw:
+  - snippet: ome-zarr3-http-grid-cellmap-krokicki-541
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/em/fibsem-uint16/zarr.json"]
+    params: {}
+labels:
+  - snippet: ome-zarr3-http-grid-cellmap-krokicki-541
+    urls:
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1139/all/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1140/all/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1141/all/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1142/all/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1143/all/zarr.json"
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/em/fibsem-uint16/zarr.json"}
+    pairs_with: 0
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+  - snippet: ome-zarr3-http-grid-cellmap-krokicki-541
+    urls:
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1139/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1140/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1141/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1142/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1143/ecs/zarr.json"
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/em/fibsem-uint16/zarr.json", class_name: ecs}
+    pairs_with: 0
+    label_key: manual_gt-ecs-semantic
+    segmentation_type: binary
+  - snippet: ome-zarr3-http-grid-cellmap-krokicki-541
+    urls:
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1139/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1140/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1141/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1142/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/labels/groundtruth/crop1143/cell/zarr.json"
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-4/jrc_mus-cortex-4.zarr/recon-1/em/fibsem-uint16/zarr.json", class_name: cell}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr3-http-grid-cellmap-krokicki-541: the record's arrays are levels of OME-Zarr 0.5 images on Zarr v3 (zarr.json, sharding_indexed with zstd and crc32c) in an S3 bucket read over https, which has no directory index, and the labels are offset crops of the raw that pair with it only when they are placed on the raw's grid by the two images' multiscales (the draft's ome-zarr3-http-krokicki-36 ignores translations: 'label 0 zyx [300, 300, 300] does not match raw 0'). The crops are CellMap annotations, whose per-class images this snippet checks by class_name"
+  - "urls are image groups with '/zarr.json' appended, as in the draft: the snippet takes a group or its zarr.json, and the zarr.json is an object that exists, so a whole-file fetch of a binding url gets a file with validators instead of the directory's 404"
+  - "raw: the record's em/fibsem-uint16 group (technical.arrays[0]), level 0 by default = s0 (zyx 12842x7423x15592 uint16, scale 8 nm, translation 0), the full resolution the record describes"
+  - "label manual_gt-organelle-semantic: the draft's label, crop1139/all (technical.sample.urls[0]), with the record's four other crops (path_pattern crop*/all: crop1140 to crop1143, named in technical.layout.tree) as one label array, because they are crops of the same raw with the same label_key and the harness refuses one label_key twice for one raw; level 0 by default = s0 of each (uint8, scale 8 nm, the raw's)"
+  - "grid on every label = the raw's image group, whose first level s0 is the level the raw is read at: the multiscales give the crops' s0 the translations 29600/44000/30000, 26800/36000/79200, 37600/30000/39600, 77200/25600/51200 and 48000/40800/66400 nm (z/y/x, the record's) against the raw's 0 at 8 nm, so their voxel 0 is raw index (3700, 5500, 3750), (3350, 4500, 9900), (4700, 3750, 4950), (9650, 3200, 6400) and (6000, 5100, 8300), whole-voxel shifts; the five blocks lie inside the raw and do not overlap. Outside them a label reads as fill_value 0: not annotated there"
+  - "label_key manual_gt-organelle-semantic and segmentation_type semantic, as in the issue's draft binding: provenance manual_gt from annotations.source manual, kind from the record's encoding semantic-ids; the all arrays hold the ids 1 and 60 only, and the files do not name them, but their counts are those of the two per-class images that are not empty: in crop1139 id 1 has the 18,642,220 voxels of ecs 'present' and id 60 the 8,357,780 voxels that cell does not count as absent"
+  - "labels manual_gt-ecs-semantic and manual_gt-cell-instance: the per-class images the draft calls the better labels. A crop group bound as a url has the snippet list what each of its 32 to 53 classes offers: in all five crops only ecs and cell have a voxel that is not absent at s0 (complement_counts), every other class is absent everywhere, and no class has an unknown (255) voxel. class_name ecs and class_name cell have the snippet check that each of the five urls is the image of that class (attributes.cellmap.annotation.class_name), the class the label_key names"
+  - "segmentation_type binary for ecs: its annotation_type is semantic_segmentation with encoding absent 0, present 1, unknown 255, and complement_counts say unknown 0 in every crop, so the values are 0 and 1; the key folds binary to semantic. segmentation_type instance for cell: its annotation_type is instance_segmentation (absent 0, unknown 255, every other value an instance id; unknown 0 in every crop). Ids are per crop (uint8), so the same id in two crops is two cells; any two blocks are at least 1400 voxels apart on some axis, so no 256x256 box holds two of them"
