@@ -1,0 +1,37 @@
+record: osf-fp2xe-apacc-pap-cell-classification
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: afcaf4ad220cb34e61f33ec02ac4828619e7e53d
+raw:
+  # the first 100 smear slices of dataset_full/smear-slices/train/images/ by name, zcyx (100, 3, 1984, 1984) uint8
+  - snippet: png-yolo-boxes-osf-folder-krokicki-531
+    urls: ["https://api.osf.io/v2/nodes/fp2xe/files/osfstorage/66746de26ef99d00602d76f5/"]
+    params: {folder: images, count: 100}
+  # the first 100 of dataset_full/smear-slices/test/images/, zcyx (100, 3, 1984, 1984) uint8
+  - snippet: png-yolo-boxes-osf-folder-krokicki-531
+    urls: ["https://api.osf.io/v2/nodes/fp2xe/files/osfstorage/6671d0566b6c8e351204ca06/"]
+    params: {folder: images, count: 100}
+labels:
+  # their box tables in train/labels/, zyx (100, 1984, 1984) uint16, plane k the table of image k
+  - snippet: png-yolo-boxes-osf-folder-krokicki-531
+    urls: ["https://api.osf.io/v2/nodes/fp2xe/files/osfstorage/66746de26ef99d00602d76f5/"]
+    params: {folder: images, count: 100, tables: labels, boxes: instance}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  # and in test/labels/
+  - snippet: png-yolo-boxes-osf-folder-krokicki-531
+    urls: ["https://api.osf.io/v2/nodes/fp2xe/files/osfstorage/6671d0566b6c8e351204ca06/"]
+    params: {folder: images, count: 100, tables: labels, boxes: instance}
+    pairs_with: 1
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+reasons:
+  - "png-yolo-boxes-osf-folder-krokicki-531 for the record's two paired arrays, the smear slices (dataset_full/smear-slices/*/images/*.png) and their YOLO box tables (labels/*.txt): the files lie in OSF folders that only the OSF API's JSON listing names (harness list finds no entry in it, so no glob url can stand for them), and the record holds the url of one cell crop only. The draft's png-image on that crop is dropped: the cell crops (the record's first array) have no label array, differ in size, and their class is their folder"
+  - "urls: the API listings of dataset_full/smear-slices/train/ (folder id 66746de26ef99d00602d76f5) and .../test/ (6671d0566b6c8e351204ca06), found by walking https://api.osf.io/v2/nodes/fp2xe/files/osfstorage/ (record provenance.evidence_urls) through dataset_full/ and smear-slices/. The storage root with folder 'dataset_full/smear-slices/train/images' reads the same files; the url of the folder that holds images/ and labels/ spares the three listings on the way down, and the API limits the requests of a client"
+  - "folder images on all four arrays, tables labels on the two label arrays: train/ and test/ each hold images/ (<slide>_<x>_<y>.png) and labels/ (<slide>_<x>_<y>.txt), so a table is in the sibling folder of its image and is paired with it by file name stem. One raw per split: each is one folder listing"
+  - "count 100 on all four: train/images holds 17,387 files and test/images 3,984, and the API lists 100 names a request, so the whole of train is 174 requests for each of the two folders, which a job cannot afford (the snippet refuses a listing of more than 2000 files without a count). The first 100 by name are one request per folder: train z 0..99 are slices of slide 10030_18, test z 0..99 of slide 11363_16. Another part of a folder is bound with glob, e.g. '21123_17_*.png' for the slices of one slide. The labels take the count of their raw, so they hold the same images in the same order"
+  - "boxes instance, label_key manual_gt-cell-instance, segmentation_type instance: each box is filled with its 1-based row number in its table, so no class names are needed. The class id to name mapping (healthy, unhealthy, rubbish, bothcells) is not stated in the files or the record: no file beside the tables names the classes, and bound without boxes the snippet reported the class ids 0, 1, 2 and 3 in the first 8 train tables and 0 and 1 in the first 8 test tables. The boxes mark cells annotated by hand; 0 is background, and where boxes overlap the smaller one is on top"
+  - "raw axes zcyx with c = R, G, B: the slices are 8-bit RGB PNGs (colour type 2) of 1984x1984, the record's yxs (1984, 1984, 3), one file per z plane. The planes of one array are unrelated slices of slides, not a volume"
+  - "the rows are fractions of the image's width and height (the record: normalised), scaled by 1984 and rounded to pixel boundaries. On test/images/11363_16_34000_98000.png the ten boxes of its table lie on the stained cells of the slice"
+  - "voxel size: the arrays report None. The PNGs hold IHDR, IDAT and IEND only (no pHYs chunk), and the record found no pixel size"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
