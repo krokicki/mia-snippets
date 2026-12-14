@@ -19,7 +19,7 @@ refuses several connections in a row.
     `IFD of page 1 + (k - 1) × stride`. Page 0 may lie differently (tifffile gives the first page a longer IFD).
     The number of pages is `params.count`, or without it as many strides as fit the file's size. The IFD at the
     last page's place must be an IFD of the first page's layout that ends the chain (next IFD 0); otherwise open
-    raises, saying how many pages the size fits. That is four 1 MiB blocks of the file, whatever its length.
+    raises, saying how many pages the size fits. That is about four 1 MiB blocks of the file (the header's and one per IFD), whatever its length.
   - **Read** takes, for each page asked for, that page's own IFD at its derived offset (a few kB, one 1 MiB block
     the first time, then remembered) and checks it: the first page's width, length, sample type and layout, the
     next IFD where page k + 1's is expected, and strips that form one run of the page's size in row order. The
@@ -90,10 +90,12 @@ strips followed by 4,302 B of IFD, strip tables and date. They are read by range
 Five masks (`Instance_masks/tilt<N>_semantic_map_tilt<N>[-_]dose_filt_rec.tif`), deflated uint32 stacks of
 5.0-6.3 MB with ids 0-24, are read whole as `zyx` 512×1024×1024 and paired by tilt number.
 
-`ftp.ebi.ac.uk` answered about half of the requests of the test jobs with `ProxyError: 502 Bad Gateway`, often
-several in a row. `harness smoke` on the tilt3 tomogram and its mask returned both shapes while fetching 9.3 MB
-(3.3 MB to open the tomogram, 5.0 MB for the mask, the rest the patch). On pages 0, 300 and 511 of the tilt3
-tomogram a patch read by this snippet equals the same page decoded by tifffile from its IFD.
+`ftp.ebi.ac.uk` refused 84 of the 175 requests of the test runs (`ProxyError: 502 Bad Gateway`), often
+several in a row: ten times the harness's four tries of a request all failed, and each time a later try of this
+snippet got through. `harness smoke` on the tilt3 tomogram and its mask returned both shapes while fetching 9.3 MB
+(3.3 MB to open the tomogram, 5.0 MB for the mask, the rest the patch); on the whole binding, ten shapes of
+512×1024×1024 and 45.2 MB. On pages 0, 300 and 511 of the tilt3 tomogram a patch read by this snippet equals the
+same page decoded by tifffile from its IFD.
 
 The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the
 commit that adds it); a binding written by the worker names a commit that contains the snippet.
