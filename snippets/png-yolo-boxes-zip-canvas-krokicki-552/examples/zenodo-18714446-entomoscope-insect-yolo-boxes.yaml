@@ -1,0 +1,79 @@
+record: zenodo-18714446-entomoscope-insect-yolo-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 74cc559246efd997cd339ad9a8acfc3e237e3f6c
+raw:
+- snippet: png-yolo-boxes-zip-canvas-krokicki-552
+  urls:
+  - https://zenodo.org/api/records/18714446/files/YOLO-Fast-dataset.zip/content::images/*.png
+  params:
+    canvas: [3040, 4056]
+    count: 257
+labels:
+- snippet: png-yolo-boxes-zip-canvas-krokicki-552
+  urls:
+  - https://zenodo.org/api/records/18714446/files/YOLO-Fast-dataset.zip/content::images/*.png
+  - https://zenodo.org/api/records/18714446/files/YOLO-Fast-dataset.zip/content::labels/*.txt
+  params:
+    canvas: [3040, 4056]
+    boxes: instance
+    classes: [insect]
+    count: 257
+  pairs_with: 0
+  label_key: manual_gt-insect-instance
+  segmentation_type: instance
+reasons:
+- >-
+  png-yolo-boxes-zip-canvas-krokicki-552 for the raw and the label, instead of the draft's jpeg-yolo-boxes-2,
+  which holds one shape per array: the 257 images have 112 sizes. Both arrays are listed, ordered, sized and
+  placed by the same code, so plane k of the label is the table of image k of the raw
+- >-
+  raw: YOLO-Fast-dataset.zip::images/*.png, the record's raw array, 257 8-bit RGB PNGs (every member deflated),
+  one image per z plane in member name order; zcyx uint8 with c = R, G, B (record channels 3), a stack of
+  independent photographs (record dimensionality 2D), not a volume
+- >-
+  canvas [3040, 4056] on both arrays: the record gives one image's shape (1024 x 1280) and says the shape
+  varies. The snippet's error for a raw without canvas reads the header of every image (by range, 272 MB of the
+  2.4 GB zip) and states the sizes: 112 of them, 1024 to 3040 pixels high and 1280 to 4056 wide; 89 images are
+  3040 x 4056 (the camera's frame), 12 are 3040 x 4032, and none is taller or wider, so 3040 x 4056 is the
+  smallest canvas that holds them all. Each image lies unchanged in the centre of its plane; 243 images are at
+  least 3008 x 3996 and leave a margin of at most 16 rows and 30 columns on each side, 7 lie between 2720 x 3734
+  and 3030 x 3994, and the 7 smallest (1024 x 1280 and 1080 x 1433..1439) are mostly margin. The margin is 0,
+  which is fill and not data; the images cover 96.6% of the planes
+- >-
+  label urls: the raw's image glob plus YOLO-Fast-dataset.zip::labels/*.txt. A table belongs to the image with
+  its file name stem in the other folder (record alignment_notes: images/X.png <-> labels/X.txt); all 257
+  images have a table and all 257 tables an image, which the snippet checks at open
+- >-
+  count 257 on raw and label: the zip's listing gives 257 images/*.png and 257 labels/*.txt, the record's
+  n_items; a changed zip fails at open instead of shifting z
+- >-
+  boxes instance, segmentation_type instance: every one of the 257 tables holds exactly one row of class 0 (the
+  snippet's error for a label without boxes counts them), so each plane holds one box with id 1, the specimen.
+  The record's encoding is boxes-table, which has no segmentation_type: these are filled rectangles around the
+  specimens, not their outlines (a box covers 3% to 99.7% of its image, half of them over 30%), and whether a
+  box may stand for an instance mask is a decision A HUMAN SHOULD CONFIRM, as for the catalog's other box
+  bindings
+- >-
+  classes [insect], label_key manual_gt-insect-instance: the files do not name class 0. The Zenodo description
+  calls the set 'a custom dataset of 257 manually annotated insect images' used to fine-tune the YOLOv8 model
+  behind the 'automated specimen cropping method', so the one class is the insect specimen and the boxes were
+  drawn by hand (manual_gt). The name is taken from that description, A HUMAN SHOULD CONFIRM. With boxes
+  instance the list does not change the ids; it makes a row of any class but 0 an error
+- >-
+  box geometry: a row's fractions are of its own image's width and height, read from that image's PNG header,
+  and the box is laid on the canvas where the image is. All 257 rows were computed on their images' sizes: none
+  leaves its image and each keeps pixels. The edges do not lie on pixel boundaries (the fractions have six
+  decimals of some other tool's coordinates) and are moved to the nearest one, at most half a pixel. Looked at
+  with the label's outline drawn on images/BMT0200001837_000_stacked.png (3030 x 4048) and
+  images/1.3M-2-merged.png (1024 x 1280), the box frames the specimen closely
+- >-
+  smoke warns that the label's dtype uint16 is not the record's 'unknown': the record describes the table's
+  text, the array is the boxes painted as ids
+- >-
+  voxel size: none; the snippet reports None and the record's voxel_size_nm is null (the PNGs carry no
+  calibration and the images come from more than one camera)
+- >-
+  not bound: Entomoscope2.0.zip and Keyence.zip (the workflow validation images, without boxes) and Results.xlsx
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet
