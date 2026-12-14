@@ -1,0 +1,10 @@
+name: ome-tiff-plane-segments-krokicki-574
+spec_version: 1
+summary: One single-image OME-TIFF at a plain HTTP(S) URL with one grey page per plane, as cyx, zcyx, zyx or yx by its OME-XML (SizeZ, SizeC, DimensionOrder, TiffData), for a file of hundreds of megabytes to gigabytes on a host that drops connections. Open reads the header, the first IFD and the OME-XML only; read walks the IFD chain as far as the pages it is asked for and fetches only the strips (or tiles) the y/x box overlaps, never a whole page of several strips. Every read of the file's bytes is tried up to 12 times, with waits up to 30 s, when it fails in transit (a dropped connection, a proxy's 502, a timeout, a 5xx), below tifffile, which so never takes a failed request for a corrupt tag list. Channels can be left out of the c axis by name (the X, Y, Z coordinate channels of an imaging mass cytometry export).
+formats: [ome-tiff]
+containers: [http]
+params:
+  drop_channels: {type: list, required: false, doc: "names of channels to leave out of the c axis, each exactly as the file's OME-XML writes it (Channel/@Name), e.g. [X, Y, Z] for an imaging mass cytometry export, whose first three channels are the acquisition's coordinate columns and not images. Every channel of that name is left out and the others keep their order; a name the file does not have raises an error that lists every channel's c index and name. Default: every channel of the file; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad2843-mouse-embryo-imc-he-stpt]
+supersedes: null
