@@ -1,0 +1,83 @@
+record: zenodo-14991205-sinfnet-nematodes-protists
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3ab640bcc5dc661c3788c14f3d286b2ccab78fb3
+raw:
+  - snippet: jpeg-tarbz2-via-csv-polygons-krokicki-451
+    urls:
+      - "https://zenodo.org/api/records/14991205/files/Nematodes.tar.bz2/content"
+    params:
+      members: "Nematodes/Train set/*.jpg"
+      size: [1040, 1392]
+  - snippet: jpeg-tarbz2-via-csv-polygons-krokicki-451
+    urls:
+      - "https://zenodo.org/api/records/14991205/files/Nematodes.tar.bz2/content"
+    params:
+      members: "Nematodes/Train set/*.jpg"
+      size: [1936, 2584]
+  - snippet: jpeg-tarbz2-via-csv-polygons-krokicki-451
+    urls:
+      - "https://zenodo.org/api/records/14991205/files/Nematodes.tar.bz2/content"
+    params:
+      members: "Nematodes/Train set/*.jpg"
+      size: [520, 696]
+  - snippet: jpeg-tarbz2-via-csv-polygons-krokicki-451
+    urls:
+      - "https://zenodo.org/api/records/14991205/files/Nematodes.tar.bz2/content"
+    params:
+      members: "Nematodes/Tests set/*.jpg"
+labels:
+  - snippet: jpeg-tarbz2-via-csv-polygons-krokicki-451
+    urls:
+      - "https://zenodo.org/api/records/14991205/files/Nematodes.tar.bz2/content"
+    params:
+      members: "Nematodes/Train set/*.jpg"
+      size: [1040, 1392]
+      regions: "Nematodes/Train_Semantic.csv"
+      paint: semantic
+    pairs_with: 0
+    label_key: manual_gt-nematode-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-tarbz2-via-csv-polygons-krokicki-451
+    urls:
+      - "https://zenodo.org/api/records/14991205/files/Nematodes.tar.bz2/content"
+    params:
+      members: "Nematodes/Train set/*.jpg"
+      size: [1936, 2584]
+      regions: "Nematodes/Train_Semantic.csv"
+      paint: semantic
+    pairs_with: 1
+    label_key: manual_gt-nematode-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-tarbz2-via-csv-polygons-krokicki-451
+    urls:
+      - "https://zenodo.org/api/records/14991205/files/Nematodes.tar.bz2/content"
+    params:
+      members: "Nematodes/Train set/*.jpg"
+      size: [520, 696]
+      regions: "Nematodes/Train_Semantic.csv"
+      paint: semantic
+    pairs_with: 2
+    label_key: manual_gt-nematode-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-tarbz2-via-csv-polygons-krokicki-451
+    urls:
+      - "https://zenodo.org/api/records/14991205/files/Nematodes.tar.bz2/content"
+    params:
+      members: "Nematodes/Tests set/*.jpg"
+      regions: "Nematodes/Tests_Semantic.csv"
+      paint: semantic
+    pairs_with: 3
+    label_key: manual_gt-nematode-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-tarbz2-via-csv-polygons-krokicki-451 for raw and label: the record's images are JPEG members of tar.bz2 archives on Zenodo and its segmentation label is a VIA polygon CSV inside the same archive. No other catalog snippet reads either (the draft's tiff-tarbz2-glob-krokicki-22 reads TIFF members only: 'is not a TIFF file'; the JPEG tar readers refuse bzip2). This snippet stages the archive, lists it and reads the JPEGs a glob chooses, one per z plane; z is a stack of independent 2D images (record dimensionality 2D), not a volume"
+  - "url Nematodes.tar.bz2 (324,688,412 bytes) instead of the draft's Nematodes_Trophic_Body.tar.bz2: the record names it only in technical.layout.tree, and the Zenodo record's file list gives https://zenodo.org/api/records/14991205/files/Nematodes.tar.bz2/content, the same form as the record's sample url. It is the archive that holds the record's label, Nematodes/Train_Semantic.csv, and the images that label names. Nematodes_Trophic_Body.tar.bz2 is left out: 279 of its 288 JPEGs are byte for byte files of Nematodes/Train set/ (same name, same MD5) sorted into trophic folders, with no mask, so binding it would crop the same images twice"
+  - "members 'Nematodes/Train set/*.jpg' (raw 0, 1, 2) and 'Nematodes/Tests set/*.jpg' (raw 3): the two folders whose images a VIA polygon CSV annotates, 468 and 30 JPEGs. Nematodes/Extra Test set/ (30 JPEGs of 1056 x 1440, 10 MP4) has no annotation of regions and is left out"
+  - "size [1040, 1392], [1936, 2584] and [520, 696] on raw 0, 1 and 2: the 468 Train set JPEGs are of three sizes (270, 196 and 2 files; record shape_varies true), and one array holds files of one size, unpadded; the snippet's error without size lists exactly these. No size on raw 3: all 30 Tests set JPEGs are 1936 x 2584. Arrays are zcyx uint8 (270, 3, 1040, 1392), (196, 3, 1936, 2584), (2, 3, 520, 696) and (30, 3, 1936, 2584): the record's yxs RGB, c being R, G, B"
+  - "each label has the url, members and size of the raw it pairs with, so both arrays choose the same JPEGs in the same order (by member name, digit runs as numbers) and each label plane is painted on the grid its own JPEG's frame header states. This is by construction of the snippet, not by name matching in the binding"
+  - "regions Nematodes/Train_Semantic.csv (labels 0, 1, 2) and Nematodes/Tests_Semantic.csv (label 3): the record's label array is Train_Semantic.csv, a VIA CSV of 1524 polygon rows over the 468 Train set images (record alignment_notes; counted the same in the file). Tests_Semantic.csv is the same kind of file for the Tests set (427 polygon rows over its 30 images), which the record's layout tree names only as a folder. In both, every row's filename is a JPEG of its folder, its file_size is that member's byte size (the snippet raises otherwise) and all vertices lie inside the image; every image has at least one row"
+  - "paint semantic, segmentation_type semantic: the record gives one class, Nematode, with encoding polygons, the files are named *_Semantic.csv, and every row's region_attributes is {\"Nematode\":\"\"}; every polygon is painted 1 on background 0 (uint8). Not instance: the box files of the same images (Train_Object.csv, 2107 rects for the 1524 polygons) show that a polygon is not always one animal"
+  - "label_key manual_gt-nematode-semantic: annotations drawn by hand in VIA (the draft's annotations.source manual), class Nematode from the record, semantic as above"
+  - "no voxel size: the snippet reports None (JPEG density fields describe print size) and the record's voxel_size_nm is null"
+  - "dtype warnings of smoke (label dtype uint8 is not the record's ['unknown']): the record gives no dtype for a label painted from polygons"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
