@@ -1,0 +1,80 @@
+record: zenodo-16683629-candida-antifungal-brightfield
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 74cc559246efd997cd339ad9a8acfc3e237e3f6c
+raw:
+  # raw 0: RGB TIFFs, 1920x1200, 36 files
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 6258/5-FC_6258_6H/*.tif"
+    params: {}
+  # raw 1: RGB TIFFs, 1920x1080, 141 files
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 6258/6258_NC_1-24h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 6258/MCF_6258_6H/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 6258/VOR_6258_6H/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/5-FC_90028_1-24h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/90028_NC_1-24h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/AmB_90028_1-24h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/MCF_90028_1-24h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/VOR_90028_1-24h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate 368/368_NC_1-24h/*.tif"
+    params: {}
+  # raw 2: grey TIFFs, 1920x1080, 289 files
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 6258/AmB_6258_6H/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/5-FC_90028_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/MCF_90028_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/VOR_90028_24h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/VOR_90028_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate 368/5-FC_368_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate 368/AmB_368_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate 368/MCF_368_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate 368/VOR_368_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate SL/5-FC_CC_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate SL/AmB_CC_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate SL/MCF_CC_6h/*.tif"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate SL/VOR_CC_6h/*.tif"
+    params: {}
+  # raw 3: grey JPEGs, 1920x1080, 336 files
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::*.jpg"
+    params: {}
+  # raw 4: 24-bit BMPs, 1920x1080, 16 files (ATCC 6258 4, ATCC 90028 12): zcyx (16, 3, 1080, 1920)
+  - snippet: bmp-palette-tiles-glob-krokicki-549
+    urls:
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 6258/*.bmp"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC 90028/*.bmp"
+    params: {}
+  # raw 5: 8-bit BMPs with a grey colour table, 1920x1200, 121 files (ATCC MYA574 40, Isolate 363 49, PU 332 32):
+  # zyx (121, 1200, 1920)
+  - snippet: bmp-palette-tiles-glob-krokicki-549
+    urls:
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC MYA574/*.bmp"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate 363/*.bmp"
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::PU 332/*.bmp"
+    params: {}
+  # raw 6: 8-bit BMPs with a grey colour table, 1920x1080, 4 files: zyx (4, 1080, 1920)
+  - snippet: bmp-palette-tiles-glob-krokicki-549
+    urls:
+      - "https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate 368/*.bmp"
+    params: {}
+labels: []
+reasons:
+  - "bmp-palette-tiles-glob-krokicki-549 for all 141 BMPs (raw 4, 5, 6) instead of the draft's jpeg-bmp-tiles-glob: 125 of them are uncompressed BMPs of 8 bits per pixel with a colour table, which jpeg-bmp-tiles-glob and png-bmp-zip-canvas-glob-krokicki-74 refuse (24-bit only). This snippet reads both kinds, so one reader has every BMP of the record; raw 4, the 16 24-bit files, opens first ('ATCC 6258/MCF_6258_6H/Piece1/6258_0.25_6h.bmp') and the 8-bit raw 5 after it ('ATCC MYA574/MCF/Piece1/MCF_574_0.25_6H-1.bmp'). The snippet declares no params"
+  - "raw 5 and raw 6 are grey, zyx with no c axis, because the files' colour tables say so: the header and colour table of all 125 8-bit members were read, and each has a 40-byte BITMAPINFOHEADER, compression 0, positive height (bottom row first), pixel data at byte 1078 and a table of 256 entries in which entry i is blue = green = red = i. A pixel's value is therefore its stored byte. No file has a coloured entry, so none is expanded to R, G, B"
+  - "raw 4 is zcyx, c = R, G, B: 24 bits per pixel, 40-byte header, compression 0, positive height, pixel data at byte 54 in all 16 files. The samples differ in every one of them (no file has R = G = B throughout; the first plane's channel means are 144.3, 142.3, 143.0), so they stay three channels"
+  - "three BMP arrays because a snippet's array has one plane shape, and the draft's grouping by strain folder already separates them: (3, 1080, 1920) for the 24-bit files of ATCC 6258/MCF_6258_6H/Piece1 (4) and ATCC 90028/MCF_90028_1-24h/{1h,2h,6h} (12); (1200, 1920) for the 8-bit files of ATCC MYA574/MCF/Piece{1,2,3} (16, 16, 8), Isolate 363/MCF/piece{1,2,3} (16, 24, 9) and PU 332/MCF/Piece{1,2} (16, 16); (1080, 1920) for the 8-bit files of Isolate 368/MCF_368_6h/piece2 (4). No folder mixes bit depths or sizes: every one of the 141 headers was read, not only each folder's first. The globs match 16 + 121 + 4 = 141 files, the record's count, and no file twice"
+  - "every BMP plane was checked, not only the first of each array: all 141 files were read whole through the snippet and each plane equals imagecodecs.bmp_decode of the same member (a decoder the snippet does not use), as does a 256x256 region of each read on its own. Values 0 to 255 in all three arrays; plane means 138.7 to 164.1 (raw 4), 129.7 to 149.6 (raw 5), 107.9 to 124.0 (raw 6). Viewed, '6258_0.25_6h.bmp' and 'MCF_574_0.25_6H-1.bmp' are upright (the scale bar is at the bottom right, its text readable)"
+  - "the BMPs carry what the microscope software burned into the pixels: a 100 um scale bar at the bottom right, and in the 8-bit files of the microfluidic chips also dashed measurement lines with their lengths as text. They are part of the stored image and are read as such; a crop can hold them"
+  - "z is a stack of independent 2D photographs in member-name order as strings within each url, the urls in binding order (record dimensionality 2D), not depth. Member names with spaces and parentheses ('Isolate 363/MCF/piece2/MCF_363_0.25_6H (1).bmp') are matched literally"
+  - "voxel size: none. The snippet reports None and the record's voxel_size_nm is null; the BMP headers state 3779 or 3780 pixels per metre (96 dpi), a print size"
+  - "No labels: the record's annotations are classification conditions in folder and file names (annotations.format: 'no mask or box files'), which a binding cannot hold."
+  - "image-tiles-glob-krokicki-9 for the TIFFs: the files are single-page with RGB samples in one page; tiff-channels-glob refuses that layout and tiff-zip-glob-rgb would collapse the samples."
+  - "The 466 TIFFs are three arrays because their shapes differ by folder: harness smoke on one array per <strain>/<drug> folder gave (3,1200,1920) for ATCC 6258/5-FC_6258_6H (36 files), (3,1080,1920) for 9 folders (141 files) and grey (1080,1920) for 13 folders (289 files). The record's arrays entry probed one file only (3,1080,1920)."
+  - "For the TIFFs and JPEGs (raw 0 to 3, the draft's, unchanged) only the first file of each folder was opened; image-tiles-glob-krokicki-9 checks every other file against it at read."
+  - "JPEGs as one array: smoke per folder gave grey (1080,1920) for all 8 folders, 336 files, as the record says."
+  - "Zip URL is the record's data.download_url; member folders are from harness list. Every member is deflated, so a BMP plane is one staged member: 0.8 to 1.4 MB for an 8-bit file and 3.3 to 4.5 MB for a 24-bit one, as the zip holds them (215 MB for all 141)."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
