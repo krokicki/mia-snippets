@@ -3,8 +3,12 @@
 figshare serves each file of an article at a url that holds the file's id and not its name
 (`https://ndownloader.figshare.com/files/21508974`), and has no directory to list. The names are in the article's
 JSON from the figshare API (`https://api.figshare.com/v2/articles/<id>`), whose `files` list gives each file's
-`name`, `id` and `download_url`. Each url of the binding is such a document: an article, or a page of its files
-listing (`.../articles/<id>/files?page=1&page_size=1000`, a JSON list of the same entries).
+`name`, `id` and `download_url`.
+
+A binding's urls are on its record's hosts, and the API's host is not one of them: the record of such a deposit
+names files. So each url of the binding is the download url of one file of the array, `params.article` is the id
+of the figshare article that holds it (`params.version` one version of it), and the snippet asks the API for that
+article's JSON itself. Every url must be a file the article lists and one of the files chosen.
 
 `params.pattern` chooses files by name (fnmatch), `params.exclude` leaves names out, `params.count` pins how many
 are chosen. The chosen files, ordered by name with the numbers in it compared as numbers (`2-...` before `10-...`),
@@ -31,7 +35,10 @@ EXTENSION = re.compile(r".+\.tiff?", re.IGNORECASE | re.DOTALL)
 # a figshare download url: https, a host, plain path segments, and `files/<the file's id>` at its end
 DOWNLOAD = re.compile(r"https://[A-Za-z0-9.-]+(?:/(?!\.\.?/)[A-Za-z0-9._~-]+)*/files/([0-9]+)")
 MD5 = re.compile(r"[0-9a-f]{32}")
+API = "https://api.figshare.com/v2"     # figshare's public API: the articles of every figshare portal are asked here
 LISTING_MAX = 64 << 20      # a listing longer than this is not read: 754 files are 226 KB
+PAGE = 1000                 # the files a page of the files listing is asked for, the most the API gives
+PAGES_MAX = 100             # the pages of a files listing that are followed
 SHOWN = 5                   # names an error spells out before it counts the rest
 
 Entry = dict[str, object]                       # one file of a listing: name, id, download_url, ...
@@ -75,55 +82,72 @@ def _offer(names: list[str]) -> str:
     return f"{len(names)} file{'s'[:len(names) != 1]} ({by_kind}), e.g. {_some(sorted(names, key=_order))}"
 
 
-def _listing(io: IO, url: str) -> list[Entry]:
-    """The file entries of one figshare JSON document: an article's `files`, or a page of its files listing."""
+def _whole(value: object) -> bool:
+    """True for a whole number that is no bool."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _document(io: IO, url: str) -> object:
+    """One JSON document of the figshare API. The API ignores Range, so it is fetched whole."""
     path = io.fetch(url)
     if path.stat().st_size > LISTING_MAX:
         raise ValueError(f"{url}: {path.stat().st_size} bytes is too long for a figshare file listing")
     try:
-        doc = json.loads(path.read_bytes())
+        return json.loads(path.read_bytes())
     except ValueError as e:     # also a body that is not UTF-8
-        raise ValueError(f"{url}: not JSON ({e}); this snippet takes the JSON of a figshare article "
-                         "(https://api.figshare.com/v2/articles/<id>) or of its files listing") from None
-    if isinstance(doc, dict):
-        files = doc.get("files")
-        if not isinstance(files, list):
-            raise ValueError(f"{url}: a JSON object without a `files` list (its keys: "
-                             f"{_some(sorted(map(str, doc)))}); this snippet takes the JSON of a figshare article "
-                             "(https://api.figshare.com/v2/articles/<id>) or of its files listing")
-    elif isinstance(doc, list):
-        files = doc
-    else:
-        raise ValueError(f"{url}: JSON {type(doc).__name__}; this snippet takes a figshare article (an object with "
-                         "a `files` list) or a page of its files listing (a list)")
+        raise ValueError(f"{url}: not JSON ({e}), so not the figshare API's answer") from None
+
+
+def _entries(url: str, files: list[object]) -> list[Entry]:
+    """The file entries of a listing, each checked to be one: a `name` and an `id`."""
     for k, entry in enumerate(files):
         if not (isinstance(entry, dict) and isinstance(entry.get("name"), str) and entry["name"]
-                and isinstance(entry.get("id"), int) and not isinstance(entry["id"], bool)):
+                and _whole(entry.get("id"))):
             raise ValueError(f"{url}: entry {k} of the files is {_said(entry)}, not a figshare file with a `name` "
                              "and an `id`")
-    if isinstance(doc, dict):
-        stated = doc.get("size")
-        listed = sum(e["size"] for e in files if isinstance(e.get("size"), int) and not isinstance(e["size"], bool))
-        if isinstance(stated, int) and not isinstance(stated, bool) and listed < stated:
-            raise ValueError(f"{url}: the article states {stated} bytes of files and its `files` list holds "
-                             f"{len(files)} files of {listed} bytes together, so the list is cut short. Bind the "
-                             "pages of the article's files listing instead, one url each: "
-                             ".../articles/<id>/files?page=1&page_size=1000, ...page=2..., and pin them with "
-                             "params.count")
     return files
 
 
-def _gather(io: IO, urls: list[str]) -> list[Entry]:
-    """The files of every listing. A file that several listings hold (the same id) is one file."""
-    by_id: dict[int, tuple[Entry, str]] = {}
-    for url in urls:
-        for entry in _listing(io, url):
-            known, first = by_id.setdefault(entry["id"], (entry, url))
-            if (known["name"], known.get("download_url")) != (entry["name"], entry.get("download_url")):
-                raise ValueError(f"{url}: file id {entry['id']} is {_said(entry['name'])} at "
-                                 f"{_said(entry.get('download_url'))} here and {_said(known['name'])} at "
-                                 f"{_said(known.get('download_url'))} in {first}")
-    return [entry for entry, _ in by_id.values()]
+def _paged(io: IO, article: int) -> list[Entry]:
+    """The files of an article's latest version from the API's paged files listing; a file is listed once."""
+    by_id: dict[int, Entry] = {}
+    for page in range(1, PAGES_MAX + 1):
+        url = f"{API}/articles/{article}/files?page={page}&page_size={PAGE}"
+        doc = _document(io, url)
+        if not isinstance(doc, list):
+            raise ValueError(f"{url}: JSON {type(doc).__name__}, not the list of files a page of a figshare files "
+                             "listing is")
+        for entry in _entries(url, doc):
+            by_id.setdefault(entry["id"], entry)
+        if len(doc) < PAGE:
+            return list(by_id.values())
+    raise ValueError(f"{API}/articles/{article}/files: more than {PAGES_MAX} pages of {PAGE} files; a listing "
+                     "that long is not followed")
+
+
+def _files(io: IO, article: int, version: int | None) -> tuple[list[Entry], str]:
+    """The files of a figshare article (of its latest version, or of `version`), and how an error names the
+    listing. The article's JSON holds them; where its `files` list is cut short of the bytes the article states,
+    the paged files listing is read instead."""
+    url = f"{API}/articles/{article}" + ("" if version is None else f"/versions/{version}")
+    doc = _document(io, url)
+    if not (isinstance(doc, dict) and isinstance(doc.get("files"), list)):
+        keys = f"an object with the keys {_some(sorted(map(str, doc)))}" if isinstance(doc, dict) \
+            else f"JSON {type(doc).__name__}"
+        raise ValueError(f"{url}: {keys}, not a figshare article, which is an object with a `files` list")
+    if doc.get("id") != article:
+        raise ValueError(f"{url}: the document is of article {_said(doc.get('id'))}, not of params.article {article}")
+    where = f"figshare article {article}, version {_said(doc.get('version'))} ({url})"
+    files = _entries(url, doc["files"])
+    stated = doc.get("size")
+    listed = sum(e["size"] for e in files if _whole(e.get("size")))
+    if _whole(stated) and listed < stated:
+        if version is not None:
+            raise ValueError(f"{where} states {stated} bytes of files and its `files` list holds {len(files)} files "
+                             f"of {listed} bytes together, so the list is cut short. The API pages the files of an "
+                             "article's latest version only: leave params.version out where that is the version")
+        return _paged(io, article), f"{where}, {API}/articles/{article}/files in pages"
+    return files, where
 
 
 def _download_url(entry: Entry) -> str:
@@ -231,7 +255,7 @@ class _Planes:
                 raise ValueError(f"{self._what(z)}: the file has md5 {digest.hexdigest()} ({path.stat().st_size} "
                                  f"bytes), the listing says {md5.lower()} ({size} bytes): it is not the file the "
                                  "listing names")
-        elif isinstance(size, int) and not isinstance(size, bool) and path.stat().st_size != size:
+        elif _whole(size) and path.stat().st_size != size:
             raise ValueError(f"{self._what(z)}: the file has {path.stat().st_size} bytes, the listing says {size}: "
                              "it is not the file the listing names")
         self._checked.add(z)
@@ -279,22 +303,42 @@ def _names(value: object, what: str, example: str) -> list[str]:
 def open_array(src: Source, io: IO) -> Array:
     p = src.params
     urls = list(src.urls)
-    if not urls or any("::" in u or u.endswith("/") or "/" not in u for u in urls):
-        raise ValueError("this snippet takes plain urls, each the JSON of a figshare article "
-                         "(https://api.figshare.com/v2/articles/<id>) or of a page of its files listing; "
-                         f"got {urls}")
+    ids = [DOWNLOAD.fullmatch(u) for u in urls]
+    if not urls or None in ids:
+        raise ValueError("this snippet takes the download urls of files of one figshare article, each "
+                         "https://ndownloader.figshare.com/files/<the file's id> and each a file of the array (one "
+                         "is enough); the article they are in is params.article, and the other files of the array "
+                         f"are found by name in its listing. Got {urls}")
+    article, version = p.get("article"), p.get("version")
+    if article is None:
+        raise ValueError("params.article is needed: the id of the figshare article that holds the files, the "
+                         "number at the end of the article's page (https://figshare.com/articles/dataset/<title>/"
+                         "<id>) and of its DOI (10.6084/m9.figshare.<id>). A file's url does not say which article "
+                         f"it is in, so none can be offered for {urls[0]}")
     pattern = _names(p["pattern"], "pattern", "'*-ordered.tif'") if p.get("pattern") is not None else None
     exclude = _names(p["exclude"], "exclude", "'*_thumb.tif'") if p.get("exclude") is not None else []
     count, y_first, y_last = p.get("count"), p.get("y_first"), p.get("y_last")
-    for what, value, least in (("count", count, 1), ("y_first", y_first, 0), ("y_last", y_last, 0)):
-        if value is not None and (not isinstance(value, int) or isinstance(value, bool) or value < least):
+    for what, value, least in (("article", article, 1), ("version", version, 1), ("count", count, 1),
+                               ("y_first", y_first, 0), ("y_last", y_last, 0)):
+        if value is not None and (not _whole(value) or value < least):
             raise ValueError(f"params.{what} must be a whole number, at least {least}, got {value!r}")
 
-    entries = _gather(io, urls)
-    where = urls[0] if len(urls) == 1 else f"the {len(urls)} listings ({urls[0]}, ...)"
+    entries, where = _files(io, article, version)
     if not entries:
         raise ValueError(f"{where}: no file is listed")
     offer = _offer([e["name"] for e in entries])
+    by_id = {entry["id"]: entry for entry in entries}
+    bound = []                  # the listing's entry of each url of the binding
+    for url, match in zip(urls, ids):
+        entry = by_id.get(int(match[1]))
+        if entry is None:
+            raise ValueError(f"{url} is not a file of params.article {article}: no file of its listing has the id "
+                             f"{int(match[1])}. Each url of the binding is a file of the article (params.version "
+                             f"chooses a version other than the latest). {where} lists {offer}")
+        if _download_url(entry) != url:
+            raise ValueError(f"{url}: the listing gives file {entry['id']} ({_said(entry['name'])}) the url "
+                             f"{entry['download_url']}; bind that url ({where})")
+        bound.append(entry)
     if pattern is None:
         raise ValueError(f"params.pattern is needed: an fnmatch pattern on the file names (or a list of them), "
                          f"e.g. '*.tif', which chooses the files that are this array's planes. {where} lists {offer}")
@@ -305,8 +349,8 @@ def open_array(src: Source, io: IO) -> Array:
             known = by_name.setdefault(name, entry)
             if known is not entry:
                 raise ValueError(f"{where}: two of the chosen files are named {_said(name)} (ids {known['id']} and "
-                                 f"{entry['id']}); planes are ordered by name, so an array takes one of them. "
-                                 "Bind each listing as an array of its own")
+                                 f"{entry['id']}); planes are ordered by name, so an array takes one of them: "
+                                 "narrow params.pattern or params.exclude to names that are there once")
     chosen = sorted(by_name, key=_order)
     said = f"params.pattern {pattern}" + (f" and params.exclude {exclude}" if exclude else "")
     if not chosen:
@@ -317,6 +361,10 @@ def open_array(src: Source, io: IO) -> Array:
         raise ValueError(f"{said} chooses {len(other)} files that are no .tif or .tiff: {_some(other)}. This "
                          "snippet reads TIFF files: narrow params.pattern, or leave them out with params.exclude. "
                          f"{where} lists {offer}")
+    for url, entry in zip(urls, bound):
+        if by_name.get(entry["name"]) is not entry:
+            raise ValueError(f"{url} is {_said(entry['name'])}, which {said} does not choose: each url of the "
+                             f"binding is one of the array's files. {where} lists {offer}")
     if count is not None and len(chosen) != count:
         raise ValueError(f"{len(chosen)} files are chosen by {said} ({_some(chosen)}), not params.count {count}: "
                          f"the listing changed, or the binding is wrong. {where} lists {offer}")
