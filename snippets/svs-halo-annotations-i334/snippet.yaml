@@ -1,0 +1,10 @@
+name: svs-halo-annotations-i334
+spec_version: 1
+summary: The polygons of a HALO .annotations XML file (Annotations/Annotation[@Name]/Regions/Region[@Type=Polygon]/Vertices/V[@X,@Y]) filled as yx uint8 semantic ids on the full-resolution pixel grid of the Aperio SVS they were drawn on. Two plain urls in any order, the SVS (only its first page's tags are read, for the shape and the MPP voxel size) and the annotation file; `layers` names the annotation layers to fill, the first is id 1; NegativeROA regions are holes; only the requested region is rasterised. A label reader only; the slide's pixels are read by another snippet.
+formats: [svs, other]
+containers: [http, s3]
+params:
+  layers: {type: list, required: false, doc: "Required (the snippet says so itself, with the names the file has). The HALO annotation layer names (Annotation/@Name, as the file spells them) to fill, e.g. [Layer1, Layer2, Layer3, Layer4, Layer5-6]: the first is id 1, the second id 2, and so on; a layer not listed is not in the label, and where two listed layers overlap the later one is kept. Names and their order differ between files; a name the file does not have raises an error that lists the names it has with their region counts. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [aws-sea-ad-quantitative-neuropathology]
+supersedes: null

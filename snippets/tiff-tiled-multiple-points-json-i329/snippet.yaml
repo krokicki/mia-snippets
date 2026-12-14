@@ -1,0 +1,11 @@
+name: tiff-tiled-multiple-points-json-i329
+spec_version: 1
+summary: "Page 0 (full resolution) of one tiled TIFF or BigTIFF at a plain URL, pyramidal or not (a whole-slide image or its mask), as cyx (RGB; YCbCr JPEG tiles decoded to RGB) or yx (one sample), fetching and decoding only the tiles a region touches; or, with params.classes, the grand-challenge 'Multiple points' JSON annotations written for it (one file per class: {name, type: 'Multiple points', points: [{name, point: [x, y]}], rois}, x and y in page-0 pixels) marked on that page's grid as class ids, one pixel per point (a points table, not masks), the grid taken from the TIFF's page-0 tags alone. params.roi presents, in either form, only the bounding box of one region of interest of the annotation files, the part of the slide that was annotated. Voxel size from the page's X/YResolution and ResolutionUnit."
+formats: [tiff, json]
+containers: [http, s3]
+params:
+  classes: {type: list, required: false, doc: "annotation files only, and what makes the array a label: the `name` of each annotation file bound, in id order, e.g. [monocytes, lymphocytes]; the urls are then one .json per class and the one .tif they were written for. The pixel holding a point is the 1-based position of its file's name in this list (uint8, uint16 from 256 classes), every other pixel 0. Files and classes must pair one to one; when they do not, the error lists each file's name. Reason required in binding"}
+  roi: {type: int, required: false, doc: "0-based position in the annotation files' `rois`: the array is only the bounding box of that polygon on page 0 (the rows and columns of the pixels holding its vertices, cut to the page), its index 0 being the box's first row and column. Without it the array is the whole page. An image (or mask) bound with roi lists one annotation .json after its .tif, to take the box from. Give a raw and its labels the same roi; an roi out of range raises listing each file's rois with their boxes. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [aws-monkey-kidney-transplant-inflammatory-cells]
+supersedes: null

@@ -1,0 +1,22 @@
+record: figshare-22802474-aic-desmosome-2-manual-organelles-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: n5-http-i353
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/aic_desmosome-2/aic_desmosome-2.n5/em/fibsem-uint8/s0/attributes.json"]
+    params: {}
+labels:
+  - snippet: n5-http-i353
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/aic_desmosome-2/aic_desmosome-2.n5/labels/DSM-2_WG_simple-seg_DSM-ER-KRT-PM-endo/s0/attributes.json"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/aic_desmosome-2/aic_desmosome-2.n5/em/fibsem-uint8/s0/attributes.json"}
+    pairs_with: 0
+    label_key: unknown-organelle-semantic
+    segmentation_type: semantic
+reasons:
+  - "n5-http-i353: the record's arrays are N5 datasets (blosc-zstd blocks, 64^3 raw and 128^3 label) in an S3 bucket read over https, which has no directory index, so block paths <x>/<y>/<z> are derived from attributes.json and each block object is read through io; zarr2-http and ome-zarr2-http fail on the missing .zarray"
+  - "urls are the record's technical.sample.urls (the multiscale groups em/fibsem-uint8 and labels/DSM-2_WG_simple-seg_DSM-ER-KRT-PM-endo) with '/s0/attributes.json' appended: the snippet reads one dataset, s0 is the full-resolution level the record describes (8 nm), and attributes.json is an object that exists, so `harness fetch` and the prefetch of `harness stage`, which fetch every binding url whole, get a file with validators instead of the directory's 404"
+  - "grid on the label = the raw it pairs with: the label is an offset crop of the raw (zyx 1584x447x3217 inside 6566x1302x5285); from both datasets' transform attribute (scale 8 nm each, label translate (z, y, x) 26112, 5832, 1384 nm, raw translate 0, 0, 0) its voxel 0 sits at index (3264, 729, 173) of the raw, as the record's alignment_notes say, and it opens with the raw's shape, 0 outside its own extent. Outside that block (95 % of the raw's volume) nothing was annotated, so an empty label there is not background"
+  - "axes zyx: the datasets' own transform.axes, the reverse of N5's dimensions [x, y, z]; matches the record (axes zyx, raw 6566x1302x5285)"
+  - "voxel size 8 nm isotropic comes from transform.scale with units nm (pixelResolution agrees), as the record's imaging.voxel_size_nm"
+  - "label_key provenance unknown: annotations.source is mixed; kind semantic: record encoding semantic-ids (uint8 values 0-5), segmentation_type semantic"
+  - "label_key class 'organelle' is a draft, kept from the issue: the one label array holds five classes (desmosome, ER, keratin, plasma membrane, endosomes; the id order is not documented), 'organelle' is taken from annotations.types and the record title's 'subcellular structures'; to be confirmed by the next match"

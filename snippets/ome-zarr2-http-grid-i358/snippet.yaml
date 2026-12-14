@@ -1,0 +1,12 @@
+name: ome-zarr2-http-grid-i358
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image (NGFF multiscales, axes from t c z y x) at a plain HTTP(S) URL, optionally presented on the voxel box of another level array (grid) by the scale and translation of both images' multiscales coordinateTransformations, so a raw is read as the part under an offset label crop (or a label crop is spread over its raw, fill_value outside); one timepoint (t) or channel (c) at a time; axes and voxel size from the group's multiscales; chunk keys derived from .zarray, so no directory listing is needed (S3 over https).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of another OME-Zarr v2 level array (its directory or .zarray). The array is then presented on that array's voxel box: its spatial shape is the grid array's, and its voxel 0 is the stored voxel at index (grid translation - own translation) / scale per spatial axis, both taken from the level's entry in its image group's multiscales (same scale and a whole-voxel shift required; a missing translation is 0); voxels of the box outside the stored array read as fill_value. Set it on a raw to the label crop it pairs with (the raw is then read only under the crop), or on a label to its raw (the label then covers the raw, background where it was not annotated). Both levels must have the same scale: the error of a pair that does not lists every level of both images with its scale and translation. Reason required in binding"}
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the store has more than one timepoint (one binding entry per timepoint), not allowed when it has no t axis; a t axis of length 1 is dropped without it. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis. For a label's single channel, or for the one channel of a raw that a label was made from. Without it the c axis stays; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-22630519-jrc-zf-cardiac-1-fib-sem]
+supersedes: null

@@ -1,0 +1,22 @@
+record: figshare-20134103-jrc-sum159-4-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: ome-zarr2-http-window-i361
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_sum159-4/jrc_sum159-4.zarr/recon-1/em/fibsem-uint8/s0/.zarray"]
+    params: {window: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_sum159-4/jrc_sum159-4.zarr/recon-1/labels/groundtruth/crop186/mito/s1/.zarray"}
+labels:
+  - snippet: ome-zarr2-http-window-i361
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_sum159-4/jrc_sum159-4.zarr/recon-1/labels/groundtruth/crop186/mito/s1/.zarray"]
+    params: {window: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_sum159-4/jrc_sum159-4.zarr/recon-1/em/fibsem-uint8/s0/.zarray"}
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr2-http-window-i361 on both arrays: the label is a 200^3 OME-Zarr v2 crop that sits inside the 5975x1062x11875 EM volume by its multiscales translation, and this snippet reads one level over https (zstd chunks, '/' separator, keys from .zarray, no listing) and cuts it to the box it shares with another level, placed by both groups' NGFF scale and translation"
+  - "raw: EM s0 is the 8 nm level (scale 8/8/8 nm, translation 0/0/0 in em/fibsem-uint8/.zattrs), matching the record's voxel_size_nm; window = crop186/mito/s1, so it opens as zyx 200x200x200 whose voxel 0 is stored voxel 2907/750/3091 = (23256/6000/24728 - 0) / 8. The raw is bound cut to the crop because the annotation exists only there: on the whole volume nearly every crop would carry an empty label that says nothing about what is in the raw"
+  - "label: crop186/mito level s1 is the crop's 8 nm level (scale 8/8/8 nm, translation 23256/6000/24728 nm in crop186/mito/.zattrs), the same voxel size as raw s0 and a whole number of voxels from it; its s0 is 4 nm, finer than any raw level (the snippet refuses that pair and names 's1 with window s0' as the one that fits)"
+  - "window on the label = the raw's s0: the label lies wholly inside the raw, so it keeps its 200x200x200, and the placement is checked from the label's side too rather than assumed"
+  - "urls end in /.zarray: the snippet takes the level directory or its .zarray, and .zarray is an object with validators while the directory answers 404"
+  - "label_key: annotations.source manual -> manual_gt; crop186/mito/.zattrs cellmap.annotation.class_name 'mito' -> mitochondria; annotation_type.type 'instance_segmentation' -> instance (ids 1 to 4 in this crop). The encoding's unknown value 255 is read as 0 by the snippet; no voxel of this array has it"
+  - "only crop186/mito is bound; the other 17 crops and the other per-class arrays (crop186/.zattrs lists 63 class_names) follow the same layout: one raw entry per crop, windowed by that crop's 8 nm level (s1 for 17 crops, s0 for crop211), with the crop's class arrays as its labels"

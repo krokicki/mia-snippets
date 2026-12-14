@@ -1,0 +1,92 @@
+record: figshare-13122509-jrc-choroid-plexus-2-organelles-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+- snippet: ome-zarr2-http-i374
+  urls:
+  - https://janelia-cosem-datasets.s3.amazonaws.com/jrc_choroid-plexus-2/jrc_choroid-plexus-2.zarr/recon-1/em/fibsem-uint8/s0/.zarray
+  params: {}
+labels:
+- snippet: ome-zarr2-http-i374
+  urls:
+  - https://janelia-cosem-datasets.s3.amazonaws.com/jrc_choroid-plexus-2/jrc_choroid-plexus-2.zarr/recon-1/labels/inference/mito_seg/s1/.zarray
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-mitochondria-instance
+  segmentation_type: instance
+- snippet: ome-zarr2-http-i374
+  urls:
+  - https://janelia-cosem-datasets.s3.amazonaws.com/jrc_choroid-plexus-2/jrc_choroid-plexus-2.zarr/recon-1/labels/inference/er_seg/s1/.zarray
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-er-semantic
+  segmentation_type: semantic
+- snippet: ome-zarr2-http-i374
+  urls:
+  - https://janelia-cosem-datasets.s3.amazonaws.com/jrc_choroid-plexus-2/jrc_choroid-plexus-2.zarr/recon-1/labels/inference/nucleus_seg/s1/.zarray
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: semantic
+- snippet: ome-zarr2-http-i374
+  urls:
+  - https://janelia-cosem-datasets.s3.amazonaws.com/jrc_choroid-plexus-2/jrc_choroid-plexus-2.zarr/recon-1/labels/inference/pm_seg/s1/.zarray
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-plasma_membrane-semantic
+  segmentation_type: semantic
+- snippet: ome-zarr2-http-i374
+  urls:
+  - https://janelia-cosem-datasets.s3.amazonaws.com/jrc_choroid-plexus-2/jrc_choroid-plexus-2.zarr/recon-1/labels/inference/endo_seg/s1/.zarray
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-endosome-instance
+  segmentation_type: instance
+- snippet: ome-zarr2-http-i374
+  urls:
+  - https://janelia-cosem-datasets.s3.amazonaws.com/jrc_choroid-plexus-2/jrc_choroid-plexus-2.zarr/recon-1/labels/inference/vesicle_seg/s1/.zarray
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-vesicle-instance
+  segmentation_type: instance
+reasons:
+- 'Raw: EM level s0 (full resolution, 8 nm) of recon-1/em/fibsem-uint8, the record''s raw array. ome-zarr2-http-i374
+  reads one level of an OME-Zarr v2 group over https without listing the store and presents it with its axes in
+  the order z, y, x whatever order the store keeps them in.'
+- 'Why not ome-zarr2-http, which this snippet supersedes: the crops of the binding that used it were rejected (issue
+  374). The EM group''s multiscales give the stored order x, y, z for shape [3750, 3750, 1794]; ome-zarr2-http returned
+  each plane in that order, columns of y and rows of x, and the harness took it as rows of y and columns of x, so
+  the raw of every crop was transposed and the labels (stored z, y, x) were drawn mirrored across its diagonal.
+  This snippet presents the EM as zyx [1794, 3750, 3750] and returns planes as rows of y and columns of x. No param
+  is set: the order comes from the group''s multiscales.'
+- 'The record''s ''axis order conflict'' is not a conflict: the EM array is stored x, y, z and the label arrays
+  z, y, x, as each group''s multiscales say (x 3750, y 3750, z 1794 in both; the labels'' legacy top-level axes
+  [x, y, z] is the same order written the N5 way, last index first, and is not read), so EM voxel [x, y, z] is label
+  voxel [z, y, x]. The record''s ''zyx'' for the EM''s stored shape [3750, 3750, 1794] is not used. Checked on the
+  data in six random 512x512 boxes (z 418 to 1660), as the mean EM value inside a label''s mask minus the mean outside
+  it, in standard deviations of the box: mito_seg -0.18 to -0.94, er_seg -0.45 to -1.00, pm_seg -0.48 to -1.10,
+  vesicle_seg -0.42 to -0.94 through this snippet, against -0.23 to +0.17, -0.20 to +0.09, -0.24 to -0.02 and -0.26
+  to +0.27 with the raw as ome-zarr2-http gave it. A mirrored EM fits worse than the transposed one (-0.52 at best
+  against -0.58 to -0.94 in three further boxes), and shifting the mito mask by up to 2 voxels changes its number
+  by at most 0.008. In the overlays of harness crop the outlines lie on the mitochondria and membranes, and the
+  nucleus label fills the nuclei.'
+- 'Labels are bound at level s1, not s0: each label group''s s0 is [3588, 7500, 7500] at scale 4 nm and its s1 [1794,
+  3750, 3750] at scale 8 nm, the EM s0 grid (the multiscales'' scales; the snippet reports 8.0/8.0/8.0 nm for the
+  raw and every label, and smoke passes the label-against-raw shape check). s1 has a translation of 2 nm, the centre
+  of two 4 nm voxels: a quarter of an 8 nm voxel, which the snippet does not apply and no crop can show.'
+- 'Label provenance auto_pred: annotations.source is ''automatic'' (COSEM network output).'
+- 'Classes from the group names and the record''s list (endosomes, ER, mitochondria, nucleus, plasma membrane, vesicles):
+  mito_seg -> mitochondria, er_seg -> er, nucleus_seg -> nucleus, pm_seg -> plasma_membrane, endo_seg -> endosome,
+  vesicle_seg -> vesicle.'
+- 'mito_seg instance: the record gives encoding instance-ids (s0 crop held 7 non-contiguous ids 658-2258); harness
+  describe --binding on 5 planes (z 179, 538, 897, 1255, 1614) finds 10-19 ids per plane, median 2 components per
+  id (max 8-43), read as branched 3D mitochondria cut several times by a plane.'
+- 'endo_seg instance (record: unknown): the 5 planes hold 33-67 ids each, 31/33 to 60/67 of them with one component,
+  median 1.0, max 2-10. vesicle_seg instance (record: unknown): 91-321 ids per plane up to id 601253, 87/91 to 161/162
+  with one component, median 1.0, max 2-3. Not every id has exactly one component; the few with more are read as
+  3D objects crossing the plane twice.'
+- 'er_seg semantic (record: unknown): 1-4 ids per plane, one id with 450-608 components. pm_seg semantic: 1-4 ids
+  per plane, one id with up to 177-221 components. nucleus_seg semantic: 1-3 ids per plane with 2-10 components
+  for one id, fraction nonzero 0.0007-0.40. All uint8; a few ids with many components each.'
+- 'The <class>_pred groups (uint8 prediction maps) are not bound: they are continuous network outputs, not label
+  ids, and the record''s arrays do not describe them.'

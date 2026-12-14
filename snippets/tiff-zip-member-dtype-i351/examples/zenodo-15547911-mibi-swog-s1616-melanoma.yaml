@@ -1,0 +1,65 @@
+labels:
+- label_key: auto_pred-cell-instance
+  pairs_with: 0
+  params: {}
+  segmentation_type: instance
+  snippet: tiff-zip-member-dtype-i351
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/segments.tif
+- label_key: auto_pred-tumor-semantic
+  pairs_with: 0
+  params:
+    dtype: uint8
+  segmentation_type: binary
+  snippet: tiff-zip-member-dtype-i351
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/tumor_mask.tif
+- label_key: auto_pred-endothelial-semantic
+  pairs_with: 0
+  params:
+    dtype: uint8
+  segmentation_type: binary
+  snippet: tiff-zip-member-dtype-i351
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/endothelial_mask.tif
+- label_key: auto_pred-tissue_outline-semantic
+  pairs_with: 0
+  params:
+    dtype: uint8
+  segmentation_type: binary
+  snippet: tiff-zip-member-dtype-i351
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/tissue_outline.tif
+raw:
+- params:
+    axes: cyx
+  snippet: tiff-zip-member-4
+  urls:
+  - https://zenodo.org/records/15547911/files/MIBI_dataset.zip::PT0542_ONTX2_MIBI_ROI2/expression.tiff
+reasons:
+- One ROI bound (PT0542_ONTX2_MIBI_ROI2, the record's sample ROI).
+- 'raw read by tiff-zip-member-4 with axes cyx: tifffile reports IYX for the 33 pages
+  of expression.tiff; record.yaml says the page axis is the marker channel (33 pages
+  = 33 markers of expression_measurements.tsv), axes cyx, shape [33, 2048, 2048].
+  tiff-zip-member-dtype-i351 has no axes override, so it does not read the raw.'
+- 'segments.tif read by tiff-zip-member-dtype-i351 with no params: uint16 instance
+  ids, returned as stored (the values tiff-zip-member-4 returns). Record encoding
+  instance-ids, classes background/cell, annotations.source automatic -> label_key
+  auto_pred-cell-instance.'
+- 'tumor_mask.tif, endothelial_mask.tif, tissue_outline.tif: record encoding binary
+  (0/255), classes ''tumor mask'', ''endothelial mask'', ''tissue outline'', source
+  automatic -> auto_pred-tumor-semantic, auto_pred-endothelial-semantic, auto_pred-tissue_outline-semantic,
+  segmentation_type binary.'
+- 'dtype uint8 on the three masks: they are stored float32, single page YX 2048x2048,
+  holding only 0.0 and 255.0, and the training-buffer stage refuses non-integer labels
+  (''ValueError: label dtype float32 is not an integer type''). uint8 is the smallest
+  type that holds 255 (record value_range [0.0, 255.0]); the snippet compares every
+  value it decodes with its uint8 value and raises on a difference, so no value is
+  changed, and the array stays yx [2048, 2048], which matches the cyx raw outside
+  c. Smoke''s warning that uint8 is not the record''s float32 is expected.'
+- 'No voxel size: record voxel_size_nm null, TIFF headers carry no calibration.'
+- types.csv, expression_measurements.tsv and all_segments.tsv are tables and are not
+  bound.
+record: zenodo-15547911-mibi-swog-s1616-melanoma
+record_commit: b0ff6ecadcd10c80cfc94a5ad8713b7f331b5202
+snippets_commit: 36ddd9d49a94501d3dc7848da0ce2587e836cce1

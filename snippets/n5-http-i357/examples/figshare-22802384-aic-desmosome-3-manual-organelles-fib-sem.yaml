@@ -1,0 +1,21 @@
+record: figshare-22802384-aic-desmosome-3-manual-organelles-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: n5-http-i357
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/aic_desmosome-3/aic_desmosome-3.n5/em/fibsem-uint8/s0/attributes.json"]
+    params: {}
+labels:
+  - snippet: n5-http-i357
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/aic_desmosome-3/aic_desmosome-3.n5/labels/DSM-3_2-2_simple-seg/s0/attributes.json"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/aic_desmosome-3/aic_desmosome-3.n5/em/fibsem-uint8/s0/attributes.json"}
+    pairs_with: 0
+    label_key: unknown-organelle-semantic
+    segmentation_type: semantic
+reasons:
+  - "n5-http-i357: the record's arrays are N5 datasets (blosc-zstd blocks, big-endian, behind a block header) in an S3 bucket read over https, which has no directory index (the store prefix answers 404 to `harness list`), so dimensions, blockSize, dataType and compression come from each dataset's attributes.json and the block paths (x/y/z) are derived from them; the draft's zarr2-http was bound only to show the failure (it looks for .zarray)"
+  - "urls are the record's technical.sample.urls (the multiscale groups em/fibsem-uint8 and labels/DSM-3_2-2_simple-seg) with '/s0/attributes.json' appended. s0 is the full-resolution dataset of each group, 4 nm, the record's voxel_size_nm and shapes; the group url itself is not a dataset and the snippet refuses it with the list s0 to s8. attributes.json rather than the directory, because it is an object that exists, so `harness fetch` and the prefetch of `harness stage`, which fetch every binding url whole, get a file with validators instead of the directory's 404"
+  - "grid on the label = the raw's s0: the label is an offset crop of the EM (record: alignment offset). Both datasets' transform gives scale 4 nm, and the label's translate (z, y, x) 8068, 5656, 7472 nm against the raw's 0 puts its voxel 0 at raw index (2017, 1414, 1868), so its 2017 x 1001 x 1868 voxels are presented on the raw's 12101 x 3233 x 3736 grid and every voxel outside them reads 0. That 0 means not annotated, not background: the label covers 2.6 % of the raw (snippet README, known limits)"
+  - "axes zyx: N5 lists the dimensions x, y, z ([3736, 3233, 12101] and [1868, 1001, 2017]) and the snippet presents them reversed, as each dataset's transform.axes [z, y, x] names them and as the record gives them; no axes param"
+  - "voxel size z, y, x 4 nm from each dataset's transform.scale (units nm), matching the record's imaging.voxel_size_nm"
+  - "label_key unknown-organelle-semantic, segmentation_type semantic, as in the draft: the record gives encoding semantic-ids with values 0 to 7 and classes null (the id -> class map is not documented), so the class slug names the organelle classes together; annotations.source is mixed -> unknown. `harness describe --binding` agrees with semantic ids: on the one sampled plane that meets the label, 3 ids (1 to 7) with a median of 2 and up to 5 connected components each"

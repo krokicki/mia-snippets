@@ -22,6 +22,7 @@ from test_provenance import convention_errors
 from mia_harness import plan as plan_module
 from mia_harness import pyramid as pyramid_module
 from mia_harness.png import content_ok
+from mia_harness import stage as stage_module
 from mia_harness.stage import keeper, stage
 
 VOXEL = {"z": VoxelAxis(300.0, "record"), "y": VoxelAxis(8.0, "assumed", "test"), "x": VoxelAxis(8.0, "assumed", "test")}
@@ -449,6 +450,37 @@ def test_filters_keep_only_crops_on_content_and_labels(tmp_path, io, server):
     step, = zarr.open_group(out / "v0.zarr" / "raw", mode="r").attrs["provenance:steps"]
     assert step["parameters"]["plan"]["filters"] == list(BOTH)
     assert check_stage(out)["ok"]
+
+
+def test_a_filtered_plan_over_the_cap_stops_its_draws(tmp_path, io, server, monkeypatch):
+    """Stage jobs of 2026-12-14 read draws for up to four hours under `content` and `labelled`, then refused the
+    plan they had drawn as over the cap, which the first tenth of the crops they kept had passed already."""
+    b, r, _, _ = write_tissue(tmp_path)
+    served(server, b)
+    kept = []
+
+    def counting(rule, raw, labels):
+        keep = keeper(rule, raw, labels)
+        return lambda sample: keep(sample) or kept.append(sample)
+
+    monkeypatch.setattr(stage_module, "keeper", counting)
+    plan = filtered((1, 2, 4), 64, {"train": 12, "val": 4, "test": 4})
+
+    def planned(samples: list[dict]) -> int:   # the raw and its label, uint16 each
+        return 2 * planned_bytes(stage_plan({"": samples}, "zyx", SHAPE, (1, 2, 4), 64), 2, 1)
+
+    whole = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "whole")
+    assert whole["ok"] and len(kept) == 20
+    budget, first = planned(kept), planned(kept[:1])
+    kept.clear()
+    rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "over", stage_bytes=first - 1)
+    assert rep["errors"] == [f"plan exceeds stage cap: {first} > {first - 1} bytes after 1 crop of v0"]
+    assert len(kept) == 1 and "unstaged" not in rep and not list((tmp_path / "over").glob("v*"))
+    kept.clear()   # a plan the cap holds is drawn to its end, and one byte less refuses it as it was refused before
+    assert stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "fits", stage_bytes=budget)["ok"]
+    assert len(kept) == 20
+    rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "tight", stage_bytes=budget - 1)
+    assert rep["errors"][0].startswith("plan exceeds stage cap: ") and not list((tmp_path / "tight").glob("v*.zarr"))
 
 
 def test_a_volume_without_labels_keeps_nothing_under_labelled(tmp_path, io, server, monkeypatch):

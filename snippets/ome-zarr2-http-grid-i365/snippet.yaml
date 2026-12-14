@@ -1,0 +1,11 @@
+name: ome-zarr2-http-grid-i365
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image or label (NGFF multiscales, axes from c z y x) at a plain HTTP(S) URL, read chunk by chunk with chunk keys derived from .zarray, so no directory listing is needed (S3 over https); axes, voxel size and position from the parent group's multiscales scale and translation; optionally presented on another level array's voxel grid (grid), which places an annotated block on its raw or presents the part of a raw under such a block; a CellMap annotation's reserved value for not-annotated voxels (unknown, 255) is named and read as the binding says.
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of another OME-Zarr v2 level array (directory or .zarray). The array is then presented on that array's voxel grid: along z, y and x it has that array's shape, its voxel 0 sits at index (translation - grid translation) / scale from both groups' multiscales (the same voxel size and a whole-voxel shift required, nothing is resampled or rounded), and every voxel outside its own extent reads as fill_value. On a label, with the url of its raw: the label block on the whole raw. On a raw, with the url of a label block: the part of the raw under that block, so every crop lies where something was annotated. An error names the levels both groups offer when the two do not fit; reason required in binding"}
+  unknown: {type: str, required: false, doc: "'absent' or 'keep': how voxels holding the value a CellMap annotation reserves for not-annotated voxels (.zattrs cellmap.annotation.annotation_type encoding.unknown, 255) are read: as the encoding's absent value (0), or as stored. Needed only when the array has such an encoding and its complement_counts do not say that it holds no such voxel; the error then says what the annotation_type gives. Any other value ('?') raises that description. Not allowed on an array without the encoding; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-24135486-jrc-mus-liver-zon-2-fib-sem]
+supersedes: null

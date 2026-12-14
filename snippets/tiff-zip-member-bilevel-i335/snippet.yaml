@@ -1,0 +1,10 @@
+name: tiff-zip-member-bilevel-i335
+spec_version: 1
+summary: One TIFF from a zip member or a plain URL; deflated members are fetched whole. A 1-bit (bilevel) page is returned by pixel colour, as its PhotometricInterpretation defines it, bool True where the pixel is white (stored 0 of a MINISWHITE page, stored 1 of a MINISBLACK page) or, with `foreground` black, where it is black; so a MINISWHITE mask whose objects are white is nonzero on the objects, not on the background. Pages of 8 bits and more are returned as stored. One file per array; only the strips a read covers are decoded.
+formats: [tiff]
+containers: [zip, http]
+params:
+  foreground: {type: str, required: false, doc: "the colour of a 1-bit page's pixels that is returned as True: white (the default, a mask as image software shows it) or black (objects drawn in black on a white page, as line art or a scan). Fails on a page that is not 1-bit; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [bbbc003-mouse-embryos-dic]
+supersedes: null

@@ -1,0 +1,10 @@
+name: ome-zarr2-http-grid-i364
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image (NGFF multiscales, axes from c z y x) at a plain HTTP(S) URL; axes, voxel size and position from the image group's multiscales (the level's scale and translation); optionally presented on the voxel grid of a level of another image (grid), so that a label that is an offset crop pairs with its raw, or a raw is cut to the block its label covers; chunk keys derived from .zarray, so no directory listing is needed (S3 over https).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of a level array of another OME-Zarr v2 image (directory or .zarray): the array this one pairs with. The array is then presented on that array's voxel grid: its z, y and x sizes are the grid array's, its voxel 0 sits at index (translation - grid translation) / scale, both taken from the level's coordinateTransformations in each image group's .zattrs multiscales, and a voxel of the grid outside its own extent reads as fill_value. The two levels must have the same scale and lie a whole number of voxels apart and overlap, else open raises with both levels' scale and translation and the levels each image offers. On a label with grid = its raw the label covers the whole raw (0 where it was not annotated); on a raw with grid = its label the raw is the block the label covers. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-24020799-jrc-mus-kidney-3-fib-sem]
+supersedes: null

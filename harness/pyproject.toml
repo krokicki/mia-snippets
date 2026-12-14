@@ -1,11 +1,21 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mia-harness"
-version = "0.1.0"
+version = "2026.12.13"  # the release on PyPI: the day it is uploaded
+description = "The MIA harness: reads staged OME-Zarr pyramids and turns planned crops into tensors"
+readme = "README.md"
+license = "BSD-3-Clause"
 requires-python = ">=3.12"
+dependencies = ["numpy", "zarr>=3", "pyyaml", "pydantic>=2"]  # what reading a staged pyramid and a tensorizer need
+
+[project.optional-dependencies]
+stage = ["tifffile", "imagecodecs", "mrcfile", "h5py", "pypng", "httpx", "jsonschema"]  # the `harness` command and the snippets
+
+[project.urls]
+Repository = "https://github.com/JaneliaSciComp/mia-snippets"
 
 [project.scripts]
 harness = "mia_harness.cli:main"
@@ -17,4 +27,5 @@ where = ["src"]
 filterwarnings = ["error"]
 
 [tool.setuptools.package-data]
-mia_harness = ["schemas/ngff-0.6/*", "STAGE_VERSION"]
+# tensorizers and WITHDRAWN.yaml are the repository's: `pixi run pypi-build` copies them in beside the modules
+mia_harness = ["schemas/ngff-0.6/*", "STAGE_VERSION", "tensorizers/*/tensorizer.*", "tensorizers/*/README.md", "WITHDRAWN.yaml"]

@@ -1,0 +1,19 @@
+record: bbbc051-human-kidney-cortex-nuclei-3d
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: 6bfe3e6d3aee8cb32e020bcc05ecec34e3d0a845
+raw:
+  - snippet: tiff-zip-glob-montage-i339
+    urls: ["https://data.broadinstitute.org/bbbc/BBBC051/Images.zip::F59/CD45.1.zip"]
+    params: {glob: "CD45.1/All_3D/*.tif"}
+labels: []
+reasons:
+  - "tiff-zip-glob-montage-i339 instead of the draft's jpeg-zip-glob: the members are 7-page grey TIFFs (ImageJ hyperstacks, big-endian, uncompressed, tifffile axes ZYX), and no other snippet reads a TIFF from a zip nested in a zip. The url and the glob are the draft's"
+  - "the url is the inner zip as a member of Images.zip (one '::'), a file the harness's own fetch can stage; the pattern for the TIFFs inside it is params.glob. F59/CD45.1.zip is deflated in Images.zip, so it is fetched whole (2,848,429 bytes) and access is 'file'"
+  - "glob CD45.1/All_3D/*.tif, anchored at the folder: the inner zip holds three folders of 193 TIFFs each (CD45.1/All_3D, CD45.1/Mask_3D, CD45.1/Mask_2D_Maximum, each with one images_*.csv), which a bare *.tif would mix. Raw is All_3D, the 7x32x32 uint8 DAPI volumes with context (record technical.arrays[0])"
+  - "one array for the zip's 193 objects, not one per object: each object is 7x32x32, far smaller than a crop, so the snippet tiles them into a montage and keeps the files' z. Default columns (ceil(sqrt(193)) = 14) gives zyx (7, 448, 448): 14 rows of 14 tiles of 32x32, object k in member-name order at row k // 14, column k % 14. The names sort as strings (object_102_... first, object_98_... last). The last 3 tiles of row 13 (y 416-447, x 352-447) are fill, 0 on every plane: pixels no file holds. A crop shows up to 8x8 nuclei of one z plane side by side, cut wherever the box falls; neighbours in the montage are not neighbours in the tissue"
+  - "z is depth: plane z of the montage is page z of every object (7 planes, 1 um apart per the paper). y and x are pixels inside a tile and say nothing across tiles"
+  - "Mask_3D and Mask_2D_Maximum are not bound: the record lists them as raw, but they are the same nuclei as All_3D with everything outside the VTEA segmentation set to 0, and its maximum projection, so binding them would repeat each nucleus (measured on this zip: the same 193 file names in all three folders; Mask_3D is 0 on 92.6% of its voxels and equals All_3D on every other one; Mask_2D_Maximum equals the maximum of Mask_3D over z). The snippet reads them the same way (Mask_3D: zyx (7, 448, 448); Mask_2D_Maximum: one-page files, yx (448, 448)) if a later binding wants them"
+  - "no labels (from the draft): the class is the inner zip's name and there are no label image files; Mask_3D is masked intensity, 'not a label image'"
+  - "only the record's sample zip is bound, as the issue asks. The other 33 class zips (3.7-325 MB each, 3.26 GB together with this one) can be added as further raws, one per class zip with its own folder in glob, or as one raw per donor with urls '...Images.zip::F59/*.zip' and glob '*/All_3D/*.tif'; every bound zip is fetched whole at open"
+  - "voxel size: the snippet reports None; the TIFFs carry no calibration (no resolution tags, no spacing or unit in the ImageJ description). The record's 500 x 500 x 1000 nm is from the paper"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

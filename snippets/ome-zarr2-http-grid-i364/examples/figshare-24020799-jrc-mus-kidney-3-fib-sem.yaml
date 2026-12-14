@@ -1,0 +1,23 @@
+record: figshare-24020799-jrc-mus-kidney-3-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: ome-zarr2-http-grid-i364
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-kidney-3/jrc_mus-kidney-3.zarr/recon-1/em/fibsem-uint8/s2/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-kidney-3/jrc_mus-kidney-3.zarr/recon-1/labels/groundtruth/crop472/nuc/s0/.zarray"}
+labels:
+  - snippet: ome-zarr2-http-grid-i364
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-kidney-3/jrc_mus-kidney-3.zarr/recon-1/labels/groundtruth/crop472/nuc/s0/.zarray"]
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr2-http-grid-i364: both arrays are levels of OME-Zarr v2 images (NGFF 0.4 multiscales in the group .zattrs, axes z y x in nanometer, zstd chunks, '/' chunk keys) on S3 over https, and the label is an offset crop of the raw that only pairs with it through the scale and translation the two image groups state; ome-zarr2-http ignores translations (label zyx 300x200x200 against raw 5096x3774x4480) and zarr2-http wants .zattrs offset/resolution, which these arrays do not have"
+  - "urls are the record's technical.sample.urls plus the level and '/.zarray': the snippet takes a level array, and the .zarray is an object with validators where the directory url answers 404"
+  - "raw level s2, label level s0: the label's s0 has scale 32 nm, the EM's s0 8 nm, s1 16 nm and s2 32 nm, so EM s2 is the level on the label's grid (the record says the same); with another EM level the snippet raises, listing each image's levels and scales"
+  - "grid on the raw = the label it pairs with: the raw is presented on the label's voxel grid, i.e. as the 300x200x200 block of EM s2 that crop472 covers. EM s2 has translation [12, 12, 12] nm (the centre of the first 32 nm voxel over 8 nm voxels centred from 0), the label s0 [83212, 51884, 76812] nm, so the block starts at EM s2 index ((83212, 51884, 76812) - 12) / 32 = (2600, 1621, 2400), a whole number of voxels on each axis. Checked on the data: read at that index the EM shows nuclei whose envelopes the label's outlines follow in xy and zy sections, and the outlines are cut straight at the block's faces"
+  - "the raw takes the grid, not the label (the draft and the match report put the label on the whole EM s2 grid, which this snippet also does and smoke passes): crop472 is 12.0 M of the EM level's 86.2 G voxels (0.014%), and the label says nothing about the rest. The cellmap encoding (absent 0, unknown 255) holds inside the crop only; placed on the whole EM the label reads 0 everywhere else, where the EM is full of nuclei (the sections looked at show several unlabelled ones within 128 voxels of the block), so nearly every crop would pair nuclei with an empty label. Cut to the block, every voxel of the pair was annotated"
+  - "label read as stored: uint8 ids 0-8 (0 absent 8807533 voxels, as the array's cellmap complement_counts says; 8 nucleus ids; no 255/unknown voxel), fill_value 0"
+  - "voxel size 32 nm on z, y, x from the level's multiscales scale; the record's 8 nm is the EM's s0"
+  - "label_key manual_gt-nucleus-instance: annotations.source manual -> manual_gt; class nucleus (record classes, .zattrs cellmap class_name 'nuc'); encoding instance-ids (.zattrs annotation type instance_segmentation) -> instance"

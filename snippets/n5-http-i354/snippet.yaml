@@ -1,0 +1,10 @@
+name: n5-http-i354
+spec_version: 1
+summary: One N5 dataset (one scale level of a group) at a plain HTTP(S) URL (the dataset directory or its attributes.json), read block by block with block names derived from attributes.json, so no directory listing is needed (S3 over https); N5 block header, big-endian voxels, compression raw, gzip, bzip2, xz, zstd or blosc; a block answered 404 reads as 0; N5's x, y, z presented as zyx; voxel size from transform.scale or pixelResolution; optionally placed on another dataset's grid by transform.translate, to the nearest voxel.
+formats: [n5]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of another N5 dataset (directory or attributes.json), normally the raw this label pairs with. The array is then presented on that dataset's voxel grid: its shape is the grid dataset's, its voxel 0 sits at index round((translate - grid translate) / voxel size) taken from both datasets' transform (the same voxel size required; a shift of a fraction of a voxel, as between the levels of two pyramids, goes to the nearest voxel and is not resampled), and every voxel outside its own extent reads as 0. For a label that is an offset crop of its raw, or to have a same-shape label's voxel size and translate checked instead of assumed; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-13120265-jrc-cos7-11-organelles-fib-sem]
+supersedes: null

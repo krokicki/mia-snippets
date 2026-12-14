@@ -1,0 +1,14 @@
+name: png-zip-canvas-glob-i323
+spec_version: 1
+summary: PNG images (8- or 16-bit grey, or RGB read as c) of differing height and width chosen by glob from the members of a zip, one image per z plane on a canvas the binding gives - each image's pixels unchanged in the centre of its plane, 0 around them; an image larger than the canvas raises, and the error gives the heights and widths of the array's files (read from their PNG headers) and the smallest canvas that holds them. `larger_than` and `oversize` divide one glob's files by size into arrays with tight canvases; `count` pins the number of planes.
+formats: [png]
+containers: [zip, http]
+params:
+  glob: {type: str, required: true, doc: "fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`, `?` is one character, also one that is not ASCII), e.g. 'images/*/*.png'; every match is one z plane, sorted by name. Anchor it at the folder: a bare '*.png' also matches macOS sidecars such as '__MACOSX/images/._a.png', which are not PNGs and raise"}
+  canvas: {type: list, required: false, doc: "[height, width] of every plane. Needed: it is not marked required only so that a binding without it is answered by the snippet, whose error gives the number of files, the spread of their heights and widths and the smallest canvas that holds them all. An image sits unchanged in the centre of its plane, at row (height - h) // 2 and column (width - w) // 2, and the rest of the plane is 0. An image larger than the canvas raises with the same sizes (at open for the first file, or for every file with `larger_than` or `oversize`; else at read); nothing is cropped; reason required in binding"}
+  larger_than: {type: list, required: false, doc: "[height, width]: only the files that do NOT fit in it (taller than height or wider than width) are read, i.e. the files that an array with that canvas and `oversize: skip` leaves out. Open then reads the PNG header of every file the glob matches; reason required in binding"}
+  oversize: {type: str, required: false, doc: "'skip': files that do not fit the canvas are left out instead of raising, for an array that holds the smaller files of a set while another array (with `larger_than` this canvas) holds the rest. Open then reads the PNG header of every file the glob matches; pin the result with `count`; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of planes the array must have after `larger_than` and `oversize`. Open fails on another number and says the one it found, so the arrays that divide one glob can be added up to see that no file is left out; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [b2share-w7y96-6jd66-syke-ifcb-uto-2021]
+supersedes: null

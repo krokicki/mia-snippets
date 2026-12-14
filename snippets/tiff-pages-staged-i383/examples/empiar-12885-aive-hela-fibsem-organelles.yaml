@@ -1,0 +1,74 @@
+labels:
+- label_key: unknown-organelle-semantic
+  pairs_with: 0
+  params: {}
+  segmentation_type: semantic
+  snippet: tiff-pages-staged-i383
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12885/data/Set1_-_AIVE_SOURCE_DATA/Dataset1_overview%20-%20ORGANELLE%20CLASS%20LABELS.tif
+- label_key: unknown-organelle-semantic
+  pairs_with: 1
+  params: {}
+  segmentation_type: semantic
+  snippet: tiff-pages-staged-i383
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12885/data/Set2_-_AIVE_SOURCE_DATA/Dataset2_overview%20-%20ORGANELLE%20CLASS%20LABELS.tif
+- label_key: unknown-organelle-semantic
+  pairs_with: 2
+  params: {}
+  segmentation_type: semantic
+  snippet: tiff-pages-staged-i383
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12885/data/Set3_-_AIVE_SOURCE_DATA/Dataset3_overview%20-%20ORGANELLE%20CLASS%20LABELS.tif
+- label_key: unknown-mitochondria-semantic
+  pairs_with: 3
+  params: {}
+  segmentation_type: binary
+  snippet: tiff-zip-member-4
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12885/data/Set4_-_AIVE_SOURCE_DATA/Dataset4_MitoClasss.tif
+raw:
+- params: {}
+  snippet: tiff-zip-member-4
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12885/data/Set1_-_AIVE_SOURCE_DATA/Dataset1_overview.tif
+- params: {}
+  snippet: tiff-zip-member-4
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12885/data/Set2_-_AIVE_SOURCE_DATA/Dataset2_overview.tif
+- params: {}
+  snippet: tiff-zip-member-4
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12885/data/Set3_-_AIVE_SOURCE_DATA/Dataset3_overview.tif
+- params: {}
+  snippet: tiff-zip-member-4
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12885/data/Set4_-_AIVE_SOURCE_DATA/Dataset4_overview.tif
+reasons:
+- Raw and label files are the record's technical.arrays path_patterns under download_url;
+  the four Set folders were listed with harness list. Duplicate folders, CLAHE copies
+  and float membrane predictions are not arrays in the record and are left out.
+- 'tiff-zip-member-4 for the four raws and the Set4 label: each is one plain-URL ImageJ
+  TIFF stack, uncompressed (record: zyx, uint8), which it opens by range from the
+  first IFD; no params, the files'' own axes are used.'
+- 'tiff-pages-staged-i383 for the Set1-3 organelle labels: plain multi-page LZW TIFFs
+  written by MIB (724/858/618 pages, 35-49 MB), with no ImageJ header tifffile can
+  take the page count from, so a range reader walks every IFD, one request for nearly
+  every 1 MiB of the file, and ended in ProxyError 502 / RemoteProtocolError on ftp.ebi.ac.uk
+  four times out of four. This snippet stages each file whole with io.fetch and reads
+  the local copy. No params: every page is a z plane, zyx uint8 as stored.'
+- 'z of the Set1-3 labels is their page count (Set1: 724, the raw''s), not the slices=725
+  that the ImageJ string inside their description states.'
+- 'Labels pair by set: DatasetN_overview.tif with ''DatasetN_overview - ORGANELLE
+  CLASS LABELS.tif'' (record alignment_notes: same grid, shapes match), Dataset4_overview.tif
+  with Dataset4_MitoClasss.tif.'
+- 'label_key provenance unknown: annotations.source is ''mixed''.'
+- 'Set1-3 labels: record encoding semantic-ids (values 0-10) -> segmentation_type
+  semantic, kind semantic; class ''organelle'' from the file name ''ORGANELLE CLASS
+  LABELS'' and the record''s ''organelle class labels'' (one multi-class map of organelles;
+  per-id names are not stated by the record, classes null).'
+- 'Set4 label: record encoding binary, classes [255: mitochondria] -> segmentation_type
+  binary, key unknown-mitochondria-semantic.'
+record: empiar-12885-aive-hela-fibsem-organelles
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: f6fcd08a3becb83348c1ed7362f5c53017ba5c7a

@@ -1,0 +1,41 @@
+record: bossdb-kharris15-rat-ca1-neuropil-3dem-ground-truth
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: 6bfe3e6d3aee8cb32e020bcc05ecec34e3d0a845
+raw:
+  - snippet: precomputed-http-i331
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/neurodata/kharris15/spine/em/info"]
+    params: {}
+  - snippet: precomputed-http-i331
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/neurodata/kharris15/apical/em/info"]
+    params: {}
+  - snippet: precomputed-http-i331
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/neurodata/kharris15/oblique/em/info"]
+    params: {}
+labels:
+  - snippet: precomputed-http-i331
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/neurodata/kharris15/spine/anno/info"]
+    params: {grid: "https://bossdb-open-data.s3.amazonaws.com/neurodata/kharris15/spine/em/info"}
+    pairs_with: 0
+    label_key: unknown-neuropil_process-instance
+    segmentation_type: instance
+  - snippet: precomputed-http-i331
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/neurodata/kharris15/apical/anno/info"]
+    params: {grid: "https://bossdb-open-data.s3.amazonaws.com/neurodata/kharris15/apical/em/info"}
+    pairs_with: 1
+    label_key: unknown-neuropil_process-instance
+    segmentation_type: instance
+  - snippet: precomputed-http-i331
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/neurodata/kharris15/oblique/anno/info"]
+    params: {grid: "https://bossdb-open-data.s3.amazonaws.com/neurodata/kharris15/oblique/em/info"}
+    pairs_with: 2
+    label_key: unknown-neuropil_process-instance
+    segmentation_type: instance
+reasons:
+  - "precomputed-http-i331: the record's arrays are Neuroglancer precomputed layers (format precomputed) in an S3 bucket read over https, which has no directory index (the prefix answers 404 to `harness list`), so the scale's key, size, voxel_offset, chunk size and encoding come from each layer's info and the chunk object names are derived from them; the draft's zarr2-http was bound only to show the failure"
+  - "urls are the record's layer roots (technical.sample.urls for spine, path_pattern kharris15/*/em and */anno for apical and oblique) with '/info' appended: the snippet takes the layer directory or its info, and the info is an object that exists, so `harness fetch` and the prefetch of `harness stage`, which fetch every binding url whole, get a file with validators instead of the directory's 404"
+  - "scale not set on any array: the default is the first scale of info, full resolution (2 x 2 x 50 nm, the record's voxel_size_nm), which is the only scale the anno layers have; its key is read from info ('2_2_50' in spine and apical, '2.0_2.0_50.0' in oblique/em)"
+  - "all three volumes are bound as raw (spine 81 x 9000 x 9000, apical 194 x 8192 x 8192, oblique 91 x 8192 x 8192 as z, y, x, uint8): the record gives n_items 3 and shape_varies true, and crops are drawn across them"
+  - "grid on each label = the em layer it pairs with: the label is presented on its raw's voxel grid by the two voxel_offsets. spine/anno is 65 sections at voxel_offset z 16 and spine/em is 81 sections at the same offset (record: alignment cropped), so the label fills the raw's first 65 sections and reads 0 in the other 16; apical and oblique labels have their em's size and offset (record: same-grid), and grid is set there too so that the offsets are checked rather than assumed"
+  - "spine/em holds less than its info says: info gives size z 81 at voxel_offset z 16 (z 16 to 96), but the bucket's chunk objects stop at z 81 (the last are named ..._80-81, where the format names ..._80-96) and the layer's provenance gives z_stop 81, so the raw's sections 65 to 80 (z 81 to 96) were never written and read as 0, and section 64 (z 80) is read from the ..._80-81 objects, which the snippet asks for when the format's name is 404. Nothing is annotated there either. Such crops are empty and the harness's content filter rejects them; the snippet keeps the shape info states"
+  - "axes zyx (num_channels 1) and voxel size z 50, y 2, x 2 nm from each scale's resolution, matching the record"
+  - "label_key unknown-neuropil_process-instance, segmentation_type instance: the record gives encoding unknown and classes null, so the ids were measured with `harness describe --binding` once the labels could be read. apical/anno has 20 to 30 distinct ids in the central 1024 x 1024 window of an annotated plane, with a median of 1 connected component per id (16 of 20, 19 of 25 and 20 of 30 ids are one component), oblique/anno 4 to 11 ids with a median of 1, and the three volumes use 127, 226 and 168 ids up to 255 on the planes looked at: one id per traced object, not one per class, hence instance. The class is what the record's notes take from the paper (axons, dendrites, glia and synapses in one anno channel); the ids do not say which object is which, so the class names the objects together as the processes of the neuropil. Source unknown: the record has no annotations.source"

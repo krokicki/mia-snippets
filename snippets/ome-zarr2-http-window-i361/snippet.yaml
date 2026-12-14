@@ -1,0 +1,10 @@
+name: ome-zarr2-http-window-i361
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image (NGFF 0.4 multiscales, axes from c z y x) at a plain HTTP(S) URL, optionally cut to the box it shares with a level array of another image (window), placed by both groups' coordinateTransformations scale and translation, so a volume pairs with a small annotated crop that sits inside it (CellMap / COSEM groundtruth crops); the CellMap 'unknown' value (255) reads as 0; chunk keys derived from .zarray, so no directory listing is needed (S3 over https).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  window: {type: str, required: false, doc: "url of a level array (directory or .zarray) of another OME-Zarr v2 image. The array is then presented as the part of it that lies inside that array: its shape is the overlap of the two, placed at (window translation - own translation) / scale from both groups' multiscales (same scale and a whole-voxel shift required; the error lists both groups' levels and the pairs that fit). Set it on a raw volume with the label crop's level as window, and on the label with the raw level as window, so that both present the same box; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-20134103-jrc-sum159-4-fib-sem]
+supersedes: null

@@ -1,0 +1,11 @@
+name: imagej-points-csv-tiff-stack-i322
+spec_version: 1
+summary: "A TIFF stack (one url; a page per z plane, zyx, or one page, yx; a zip member or a plain URL), or an ImageJ multi-point results table counted on it (two urls, the CSV and the stack; columns X, Y in pixels and Slice counted from 1, other columns such as the row number, Counter and Count not needed) as a label on the stack's grid: 0 where there is no point and the row's 1-based number in the voxel that holds it (plane Slice - 1, row floor(Y), column floor(X)), or in a disc of `radius` pixels around it on that plane. A points table, not masks. One table is one annotator's points; two annotators of one stack are two arrays."
+formats: [tiff, csv]
+containers: [zip, http]
+params:
+  radius: {type: int, required: false, doc: "points table only. Pixels, 0..1024; default 0: each row marks exactly the voxel that holds its point. With radius r every pixel of the point's plane within r pixels of the point's pixel is marked too (a disc 2r + 1 pixels across, on that one plane; no other plane is touched), a pixel in reach of several points taking the nearest (the lowest row number on a tie). The table states positions and no sizes, so a disc is a drawing aid, not the object's extent. Reason required in binding"}
+  counter: {type: int, required: false, doc: "points table only: a value of the table's Counter column (the category of ImageJ's multi-point tool, 0 for the first); only the rows with that value are marked, each still with its row number in the whole table. Without it every row is marked, whatever its Counter, and the table needs no Counter column. A value no row has raises with the values the column holds and their row counts. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [bbbc044-hippocampal-presynaptic-puncta]
+supersedes: null

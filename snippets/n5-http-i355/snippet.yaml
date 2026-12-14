@@ -1,0 +1,10 @@
+name: n5-http-i355
+spec_version: 1
+summary: One dataset of an N5 container (one array, e.g. one level of a multiscale group) at a plain HTTP(S) URL (the dataset directory or its attributes.json), read block by block with block names derived from attributes.json, so no directory listing is needed (S3 over https); presented with N5's x y z dimensions reversed to zyx, so it pairs with a Zarr or TIFF array of the same volume; big-endian blocks, compression raw, gzip (zlib too), bzip2, xz, zstd or blosc; a missing block reads as 0; axes and voxel size from the dataset's transform or pixelResolution; a stored translate is not applied.
+formats: [n5]
+containers: [http, s3]
+params:
+  axes: {type: str, required: false, doc: "axis letters of the presented array, one of c z y x per dimension in reversed N5 order (the last N5 dimension first), e.g. 'czyx' for dimensions [x, y, z, c]. Only for a dataset that names no axes and has 4 dimensions (the error at open says so and gives its dimensions), or whose stated names are wrong. Without it the axes are the dataset's transform.axes or axes, else zyx (yx for 2 dimensions) by N5's x y z convention; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-13120280-jrc-hela-1-organelles-fib-sem]
+supersedes: null

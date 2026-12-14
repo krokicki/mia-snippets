@@ -1,0 +1,11 @@
+name: tiff-zip-glob-montage-i339
+spec_version: 1
+summary: Small grey TIFF stacks (one object per file, e.g. 7 pages of 32x32) chosen by glob from the members of a zip that is a plain URL or itself a member of another zip (a nested zip), tiled side by side into one montage volume. zyx (pages, rows * h, columns * w), yx for one-page files; z is the files' own z, object k in sorted name order is tile k, row by row; tiles after the last object are 0. A deflated inner zip is fetched whole.
+formats: [tiff]
+containers: [zip, http]
+params:
+  glob: {type: str, required: false, doc: "needed, though the loader does not require it: fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'CD45.1/All_3D/*.tif'; every match is one object, sorted by name, and all must be grey stacks of one shape and dtype. Anchor it at the folder that holds one kind of file. Left out, or matching nothing, the error lists each folder of the zip with its file counts by suffix, to choose from. Members under __MACOSX/ are never matched"}
+  columns: {type: int, required: false, doc: "tiles per montage row, 1 or more; object k sits at row k // columns, column k % columns. Default: the smallest square that holds all objects, ceil(sqrt(N)) (14 for 193 objects). A value of N or more gives one row of N tiles; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [bbbc051-human-kidney-cortex-nuclei-3d]
+supersedes: null

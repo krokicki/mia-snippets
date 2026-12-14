@@ -128,6 +128,8 @@ class Array(Protocol):                     # defined in harness/src/mia_harness/
     by name; `io.expand` resolves it, and a snippet that takes globs says so in its README.
   - `params: dict`: snippet-specific parameters declared in `snippet.yaml`, e.g. an HDF5 key or an axis
     override.
+- **A label array is of an integer or boolean type.** A stage writes label ids, so `smoke`, `crop` and `describe`
+  refuse a label of any other type; a snippet that reads a mask stored as floats presents it as integers.
 - **`access` is reported at runtime** by the opened `Array`, because the same snippet can meet a stored zip
   member in one dataset and a deflated one in the next. `snippet.yaml` doesn't declare it.
 - **All I/O goes through `io`**, which counts network bytes and enforces the job's byte cap:

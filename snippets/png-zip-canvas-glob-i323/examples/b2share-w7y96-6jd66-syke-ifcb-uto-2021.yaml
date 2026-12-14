@@ -1,0 +1,46 @@
+record: b2share-w7y96-6jd66-syke-ifcb-uto-2021
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: 6bfe3e6d3aee8cb32e020bcc05ecec34e3d0a845
+raw:
+  # raw 0: the images that fit 48x96
+  - snippet: png-zip-canvas-glob-i323
+    urls: ["https://b2share.eudat.eu/api/records/w7y96-6jd66/files/phytoplankton_Ut%C3%B6_2021_labeled.zip/content"]
+    params: {glob: "phytoplankton_Ut?_2021_labeled/*/*.png", canvas: [48, 96], oversize: skip, count: 72435}
+  # raw 1: the images that fit 64x128 and not 48x96
+  - snippet: png-zip-canvas-glob-i323
+    urls: ["https://b2share.eudat.eu/api/records/w7y96-6jd66/files/phytoplankton_Ut%C3%B6_2021_labeled.zip/content"]
+    params: {glob: "phytoplankton_Ut?_2021_labeled/*/*.png", canvas: [64, 128], larger_than: [48, 96], oversize: skip, count: 53396}
+  # raw 2: fit 96x192 and not 64x128
+  - snippet: png-zip-canvas-glob-i323
+    urls: ["https://b2share.eudat.eu/api/records/w7y96-6jd66/files/phytoplankton_Ut%C3%B6_2021_labeled.zip/content"]
+    params: {glob: "phytoplankton_Ut?_2021_labeled/*/*.png", canvas: [96, 192], larger_than: [64, 128], oversize: skip, count: 14414}
+  # raw 3: fit 128x256 and not 96x192
+  - snippet: png-zip-canvas-glob-i323
+    urls: ["https://b2share.eudat.eu/api/records/w7y96-6jd66/files/phytoplankton_Ut%C3%B6_2021_labeled.zip/content"]
+    params: {glob: "phytoplankton_Ut?_2021_labeled/*/*.png", canvas: [128, 256], larger_than: [96, 192], oversize: skip, count: 5081}
+  # raw 4: fit 256x512 and not 128x256; its first two planes are Amylax_triacantha D20210601T120001_IFCB114_01623
+  # (170x184) and D20210608T115904_IFCB114_00302 (130x216), the file image-tiles-glob failed on
+  - snippet: png-zip-canvas-glob-i323
+    urls: ["https://b2share.eudat.eu/api/records/w7y96-6jd66/files/phytoplankton_Ut%C3%B6_2021_labeled.zip/content"]
+    params: {glob: "phytoplankton_Ut?_2021_labeled/*/*.png", canvas: [256, 512], larger_than: [128, 256], oversize: skip, count: 4804}
+  # raw 5: chains and filaments wider than 512 and up to 250 high (fit 256x1359 and not 256x512)
+  - snippet: png-zip-canvas-glob-i323
+    urls: ["https://b2share.eudat.eu/api/records/w7y96-6jd66/files/phytoplankton_Ut%C3%B6_2021_labeled.zip/content"]
+    params: {glob: "phytoplankton_Ut?_2021_labeled/*/*.png", canvas: [256, 1359], larger_than: [256, 512], oversize: skip, count: 1038}
+  # raw 6: the 67 images higher than 256 (258 to 698 high, up to 1136 wide)
+  - snippet: png-zip-canvas-glob-i323
+    urls: ["https://b2share.eudat.eu/api/records/w7y96-6jd66/files/phytoplankton_Ut%C3%B6_2021_labeled.zip/content"]
+    params: {glob: "phytoplankton_Ut?_2021_labeled/*/*.png", canvas: [698, 1136], larger_than: [256, 1359], count: 67}
+labels: []
+reasons:
+  - "png-zip-canvas-glob-i323 instead of the draft's image-tiles-glob: the record's download_url is one zip of 151,235 grey uint8 PNGs, each cut to its particle, so nearly every file has its own height and width (record shape_varies; 18x35 to 698x1359, read from the PNG headers), and image-tiles-glob and png-yolo-zip-glob require every file of an array to have the first file's shape (ValueError at Amylax_triacantha/D20210608T115904_IFCB114_00302.png, 130x216 after a 170x184 first file, as the match agent reports). This snippet puts each file on a z plane of one canvas"
+  - "the planes are padded: each file's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is 0. The fill is not data. IFCB images have a bright background (median about 170 to 180), so the fill is a black frame the images do not have, and a crop's intensity stretch includes it. A human should decide whether crops of this kind are wanted; nothing is cropped or resampled, and one array per file (151,235 binding entries) is the only reading without fill"
+  - "seven raws that divide the one glob by image size with larger_than and oversize: skip, instead of one array: the smallest canvas that holds every file is 698x1359 (the snippet's error for a binding without canvas says so, with the spread: half of the heights up to 42 and of the widths up to 80, 99% up to 114 and 440), and on it 99.4% of the array would be fill and a typical 42x80 image would cover 5% of a 256x256 crop at best, where the harness's content filter (one value in over 95% of a crop) drops it: about 7% of the boxes drawn at random would pass, simulated from the sizes. Divided, the fill is 38% (raw 0), 45%, 57%, 62%, 83%, 84% and 73% (raw 6) of an array. Boxes 48x96, 64x128, 96x192, 128x256, 256x512 follow the images' roughly 1:2 shape; 256x1359 takes the long chains and filaments (up to 250 high); the last raw has no oversize and takes the rest, the 67 images higher than 256, on 698x1136, the smallest canvas that holds them (the snippet's error for that array without canvas). Each canvas contains the one before, so every file is in exactly one array"
+  - "count on every raw: 72435 + 53396 + 14414 + 5081 + 4804 + 1038 + 67 = 151235, the record's n_items and every .png member of the zip. All 151,235 planes were read through the snippet from b2share.eudat.eu and compared with a separate decoding (pypng) of the downloaded zip: each holds its file at rows (H - h) // 2, columns (W - w) // 2 and 0 elsewhere, and each member is in exactly one array"
+  - "urls: the zip itself, with the pattern in params.glob, not the draft's `<zip>::<glob>` url: harness fetch fetches every binding url, and the zip is one 536.9 MB download in pieces where a member glob would be 151,235 requests. With larger_than or oversize the snippet reads every PNG header at open, which for stored members costs the zip once per job (536,940,086 bytes, about 20 s from this host; nothing when the zip is in the dataset cache)"
+  - "glob phytoplankton_Ut?_2021_labeled/*/*.png: anchored at the top folder, with ? for its o-umlaut, which the zip stores as the single cp437 byte 0x94 without the UTF-8 flag (zipfile decodes it to one character); */*.png takes the 48 taxon folders and Unclassifiable and leaves out the info PDF"
+  - "one glob over all 49 folders, not one array per folder: the class (folder name) is an image-level annotation that a binding cannot express, and 49 folders times the size boxes would be over a hundred arrays, each reading the zip's 38 MB directory at open. Planes are sorted by member name, so within an array the folders follow each other in name order. Unclassifiable (94,028 images) is included: they are IFCB images like the others"
+  - "each raw is a z stack of independent images in member-name order, not a 3D volume (record dimensionality 2D)"
+  - "No labels: the record's annotation is an image-level class (the folder name), not a pixel array, so there is no label array to bind"
+  - "voxel size: the snippet reports None (the PNGs carry no calibration); the record's 286 nm is from the paper (about 3.5 px per um), not from the files"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

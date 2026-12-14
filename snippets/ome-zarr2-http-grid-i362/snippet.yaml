@@ -1,0 +1,10 @@
+name: ome-zarr2-http-grid-i362
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image (NGFF 0.4 multiscales, axes from c z y x) at a plain HTTP(S) URL, optionally placed on the voxel grid of another level (grid) by the scale and translation of both multiscales, so a label that is a small crop of its raw has the raw's shape and reads fill_value outside its extent; same voxel size and a whole-voxel shift required, nothing resampled; axes and voxel size from the group's multiscales; chunk keys derived from .zarray, so no directory listing is needed (S3 over https).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of another level array of an OME-Zarr v2 image (directory or .zarray), normally the raw this label pairs with. The array is then presented on that level's voxel grid: its spatial shape is the grid level's, its voxel 0 sits at index (translation - grid translation) / scale from both groups' multiscales coordinateTransformations, and every voxel outside its own extent reads as fill_value. Both levels must have the same voxel size and lie a whole number of voxels apart; otherwise the error lists every level of both images with its voxel size and position, to choose the level from. For a label that is a crop of its raw, or to have a same-shape label's translation checked; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-24944649-jrc-fly-vnc-1-fib-sem]
+supersedes: null

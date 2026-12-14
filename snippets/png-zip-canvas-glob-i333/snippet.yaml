@@ -1,0 +1,11 @@
+name: png-zip-canvas-glob-i333
+spec_version: 1
+summary: Grey 8- or 16-bit PNG images of differing height and width chosen by glob from the members of a zip (a plain URL, or a zip nested in another zip), one image per z plane on a canvas - each image's pixels unchanged in the centre of its plane, 0 around them. The canvas is the largest height and the largest width among the images, read from every PNG header at open, or the one the binding gives (then only the first header is read, and an image larger than the canvas raises).
+formats: [png]
+containers: [zip, http]
+params:
+  glob: {type: str, required: true, doc: "fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'images/Diatoms/*.png'; every match is one z plane, sorted by name. Anchor it at the folder: a bare '*.png' also matches macOS sidecars such as '__MACOSX/images/._a.png', which are not PNGs and raise. A pattern that matches nothing raises with the zip's folders"}
+  canvas: {type: list, required: false, doc: "[height, width] of every plane. Default: the largest height and the largest width among the matched images, which the snippet reads from each image's PNG header at open (this costs about the bytes of the zip that the matched images span, once per job; nothing when the zip is in the raw cache). Give it only to spare that read, and only as the snippet measured it: open the array without `canvas` and take y and x of the shape `harness smoke` reports. An image sits unchanged in the centre of its plane, at row (height - h) // 2 and column (width - w) // 2, and the rest of the plane is 0. An image larger than a given canvas raises at read, naming the file; nothing is cropped; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [b2share-xvnrp-7ga56-syke-ifcb-2022]
+supersedes: null

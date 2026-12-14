@@ -64,6 +64,19 @@ def test_mismatched_label_shape_is_an_error(tmp_path, io):
     assert not out["ok"] and "label 0" in out["errors"][0]
 
 
+def test_a_label_of_a_float_type_is_an_error(tmp_path, io):
+    """Two records failed to stage on 2026-12-14 with `label dtype float32 is not an integer type`, long after
+    their crops were made and approved: a mask stored as 0.0 and 1.0 passed every check before the stage."""
+    b, r = write(tmp_path, (4, 300, 300), (4, 300, 300))
+    np.save(tmp_path / "label.npy", np.ones((4, 300, 300), np.float32))
+    out = smoke(b, SNAP, r, io)
+    assert not out["ok"] and out["errors"] == ["label 0: dtype float32 is not an integer type"]
+    np.save(tmp_path / "label.npy", np.ones((4, 300, 300), np.bool_))   # a stage writes a mask of booleans as uint8
+    assert smoke(b, SNAP, r, io)["errors"] == []
+    np.save(tmp_path / "raw.npy", np.ones((4, 300, 300), np.float32))   # a raw may be of any type
+    assert smoke(b, SNAP, r, io)["errors"] == []
+
+
 def test_record_dtype_mismatch_is_only_a_warning(tmp_path, io):
     out = run(tmp_path, io, (300, 300), dtype="float32")
     assert out["ok"] and "float32" in out["warnings"][0]

@@ -1,0 +1,12 @@
+name: tiff-stack-csv-image-points-i317
+spec_version: 1
+summary: "One multi-page grey TIFF z-stack over HTTP (one page per z plane; tifffile axes QYX, ZYX, IYX or a single YX page), as zyx with the file's values, uncompressed pages read by range, only the rows asked for. Or, as its label form, the points that one CSV manifest shared by many stacks holds for that stack (columns Xcoord, Ycoord, Label, Zcoord, ImageName; the Allen cardio-classifier-brightfield manifest.csv), marked on the stack's grid as class ids (a points table, not masks): urls are the manifest and the stack's TIFF, the rows kept are those whose ImageName the TIFF's file name starts with, and Zcoord numbers the images, not the pages, so a point has no depth and is marked at its (row Ycoord, column Xcoord) on every page or on the pages named."
+formats: [tiff, csv]
+containers: [http, s3, zip]
+params:
+  classes: {type: list, required: false, doc: "label form only, and required for it: the Label values of the manifest in id order, e.g. [C0_diffuse_other, C1_fibers]; a point's pixel holds the 1-based position of its Label in this list (uint8, uint16 from 256 classes), every other pixel 0. A Label of the manifest (of any image) that is not listed raises, naming the manifest's Label values with their row counts, as does a missing list; a listed value the stack's rows do not have marks nothing. Reason required in binding"}
+  pages: {type: list, required: false, doc: "label form only. [first, last], counted from 0: the pages of the stack that carry the points; every other page is all 0. Default: every page. The manifest gives a point no depth (its Zcoord is the number of the image, the same for all rows of one ImageName), so which pages show what a point annotates is read off the stack itself, e.g. the pages on which the annotated structures are in focus. Reason required in binding"}
+  radius: {type: int, required: false, doc: "label form only. Pixels, >= 0; default 0: each point marks exactly the pixel that holds it. With radius r every pixel of the same page whose centre is within r pixels of a point's pixel is marked too (a disc 2r + 1 pixels across), a pixel in reach of several points taking the nearest. The manifest states no size, so a disc is a drawing aid, not the object's extent. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [allen-cardio-classifier-actn2-hipsc-cm-3d-points]
+supersedes: null

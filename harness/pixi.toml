@@ -23,8 +23,20 @@ mia-harness = { path = ".", editable = true }
 [feature.test.dependencies]
 pytest = "*"
 
+[feature.release.dependencies]
+python = "3.12.*"
+python-build = "*"
+twine = "*"
+
+[feature.release.tasks]
+# mia-harness on PyPI. The package is built from a copy under build/, so that the tensorizers never lie in the
+# package of a checkout, where an editable install would read them in place of the repository's.
+pypi-build = "rm -rf build/pypi dist && mkdir -p build/pypi && cp -r pyproject.toml README.md src ../LICENSE build/pypi/ && cp -r ../tensorizers ../WITHDRAWN.yaml build/pypi/src/mia_harness/ && python -m build build/pypi --outdir dist"
+pypi-upload = "twine upload dist/*"
+
 [environments]
 default = ["test"]
+release = { features = ["release"], no-default-feature = true }  # `pixi run pypi-build`, `pixi run pypi-upload`
 
 [tasks]
 test = "python -m pytest tests/"

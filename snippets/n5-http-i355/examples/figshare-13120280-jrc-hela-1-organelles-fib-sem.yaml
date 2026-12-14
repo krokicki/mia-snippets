@@ -1,0 +1,53 @@
+record: figshare-13120280-jrc-hela-1-organelles-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: ome-zarr2-http
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-1/jrc_hela-1.zarr/recon-1/em/fibsem-uint8/s0/.zarray"]
+    params: {}
+labels:
+  - snippet: n5-http-i355
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-1/jrc_hela-1.n5/labels/mito_seg/s1/attributes.json"]
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-mitochondria-instance
+    segmentation_type: instance
+  - snippet: n5-http-i355
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-1/jrc_hela-1.n5/labels/nucleus_seg/s1/attributes.json"]
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-nucleus-instance
+    segmentation_type: instance
+  - snippet: n5-http-i355
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-1/jrc_hela-1.n5/labels/er_seg/s1/attributes.json"]
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-endoplasmic_reticulum-instance
+    segmentation_type: instance
+  - snippet: n5-http-i355
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-1/jrc_hela-1.n5/labels/endo_seg/s1/attributes.json"]
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-endosome-instance
+    segmentation_type: instance
+  - snippet: n5-http-i355
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-1/jrc_hela-1.n5/labels/pm_seg/s1/attributes.json"]
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-plasma_membrane-instance
+    segmentation_type: instance
+  - snippet: n5-http-i355
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-1/jrc_hela-1.n5/labels/vesicle_seg/s1/attributes.json"]
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-vesicle-instance
+    segmentation_type: instance
+reasons:
+  - "raw: ome-zarr2-http on level s0 of the record's EM OME-Zarr (NGFF 0.4 multiscales, axes z y x in nanometer, s0 7584 x 1000 x 9375 uint8, zstd, '/' keys, scale 8 nm, translation 0), as in the issue's draft; the url is the record's technical.sample url with /s0/.zarray appended, the form that snippet's README prefers"
+  - "labels: n5-http-i355, because every label array is an N5 dataset (attributes.json and gzip blocks under jrc_hela-1.n5/labels/<class>_seg/s<level>/<x>/<y>/<z>) in an S3 bucket read over https, and no other catalog snippet reads N5; the draft's zarr2-http was bound only to show its error (404 on s1/.zarray). The urls are the record's path_pattern for each array with /s1/attributes.json appended: the snippet takes one dataset (one level), not the multiscale group, and its attributes.json is an object with validators where the directory url is not"
+  - "level s1 of every label, not s0: s1 is the level on the raw's grid (dimensions [9375, 1000, 7584] in N5 x y z order, which the snippet presents reversed as zyx 7584 x 1000 x 9375, the raw's shape; transform.scale and pixelResolution 8 nm, the raw's voxel size). s0 is 4 nm and twice the raw's shape on every axis, so it pairs with nothing the dataset has"
+  - "the 2 nm translate of s1 is not applied: attributes.json gives s1 transform.translate [2, 2, 2] nm against the EM's translation 0. It is a quarter of the 8 nm voxel, the shift of the centre of 2 x 2 x 2 s0 voxels (4 nm, translate 0) that downsampling makes; removing it would take resampling, which no reader does, and the nearest raw voxel of label voxel i is raw voxel i. Checked on the data: over four 112^3 boxes rich in mitochondria the correlation of the EM with the mito_seg mask is strongest with the EM shifted by 0 voxels along z, y and x (mean -0.083 at 0 against -0.081 to -0.071 at +-1 and -0.071 to -0.050 at +-2), and the label outlines of the test crops lie on the organelles"
+  - "all six <class>_seg arrays are bound, endo_seg, pm_seg and vesicle_seg included: the draft left those three out because the record gives their encoding as unknown and it could not be measured until a snippet opened them. The <class>_pred arrays stay out, as in the record: they are prediction maps, not labels"
+  - "segmentation_type instance for all six, which changes the draft's semantic for nucleus_seg and er_seg (record: semantic-ids, from one sampled block with one id each: {0, 4} and {0, 2}). Read whole at level s4 (948 x 125 x 1171, 64 nm) each array holds many ids, one per connected object: mito_seg 799, nucleus_seg 9 (three large ones, ids 9, 4 and 5, of 2.8, 2.1 and 2.0 million voxels), er_seg 157 (largest 17, 7, 2, 86), endo_seg 15522, pm_seg 158 (largest 77, then 41, 34), vesicle_seg 560 at s4 and ids up to 100307 at s1. `harness describe --binding` on 9 planes of s1 agrees: endo_seg 2 to 30 ids per 1024 x 1024 window and vesicle_seg 9 to 91, nearly all of one connected component (median 1); er_seg ids 2, 86, 145 and pm_seg ids 77, 127 on the planes looked at, each id in many components per plane because one 3D-connected sheet or network crosses a plane many times. An id is therefore an object number, not a class: read as semantic, er_seg would have 157 classes"
+  - "label_key: annotations.source automatic (the record: labels are COSEM network output) -> auto_pred; classes from the record's arrays: mitochondria, nucleus, endoplasmic reticulum, endosomes -> endosome, plasma membrane, vesicles -> vesicle; instance as above"
+  - "no params: axes zyx come from each level's transform.axes [z, y, x] and the voxel size (z 8, y 8, x 8 nm) from its transform.scale and units, matching the record's 8 nm; dtype from dataType (uint16 mito_seg and endo_seg, uint8 nucleus_seg, er_seg and pm_seg, uint32 vesicle_seg, as the record lists)"

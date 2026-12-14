@@ -1,0 +1,35 @@
+record: aws-sea-ad-quantitative-neuropathology
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: 6bfe3e6d3aee8cb32e020bcc05ecec34e3d0a845
+raw:
+  - snippet: wsi-czi-svs-rgb
+    urls: ["https://sea-ad-quantitative-neuropathology.s3.amazonaws.com/middle-temporal-gyrus/H20.33.001/H20.33.001-A7-AT/H20.33.001-A7-AT.svs"]
+    params: {}
+  - snippet: wsi-czi-svs-rgb
+    urls: ["https://sea-ad-quantitative-neuropathology.s3.amazonaws.com/dorsolateral-prefrontal-cortex/H20.33.008/H20.33.008-A02-NEUN/H20.33.008-A02-NEUN.svs"]
+    params: {}
+  - snippet: wsi-czi-svs-rgb
+    urls: ["https://sea-ad-quantitative-neuropathology.s3.amazonaws.com/primary-visual-cortex-extrastriate-occipital-cortex/H20.33.008/H20.33.008-A9-ASYN/H20.33.008-A9-ASYN.svs"]
+    params: {}
+  - snippet: wsi-czi-svs-rgb
+    urls: ["https://sea-ad-quantitative-neuropathology.s3.amazonaws.com/hippocampus-medial-entorhinal-cortex/H20.33.008/H20.33.008-A12-ASYN/H20.33.008-A12-ASYN.svs"]
+    params: {}
+labels:
+  - snippet: svs-halo-annotations-i334
+    urls:
+      - "https://sea-ad-quantitative-neuropathology.s3.amazonaws.com/middle-temporal-gyrus/H20.33.001/H20.33.001-A7-AT/H20.33.001-A7-AT.svs"
+      - "https://sea-ad-quantitative-neuropathology.s3.amazonaws.com/middle-temporal-gyrus/H20.33.001/H20.33.001-A7-AT/H20.33.001-A7-AT.annotations"
+    params: {layers: [Layer1, Layer2, Layer3, Layer4, Layer5-6]}
+    pairs_with: 0
+    label_key: auto_pred-cortical_layer-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw, unchanged from the draft: wsi-czi-svs-rgb reads the full-resolution page of an Aperio SVS as cyx uint8 RGB with the voxel size from the Aperio MPP; the record gives svs, yxs uint8, MPP 0.5016. The four urls are the SVS files the record names; the bucket prefix does not list over https, so no glob is possible. Smoke opens them as 3x47351x51792, 3x44835x59760, 3x45321x57768 and 3x43549x59760"
+  - "label with svs-halo-annotations-i334 instead of the draft's czi-jxr-mosaic-halo-xml, which takes its grid from a CZI and refuses the SVS. urls are the slide and its .annotations file, the draft's two: the HALO XML holds coordinates only, so the snippet reads the tags of the SVS's first page for the grid (yx 47351 x 51792, 501.6 nm from MPP = 0.5016, the raw's) and never a pixel of it. Opening costs 2.9 MB"
+  - "layers [Layer1, Layer2, Layer3, Layer4, Layer5-6], the draft's: ids 1 to 5 in anatomical order from the pial surface inwards (5 = layers 5 and 6 together), 0 = everything outside the five layers, the rest of the section and the glass alike. The file's own order is Layer1, Layer2, Layer3, Layer5-6, Layer4, with 2, 3, 2, 1 and 9 Polygon regions (17, all NegativeROA=0, 22,779 integer vertices); all five are classes and none is a region of interest, so none is left out. The label holds 44.2, 55.7, 140.6, 40.1 and 158.9 million pixels of ids 1 to 5, 17.9% of the slide"
+  - "overlap: neighbouring layers meet along hand-drawn lines and overlap on 1,267,281 pixels (0.29% of the labelled ones; no pixel is in three layers). The snippet keeps the layer later in `layers`, so with this order such a pixel goes to the deeper layer. A region holds every pixel its outline winds around; the outlines cross themselves in a few places, where the choice of fill rule moves at most 5,474 pixels"
+  - "coordinate frame, which the record leaves unverified: vertex X, Y are taken as pixels of the SVS's stored level-0 image, x right and y down from its corner. Checked against the slide's own 1/16 level with the label read at stride 16: glass (all samples >= 235) makes up 17.6% of a 32 px rim just outside the label and 6.8% of the rim just inside, a difference of 10.8 points; it is 9.6 to 11.1 with the label moved 16 px, 6.9 to 11.3 at 64 px, 3.7 to 11.2 at 128 px, 2.0 to 10.6 at 256 px, and 1.5, 5.3 and 2.7 with x, y or both mirrored. So no mirror or transpose and no offset of some hundred pixels; an offset of tens of pixels is not resolved by this slide"
+  - "NEEDS A HUMAN DECISION, how exact the label is: the layers were not drawn on this section. The .annotations files of the block's other stains (H20.33.001-A7-NEUN, -GFAP, -ASYN, part of -I6) hold the same 17 polygons vertex for vertex at other coordinates, and an affine fit between this file and each of them leaves 63 to 126 px in the median and up to 425 px, so every file is a non-rigid mapping of one drawing onto its own section. Over the 1/16 level the layers follow the cortical ribbon of both gyri and Layer1 runs along the pial surface, but along the crown of one gyrus its outer line is over glass, about 150 px (75 um) from the tissue by eye. A consumer gets cortical layers to within that, not pixel-exact boundaries, and a crop at the pial edge can hold glass with id 1"
+  - "label_key auto_pred-cortical_layer-semantic and segmentation_type semantic, the draft's: annotations.source automatic -> auto_pred, the class is the cortical layer, and the polygons are filled as class ids. Not checked here, so only a pointer for the reviewer: the outlines look hand-drawn (17 polygons of 213 to 3,789 integer vertices that cross themselves in places, layer names typed differently from slide to slide, e.g. 'LAyer IV' in H20.33.001-A7-ASYN), which a manual or manually corrected source would explain; the mapping onto each section is automatic either way"
+  - "only this slide has a label here: the three other raws (H20.33.008-A02-NEUN, H20.33.008-A9-ASYN, H20.33.008-A12-ASYN) have no .annotations file (404), and smoke passes with them unlabelled. Other slides that have one bind the same way, one raw and one label each, but layer names and file order differ between slides (the snippet's error lists a file's names), so each needs its own `layers` with the classes in this order"
+  - "analysis_masks/*_analysis.tif not bound, as in the draft: lossy JPEG YCbCr colour overlays with undocumented classes. One observation for whoever takes them up: the sampled mask's 23547 x 23423 is exactly the bounding box of this file's Layer1 (x 12107 to 35654, y 12980 to 36403), so its offset on the slide is probably that box's corner; not verified, the mask was not read"

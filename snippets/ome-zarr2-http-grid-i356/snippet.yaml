@@ -1,0 +1,12 @@
+name: ome-zarr2-http-grid-i356
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image (NGFF multiscales, axes from t c z y x) at a plain HTTP(S) URL, optionally presented on the voxel grid of another OME-Zarr v2 level (grid) by both groups' multiscales scale and translation, so a label a few planes shorter than its raw, or an offset crop of it, pairs with it; axes and voxel size from the group's multiscales; chunk keys derived from .zarray, so no directory listing is needed (S3 over https).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of another OME-Zarr v2 level array (directory or .zarray), normally the raw level this label pairs with. The array is then presented on that array's voxel grid: on z, y and x its shape is the grid array's, its voxel 0 sits at index (translation - grid translation) / scale taken from both image groups' multiscales coordinateTransformations (equal scales and a whole-voxel shift required, otherwise open raises and lists both groups' levels with their scales and translations), and every voxel outside its own extent reads as fill_value. For a label shorter than its raw or an offset crop of it, or to have a same-shape label's translation checked instead of assumed; reason required in binding"}
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the store has more than one timepoint, not allowed when it has no t axis; a t axis of length 1 is dropped without it. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis (a label's single channel, or the one channel of a raw that a label was made from). Without it the c axis stays; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-25352203-jrc-mus-heart-1-nuclei-fib-sem]
+supersedes: null

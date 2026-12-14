@@ -1,0 +1,24 @@
+record: aws-dynacell-a549-virtual-staining-3d
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: 6bfe3e6d3aee8cb32e020bcc05ecec34e3d0a845
+raw:
+  - snippet: ome-zarr3-zip-i330
+    urls: ["https://dynacell.s3.amazonaws.com/v1/data/biohub-a549/train/SEC61B_DENV.ozx::0/0/fov0000/0/zarr.json"]
+    params: {t: 0}
+  - snippet: ome-zarr3-zip-i330
+    urls: ["https://dynacell.s3.amazonaws.com/v1/data/biohub-a549/train/SEC61B_DENV.ozx::0/0/fov0000/0/zarr.json"]
+    params: {t: 6}
+  - snippet: ome-zarr3-zip-i330
+    urls: ["https://dynacell.s3.amazonaws.com/v1/data/biohub-a549/train/SEC61B_DENV.ozx::0/0/fov0001/0/zarr.json"]
+    params: {t: 0}
+  - snippet: ome-zarr3-zip-i330
+    urls: ["https://dynacell.s3.amazonaws.com/v1/data/biohub-a549/train/SEC61B_DENV.ozx::0/0/fov0001/0/zarr.json"]
+    params: {t: 6}
+labels: []
+reasons:
+  - "snippet ome-zarr3-zip-i330: each .ozx is a zipped OME-Zarr 0.5 store (Zarr v3: zarr.json, one sharding_indexed shard per timepoint as a stored zip member, inner chunks 1x1x16x640x960 of blosc-zstd), which the catalog's Zarr v2 readers (ome-zarr2-zip-i303, zarr2-zip-jpegxr-cz-markers) refuse for want of a .zarray"
+  - "urls are the draft's array, written as its zarr.json member (the snippet takes the array directory or its zarr.json): zarr.json is a member of the zip that harness fetch can fetch, the directory is not. The store is the record's technical.sample (train/SEC61B_DENV.ozx, the smallest, 3.75 GB) and both of its fields of view are bound; the other 23 stores have the same layout and array metadata (all 262 arrays were opened; T is 5, 7 or 10), and are bound the same way, one entry per field of view and timepoint"
+  - "t: an Array has no time axis and these arrays have 7 timepoints (tczyx 7x3x48x640x960), so each entry is one timepoint; t 0 and t 6 are the first and the last (5 and 15.5 hours post infection by the group's hpi_values), each its own shard member"
+  - "c left out: all three channels are presented as czyx 3x48x640x960, in stored order 0 Phase3D (label-free input), 1 Brightfield, 2 Structure (the GFP-SEC61B fluorescence target; named Nuclei in H2B stores and Membrane in CAAX stores), so input and target stay one array on one grid and a crop's plane c says which it is. c: [Phase3D, Brightfield] binds the label-free channels alone and c: 2 the fluorescence alone"
+  - "voxel size z 174, y 149.4, x 149.4 nm from the image group's multiscales scale [1, 1, 0.174, 0.1494, 0.1494] micrometer, as the record says"
+  - "no labels: the record says the targets are paired fluorescence volumes, no masks (annotations.types other, role target); channel 2 is a float32 fluorescence image, not a segmentation (the draft's reason, unchanged)"

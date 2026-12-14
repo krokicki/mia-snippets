@@ -1,0 +1,10 @@
+name: png-colour-coded-instances-i324
+spec_version: 1
+summary: "One colour-coded instance mask PNG per file (8-bit RGBA with opaque alpha, or 8-bit RGB) from plain URLs, zip members or files chosen by glob, stacked along z (zyx, yx for one file). In such a mask each object is filled with one of a few colours so that touching objects differ, and a colour is used again for objects apart, so a colour is not an id: within each file, every connected region of one non-black colour gets its own id (1, 2, ... in the order of the regions' first pixels; black is 0), as uint32. No c axis."
+formats: [png]
+containers: [zip, http]
+params:
+  connectivity: {type: int, required: false, doc: "4 or 8, default 4: which pixels of one colour belong to one region. 4: pixels that share an edge. 8: pixels that share an edge or a corner, so a pixel that hangs on its object by a corner stays with it, and two objects of one colour that meet at a corner become one id. Chosen from the files: read with both and compare the ids (README); reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [bbbc039-u2os-nuclei]
+supersedes: null

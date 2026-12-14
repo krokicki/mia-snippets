@@ -173,11 +173,44 @@ def keeper(rule: PlanRule, raw: Array, labels: list[Array]) -> Callable[[dict], 
     return keep
 
 
+def _planned(array: Array, samples: dict[str, list[dict]], rule: PlanRule) -> tuple[str, StagePlan, int]:
+    """An array's canonical axes, the plan of `samples` on it and the bytes that plan's chunks hold once written."""
+    axes = _canonical(array.axes)
+    plan = stage_plan(samples, axes, _shape(array), rule.levels, rule.patch)
+    return axes, plan, planned_bytes(plan, np.dtype(array.dtype).itemsize, _channels(array))
+
+
+def _within(keep: Callable[[dict], str | None] | None, arrays: list[Array], rule: PlanRule, used: int, cap: int,
+            volume: int) -> Callable[[dict], str | None] | None:
+    """`keep`, ended by BudgetExceeded once the crops it kept, planned on `arrays` (a raw and its labels), hold
+    more than `cap` bytes with the `used` ones of the volumes before: every draw is read to be tested, and a
+    plan's chunks are counted again as it grows, so a record over the cap stops there and not at its last draw."""
+    if keep is None:
+        return None
+    kept: list[dict] = []
+
+    def keep_within(sample: dict) -> str | None:
+        reason = keep(sample)
+        if reason is None:
+            kept.append(sample)
+            # ponytail: counted when the crops kept have doubled, so a stop can come at twice the crops it needed
+            if len(kept) & (len(kept) - 1) == 0:
+                needed = used + sum(_planned(array, {"": kept}, rule)[2] for array in arrays)
+                if needed > cap:
+                    raise BudgetExceeded(f"plan exceeds stage cap: {needed} > {cap} bytes after {len(kept)} "
+                                         f"crop{'s' if len(kept) > 1 else ''} of v{volume}")
+        return reason
+
+    return keep_within
+
+
 def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule_input: PlanInput,
-                 voxel: dict[str, VoxelAxis], errors: list[str], counts: dict[str, int]) -> _Volume | None:
+                 voxel: dict[str, VoxelAxis], errors: list[str], counts: dict[str, int], used: int = 0,
+                 cap: int | None = None) -> _Volume | None:
     """Raw `i`'s samples (`counts` per split, its share of the record's) and its groups' plans, or None after an
     error line. Reads no voxel unless the rule has filters: then each draw's boxes are read and tested (`keeper`),
-    and a raw none of whose draws passed comes back without groups."""
+    a raw none of whose draws passed comes back without groups, and with `cap` (the stage cap, `used` bytes of it
+    planned by the volumes before) the draws end with BudgetExceeded once what they kept is over it (`_within`)."""
     rule = rule_input.rule
     vox, missing = _voxel_size(raw, voxel)
     if missing:
@@ -191,16 +224,18 @@ def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule
                           f"{list(_shape(raw))}")
             return None
     axes = _canonical(raw.axes)
+    keep = keeper(rule, raw, [arr for _, arr in mine])
+    if cap is not None:
+        keep = _within(keep, [raw] + [arr for _, arr in mine], rule, used, cap, i)
     samples, selection = select_samples(rule, binding.record, i, axes, _shape(raw), {a: v.nm for a, v in vox.items()},
-                                        counts, keeper(rule, raw, [arr for _, arr in mine]))
+                                        counts, keep)
     if not rule.filters:
         selection = None
     elif not any(samples.values()):
         return _Volume(i, vox, samples, [], selection)
 
     def group(kind: Literal["raw", "label"], array: Array, b: ArrayBinding, path: str, name: str) -> _Group:
-        axes = _canonical(array.axes)   # same boxes for every group; a label's chunk tuples lack the raw's c
-        plan = stage_plan(samples, axes, _shape(array), rule.levels, rule.patch)
+        axes, plan, _ = _planned(array, samples, rule)   # same boxes for every group; a label's chunks lack c
         return _Group(kind, array, b, axes, plan, path, name)
 
     groups = [group("raw", raw, binding.raw[i], "raw", f"v{i}")]
@@ -336,7 +371,7 @@ def _nothing_passed(rule: PlanRule, unstaged: list[dict]) -> str:
 def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan: PlanInput,
           voxel: dict[str, VoxelAxis], out: Path, seed: int = 0, stage_bytes: int | None = None) -> dict:
     """Open the arrays, share the record's crops among its raws, plan each raw that drew one and refuse a plan over
-    `stage_bytes` before any voxel is written; then write v<i>.zarr per planned raw with its labels and v<i>-crops,
+    `stage_bytes` before any voxel is written (under filters, as soon as the crops kept are over it); then write v<i>.zarr per planned raw with its labels and v<i>-crops,
     its crop boxes for a viewer, check the geometry, write provenance and stage.json. Nothing is fetched ahead: each
     read goes where its reader sends it,
     `io.open` by range into the job's blocks, `io.fetch` whole into the dataset cache, both within the job's byte
@@ -365,8 +400,14 @@ def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan
         shares = share_out(plan.rule, binding.record,
                            [room_per_split(plan.rule, binding.record, i, _canonical(raw.axes), _shape(raw))
                             for i, raw in enumerate(raws)])
-        drew = [v for i, raw in enumerate(raws) if any(shares[i].values())
-                and (v := _plan_volume(i, raw, binding, labels, plan, voxel, errors, shares[i])) is not None]
+        drew: list[_Volume] = []
+        budget = 0
+        for i, raw in enumerate(raws):
+            if any(shares[i].values()) and (v := _plan_volume(i, raw, binding, labels, plan, voxel, errors, shares[i],
+                                                              budget, stage_bytes)) is not None:
+                drew.append(v)
+                budget += sum(planned_bytes(g.plan, np.dtype(g.array.dtype).itemsize, _channels(g.array))
+                              for g in v.groups)
         planned = [v for v in drew if v.groups]
         # with its planes: registration shares the record's weight by planes, the unwritten volumes' included
         unstaged = [{"volume": f"v{v.index}.zarr", "selection": v.selection,
@@ -374,8 +415,6 @@ def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan
                     for v in drew if not v.groups]
         if not planned and not errors:
             errors.append(_nothing_passed(plan.rule, unstaged) if unstaged else "no samples planned")
-        budget = sum(planned_bytes(g.plan, np.dtype(g.array.dtype).itemsize, _channels(g.array))
-                     for v in planned for g in v.groups)
         if budget > stage_bytes:
             errors.insert(0, f"plan exceeds stage cap: {budget} > {stage_bytes} bytes")
         else:

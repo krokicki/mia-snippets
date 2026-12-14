@@ -1,0 +1,50 @@
+record: figshare-22630519-jrc-zf-cardiac-1-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: ome-zarr2-http-grid-i358
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/em/fibsem-uint8/s2/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/labels/groundtruth/crop378/nuc/s0/.zarray"}
+  - snippet: ome-zarr2-http-grid-i358
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/em/fibsem-uint8/s2/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/labels/groundtruth/crop379/nuc/s0/.zarray"}
+  - snippet: ome-zarr2-http-grid-i358
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/em/fibsem-uint8/s2/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/labels/groundtruth/crop380/mito/s0/.zarray"}
+  - snippet: ome-zarr2-http-grid-i358
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/em/fibsem-uint8/s2/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/labels/groundtruth/crop381/mito/s0/.zarray"}
+labels:
+  - snippet: ome-zarr2-http-grid-i358
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/labels/groundtruth/crop378/nuc/s0/.zarray"]
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: ome-zarr2-http-grid-i358
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/labels/groundtruth/crop379/nuc/s0/.zarray"]
+    params: {}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: ome-zarr2-http-grid-i358
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/labels/groundtruth/crop380/mito/s0/.zarray"]
+    params: {}
+    pairs_with: 2
+    label_key: manual_gt-mitochondria-instance
+    segmentation_type: instance
+  - snippet: ome-zarr2-http-grid-i358
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_zf-cardiac-1/jrc_zf-cardiac-1.zarr/recon-1/labels/groundtruth/crop381/mito/s0/.zarray"]
+    params: {}
+    pairs_with: 3
+    label_key: manual_gt-mitochondria-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr2-http-grid-i358: the EM and the ground-truth crops are levels of OME-Zarr v2 images (NGFF 0.4 multiscales, axes z y x in nanometer, zstd chunks, '/' chunk keys) in an S3 bucket read over https with no directory index, and each crop is an offset block of the EM that only the multiscales translation places; ome-zarr2-http ignores translations (label 500x500x500 against raw 10038x4953x5157) and zarr2-http reads .zattrs offset/resolution, which these arrays do not have"
+  - "raw: EM level s2, once per crop, because the crops are annotated at 32 nm (their s0: scale 32/32/32) and s2 is the EM level with that scale (s0 8 nm, s1 16 nm, s2 32 nm); the record's imaging.voxel_size_nm 8 is the EM's s0. urls are the level's .zarray, an object with validators, since the directory url answers 404"
+  - "grid on each raw = the label crop it pairs with: the raw is then the 500x500x500 (crop378, crop379) or 500x200x200 (crop380, crop381) block of EM s2 under that crop, at index (crop translation - EM s2 translation) / 32 from both images' multiscales: EM s2 translation 12/12/12 nm; crop378 251212/48012/67212 -> z 7850, y 1500, x 2100; crop379 127052/131212/84812 -> 3970, 4100, 2650; crop380 172812/83212/51212 -> 5400, 2600, 1600; crop381 300812/51212/100812 -> 9400, 1600, 3150, whole voxels on every axis. The raw is cut to the crop instead of the label being spread over the EM, because the crops are 0.05% and 0.008% of the EM's voxels and everything outside them is unannotated, not background: crops drawn over the whole EM would show empty labels on tissue that has nuclei and mitochondria"
+  - "one raw entry per crop, because the harness refuses two labels of one label_key under one raw, and because each crop is its own block of the EM"
+  - "labels: params {} - a crop's own s0 array is the grid the pair is read on. Per-class arrays (nuc for crop378/379, mito for crop380/381) because the record says those crops label nucleus and mitochondria and the id-to-name map of cropN/all is not stated; each array's .zattrs says so too (cellmap.annotation: class_name nuc / mito, annotation_type instance_segmentation, encoding absent 0)"
+  - "instance ids: the arrays' .zattrs name the type instance_segmentation; read whole through this snippet, crop378/nuc holds 20 ids, crop379/nuc 12, crop380/mito 271 and crop381/mito 46, numbered from 1 without gaps, and none holds the 'unknown' value (255, 65535 in crop380) that the encoding reserves; annotations.source manual gives manual_gt"
+  - "label 2 (crop380/mito) is uint16 where the record says uint8: 271 ids do not fit in 8 bits; the other three are uint8. smoke warns, the array is read as stored"
+  - "placement checked against the pixels, not only the metadata: with the EM read at whole-voxel shifts of -3..+3 around this placement, the contrast between EM inside and outside the mitochondria labels is highest with no shift on z, y and x in two 64-plane blocks of crop380 and of crop381 (e.g. 1.339 in place against 1.313-1.330 one voxel off and 1.20-1.24 three off), and the nuclear envelope (EM darkest under the label outline) is within one voxel of the nucleus outlines of crop378 and crop379; the outlines lie on the nuclei and mitochondria in the overlays of harness preview"

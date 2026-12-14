@@ -51,7 +51,8 @@ def _patch(a: Array, edge: int) -> np.ndarray:
 
 def check_binding(binding: Binding, record: dict, raws: list[Array], labels: list[Array]) -> tuple[list, list]:
     """(warnings, errors) for opened arrays: a dtype that is not the record's only warns, since records are
-    inferred; a label that differs from its raw on any axis but c is an error."""
+    inferred; a label that differs from its raw on any axis but c is an error, and so is one of a type a stage
+    does not write (`pyramid.write_pyramid`: integers, and booleans as uint8)."""
     warnings, errors = [], []
     expected: dict[str, set[str]] = {}
     for r in (record.get("technical") or {}).get("arrays") or []:
@@ -64,6 +65,8 @@ def check_binding(binding: Binding, record: dict, raws: list[Array], labels: lis
             elif got not in expected[role]:
                 warnings.append(f"{role} {i}: dtype {got} is not the record's {sorted(expected[role])}")
     for i, (lb, a) in enumerate(zip(binding.labels, labels)):
+        if not np.issubdtype(np.dtype(a.dtype), np.integer) and np.dtype(a.dtype) != np.bool_:
+            errors.append(f"label {i}: dtype {np.dtype(a.dtype).name} is not an integer type")
         want = {k: v for k, v in _sizes(raws[lb.pairs_with]).items() if k != "c"}
         got = {k: v for k, v in _sizes(a).items() if k != "c"}
         if got != want:

@@ -1,0 +1,10 @@
+name: tiff-zip-member-dtype-i351
+spec_version: 1
+summary: One TIFF from a zip member or a plain URL; deflated members are fetched whole. With `dtype` (uint8, uint16 or uint32) a file that holds whole, non-negative numbers in another type (a float32 0.0/255.0 mask, float label ids) is returned in that unsigned integer type with the file's own axes - a single-page file is yx, no z axis is added - and a value that is not whole, is negative, NaN or infinite, or does not fit raises; no value is changed. Without `dtype` the array is as stored. One file per array; only the strips a read covers are decoded.
+formats: [tiff]
+containers: [zip, http]
+params:
+  dtype: {type: str, required: false, doc: "'uint8', 'uint16' or 'uint32': the file holds whole, non-negative numbers in another dtype (a float32 mask of 0.0 and 255.0, float label ids) and the array has this one. Each read checks the values it decodes: one that is not whole, is negative, NaN or infinite, or does not fit raises, naming the values' range and the smallest type that holds them; no value is changed. Choose the smallest type that holds the record's largest value. Without it the array has the file's own dtype; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-15547911-mibi-swog-s1616-melanoma]
+supersedes: null

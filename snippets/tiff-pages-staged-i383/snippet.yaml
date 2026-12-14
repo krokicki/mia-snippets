@@ -1,0 +1,9 @@
+name: tiff-pages-staged-i383
+spec_version: 1
+summary: One multi-page TIFF from a plain URL or a zip member, staged whole with io.fetch (one request per 8 MiB instead of one per IFD) and read from the local copy. Every page of the file is one z plane, in file order, as stored (zyx; a single page is yx); z is the number of pages the file has, whatever a description states (an MIB label stack whose ImageJ description says slices=725 and that has 724 pages). Only the strips a read covers are decoded. For a small file with many compressed pages on a host that drops requests; a large file is fetched whole all the same.
+formats: [tiff]
+containers: [http, zip]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [empiar-12885-aive-hela-fibsem-organelles]
+supersedes: null

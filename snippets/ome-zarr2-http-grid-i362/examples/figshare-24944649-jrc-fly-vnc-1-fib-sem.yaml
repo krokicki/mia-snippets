@@ -1,0 +1,39 @@
+record: figshare-24944649-jrc-fly-vnc-1-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: ome-zarr2-http-grid-i362
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_fly-vnc-1/jrc_fly-vnc-1.zarr/recon-1/em/fibsem-uint8/s0/.zarray"]
+    params: {}
+labels:
+  - snippet: ome-zarr2-http-grid-i362
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_fly-vnc-1/jrc_fly-vnc-1.zarr/recon-1/labels/groundtruth/crop174/cell/s1/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_fly-vnc-1/jrc_fly-vnc-1.zarr/recon-1/em/fibsem-uint8/s0/.zarray"}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: ome-zarr2-http-grid-i362
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_fly-vnc-1/jrc_fly-vnc-1.zarr/recon-1/labels/groundtruth/crop174/mito/s1/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_fly-vnc-1/jrc_fly-vnc-1.zarr/recon-1/em/fibsem-uint8/s0/.zarray"}
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-instance
+    segmentation_type: instance
+  - snippet: ome-zarr2-http-grid-i362
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_fly-vnc-1/jrc_fly-vnc-1.zarr/recon-1/labels/groundtruth/crop174/pm/s1/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_fly-vnc-1/jrc_fly-vnc-1.zarr/recon-1/em/fibsem-uint8/s0/.zarray"}
+    pairs_with: 0
+    label_key: manual_gt-plasma_membrane-semantic
+    segmentation_type: binary
+reasons:
+  - "ome-zarr2-http-grid-i362 on every array: the raw and the labels are level arrays of OME-Zarr v2 images (NGFF 0.4 multiscales, axes z y x in nanometer, zstd chunks, '/' chunk keys) in an S3 bucket read over https, which has no directory index (`harness list` on .../labels/groundtruth/ answers 404), so chunk keys are derived from .zarray; the draft's ome-zarr2-http reads the same arrays but does not place a label crop on its raw's grid, which is why smoke failed with it"
+  - "urls are level arrays with '/.zarray' appended: the snippet takes the array directory or its .zarray, and the .zarray is an object that exists, so `harness fetch` and the prefetch of `harness stage`, which fetch every binding url whole, get a file with validators instead of the directory's 404"
+  - "raw = em/fibsem-uint8/s0 (zyx 2000x2500x9400 uint8, 4 nm, translation 0 0 0), full resolution, as the record and the draft give it; no params"
+  - "labels are bound at level s1, not s0: a crop's s0 is 2 nm (crop174: 400x400x400, voxel 0 centred at z 6535 y 7671 x 5139 nm) and the raw has no level finer than 4 nm, and the snippet does not resample. s1 is 4 nm (200x200x200), the raw's voxel size; the smoke error for s0 with grid names this pair (crop174/<class>/s1 on fibsem-uint8/s0) as the one that fits"
+  - "grid on each label = the raw's s0: the label is presented on the raw's voxel grid from the scale and translation of both multiscales. crop174's s1 has voxel 0 centred at z 6536 y 7672 x 5140 nm and the raw's s0 at 0 0 0 nm with 4 nm voxels, so the shift is z 1634 y 1918 x 1285 voxels, a whole number on every axis (the half-voxel term of the downsampling, 6535 -> 6536, is what puts s1 on the raw's voxel centres); the label has the raw's shape 2000x2500x9400 and reads 0 (fill_value) outside z 1634-1833, y 1918-2117, x 1285-1484"
+  - "the labels are per-class arrays of crop174 in place of the draft's crop174/all: 'all' mixes 15 class ids with no id-to-name map in the files (the draft's class 'organelle' was a placeholder), while each per-class image group names its class and its kind in .zattrs cellmap.annotation (class_name, annotation_type.type and encoding)"
+  - "label_key manual_gt-cell-instance, segmentation_type instance: crop174/cell/.zattrs says class_name 'cell', annotation_type instance_segmentation (absent 0, unknown 255); `harness describe --binding` on the array's own grid measures 8 to 13 ids a plane (1 to 22), a median of 1 connected component per id, about 90 % of the plane labelled"
+  - "label_key manual_gt-mitochondria-instance, segmentation_type instance: crop174/mito/.zattrs says class_name 'mito', annotation_type instance_segmentation; measured 1 id with 1 component on the one plane of five that holds a mitochondrion (8 % of it)"
+  - "label_key manual_gt-plasma_membrane-semantic, segmentation_type binary: crop174/pm/.zattrs says class_name 'pm', annotation_type semantic_segmentation with encoding absent 0, present 1, unknown 255; measured one id (1) in 9 to 17 components a plane, 7 to 13 % of the plane, and no 255 on the planes looked at"
+  - "source manual_gt: the arrays are under labels/groundtruth and the record calls them ground-truth crops"
+  - "one crop of six is bound (crop174, the record's sample): two labels of one raw cannot share a label_key, so the other crops (crop78, crop79, crop173, crop176, crop185; each s1 lies whole voxels from the raw's s0 as well) need the raw listed once more per crop, each paired with that crop's arrays"
+  - "axes zyx and voxel size 4 nm isotropic come from the multiscales (axes z, y, x in nanometer; s1 scale 4 4 4 for the labels, s0 scale 4 4 4 for the raw), matching the record"

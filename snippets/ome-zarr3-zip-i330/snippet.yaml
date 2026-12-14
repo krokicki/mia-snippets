@@ -1,0 +1,11 @@
+name: ome-zarr3-zip-i330
+spec_version: 1
+summary: One level array of an OME-Zarr 0.5 image (Zarr v3, zarr.json) whose store is a zip (.ozx), at one timepoint (t) and for the chosen channels (c, by index or omero name), so a tczyx array is presented as czyx or zyx; chunks or shards (sharding_indexed) are zip members read by range, the shard index first and then only the inner chunks a region needs, and inside a blosc inner chunk only the blosc blocks that hold the region; axes, voxel size and channel names from the image group above the array (attributes.ome multiscales and omero).
+formats: [ome-zarr, zarr]
+containers: [zip]
+params:
+  t: {type: int, required: false, doc: "0-based index on the array's time axis of the one timepoint to present. Required when the time axis is longer than 1 (open raises, naming the range 0..T-1); may be left out when it has one entry; an error when the array has no time axis. One timepoint per binding entry; reason required in binding"}
+  c: {type: "int | str | list", required: false, doc: "the channel(s) to present: a 0-based index on the channel axis, a channel name (the label of attributes.ome.omero.channels in the image group, e.g. Phase3D), or a list of them in the order to present. One channel is presented without a c axis (zyx), several as czyx in the order given. Left out: every channel, in stored order. A value that is not a channel raises an error that lists the array's channels as '<index>: <name>'; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [aws-dynacell-a549-virtual-staining-3d]
+supersedes: null

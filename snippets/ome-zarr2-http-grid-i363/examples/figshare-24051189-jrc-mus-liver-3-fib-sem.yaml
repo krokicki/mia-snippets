@@ -1,0 +1,23 @@
+record: figshare-24051189-jrc-mus-liver-3-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: ome-zarr2-http-grid-i363
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver-3/jrc_mus-liver-3.zarr/recon-1/em/fibsem-uint8/s2/.zarray"]
+    params: {}
+labels:
+  - snippet: ome-zarr2-http-grid-i363
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver-3/jrc_mus-liver-3.zarr/recon-1/labels/groundtruth/crop473/nuc/s0/.zarray"]
+    params:
+      grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver-3/jrc_mus-liver-3.zarr/recon-1/em/fibsem-uint8/s2/.zarray"
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr2-http-grid-i363: both arrays are levels of OME-Zarr v2 groups (NGFF 0.4 multiscales, axes z y x in nanometer, zstd chunks, '/' keys) on the janelia-cosem-datasets S3 bucket read over https, and the label is a 300^3 block of the EM placed only by its multiscales translation. ome-zarr2-http reads both but ignores translations (label 300^3 against raw 4508 x 3593 x 4541), zarr2-http places only by funlib .zattrs offset/resolution, which these stores do not have"
+  - "urls are the record's technical.sample.urls plus the level and '/.zarray': the snippet takes a level array, and the .zarray is an object with validators"
+  - "raw level s2 (zyx 4508 x 3593 x 4541, scale 32 nm) instead of s0: the label s0 is at 32 nm = 4x the EM s0 (8 nm), and an array is only placed on a grid of its own voxel size; s2 is the EM level with that scale (em/fibsem-uint8/.zattrs multiscales: s0 8, s1 16, s2 32 nm)"
+  - "label level s0 (zyx 300 x 300 x 300 uint8, 32 nm), the full-resolution annotation"
+  - "label params.grid = the raw's s2 level array: the label is then presented on the raw's grid, zyx 4508 x 3593 x 4541, with its voxel 0 at index (2336, 1794, 2061) = (label translation [74764, 57420, 65964] nm - EM s2 translation [12, 12, 12] nm) / 32 nm, both from the groups' multiscales coordinateTransformations. The EM s2 translation is 12 nm, not the 0 of s0, and only with it is the shift whole (74764 / 32 = 2336.375). Checked on the data: the placed label equals the stored 300^3 array at that index voxel for voxel, and on planes z 2366 and 2486 its outline follows the nuclear envelope in the EM"
+  - "outside its 300^3 block the label reads as its fill_value 0: the annotation covers only that block (crop473), so a crop outside it, or partly outside, has an empty or cut label whatever the EM shows. Samples have to be kept to the block by the plan (a 'labelled' filter); the reader cannot tell 'absent' from 'not annotated'"
+  - "label_key: annotations.source manual -> manual_gt; class 'nucleus' (record classes, .zattrs cellmap class_name nuc) -> nucleus; encoding instance-ids (.zattrs annotation_type instance_segmentation; stored values 0, 1, 2, no 255 'unknown': complement_counts.unknown 0) -> instance"

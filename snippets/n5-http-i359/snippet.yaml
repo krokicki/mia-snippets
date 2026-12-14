@@ -1,0 +1,10 @@
+name: n5-http-i359
+spec_version: 1
+summary: One N5 dataset (one array, e.g. one scale level of a multiscale group) at a plain HTTP(S) URL (the dataset directory or its attributes.json), read block by block with block names derived from attributes.json, so no directory listing is needed (S3 over https); presented with N5's dimensions reversed (x, y, z stored, z y x presented); raw, gzip, bzip2, xz, lz4, blosc and zstd blocks; voxel size from the dataset's transform or pixelResolution, else from the parent group's attributes.
+formats: [n5]
+containers: [http, s3]
+params:
+  axes: {type: str, required: false, doc: "one letter of czyx per dimension, in presented order (attributes.json dimensions reversed). Default by rank: yx, zyx. Required for 4 dimensions (e.g. 'czyx' for dimensions x, y, z, c); the error for a wrong or missing value gives the dimensions; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-26506552-jrc-mus-pancreas-1-nuclei-fib-sem]
+supersedes: null

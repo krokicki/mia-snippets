@@ -1,0 +1,91 @@
+record: allen-cardio-classifier-actn2-hipsc-cm-3d-points
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: 6bfe3e6d3aee8cb32e020bcc05ecec34e3d0a845
+raw:
+- snippet: tiff-stack-csv-image-points-i317
+  urls:
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/5500000101_63x_20190610_Capture1-Capture1-B4%5B144%5DMontage-5_gfp.tif
+  params: {}
+- snippet: tiff-stack-csv-image-points-i317
+  urls:
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/5500000101_63x_20190610_Capture1-Capture1-B4%5B144%5DMontage-5_brf.tif
+  params: {}
+labels:
+- snippet: tiff-stack-csv-image-points-i317
+  urls:
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/manifest.csv
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/5500000101_63x_20190610_Capture1-Capture1-B4%5B144%5DMontage-5_gfp.tif
+  params:
+    classes: [C0_diffuse_other, C1_fibers, C2_disorganized_puncta, C3_organized_puncta, C4_organized_z_disks]
+    pages: [24, 32]
+  pairs_with: 0
+  label_key: manual_gt-sarcomere_organization-points
+  segmentation_type: semantic
+- snippet: tiff-stack-csv-image-points-i317
+  urls:
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/manifest.csv
+  - https://allencell.s3.amazonaws.com/aics/cardio-classifier-brightfield/5500000101_63x_20190610_Capture1-Capture1-B4%5B144%5DMontage-5_brf.tif
+  params:
+    classes: [C0_diffuse_other, C1_fibers, C2_disorganized_puncta, C3_organized_puncta, C4_organized_z_disks]
+    pages: [24, 32]
+  pairs_with: 1
+  label_key: manual_gt-sarcomere_organization-points
+  segmentation_type: semantic
+reasons:
+- >-
+  raw: the record's two sample URLs (GFP and bright-field of Montage-5, plate 5500000101), each one multi-page
+  TIFF with one page per z plane, as in the draft. tiff-stack-csv-image-points-i317 instead of the draft's
+  tiff-series-glob: an example binding names the snippet it tests throughout, and this snippet's image form
+  gives the same arrays (zyx 50 x 1736 x 1776 uint16, the record's shape and dtype) while reading the rows of
+  a region by range, since every page is stored raw in one run (access chunk), where the draft's reader
+  decodes a 6 MiB page for each crop. The draft's count 50 is not a param of this snippet; the 50 pages are
+  what the header gives
+- >-
+  only one of the 18 fields is bound, as in the draft: the record lists URLs for the sample field only and the
+  S3 prefix has no index. The other 17 can be bound the same way: their urls are the manifest's ImageName
+  values with [ and ] written %5B and %5D, plus _gfp.tif or _brf.tif. All 36 answer with 308,321,990 bytes and
+  open through this snippet as zyx 50 x 1736 x 1776 uint16
+- >-
+  labels: the manifest and the TIFF it is placed on. The snippet keeps the rows whose ImageName is the TIFF's
+  file name without _gfp.tif or _brf.tif (the url's %5B144%5D is the manifest's [144]): 126 of the 3,489 rows,
+  not the 179 of the match report, which also counted the 53 rows of plate 5500000124's Montage-5. They are
+  marked on the grid the TIFF's header gives, as the class id at pixel (row Ycoord, column Xcoord), on 124
+  pixels: two pairs of rows share a pixel. All 126 rows of this field are C4_organized_z_disks (id 5)
+- >-
+  classes [C0_diffuse_other, C1_fibers, C2_disorganized_puncta, C3_organized_puncta, C4_organized_z_disks]: the
+  five Label values of the manifest in the order of the record's classes, so ids 1..5 are C0..C4 (the id is one
+  more than the number in the name; 0 is no point). All five are listed although this field uses one: the
+  snippet refuses a manifest with an unlisted Label, and the ids then mean the same for every field
+- >-
+  x is the column and y the row, checked on the data (the record leaves it open): the mean GFP value at the 126
+  points on page 27 is 1505, against 668 over the page, 609 to 798 with the points moved 40 px, 585 with x and
+  y exchanged and 1002 and 822 with y or x mirrored; drawn on page 27 the points run along striated myofibrils
+- >-
+  Zcoord is not used as a page, against the issue's (Zcoord, Ycoord, Xcoord): in the manifest every ImageName
+  has exactly one Zcoord, its rank among the 18 names sorted as text (0..17). It numbers the images of the
+  annotation, which was made on one two-dimensional image per field, so a point has no depth. For this field
+  Zcoord is 0 in all 126 rows, and page 0 of the stack is empty (mean 123, 99th percentile 171; page 27: 668
+  and 5532)
+- >-
+  pages [24, 32]: the pages that carry the points, a reading of the GFP stack since the manifest gives no depth.
+  For each point the page on which its 48 x 48 px neighbourhood is sharpest (variance of the Laplacian) lies
+  between 24 and 32, most often 27 (the brightest between 24 and 33); whole pages are sharpest on 27 and above
+  half that on 25..30. The default, every page, would put class ids on the out-of-focus pages 0..23 and 33..49.
+  This needs a human's confirmation: it decides which crops count as annotated
+- >-
+  the same points are bound to the bright-field stack as well (the draft paired them with GFP only): the
+  manifest's ImageName names the field, with neither _gfp nor _brf, and the two files are the same 50 x 1736 x
+  1776 grid of it, so the snippet takes the same 126 rows for either. Same pages [24, 32]: the bright-field
+  pages are the same z positions (its sharpness also peaks on pages 27 to 31, weakly). The classes describe
+  the alpha-actinin-2 pattern seen in GFP; whether they should label bright-field crops is a human's decision,
+  and dropping the second label leaves the rest unchanged
+- >-
+  segmentation_type semantic: a pixel holds a class id. The label is a points table, not a mask: one pixel per
+  point (radius left at 0, since the manifest gives no extent and a disc would invent one), so 0 means no point
+  here, not background
+- >-
+  label_key manual_gt-sarcomere_organization-points, the draft's key: source manual and encoding points-table
+  are the record's
+- >-
+  no voxel size bound: the TIFF headers have none (resolution 1/1, no unit); the record's 120 x 120 x 330 nm is
+  from the paper

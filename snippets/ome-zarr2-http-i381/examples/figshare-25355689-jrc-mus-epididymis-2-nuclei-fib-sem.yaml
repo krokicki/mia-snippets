@@ -1,0 +1,57 @@
+record: figshare-25355689-jrc-mus-epididymis-2-nuclei-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 6de6f63559ff29e80ac2ca046a542c00f8817146
+raw:
+- snippet: ome-zarr2-http-i381
+  urls:
+  - https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-epididymis-2/jrc_mus-epididymis-2.zarr/recon-1/em/fibsem-uint8/s4/.zarray
+  params: {axes: zyx}
+labels:
+- snippet: ome-zarr2-http-i381
+  urls:
+  - https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-epididymis-2/jrc_mus-epididymis-2.zarr/recon-1/labels/inference/segmentations/nuc/s0/.zarray
+  params: {axes: xyz}
+  pairs_with: 0
+  label_key: proofread-nucleus-semantic
+  segmentation_type: binary
+reasons:
+- 'ome-zarr2-http-i381 for both arrays: the record''s two arrays are levels of OME-Zarr
+  v2 multiscale groups (zstd chunks, ''/'' keys) in the janelia-cosem-datasets S3 bucket
+  read over https, which has no directory index; the snippet derives chunk keys from
+  .zarray and takes the voxel size from the group''s multiscales. It supersedes ome-zarr2-http,
+  whose crops of this dataset were rejected: the label is stored transposed relative
+  to the EM (EM [109, 320, 326], label [326, 320, 109]), and ome-zarr2-http returned
+  each array''s patch in its own storage order, so in every crop the EM patch had
+  the 109-long axis as rows where the label patch had it as columns: the label was
+  drawn transposed about the diagonal. ome-zarr2-http-i381 presents and reads every
+  array in the order z, y, x, whatever order it is stored in'
+- 'urls are the record''s technical.sample.urls with ''/s4/.zarray'' (raw) and ''/s0/.zarray''
+  (label) appended: the snippet takes one level array, and its README prefers the
+  .zarray object'
+- 'raw level s4, not s0: the label exists only at 64 nm (s0 [326, 320, 109]), 16x
+  the EM s0 voxel of 4 nm; EM level s4 is on the label s0 grid (multiscales of both
+  groups: scale 64 nm and translation 30 nm on every axis; shapes [109, 320, 326]
+  and [326, 320, 109]). No snippet resamples, so the full-resolution EM is not paired'
+- 'raw axes zyx: the EM multiscales name the stored axes x, y, z, which the record
+  finds wrong (technical.arrays raw axes zyx): the Figshare extents x, y, z = 20.9
+  x 20.5 x 7.0 um fit the s0 shape [1757, 5123, 5226] at 4 nm only as z, y, x (1757
+  x 4 nm = 7.03 um). The N5 copy of the same EM agrees: s0 dimensions [5226, 5123,
+  1757], which N5 lists x first, and its group attribute axes [z, y, x]. With these
+  names a crop is a 256 x 256 window of the 320 x 326 plane (y, x), over 109 z planes'
+- 'label axes xyz: the label multiscales name the stored axes z, y, x, but the array
+  is stored reversed relative to the EM (record: shape [326, 320, 109] is x, y, z;
+  109 x 64 nm = 6.98 um is the z extent). Checked on the data: with the label transposed
+  onto the EM, EM s4 has mean 45 inside the mask against 131 outside (the nuclei are
+  the darkest structures), 96% of mask voxels are darker than 80, and each of the
+  7 mirrored placements gives 122 to 130 inside (no contrast); shifts of 2 or 4 voxels
+  fit worse than in place'
+- voxel size 64 nm isotropic from the multiscales scale of the bound levels; the record's
+  imaging.voxel_size_nm of 4 nm is that of EM s0
+- 'segmentation_type binary: record encoding binary (classes 0 absent, 1 nucleus,
+  255 unknown; annotation type semantic_segmentation in the .zattrs), and harness
+  describe --binding found the single id 1 on all five measured planes, with 8 to
+  18 connected components per plane and 2.2 to 6.4 percent nonzero, i.e. a class mask
+  and not instance ids'
+- 'label_key proofread-nucleus-semantic: annotations.source proofread -> proofread;
+  class nucleus (record classes id 1 ''nucleus'', path ''nuc''); encoding binary ->
+  semantic'

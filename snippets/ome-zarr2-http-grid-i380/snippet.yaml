@@ -1,0 +1,12 @@
+name: ome-zarr2-http-grid-i380
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image (NGFF multiscales, axes from t c z y x) at a plain HTTP(S) URL, optionally placed on the voxel grid of another level array (grid) by both images' multiscales scale and translation, so a label that is an offset crop of its raw has the raw's shape; a CellMap annotation's 'unknown' code (255) is returned as 0, not as an object id; one timepoint (t) or channel (c); axes and voxel size from the group's multiscales; chunk keys derived from .zarray, so no directory listing is needed (S3 over https).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of another OME-Zarr v2 level array (directory or .zarray), normally the level of the raw this label pairs with that has the label's voxel size. The array is then presented on that array's voxel grid: its spatial shape is the grid array's, its voxel 0 sits at index (translation - grid translation) / scale per spatial axis, both taken from each image's multiscales coordinateTransformations (the level's, then the multiscale's), and every voxel outside its own extent reads as fill_value at no request. Equal voxel sizes and a whole-voxel shift are required; the error names both arrays' scales and translations, lists the grid image's levels and names the one that fits. Reason required in binding"}
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the store has more than one timepoint, not allowed when it has no t axis; a t axis of length 1 is dropped without it. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis. Without it the c axis stays; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-24164004-jrc-mus-kidney-glomerulus-2-fib-sem]
+supersedes: null

@@ -1,0 +1,11 @@
+name: n5-http-i353
+spec_version: 1
+summary: One N5 dataset at a plain HTTP(S) URL (the dataset directory or its attributes.json), read block by block with block paths derived from attributes.json, so no directory listing is needed (S3 over https); N5's x,y,z dimensions presented reversed as zyx; compression raw, gzip, bzip2, xz, blosc or zstandard; voxel size from transform.scale or pixelResolution; optionally placed on another dataset's grid by transform.translate.
+formats: [n5]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of another N5 dataset (directory or attributes.json), normally the raw this label pairs with. The array is then presented on that dataset's voxel grid: its shape is the grid dataset's shape, its voxel 0 sits at index (translate - grid translate) / scale taken from both datasets' transform attribute (same scale and a whole-voxel shift required), and every voxel outside its own extent reads as 0. For a label that is an offset crop of its raw, or to have a same-shape label's translate checked instead of assumed; reason required in binding"}
+  axes: {type: str, required: false, doc: "one czyx letter per dimension of the presented shape, which is N5's dimensions reversed (the last N5 dimension first); defaults to the dataset's own transform.axes when they are czyx letters, else yx / zyx by rank; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-22802474-aic-desmosome-2-manual-organelles-fib-sem]
+supersedes: null

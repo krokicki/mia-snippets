@@ -1,0 +1,114 @@
+record: allen-npm1-nucleoli-drug-perturbation-single-cell-3d
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: 6bfe3e6d3aee8cb32e020bcc05ecec34e3d0a845
+raw:
+  # all 1,025 cells, float64, 12x60x68 to 43x129x170, 25x198x131 and 27x115x201; each cell's planes on a 198x201 canvas
+  - snippet: tiff-volume-csv-manifest-canvas-i321
+    urls: ["https://allencell.s3.amazonaws.com/aics/NPM1_single_cell_drug_perturbations/manifest.csv"]
+    params:
+      column: CellId
+      files: "single_cell/struc_raw/{name}.tiff"
+      canvas: [43, 198, 201]
+      count: 1025
+      depths: [
+        27, 27, 26, 28, 20, 15, 15, 27, 22, 22, 22, 26, 19, 28, 26, 20, 34, 25, 28, 21, 24, 21, 21, 22, 28, 32, 15, 20,
+        38, 21, 29, 24, 22, 31, 22, 24, 38, 24, 25, 29, 30, 33, 26, 35, 22, 22, 19, 24, 27, 31, 27, 23, 25, 27, 23, 26,
+        19, 22, 25, 27, 17, 29, 25, 25, 25, 36, 21, 27, 34, 26, 18, 23, 17, 27, 23, 18, 26, 29, 20, 27, 26, 32, 21, 30,
+        23, 19, 25, 27, 28, 21, 22, 27, 29, 31, 22, 26, 27, 24, 26, 24, 26, 24, 22, 27, 30, 26, 22, 20, 27, 21, 23, 27,
+        26, 17, 26, 23, 25, 20, 18, 27, 26, 29, 24, 26, 24, 31, 21, 28, 25, 25, 20, 20, 22, 19, 22, 22, 27, 25, 32, 17,
+        24, 26, 23, 28, 30, 31, 26, 21, 26, 19, 28, 25, 26, 19, 19, 28, 23, 19, 21, 26, 21, 24, 21, 36, 21, 22, 24, 19,
+        17, 17, 18, 24, 27, 27, 26, 33, 29, 28, 19, 15, 15, 24, 25, 25, 25, 24, 24, 17, 19, 26, 29, 22, 22, 21, 19, 23,
+        32, 22, 24, 19, 26, 20, 27, 22, 19, 27, 25, 29, 20, 19, 33, 26, 19, 30, 19, 26, 17, 21, 19, 35, 35, 17, 26, 16,
+        26, 22, 27, 26, 25, 31, 16, 17, 24, 26, 22, 29, 22, 21, 20, 27, 24, 21, 25, 28, 20, 22, 21, 35, 31, 22, 35, 19,
+        23, 31, 20, 22, 25, 29, 32, 29, 24, 20, 18, 20, 25, 32, 16, 24, 22, 26, 20, 34, 18, 22, 23, 27, 25, 24, 20, 31,
+        30, 24, 31, 29, 24, 26, 28, 28, 21, 21, 24, 26, 17, 29, 23, 26, 28, 22, 26, 20, 22, 24, 24, 27, 22, 27, 17, 43,
+        18, 22, 22, 31, 25, 19, 32, 30, 27, 23, 27, 25, 21, 32, 17, 26, 25, 24, 21, 27, 24, 22, 24, 37, 23, 17, 26, 26,
+        24, 21, 23, 34, 21, 28, 26, 21, 18, 25, 26, 19, 29, 24, 26, 23, 25, 19, 21, 26, 25, 36, 33, 23, 26, 26, 29, 20,
+        22, 22, 26, 26, 20, 24, 23, 22, 25, 21, 22, 22, 22, 21, 29, 19, 16, 31, 27, 31, 21, 25, 17, 20, 22, 40, 30, 23,
+        21, 23, 37, 17, 21, 24, 22, 43, 25, 20, 24, 24, 25, 23, 23, 25, 21, 25, 22, 38, 35, 27, 20, 32, 29, 25, 23, 22,
+        22, 25, 17, 22, 42, 30, 24, 30, 27, 24, 21, 26, 25, 25, 27, 19, 21, 21, 23, 32, 20, 25, 28, 24, 40, 27, 22, 20,
+        12, 20, 23, 23, 39, 24, 25, 19, 34, 29, 26, 21, 17, 21, 17, 20, 29, 25, 23, 20, 37, 32, 26, 34, 22, 25, 24, 31,
+        22, 28, 21, 34, 28, 20, 29, 24, 28, 29, 17, 25, 29, 24, 20, 18, 23, 26, 22, 33, 20, 15, 29, 20, 22, 24, 19, 33,
+        42, 25, 26, 42, 22, 23, 24, 21, 19, 20, 22, 21, 28, 28, 24, 25, 21, 32, 21, 36, 20, 27, 29, 29, 26, 27, 21, 22,
+        24, 26, 25, 20, 26, 22, 17, 27, 25, 37, 30, 25, 26, 21, 20, 20, 22, 21, 28, 25, 21, 31, 23, 29, 27, 26, 24, 18,
+        20, 25, 23, 23, 29, 20, 19, 22, 21, 18, 27, 25, 21, 19, 32, 13, 25, 20, 19, 22, 21, 27, 23, 20, 31, 25, 25, 25,
+        22, 19, 28, 26, 16, 29, 21, 21, 21, 21, 18, 17, 23, 21, 21, 36, 25, 21, 23, 25, 23, 20, 23, 25, 20, 22, 23, 20,
+        29, 19, 16, 26, 28, 28, 17, 19, 31, 32, 23, 20, 20, 15, 20, 34, 22, 28, 23, 29, 19, 20, 28, 20, 16, 18, 24, 24,
+        31, 27, 26, 28, 21, 24, 28, 23, 25, 38, 27, 20, 21, 29, 18, 20, 28, 30, 17, 28, 22, 24, 23, 26, 27, 29, 38, 38,
+        27, 26, 25, 20, 18, 24, 22, 28, 21, 27, 23, 15, 23, 20, 18, 25, 16, 27, 21, 23, 32, 18, 26, 24, 22, 22, 27, 22,
+        19, 30, 24, 20, 21, 25, 26, 20, 21, 24, 26, 23, 21, 23, 24, 25, 24, 18, 26, 19, 27, 16, 27, 25, 24, 20, 22, 25,
+        21, 22, 29, 20, 30, 19, 19, 21, 25, 36, 20, 24, 24, 23, 22, 22, 29, 22, 25, 21, 27, 25, 23, 24, 23, 30, 21, 28,
+        25, 21, 26, 19, 22, 15, 18, 31, 22, 22, 19, 31, 23, 27, 30, 22, 17, 26, 22, 24, 24, 37, 29, 24, 41, 26, 20, 25,
+        25, 22, 20, 19, 42, 17, 26, 21, 22, 27, 32, 16, 19, 26, 24, 24, 18, 21, 27, 26, 32, 24, 21, 17, 18, 29, 18, 27,
+        30, 23, 29, 23, 23, 22, 17, 22, 26, 20, 27, 14, 20, 20, 24, 23, 24, 16, 25, 26, 22, 21, 26, 23, 23, 24, 22, 22,
+        24, 20, 21, 21, 32, 26, 23, 26, 24, 28, 40, 28, 27, 27, 24, 19, 19, 27, 27, 24, 19, 19, 26, 21, 24, 32, 20, 32,
+        20, 26, 21, 23, 22, 34, 22, 25, 31, 20, 20, 19, 24, 28, 24, 22, 32, 26, 19, 28, 22, 22, 22, 21, 24, 22, 27, 26,
+        23, 22, 31, 19, 22, 29, 30, 18, 24, 19, 25, 19, 20, 27, 27, 20, 20, 32, 31, 24, 23, 16, 25, 21, 26, 21, 39, 26,
+        31, 35, 24, 28, 24, 19, 24, 24, 24, 24, 19, 25, 25, 27, 24, 23, 36, 27, 33, 25, 34, 22, 23, 28, 20, 24, 22, 28,
+        24, 21, 28, 33, 19, 23, 24, 23, 26, 25, 24, 25, 22, 18, 34, 21, 28, 26, 29, 30, 27, 26, 21, 27, 17, 27, 29, 23,
+        23, 26, 25, 25, 19, 28, 29, 24, 31, 17, 26, 17, 29, 30, 28, 20, 24, 23, 40, 23, 26, 21, 21, 25, 28, 22, 26, 36,
+        18, 25, 20, 28, 24, 29, 34, 28, 21, 22, 24, 20, 30, 21, 19, 27, 27]
+labels:
+  - snippet: tiff-volume-csv-manifest-canvas-i321
+    urls: ["https://allencell.s3.amazonaws.com/aics/NPM1_single_cell_drug_perturbations/manifest.csv"]
+    params:
+      column: CellId
+      files: "single_cell/nucleus/{name}.tiff"
+      canvas: [43, 198, 201]
+      count: 1025
+      depths: [
+        27, 27, 26, 28, 20, 15, 15, 27, 22, 22, 22, 26, 19, 28, 26, 20, 34, 25, 28, 21, 24, 21, 21, 22, 28, 32, 15, 20,
+        38, 21, 29, 24, 22, 31, 22, 24, 38, 24, 25, 29, 30, 33, 26, 35, 22, 22, 19, 24, 27, 31, 27, 23, 25, 27, 23, 26,
+        19, 22, 25, 27, 17, 29, 25, 25, 25, 36, 21, 27, 34, 26, 18, 23, 17, 27, 23, 18, 26, 29, 20, 27, 26, 32, 21, 30,
+        23, 19, 25, 27, 28, 21, 22, 27, 29, 31, 22, 26, 27, 24, 26, 24, 26, 24, 22, 27, 30, 26, 22, 20, 27, 21, 23, 27,
+        26, 17, 26, 23, 25, 20, 18, 27, 26, 29, 24, 26, 24, 31, 21, 28, 25, 25, 20, 20, 22, 19, 22, 22, 27, 25, 32, 17,
+        24, 26, 23, 28, 30, 31, 26, 21, 26, 19, 28, 25, 26, 19, 19, 28, 23, 19, 21, 26, 21, 24, 21, 36, 21, 22, 24, 19,
+        17, 17, 18, 24, 27, 27, 26, 33, 29, 28, 19, 15, 15, 24, 25, 25, 25, 24, 24, 17, 19, 26, 29, 22, 22, 21, 19, 23,
+        32, 22, 24, 19, 26, 20, 27, 22, 19, 27, 25, 29, 20, 19, 33, 26, 19, 30, 19, 26, 17, 21, 19, 35, 35, 17, 26, 16,
+        26, 22, 27, 26, 25, 31, 16, 17, 24, 26, 22, 29, 22, 21, 20, 27, 24, 21, 25, 28, 20, 22, 21, 35, 31, 22, 35, 19,
+        23, 31, 20, 22, 25, 29, 32, 29, 24, 20, 18, 20, 25, 32, 16, 24, 22, 26, 20, 34, 18, 22, 23, 27, 25, 24, 20, 31,
+        30, 24, 31, 29, 24, 26, 28, 28, 21, 21, 24, 26, 17, 29, 23, 26, 28, 22, 26, 20, 22, 24, 24, 27, 22, 27, 17, 43,
+        18, 22, 22, 31, 25, 19, 32, 30, 27, 23, 27, 25, 21, 32, 17, 26, 25, 24, 21, 27, 24, 22, 24, 37, 23, 17, 26, 26,
+        24, 21, 23, 34, 21, 28, 26, 21, 18, 25, 26, 19, 29, 24, 26, 23, 25, 19, 21, 26, 25, 36, 33, 23, 26, 26, 29, 20,
+        22, 22, 26, 26, 20, 24, 23, 22, 25, 21, 22, 22, 22, 21, 29, 19, 16, 31, 27, 31, 21, 25, 17, 20, 22, 40, 30, 23,
+        21, 23, 37, 17, 21, 24, 22, 43, 25, 20, 24, 24, 25, 23, 23, 25, 21, 25, 22, 38, 35, 27, 20, 32, 29, 25, 23, 22,
+        22, 25, 17, 22, 42, 30, 24, 30, 27, 24, 21, 26, 25, 25, 27, 19, 21, 21, 23, 32, 20, 25, 28, 24, 40, 27, 22, 20,
+        12, 20, 23, 23, 39, 24, 25, 19, 34, 29, 26, 21, 17, 21, 17, 20, 29, 25, 23, 20, 37, 32, 26, 34, 22, 25, 24, 31,
+        22, 28, 21, 34, 28, 20, 29, 24, 28, 29, 17, 25, 29, 24, 20, 18, 23, 26, 22, 33, 20, 15, 29, 20, 22, 24, 19, 33,
+        42, 25, 26, 42, 22, 23, 24, 21, 19, 20, 22, 21, 28, 28, 24, 25, 21, 32, 21, 36, 20, 27, 29, 29, 26, 27, 21, 22,
+        24, 26, 25, 20, 26, 22, 17, 27, 25, 37, 30, 25, 26, 21, 20, 20, 22, 21, 28, 25, 21, 31, 23, 29, 27, 26, 24, 18,
+        20, 25, 23, 23, 29, 20, 19, 22, 21, 18, 27, 25, 21, 19, 32, 13, 25, 20, 19, 22, 21, 27, 23, 20, 31, 25, 25, 25,
+        22, 19, 28, 26, 16, 29, 21, 21, 21, 21, 18, 17, 23, 21, 21, 36, 25, 21, 23, 25, 23, 20, 23, 25, 20, 22, 23, 20,
+        29, 19, 16, 26, 28, 28, 17, 19, 31, 32, 23, 20, 20, 15, 20, 34, 22, 28, 23, 29, 19, 20, 28, 20, 16, 18, 24, 24,
+        31, 27, 26, 28, 21, 24, 28, 23, 25, 38, 27, 20, 21, 29, 18, 20, 28, 30, 17, 28, 22, 24, 23, 26, 27, 29, 38, 38,
+        27, 26, 25, 20, 18, 24, 22, 28, 21, 27, 23, 15, 23, 20, 18, 25, 16, 27, 21, 23, 32, 18, 26, 24, 22, 22, 27, 22,
+        19, 30, 24, 20, 21, 25, 26, 20, 21, 24, 26, 23, 21, 23, 24, 25, 24, 18, 26, 19, 27, 16, 27, 25, 24, 20, 22, 25,
+        21, 22, 29, 20, 30, 19, 19, 21, 25, 36, 20, 24, 24, 23, 22, 22, 29, 22, 25, 21, 27, 25, 23, 24, 23, 30, 21, 28,
+        25, 21, 26, 19, 22, 15, 18, 31, 22, 22, 19, 31, 23, 27, 30, 22, 17, 26, 22, 24, 24, 37, 29, 24, 41, 26, 20, 25,
+        25, 22, 20, 19, 42, 17, 26, 21, 22, 27, 32, 16, 19, 26, 24, 24, 18, 21, 27, 26, 32, 24, 21, 17, 18, 29, 18, 27,
+        30, 23, 29, 23, 23, 22, 17, 22, 26, 20, 27, 14, 20, 20, 24, 23, 24, 16, 25, 26, 22, 21, 26, 23, 23, 24, 22, 22,
+        24, 20, 21, 21, 32, 26, 23, 26, 24, 28, 40, 28, 27, 27, 24, 19, 19, 27, 27, 24, 19, 19, 26, 21, 24, 32, 20, 32,
+        20, 26, 21, 23, 22, 34, 22, 25, 31, 20, 20, 19, 24, 28, 24, 22, 32, 26, 19, 28, 22, 22, 22, 21, 24, 22, 27, 26,
+        23, 22, 31, 19, 22, 29, 30, 18, 24, 19, 25, 19, 20, 27, 27, 20, 20, 32, 31, 24, 23, 16, 25, 21, 26, 21, 39, 26,
+        31, 35, 24, 28, 24, 19, 24, 24, 24, 24, 19, 25, 25, 27, 24, 23, 36, 27, 33, 25, 34, 22, 23, 28, 20, 24, 22, 28,
+        24, 21, 28, 33, 19, 23, 24, 23, 26, 25, 24, 25, 22, 18, 34, 21, 28, 26, 29, 30, 27, 26, 21, 27, 17, 27, 29, 23,
+        23, 26, 25, 25, 19, 28, 29, 24, 31, 17, 26, 17, 29, 30, 28, 20, 24, 23, 40, 23, 26, 21, 21, 25, 28, 22, 26, 36,
+        18, 25, 20, 28, 24, 29, 34, 28, 21, 22, 24, 20, 30, 21, 19, 27, 27]
+    pairs_with: 0
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-volume-csv-manifest-canvas-i321 instead of the draft's tiff-zip-member-4: the draft binds the record's sample cell only (1 of 1,025), because the S3 prefix cannot be listed (`harness list` of single_cell/struc_raw/ answers 404) and tiff-csv-manifest-canvas-i291 reads single-page files only. The dataset's manifest.csv has one row per cell, so this snippet takes the file names from it and reads the multi-page volumes; all 1,025 raw/nucleus pairs are bound"
+  - "urls: the manifest, https://allencell.s3.amazonaws.com/aics/NPM1_single_cell_drug_perturbations/manifest.csv (469,397 bytes, header + 1,025 rows; columns '', CellId, crop_seg, crop_seg_nuc, condition, split_bal, ..., plate_id, crop_raw), beside the record's download_url"
+  - "column CellId, files 'single_cell/struc_raw/{name}.tiff' on the raw and 'single_cell/nucleus/{name}.tiff' on the label: the record's layout (<CellId>.tiff in both folders) and its sample urls; the manifest's crop_raw and crop_seg_nuc cells are ./single_cell/struc_raw/<CellId>.tiff and ./single_cell/nucleus/<CellId>.tiff in all 1,025 rows. Every one of the 2,050 urls answered with a TIFF header"
+  - "pairing: nucleus/<CellId>.tiff pairs with struc_raw/<CellId>.tiff by file name on the same grid (record alignment_notes). Raw and label take the same manifest and the same params but `files`, so they hold the same rows in the same order (sorted by CellId) and slot k of the label is the mask of slot k of the raw. Checked on the data: all 1,025 masks have their raw's shape (first IFD of every file), in 45 cells read whole the raw is 0 wherever the mask is 0, and in crop previews the outlines lie on the nuclei"
+  - "canvas [43, 198, 201] (depth, height, width): the cells differ in all three (1,016 shapes among 1,025 cells; depth 12 to 43, height 50 to 198, width 55 to 201) and an array has one shape, so each cell's planes lie on a canvas of 198x201 with the cell at the top left and 0 beyond it, and the cells follow each other along z in the order of their CellId (as strings). The canvas is the one the snippet names when it is left out (it reads every selected file's header), and the same as the largest depth, height and width found by reading all 2,050 first IFDs apart from the harness. The manifest has no shape column, so the cells cannot be divided into size classes by it"
+  - "depths: each cell's number of planes in CellId order, copied from the same error (1,025 entries, sum 25,003; equal to the depths of both the raw and the mask files read apart). With them a cell takes its own planes only, so the array is 25,003 x 198 x 201 and no plane is fill only; without them every cell would take 43 planes (44,075 in all, 43% of them constant 0), and 2 of 12 runs of `harness crop --n 4` then made 3 crops only. A file whose depth is not its entry raises when it is read"
+  - "what the fill is: the 0 beyond a cell's height and width is not data; a cell covers 35% of its 198x201 plane on average. The raw crops are themselves 0 outside the nucleus mask (checked in 45 cells), so the fill continues their own background, and in the label it reads as 'not this nucleus'. z is depth within a cell only: the planes of neighbouring cells follow each other. One cell per array (where: {CellId: <id>}, no canvas) has no fill but needs 2,050 binding entries and 1 MiB per file at every open"
+  - "count 1025: the manifest's rows. Open fails if the manifest changes that number, instead of shifting the slots"
+  - "axes zyx, no override: each file is a tifffile 'shaped' series QYX (27 pages for the sample cell), which the snippet reads as zyx, as record technical.arrays states; raw float64, label int64, uncompressed"
+  - "label_key auto_pred-nucleus-semantic, segmentation_type binary (from the draft): annotations.source automatic -> auto_pred; class nucleus from the record's classes (id 1 = nucleus); encoding binary. The 45 masks read whole hold 0 and 1 only"
+  - "single_cell/struc_classical (nucleoli) is not bound: it is on another grid than the raw (97x129x117 against 27x120x108 for the sample cell), the record gives its alignment and voxel size as unknown and its OME header has no physical size, so it has no raw to pair with"
+  - "voxel size: the files carry none (TIFF resolution 1/1, unit NONE; the snippet reports None); the record's 108 x 108 x 290 nm is the FOV acquisition size from the paper"
+  - "the file urls are made by the snippet and are not binding urls: `harness fetch` and the stage's prefetch stage the manifest only, and the files' blocks are fetched when they are read (README, Known limits)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,22 @@
+record: figshare-26506552-jrc-mus-pancreas-1-nuclei-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: n5-http-i359
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-pancreas-1/jrc_mus-pancreas-1.n5/em/fibsem-uint16/s4/attributes.json"]
+    params: {}
+labels:
+  - snippet: ome-zarr2-http
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-pancreas-1/jrc_mus-pancreas-1.zarr/recon-1/labels/inference/segmentations/nuc/s0/.zarray"]
+    params: {}
+    pairs_with: 0
+    label_key: proofread-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "n5-http-i359 for the raw: the EM exists only as an N5 array (record: format n5, gzip, blocks of 96; the zarr's recon-1/em is empty and recon-1/em/fibsem-uint16/s4/.zarray answers 404), in an S3 bucket read over https with no directory index, so dimensions, blockSize, dataType and compression come from the dataset's attributes.json and the block objects are named from them. The draft's zarr2-http was bound only to show the failure"
+  - "raw url is the record's technical.sample.urls[0] (the multiscale group em/fibsem-uint16) with '/s4/attributes.json' appended: the snippet reads one dataset, not the group (bound to the group it raises an error that lists s0..s5 with their shapes and voxel sizes), and attributes.json is an object that exists, so `harness fetch` and the prefetch of `harness stage`, which fetch every binding url whole, get a file with validators instead of the directory's 404"
+  - "level s4, not the full resolution s0 the record's shape [7312, 5000, 7500] describes: the label exists only on the 16x grid. s4's attributes.json gives dimensions [469, 313, 457] (x, y, z), presented reversed as z, y, x [457, 313, 469], with transform scale z 54.4, y 64, x 64 nm and translate [25.5, 30, 30] nm; the label's multiscales give nuc/s0 the same scale and translation and its .zarray the same shape [457, 313, 469] (record: 'same scale, translation and shape as EM s4'). Voxel size 54.4 x 64 x 64 nm is 16x the record's 3.4 x 4 x 4 nm"
+  - "no params on the raw: axes zyx is the snippet's default for three dimensions (N5 stores x, y, z; the group's attributes.json says axes x, y, z and the dataset's transform names z, y, x for the reversed order)"
+  - "label is nuc/s0 of the OME-Zarr multiscale (record: zyx [457, 313, 469] uint16, zstd, encoding instance-ids), read with ome-zarr2-http through its .zarray as that snippet's README prefers; it passed smoke alone before this snippet existed"
+  - "the pairing was looked at, not only compared by shape: in 4 crops of `harness crop` the label outlines of `harness preview` lie on the nuclei of the EM, which also shows that the N5 blocks are read in the right axis order"
+  - "label_key proofread-nucleus-instance, segmentation_type instance: annotations.source proofread and class nucleus are the match agent's reading of the record (title: 'Refined, automatic nuclei segmentations', path .../segmentations/nuc), encoding instance-ids. `harness describe --binding` agrees with instance: on 5 planes through z the label has 6 to 9 ids each, every id one connected component"

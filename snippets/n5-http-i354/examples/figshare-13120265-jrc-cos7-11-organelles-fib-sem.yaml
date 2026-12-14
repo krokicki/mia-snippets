@@ -1,0 +1,36 @@
+record: figshare-13120265-jrc-cos7-11-organelles-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: n5-http-i354
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_cos7-11/jrc_cos7-11.n5/em/fibsem-uint16/s0/attributes.json"]
+    params: {}
+labels:
+  - snippet: n5-http-i354
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_cos7-11/jrc_cos7-11.n5/labels/mito_seg/s1/attributes.json"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_cos7-11/jrc_cos7-11.n5/em/fibsem-uint16/s0/attributes.json"}
+    pairs_with: 0
+    label_key: auto_pred-mitochondria-instance
+    segmentation_type: instance
+  - snippet: n5-http-i354
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_cos7-11/jrc_cos7-11.n5/labels/er_seg/s1/attributes.json"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_cos7-11/jrc_cos7-11.n5/em/fibsem-uint16/s0/attributes.json"}
+    pairs_with: 0
+    label_key: auto_pred-endoplasmic_reticulum-instance
+    segmentation_type: instance
+  - snippet: n5-http-i354
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_cos7-11/jrc_cos7-11.n5/labels/mito-mem_seg/s1/attributes.json"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_cos7-11/jrc_cos7-11.n5/em/fibsem-uint16/s0/attributes.json"}
+    pairs_with: 0
+    label_key: auto_pred-mitochondrial_membrane-instance
+    segmentation_type: instance
+reasons:
+  - "n5-http-i354: the record's arrays are N5 datasets (format n5: attributes.json and gzip blocks with the N5 block header) in an S3 bucket read over https, which has no directory index, so dimensions, blockSize, dataType and compression come from each dataset's attributes.json and the block object names <x>/<y>/<z> are derived from them; the draft's zarr2-http was bound only to show the failure (no .zarray)"
+  - "urls are the record's group roots (technical.sample.urls) with the level and '/attributes.json' appended: the snippet takes a dataset directory or its attributes.json, and the attributes.json is an object that exists, so `harness fetch` and the prefetch of `harness stage`, which fetch every binding url whole, get a file with validators instead of the directory's 404"
+  - "raw: em/fibsem-uint16 level s0, the full-resolution EM (attributes.json: dimensions [8750, 1200, 12664] in N5's x, y, z order, uint16, gzip, blockSize 96^3, transform scale 8 nm, translate 0), presented as zyx 12664 x 1200 x 8750, the record's shape, with voxel size 8 x 8 x 8 nm, the record's"
+  - "labels at level s1, not s0: each segmentation's s0 is 4 nm, zyx 25328 x 2400 x 17500, twice the EM grid, and a reader does not resample; s1 is the level on the EM's 8 nm grid (dimensions [8750, 1200, 12664], transform scale 8 nm), so it pairs with the raw voxel for voxel"
+  - "grid on each label = the raw's url: the label is presented on the raw's voxel grid, which checks that both have the same voxel size (8 nm) and places the label by the two transform.translate values instead of assuming them. The labels' s1 has translate 2 nm against the raw's 0, the centre shift of a 2x downsampling of the 4 nm s0, i.e. a quarter of a voxel: it rounds to a shift of 0 voxels, label voxel k is presented at raw voxel k, and the quarter voxel is left as it is (nothing is resampled)"
+  - "label 0 label_key auto_pred-mitochondria-instance, segmentation_type instance: annotations.source automatic -> auto_pred; mito_seg -> mitochondria; the record gives encoding instance-ids, and `harness describe --binding` agrees: 2, 3 and 12 distinct ids (133 to 616) in the central 1024 x 1024 window of the three planes that hold any, a median of 1 to 5 connected components per id (a mitochondrion is a tube that one plane cuts more than once)"
+  - "label 1 label_key auto_pred-endoplasmic_reticulum-instance, segmentation_type instance: the record gives encoding unknown, so the ids were measured with `harness describe --binding` once the dataset could be read. The five planes hold 3 ids (3 to 28) at z 1266, id 45 at z 3799, ids 76 and 82 at z 6332, and id 107 at z 8864 and z 11397: one to three ids a plane, each in many components (up to 209), and the ids rise through the volume rather than repeat as a fixed set. That is the numbering of connected pieces of one class (the ER network, which a plane cuts many times), not class ids, hence instance; uint8, so at most 255 pieces"
+  - "label 2 label_key auto_pred-mitochondrial_membrane-instance, segmentation_type instance: the record's one sampled block was all 0 (encoding unknown), so it was measured with `harness describe --binding`: 16 ids (16 to 145) at z 1266, 24 ids (44 to 369) at z 3799, 76 ids (69 to 616) at z 8864 and none at z 6332 and z 11397, each id in a median of 5 to 26 components (a thin membrane ring broken up at 8 nm). Many ids, with the largest on each plane equal to mito_seg's largest there (145, 369, 616): object ids, not class ids, hence instance"
+  - "missing blocks read as 0: the bucket answers 404 for a block that was never written (mito_seg/s1/0/0/0 and er_seg/s1/34/4/49, for example, where there is no label), while mito-mem_seg stores its empty blocks (s1/68/9/98 is 559 bytes of gzip that decode to 64^3 zeros)"

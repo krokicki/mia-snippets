@@ -1,0 +1,25 @@
+record: bbbc039-u2os-nuclei
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: 6bfe3e6d3aee8cb32e020bcc05ecec34e3d0a845
+raw:
+  - snippet: image-tiles-glob
+    urls:
+      - "https://data.broadinstitute.org/bbbc/BBBC039/images.zip::images/*.tif"
+    params: {}
+labels:
+  - snippet: png-colour-coded-instances-i324
+    urls:
+      - "https://data.broadinstitute.org/bbbc/BBBC039/masks.zip::masks/*.png"
+    params:
+      connectivity: 8
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "raw (from the draft): image-tiles-glob over images.zip::images/*.tif, 200 single-page uint16 520x696 TIFFs, one file per z plane, zyx (200, 520, 696); the pattern is anchored at images/ so the __MACOSX/images/._* sidecars are left out. z is a stack of independent fields of view (record dimensionality 2D), not a volume"
+  - "label on png-colour-coded-instances-i324 instead of the draft's image-tiles-glob: all 200 members of masks.zip::masks/*.png are 8-bit RGBA PNGs (colour type 6, 520x696, chunks IHDR, IDAT, IEND) holding four colours only, [0,0,0], [1,0,0], [2,0,0], [3,0,0], alpha 255 everywhere (counted over all 72,384,000 pixels). The BBBC039 page says nuclei that touch are given different colours and that the masks need decoding into label matrices, so a colour is shared by many nuclei: image-tiles-glob reads the four samples as a c axis and measures 2-3 values with up to 118 components each. This snippet gives every connected region of one non-black colour its own id, as zyx (200, 520, 696) uint32 on the raw's grid"
+  - "connectivity 8, not the default 4 (which the issue's report asks for): read both ways over all 200 planes, the masks hold 23,617 regions with 4 and 23,615 with 8 (the page says around 23,000 nuclei). The two differ in two places only, plane 116 and plane 166, and in both the extra region of connectivity 4 is a 2-pixel and a 1-pixel corner of a nucleus of 663 and 852 pixels: pixels of that nucleus's colour that touch it by a corner and are cut off from it by the neighbouring nucleus of another colour. With 8 they stay with their nucleus, and no two nuclei are merged anywhere (those two joins are the only ones). The price is that on these two planes one id has two 4-connected components, which is what harness describe --binding counts"
+  - "pairing: masks.zip::masks/*.png and images.zip::images/*.tif expand to 200 names each with the same stems in the same order (.png for .tif; compared on both zips' listings), so plane z of the label is the mask of plane z of the raw. Checked on the pixels of every 20th plane: the raw's mean inside the labelled pixels is 3.2 to 4.5 times its mean outside"
+  - "ids are per plane: each plane numbers its nuclei from 1 (0 to 231 per plane, median 125), so an id means nothing across z. Planes 68, 138 and 145 have no annotated nucleus and read as all 0. Regions are returned whatever their size: 892 of the 23,615 are smaller than 25 pixels (59 smaller than 10, five of 1 pixel) against a median of 626; the reader does not drop them"
+  - "label_key manual_gt-nucleus-instance and segmentation_type instance (from the draft): annotations.source manual, and the record and the page describe manually annotated single nuclei"
+  - "smoke warns that the label's dtype uint32 is not the record's uint8: the record describes the stored RGBA samples, the array holds the ids decoded from them"

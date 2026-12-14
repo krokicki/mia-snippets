@@ -1,0 +1,29 @@
+record: figshare-24135486-jrc-mus-liver-zon-2-fib-sem
+record_commit: cc6b7bad8d07d19569c2682febfebff9b976893a
+snippets_commit: 013a4fd6d12a686950809e05a0682462c798fdbc
+raw:
+  - snippet: ome-zarr2-http-grid-i365
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver-zon-2/jrc_mus-liver-zon-2.zarr/recon-1/em/fibsem-uint8/s2/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver-zon-2/jrc_mus-liver-zon-2.zarr/recon-1/labels/groundtruth/crop355/mito/s0/.zarray"}
+labels:
+  - snippet: ome-zarr2-http-grid-i365
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver-zon-2/jrc_mus-liver-zon-2.zarr/recon-1/labels/groundtruth/crop355/mito/s0/.zarray"]
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-instance
+    segmentation_type: instance
+  - snippet: ome-zarr2-http-grid-i365
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver-zon-2/jrc_mus-liver-zon-2.zarr/recon-1/labels/groundtruth/crop355/perox/s0/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver-zon-2/jrc_mus-liver-zon-2.zarr/recon-1/labels/groundtruth/crop355/mito/s0/.zarray"}
+    pairs_with: 0
+    label_key: manual_gt-peroxisome-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr2-http-grid-i365 for all three arrays: they are levels of OME-Zarr v2 groups (NGFF 0.4 multiscales) in an S3 bucket read over https, which has no directory index, and a ground-truth crop is a small block whose position is given only by its group's multiscales scale and translation. ome-zarr2-http ignores translations and has no grid param, zarr2-http wants .zattrs offset and resolution, which these arrays do not have; the draft bound ome-zarr2-http only to show that failure"
+  - "raw bound at EM level s2: crop355's labels are at 32 x 32 x 32 nm (crop355/mito/.zattrs: s0 scale 32, translation z 352012 y 83212 x 59212 nm), and s2 is the EM level with that voxel size (scale 32, translation 12 nm; s0 is 8 nm). Nothing is resampled: the snippet refuses a grid of another voxel size"
+  - "grid on the raw = the label block crop355/mito/s0, instead of the raw's url on each label as the issue's test read has it: the raw is presented on the block's grid, 200 x 200 x 200 voxels starting at EM s2 index z 11000 y 2600 x 1850 = (352012 - 12) / 32, (83212 - 12) / 32, (59212 - 12) / 32, a whole number of voxels. Only this block was annotated: on the whole level (13334 x 4866 x 6562) the label covers one voxel in 53000 and every other voxel would read 0, the value the file's encoding defines as 'absent', where nothing was looked at; a random crop would almost never hold an annotation. Bound this way every crop lies inside the annotated block. The other direction opens as well (label with grid = the EM s2 url, 13334 x 4866 x 6562, smoke ok) and reads the same voxels at that index"
+  - "the mito label has no params: it is the grid itself. The perox label has grid = the mito level, so that its placement is checked instead of assumed: its own multiscales give the same scale and translation, the shift is 0"
+  - "unknown not set on either label: both level arrays state cellmap.annotation.annotation_type {type: instance_segmentation, encoding: {absent: 0, unknown: 255}} and complement_counts unknown 0 (mito absent 6990588, perox absent 7957755), so no voxel holds the reserved value 255 and nothing has to be decided; the snippet asks for the param where the file does not say so"
+  - "per-class arrays crop355/mito and crop355/perox bound instead of crop355/all: their .zattrs state class_name mito / perox and annotation_type instance_segmentation, while the id-to-name map of 'all' is not stated"
+  - "axes zyx and voxel size 32 nm from the multiscales (axes z, y, x in nanometer; the level's scale). The record's voxel_size_nm 8 is the EM's s0; the crops of this binding are at the labels' 32 nm"
+  - "label keys: annotations.source manual -> manual_gt; classes from cellmap class_name (mito -> mitochondria, perox -> peroxisome); annotation_type instance_segmentation -> instance. Read through the snippet, mito holds 37 ids (1 to 37) over 1009412 voxels, which with the stated 6990588 absent voxels is the whole 200^3 block"

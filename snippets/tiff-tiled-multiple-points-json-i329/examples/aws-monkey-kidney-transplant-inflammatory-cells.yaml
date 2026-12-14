@@ -1,0 +1,141 @@
+record: aws-monkey-kidney-transplant-inflammatory-cells
+record_commit: 472cc7eb5058866a8ff9bdfe01dda7be48d1776e
+snippets_commit: 6bfe3e6d3aee8cb32e020bcc05ecec34e3d0a845
+raw:
+- snippet: tiff-tiled-multiple-points-json-i329
+  urls:
+  - https://monkey-training.s3.us-west-2.amazonaws.com/images/pas-cpg/D_P000019_PAS_CPG.tif
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/D_P000019_inflammatory-cells.json
+  params: {roi: 0}
+- snippet: tiff-tiled-multiple-points-json-i329
+  urls:
+  - https://monkey-training.s3.us-west-2.amazonaws.com/images/pas-cpg/A_P000001_PAS_CPG.tif
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/A_P000001_inflammatory-cells.json
+  params: {roi: 0}
+- snippet: tiff-tiled-multiple-points-json-i329
+  urls:
+  - https://monkey-training.s3.us-west-2.amazonaws.com/images/pas-cpg/A_P000001_PAS_CPG.tif
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/A_P000001_inflammatory-cells.json
+  params: {roi: 1}
+labels:
+- snippet: tiff-tiled-multiple-points-json-i329
+  urls:
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/D_P000019_monocytes.json
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/D_P000019_lymphocytes.json
+  - https://monkey-training.s3.us-west-2.amazonaws.com/images/pas-cpg/D_P000019_PAS_CPG.tif
+  params: {classes: [monocytes, lymphocytes], roi: 0}
+  pairs_with: 0
+  label_key: manual_gt-inflammatory_cell-points
+  segmentation_type: semantic
+- snippet: tiff-tiled-multiple-points-json-i329
+  urls:
+  - https://monkey-training.s3.us-west-2.amazonaws.com/images/tissue-masks/D_P000019_mask.tif
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/D_P000019_inflammatory-cells.json
+  params: {roi: 0}
+  pairs_with: 0
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: binary
+- snippet: tiff-tiled-multiple-points-json-i329
+  urls:
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/A_P000001_monocytes.json
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/A_P000001_lymphocytes.json
+  - https://monkey-training.s3.us-west-2.amazonaws.com/images/pas-cpg/A_P000001_PAS_CPG.tif
+  params: {classes: [monocytes, lymphocytes], roi: 0}
+  pairs_with: 1
+  label_key: manual_gt-inflammatory_cell-points
+  segmentation_type: semantic
+- snippet: tiff-tiled-multiple-points-json-i329
+  urls:
+  - https://monkey-training.s3.us-west-2.amazonaws.com/images/tissue-masks/A_P000001_mask.tif
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/A_P000001_inflammatory-cells.json
+  params: {roi: 0}
+  pairs_with: 1
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: binary
+- snippet: tiff-tiled-multiple-points-json-i329
+  urls:
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/A_P000001_monocytes.json
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/A_P000001_lymphocytes.json
+  - https://monkey-training.s3.us-west-2.amazonaws.com/images/pas-cpg/A_P000001_PAS_CPG.tif
+  params: {classes: [monocytes, lymphocytes], roi: 1}
+  pairs_with: 2
+  label_key: manual_gt-inflammatory_cell-points
+  segmentation_type: semantic
+- snippet: tiff-tiled-multiple-points-json-i329
+  urls:
+  - https://monkey-training.s3.us-west-2.amazonaws.com/images/tissue-masks/A_P000001_mask.tif
+  - https://monkey-training.s3.us-west-2.amazonaws.com/annotations/json_pixel/A_P000001_inflammatory-cells.json
+  params: {roi: 1}
+  pairs_with: 2
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: binary
+reasons:
+- >-
+  Only the PAS-CPG scans are bound as raw, as in the draft: the record says the annotations and tissue masks lie
+  on the PAS-CPG grid, and the alignment of the pas-diagnostic, pas-original and ihc scans is 'unknown' (no
+  transform files).
+- >-
+  Plain URLs, not globs, as in the draft: the bucket gives `harness list` no directory index, so the 81 case
+  names cannot be enumerated; the two cases bound are the ones the record names (D_P000019 in
+  technical.sample.urls, A_P000001 in its notes). Every other case has the same layout by the record and is
+  bound the same way; they were not read here, so they are not claimed.
+- >-
+  tiff-tiled-multiple-points-json-i329 for the raws and the tissue masks instead of the draft's tiff-tiled-http
+  and tiff-pyramid-level: the draft's entries pass smoke as they are, but an example binding names the snippet
+  it tests throughout, and neither of those can present an ROI box. The image form reads the same page 0 tile
+  by tile: cyx uint8 (YCbCr JPEG decoded to RGB, 256 px tiles) for the slides, yx uint8 (LZW, 512 px tiles)
+  for the masks.
+- >-
+  roi on every entry (0 for D_P000019, which has one region of interest; 0 and 1 for A_P000001, which has two,
+  hence two raws of that slide): the cells were annotated only inside the ROI polygons that every annotation
+  file carries in `rois`, 8.7 and 9.0 megapixels of slides of 2,811 and 9,338 megapixels. Bound whole, more
+  than 99.6 % of each label would be empty over tissue full of unmarked inflammatory cells, and a crop drawn
+  there pairs them with an empty label. With roi the raw, its mask and its points are the bounding box of one
+  polygon (D_P000019: rows 50343..53293, columns 7533..11123, 2951x3591; A_P000001: rows 86279..88379,
+  columns 9531..14098, 2101x4568 and rows 88426..89743, columns 19154..20998, 1318x1845), the same box for
+  the three since each takes it from the same `rois`. The raw and the mask list the case's
+  inflammatory-cells.json after the TIFF only to take that box from; the three class files of a case carry
+  identical rois. Without roi the snippet presents the whole page (checked: the same pixels at the box's
+  place).
+- >-
+  one points label per raw from the two class files, classes [monocytes, lymphocytes]: id 1 is a monocyte, id 2
+  a lymphocyte, one pixel per cell at floor(x), floor(y) of its `point` (float pixels of PAS-CPG page 0; record:
+  points-table, same-grid), 0 everywhere else. The class is each file's `name` (and its file name), which is
+  what classes lists. <case>_inflammatory-cells.json is left out of the label: it is the union of the two
+  (D_P000019: 281 = 177 + 104 points on the same pixels; A_P000001: 1240 = 771 + 469) and would only repeat
+  them without their class. Two one-class labels (manual_gt-monocyte-points, manual_gt-lymphocyte-points, the
+  issue's other proposal) can be bound with the same snippet, classes [monocytes] and [lymphocytes]; one array
+  was chosen so that a crop has both classes in one file and no two points share a pixel (checked on both
+  cases).
+- >-
+  the annotation urls list the PAS-CPG TIFF last: the JSON holds coordinates only, so the snippet reads the
+  tags of page 0 of that TIFF for the grid (66560x42240 and 95744x97536) and the pixel size; none of its
+  pixels is read for the label. The annotation stem (D_P000019_monocytes) differs from the image stem
+  (D_P000019_PAS_CPG), so the pairing is stated by listing the files together, not derived from names.
+- >-
+  placement checked on the data, with no flip, transpose or offset: the mean of R, G, B at the marked pixels
+  is 77.1 (D_P000019) and 99.4 and 98.7 (the two ROIs of A_P000001), against 147 to 151 and 188 to 196 with
+  the points moved 40 px in each direction, 154 to 163 and 194 to 200 mirrored, 157 to 203 with x and y
+  exchanged, and 162 and 198 to 200 over the ROI tissue: the points sit on the dark nuclei, and drawn on the
+  slide each is on a cell. All 281 points of D_P000019 are in its box and 280 lie on its tissue mask; of the
+  1240 of A_P000001, 782 are in ROI 0's box and 457 in ROI 1's, and one monocyte (x 21001.3, y 89071.2) lies 3
+  columns right of ROI 1's box and so is in neither.
+- >-
+  tissue masks: page 0 of <case>_mask.tif has the slide's shape and holds 0 and 1 only; inside the boxes 1
+  covers 82 %, 73 % and 79 %, and for D_P000019 its 8,672,953 pixels are the file's `area_rois` (8,672,845.8):
+  the mask is the ROI polygon, the area where a missing point means no inflammatory cell. label_key
+  manual_gt-tissue-semantic and segmentation_type binary are the draft's (annotations.source manual; the
+  record calls the files tissue masks; encoding binary).
+- >-
+  label_key manual_gt-inflammatory_cell-points with segmentation_type semantic: source manual and encoding
+  points-table are the record's, and inflammatory cell is the record's name for the two classes together. A
+  pixel holds a class id, not an object id; the label is a points table, one pixel per cell, so 0 is 'no
+  point here', not background. The class word needs a human's confirmation, like the choice of one array
+  over two.
+- >-
+  voxel size 242.0 nm in y and x is the files' own: XResolution and YResolution 4294967295/103938 px/cm on
+  page 0 of the slides (4294967295/103937 on the masks, 241.997 nm), the record's 242 nm, which the
+  json_pixel/json_mm ratio confirms.
+- >-
+  The ASAP XML dots (annotations/xml) and json_mm are not bound: they hold the same points as json_pixel
+  (D_P000019.xml: 177 + 104 dots with the same coordinates).
