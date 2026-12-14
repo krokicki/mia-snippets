@@ -1,0 +1,12 @@
+name: png-rar5-canvas-glob-krokicki-470
+spec_version: 1
+summary: PNG images of differing height and width (grey, RGB or with alpha, 8 or 16 bit) chosen by glob from the members of a RAR 5 archive at a plain URL, one image per z plane ordered by member name, on a canvas the binding gives - each image's pixels unchanged at the top left corner of its plane, 0 below and to the right, a member larger than the canvas raises. Samples are the c axis, all of them or the ones `channels` names (an alpha sample can be left out). The RAR 5 container is read in the snippet (not solid, not encrypted, single volume) - listed from its headers by range, one member per plane by range, a stored member only as far as the last row asked for.
+formats: [png]
+containers: [http]
+params:
+  glob: {type: str, required: false, doc: "needed by every array (declared optional so that the snippet, not the loader, answers a binding without it: the error lists the archive's folders with the kind and number of their files, and so does a glob that matches nothing). An fnmatch pattern over the full member names of the RAR archive (case-sensitive, `*` also crosses `/`), e.g. 'Dataset-Bacteria/Escherichia coli/*.png'; every match is one z plane, sorted by member name. The url is the archive's plain url, never <url>::<member>"}
+  canvas: {type: list, required: false, doc: "[height, width] of every plane, needed when the glob matches more than one member: at least the largest height and the largest width among them. An image sits unchanged at the top left corner of its plane (plane pixel (y, x) is the file's pixel (y, x)) and the rest of the plane is 0. Bind without it and the error states the members' sizes from their PNG headers: of every member when the glob matches 128 at most, of 128 spread through the name order otherwise. A member larger than the canvas raises, naming it and its size: the first at open, the others when a read reaches their plane. Nothing is cropped; reason required in binding"}
+  channels: {type: list, required: false, doc: "0-based indices of the samples that become the c axis, in this order, e.g. [0, 1, 2] for the colours of an RGBA PNG without its alpha. Without it c holds every sample in file order (grey, alpha; red, green, blue; red, green, blue, alpha). An index the files do not have raises with the samples' names; a grey PNG has no c axis and takes no channels; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [hf-mbjamshidi-bacteria-gram-stain-33-types]
+supersedes: null
