@@ -1,0 +1,12 @@
+name: ome-zarr2-http-grid-repeat-krokicki-374
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image (NGFF multiscales, axes from t c z y x) at a plain HTTP(S) URL, optionally presented on the voxel grid of a level of another OME-Zarr v2 image (grid) whose voxels are as large or a whole number of times smaller on each axis, a different number per axis allowed (a label kept at z 32 / y 64 / x 64 nm on its raw's 32 nm level). Each stored voxel is repeated that many times, nearest neighbour, never interpolated, mixed or dropped; the array is placed by the scale and translation both images' multiscales give the two levels (coordinates read as voxel centres), rounded to a whole grid voxel when that moves it by at most a quarter of its own voxel; outside its own extent it reads as fill_value. Chunk keys derived from .zarray, so no directory listing is needed (S3 over https).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of a level array of another OME-Zarr v2 image (directory or .zarray), normally the raw level this label pairs with. The array then has that level's spatial shape and voxel size. On every spatial axis the array's scale must be the grid's times a whole number k >= 1 (1 part in 10^6), which may differ per axis: grid voxel i shows stored voxel (i - shift) // k, the one that holds its centre, shift being where the array's first voxel begins on the grid, (translation - grid translation) / grid scale - (k - 1) / 2, rounded to the nearest whole grid voxel; open raises when the rounding moves the array by more than a quarter of its own voxel (only possible where k is 1). Grid voxels outside the array's extent read as fill_value. A grid coarser than the array on any axis is refused, since stored voxels would have to be dropped; the error lists every pair of levels of the two images that fits, with its repeats, and every level's scale and translation. Reason required in binding"}
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the image has more than one timepoint, not allowed when it has no t axis; a t axis of length 1 is dropped without it. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis. Without it the c axis stays; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-26513119-jrc-hela-h89-1-nuclei-fib-sem]
+supersedes: null
