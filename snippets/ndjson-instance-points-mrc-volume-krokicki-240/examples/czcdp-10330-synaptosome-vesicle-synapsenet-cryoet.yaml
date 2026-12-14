@@ -1,0 +1,34 @@
+record: czcdp-10330-synaptosome-vesicle-synapsenet-cryoet
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10443/24sep24a_Position_108/Reconstructions/VoxelSpacing4.990/Tomograms/100/24sep24a_Position_108.mrc
+    params: {}
+labels:
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10443/24sep24a_Position_108/Reconstructions/VoxelSpacing4.990/Annotations/101/synaptic_vesicle-1.0_segmentationmask.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-vesicle-semantic
+    segmentation_type: binary
+  - snippet: ndjson-instance-points-mrc-volume-krokicki-240
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10443/24sep24a_Position_108/Reconstructions/VoxelSpacing4.990/Annotations/101/synaptic_vesicle-1.0_instancesegmentation.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10443/24sep24a_Position_108/Reconstructions/VoxelSpacing4.990/Tomograms/100/24sep24a_Position_108.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-vesicle-points
+    segmentation_type: instance
+reasons:
+  - "raw: the denoised MRC tomogram of the record's sample run 24sep24a_Position_108 (technical.sample.urls), mrc-http-3 with default params; zyx 370x1264x1264 float32, voxel 0.499 nm, as the record says. Unchanged from the draft"
+  - "label 0: the run's vesicle mask MRC with mrc-http-3, default params (mode 0 without the mode0 param reads int8, the record's dtype); zyx 370x1264x1264 int8 on the raw's grid. segmentation_type binary: record encoding binary, classes [1: synaptic vesicle]. Unchanged from the draft"
+  - "label 1 with ndjson-instance-points-mrc-volume-krokicki-240 in place of the draft's ndjson-points-mrc-volume-krokicki-35, which refuses type instancePoint: the run's instance-points ndjson, then the tomogram of raw 0. The snippet reads the tomogram's 1024-byte header for the grid, so the label is zyx 370x1264x1264 like the raw, and checks that every point lies on it. The file has 43 instancePoint lines (5,660 B) with instance_id 0 to 42, each once (the record's notes give 5-21 vesicles a run from the API's objectCount)"
+  - "label 1 values: instance_id + 1, so 1 to 43 (uint16). The file's ids count from 0 and 0 is the label's background; the snippet adds 1 to every id of every file, so a value is always the file's instance_id + 1"
+  - "label 1, no params: each point marks its one voxel (plane = floor(location.z), row = floor(location.y) from the first stored MRC row, column = floor(location.x)), which is all the file states as a position; it gives no size. The frame was checked against label 0 of this run: read this way 42 of the 43 points lie inside the vesicle mask (the 43rd, instance_id 24, is 6 voxels from it), and with y, x or z mirrored or x and y swapped 2, 5, 12 and 2 do (the mask covers 2.1 % of the volume). A human who wants a visible mark can set radius (a ball in voxels; the mask's vesicles are a median of 84 voxels across); it is a mark size, not the vesicle's extent"
+  - "label 1 segmentation_type instance: each point is one vesicle and holds its own id; the binding schema has no points type. Background 0 means 'no vesicle centre here': 43 voxels of the volume are labelled, on 41 of its 370 planes"
+  - "label keys: annotations.source automatic -> auto_pred; class synaptic vesicle -> vesicle; binary -> semantic (auto_pred-vesicle-semantic), points-table -> points (auto_pred-vesicle-points); downloads.json has no labels list. Unchanged from the draft"
+  - "only run 24sep24a_Position_108 is bound, and of its two tomograms only Tomograms/100: the record names file URLs for these alone and the host has no directory index (harness list .../10443/: 404), so the other 69 runs cannot be bound from this record. Unchanged from the draft"
+  - "the label 1 dtype warning is expected: the record gives the ndjson's dtype as 'unknown'; the painted ids are uint16"
