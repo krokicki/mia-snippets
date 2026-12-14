@@ -1,0 +1,51 @@
+record: figshare-26367562-msc-confluence-abnormal-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: dd48766920f6e19e9b3afad689a341f7b826844f
+raw:
+  - snippet: jpeg-voc-zip-fractional-boxes-krokicki-457
+    urls: ["https://ndownloader.figshare.com/files/47913253"]
+    params:
+      images: "data/A_singlestack/JPEGImages/*.jpg"
+      annotations: "data/A_singlestack/Annotations/*.xml"
+      skip: ["0_107"]
+  - snippet: jpeg-voc-zip-fractional-boxes-krokicki-457
+    urls: ["https://ndownloader.figshare.com/files/47913253"]
+    params:
+      images: "data/B_multistack/JPEGImages/*.jpg"
+      annotations: "data/B_multistack/Annotations/*.xml"
+labels:
+  - snippet: jpeg-voc-zip-fractional-boxes-krokicki-457
+    urls: ["https://ndownloader.figshare.com/files/47913253"]
+    params:
+      images: "data/A_singlestack/JPEGImages/*.jpg"
+      annotations: "data/A_singlestack/Annotations/*.xml"
+      skip: ["0_107"]
+      boxes: instance
+      classes: [Flatten]
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: jpeg-voc-zip-fractional-boxes-krokicki-457
+    urls: ["https://ndownloader.figshare.com/files/47913253"]
+    params:
+      images: "data/B_multistack/JPEGImages/*.jpg"
+      annotations: "data/B_multistack/Annotations/*.xml"
+      boxes: instance
+      classes: [Marking]
+    pairs_with: 1
+    label_key: unknown-marking-instance
+    segmentation_type: instance
+reasons:
+  - "jpeg-voc-zip-fractional-boxes-krokicki-457 instead of the draft's tiff-jpeg-voc-zip-glob: every one of the 687 boxes has at least one fractional corner (A 2_36.xml <xmin> 302.92063492063494, B 0_1.xml <xmin> 1124.2475247524753), which tiff-jpeg-voc-zip-glob and jpeg-voc-zip-canvas-krokicki-28 refuse; jpeg-xml-boxes-numbers takes them but looks for the JPEG beside the XML (Annotations/0_1.jpg), and the JPEGs are in JPEGImages/. This snippet pairs JPEGImages/<name>.jpg with Annotations/<name>.xml and takes fractional corners"
+  - "rounding of the corners, the snippet's rule and not a param: a box fills every pixel it touches, xmin and ymin floored, xmax and ymax ceiled (as jpeg-xml-boxes-numbers rounds). A 0_11.xml's first box, x 844.19..1107.68 and y 461.84..745.97, is columns 844..1107 and rows 461..745; a whole far corner is exclusive, so B 0_1.xml's <xmax>1279</xmax> ends at column 1278 of 1280. A painted box is at most one pixel larger on each side than under any other rounding. The corners' fractions have the denominators 63 or a divisor of it (A) and 101, 99 or 9 (B), so they look like boxes drawn on a scaled view; the files do not say which pixel convention the tool used"
+  - "urls: the zip itself, with the folders in params.images and params.annotations, not the draft's `<zip>::<glob>` urls: the snippet has to see both folders to pair an image with its XML, and all 4,435 members are deflated, so member urls would be one request per file (2,265 for the four arrays) where the zip is one 388 MB download. Read by range, harness smoke (four opens, one patch of raw 0 and its label) cost 5.3 MB: the zip's directory, the 1,132 XMLs, which lie together (A's in the first 165 KB, B's in 123 KB at 296 MB), and one JPEG"
+  - "images and annotations are given alike to each raw and its label, so both hold the same file in the same plane: the snippet pairs JPEG and XML by file name and raises on a file without partner. Two raws, one per folder, as in the draft and the record's two raw arrays: A_singlestack is 719 planes of 1536x2048, B_multistack 413 planes of 960x1280, each stated by every XML's <size> and checked against each JPEG as it is read (all 1,132 agree). Planes are in name order as strings (0_1, 0_10, 0_100, ...); they are independent photographs, not a volume (record dimensionality 2D), and RGB is kept as c"
+  - "skip [\"0_107\"] for A (raw and label alike), instead of the draft's six globs: Annotations/0_107.xml has no JPEGImages/0_107.jpg (720 XMLs, 719 JPEGs; no image lacks an XML), so there are no pixels to pair it with, and it holds no <object>, so no box is lost. The name is quoted: YAML reads an unquoted 0_107 as a number. B needs no skip (413 and 413)"
+  - "the VOC XMLs, not the YOLO tables or train.csv (the match agent's finding): A 0_11.xml has two Flatten boxes while ALL/labels/0_11.txt and train.csv have one row for it, and the YOLO class id is the file-name prefix 0..3, not a box class. The YOLOv8_training_data/ALL images have exactly the names of the 165 (A) and 377 (B) images whose XML has an <object>, and by the zip's CRCs are the same bytes as the JPEGImages files (all but one of B's); the other 554 planes of A and 36 of B have an XML without <object> and are all-background planes of the label, as the issue asks"
+  - "classes [Flatten] for A (record classes; 230 objects, all named Flatten) and [Marking] for B (457 objects, all named Marking, not Flatten as the record says for both): the snippet reads every XML at open and refuses a name that is not listed, so there is no other name"
+  - "boxes instance, segmentation_type instance: one class per subset, each box filled with its object number in its file (ids restart in every plane). They are filled rectangles, not outlines of cells (record encoding boxes-table): 0.8% of A's pixels and 4.1% of B's lie in a box, and a consumer must not take them for pixel-accurate masks. NEEDS A HUMAN DECISION, as for every boxes-table label: whether filled boxes may be published as an instance label. Nine pairs of boxes overlap (in 5 planes of A, 3 of B); the smaller box is on top and no box is hidden completely"
+  - "label_key unknown-cell-instance (A): annotations.source is unknown; the boxes mark abnormal (flattened) cells, class cell; in the two images looked at (0_11, 2_36) each box frames a broad, spread-out cell. unknown-marking-instance (B): class slug from the XML's <name>. NEEDS A HUMAN LOOK, B's label may have to be dropped: what Marking marks is not documented, and it is not cells. In the three images looked at (0_1, 3_27 and the plane of a test crop) each box frames a dark blue, out-of-focus blot at the image's edge, as a pen mark on the flask would look; 306 of the 457 boxes end at the right edge (xmax 1279) and 62 start at the left (xmin 0). The page says only single-stack images carry abnormal-cell boxes"
+  - "tested on all files: all 1,132 image planes and 1,132 box planes read through the snippet equal a separate reading of a downloaded copy of the zip (zipfile, imagecodecs, ElementTree and a per-pixel rasterisation), among them the files the issue names: A 0_1 (plane 0, no object, all 0), A 0_11 (plane 11, two boxes), A 2_36 (plane 569), A 3_55 (plane 689) and B 0_1 (plane 0, two boxes)"
+  - "voxel size: none; the snippet reports None (JPEG and VOC XML carry no pixel size) and the record's voxel_size_nm is null"
+  - "not bound: YOLOv8_training_data/ (copies of a subset of the images, and tables whose class id is the file-name prefix), train.csv, and the file-name prefix 0..3 itself (likely the confluence class, undocumented), which has no representation in the binding format"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
