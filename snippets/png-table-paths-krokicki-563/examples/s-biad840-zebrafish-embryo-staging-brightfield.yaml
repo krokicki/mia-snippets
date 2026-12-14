@@ -1,0 +1,34 @@
+record: s-biad840-zebrafish-embryo-staging-brightfield
+record_commit: 2bb3409cf2bffde285db4b1d7b026011899bc95a
+snippets_commit: 74cc559246efd997cd339ad9a8acfc3e237e3f6c
+raw:
+  # raw 0: Dataset_C, the plate incubated at 28.5 C: 16,512 PNGs (172 folders x 96 embryos); zyx (16512, 966, 1155)
+  - snippet: png-table-paths-krokicki-563
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/Princeton_Data/file_list.tsv"]
+    params:
+      column: Files
+      base: "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/"
+      pattern: "Princeton_Data/Dataset_C/*"
+      count: 16512
+  # raw 1: Dataset_D, the plate incubated at 25 C: 16,896 PNGs (176 folders x 96 embryos); zyx (16896, 966, 1155)
+  - snippet: png-table-paths-krokicki-563
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/Princeton_Data/file_list.tsv"]
+    params:
+      column: Files
+      base: "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/"
+      pattern: "Princeton_Data/Dataset_D/*"
+      count: 16896
+labels: []
+reasons:
+  - "png-table-paths-krokicki-563 instead of the draft's png-csv-boxes-table: that snippet refuses this table's cells because they are paths ('not a bare file name') and cannot choose rows; tiff-tsv-manifest-folder-channels-krokicki-472 refuses the spaces in them and reads TIFF only; image-tiles-glob-krokicki-344 would need 348 directory listings, which this host answers with 502 Bad Gateway or an empty index (the earlier crop job died on the third listing), or 33,408 urls in the binding. This snippet takes every file's path from the deposit's table, percent-encodes it and lists nothing: open fetches the table and one file"
+  - "urls: the table, https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/Princeton_Data/file_list.tsv (2,636,667 bytes; tab-separated, header Files<TAB>HPF<TAB>Incubation Temperature, 33,410 rows), under the record's download_url. delimiter is left at its default, tab"
+  - "column Files: the column that holds each file's path, e.g. 'Princeton_Data/Dataset_C/10/20232103 ZF 15 mins 28.5 C.nd2-0-26.png', spelled with its spaces; the snippet makes them %20 in the file's url"
+  - "base https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/: the paths begin with 'Princeton_Data/', the folder the table itself lies in, so they are relative to the folder above it and not to the table's (the default). Without base the first file answers 404 (.../Princeton_Data/Princeton_Data/Dataset_C/...) and the snippet's error names this folder; with it the record's sample url is the url of plane 0 of raw 0"
+  - "pattern 'Princeton_Data/Dataset_C/*' and 'Princeton_Data/Dataset_D/*': two raw arrays, one per plate, as the issue asks. Dataset_C is the plate filmed at 28.5 C (movie '20232103 ZF 15 mins 28.5 C.nd2', every row's Incubation Temperature 28.5), Dataset_D the one at 25 C ('20232803 ZF 15 mins 25.nd2', 25.0). The table's other two rows, Princeton_Data/Raw/*.nd2 (44.6 and 52.3 GB), match neither pattern: the record's technical.arrays lists only the PNGs, and the snippet raises on a chosen row that names no .png"
+  - "count 16512 and 16896: the rows each pattern chooses (172 folders x 96 embryos, 176 x 96), the record's layout counts for Dataset_C and Dataset_D; together 33,408, the record's n_items. Open fails if the table changes these numbers, instead of shifting z"
+  - "axes zyx, shape (16512, 966, 1155) and (16896, 966, 1155) uint8: one grey 8-bit PNG per z plane (record: axes yx, 966 x 1155, uint8), in the table's row order. z is a stack of independent 2D images (record dimensionality 2D), not depth and not time: within a plate the table lists the HPF folders in string order (10, 10.25, ... 9.75) and the 96 embryos of a folder in string order (0, 1, 10, 11, ...). Plane 0 of raw 0 is Dataset_C/10/...nd2-0-26.png, plane 1536 is Dataset_C/14/...nd2-0-42.png (the folder whose index listed empty), plane 0 of raw 1 is Dataset_D/10/...nd2-0-30.png and its last, 16895, Dataset_D/9.75/...nd2-95-29.png; these and Dataset_C/33/...nd2-45-118.png (plane 9064) read through the snippet equal the files downloaded apart in every pixel"
+  - "values as stored: 0..255 in Dataset_C/10/...-0-26.png (mean 189.4) and 130..255 in Dataset_C/33/...-45-118.png (mean 253.5), the record's two probes. The reader does not normalise; the record leaves normalization unknown"
+  - "labels: [] because the record's annotation is an age per image (the HPF column of file_list.tsv, which equals the folder name in every row), not a label image; technical.notes says no label array is listed"
+  - "voxel size: none; record voxel_size_nm is null, the table has no such column and the PNGs hold no pHYs chunk (IHDR, IDAT and IEND only in the five looked at)"
+  - "the file urls are made by the snippet and are not binding urls: `harness fetch` and the stage's prefetch stage the table only, and the images are staged when they are read (README, Known limits)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

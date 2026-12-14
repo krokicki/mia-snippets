@@ -1,0 +1,16 @@
+name: png-table-paths-krokicki-563
+spec_version: 1
+summary: PNG files named by the rows of a TSV (or CSV) table of paths instead of directory listings, one file per z plane in the table's row order - zyx for grey files, zcyx for colour ones. The one url is the table; `column` holds each file's path, relative to `base` (a folder url, the table's own folder by default), and the path is percent-encoded into the file's url, so it may hold spaces and any other character (`Dataset_C/10/20232103 ZF 15 mins 28.5 C.nd2-0-26.png`). `pattern` and `exclude` (fnmatch on the path) and `where` (cell values) choose an array's rows; rows that name no .png must be left out. `count` pins the number of planes. All files have one height, width, bit depth and colour type; one that differs raises when read, naming it. Open fetches the table and one file; no directory is listed.
+formats: [png]
+containers: [http]
+params:
+  column: {type: str, required: false, doc: "Needed. The table column (by its header) that holds each file's path, e.g. `Files` for rows like `Princeton_Data/Dataset_C/10/20232103 ZF 15 mins 28.5 C.nd2-0-26.png`, written as the file is named: not percent-encoded (the snippet encodes it), folders separated by '/', no '..'. Left out or wrong, the error lists the table's columns and its first row; reason required in binding"}
+  base: {type: str, required: false, doc: "the url of the folder the paths are relative to, ending in '/', e.g. https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/ for a table in .../Files/Princeton_Data/ whose paths begin with Princeton_Data/. Default: the table's own folder. When the first file answers 404, the error lists the table's folder and those above it, and names the likely one; reason required in binding when given"}
+  delimiter: {type: str, required: false, doc: "'tab' (default; a TSV, no quoting) or 'comma' (a CSV, quoted cells allowed): what separates the table's cells; reason required in binding when given"}
+  pattern: {type: list, required: false, doc: "an fnmatch pattern, or a list of them, on the whole path as the table spells it ('*' also matches '/'; case matters): only rows whose path matches one are read, e.g. 'Princeton_Data/Dataset_C/*' for one folder. The error of a pattern that matches nothing, or of rows that name no .png, lists the table's folders with their numbers of rows; reason required in binding"}
+  exclude: {type: list, required: false, doc: "an fnmatch pattern, or a list of them, on the whole path: rows whose path matches one are left out, e.g. 'Princeton_Data/Raw/*'; reason required in binding"}
+  where: {type: dict, required: false, doc: "{column: value} or {column: [values]}: only the rows whose cell in each named column is the value (one of the values), compared as text, are read, e.g. {Incubation Temperature: \"28.5\"}. A value no row has raises with the values the column holds; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of files (z planes) the array must have after `where`, `pattern` and `exclude`. Open fails on another number, so a changed table is noticed instead of shifting z; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [s-biad840-zebrafish-embryo-staging-brightfield]
+supersedes: null
