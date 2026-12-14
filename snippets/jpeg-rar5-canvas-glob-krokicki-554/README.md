@@ -50,8 +50,8 @@ Every choice can be made from this snippet's own errors, which `harness smoke` s
 
   A JPEG's size is in its frame header (SOF), near the start of the file; reading it costs the 1 MiB block of
   the archive it lies in, since the harness reads ranges in such blocks. Every member is measured when the
-  headers of all of them lie in at most 256 blocks (the example's 368 members, 137 MB, lie in about 130: 138 MB
-  and two to four minutes from Zenodo). For a larger set 128 members spread evenly through the name order are
+  headers of all of them lie in at most 256 blocks (the example's 368 members, 137 MB, lie in 131: 138 MB and two to
+  four minutes from Zenodo). For a larger set 128 members spread evenly through the name order are
   read and the error says so: its `the canvas is at least [H, W]` is then a lower bound. A glob of one folder
   at a time gets the full statement where the whole set does not.
 - **`channels`**: the 0-based samples of a colour JPEG that become c, in this order: 0 = red, 1 = green,
@@ -89,8 +89,8 @@ A canvas taken from the full statement of the `canvas` error cannot meet the fir
 
 - **A plane is its member, whole.** A baseline JPEG's rows are one entropy coded stream without an index, and
   `imagecodecs.jpeg_decode` decodes a file whole, so any region of a plane costs reading the member (the
-  example's are 373 KB on average, in one or two 1 MiB blocks) and decoding it (5 to 10 ms for an image of
-  this size). A region that lies wholly in the fill reads the header only.
+  example's are 165 to 694 KB, in one or two 1 MiB blocks) and decoding it (5 ms for the example's first
+  image). A region that lies wholly in the fill reads the header only.
 - The image decoded last is kept, so the c planes of one image, and further boxes on it, are one decode.
 - The decoded array is checked against the frame header (height, width, samples, `uint8`) before it is placed.
 - The frame header is looked for in the member's first 4 KiB, then in four times as much, and so on: an EXIF
@@ -128,8 +128,8 @@ baseline 8-bit RGB JFIF without EXIF):
   narrowest and 10 spread through the name order. All equal. `channels: [1]` equals c = 1 of the same plane.
 - The 8 compressed members were unpacked (CRC32 checked), decoded to the size of their frame header and
   placed with 0 outside it.
-- Every plane of the example's first raw (grayzone, 50 members) was read whole: each decodes, fits its canvas,
-  and is 0 outside its image. The same read of the other three raws stopped at Zenodo answering 503.
+- Every plane of the example's four raws was read whole (368 members): each decodes, fits its canvas, and is 0
+  outside its image.
 - `harness smoke` on the example binding: ok, 4,987,217 bytes (the listing, and the block of each raw's first
   member), 9 s. `harness describe --binding --planes 12` (which failed with `-213` at `n85.jpg`): ok.
   `harness crop --n 8`: 8 crops made, none rejected, 9.2 MB, 23 s. `harness verify`: its only error is
