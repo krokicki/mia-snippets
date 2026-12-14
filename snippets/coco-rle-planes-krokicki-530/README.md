@@ -159,6 +159,12 @@ few-shot subsets were not read):
 n x 1200 x 1920 (n from 53 to 1,362, 4,537 in all), no errors, and as its only warnings that `uint16` is not the
 record's label dtype (`uint8`, `unknown`), once for each of this snippet's 16 arrays. It fetched 48,197,101
 bytes in a run whose cache already held the COCO files and 103 of the PNGs, and took 8.6 minutes, most of them
-waiting out Zenodo's 429 answers. The example binding's `snippets_commit`
-is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the
-worker names a commit that contains the snippet.
+waiting out Zenodo's 429 answers.
+
+`harness crop --n 4` made 4 of 4 crops: two placed on an annotation, with two flakes each, and two drawn at
+random that are background in both labels. In all four the nonzero pixels of this snippet's label are exactly
+those of the class PNG's crop, and the one overlay looked at puts the outlines on faint thin flakes. `harness
+verify` then found one thing, `crop.json has no licence`: the record as the issue quotes it carries none.
+
+The example binding's `snippets_commit` is the commit before this snippet's own (a binding can't name the
+commit that adds it); a binding written by the worker names a commit that contains the snippet.
