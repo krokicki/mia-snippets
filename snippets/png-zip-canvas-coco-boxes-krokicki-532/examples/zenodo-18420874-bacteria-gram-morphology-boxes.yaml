@@ -1,0 +1,69 @@
+record: zenodo-18420874-bacteria-gram-morphology-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: afcaf4ad220cb34e61f33ec02ac4828619e7e53d
+raw:
+  # raw 0: the 1939 pictures of up to 1225x1225
+  - snippet: png-zip-canvas-coco-boxes-krokicki-532
+    urls: &files
+      - "https://zenodo.org/records/18420874/files/bacteria.zip::bacteria/*/images/*.png"
+      - "https://zenodo.org/records/18420874/files/bacteria.zip::bacteria/*/result.json"
+    params: {canvas: [1225, 1225], leave_out_larger: true, alpha: drop}
+  # raw 1: the 33 larger pictures, 1238x1238 to 1532x1532
+  - snippet: png-zip-canvas-coco-boxes-krokicki-532
+    urls: *files
+    params: {canvas: [1532, 1532], larger_than: [1225, 1225], alpha: drop}
+labels:
+  - snippet: png-zip-canvas-coco-boxes-krokicki-532
+    urls: *files
+    params: {canvas: [1225, 1225], leave_out_larger: true, boxes: semantic,
+             classes: &morphology [Bacillus, Coccobacillus, Coccus, Diplobacilli, Diplococci, Palisading, Staphylococci, Streptobacilli, Streptococci]}
+    pairs_with: 0
+    label_key: manual_gt-bacteria_morphology-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-canvas-coco-boxes-krokicki-532
+    urls: *files
+    params: {canvas: [1225, 1225], leave_out_larger: true, boxes: semantic, classes: &gram [Gram-negative, Gram-positive]}
+    pairs_with: 0
+    label_key: manual_gt-gram_stain-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-canvas-coco-boxes-krokicki-532
+    urls: *files
+    params: {canvas: [1225, 1225], leave_out_larger: true, boxes: instance, classes: *morphology}
+    pairs_with: 0
+    label_key: manual_gt-bacteria-instance
+    segmentation_type: instance
+  - snippet: png-zip-canvas-coco-boxes-krokicki-532
+    urls: *files
+    params: {canvas: [1532, 1532], larger_than: [1225, 1225], boxes: semantic, classes: *morphology}
+    pairs_with: 1
+    label_key: manual_gt-bacteria_morphology-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-canvas-coco-boxes-krokicki-532
+    urls: *files
+    params: {canvas: [1532, 1532], larger_than: [1225, 1225], boxes: semantic, classes: *gram}
+    pairs_with: 1
+    label_key: manual_gt-gram_stain-semantic
+    segmentation_type: semantic
+  - snippet: png-zip-canvas-coco-boxes-krokicki-532
+    urls: *files
+    params: {canvas: [1532, 1532], larger_than: [1225, 1225], boxes: instance, classes: *morphology}
+    pairs_with: 1
+    label_key: manual_gt-bacteria-instance
+    segmentation_type: instance
+reasons:
+  - "png-zip-canvas-coco-boxes-krokicki-532 for every array instead of the draft's png-image + svs-coco-boxes-i308, which bind one picture per entry (1,972 raw and 1,972 label entries) and cannot keep the classes: the pictures have 95 sizes, so they stack only on a canvas; the boxes are in 32 COCO files, one per taxon folder; their file_name is a Label Studio upload path; and their category ids start at 0. This snippet reads both sides from the same urls, so a picture and its boxes get the same plane and the same place on it"
+  - "urls: the record's two path_patterns as globs over the zip's members, bacteria/*/images/*.png (1,972 pictures in 32 folders) and bacteria/*/result.json (32 COCO files), the same two for every array. The zip url is the record's download_url without '?download=1', as in the record's inspected_urls"
+  - "a picture's COCO file is the result.json in the folder above its images/ folder (the snippet takes the .json in the nearest folder above a picture), and its images[] entry is the one whose file_name ends in the picture's file name after the last backslash: file_name is '..\\..\\label-studio\\label-studio\\media\\upload\\<n>\\<name>.png', n differing per folder (record alignment_notes). Checked on all 32 files, read from the zip: each file's entries and its folder's PNG members are the same set of names (1,972 of 1,972), and no file name occurs in two folders"
+  - "two raws, split by size: the pictures are square, 739 to 1532 pixels on a side by their images[] entries, 541 of them 1225x1225 and 1,939 no larger than that; 33 are larger (1238 to 1532, 17 of them 1532x1532). The snippet's error without canvas says one array of all 1,972 would have the canvas [1532, 1532] and be 47.0% fill; a canvas of [1225, 1225] holds 1,939 with 18.1% fill. So raw 0 is those 1,939 (canvas [1225, 1225], leave_out_larger true) and raw 1 the other 33 (canvas [1532, 1532], larger_than [1225, 1225], 9.8% fill). The record's shape [1225, 1225, 4] is the commonest size, with shape_varies true"
+  - "the planes are padded: each picture's pixels are unchanged in the centre of its plane and the rest is 0, up to 243 rows and columns on each side in raw 0 and up to 147 in raw 1. The fill is not data. Nothing is cropped or resampled"
+  - "each raw is a z stack of independent pictures in member url order as strings (folder by folder, Acinetobacter baumannii first), not a 3D volume (record dimensionality 2D); c is R, G, B, uint8"
+  - "alpha drop: the PNGs are RGBA (record: axes yxs, 4 samples, 'whether alpha is meaningful is not documented'). In the 17 pictures decoded for this binding (from 15 of the 32 folders, both raws) alpha is 255 on a centred disc as wide as the picture, 0 on the 21.3% of the pixels outside it (the corners of the square) and 1 to 254 on a rim one pixel wide (0.3 to 0.4% of the pixels), and R, G and B are 0 wherever alpha is 0. So alpha is the mask of the round field of view and the colour samples under it are already black; dropping it loses the soft rim of that mask and nothing of the smear. c is therefore 3 (R, G, B as stored), not the record's 4 samples; alpha: channel would keep it as a fourth c plane. A human should confirm that the mask is not wanted as a channel"
+  - "bbox read as COCO's [x, y, width, height] in pixels of the picture (the snippet reads nothing else; record alignment_notes). Checked on all 14,615 annotations: area equals bbox[2] * bbox[3], width and height are positive, and no box reaches past its picture. The numbers are fractions of a pixel (Label Studio keeps boxes as percentages); the snippet fills the pixels whose centres lie in the box"
+  - "classes, two label families per raw: the 11 categories (the same list with the same ids in all 32 files, the record's classes 0 to 10) describe two different things, the shape and arrangement of the cells (Bacillus, Coccobacillus, Coccus, Diplobacilli, Diplococci, Palisading, Staphylococci, Streptobacilli, Streptococci) and the Gram stain (Gram-negative, Gram-positive), and a region of a picture carries a box of each: 11,881 boxes of the first family and 2,734 of the second, the Gram boxes covering 72 to 74% of their picture at the median. One array of all 11 classes would show a Gram class only where no morphology box lies on it, so each family is an array of its own"
+  - "labels 0 and 3, boxes semantic with the nine morphology names: values are the 1-based place in classes, not the file's ids (which start at 0, the background value): 1 Bacillus (file id 0; 6,677 boxes), 2 Coccobacillus (1; 540), 3 Coccus (2; 3,618), 4 Diplobacilli (3; 0), 5 Diplococci (4; 0), 6 Palisading (7; 0), 7 Staphylococci (8; 393), 8 Streptobacilli (9; 377), 9 Streptococci (10; 276); 0 = no box. Three categories have no box in any file and are listed so that the list is the record's. uint8"
+  - "labels 1 and 4, boxes semantic with [Gram-negative, Gram-positive]: 1 Gram-negative (file id 5; 835 boxes), 2 Gram-positive (file id 6; 1,899 boxes); 0 = no box. uint8"
+  - "labels 2 and 5, boxes instance with the nine morphology names: each morphology box filled with its 1-based number among its picture's morphology boxes in annotations[] order (uint32; numbers start again on every plane). The Gram boxes are left out of it: they are regions, not objects. Where boxes overlap the smaller one is on top, and a box lying wholly under smaller ones keeps no pixel: on these files that happens to no box, all 11,881 morphology boxes keep pixels, and the boxes cover 54% of the two arrays"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type and no label-key kind. The labels are filled rectangles drawn around a cell, a group of cells or a region of the smear ('ROI/patch annotations' in the record's title; a morphology box covers 2 to 16% of its picture at the median, depending on the class), not outlines: a consumer must not take them for pixel-accurate masks. Whether everything in a picture is boxed was not checked, so background 0 means 'no box'"
+  - "label keys: manual_gt-bacteria-instance is the draft's (annotations.source manual -> manual_gt; the boxes mark bacteria). manual_gt-bacteria_morphology-semantic and manual_gt-gram_stain-semantic name the two class families; the draft had no semantic label. A human should confirm the keys"
+  - "label dtypes uint8 and uint32; the record's label dtype is 'unknown' because a box table has none, which smoke reports as a warning"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
