@@ -1,0 +1,32 @@
+record: figshare-11783661-pd-nanoparticle-ordering-sem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d93420a515187754f864751df4b87a04e8dae3bd
+raw:
+  # raw 0: Dataset 1 (figshare 11783661), the 750 ordered images; zyx (750, 890, 1280)
+  - snippet: tiff-figshare-article-files-krokicki-506
+    urls: ["https://api.figshare.com/v2/articles/11783661"]
+    params:
+      pattern: "*-ordered.tif"
+      count: 750
+      y_last: 889
+  # raw 1: Dataset 2 (figshare 11783667), the 250 disordered images; zyx (250, 890, 1280)
+  - snippet: tiff-figshare-article-files-krokicki-506
+    urls: ["https://api.figshare.com/v2/articles/11783667"]
+    params:
+      pattern: "*-disordered.tif"
+      count: 250
+      y_last: 889
+labels: []
+reasons:
+  - "tiff-figshare-article-files-krokicki-506 instead of the draft's tiff-series-glob: the draft binds 1 of the 1000 images, the one whose url the record names. figshare serves a file at https://ndownloader.figshare.com/files/<id>, with no name and no directory to glob; the names and ids of all files are in the figshare API's JSON of each article, which this snippet takes as its listing. All 1000 TIFF files are bound"
+  - "urls: the article JSON of each of the record's two figshare items, https://api.figshare.com/v2/articles/11783661 (Dataset 1, ordered: 754 files, 226 KB of JSON) and https://api.figshare.com/v2/articles/11783667 (Dataset 2, disordered: 253 files). The server ignores Range, so the snippet fetches the document whole. Each article's `files` list is complete (the article's stated size equals the sum of the listed sizes, 983,547,517 and 328,057,371 bytes, which the snippet checks), so the paged files listing is not needed. Both articles are at version 1; the plain url gives the latest version, and count notices a later one that changes the files"
+  - "two raws, one per article: ordered against disordered is the record's two raw arrays and is told only by which item a file is in"
+  - "pattern '*-ordered.tif' and '*-disordered.tif': the record's path_pattern of each raw array. They leave out each article's other files (labels_ordered.csv, ordered_description.csv, ordered_description_w_units.csv, disordered_description.csv, disordered_description_w_units.csv, processing.ipynb), which are not images"
+  - "count 750 and 250: the record's layout (750 + 250 = 1000 = n_items) and what each listing holds. Open fails on another number instead of shifting z"
+  - "z is the image, not depth: the planes are separate micrographs ordered by file name with the numbers in it compared as numbers, so z k is the file whose name starts with k+1 (z 0 of raw 0 is 1-S1-no_area-50k-ordered.tif, https://ndownloader.figshare.com/files/21508974, the record's sample url; z 749 is 750-S1-A199-200k-ordered.tif). Neighbours along z are unrelated, and their magnification differs (50k, 100k, 200k in the name)"
+  - "y_last 889: every file is a 1024 x 1280 page whose rows 890..1023 are the microscope's caption strip, white text on black (instrument line 'SU8000 20.0kV 11.4mm x50.0k SE(U)', scale bar, 'Pd nanoparticles on carbon, Dataset 1 (ordered)', DOI), as the record's alignment_notes say (bottom 134 px). The micrograph is rows 0..889, so the arrays are 890 x 1280 and no crop holds caption text. Measured through the snippet on 30 ordered and 21 disordered planes spread through both arrays, and on 4 files downloaded apart: in every one the last row that is not mostly 0 is row 889 and rows 910..916 are all 0. The record's shape [1024, 1280] is the whole page"
+  - "dtype uint8, single-page MINISBLACK, uncompressed, one strip (all four files downloaded apart; every file is 1,310,842 bytes in the listings), matching the record. Read through the snippet and compared with the same files downloaded apart and decoded with tifffile, equal in every pixel: 1-S1-no_area-50k-ordered.tif (z 0), 97-S1-no_area-100k-ordered.tif (z 96), 750-S1-A199-200k-ordered.tif (z 749) of raw 0 and 250-S3-A89-100k-disordered.tif (z 249) of raw 1. Each file read is also checked against the md5 its listing gives"
+  - "voxel size: none; record voxel_size_nm is null and the files have no resolution tag (the tags are the nine baseline ones). The scale bar is drawn in the caption strip only, and the magnification differs between files"
+  - "no label array: the annotations are per-image True/False columns in labels_ordered.csv (BordersBoundaries, LoneParticles, SheetBends, BigBrightParticles, Circles; several can be true for one image), not a pixel mask, instance ids or points, so there is nothing to pair with a raw until a person decides how image-level classes are represented (the match agent's report)"
+  - "the file urls are read out of the listing by the snippet and are not binding urls: `harness fetch` and the stage's prefetch stage the two listings only, and the images are staged when they are read (README, Known limits)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,14 @@
+name: tiff-figshare-article-files-krokicki-506
+spec_version: 1
+summary: Single-page grey TIFF files of a figshare article as zyx, one file per z plane, found through the article's JSON instead of a directory listing - figshare serves a file at a url with its id and no name (ndownloader.figshare.com/files/<id>), so each url of the binding is the figshare API's JSON of an article (https://api.figshare.com/v2/articles/<id>, fetched whole) or a page of its files listing (.../articles/<id>/files?page=1&page_size=1000), whose entries give each file's name, id and download_url. `pattern` (fnmatch on the file name) chooses the files, `exclude` leaves names out, `count` pins how many. The chosen files ordered by name, numbers in it compared as numbers, are z. Each file is fetched whole and checked against the listing's md5. All files have one height, width and dtype; one that differs raises when read, naming it. `y_first`/`y_last` present only a run of each page's rows, for micrographs whose page also holds an instrument's caption strip. Open fetches the listing and one file.
+formats: [tiff]
+containers: [http]
+params:
+  pattern: {type: str, required: false, doc: "Needed. An fnmatch pattern on the file names of the listing (the whole name, case matters), or a list of patterns: the files whose name matches one are the array's planes, e.g. '*-ordered.tif'. Every chosen name must end in .tif or .tiff. Left out, or matching nothing, the error says how many files the listing holds by extension and gives its first names; reason required in binding"}
+  exclude: {type: str, required: false, doc: "an fnmatch pattern on the file names, or a list of patterns: files whose name matches one are left out of what `pattern` chooses, e.g. '*_thumb.tif'; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of files (z planes) that `pattern` and `exclude` must choose. Open fails on another number, so a listing that changed (a new version of the article) or a page left out is noticed instead of shifting z; reason required in binding"}
+  y_first: {type: int, required: false, doc: "0-based index of the page's row that becomes row 0 of the array; rows above it are left out (an instrument's caption strip or data bar above the image), in every file alike. Without it the array starts at the page's first row. Out of range, the error gives the page's height; reason required in binding"}
+  y_last: {type: int, required: false, doc: "0-based index of the page's row that becomes the array's last row (included); rows below it are left out (an instrument's caption strip or data bar below the image, e.g. 889 for 1024-row SEM pages whose last 134 rows are the caption), in every file alike. Without it the array ends at the page's last row. Out of range, the error gives the page's height; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [figshare-11783661-pd-nanoparticle-ordering-sem]
+supersedes: null
