@@ -1,0 +1,346 @@
+record: empiar-11445-autaptic-synapse-sset
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: dd48766920f6e19e9b3afad689a341f7b826844f
+raw:
+- snippet: mrc-http-3
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a2_join.mrc
+  params: {}
+- snippet: mrc-http-3
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a4_join.mrc
+  params: {}
+- snippet: mrc-http-3
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a5_join.mrc
+  params: {}
+- snippet: mrc-http-3
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t1_join.mrc
+  params: {}
+- snippet: mrc-http-3
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t2_join.mrc
+  params: {}
+labels:
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a2_join.mrc
+  params:
+    objects: '1'
+    ids: points
+  pairs_with: 0
+  label_key: unknown-synaptic_vesicle-instance
+  segmentation_type: instance
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a2_join.mrc
+  params:
+    objects: '2'
+    draw: lines
+  pairs_with: 0
+  label_key: unknown-presynaptic_terminal_membrane-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a2_join.mrc
+  params:
+    objects: '21'
+  pairs_with: 0
+  label_key: unknown-active_zone-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a2_join.mrc
+  params:
+    objects: '3'
+  pairs_with: 0
+  label_key: unknown-mitochondria-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a2_join.mrc
+  params:
+    objects: 4-19
+  pairs_with: 0
+  label_key: unknown-endosome-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a2_join.mrc
+  params:
+    objects: '22'
+  pairs_with: 0
+  label_key: unknown-microtubule-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a4.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a4_join.mrc
+  params:
+    objects: '1'
+    ids: points
+  pairs_with: 1
+  label_key: unknown-synaptic_vesicle-instance
+  segmentation_type: instance
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a4.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a4_join.mrc
+  params:
+    objects: '2'
+    draw: lines
+  pairs_with: 1
+  label_key: unknown-presynaptic_terminal_membrane-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a4.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a4_join.mrc
+  params:
+    objects: '41'
+  pairs_with: 1
+  label_key: unknown-active_zone-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a4.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a4_join.mrc
+  params:
+    objects: 3-7
+    draw: fill
+  pairs_with: 1
+  label_key: unknown-mitochondria-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a4.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a4_join.mrc
+  params:
+    objects: 8-39
+  pairs_with: 1
+  label_key: unknown-endosome-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a4.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a4_join.mrc
+  params:
+    objects: '42'
+  pairs_with: 1
+  label_key: unknown-microtubule-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a5.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a5_join.mrc
+  params:
+    objects: '1'
+    ids: points
+  pairs_with: 2
+  label_key: unknown-synaptic_vesicle-instance
+  segmentation_type: instance
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a5.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a5_join.mrc
+  params:
+    objects: '2'
+    draw: lines
+  pairs_with: 2
+  label_key: unknown-presynaptic_terminal_membrane-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a5.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a5_join.mrc
+  params:
+    objects: '26'
+  pairs_with: 2
+  label_key: unknown-active_zone-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a5.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a5_join.mrc
+  params:
+    objects: 4-12
+  pairs_with: 2
+  label_key: unknown-mitochondria-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a5.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a5_join.mrc
+  params:
+    objects: 13-25,27,29-40
+  pairs_with: 2
+  label_key: unknown-endosome-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/a5.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/a5_join.mrc
+  params:
+    objects: '3'
+  pairs_with: 2
+  label_key: unknown-microtubule-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t1.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t1_join.mrc
+  params:
+    objects: '1'
+    ids: points
+  pairs_with: 3
+  label_key: unknown-synaptic_vesicle-instance
+  segmentation_type: instance
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t1.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t1_join.mrc
+  params:
+    objects: '2'
+    draw: lines
+  pairs_with: 3
+  label_key: unknown-presynaptic_terminal_membrane-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t1.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t1_join.mrc
+  params:
+    objects: '4'
+  pairs_with: 3
+  label_key: unknown-active_zone-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t1.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t1_join.mrc
+  params:
+    objects: '20'
+  pairs_with: 3
+  label_key: unknown-mitochondria-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t1.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t1_join.mrc
+  params:
+    objects: 5,7-19,21
+  pairs_with: 3
+  label_key: unknown-endosome-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t1.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t1_join.mrc
+  params:
+    objects: '3'
+  pairs_with: 3
+  label_key: unknown-microtubule-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t2_join.mrc
+  params:
+    objects: '1'
+    ids: points
+  pairs_with: 4
+  label_key: unknown-synaptic_vesicle-instance
+  segmentation_type: instance
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t2_join.mrc
+  params:
+    objects: '2'
+    draw: lines
+  pairs_with: 4
+  label_key: unknown-presynaptic_terminal_membrane-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t2_join.mrc
+  params:
+    objects: '18'
+  pairs_with: 4
+  label_key: unknown-active_zone-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t2_join.mrc
+  params:
+    objects: 4-17
+  pairs_with: 4
+  label_key: unknown-mitochondria-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t2_join.mrc
+  params:
+    objects: 19-50
+  pairs_with: 4
+  label_key: unknown-endosome-semantic
+  segmentation_type: binary
+- snippet: imod-model-objects-mrc-grid-krokicki-460
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/t2.mod
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11445/data/volumes-models/t2_join.mrc
+  params:
+    objects: '3'
+  pairs_with: 4
+  label_key: unknown-microtubule-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: record technical.arrays[0] is data/volumes-models/*_join.mrc, five plain https MRC volumes (a2, a4, a5,
+  t1, t2 = raw 0..4), so one mrc-http-3 entry each with no params. t1 and t2 are mode 0 with the IMOD header stamp,
+  which mrc-http-3 follows (uint8 where the record says int8: a smoke warning); a2, a4, a5 are mode 1 int16'
+- 'labels with imod-model-objects-mrc-grid-krokicki-460: the record''s label array is one IMOD binary model per
+  volume (data/<name>.mod <-> data/volumes-models/<name>_join.mrc, same grid). Each label''s urls are the model
+  and its volume''s MRC, read for its header only. The snippet checks that the model''s image dims are the MRC''s
+  (a2 3754x2716x616, a4 3546x2628x627, a5 2664x3150x588, t1 2350x3217x407, t2 2722x2314x429) and that the model''s
+  image reference (MINX: pixel spacing 13.03 or 20.52, z translation e.g. t1 1559.52) is the MRC''s pixel spacing
+  and minus its origin, so model points are voxel indices of the volume'
+- 'not imod-model-mask (the draft): it refuses scattered points and contours that span sections, and it draws the
+  rest mirrored in y on these raws: it takes row = ny - y, while mrc-http-3 returns MRC rows in file order, where
+  row = y. Measured on t1_join.mrc plane 150: the raw under this snippet''s terminal outline is 1.72 sd darker than
+  its surroundings as read and 0.13 sd with the rows mirrored (README)'
+- 'object numbers and names are the snippet''s own list of each model (its error when objects is missing). SVs:
+  object 1 ''SVs'' in every model. terminal: object 2 ''terminal'' in every model. AZ: ''AZ'' is a2 21, a4 41, a5
+  26, t1 4, t2 18. mitochondria: a2 3 ''Mito1''; a4 3-7 ''Mito1''..''Mito5''; a5 4-12 ''Mito1''..''Mito9''; t1 20
+  ''Mito1''; t2 4-17 ''Mitocondria1''..''Mitocondria14''. endosomes: a2 4-19 ''Endo1''..''Endo16''; a4 8-39 ''Endo1''..''Endo32''
+  (40 ''Endo33'' has no contours); a5 13-25 and 27 ''Endosome1''..''Endosome14'' and 29-40 ''Endo15''..''Endo26'';
+  t1 5 ''endosomes 11x'' and 7-19, 21 ''Endo12''..''Endo25''; t2 19-50 ''Endo1''..''Endo32''. microtubules: a2 22,
+  a4 42, a5 3, t1 3, t2 3'
+- 'synaptic vesicles, ids: points and segmentation_type instance: ''SVs'' is a scattered-point object, one point
+  per vesicle centre (a2 883, a4 2323, a5 1359, t1 830, t2 1654), so each point is drawn as a sphere with its own
+  id. No radius param: no model has per-point sizes, so the radius is the object''s point size, 13 px in a2, a5
+  and t1, 20 px in a4, 15 px in t2 (17 to 31 nm at 1.303 and 2.052 nm per pixel). On t1 plane 150 the raw within
+  4 px of the centres is lighter than at 10 to 15 px from them (mean 5.6 against -5.7): a light lumen inside a dark
+  membrane'
+- 'presynaptic terminal membrane, draw: lines: ''terminal'' is a closed-contour object tracing the terminal''s plasma
+  membrane on every section; filled it would be the whole terminal, so it is drawn as its outline, one voxel wide,
+  as the draft did with draw: outline'
+- 'active zone, mitochondria, endosomes: closed-contour objects, filled section by section (draw absent). Several
+  objects of a model are one class, named as runs in objects, with the model url given once'
+- 'a4 mitochondria, draw: fill: a4.mod object 3 ''Mito1'' is flagged open although its 200 contours outline the
+  mitochondrion section by section (sections 59..258) like ''Mito2''..''Mito5''; without draw it would be drawn
+  as lines. draw: fill fills them, and fills the closed objects 4-7 as absent would'
+- 'microtubules: open-contour objects whose contours run through sections (a2 2 of 9, a4 7 of 29, a5 16 of 26, t1
+  7 of 9, t2 21 of 44 span sections), drawn as lines through x, y and z, one voxel wide (draw absent)'
+- 'not bound: the scattered-point objects a2 20 ''SVs MVB'' (1 point), a5 28 ''SVs MB'' (20 points) and t1 6 ''Endo
+  SVs'' (6 points). The snippet reads them like ''SVs'', but the record does not say what class they are, and the
+  raw tilt series under data/raw have no labels'
