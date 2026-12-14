@@ -1,0 +1,24 @@
+record: s-biad4044-pyrin-puncta-hek293-widefield
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: fa68e88c5b379d6aeab14afdec6074cd261fb7c7
+raw:
+  # the 233 widefield images, zyx (233, 2044, 2048) uint16: one field of view per z plane, ordered by file stem
+  - snippet: tiff-unit-axes-glob-pair-krokicki-508
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/044/S-BIAD4044/Files/::HEK293_*[0-9].tif"]
+    params: {pair: [".tif", "_mask.tif"], count: 233}
+labels:
+  # their 233 Cellpose instance masks, zyx (233, 2044, 2048) uint16, the same stems in the same order
+  - snippet: tiff-unit-axes-glob-pair-krokicki-508
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/044/S-BIAD4044/Files/::HEK293_*_mask.tif"]
+    params: {pair: ["_mask.tif", ".tif"], count: 233}
+    pairs_with: 0
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-unit-axes-glob-pair-krokicki-508 for raw and labels: the record's download_url is an HTTP directory of 233 independent 2044x2048 uint16 fields of view and their masks (record technical.arrays, shape_varies false), one single-page TIFF each. Every file is a tifffile 'shaped' series whose ImageDescription says {shape: [1, 2044, 2048], axes: ZYX} over one uncompressed YX page; the glob readers the draft and the match tried (image-tiles-glob-krokicki-9 and six others) refuse that axis string at open. This snippet reads the page and drops the axis of length 1, and stacks one file per z plane (zyx): z is the order of the files, not a depth"
+  - "one glob per array, 'HEK293_*[0-9].tif' on the raw and 'HEK293_*_mask.tif' on the labels, where the draft had six: an image's name ends in a digit before .tif, so the first leaves out the masks, and neither matches the four HEK293_*_filelist.json/.tsv files of the folder. The draft needed six globs to leave out HEK293_Rep4_WT_Lo_UT13_mask.tif by hand; `pair` does that"
+  - "pair ['.tif', '_mask.tif'] on the raw and ['_mask.tif', '.tif'] on the labels: the folder lists 233 images and 234 masks, and HEK293_Rep4_WT_Lo_UT13_mask.tif has no image (harness list; the record's alignment_notes say the same). An image is kept only with its mask beside it and a mask only with its image, and both arrays are ordered by the stem, so plane z of the labels is <stem>_mask.tif of the raw's <stem>.tif (the record: file API column source_image). The 233 names of each array were compared stem by stem while the snippet was written"
+  - "count 233 on both: the 233 pairs the listing holds (the record: 233 images); a changed folder then fails at open, naming the files without a partner, instead of shifting z"
+  - "label_key auto_pred-cell-instance, segmentation_type instance (from the draft): annotations.source is automatic (Cellpose, not manually corrected) and the masks mark cells, one id per cell (the record: encoding instance-ids). harness describe of this binding measured 5 to 21 ids on the central 1024x1024 of five label planes, 50 of the 52 ids with one component and the other two with two, and 3 to 20 percent of the pixels nonzero; 0 is background"
+  - "voxel size: the arrays report None. The files carry XResolution 1/1 with no unit and no calibration (the record's notes say the same); the record gives 162.5 nm in y and x from the study's imaging text"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
