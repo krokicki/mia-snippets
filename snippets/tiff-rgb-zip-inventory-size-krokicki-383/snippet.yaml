@@ -1,0 +1,13 @@
+name: tiff-rgb-zip-inventory-size-krokicki-383
+spec_version: 1
+summary: Single-page uint8 colour TIFF files (RGB or RGBA, samples interleaved, tifffile axes YXS) of differing height and width, members of one zip chosen by member glob urls, where the zip also holds a CSV table with one row per file (member name, height, width, samples per pixel, dtype) - the files of one height and width as one array, one file per z plane in name order, R, G and B as c (zcyx) or one of them with `sample` (zyx); a 4th sample (alpha) is dropped and must be 255 throughout. Written for a deposit whose TIFFs are deflated in the zip and keep their IFD behind the pixels, so that no size can be read without fetching a whole file - open reads the zip's directory and the table and no TIFF, and without `size` fails and lists the sizes with the number of files of each. No pixel is added, cropped or resampled. Each file is fetched whole when a plane of it is read and checked against its row of the table. No labels.
+formats: [tiff, ome-tiff]
+containers: [zip]
+params:
+  size: {type: list, required: false, doc: "needed (not marked required so that the snippet's own error can list the sizes): [height, width] of the files of this array. Bind without it once: open then fails and lists each size the urls' files have, with the number of files and their samples per pixel, e.g. '[875, 1400] (24 files: 24 of 4 samples), [1200, 1920] (316 files: 316 of 3 samples)'. One array per size binds the whole set; reason required in binding"}
+  sample: {type: int, required: false, doc: "0 (red), 1 (green) or 2 (blue): the array holds that sample of every pixel and has no c axis (zyx). For a pseudocoloured picture of one fluorescence channel, where the deposit says which sample holds the signal (its README or its table of pairs). Absent: all three, as the c axis (zcyx); reason required in binding"}
+  inventory: {type: str, required: false, doc: "member name of the CSV table of sizes in the same zip, default 'preprocessing_reports/raw_inventory.csv': one row per TIFF file with the columns path (the member name), height, width, stored_channels (3 or 4) and dtype (uint8); a UTF-8 byte order mark is dropped. When the zip has no such member the error lists its CSV members; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of z planes the array must have, i.e. the files that the urls match and `size` keeps (smoke's `shapes` gives it, and so does the error without `size`). Open fails on another number: a glob's `*` also crosses `/`, so a pattern can match more folders than it seems to; reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [hf-yibinliu-mouse-brain-dura-virtual-staining]
+supersedes: null
