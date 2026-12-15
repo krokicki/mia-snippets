@@ -173,8 +173,12 @@ the outlines lie on the membranes and around the cell bodies of the em). Through
   `z -1280..-33 of 0..1199`); `scale: -1` (the 9 scales); `grid` with `scale: 8` (the em has no 4096 nm
   scale; its 10 are listed); `flip_z: yes`.
 
-What the label does not cover reads 0. Planes: the label has ids on em z 78 to 1170 and none on z 6 to 66 or
-on 1182 and 1194 (`describe`, the central 1024×1024 of every 12th plane). In y and x the segmentation covers
+What the label does not cover reads 0. Planes: `describe` (the central 1024×1024 of every 12th plane, 208 MB)
+finds ids on em z 78 to 1158 (91 planes, 75 to 99 % labelled, 738 to 2409 ids, a median of 1 component per
+id) and none on z 6 to 66 or on 1170, 1182 and 1194. The issue expected z 1170 to hold labels; it does not,
+under any placement: read unplaced at three places, `seg` has ids on its index 134 to 1233 and none on 120 to
+133 or 1234 to 1247, which is em z 70 to 1169, and the em has pixels on z 70 to 1172 and none on 56 to 69 or
+1173 to 1183. The two start on the same plane and the em's last three sections have no label. In y and x the segmentation covers
 part of the tissue only: two of the four test crops (y 55560 and 55638) lie on tissue whose label chunks do
 not exist (404) and are empty, and one crosses a straight edge of the segmented region. Some em sections are
 blank under a filled label plane: z 81, 88 and 91 of z 75..99 in the patch of row 150 are constant 0, where
