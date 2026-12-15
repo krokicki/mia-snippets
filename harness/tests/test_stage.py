@@ -14,7 +14,7 @@ from mia_harness import cli
 from mia_harness.binding import binding_hash
 from mia_harness.check import check_stage
 from mia_harness.cache import DatasetCache
-from mia_harness.io import IO
+from mia_harness.io import IO, BudgetExceeded
 from mia_harness.plan import LevelPlan, PlanInput, PlanRule, planned_bytes, select_samples, stage_plan
 from mia_harness.provenance import HARNESS_URI, VoxelAxis
 from mia_harness.pyramid import open_pyramid
@@ -127,9 +127,9 @@ def test_stage_refuses_a_plan_over_the_byte_cap(tmp_path, io, server):
     plan = plan_input((1, 2, 4), 64, {"train": 50})
     samples = select_samples(plan.rule, "r", 0, "zyx", (3, 600, 700), {a: v.nm for a, v in VOXEL.items()},
                              {"train": 50})[0]
-    budget = planned_bytes(stage_plan(samples, "zyx", (3, 600, 700), (1, 2, 4), 64), 2, 1)
+    first = planned_bytes(stage_plan({"": samples["train"][:1]}, "zyx", (3, 600, 700), (1, 2, 4), 64), 2, 1)
     rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "out", stage_bytes=1000)
-    assert not rep["ok"] and rep["errors"][0] == f"plan exceeds stage cap: {budget} > 1000 bytes"
+    assert not rep["ok"] and rep["errors"][0] == f"plan exceeds stage cap: {first} > 1000 bytes after 1 crop of v0"
     assert not (tmp_path / "out" / "v0.zarr" / "raw" / "s0").exists()
     assert 0 < io.bytes_fetched <= source_bytes   # what opening the arrays read, never twice
 
@@ -139,7 +139,7 @@ def test_stage_byte_cap_defaults_to_the_environment(tmp_path, io, server, monkey
     served(server, b)
     monkeypatch.setenv("MIA_HARNESS_STAGE_BYTES", "1000")
     rep = stage(b, SNAP, r, io, plan=plan_input((1, 2, 4), 64, {"train": 4}), voxel=VOXEL, out=tmp_path / "out")
-    assert rep["errors"][0].startswith("plan exceeds stage cap: ") and rep["errors"][0].endswith("> 1000 bytes")
+    assert rep["errors"][0].startswith("plan exceeds stage cap: ") and "> 1000 bytes after 1 crop" in rep["errors"][0]
 
 
 def test_stage_pairs_a_channel_raw_with_a_label_without_channels(tmp_path, io, server):
@@ -483,6 +483,86 @@ def test_a_filtered_plan_over_the_cap_stops_its_draws(tmp_path, io, server, monk
     assert len(kept) == 20
     rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "tight", stage_bytes=budget - 1)
     assert rep["errors"][0].startswith("plan exceeds stage cap: ") and not list((tmp_path / "tight").glob("v*.zarr"))
+
+
+def _short(rep: dict) -> dict[str, dict]:
+    """The selection of the one volume a report lists, written or unstaged."""
+    volume, = rep["volumes"] or rep["unstaged"]
+    return volume["selection"]
+
+
+def lazy(binding: Path) -> None:
+    """Every array of the binding read by range, a plane at a time, as a production reader reads."""
+    d = yaml.safe_load(binding.read_text())
+    for role in ("raw", "labels"):
+        for entry in d[role]:
+            entry["params"]["lazy"] = True
+    binding.write_text(yaml.safe_dump(d))
+
+
+def test_a_stage_at_the_jobs_byte_cap_writes_the_crops_it_kept(tmp_path, make_io, server):
+    """A stage job of 2026-12-14 read for two hours under `content` and `labelled`, met the job's byte cap on a
+    draw and failed with nothing written: every crop it had kept was lost."""
+    b, r, _, _ = write_tissue(tmp_path)
+    served(server, b)
+    lazy(b)
+    plan = filtered((1, 2, 4), 64, {"train": 12, "val": 4, "test": 4})
+    whole_io = make_io(cap=1 << 30)
+    assert stage(b, SNAP, r, whole_io, plan=plan, voxel=VOXEL, out=tmp_path / "whole")["ok"]
+    io = make_io(cap=whole_io.bytes_fetched - 1, staging="short-blocks")   # one byte short of what the plan reads
+    out = tmp_path / "short"
+    rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=out)
+    assert rep["ok"], rep["errors"]
+    assert io.bytes_fetched <= io.byte_cap and "unstaged" not in rep
+    volume, = rep["volumes"]
+    kept = {split: len(samples) for split, samples in volume["samples"].items()}
+    assert 0 < sum(kept.values()) < 20
+    selection = volume["selection"]
+    ended = [split for split, counts in selection.items() if counts.get("ended")]
+    assert ended and all(selection[split]["ended"] == "byte_cap" for split in ended)
+    first = ended[0]
+    assert selection[first]["staged"] < selection[first]["wanted"]
+    for split, counts in selection.items():   # a draw the cap refused is neither kept nor rejected
+        assert counts["staged"] == kept[split]
+        assert counts["staged"] + sum(counts["rejected"].values()) == counts["draws"]
+        if split in ended[1:]:
+            assert counts["draws"] == 0 and counts["staged"] == 0
+    assert check_stage(out)["ok"]
+
+
+def test_a_stage_without_filters_also_ends_at_the_byte_cap_with_what_it_kept(tmp_path, make_io, server):
+    b, r = write(tmp_path, SHAPE, SHAPE)
+    served(server, b)
+    lazy(b)
+    plan = plan_input((1, 2, 4), 64, {"train": 12})
+    whole_io = make_io(cap=1 << 30)
+    assert stage(b, SNAP, r, whole_io, plan=plan, voxel=VOXEL, out=tmp_path / "whole")["ok"]
+    io = make_io(cap=whole_io.bytes_fetched - 1, staging="short-blocks")
+    out = tmp_path / "short"
+    rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=out)
+    assert rep["ok"], rep["errors"]
+    volume, = rep["volumes"]
+    assert 0 < len(volume["samples"]["train"]) < 12
+    assert volume["selection"]["train"]["ended"] == "byte_cap"
+    assert volume["selection"]["train"]["staged"] == len(volume["samples"]["train"])
+    assert check_stage(out)["ok"]
+
+
+def test_a_stage_whose_cap_refuses_every_draw_fails_naming_the_cap(tmp_path, io, server, monkeypatch):
+    b, r, _, _ = write_tissue(tmp_path)
+    served(server, b)
+
+    def refused(sample):
+        raise BudgetExceeded("x: 1 more bytes would pass the cap")
+
+    monkeypatch.setattr(stage_module, "keeper", lambda rule, raw, labels: refused)
+    rep = stage(b, SNAP, r, io, plan=filtered((1, 2, 4), 64, {"train": 4}), voxel=VOXEL, out=tmp_path / "out")
+    assert not rep["ok"] and rep["volumes"] == [] and not list((tmp_path / "out").glob("v*.zarr"))
+    assert rep["errors"] == [f"the job's byte cap ended the draws before a crop was kept "
+                             f"({io.bytes_fetched} of {io.byte_cap} bytes fetched)"]
+    assert _short(rep) == {"test": {"wanted": 0, "staged": 0, "draws": 0, "rejected": {}},   # drawn before the end
+                           "train": {"wanted": 4, "staged": 0, "draws": 0, "rejected": {}, "ended": "byte_cap"},
+                           "val": {"wanted": 0, "staged": 0, "draws": 0, "rejected": {}, "ended": "byte_cap"}}
 
 
 def test_a_volume_without_labels_keeps_nothing_under_labelled(tmp_path, io, server, monkeypatch):

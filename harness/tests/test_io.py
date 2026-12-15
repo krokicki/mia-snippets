@@ -22,9 +22,9 @@ DATA = os.urandom(3 * BLOCK + 17)
 def make_io(tmp_path):
     made = []
 
-    def make(cap=10 * BLOCK, hosts=("127.0.0.1",), writable=True):
+    def make(cap=10 * BLOCK, hosts=("127.0.0.1",), writable=True, staging="staging"):
         cache = DatasetCache(tmp_path / "shared", tmp_path / "private", writable)
-        made.append(IO(cache, tmp_path / "staging", cap, set(hosts), meter=Meter(tmp_path / "transfers", timer=False)))
+        made.append(IO(cache, tmp_path / staging, cap, set(hosts), meter=Meter(tmp_path / "transfers", timer=False)))
         return made[-1]
 
     yield make

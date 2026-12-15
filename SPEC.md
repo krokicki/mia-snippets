@@ -301,6 +301,11 @@ harness stage   <binding.yaml> --snippets <dir> --record <record.yaml> --plan pl
                                                                        # reason) and lists a raw that kept no
                                                                        # sample under `unstaged`, unwritten, with
                                                                        # its selection and its planes
+                                                                       # what writing a kept draw reads is read
+                                                                       # at the draw, so the job's byte cap ends
+                                                                       # the draws, not the stage: the crops kept
+                                                                       # are written and the selection says
+                                                                       # `ended: byte_cap`
                                                                        # a rule with `size` ({"z": 32}) places
                                                                        # crops that deep: levels then scale z as
                                                                        # they scale y and x, never time

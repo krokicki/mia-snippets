@@ -188,11 +188,22 @@ def share_out(rule: PlanRule, record: str, rooms: list[dict[str, int]]) -> list[
 # ponytail: a sparse volume costs thousands of draws, each a label read, and a volume with nothing passable costs
 # this many per split before it stops; scan the label coarsely once and draw from where it is annotated.
 GIVE_UP = 2000   # rejected draws in a row after which a split of a volume ends with what it has
+BYTE_CAP = "byte_cap"   # a selection's `ended`: the job's byte cap ended the volume's draws
+
+
+class DrawsEnded(Exception):
+    """Raised by a `keep` to end a volume's draws with what they kept (`select_samples`): `why` is the word its
+    selection then carries as `ended`, BYTE_CAP for the job's byte cap."""
+
+    def __init__(self, why: str):
+        super().__init__(why)
+        self.why = why
 
 
 def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: tuple[int, ...],
                    voxel_size_nm: dict[str, float], counts: dict[str, int],
-                   keep: Callable[[dict], str | None] | None = None) -> tuple[dict[str, list[dict]], dict[str, dict]]:
+                   keep: Callable[[dict], str | None] | None = None,
+                   fetch: Callable[[dict], None] | None = None) -> tuple[dict[str, list[dict]], dict[str, dict]]:
     """Sample descriptors per split, placed at random: the raw voxels the coarsest level covers lie inside the
     volume and, along the volume's cut axis (`split_ranges`), inside the split's range; along a scaled axis they
     start on a multiple of the coarsest factor. Each finer level is placed by `level_start`, so no level reads a
@@ -204,11 +215,13 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
 
     Without `keep` a split takes `counts[split]` draws, so a small volume gives fewer crops than draws. With
     `keep` (a sample descriptor → the name of the filter that rejects it, or None) it draws until `counts[split]`
-    are kept or `GIVE_UP` draws in a row were rejected, a repeated position being one. Either way the draws come in
-    order from one Random, so a larger count extends a smaller count's list.
+    are kept or `GIVE_UP` draws in a row were rejected, a repeated position being one. `fetch` is given every
+    sample that is kept, before it is listed. Either of them raising `DrawsEnded` ends the volume's draws, this
+    split and the ones after it keeping what they have. Either way the draws come in order from one Random, so a
+    larger count extends a smaller count's list.
 
     Also the selection, per split: {"wanted", "staged", "draws", "rejected": {"repeat", "levels" or a filter's
-    name: count}}."""
+    name: count}}, and "ended" (the `DrawsEnded`'s word) once the draws ended early."""
     space = [axis for axis in axes if axis != "c"]
     extents = {axis: shape[axes.index(axis)] for axis in space}
     sizes, footprints, scaled = crop_shape(rule, axes), footprint(rule, axes), scaled_axes(rule, axes)
@@ -219,6 +232,7 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
     deep = {axis: sizes[axis] for axis in placed if axis not in "yx"}
     out: dict[str, list[dict]] = {}
     selection: dict[str, dict] = {}
+    stopped: str | None = None
     for split, (low, high) in ranges.items():
         rng = random.Random(f"{rule.seed}:{record}:v{volume}:{split}")
         # per axis: the first start and how many there are, a step of the coarsest factor apart along a scaled axis
@@ -230,7 +244,7 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
         drawn: set[tuple[int, ...]] = set()
         rejected: Counter[str] = Counter()
         draws = run = 0
-        while len(accepted) < wanted and (draws < wanted if keep is None else run < GIVE_UP):
+        while stopped is None and len(accepted) < wanted and (draws < wanted if keep is None else run < GIVE_UP):
             draws += 1
             first = {axis: bounds[axis][0] + rng.randrange(choices[axis]) * steps[axis] for axis in space}
             at = tuple(first[axis] for axis in space)
@@ -246,7 +260,13 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
                 sample = {"plane": {axis: first[axis] for axis in thin}, **({"size": deep} if deep else {}),
                           "centre_nm": [(first[axis] + footprints[axis] / 2) * voxel_size_nm[axis] for axis in placed],
                           "levels": list(rule.levels), "patch": rule.patch, "starts": starts}
-                reason = keep(sample) if keep else None
+                try:
+                    reason = keep(sample) if keep else None
+                    if reason is None and fetch is not None:
+                        fetch(sample)
+                except DrawsEnded as end:
+                    stopped, draws = end.why, draws - 1   # a draw not finished: neither kept nor rejected
+                    break
             if reason:
                 rejected[reason] += 1
                 run += 1
@@ -254,7 +274,8 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
             run = 0
             accepted.append(sample)
         out[split] = accepted
-        selection[split] = {"wanted": wanted, "staged": len(accepted), "draws": draws, "rejected": dict(rejected)}
+        selection[split] = {"wanted": wanted, "staged": len(accepted), "draws": draws, "rejected": dict(rejected),
+                            **({"ended": stopped} if stopped else {})}
     return out, selection
 
 
