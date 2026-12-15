@@ -1,0 +1,10 @@
+name: png-zip-colour-outline-fill-krokicki-503
+spec_version: 1
+summary: Outline drawings with one colour per object and no colour table (8-bit RGB PNGs, on black one closed curve about a pixel wide per object, the colours belonging to the objects of one file; curves of overlapping objects cross and hide each other's pixels), from zip members or an HTTP directory chosen by glob (or plain urls), one file per z plane as zyx, read as filled uint8 instance ids - 0 outside every curve, 1..n (the file's colours in (r, g, b) order) on each curve and what it encloses. A curve's hidden pixels are bridged through the other curves' pixels, the image border closes a curve it cuts, and a pixel that several objects enclose gets the id of the smallest of them (or 0, `overlap`). A file without black or with more than 255 colours raises with its colours. Every file must have the first file's height and width.
+formats: [png]
+containers: [zip, http]
+params:
+  overlap: {type: str, required: false, doc: "what a pixel that several objects enclose becomes: `smallest` (absent: this), the id of the enclosing object with the fewest pixels, so that an object lying in a larger one stays whole and the larger keeps the rest; `background`, 0, so that every labelled pixel belongs to exactly one object and the shared parts are left out of all. Another value raises and names these two. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-13102961-simulated-bcell-overlap]
+supersedes: null
