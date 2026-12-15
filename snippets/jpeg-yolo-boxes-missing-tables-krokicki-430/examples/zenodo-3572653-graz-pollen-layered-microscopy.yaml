@@ -1,0 +1,40 @@
+record: zenodo-3572653-graz-pollen-layered-microscopy
+record_commit: f93035c30cceeada87ae8ce65a9fac28ce7c0f02
+snippets_commit: c624b350b515cb0da1fd57b083907784d8c2a455
+raw:
+- snippet: jpeg-yolo-boxes-missing-tables-krokicki-430
+  urls:
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190523/layers/*.jpg
+  params: {count: 3769}
+- snippet: jpeg-yolo-boxes-missing-tables-krokicki-430
+  urls:
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190526/layers/*.jpg
+  params: {count: 5401}
+labels:
+- snippet: jpeg-yolo-boxes-missing-tables-krokicki-430
+  urls:
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190523/layers/*.jpg
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190523/labels/*-*.txt
+  params: {boxes: semantic, classes: [pollen, maybe], missing: background, overhang: 1, count: 3769}
+  pairs_with: 0
+  label_key: manual_gt-pollen-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-missing-tables-krokicki-430
+  urls:
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190526/layers/*.jpg
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190526/labels/*-*.txt
+  params: {boxes: semantic, classes: [pollen, maybe], missing: background, overhang: 1, count: 5401}
+  pairs_with: 1
+  label_key: manual_gt-pollen-semantic
+  segmentation_type: semantic
+reasons:
+- "jpeg-yolo-boxes-missing-tables-krokicki-430 for raws and labels, instead of the draft's jpeg-yolo-boxes-2: it is that snippet plus the param `missing`, and the draft fails only because that snippet refuses a label array in which an image has no table (the issue's report: 1784 of 3769 and 2411 of 5401 layers). Everything else is the draft's, unchanged"
+- "missing: background on both labels (A HUMAN SHOULD CONFIRM that an untabled layer means no pollen, not unannotated): a layer without a label file is read as an all-0 plane. The evidence is the deposit's and the issue's: test.txt of each day lists exactly as many lines as there are layer JPEGs (3769, 5401) and fold0_train (2969) + fold0_test (800) partition the 3769 with the untabled layers included (Darknet convention: a listed image without a label file is a negative); the record's alignment_notes say 'layers without pollen have no label file'; the paper's '46% of layers empty' is the count here (9170 images - 4975 tables = 4195 = 45.7%). From the zip's listing while testing: 1784 + 2411 = 4195 layers have no table, every table matched by the globs has a layer (a table without an image would refuse the array), so the label arrays have 1985 and 2990 tabled planes and 1784 and 2411 planes of zeros"
+- "One raw and one label array per day folder (pollen_20190523, pollen_20190526), as in the draft: the snippet pairs image and table by file name stem and 19 stems occur in both folders (the snippet refuses two images with one stem); the days are also the deposit's own train/test split (record notes)"
+- "count 3769 and 5401 on each raw and its label: the files data/pollen_20190523/layers/*.jpg and data/pollen_20190526/layers/*.jpg match in the zip's listing, as the record's layout says; a changed listing fails at open instead of shifting z"
+- "Table glob labels/*-*.txt, not labels/*.txt: pollen_20190523/labels/ also holds classes.txt ('pollen', 'maybe', one per line), which is not a box table and has no image, so the snippet would refuse the array (1986 .txt there, 1985 named <HHMMSS>-<NN>.txt; 2990 in pollen_20190526, all of that form). The glob is anchored at labels/, so test.txt and the fold lists of each day folder are not matched either"
+- "boxes: semantic with classes [pollen, maybe]: classes.names, labels/classes.txt and the record's label classes list pollen (id 0) then maybe (id 1); semantic keeps the two apart (pollen = 1, maybe = 2). All 4975 tables were read while testing (from the zip by range, parsed with the snippet's own row parser): 9059 rows of five fields; pollen_20190523 has 2428 rows of class 0 and 686 of class 1, pollen_20190526 has 5945 rows of class 0 and none of class 1; no other id. Three tables of pollen_20190523 are empty files, which are all-0 planes like the untabled layers"
+- "overhang: 1: the largest overhang in the files, measured on all 9059 boxes on the 1600 x 1200 grid: 222 boxes reach exactly 1 px past an edge (70 in pollen_20190523, 152 in pollen_20190526; e.g. pollen_20190526/labels/002527-00.txt reaches x 1341..1601, the 6-decimal rounding of the fractions) and are clipped to the image; no box is further out and every table painted with overhang 1 without error"
+- "RGB samples kept as c 0..2 (R, G, B; zcyx, uint8, record axes yxs, channels 3): brightfield colour photographs. z is a list of separate photographs in member name order (<HHMMSS>-<layer>.jpg, so the focus layers of one sample are neighbours), not a calibrated depth: record dimensionality 2D, voxel_size_nm null, and the snippet reports no voxel size"
+- "label_key manual_gt-pollen-semantic, segmentation_type semantic (from the draft): annotations.source manual, the boxes mark pollen grains (record description, classes.names), semantic ids. The labels are filled rectangles, not grain outlines; where two boxes overlap the smaller one is on top"
+- "The smoke warning that the label dtype uint16 is not the record's float32 is expected: the record describes the table's numbers, the array is its boxes painted as ids"
