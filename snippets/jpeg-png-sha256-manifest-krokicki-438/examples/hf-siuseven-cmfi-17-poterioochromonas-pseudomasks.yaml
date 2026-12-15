@@ -1,0 +1,32 @@
+record: hf-siuseven-cmfi-17-poterioochromonas-pseudomasks
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 8839ab74446a0dc6b36003e4f49531650e5a9438
+raw:
+- snippet: jpeg-png-sha256-manifest-krokicki-438
+  urls:
+  - https://huggingface.co/datasets/SiuSeven/cmfi-17-v1-0/resolve/main/metadata/checksums.sha256
+  params: {pattern: 'data/*/images/*.jpg', up: 1, count: 4996}
+labels:
+- snippet: jpeg-png-sha256-manifest-krokicki-438
+  urls:
+  - https://huggingface.co/datasets/SiuSeven/cmfi-17-v1-0/resolve/main/metadata/checksums.sha256
+  params: {pattern: 'data/*/images/*.jpg', partner: 'data/*/masks/*.png', up: 1, count: 4996}
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+reasons:
+- "jpeg-png-sha256-manifest-krokicki-438 instead of the draft's image-tiles-glob-krokicki-9: the draft binds the record's one sample pair, because huggingface.co serves no directory index under resolve/main/data/... (harness list answers 404), so no glob names the other 4,995 pairs. The deposit ships a table of its files, metadata/checksums.sha256, and this snippet takes the file names from it: all 4,996 images and their 4,996 masks are bound"
+- "url: the checksum list, https://huggingface.co/datasets/SiuSeven/cmfi-17-v1-0/resolve/main/metadata/checksums.sha256 (1,109,448 bytes, 10,006 lines of `<sha256>  <path>`), on the branch the record's sample urls name. Its paths hold data/test/images/*.jpg (503), data/test/masks/*.png (503), data/train/images/*.jpg (3990), data/train/masks/*.png (3990), data/validation/images/*.jpg (503), data/validation/masks/*.png (503) and 14 tables and documents (the snippet's error for a missing pattern lists them): the record's layout, file for file"
+- "up 1: the list lies in metadata/ and its paths start at the repository root (`canonical/fov_manifest.parquet`, `data/train/images/...`), one folder above it, so each file is read at resolve/main/<path>. With the default 0 the first file answers 404 and the snippet's error says so"
+- "pattern 'data/*/images/*.jpg' on the raw (the record's path_pattern): the images of the three split folders as one array, 4,996 planes in the string order of their paths (test 0-502, train 503-4492, validation 4493-4995). z is a stack of independent fields (record dimensionality 2D), not depth"
+- "partner 'data/*/masks/*.png' on the label, with the raw's pattern: the label selects the image paths as its raw does and reads, for each, the mask of the same split and stem (record: data/<split>/images/<observation_id>.jpg <-> data/<split>/masks/<observation_id>.png), so plane k of the label is the mask of plane k of the raw by construction. Open fails if an image has no mask in the list; none does"
+- "count 4996 on both: 503 + 3990 + 503, the record's n_items; open fails if the list changes that number, instead of shifting z"
+- "the files are checked against the list: the snippet compares each file's sha256 with the list's before decoding it, so a file that changed on the branch after the list was written is refused"
+- "read in full while the snippet was written: every plane of the raw and of the label once, through the snippet (9,992 files, 521 MB). All 9,992 checksums are the list's; every image is a 1024 x 1360 RGB uint8 JPEG and every mask a 1024 x 1360 grey uint16 PNG, none turned by an Exif orientation (the snippet refuses 2..8); no mask is empty, the masks hold 242,527 ids in all and the largest id is 166 (the record's 0-51 is from its one sample pair). The sample pair pm_tc_000bd8bef8ef1d1e is plane 503 and reads equal, raw and mask, to image-tiles-glob-krokicki-9 on the record's two sample urls (image p1 81, p50 109, p99 148; mask 0-51, 44 ids, 94.6% background, as the record notes)"
+- "pairing checked on the data: on 40 planes spread over the three splits, the image differs from its median grey by 14-25 levels inside the mask and by 2-6 outside it (2-8 inside the same mask turned upside down), and on the overlays of 4 crops the outlines trace the cells"
+- "raw zcyx (4996, 3, 1024, 1360) uint8, c = R, G, B (record axes yxs, 1024 x 1360 x 3: brightfield colour JPEGs); label zyx (4996, 1024, 1360) uint16, the PNG's stored ids unchanged, 0 background (record: sparse instance ids). No canvas: record shape_varies false, and a file of another shape would raise when read"
+- "voxel size: none; record voxel_size_nm is null and the record found no calibration in the files or the card"
+- "label_key auto_pred-cell-instance, segmentation_type instance (from the draft): Cellpose pseudo-instance masks, encoding instance-ids, from the record. harness describe --binding on 5 label planes: 24 to 57 ids per plane, every id one connected component"
+- "the scale-bar annotation in the bottom-right corner of every image (record alignment_notes; the card's canonical crop x0=168, 1024x1024 excludes it) is part of the files and is read as stored: this snippet does not crop"
+- "the file urls are made by the snippet and are not binding urls: `harness fetch` and a stage's prefetch stage the list only, and the images are staged when they are read (README, Known limits)"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
