@@ -1,0 +1,89 @@
+record: s-biad1026-go-nuclear-plant-nuclei-3d
+record_commit: 061ca28620c4c1cff05493e8251cc119440428ab
+snippets_commit: d18d62561ab27670f8856a1ea1ecc0dc49ad03cd
+raw:
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1135/1135_n_stain_TO-PRO-3.tif
+  params: {}
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1136/1136_n_stain_TO-PRO-3.tif
+  params: {}
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1137/1137_n_stain_TO-PRO-3.tif
+  params: {}
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1139/1139_n_stain_TO-PRO-3.tif
+  params: {}
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1170/1170_n_stain_TO-PRO-3.tif
+  params: {}
+labels:
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1135/1135_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 0
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1136/1136_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 1
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1137/1137_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 2
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1139/1139_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 3
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-krokicki-577
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1170/1170_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 4
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+reasons:
+- raw is <stack>_n_stain_TO-PRO-3.tif and label is <stack>_n_stain_StarDist_goldGT.tif for each of the five stack
+  folders (1135, 1136, 1137, 1139, 1170) that harness list shows in the TIFF training zip; these are the record's
+  two technical.arrays path patterns
+- 'snippet tiff-zip-member-krokicki-577: one TIFF stack per deflated zip member, no params (axes zyx from the
+  files, as the record says). It replaces tiff-zip-member-krokicki-17 because every page of the five gold GT
+  files carries the TIFF tag Orientation = 4 (BOTLEFT, rows stored bottom row first) and the raw files carry no
+  Orientation tag (top row first): read as stored, each label is its raw''s upside down, which is what the crop
+  judge saw. This snippet follows the tag, so no orientation param is set'
+- 'the flip is measured, not only read from the tag: on whole stacks, 4x4 binned in y and x, the correlation of
+  label > 0 with the raw is 0.16, 0.26, 0.21, 0.17, 0.05 as stored and 0.57, 0.59, 0.65, 0.68, 0.69 with the
+  label''s rows reversed (stacks 1135, 1136, 1137, 1139, 1170), highest at zero offset in y and x, and no other
+  flip of z, y or x or exchange of y and x passes 0.31'
+- label_key proofread-nucleus-instance is the name in downloads.json labels; it also follows from
+  annotations.source proofread, the gold nuclei GT and encoding instance-ids
+- 'segmentation_type instance: record encoding instance-ids (1173 distinct ids in the gold GT of stack 1135)'
+- each label pairs with the raw of the same stack folder (record alignment same-grid, same folder and stem)
+- 'raw dtype: stacks 1135 and 1136 are uint8 as the record says; 1137, 1139 and 1170 are stored uint16 (the record
+  sampled 1135 only and says shapes vary), which smoke reports as a warning. They are read as stored'
