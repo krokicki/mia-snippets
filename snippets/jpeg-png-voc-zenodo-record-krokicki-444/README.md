@@ -51,7 +51,8 @@ requests of an address (133 a minute when this was written, counted over every j
 open of the 419 XMLs is 840 requests, seven minutes at best; a later job that finds the files in its cache asks
 the 420 HEADs only. When this was tested the limit of `io`'s user agent at the test's address was used up
 before the test began (`x-ratelimit-remaining: 0` on its requests while another user agent had 126 left; other
-jobs, presumably), and the XMLs came at 5 to 12 a minute. An image is fetched when a plane of it is read.
+jobs, presumably), the XMLs came at 5 to 12 a minute, and `harness smoke` of the example binding took 35
+minutes with 100 of the XMLs already in its cache. An image is fetched when a plane of it is read.
 
 ## How the params are chosen
 
