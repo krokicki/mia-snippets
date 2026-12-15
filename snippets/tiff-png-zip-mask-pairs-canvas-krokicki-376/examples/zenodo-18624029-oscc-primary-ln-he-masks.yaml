@@ -1,0 +1,67 @@
+record: zenodo-18624029-oscc-primary-ln-he-masks
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 70cf85be34f6e2a018031a38792990878160415e
+raw:
+  # raw 0: the 626 pictures up to 2738x3500 that do not fit 1352x1688 (435 of them are 2502x3500)
+  - snippet: tiff-png-zip-mask-pairs-canvas-krokicki-376
+    urls: ["https://zenodo.org/records/18624029/files/OSCC_Primary_and_LN_Segmentation_Dataset.zip"]
+    params: {read: images, glob: "OSCC_Primary_and_LN_Segmentation_Dataset/*_images/*", masks: ["_images/_case", "_masks/Mask_case"],
+             canvas: [2738, 3500], skip_fitting: [1352, 1688], skip_larger: true, count: 626}
+  # raw 1: the 70 pictures that fit 1352x1688
+  - snippet: tiff-png-zip-mask-pairs-canvas-krokicki-376
+    urls: ["https://zenodo.org/records/18624029/files/OSCC_Primary_and_LN_Segmentation_Dataset.zip"]
+    params: {read: images, glob: "OSCC_Primary_and_LN_Segmentation_Dataset/*_images/*", masks: ["_images/_case", "_masks/Mask_case"],
+             canvas: [1352, 1688], skip_larger: true, count: 70}
+  # raw 2: the 76 pictures larger than 2738x3500 (33 of them are 6004x8400)
+  - snippet: tiff-png-zip-mask-pairs-canvas-krokicki-376
+    urls: ["https://zenodo.org/records/18624029/files/OSCC_Primary_and_LN_Segmentation_Dataset.zip"]
+    params: {read: images, glob: "OSCC_Primary_and_LN_Segmentation_Dataset/*_images/*", masks: ["_images/_case", "_masks/Mask_case"],
+             canvas: [6004, 8400], skip_fitting: [2738, 3500], count: 76}
+labels:
+  - snippet: tiff-png-zip-mask-pairs-canvas-krokicki-376
+    urls: ["https://zenodo.org/records/18624029/files/OSCC_Primary_and_LN_Segmentation_Dataset.zip"]
+    params: {read: masks, glob: "OSCC_Primary_and_LN_Segmentation_Dataset/*_images/*", masks: ["_images/_case", "_masks/Mask_case"],
+             canvas: [2738, 3500], skip_fitting: [1352, 1688], skip_larger: true, count: 626}
+    pairs_with: 0
+    label_key: manual_gt-tumor-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-zip-mask-pairs-canvas-krokicki-376
+    urls: ["https://zenodo.org/records/18624029/files/OSCC_Primary_and_LN_Segmentation_Dataset.zip"]
+    params: {read: masks, glob: "OSCC_Primary_and_LN_Segmentation_Dataset/*_images/*", masks: ["_images/_case", "_masks/Mask_case"],
+             canvas: [1352, 1688], skip_larger: true, count: 70}
+    pairs_with: 1
+    label_key: manual_gt-tumor-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-zip-mask-pairs-canvas-krokicki-376
+    urls: ["https://zenodo.org/records/18624029/files/OSCC_Primary_and_LN_Segmentation_Dataset.zip"]
+    params: {read: masks, glob: "OSCC_Primary_and_LN_Segmentation_Dataset/*_images/*", masks: ["_images/_case", "_masks/Mask_case"],
+             canvas: [6004, 8400], skip_fitting: [2738, 3500], count: 76}
+    pairs_with: 2
+    label_key: manual_gt-tumor-semantic
+    segmentation_type: binary
+reasons:
+- 'Snippet tiff-png-zip-mask-pairs-canvas-krokicki-376: the pictures are 8-bit RGBA single-page LZW TIFFs (one is a
+  PNG, LN_HE_images/_case583.png) of 34 different sizes, deflated members of one 17.5 GB zip, each with an ImageJ
+  TIFF mask of the same size. It reads all 772 pairs as z planes on a canvas and opens from the zip directory and
+  the mask headers alone (about 25 MB), where one file per array costs every bound file at open.'
+- 'read: images for the raws (zcyx, c = R, G, B: the fourth sample is an alpha that is 255 in every pixel of the
+  files looked at, and the snippet raises on one that is not), read: masks for the labels (zyx uint8, stored 0 and
+  255).'
+- 'glob OSCC_Primary_and_LN_Segmentation_Dataset/*_images/*: every file of SCCA_images/ (605) and LN_HE_images/
+  (167), from the zip listing. No extension and no "_case" in it, because one picture is a PNG and one is named
+  _Case212.tif.'
+- 'masks [_images/_case, _masks/Mask_case]: <set>_masks/Mask_case<N>.tif is the mask of <set>_images/_case<N>.tif
+  (record alignment_notes, zip listing); the snippet ignores extension and letter case, which pairs _case583.png
+  and _Case212.tif, and open fails unless every picture has exactly one mask.'
+- 'canvas, skip_fitting, skip_larger: the pictures are 350x466 to 6004x8400 (the snippet''s error without canvas
+  states the sizes), so one canvas for all would be mostly fill. Three size classes: up to 1352x1688 (70 pictures),
+  up to 2738x3500 (626, of which 435 are 2502x3500) and up to 6004x8400 (76). Every picture is in exactly one
+  array. A file sits at the top left of its plane, 0 beyond it.'
+- 'count 626, 70, 76 (772 in all, the record''s n_items): what the snippet chose when this binding was tested, so a
+  changed zip is noticed.'
+- 'pairs_with: a label takes the params of its raw with read: masks, so plane k of the label is the mask of the
+  picture on plane k of the raw.'
+- 'label_key manual_gt-tumor-semantic: annotations.source manual; class tumor (record classes: 0 background, 255
+  tumor); encoding binary folds to semantic. segmentation_type binary: record says masks are {0, 255}.'
+- 'Voxel size not given: record voxel_size_nm is null; the files'' resolution tags (500 per inch) are a print
+  resolution, not a calibration, and the snippet reports none.'
