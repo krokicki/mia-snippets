@@ -1,0 +1,52 @@
+record: zenodo-18868353-dnai-dna-fiber-tiles
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - "https://zenodo.org/records/18868353/files/DNAI_Data_V2.zip::zenodo/train/images/*.png"
+    params: {}
+  - snippet: image-tiles-glob-krokicki-9
+    urls:
+      - "https://zenodo.org/records/18868353/files/DNAI_Data_V2.zip::zenodo/test/images/*.png"
+    params: {}
+labels:
+  - snippet: png-rgb-class-colour-groups-krokicki-252
+    urls:
+      - "https://zenodo.org/records/18868353/files/DNAI_Data_V2.zip::zenodo/train/annotations/*.png"
+    params:
+      classes:
+        - [[0, 0, 0]]
+        - [[255, 0, 0], [240, 10, 10], [214, 24, 24], [221, 120, 120]]
+        - [[0, 255, 9], [25, 191, 19], [29, 168, 12], [28, 255, 0], [0, 252, 0], [234, 118, 203]]
+      pair_urls:
+        - "https://zenodo.org/records/18868353/files/DNAI_Data_V2.zip::zenodo/train/images/*.png"
+    pairs_with: 0
+    label_key: manual_gt-dna_fiber-semantic
+    segmentation_type: semantic
+  - snippet: png-rgb-class-colour-groups-krokicki-252
+    urls:
+      - "https://zenodo.org/records/18868353/files/DNAI_Data_V2.zip::zenodo/test/annotations/*.png"
+    params:
+      classes:
+        - [[0, 0, 0]]
+        - [[255, 0, 0], [240, 10, 10], [214, 24, 24], [221, 120, 120]]
+        - [[0, 255, 9], [25, 191, 19], [29, 168, 12], [28, 255, 0], [0, 252, 0], [234, 118, 203]]
+      pair_urls:
+        - "https://zenodo.org/records/18868353/files/DNAI_Data_V2.zip::zenodo/test/images/*.png"
+    pairs_with: 1
+    label_key: manual_gt-dna_fiber-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (from the draft): RGB PNG tiles as zip members by glob (`*` crosses `/`), read as zcyx by image-tiles-glob-krokicki-9: (1536, 3, 1024, 1024) uint8 for train and (259, 3, 1024, 1024) for test, the record's 1,536 and 259 tiles of 1024x1024x3 uint8"
+  - "labels by png-rgb-class-colour-groups-krokicki-252 instead of the draft's png-rgb-colour-class-ids: the masks are 8-bit RGB PNGs of flat colours in which the same class has a different exact colour from file to file, and that snippet gives one id per colour. This one reads a group of colours as one id; the arrays are zyx (1536, 1024, 1024) and (259, 1024, 1024) uint8, ids 0, 1, 2"
+  - "classes is complete for the bound files: all 1,795 masks (1,536 train, 259 test) were decoded from the zip and their colours counted. They hold 11 colours and nothing else (no in-between colours): [0,0,0] 1,876,728,446 px; reds [255,0,0] 1,869,759 px in 925 files, [240,10,10] 462,827 px in 516, [214,24,24] 131,950 px in 121, [221,120,120] 5,624 px in 4; greens [0,255,9] 2,207,756 px in 856, [25,191,19] 420,422 px in 524, [29,168,12] 228,910 px in 125, [28,255,0] 76,314 px in 35, [0,252,0] 54,047 px in 36; and [234,118,203] 7,865 px in 4. The draft's table had 3 of them"
+  - "grouping: no mask holds two colours of one entry. A file has at most one red and one green, always as one of the pairs [255,0,0] with [0,255,9], [0,252,0] or [28,255,0] (V0 and Origins), [240,10,10] with [25,191,19] (S1), [214,24,24] with [29,168,12] (Origins), so the colour differs by annotation session and not by class: the reds are entry 1 and the greens entry 2"
+  - "[221,120,120] is in entry 1 and [234,118,203] in entry 2. The record does not say what they mark; this is inferred and a reviewer should know it. They occur only in zenodo/test/annotations/V0/0100.png, 0103.png, 0115.png and 0117.png, always together and with no other colour, so they are that session's pair. [221,120,120] is the red of annotator H4 in the intergrader masks (17 files, there with the pale green [126,234,118]). Under [221,120,120] the raw tile's red sample is the stronger one in 4 of 4 files (mean R 168.0, G 142.4), under [234,118,203] the green one in 4 of 4 (mean R 142.6, G 176.9), as under the other reds and greens. If a person finds they mark something else, they become entries 3 and 4 at the end of the table and ids 1 and 2 keep their meaning"
+  - "what the ids are: 1 = traced in red, 2 = traced in green. The Zenodo description says CldU is the red channel and IdU the green one, and the record that fibers were traced in red and green; the raw tiles agree: the raw's red sample is the stronger one under a red trace in 1,481 of the 1,562 files that hold one of the first three reds ([214,24,24] 121 of 121, [255,0,0] 897 of 925, [240,10,10] 463 of 516) and its green sample under a green trace in 1,561 of the 1,576 that hold one of the five greens. So id 1 is the CldU-labelled segment of a traced fiber and id 2 the IdU-labelled one. The masks have no yellow: the record's 'yellow transitions assigned to the green label' are already painted green"
+  - "pair_urls on each label is its raw's url: open_array raises unless both globs name as many files with the same names plane for plane. They do: annotations/<set>/<n>.png mirrors images/<set>/<n>.png (1,536 and 259 names, <n> 0000 ... 1794, each number once in the dataset), and both snippets sort a glob's matches by name"
+  - "planes whose mask is all background stay bound: 212 of the 1,795 masks are entirely [0,0,0] (170 train, 42 test) and read as planes of zeros. The glob keeps them because the arrays pair by position, and leaving them out of the label would shift every later plane. They are not tiles without fibers: their raw tiles show fibers like the others, and in every tile only some fibers are traced (ids 1 and 2 are 0.29% of all pixels). So id 0 is 'not traced', not 'no fiber'. A crop there has an empty label; a stage rule that wants annotation uses the `labelled` filter"
+  - "label_key manual_gt-dna_fiber-semantic (from the draft): manual annotations (record and Zenodo description), colour-coded class ids and not instances: the two segments of every fiber share ids 1 and 2"
+  - "voxel size: the snippets report none (a PNG has no pixel size); the record's 260 nm in x and y is from the Zenodo description (0.26 um x 0.26 um)"
+  - "the intergrader set (from the draft: 20 JPEG images, masks by four annotators H1-H4 under annotations/H<k>/common/<k>/tile_<n>.png) is not bound: its image and mask names do not pair by sorted glob, and one image would need four label arrays. Its 80 masks use 8 colours, of which only [221,120,120] occurs in the bound files"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
