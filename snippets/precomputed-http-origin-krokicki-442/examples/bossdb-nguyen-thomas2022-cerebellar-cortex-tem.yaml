@@ -1,0 +1,28 @@
+record: bossdb-nguyen-thomas2022-cerebellar-cortex-tem
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: fea944aa5f17ad977cb3eba8e283305d1f8f407a
+raw:
+  - snippet: precomputed-http-origin-krokicki-442
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/nguyen_thomas2022/cb2/em/info"]
+    params:
+      scale: 2
+labels:
+  - snippet: precomputed-http-origin-krokicki-442
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/nguyen_thomas2022/cb2/seg/info"]
+    params:
+      scale: 0
+      grid: https://bossdb-open-data.s3.amazonaws.com/nguyen_thomas2022/cb2/em/info
+      origin: [-64, 0, 0]
+    pairs_with: 0
+    label_key: unknown-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "precomputed-http-origin-krokicki-442: both arrays are unsharded Neuroglancer precomputed layers (record data.formats: precomputed; raw encoding, chunk objects stored gzip-coded on S3, read over https). precomputed-http-brotli-krokicki-71 reads both but places a label on its raw by voxel_offset only, and this label's voxel_offset is not its registration (below); this snippet reads as 71 does and takes the placement as params.origin"
+  - "urls are the record's technical.sample.urls (the em and seg layer roots) with '/info' appended: info is an object that exists, so `harness fetch` and the prefetch of `harness stage` get a file with validators instead of the root's 404"
+  - "raw scale 2 (key 16_16_40, 62400x57600x1200 x,y,z, voxel_offset 0,0,0) because the segmentation exists only from 16x16x40 nm up (seg scale 0, key 16_16_40, 62464x57600x1248, voxel_offset 0,0,-1280); the record's raw shape and voxel size (4x4x40 nm) are em scale 0, which has no label to pair with. Axes zyx as the snippet presents precomputed layers, matching the record"
+  - "label scale 0 is the default, written out because origin is in voxels of the opened scale"
+  - "grid = em info so the label takes the shape of the em scale of its resolution, [1200, 57600, 62400]; without it the shapes differ (1248 vs 1200 in z, 62464 vs 62400 in x) and pairs_with fails. The label's last 64 columns in x (62400..62463) and its planes outside em z 0..1199 are not reachable"
+  - "origin [-64, 0, 0]: seg array index k is em z = k - 64, at the same y and x. The deposit documents no registration (voxel_offset z -1280 puts the label on z -1280..-33, below the em, where it reads 0 on every em plane), so it was MEASURED on the data through this snippet (table in the snippet's README): on 256x256 patches at seg index 150, 400, 700, 800, 1000 and 1200 (y 12288..40960, x 20480..40960) the em is darkest on the label's id boundaries (the membranes) at exactly em z = k - 64, by 1.2 to 1.6 standard deviations of the plane; em z k - 64 +- 12 was searched for k = 400, 700, 1000 and em z k - 64 +- 3 with y and x shifts of +- 6 pixels for k = 150, 400, 800, 1200, where the shift 0, 0 scores best or within 0.01 of the best (1, 0). The first planes with data agree, as the issue's draft inferred: read at three places, seg has ids on index 134..1233 and em has pixels on z 70..1172"
+  - "flip_z left at its default false: the z-reversed mapping the issue raised as the alternative (seg index k -> em z = 1307 - k) was measured the same way on em z 1307 - k +- 12 for k = 400, 700, 1000 and no plane stands out there (-0.55 at most, against -1.2 to -1.4 at k - 64)"
+  - "the label does not cover the whole em: no ids outside em z 70..1169 (seg index 134..1233; describe finds ids on every 12th plane of z 78..1158 and none on z 6..66, 1170, 1182, 1194), so the em's last three sections with pixels, z 1170..1172, have no label, and in y and x only part of the tissue is segmented (label chunks that do not exist, 404, read 0: two of four test crops, at y 55560 and 55638, were tissue with an empty label). Some em sections are blank (z 81, 88, 91 at y 20480, x 40960 are constant 0; the issue reports z 73 and about 1 in 10 later) under a filled label plane, so a crop can show labels over an empty raw plane"
+  - "label_key unknown-neurite-instance: annotations.source mixed -> unknown; the record describes an automatic neuron segmentation (cb2_seg) -> neurite; encoding instance-ids (agglomerated supervoxels, hundreds of uint64 ids per chunk, 0 is background) -> instance; segmentation_type instance"
