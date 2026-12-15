@@ -1,0 +1,38 @@
+record: s-biad598-tara-oceans-marquesas-protists-sem
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 8839ab74446a0dc6b36003e4f49531650e5a9438
+raw:
+  - snippet: tiff-http-size-glob-krokicki-450    # raw 0: the 40 files that are RGB 1024 x 1280
+    urls:
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/598/S-BIAD598/Files/SEM-dataset_Tara-Oceans_STEFI-experiment/images/TaraOceans-STEFI_St125/St125_0-sur_5-20__031/::*.tif
+    params: {size: [3, 1024, 1280], planes: 40}
+  - snippet: tiff-http-size-glob-krokicki-450    # raw 1: the 30 files that are RGB 2048 x 2560
+    urls:
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/598/S-BIAD598/Files/SEM-dataset_Tara-Oceans_STEFI-experiment/images/TaraOceans-STEFI_St125/St125_0-sur_5-20__031/::*.tif
+    params: {size: [3, 2048, 2560], planes: 30}
+  - snippet: tiff-http-size-glob-krokicki-450    # raw 2: the 1 file that are grey 2048 x 2560
+    urls:
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/598/S-BIAD598/Files/SEM-dataset_Tara-Oceans_STEFI-experiment/images/TaraOceans-STEFI_St125/St125_0-sur_5-20__031/::*.tif
+    params: {size: [1, 2048, 2560], planes: 1}
+labels: []
+reasons:
+  - "Three raw arrays over the same folder glob, one per image size: the folders mix three kinds of one-page uncompressed
+    uint8 TIFF that no folder or name separates (L0687 has i1 at 2048 x 2560 and i2, i3 at 1024 x 1280), and one array holds files
+    of one size, unpadded. tiff-http-size-glob-krokicki-450 measures every file's TIFF header at open and `size` keeps the files of
+    that size; image-tiles-glob-krokicki-344 on the same globs opens on its first file and raises at read on the first
+    2048 x 2560 file."
+  - "One of the deposit's 21 leaf folders, St125_0-sur_5-20__031 (71 files), not all 21: the open asks ftp.ebi.ac.uk for one HEAD
+    and one range request a file in one job, the host dropped 16 % of the attempts, and the opens over all 21 folders (1074
+    files) and over two folders failed on requests the host refused four times in a row (snippet README, Known limits). This
+    folder holds all three kinds of file, among them L0713--i1, which the issue names."
+  - "size of each array is a size of the snippet's size list (its error for urls without params, seen on files of this folder
+    and of St125_1-dcm_5-20__032). planes (40, 30, 1; 71 together, the files of the folder) is the count of the folder's files by
+    the byte sizes in the deposit's file list (3934581, 15731061, 5247599 bytes), NOT yet a count the snippet measured: the host
+    refused the job before an open of this folder finished. The snippet checks planes against the headers at open and raises with
+    the measured counts if they differ. at_once is left at its default of 1: the host refused four files at once."
+  - "raw 0 and raw 1 are zcyx, c the three RGB samples in file order (record: axes yxs); raw 2 is zyx, the folder's one grey file
+    (S125--D0--SEM5--G100010625--L0746--i1.tif), with a z axis of one plane because the url is a glob. z is the order of the
+    files by name, a stack of independent images, not a depth."
+  - "labels: [] because the annotation is image-level classification only (one taxon per image in the registry TSV/JSON); the
+    deposit holds no mask, point or outline file."
+  - "Voxel size unset: record voxel_size_nm is null, the TIFF headers carry no calibration, and the snippet reports none."
