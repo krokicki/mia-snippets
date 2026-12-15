@@ -1,0 +1,10 @@
+name: box-corners-json-tiff-grid-krokicki-230
+spec_version: 1
+summary: The boxes of one box JSON file, a dict of box id -> the four corner points [row, col] of an axis-aligned box in image pixels ({"0" [[r0, c0], [r1, c0], [r1, c1], [r0, c1]], ...}, as the MultiOrg organoid dataset writes one beside each image; no image size, no classes), filled onto the pixel grid of the TIFF they were drawn on as yx uint16 instance ids (the file's box id + 1; 0 is background; where boxes overlap the smaller one is on top). urls are the JSON and its TIFF (zip members or plain URLs); only the TIFF's header is used, for the shape and the pixel size. A box without a height or a width covers no pixel; a box that leaves the grid fails at open; an empty dict is an all-zero label.
+formats: [json, other]
+containers: [zip, http]
+params:
+  count: {type: int, required: false, doc: "the number of boxes the JSON must hold. Open fails on another number and says how many the file has, so a changed file is noticed instead of giving other instance ids; 0 states that an empty file is meant. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [zenodo-14415968-multiorg-lung-organoids]
+supersedes: null
