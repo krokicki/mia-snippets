@@ -1,0 +1,9 @@
+name: tiff-zip-glob-mixed-dtype-krokicki-519
+spec_version: 1
+summary: Single-page grey TIFF members of a zip chosen by member glob urls (or named one by one), one file per z plane in stem order (zyx), where the files of one folder are not all of one dtype - uint8 files among big-endian uint16 files written by ImageJ, as label masks exported by two tools are. The array's dtype is the smallest integer dtype that holds every file's (uint8 with uint16 gives uint16) and each plane's stored values are returned in it unchanged. The TIFF header of every chosen member is read at open, by range reads of the zip that inflate a deflated member only as far as its IFD, so the dtype and the size of every file are known before a pixel is read - files of differing height and width, dtypes that no integer dtype holds, stacks and colour files raise there with the list of what the files are. No params.
+formats: [tiff]
+containers: [zip]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-14679303-spheroidpicker-2d-spheroids]
+supersedes: null
