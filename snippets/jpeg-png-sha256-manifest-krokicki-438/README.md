@@ -102,7 +102,8 @@ None needs a look into an image header or `harness describe`:
 (`SiuSeven/cmfi-17-v1-0`), 4,996 brightfield fields of *Poterioochromonas malhamensis* cultures as RGB JPEGs of
 1024 x 1360 with a `uint16` PNG of Cellpose pseudo-instance ids for each, in `data/{train,validation,test}/
 {images,masks}/`. `metadata/checksums.sha256` lists 10,006 files, the 4,996 images and 4,996 masks among them.
-The raw is `zcyx` (4996, 3, 1024, 1360) `uint8`, the label `zyx` (4996, 1024, 1360) `uint16`. What was read and
-measured is in the binding's `reasons`. The example binding's `snippets_commit` is the commit before this
+The raw is `zcyx` (4996, 3, 1024, 1360) `uint8`, the label `zyx` (4996, 1024, 1360) `uint16`. Every plane of both
+arrays was read once while the snippet was written (9,992 files, each matching its checksum, all of one shape);
+what was measured is in the binding's `reasons`. The example binding's `snippets_commit` is the commit before this
 snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit
 that contains the snippet.
