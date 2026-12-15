@@ -235,6 +235,8 @@ def test_stage_cli(tmp_path, monkeypatch, server, capsys):
     args = ["stage", str(b), "--snippets", str(SNAP), "--record", str(r), "--work", str(tmp_path / "work"),
             "--plan", str(plan), "--out", str(tmp_path / "out")]
     assert cli.main(args + ["--voxel-size", str(unknown)]) == 1  # no voxel size anywhere
+    said = json.loads((tmp_path / "out" / "stage.json").read_text())["errors"]
+    assert said and capsys.readouterr().err == "".join(error + "\n" for error in said)  # stderr says why, as stage.json
     malformed = tmp_path / "bad_voxel.json"
     malformed.write_text(json.dumps({"y": 8.0}))
     assert cli.main(args + ["--voxel-size", str(malformed)]) == 1

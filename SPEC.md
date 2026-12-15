@@ -299,6 +299,8 @@ harness stage   <binding.yaml> --snippets <dir> --record <record.yaml> --plan pl
                                                                        # a rule with `size` ({"z": 32}) places
                                                                        # crops that deep: levels then scale z as
                                                                        # they scale y and x, never time
+                                                                       # a stage that fails says why in
+                                                                       # stage.json's `errors` and on stderr
 harness check-stage DIR   # 0.6 schemas, sample coverage and zarr.json digests of a stage output, recorded in it;
                           # loads no snippet code
 harness list    <url>                                                  # the members of a zip or the names of an HTTP

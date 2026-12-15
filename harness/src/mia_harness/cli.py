@@ -179,8 +179,11 @@ def main(argv: list[str] | None = None) -> int:
             except (OSError, AttributeError, TypeError, KeyError, ValueError) as e:  # incl. Validation, JSONDecode
                 print(f"{path}: {type(e).__name__}: {e}", file=sys.stderr)
                 return 1
-            return 0 if stage(args.binding, args.snippets, args.record, io, plan=plan, voxel=voxel, out=args.out,
-                              seed=args.seed)["ok"] else 1
+            report = stage(args.binding, args.snippets, args.record, io, plan=plan, voxel=voxel, out=args.out,
+                           seed=args.seed)
+            for error in report["errors"]:      # stage.json holds them too; the job's log says why it failed
+                print(error, file=sys.stderr)
+            return 0 if report["ok"] else 1
         if args.cmd == "fetch":
             result: dict = {"ok": False, "partial": False, "bytes_fetched": io.bytes_fetched, "files": [], "errors": []}
             try:
