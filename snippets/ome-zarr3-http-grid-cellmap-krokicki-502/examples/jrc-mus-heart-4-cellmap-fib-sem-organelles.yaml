@@ -1,0 +1,39 @@
+record: jrc-mus-heart-4-cellmap-fib-sem-organelles
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d93420a515187754f864751df4b87a04e8dae3bd
+raw:
+  - snippet: ome-zarr3-http-grid-cellmap-krokicki-502
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/em/fibsem-uint16/zarr.json"]
+    params: {}
+labels:
+  - snippet: ome-zarr3-http-grid-cellmap-krokicki-502
+    urls:
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/labels/groundtruth/crop1149/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/labels/groundtruth/crop1150/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/labels/groundtruth/crop1151/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/labels/groundtruth/crop1152/cell/zarr.json"
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/em/fibsem-uint16/zarr.json"}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: ome-zarr3-http-grid-cellmap-krokicki-502
+    urls:
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/labels/groundtruth/crop1149/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/labels/groundtruth/crop1150/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/labels/groundtruth/crop1151/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/labels/groundtruth/crop1152/ecs/zarr.json"
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-heart-4/jrc_mus-heart-4.zarr/recon-1/em/fibsem-uint16/zarr.json"}
+    pairs_with: 0
+    label_key: manual_gt-ecs-semantic
+    segmentation_type: binary
+reasons:
+  - "ome-zarr3-http-grid-cellmap-krokicki-502: the record's arrays are levels of OME-Zarr 0.5 images on Zarr v3 (zarr.json, sharding_indexed with zstd and crc32c) in an S3 bucket read over https, which has no directory index; the labels are offset crops of the raw that pair with it only when placed on the raw's grid by the two images' multiscales, and they are CellMap per-class annotation arrays whose value 255 means unknown, which this snippet reads from cellmap.annotation instead of passing it on as an object"
+  - "urls are image groups with '/zarr.json' appended: the snippet takes a group or its zarr.json, and the zarr.json is an object that exists, so a whole-file fetch of a binding url gets a file with validators instead of the directory's 404"
+  - "raw: the record's em/fibsem-uint16 group, level 0 by default = s0 (zyx 6705x9038x18005 uint16, scale 8 nm, translation 0), the full resolution the record describes. It states no cellmap.annotation, so its values are read as stored"
+  - "labels: the per-class arrays cell and ecs, not the record's cropN/all: all states no encoding and no names for its ids (crop1149: 1 and 60), while each class array says what its values mean. Binding a crop group (.../crop1149/zarr.json) makes the snippet list the crop's classes with their complement_counts: in all four crops only cell (instance_segmentation) and ecs (semantic_segmentation) hold anything, every other class the crops name is stored with every voxel absent"
+  - "each label has the four crops of the record (crop1149, crop1150, crop1151, crop1152) as one array, because they are crops of the same raw with the same label_key and the harness takes a label_key once per raw; level 0 by default = s0 of each (zyx 200x200x200, crop1151 500x100x300, uint8, scale 8 nm), the raw's scale"
+  - "grid on the labels = the raw's image group, whose first level s0 is the level the raw is read at: the multiscales give the crops' s0 the translations [44000, 20400, 122800], [28000, 22400, 77600], [37840, 38560, 77600] and [23600, 29600, 37200] nm against the raw's 0 at 8 nm, so their voxel 0 is raw index (z 5500, y 2550, x 15350), (3500, 2800, 9700), (4730, 4820, 9700) and (2950, 3700, 4650), whole-voxel shifts; the blocks lie inside the raw and do not overlap. Outside them the labels read as 0: not annotated there"
+  - "no params.unknown: the s0 array of every bound url states complement_counts unknown 0, so no voxel holds 255 and nothing has to be decided; a read that met one all the same would raise"
+  - "manual_gt-cell-instance, segmentation_type instance: crop*/cell/s0/zarr.json state cellmap.annotation.annotation_type.type instance_segmentation (absent 0, unknown 255), class_name cell. Each crop numbers its cells from 1, so the snippet moves the ids of the n-th url by n * 256 and the array is uint16 where the record says uint8: crop1149 keeps 1..31, crop1150 has 257..289, crop1151 513..517, crop1152 769..771"
+  - "manual_gt-ecs-semantic, segmentation_type binary, as in the issue's draft binding: crop*/ecs/s0/zarr.json state type semantic_segmentation with encoding absent 0, present 1, unknown 255, class_name ecs (extracellular space), so the array holds 0 and 1 only"
+  - "provenance manual_gt: the record describes manually annotated organelle blocks (the issue's draft binding: annotations.source manual)"
