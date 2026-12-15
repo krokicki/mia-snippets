@@ -1,0 +1,31 @@
+record: zenodo-21338217-lightsuite-cleared-brains-cell-labels
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: tiff-zip-member-krokicki-17
+    urls:
+      - https://zenodo.org/records/21338217/files/brains_TRAP2_tdTomato.zip::brains_TRAP2_tdTomato/YX001/sample_register_20um.tif
+    params: {}
+labels:
+  - snippet: mat73-cell-locations-tiff-grid-krokicki-441
+    urls:
+      - https://zenodo.org/records/21338217/files/brains_TRAP2_tdTomato.zip::brains_TRAP2_tdTomato/YX001/cell_locations_sample.mat
+      - https://zenodo.org/records/21338217/files/brains_TRAP2_tdTomato.zip::brains_TRAP2_tdTomato/YX001/sample_register_20um.tif
+      - https://zenodo.org/records/21338217/files/brains_TRAP2_tdTomato.zip::brains_TRAP2_tdTomato/YX001/cell_labels.mat
+    params:
+      voxel_um: 20
+      mark: cells
+    pairs_with: 0
+    label_key: unknown-cell-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. Record technical.arrays gives sample_register_20um.tif as a plain multi-page TIFF, zyx, uint16, a zip member; tiff-zip-member-krokicki-17 reads it with the file's own axes; smoke opened it as [359, 739, 616], the record's shape."
+  - "label with mat73-cell-locations-tiff-grid-krokicki-441 instead of the draft's hdf5-zip-member-krokicki-134, which returns the 449566 x 6 table itself. The new snippet marks the table's rows as points on the raw's grid. Its urls are YX001's table (cell_locations_sample.mat), its stack, bound with the raw's own url so the label has the raw's grid (only the header is read), and its cell_labels.mat (igood), all of the folder YX001."
+  - "voxel_um 20: the stack's voxel, which neither file states (the TIFF has no resolution tags). From the record (imaging.voxel_size_nm 20000 on x, y, z), the dataset's README (\"downsampled to 20 um isotropic\") and the file's name. The table's own pixel_size_um [1.44 1.44 5] is read from the file. With it every one of the 449,566 rows lies inside the stack, and the points reach 19.99 um a voxel on each axis, i.e. they fill the stack."
+  - "placement, measured and not assumed: column = floor((x - 0.5) * 1.44 / 20), row = floor((y - 0.5) * 1.44 / 20), page = floor((z - 0.5) * 5 / 20); x, y, z count full-resolution pixels from 1 (MATLAB). The record's alignment_notes give the division by 20/1.44 and 20/5 and leave the 1-based question open. On YX001's pixels the raw at the voxels of the 243,695 CNN cells is +3.00 sd above the stack's mean; one voxel off on any axis +2.01 to +2.22, any axis mirrored +0.90 to +1.12, any other order of x, y, z below +0.71 with 10% to 65% of the rows outside the stack, rounding to the nearest multiple of the voxel +2.07. The shift that maximises the interpolated raw at the cells is -0.032 (x), -0.027 (y), -0.192 (z) voxels from the 0-based reading, where counting from 1 predicts -0.036, -0.036, -0.125 and counting from 0 the same with the other sign. See the snippet's README."
+  - "mark cells: the label is the candidates the CNN called a soma (igood 1; the record's classes for igood are 0 non-cell, 1 soma (CNN)), 243,695 of YX001's 449,566 rows, the count samples.csv gives as n_cells_cnn. The table alone is every candidate of the detector (README: \"all candidates of the SBR detector\"), 46% of them rejected by the CNN in this brain; a label named cell should not mark those. `mark: rows` (two urls) gives every candidate and `mark: classes` both as classes 1 and 2, if a consumer wants them."
+  - "values: a marked voxel holds the row's 1-based number in cell_locations (uint32: 449,566 rows exceed uint16), so label id k is row k of the table and its intensity, diameter_um and elongation; with mark cells the ids have gaps. 279 of the 243,695 cells fall in a voxel that an earlier cell marks (a soma is 9 to 30 um across, a voxel 20 um) and are not separate ids there: 243,416 voxels are marked."
+  - "label_key unknown-cell-points: unchanged from the draft (annotations.source is mixed -> unknown; the table marks cells -> cell; encoding points-table -> points). The labels are automatic: LightSuite's detector and its CNN."
+  - "segmentation_type instance: each marked voxel holds its own row number; the binding schema has no points type. A point is one voxel: the table's diameter_um is 8.7 to 29.7 um, about a voxel. Background 0 means no accepted candidate here."
+  - "only YX001 is bound, the record's sample. The dataset has 34 brains, each a folder with the same three files; all 34 tables and labels were read and placed by this rule on the grid samples.csv gives for their brain: row counts and igood counts equal samples.csv, and no row falls outside its grid."
+  - "the label dtype warning is expected: the record gives float32 for the table and bool for igood; the painted row numbers are uint32."
