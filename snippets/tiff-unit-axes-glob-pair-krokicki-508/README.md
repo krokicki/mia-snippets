@@ -33,17 +33,25 @@ take no glob.
 ## How it reads
 
 `open_array` reads the listings (one request per directory or zip, kept by the harness) and the first file's
-header. `read` opens the file of each plane it is asked for and keeps what its header said.
+header. `read` opens the file of each plane it is asked for.
 
-- Where a page's pixels are stored uncompressed in one run of strips in row order, a region is read **by
-  range**: the bytes of its rows, first to last, and no others (the harness fetches them in 1 MiB blocks).
-  `access` is then `chunk`. A 256 x 256 box of a 2044 x 2048 uint16 file costs the header's block and the one or
-  two blocks its rows lie in, 2 to 3 MiB of the file's 8 MiB.
-- Any other page (compressed, tiled, with a predictor, 1-bit) is decoded whole by tifffile and the last one is
-  kept; a deflated zip member or a file of a server without Range is fetched whole first. `access` is `plane`
-  when the first file is one of these.
+- **A file of at most 8 MiB is read whole**, header and pixels in one request (8 MiB is what the harness asks a
+  server for in one request), and the last such plane is kept, so further regions of it cost nothing. `access`
+  is `plane`. By range, a region of such a file is two requests after the harness's HEAD, the header's 1 MiB
+  block and then the blocks of its rows, 2 to 3 MiB for a 256 x 256 box of a 2044 x 2048 uint16 file; the whole
+  file is one request for 8 MiB, and the harness draws four crops on a plane of a `plane` array where it draws
+  one on a plane of a `chunk` array. A 16-crop job on the example fetched 86 and 94 MB in 34 and 32 requests
+  this way, and 133 MB in 153 requests by range (the snippet's first version), on a host that dropped one
+  request in six (see the limits).
+- A longer file whose page is stored uncompressed in one run of strips in row order is read **by range**: the
+  bytes of the region's rows, first to last, and no others (the harness fetches them in 1 MiB blocks). `access`
+  is `chunk`.
+- Any other page of a longer file (compressed, tiled, with a predictor, 1-bit) is decoded whole by tifffile and
+  the last one is kept; a deflated zip member or a file of a server without Range is fetched whole first.
+  `access` is `plane`.
 
-The choice is made per file, so a compressed file among raw ones still reads correctly.
+`access` is the first file's; the choice is made per file, so a compressed or a longer file among the others
+still reads correctly.
 
 ## Params, and how each is chosen
 
@@ -74,15 +82,26 @@ A glob that matches nothing raises with the number of files in the directory or 
 - No colour, no stacks, no channel axis: one grey page per file.
 - A page that is not stored raw is decoded whole, so a very large compressed page costs its whole size in memory.
 - With `pair`, the planes are ordered by stem over all urls, not by binding order.
-- Requests that fail in transit are retried by the harness alone. While this snippet was tested, the route to
-  `ftp.ebi.ac.uk` answered single requests with `502 Bad Gateway` several times in a row, which ended one read
-  after the harness's retries; a rerun read it.
+- A region of a file of at most 8 MiB costs the whole file (see above); a job that wants one small box of each
+  of many such files pays 8 MiB where a range read would pay 2 to 3.
+- Requests that fail in transit are retried by the harness alone, three times; the snippet only keeps their
+  number down. The route to `ftp.ebi.ac.uk` dropped 46 of the 269 requests of the test runs (the connection
+  ended before an answer), three times in a row for three of them, and a fourth in a row ends the job with the
+  crops made so far. The first version read every region by range, about ten requests a crop, and its crop job
+  on the worker made 2 of the 8 crops it needed. Its report was not seen here: the bytes it fetched are those
+  of whole blocks of a few files, and no file's header differs from the first's, which leaves a request that
+  failed for good. One request a file leaves about two requests a crop.
 
 ## Tested on
 
 `examples/s-biad4044-pyrin-puncta-hek293-widefield.yaml`: raw and labels `zyx (233, 2044, 2048) uint16`, `access`
-`chunk`. `harness smoke`: ok, 4 MiB fetched. The 233 image names and the 233 mask names were compared stem by
-stem (`HEK293_Rep4_WT_Lo_UT13_mask.tif`, which has no image, is left out). Planes 0, 117 and 232 of both arrays
-were compared with tifffile's own reading of the whole file, as a 256 x 256 box, a whole plane and a strided
-column: all equal. `harness crop --n 4` made 4 crops, which `harness verify` passed with a licence in the record
-(the issue's record block has none), and the overlays show the mask outlines on the cells.
+`plane` (each file is 8,372,496 bytes). `harness smoke`: ok, 16,859,749 bytes fetched (the listing and the first
+image and mask). The 233 image names and the 233 mask names were compared stem by stem
+(`HEK293_Rep4_WT_Lo_UT13_mask.tif`, which has no image, is left out), and the first 272 bytes of all 467 files,
+the header up to the pixels, are the same. Planes 0, 117 and 232 of both arrays were compared with tifffile's
+own reading of the whole file, as a 256 x 256 box, a whole plane and a strided column: all equal. `harness crop
+--n 16` was run twice with different seeds: 16 crops each, half of them placed on an annotation, 85,936,869 and
+94,309,365 bytes; `harness verify` passed 16 of 16 with a licence in the record (the issue's record block has
+none), and the overlays show the mask outlines on the cells. On synthetic files, short and long, raw, deflated,
+tiled, big-endian and with zero to two axes of length 1, every region equalled numpy's indexing of the array
+written.

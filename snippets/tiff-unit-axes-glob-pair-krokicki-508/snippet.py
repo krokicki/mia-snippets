@@ -13,9 +13,12 @@ more values than its page (several images behind one IFD) raises, and the error 
 in the same order when one of them has a file the other lacks. `params.count` pins the number of planes.
 
 `open_array` reads the listings and the first file's header. `read` opens the file of each plane it is asked
-for: where the pixels are stored uncompressed in one run it reads the rows of the region by range, otherwise it
-decodes the page.
+for. A file of at most WHOLE bytes is read whole, in one request, and the last one is kept: a region of it by
+range would be two requests (the header, then the rows) for a quarter or more of its bytes. A longer file whose
+pixels are stored uncompressed in one run is read by range, the rows of the region only; any other is decoded
+whole.
 """
+from io import BytesIO
 from typing import BinaryIO
 
 import numpy as np
@@ -27,6 +30,7 @@ SPEC_VERSION = 1
 
 TIFF = (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+")
 NAMED = 6           # names an error gives of a listing, or of the files without a partner
+WHOLE = 8 << 20     # bytes of the longest file read whole: what the harness asks a server for in one request
 Run = tuple[int, np.dtype]      # where a file's pixels start, and their dtype as stored (byte order included)
 
 
@@ -149,25 +153,31 @@ def _header(fh: BinaryIO, url: str) -> tuple[tuple[int, int], np.dtype, Run | No
         raise ValueError(f"{url}: tifffile cannot read this file ({e})") from e
 
 
+def _length(fh: BinaryIO) -> int:
+    return fh.seek(0, 2)
+
+
 class _Planes:
-    """One file per z plane. A plane's file is opened when the plane is read; what its header said is kept, so
-    a second region of a plane costs the bytes of its rows alone."""
+    """One file per z plane. A plane's file is opened when the plane is read. The last plane that was read whole
+    is kept, and of a file read by rows what its header said, so a second region costs the bytes of its rows."""
     voxel_size_nm = None        # the resolution tags of such files are a print size or a placeholder (1/1, no unit)
 
     def __init__(self, io: IO, urls: list[str]):
         self._io, self._urls = io, urls
         self._runs: dict[int, Run | None] = {}              # per file whose header was read
-        self._last: tuple[int, np.ndarray] | None = None    # the last page that had to be decoded whole
+        self._last: tuple[int, np.ndarray] | None = None    # the last plane that was read whole
         fh, ranged = self._open(0)
         try:
             self._plane_shape, self.dtype, self._runs[0] = _header(fh, urls[0])
+            by_rows = ranged and self._runs[0] is not None and _length(fh) > WHOLE
         finally:
             fh.close()
         self.axes = "zyx" if len(urls) > 1 else "yx"
         self.shape: tuple[int, ...] = ((len(urls),) if len(urls) > 1 else ()) + self._plane_shape
-        # rows by range where the first file stores them raw and is read by range; otherwise any region of a
-        # plane costs its whole file (a compressed page, a deflated zip member)
-        self.access = "chunk" if ranged and self._runs[0] is not None else "plane"
+        # rows by range where the first file is longer than WHOLE, stores them raw and is read by range;
+        # otherwise any region of a plane costs its whole file (a short file, a compressed page, a deflated
+        # zip member)
+        self.access = "chunk" if by_rows else "plane"
 
     def read(self, region: dict[str, int | slice]) -> np.ndarray:
         y, x = region.get("y", slice(None)), region.get("x", slice(None))
@@ -193,8 +203,14 @@ class _Planes:
         if self._last is not None and self._last[0] == k:
             return np.array(self._last[1][y, x])
         url = self._urls[k]
-        fh, _ = self._open(k)
+        fh, ranged = self._open(k)
         try:
+            whole = ranged and _length(fh) <= WHOLE
+            if whole:       # the header and the pixels in one request, not one each
+                fh.seek(0)
+                data = fh.read()
+                fh.close()
+                fh = BytesIO(data)
             if k not in self._runs:
                 shape, dtype, run = _header(fh, url)
                 if shape != self._plane_shape or dtype != self.dtype:
@@ -204,11 +220,14 @@ class _Planes:
                                      "their own")
                 self._runs[k] = run
             run = self._runs[k]
-            if run is not None:
+            if run is not None and not whole:
                 return self._rows(fh, run, y, x, url)
-            fh.seek(0)
-            with tifffile.TiffFile(fh) as tif:
-                plane = np.asarray(tif.pages[0].asarray()).astype(self.dtype, copy=False)
+            if run is not None:
+                plane = self._rows(fh, run, slice(None), slice(None), url)
+            else:
+                fh.seek(0)
+                with tifffile.TiffFile(fh) as tif:
+                    plane = np.asarray(tif.pages[0].asarray()).astype(self.dtype, copy=False)
         finally:
             fh.close()
         if plane.shape != self._plane_shape:
