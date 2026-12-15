@@ -1,0 +1,109 @@
+record: figshare-8266484-fecral-stem-defect-boxes
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 4baf881dbfcbb22fa86f0fa75fda2c4fa8131139
+raw:
+- snippet: jpeg-corner-boxes-txt-zip-glob-i502
+  urls:
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/[!g]*.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_000[!3].jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_001?.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_002[!7].jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_003?.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi2_*.jpg
+  params:
+    count: 155
+- snippet: jpeg-corner-boxes-txt-zip-glob-i502
+  urls:
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/g[12]_*.jpg
+  params:
+    count: 8
+- snippet: jpeg-corner-boxes-txt-zip-glob-i502
+  urls:
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_0003.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_0027.jpg
+  params:
+    count: 2
+labels:
+- snippet: jpeg-corner-boxes-txt-zip-glob-i502
+  urls:
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/[!g]*.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_000[!3].jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_001?.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_002[!7].jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi1_500kx_0p5nm_haadf1_003?.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/grid1_roi2_*.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/bounding_boxes/[!g]*.txt
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/bounding_boxes/grid1_roi1_500kx_0p5nm_haadf1_000[!3].txt
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/bounding_boxes/grid1_roi1_500kx_0p5nm_haadf1_001?.txt
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/bounding_boxes/grid1_roi1_500kx_0p5nm_haadf1_002[!7].txt
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/bounding_boxes/grid1_roi1_500kx_0p5nm_haadf1_003?.txt
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/bounding_boxes/grid1_roi2_*.txt
+  params:
+    boxes: instance
+    order:
+    - y_min
+    - x_min
+    - y_max
+    - x_max
+    count: 155
+  pairs_with: 0
+  label_key: manual_gt-defect-instance
+  segmentation_type: instance
+- snippet: jpeg-corner-boxes-txt-zip-glob-i502
+  urls:
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/images/g[12]_*.jpg
+  - https://ndownloader.figshare.com/files/26094725::DataSetFinal/bounding_boxes/g[12]_*.txt
+  params:
+    boxes: instance
+    order:
+    - y_min
+    - x_min
+    - y_max
+    - x_max
+    count: 8
+  pairs_with: 1
+  label_key: manual_gt-defect-instance
+  segmentation_type: instance
+reasons:
+- 'raw: every array is read by jpeg-corner-boxes-txt-zip-glob-i502, images and boxes alike, so a label''s planes
+  follow its raw''s by construction (a label''s urls are its raw''s image urls plus the tables'' urls). The globs
+  are anchored at DataSetFinal/images/ and DataSetFinal/bounding_boxes/ (record path_pattern), so the __MACOSX/._*
+  sidecars, the .DS_Store files and the three file lists (allimages.txt, trainimages.txt, testimages.txt) are not
+  matched. All 165 images of the record are bound, in three raws instead of the draft''s one, for the two reasons
+  below'
+- 'raw 0 and raw 1 apart: the record gives 1024x1024 from two sampled images, but the JPEG headers of all 165 were
+  read while testing: 157 are 1024x1024 and 8 are 2048x2048, the eight whose names start g1_ or g2_ (g1_backonzone_*,
+  g1_frontonzone_*, g2_midonzone_*). An array has one shape (jpeg-zip-glob on the draft''s one glob passes smoke
+  on plane 0 and raises at plane 123), so the 2048x2048 images are raw 1 by the glob g[12]_* and their boxes label
+  1; their tables are in pixels of the 2048 grid (coordinates up to 2051.8)'
+- 'raw 2, two images without labels: the tables of grid1_roi1_500kx_0p5nm_haadf1_0003 and _0027 are not boxes of
+  the images they are named after, so these two images are bound as images only and left out of raw 0 by the globs
+  000[!3] and 002[!7]. _0027.txt: its numbers reach 2052 on a 1024x1024 image and 98 of its 126 boxes lie wholly
+  outside it (the snippet raises on it, in every order); halved, the boxes do not lie on the defects either, and
+  they fit no other image of the deposit. _0003.txt: every box is inside the image, so nothing raises, but the boxes
+  lie beside the defects of _0003.jpg and on those of _0005.jpg (contrast measure of the order reason: 0.23 on its
+  own image, 1.13 on _0005.jpg, whose own table gives 1.19; overlays of both looked at), and it holds one box of
+  the whole image (1 0.0 0.0 1024.0 1024.0). Binding its labels would publish wrong annotations'
+- 'boxes instance, label_key manual_gt-defect-instance, segmentation_type instance: the boxes were drawn by hand
+  (record annotations.source manual) around dislocation loops and black dots, so the class slug is defect; each
+  box is filled with its 1-based row number in its table, one id per box. The labels are filled rectangles, not
+  defect outlines. No semantic label is bound and params.classes is not set: the record''s names for the class indices
+  0, 1, 2 are unconfirmed, an instance label needs none, and the snippet''s semantic mode (class index + 1) is there
+  for a binding that has the names'
+- 'order [y_min, x_min, y_max, x_max]: the deposit does not document it and the numbers alone fit two orders (the
+  snippet''s error without order lists [y_min, x_min, y_max, x_max] and [x_min, y_min, x_max, y_max]: all images
+  are square, and in every row the 3rd number is above the 1st and the 4th above the 2nd). Decided on the pixels
+  of all 163 bound pairs while testing: for each box, |mean inside - mean of an 8 px ring around it| / the image''s
+  standard deviation, averaged per table, is higher with y first in all 163 tables, by a factor of 2.7 at least
+  (mean 1.07 against 0.23); overlays of 0501_300kx_1nm_clhaadf3_0014, g1_backonzone_GBtowardsfrom_0005 and g2_midonzone_GBtowardsmmiddle_0005
+  show the boxes around the loops and dots with y first and on empty background with x first. It agrees with the
+  record''s note that the training code reads these tables from a folder named Data3TypesYminXminYmaxXmax10'
+- 'count 155, 8, 2: the numbers of images the globs name in the zip''s listing (155 + 8 + 2 = 165 = record n_items),
+  so a changed listing fails at open instead of shifting z'
+- 'boxes past the edge are clipped, as the issue asks: 232 of the 12,537 bound boxes (in 72 tables) reach past their
+  image, by 5.92 px at most (the record''s sample has -2.46), and none lies wholly outside it. Corners are fractions
+  of a pixel (213.02) and are moved outwards, so a box covers every pixel it touches'
+- 'duplicate rows: 256 rows in 23 tables repeat an earlier row exactly (six tables list every box twice). Each keeps
+  its row number as id, and the later copy lies on the earlier one, so a plane shows one id per distinct box and
+  the ids of the hidden copies are absent from it'
+- 'voxel size: none; the JPEGs carry no pixel size and the record found none per image'

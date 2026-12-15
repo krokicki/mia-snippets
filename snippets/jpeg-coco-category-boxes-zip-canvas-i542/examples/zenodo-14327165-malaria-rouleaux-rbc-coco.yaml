@@ -1,0 +1,96 @@
+record: zenodo-14327165-malaria-rouleaux-rbc-coco
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2b8fd5165fa762f4bf0ac270bea5f99b3044b519
+raw:
+  - snippet: jpeg-coco-category-boxes-zip-canvas-i542
+    urls: ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params:
+      images: "ROLEX_COCO_V4_TWO_CLASSES/train_images/*.jpeg"
+      annotations: "ROLEX_COCO_V4_TWO_CLASSES/train_images/train.json"
+  - snippet: jpeg-coco-category-boxes-zip-canvas-i542
+    urls: ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params:
+      images: "ROLEX_COCO_V4_TWO_CLASSES/val_images/*.jpeg"
+      annotations: "ROLEX_COCO_V4_TWO_CLASSES/val_images/val.json"
+  - snippet: jpeg-coco-category-boxes-zip-canvas-i542
+    urls: ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params:
+      images: "ROLEX_COCO_V4_TWO_CLASSES/test_images/*.jpeg"
+      annotations: "ROLEX_COCO_V4_TWO_CLASSES/test_images/test.json"
+labels:
+  - snippet: jpeg-coco-category-boxes-zip-canvas-i542
+    urls: ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params:
+      images: "ROLEX_COCO_V4_TWO_CLASSES/train_images/*.jpeg"
+      annotations: "ROLEX_COCO_V4_TWO_CLASSES/train_images/train.json"
+      boxes: instance
+      categories: [Parasite]
+    pairs_with: 0
+    label_key: unknown-parasite-instance
+    segmentation_type: instance
+  - snippet: jpeg-coco-category-boxes-zip-canvas-i542
+    urls: ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params:
+      images: "ROLEX_COCO_V4_TWO_CLASSES/train_images/*.jpeg"
+      annotations: "ROLEX_COCO_V4_TWO_CLASSES/train_images/train.json"
+      boxes: instance
+      categories: [WBC]
+    pairs_with: 0
+    label_key: unknown-white_blood_cell-instance
+    segmentation_type: instance
+  - snippet: jpeg-coco-category-boxes-zip-canvas-i542
+    urls: ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params:
+      images: "ROLEX_COCO_V4_TWO_CLASSES/val_images/*.jpeg"
+      annotations: "ROLEX_COCO_V4_TWO_CLASSES/val_images/val.json"
+      boxes: instance
+      categories: [Parasite]
+    pairs_with: 1
+    label_key: unknown-parasite-instance
+    segmentation_type: instance
+  - snippet: jpeg-coco-category-boxes-zip-canvas-i542
+    urls: ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params:
+      images: "ROLEX_COCO_V4_TWO_CLASSES/val_images/*.jpeg"
+      annotations: "ROLEX_COCO_V4_TWO_CLASSES/val_images/val.json"
+      boxes: instance
+      categories: [WBC]
+    pairs_with: 1
+    label_key: unknown-white_blood_cell-instance
+    segmentation_type: instance
+  - snippet: jpeg-coco-category-boxes-zip-canvas-i542
+    urls: ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params:
+      images: "ROLEX_COCO_V4_TWO_CLASSES/test_images/*.jpeg"
+      annotations: "ROLEX_COCO_V4_TWO_CLASSES/test_images/test.json"
+      boxes: instance
+      categories: [Parasite]
+    pairs_with: 2
+    label_key: unknown-parasite-instance
+    segmentation_type: instance
+  - snippet: jpeg-coco-category-boxes-zip-canvas-i542
+    urls: ["https://zenodo.org/api/records/14327165/files/ROLEX_COCO_V4_TWO_CLASSES.zip/content"]
+    params:
+      images: "ROLEX_COCO_V4_TWO_CLASSES/test_images/*.jpeg"
+      annotations: "ROLEX_COCO_V4_TWO_CLASSES/test_images/test.json"
+      boxes: instance
+      categories: [WBC]
+    pairs_with: 2
+    label_key: unknown-white_blood_cell-instance
+    segmentation_type: instance
+reasons:
+  - "jpeg-coco-category-boxes-zip-canvas-i542 for every array, instead of the draft's image-tiles-glob-krokicki-344 and coco-json-polygons, which need one grid per array: the images differ in height and width (268 shapes among the 291 files, 2284x2278 to 2452x2452), so the draft did not pass smoke. This snippet puts each JPEG the pattern chooses on a z plane of one canvas and paints the COCO boxes of the same image on the same plane, taking every image's size from the COCO file's images[]; all 291 JPEG headers state the size their images[] entry does"
+  - "three raws, one per folder of the zip, because each folder has its own COCO file and the snippet reads one COCO file per array: raw 0 is train_images (232 JPEGs, train.json, 4,165 boxes), raw 1 val_images (29, val.json, 426), raw 2 test_images (30, test.json, 538). The draft bound val only; all 291 images and 5,129 boxes are bound here. images[].id restarts at 1 in each file, so the three files cannot be read as one. The folders are the authors' split and are kept apart; no file name occurs in two folders"
+  - "urls: the zip itself, with the members in params.images and params.annotations, not the draft's `<zip>::<glob>` urls: harness fetch and stage fetch every binding url, and the zip is one 320.8 MB download in pieces where member globs would be 291 requests to zenodo.org, which limits requests. Read by range, harness smoke of all nine arrays fetched 10,447,184 bytes (the zip's directory, the three JSON files, the header of each raw's first JPEG and the one JPEG each raw's patch is cut from, in io's 1 MiB blocks)"
+  - "images and annotations are given alike to each raw and its two labels, so all three hold the same file in the same plane on the same canvas. annotations is the whole member name (the draft's `val.json` is its base name): ROLEX_COCO_V4_TWO_CLASSES/<split>_images/<split>.json, the one JSON in the folder of the images. Planes are in the natural order of the file names, which are numbers (raw 0: 1.jpeg, 2.jpeg, 3.jpeg, 10.jpeg ... 323.jpeg; raw 1: 33.jpeg ... 351.jpeg; raw 2: 36.jpeg ... 389.jpeg); they are independent photographs, not a volume (record dimensionality 2D). The record's sample image val_images/326.jpeg (2378x2372, the record's shape) is plane 4 of raw 1"
+  - "the planes are padded: each raw's planes are the largest height and the largest width that its COCO file states, 2452x2452 for raw 0 (204.jpeg is 2452x2450, 197.jpeg 2435x2452), 2440x2443 for raw 1 (336.jpeg) and 2417x2413 for raw 2 (366.jpeg); the snippet takes it from the COCO file, it is not a param, and the three raws need not agree. A file's pixels are unchanged at the top left of its plane and the rest is 0: 7.8% of raw 0, 6.5% of raw 1 and 5.1% of raw 2 is fill. NEEDS A HUMAN DECISION: a crop that crosses an image's right or bottom edge shows black beyond it. The photographs are round fields on a dark surround (the JPEGs' own pixels), so the fill continues a dark the image already has at its edges, and a box of fill alone is dropped by the content filter. The surround itself is the photographs' and stays: one of the four test crops (seed 1) lies in the dark corner of train 18.jpeg, outside the round field. Nothing is cropped or resampled; the issue's other way, one array per stated size, would be 274 raws (215, 29 and 30 sizes in the three files). The top left is used, not the centre as jpeg-zip-canvas-glob has it, so that a box's coordinates are the plane's"
+  - "no samples are dropped: the raws are zcyx with c = R, G, B (record axes yxs, brightfield smears); all 291 JPEGs are baseline 8-bit JFIF with three samples and no Exif segment, so no orientation is in play"
+  - "two labels per raw, categories [Parasite] and [WBC], as in the draft: the COCO files have the categories 1 WBC and 2 Parasite (the record's classes), which are different kinds of object, so each is a label of its own. Parasite has 4,999 boxes, 1 to 55 an image, on all 291 images (4,065 / 412 / 522 in train / val / test); WBC has 130 boxes on 97 images, 0 to 4 an image (100 on 76 / 14 on 9 / 16 on 12), so most planes of the WBC labels are background: an image without a white blood cell in the field, as far as the file says. Bound apart, a box of one class does not hide a box of the other (in one image, train 104.jpeg, a parasite box and a WBC box share 380 pixels)"
+  - "boxes instance, the draft's choice (its `ids` default): each box is filled with its 1-based number among its image's boxes of the label's category, in annotations[] order, so ids restart in every plane and run 1..n per class. Every one of the 5,129 boxes keeps pixels in its array (as many distinct ids as boxes); 4 pairs of parasite boxes and 1 pair of WBC boxes of one image overlap, where the smaller box is on top"
+  - "bbox is read as COCO's [x, y, width, height] in the pixels of the JPEG (record alignment_notes), not a param: every box lies inside its image read so, and the file's `area` is width * height to the pixel for all 5,129. The draft's coco-json-polygons would have read `segmentation`, which in these files is the same box as a 4-corner ring (checked for all 5,129: the ring's corners are the bbox's); the result is the same filled rectangle. The coordinates are fractions of a pixel (annotation 1 of val.json is [910.7, 522.29, 42.08, 39.08] but for float noise); a box covers the pixels whose centre lies in it"
+  - "label_key unknown-parasite-instance and unknown-white_blood_cell-instance, as in the draft: annotations.source unknown -> unknown; classes Parasite and WBC from the record; one id per box -> instance. NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type. The planes are filled rectangles, not outlines: about 0.26% of the image pixels lie in a parasite box (median about 26 pixels wide) and 0.16% in a WBC box (median about 137 wide), and a consumer must not take them for pixel-accurate masks. Seen on val_images/326.jpeg, the parasite boxes lie tightly on the purple inclusions of the red cells"
+  - "tested on all files: all 291 image planes and all planes of boxes (instance and semantic; without categories, with [Parasite], with [WBC]) read through the snippet equal a separate reading of a downloaded copy of the zip, and without categories they equal what jpeg-coco-boxes-zip-canvas-i425 reads. harness smoke passed, and harness crop --n 4 against zenodo.org made 4 crops of 4, none rejected"
+  - "label dtype uint16: harness smoke warns that it is not the record's 'unknown' (the record describes the labels as a table of boxes; the arrays here are those boxes painted on their images' planes). The raws are uint8 as the record says"
+  - "voxel size: none; the snippet reports None (COCO and the JPEGs state no pixel size) and the record's voxel_size_nm is null"
+  - "not bound: nothing but the zip's .DS_Store and __MACOSX members, which are no data"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

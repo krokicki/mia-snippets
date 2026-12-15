@@ -1,0 +1,10 @@
+name: png-rgba-colour-class-ids-i541
+spec_version: 1
+summary: One colour-coded mask PNG per file (8-bit RGB or RGB with alpha, one colour per class) from plain URLs, zip members or files chosen by glob, stacked along z (zyx, yx for one file); each pixel's colour becomes its class id, the colour's position in the binding's colours table, as uint8. An alpha sample is left out where it is 255 on every pixel of its file; a pixel that is not opaque raises, and so does a colour the table does not list, each with the colours and their pixel counts. Reads what png-rgb-colour-class-ids reads, with the same ids.
+formats: [png]
+containers: [zip, http]
+params:
+  colours: {type: list, required: false, doc: "needed (declared optional so that the snippet, not the loader, answers a binding without it: the error lists the colours of the first file with their pixel counts). The colour table: a list of [r, g, b] colours (integers 0..255, at most 256, none twice; three samples also for files with alpha); a pixel of colours[k] is read as class id k, so the first colour is id 0 (the background or unannotated colour, which the harness treats as unlabelled). Every colour in the files must be listed: a pixel of any other colour raises at read and the error names the colours. Take the colours from the files and say in the binding's reasons where the order and the meaning of each id come from"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-18135376-fast-actin-structures]
+supersedes: png-rgb-colour-class-ids

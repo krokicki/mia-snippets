@@ -1,0 +1,11 @@
+name: jpeg-coco-listed-polygons-i526
+spec_version: 1
+summary: "JPEG images (zip members or plain urls) and the polygon segmentations one MS COCO JSON file holds for them, for a COCO file that lists only some of the images of its folder: the planes are the images the file lists in `images[]`, and no other, so an image nobody annotated is not read as background. The urls are the COCO file and the images (one glob over their folder), the same for a raw and its labels; `read` makes the array the JPEGs ('image', RGB samples as c) or the polygons filled as uint16 instance ids ('instance', the annotation's number in its image) or COCO category ids ('semantic'). File names are compared as written (a literal %2F stays one), an image listed twice raises until `repeated` chooses an entry, and all images of one array have one height and width, the one the COCO file states."
+formats: [jpeg, json]
+containers: [zip, http]
+params:
+  read: {type: str, required: true, doc: "'image' reads the JPEGs the COCO file lists (a raw). 'instance' and 'semantic' read their polygons (a label): 'instance' fills each annotation with its 1-based number among the annotations of its image, in file order (ids restart in every plane), 'semantic' with its COCO category_id. 0 is background; where annotations overlap, the one covering fewer pixels is on top. Give a raw and its labels the same urls: their planes are then the same images in the same order. Reason required in binding"}
+  repeated: {type: str, required: false, doc: "which `images` entry makes the plane of a file name the COCO file lists more than once (the same image with two ids and an annotation list each): 'first' or 'last' in the file's order, or 'most', the entry with the most annotations (the first of those with equally many). The other entries' annotations are left out. Without it a label raises for such a file, and the error counts the names and shows some with their ids and annotation counts; compare the entries before choosing (README, 'Repeated file names'). The images are the same whichever entry is taken, so a raw needs no `repeated` and one it is given changes nothing. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-11881053-2d-materials-flakes-optical-coco]
+supersedes: null

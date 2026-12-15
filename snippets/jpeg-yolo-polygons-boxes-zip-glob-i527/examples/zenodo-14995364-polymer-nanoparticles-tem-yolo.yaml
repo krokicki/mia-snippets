@@ -1,0 +1,59 @@
+record: zenodo-14995364-polymer-nanoparticles-tem-yolo
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 4ae0ebcab1e33f2fcdd01d9baf740c3694a065f7
+raw:
+  - snippet: jpeg-yolo-polygons-boxes-zip-glob-i527
+    urls: ["https://zenodo.org/api/records/14995364/files/data.zip/content"]
+    params: {glob: "annotation_nano-1024/train/images/*.jpg", samples: grey}
+  - snippet: jpeg-yolo-polygons-boxes-zip-glob-i527
+    urls: ["https://zenodo.org/api/records/14995364/files/data.zip/content"]
+    params: {glob: "annotation_nano-1024/valid/images/*.jpg", samples: grey}
+  - snippet: jpeg-yolo-polygons-boxes-zip-glob-i527
+    urls: ["https://zenodo.org/api/records/14995364/files/data.zip/content"]
+    params: {glob: "annotation_nano-1024/test/images/*.jpg", samples: grey}
+labels:
+  - snippet: jpeg-yolo-polygons-boxes-zip-glob-i527
+    urls: ["https://zenodo.org/api/records/14995364/files/data.zip/content"]
+    params: {glob: "annotation_nano-1024/train/images/*.jpg", labels: semantic, classes: 5}
+    pairs_with: 0
+    label_key: manual_gt-nanoparticle-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-yolo-polygons-boxes-zip-glob-i527
+    urls: ["https://zenodo.org/api/records/14995364/files/data.zip/content"]
+    params: {glob: "annotation_nano-1024/valid/images/*.jpg", labels: semantic, classes: 5}
+    pairs_with: 1
+    label_key: manual_gt-nanoparticle-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-yolo-polygons-boxes-zip-glob-i527
+    urls: ["https://zenodo.org/api/records/14995364/files/data.zip/content"]
+    params: {glob: "annotation_nano-1024/test/images/*.jpg", labels: semantic, classes: 5}
+    pairs_with: 2
+    label_key: manual_gt-nanoparticle-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-yolo-polygons-boxes-zip-glob-i527
+    urls: ["https://zenodo.org/api/records/14995364/files/data.zip/content"]
+    params: {glob: "annotation_nano-1024/train/images/*.jpg", labels: instance, classes: 5, leave_out: [4]}
+    pairs_with: 0
+    label_key: manual_gt-nanoparticle-instance
+    segmentation_type: instance
+  - snippet: jpeg-yolo-polygons-boxes-zip-glob-i527
+    urls: ["https://zenodo.org/api/records/14995364/files/data.zip/content"]
+    params: {glob: "annotation_nano-1024/valid/images/*.jpg", labels: instance, classes: 5, leave_out: [4]}
+    pairs_with: 1
+    label_key: manual_gt-nanoparticle-instance
+    segmentation_type: instance
+  - snippet: jpeg-yolo-polygons-boxes-zip-glob-i527
+    urls: ["https://zenodo.org/api/records/14995364/files/data.zip/content"]
+    params: {glob: "annotation_nano-1024/test/images/*.jpg", labels: instance, classes: 5, leave_out: [4]}
+    pairs_with: 2
+    label_key: manual_gt-nanoparticle-instance
+    segmentation_type: instance
+reasons:
+  - "jpeg-yolo-polygons-boxes-zip-glob-i527 instead of the draft's jpeg-yolo-polygons-zip-glob: four label files of train (25_png, 26_png, 27_png and 32_png, z 13, 14, 15 and 23) open with a YOLO box row (`4 x_center y_center width height`, the scale bar) above their polygon rows, which the draft's snippet refuses when it reads those planes; this one fills a box row as its rectangle and a polygon row as its fill, and reads and checks every label file at open"
+  - "url is the record's data.download_url (data.zip); glob anchored at each split's images/ folder per the record's layout, one raw per split (train 47, valid 11, test 7) so the deposit's splits stay separate; each raw is a z stack of independent 2D images in member-name order, not a volume"
+  - "samples grey on the raws: the record gives channels 1 and says the grey TEM images are stored as RGB with identical samples; all 65 JPEGs were decoded and R = G = B in every pixel of every one, so each plane is that one sample (zyx, uint8) and no c axis repeats it three times. The snippet raises at read on an image where the samples differ"
+  - "labels use the same glob as their raw, so plane k of a label is labels/<stem>.txt of image k by the snippet's construction; every image of the three folders has a label file of its stem (47/11/7, none empty)"
+  - "semantic label, classes 5: data.yaml nc 5, names LCN, MCV, TMCV, V, scal_bar, and the label files use exactly the ids 0..4 (the snippet's open counts them: 673 / 703 / 810 / 812 polygon rows of classes 0-3 over the three splits, and for class 4 one row in each of the 65 files, 61 as polygons and 4 as boxes), so label ids are 1 LCN, 2 MCV, 3 TMCV, 4 V, 5 scal_bar. The scale bar stays in the semantic label as its own id, as in the draft: it is burned into the pixels of every image (a black bar on a white plate), and a consumer can mask it out by id 5"
+  - "instance label, classes 5, leave_out [4]: each of the 2,998 nanoparticle rows is one outlined particle, filled with its 1-based line number in its file (ids restart in every plane; up to 313 rows in one file); class 4, the scale bar, is left out so that the instance label holds nanoparticles only, which makes the first line's id absent in most planes. All 3,063 rows were rasterised in every plane and each keeps at least one pixel; where outlines overlap (1.1% of the labelled pixels) the smaller particle is on top"
+  - "label_key manual_gt-nanoparticle-semantic and manual_gt-nanoparticle-instance: annotations.source manual per the match report; the masks mark polymer nanoparticles of four morphologies (record description); both kinds are bound because the classes are the annotation's content and the rows are one particle each"
+  - "voxel size none: the record states none, the JPEGs and label files carry none and the images were stretch-resized to 1024x1024 by Roboflow. The scale bar burned into each image (read as '200 nm' in the one looked at, train 26_png) is not read by the snippet; models.zip (weights) and the notebook are not data and not bound"

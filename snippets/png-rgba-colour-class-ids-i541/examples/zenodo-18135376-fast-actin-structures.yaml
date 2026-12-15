@@ -1,0 +1,80 @@
+record: zenodo-18135376-fast-actin-structures
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2b8fd5165fa762f4bf0ac270bea5f99b3044b519
+raw:
+  # the 8-bit grey phalloidin PNGs the masks were drawn on, 1600x1600, one file per z plane, one array per folder
+  - snippet: png-zip-grey-glob-krokicki-92      # 267 planes
+    urls: ["https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/train_data/images/*.png"]
+    params: {}
+  - snippet: png-zip-grey-glob-krokicki-92      # 30 planes
+    urls: ["https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/test_data/images/*.png"]
+    params: {}
+  - snippet: png-zip-grey-glob-krokicki-92      # 30 planes
+    urls: ["https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/alternate_cells/3t3/images/*.png"]
+    params: {}
+  - snippet: png-zip-grey-glob-krokicki-92      # 30 planes
+    urls: ["https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/alternate_cells/llcpk1/images/*.png"]
+    params: {}
+labels:
+  # the colour-coded masks of the same folders: 8-bit RGB with alpha PNGs, alpha 255 throughout, read as class ids
+  - snippet: png-rgba-colour-class-ids-i541
+    urls: ["https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/train_data/ground_truth_masks/*.png"]
+    params:
+      colours:
+        - [255, 255, 255]    # id 0, background
+        - [0, 178, 79]       # id 1, actin and stress fibers (Actin_SF)
+        - [255, 84, 255]     # id 2, focal adhesions (FA)
+        - [255, 163, 0]      # id 3, lamellipodia and lamellar regions (Lame)
+        - [48, 119, 178]     # id 4, filopodia (Filo)
+    pairs_with: 0
+    label_key: unknown-actin_structure-semantic
+    segmentation_type: semantic
+  - snippet: png-rgba-colour-class-ids-i541
+    urls: ["https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/test_data/ground_truth_masks/*.png"]
+    params:
+      colours:
+        - [255, 255, 255]    # id 0, background
+        - [0, 178, 79]       # id 1, actin and stress fibers (Actin_SF)
+        - [255, 84, 255]     # id 2, focal adhesions (FA)
+        - [255, 163, 0]      # id 3, lamellipodia and lamellar regions (Lame)
+        - [48, 119, 178]     # id 4, filopodia (Filo)
+    pairs_with: 1
+    label_key: unknown-actin_structure-semantic
+    segmentation_type: semantic
+  - snippet: png-rgba-colour-class-ids-i541
+    urls: ["https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/alternate_cells/3t3/ground_truth_masks/*.png"]
+    params:
+      colours:
+        - [255, 255, 255]    # id 0, background
+        - [0, 178, 79]       # id 1, actin and stress fibers (Actin_SF)
+        - [255, 84, 255]     # id 2, focal adhesions (FA)
+        - [255, 163, 0]      # id 3, lamellipodia and lamellar regions (Lame)
+        - [48, 119, 178]     # id 4, filopodia (Filo)
+    pairs_with: 2
+    label_key: unknown-actin_structure-semantic
+    segmentation_type: semantic
+  - snippet: png-rgba-colour-class-ids-i541
+    urls: ["https://zenodo.org/records/18135376/files/fast_dataset.zip::fast_dataset/alternate_cells/llcpk1/ground_truth_masks/*.png"]
+    params:
+      colours:
+        - [255, 255, 255]    # id 0, background
+        - [0, 178, 79]       # id 1, actin and stress fibers (Actin_SF)
+        - [255, 84, 255]     # id 2, focal adhesions (FA)
+        - [255, 163, 0]      # id 3, lamellipodia and lamellar regions (Lame)
+        - [48, 119, 178]     # id 4, filopodia (Filo)
+    pairs_with: 3
+    label_key: unknown-actin_structure-semantic
+    segmentation_type: semantic
+reasons:
+  - "labels on png-rgba-colour-class-ids-i541 instead of the draft's png-rgb-colour-class-ids: the ground-truth masks are 8-bit RGB with alpha PNGs (colour type 6), which that snippet refuses ('reads 8-bit RGB masks (colour type 2) only'), as png-zip-stitched-panel-krokicki-378 does. This snippet reads the three colour samples as class ids from the same colours table and leaves the alpha out where it is 255 on every pixel of the file; a pixel that is not opaque would raise. All 357 bound masks were read: each is 1600x1600, colour type 6 at 8 bits, without a tRNS chunk, and its alpha is 255 on every pixel"
+  - "raw: the 8-bit grey phalloidin PNGs the masks were drawn on (record technical.arrays[0]), one array per folder, by png-zip-grey-glob-krokicki-92 without params (from the draft). All 357 files were decoded: each is a 1600x1600 8-bit grey PNG (colour type 0, no alpha), values 0..255, so no file needs alpha, rgb or skip. The glob images/*.png also crosses '/', but images/raw_multichannel_images/ holds .nd2 files only, so it matches the PNGs of the folder itself (267, 30, 30, 30)"
+  - "pairing: record alignment_notes say ground_truth_masks/<name>.png is the mask of images/<name>.png in the same folder on the same 1600x1600 grid. In each of the four folders the file names under images/ and under ground_truth_masks/ are the same set (zip listing: 267, 30, 30 and 30 names), so the two name-sorted lists pair plane for plane"
+  - "colours: the five colours of the record's classes, which are also the only colours in the files: over all 357 masks (913,920,000 pixels) [255,255,255] is 95.20%, [0,178,79] 2.96%, [255,163,0] 1.47%, [255,84,255] 0.33%, [48,119,178] 0.04%, and no other colour occurs (no anti-aliased borders). White, green, orange and magenta are in every mask; blue [48,119,178] is absent from 19 (13 of alternate_cells/llcpk1, 6 of train_data). So the table is complete for the files bound, not only for the sample mask the match agent knew"
+  - "id order and meaning: white [255,255,255] is id 0 because it is the background (95% of the pixels; the harness treats 0 as unlabelled). Ids 1..4 follow the record's class list: [0,178,79] actin and stress fibers (Actin_SF) = 1, [255,84,255] focal adhesions (FA) = 2, [255,163,0] lamellipodia and lamellar regions (Lame) = 3, [48,119,178] filopodia (Filo) = 4. The record says this colour-to-class mapping was read from the colour names of the figure legend (green/cyan, magenta, orange, blue), not from a stated RGB table; a human should confirm it against the paper before the class names are relied on. The ids themselves are the same class in every file whatever its name"
+  - "check on the record's sample: test_data/ground_truth_masks/hela_data1_x60_4Channel016.png reads as ids 0..4 with 2,359,397, 161,273, 16,721, 18,752 and 3,857 pixels, the counts the record's notes give for white, green, magenta, orange and blue"
+  - "label_key unknown-actin_structure-semantic (from the draft): annotations.source mixed -> unknown; the masks mark four actin structures (record description) -> actin_structure; one colour per class -> semantic, and segmentation_type semantic: ids are classes, each with many separate regions per image (harness describe --binding on 5 planes per array: 3 or 4 ids on the central 1024x1024 pixels of a plane, a median of 24 to 95 components per id)"
+  - "one raw and one label array per folder (four pairs), not one over all: the folders are the dataset's own split (train_data, test_data) and its two other cell lines (alternate_cells/3t3, alternate_cells/llcpk1), and file names repeat between 3t3 and llcpk1 (data1_x60_4Channel001.png in both)"
+  - "the 4-channel ND2 files (record technical.arrays[1], images/raw_multichannel_images/*.nd2) are not bound: the masks were drawn on the phalloidin PNGs, nd2-tiff-zip-glob refuses these files (1 frame of 4 components) and nd2-http takes plain URLs, not zip members (the match agent's report: an optional second gap, not needed for the pairs). The ND2 names also carry a cell-line prefix the PNGs of alternate_cells lack"
+  - "predicted_masks/ and lifeact_3t3/ are left out: the record says they are model predictions, not ground truth, and lists no array for them"
+  - "voxel size: both snippets report None (a PNG states no pixel size); the record gives 108.333 nm in x and y from the ND2 calibration (0.10833 um/px), and the PNGs are on the ND2's 1600x1600 grid"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

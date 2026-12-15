@@ -1,0 +1,47 @@
+record: zenodo-11126431-pollen-traps-yolo-detection
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 9ee9d8991b6d069ade9635d6ef35e5f22c88f800
+raw:
+- snippet: jpeg-yolo-boxes-optional-tables-canvas-i443
+  urls:
+  - https://zenodo.org/records/11126431/files/IMAGES.zip::IMAGES/*.jpg
+  params: {canvas: [2048, 2048], count: 4098}
+labels:
+- snippet: jpeg-yolo-boxes-optional-tables-canvas-i443
+  urls:
+  - https://zenodo.org/records/11126431/files/IMAGES.zip::IMAGES/*.jpg
+  - https://zenodo.org/records/11126431/files/ANNOTATIONS.zip::ANNOTATIONS/all_5taxa/*_*.txt
+  params:
+    boxes: semantic
+    classes: [lycopodium, pinaceae, buxus, quercus, poaceae, oleaceae, pollen_other, edge]
+    images_without_table: 608
+    canvas: [2048, 2048]
+    count: 4098
+  pairs_with: 0
+  label_key: manual_gt-pollen_grain-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-optional-tables-canvas-i443
+  urls:
+  - https://zenodo.org/records/11126431/files/IMAGES.zip::IMAGES/*.jpg
+  - https://zenodo.org/records/11126431/files/ANNOTATIONS.zip::ANNOTATIONS/all_5taxa/*_*.txt
+  params:
+    boxes: instance
+    classes: [lycopodium, pinaceae, buxus, quercus, poaceae, oleaceae, pollen_other, edge]
+    images_without_table: 608
+    canvas: [2048, 2048]
+    count: 4098
+  pairs_with: 0
+  label_key: manual_gt-pollen_grain-instance
+  segmentation_type: instance
+reasons:
+- "jpeg-yolo-boxes-optional-tables-canvas-i443 instead of the draft's jpeg-yolo-boxes-2, for the three things the issue reports. (1) The images are in IMAGES.zip and the tables in ANNOTATIONS.zip; the snippet pairs them by file name stem in any folder or zip (IMAGES/<stem>.jpg with ANNOTATIONS/all_5taxa/<stem>.txt). (2) 608 of the 4098 images have no table in all_5taxa, and the README says 'An absence of text file for an image indicates that no bounding-box was annotated': each is an all-background label plane (images_without_table). (3) The images differ in height and width (canvas)"
+- "canvas [2048, 2048] on the raw and both labels: every JPEG header of IMAGES.zip was read while testing (the whole zip, downloaded once), and the 4098 images have 178 shapes from 1830 x 1876 to 2048 x 2048 (Y x X; the most frequent, 2044 x 2044, has 286; the record's sampled 2042 x 2038 has 58; the first in name order is 2032 x 2030). The names (<slide>_<year><A>_zone<n>_<fov>.jpg) do not tell the shapes apart, so one array per shape is not a binding; [2048, 2048] is the smallest canvas that holds every image, and the snippet's open without canvas names the same. Each image sits unchanged at the top left of its plane, its boxes on its own grid, and the rest of the plane is 0: 0.8% of the array is that fill, a band of at most 218 rows at the bottom and 172 columns at the right of a plane (for 94% of the images at most 16 of each), which a crop at that border shows as black. The record's shape [2042, 2038] is the one sampled image's"
+- "images_without_table 608: 4098 images and 3490 tables in ANNOTATIONS/all_5taxa, counted in the zips' directories; no table lacks an image. The snippet counts them again at open and raises on another number, so a table that goes missing is not read as an empty image. 15% of the planes are background for this reason; no table is empty"
+- "all_5taxa bound, the richest of the seven schemes (8 labels), as the draft; all_0taxon (3 labels, the same 12531 boxes with the taxa merged into 'pollen') and the five 1taxon_<taxon> folders (2 labels each, 941 to 1774 tables) annotate the same images more coarsely or in part and are left for a human to add. A label array takes the tables of one folder: the snippet raises on two tables of one stem"
+- "classes from ANNOTATIONS/all_5taxa/classes.txt (LabelImg's class list, 8 lines; the snippet's error for a missing classes quotes it): lycopodium, pinaceae, buxus, quercus, poaceae, oleaceae, pollen_other, edge = ids 0..7, the eight labels the README names. All 3490 tables were read while testing: 12531 rows of five fields, ids 0..7 (lycopodium 919, pinaceae 581, buxus 712, quercus 1731, poaceae 466, oleaceae 1859, pollen_other 4615, edge 1648). Semantic value = id + 1"
+- "table glob *_*.txt, as the draft, leaves out classes.txt (the tables are <slide>_<year>_zone<n>_<fov>.txt); the snippet would pass a classes.txt over as well"
+- "count 4098: the record's n_items, the README's 4098 fields of view and the zip's 4098 .jpg members, on the raw and both labels, so a changed listing fails at open instead of shifting z"
+- "no overhang: the tables are written with at most 6 significant digits and the boxes were drawn on whole pixels of each image's own grid (50090 of 50124 edges within 0.002 px of a pixel boundary). 925 boxes reach up to 0.001 px past their image's edge by that rounding, which the snippet puts on the edge; no box leaves its image. Checked on every table against its image's header"
+- "label_key manual_gt-pollen_grain-*, as the draft: annotations.source manual; the boxes mark pollen grains and Lycopodium marker spores (record description). pollen_grain is not a listed standard class and a human should confirm it. NEEDS A HUMAN DECISION, as in the catalog's other box bindings: the record's encoding is boxes-table, which has no segmentation_type. The labels are filled rectangles around a grain, not its outline. instance fills each box with its 1-based row number in its table (ids restart in every plane); semantic fills it with class id + 1. Where boxes overlap the smaller one is on top; every one of the 12531 boxes keeps pixels of its own (checked on all planes). Class 8 'edge' marks objects cut by the image border (1648 boxes) and class 1 'lycopodium' the added marker spores, not pollen of the sample: the semantic label keeps them apart, the instance label counts them as objects like the rest"
+- "grey JPEGs (one component, 8 bit): zyx uint8, as the record (channels 1, uint8). z is a stack of separate fields of view in member name order, not a volume (record dimensionality 2D). Voxel size None (record voxel_size_nm null; the JPEGs carry a JFIF density only, and the README states the field of view, not the pixel size)"
+- "The smoke warning that the label dtype uint16 is not the record's float32 is expected: the record describes the tables' numbers, the array is their boxes painted as ids"

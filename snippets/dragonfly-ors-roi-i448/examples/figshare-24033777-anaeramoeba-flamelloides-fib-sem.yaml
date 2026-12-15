@@ -1,0 +1,102 @@
+record: figshare-24033777-anaeramoeba-flamelloides-fib-sem
+record_commit: 203092f7245a44365fcf74c632791d971b3702ca
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+- snippet: mrc-http-3
+  urls:
+  - https://ndownloader.figshare.com/files/42144306
+  params: {}
+labels:
+- snippet: dragonfly-ors-roi-i448
+  urls:
+  - https://ndownloader.figshare.com/files/42144387
+  params: {title: 230718_Whole_cell_volume ROI 2}
+  pairs_with: 0
+  label_key: unknown-whole_cell_volume-semantic
+  segmentation_type: binary
+- snippet: dragonfly-ors-roi-i448
+  urls:
+  - https://ndownloader.figshare.com/files/42144390
+  params: {title: granuels}
+  pairs_with: 0
+  label_key: unknown-dense_granule-semantic
+  segmentation_type: binary
+- snippet: dragonfly-ors-roi-i448
+  urls:
+  - https://ndownloader.figshare.com/files/42144393
+  params: {title: hydrogenosomes_clean}
+  pairs_with: 0
+  label_key: unknown-hydrogenosome-semantic
+  segmentation_type: binary
+- snippet: dragonfly-ors-roi-i448
+  urls:
+  - https://ndownloader.figshare.com/files/42144396
+  params: {title: Microtubules}
+  pairs_with: 0
+  label_key: unknown-microtubule-semantic
+  segmentation_type: binary
+- snippet: dragonfly-ors-roi-i448
+  urls:
+  - https://ndownloader.figshare.com/files/42144399
+  params: {title: Nucleus (Copied) (Copied)}
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: dragonfly-ors-roi-i448
+  urls:
+  - https://ndownloader.figshare.com/files/42144402
+  params: {title: other_prokaryotes}
+  pairs_with: 0
+  label_key: unknown-other_prokaryote-semantic
+  segmentation_type: binary
+- snippet: dragonfly-ors-roi-i448
+  urls:
+  - https://ndownloader.figshare.com/files/42144405
+  params: {title: Plasma_membrane}
+  pairs_with: 0
+  label_key: unknown-plasma_membrane-semantic
+  segmentation_type: binary
+- snippet: dragonfly-ors-roi-i448
+  urls:
+  - https://ndownloader.figshare.com/files/42144408
+  params: {title: Symbiont_clean}
+  pairs_with: 0
+  label_key: unknown-symbiont-semantic
+  segmentation_type: binary
+- snippet: dragonfly-ors-roi-i448
+  urls:
+  - https://ndownloader.figshare.com/files/42144411
+  params: {title: Symbiont_membranes}
+  pairs_with: 0
+  label_key: unknown-symbiosome_membrane-semantic
+  segmentation_type: binary
+reasons:
+- 'Raw is 8640_2.mrc (record technical.sample.urls[0], technical.arrays[0]: zyx 1780x1568x2040), read with
+  mrc-http-3 and no params, as in the draft. mode0 is not set: the file carries the IMOD stamp (imodFlags 13),
+  so the snippet returns its mode 0 bytes as uint8; the record''s int8 and header min/max -128/83 are the
+  stored signed form.'
+- 'Only 8640_2.mrc is bound as raw: 8640_2_levels.mrc has the same size and header (unstated copy), the
+  aligned TIFF (1780x1793x2055) and the zip slices (1615x2456) are other grids.'
+- 'Labels: the nine .ORSObject files, each one Dragonfly volume ROI (CxvVolume_ROI) and so one binary mask,
+  read with dragonfly-ors-roi-i448. All nine are on one grid of 1568 x 2040 x 1780 voxels (direction0,
+  direction1, direction2); none is image data, 230718_Whole_cell_volume included (a ROI of 75.9 % of the grid).
+  They overlap (the whole cell holds the others), so they are nine labels, not one label image.'
+- 'frame is left at its default (box): the ROI boxes point direction0 along -y and direction1 along +x, which
+  gives zyx 1780x1568x2040, the raw''s shape. That this is the raw''s grid voxel for voxel was measured on
+  planes z = 100, 300, 600, 900, 1179, 1500, 1679 of 8640_2.mrc: the nucleus ROI covers the nucleus (mean grey
+  37-39 inside, 92-95 outside; 48-141 in the other three orientations), the two membrane ROIs lie on dark
+  membrane and fit best unshifted or within 2 voxels on every plane, and reversing z does not fit (snippet
+  README). The 0.31 degree lean and the origin in the ROI boxes are not applied.'
+- 'title on every label: the ROI''s title as its file gives it, so the binding states which structure each
+  figshare file id holds and the snippet refuses a file that holds another. The ids map to file names by the
+  download''s Content-Disposition: 42144387 230718_Whole_cell_volume, 42144390 granuels, 42144393
+  hydrogenosomes_clean, 42144396 Microtubules, 42144399 Nucleus, 42144402 other_prokaryotes, 42144405
+  Plasma_membrane, 42144408 Symbiont_clean, 42144411 Symbiont_membranes.'
+- 'label_key: annotations.source is ''mixed'', so provenance is unknown; the class is the record''s class for
+  each file (granuels -> dense granules, Symbiont_clean -> symbionts, Symbiont_membranes -> symbiosome
+  membranes, the rest by name), in the singular; each file is one ROI, hence segmentation_type binary. smoke
+  warns that dtype uint8 is not the record''s ''unknown'': the record did not decode the files.'
+- 'Voxel size is not settled by this binding: the raw''s MRC header (and so mrc-http-3) says 6.744 x 6.744 x
+  70 nm, the ROI boxes say 67.44 x 67.44 x 70 nm, and the record says 6.7 x 6.7 x 7 nm (''close to
+  isotropic''). The ROI boxes have the record''s proportions at ten times its scale, which supports the
+  record''s 7 nm in z against the MRC header''s 70; neither snippet has a voxel-size param.'

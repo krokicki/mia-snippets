@@ -1,0 +1,108 @@
+record: zenodo-11121371-hepg2-spheroids-yolo
+record_commit: b5167055cb9b843ad0aa4989ffeb8ce87acc7917
+snippets_commit: d0978cd39b7978359eb03fb84389d39596e13c07
+raw:
+- snippet: png-yolo-boxes-zip-overhang-i587
+  urls:
+  - https://zenodo.org/records/11121371/files/HepG2_spheroids_dataset.zip
+  params:
+    glob: HepG2_spheroids_dataset/train/images/*.png
+    count: 965
+- snippet: png-yolo-boxes-zip-overhang-i587
+  urls:
+  - https://zenodo.org/records/11121371/files/HepG2_spheroids_dataset.zip
+  params:
+    glob: HepG2_spheroids_dataset/val/images/*.png
+    count: 233
+- snippet: png-yolo-boxes-zip-overhang-i587
+  urls:
+  - https://zenodo.org/records/11121371/files/HepG2_spheroids_dataset.zip
+  params:
+    glob: HepG2_spheroids_dataset/test/images/*.png
+    count: 197
+labels:
+- snippet: png-yolo-boxes-zip-overhang-i587
+  urls:
+  - https://zenodo.org/records/11121371/files/HepG2_spheroids_dataset.zip
+  params:
+    glob: HepG2_spheroids_dataset/train/images/*.png
+    count: 965
+    boxes: instance
+    classes: ["None", Healthy, Unhealthy]
+    overhang: 20
+  pairs_with: 0
+  label_key: unknown-spheroid-instance
+  segmentation_type: instance
+- snippet: png-yolo-boxes-zip-overhang-i587
+  urls:
+  - https://zenodo.org/records/11121371/files/HepG2_spheroids_dataset.zip
+  params:
+    glob: HepG2_spheroids_dataset/train/images/*.png
+    count: 965
+    boxes: semantic
+    classes: ["None", Healthy, Unhealthy]
+    overhang: 20
+  pairs_with: 0
+  label_key: unknown-spheroid-semantic
+  segmentation_type: semantic
+- snippet: png-yolo-boxes-zip-overhang-i587
+  urls:
+  - https://zenodo.org/records/11121371/files/HepG2_spheroids_dataset.zip
+  params:
+    glob: HepG2_spheroids_dataset/val/images/*.png
+    count: 233
+    boxes: instance
+    classes: ["None", Healthy, Unhealthy]
+    overhang: 13
+    zero_area_rows: 2
+  pairs_with: 1
+  label_key: unknown-spheroid-instance
+  segmentation_type: instance
+- snippet: png-yolo-boxes-zip-overhang-i587
+  urls:
+  - https://zenodo.org/records/11121371/files/HepG2_spheroids_dataset.zip
+  params:
+    glob: HepG2_spheroids_dataset/val/images/*.png
+    count: 233
+    boxes: semantic
+    classes: ["None", Healthy, Unhealthy]
+    overhang: 13
+    zero_area_rows: 2
+  pairs_with: 1
+  label_key: unknown-spheroid-semantic
+  segmentation_type: semantic
+- snippet: png-yolo-boxes-zip-overhang-i587
+  urls:
+  - https://zenodo.org/records/11121371/files/HepG2_spheroids_dataset.zip
+  params:
+    glob: HepG2_spheroids_dataset/test/images/*.png
+    count: 197
+    boxes: instance
+    classes: ["None", Healthy, Unhealthy]
+    overhang: 15
+  pairs_with: 2
+  label_key: unknown-spheroid-instance
+  segmentation_type: instance
+- snippet: png-yolo-boxes-zip-overhang-i587
+  urls:
+  - https://zenodo.org/records/11121371/files/HepG2_spheroids_dataset.zip
+  params:
+    glob: HepG2_spheroids_dataset/test/images/*.png
+    count: 197
+    boxes: semantic
+    classes: ["None", Healthy, Unhealthy]
+    overhang: 15
+  pairs_with: 2
+  label_key: unknown-spheroid-semantic
+  segmentation_type: semantic
+reasons:
+- "png-yolo-boxes-zip-overhang-i587 instead of the draft's png-yolo-boxes-zip-canvas-i562, which refuses the two rows of width 0 in val (the issue's error on val/labels/Imaging_HepG2_KUG_Med5DPlate_Well4_2.txt line 4) and clips boxes without saying how many or how far. This snippet reads every table at open, checks every row, and holds the binding to the two numbers it measures: overhang and zero_area_rows."
+- "url: the record's one zip (data.download_url); the snippet takes the zip and chooses inside it by params, so the zip is opened once and harness fetch takes it whole (8,752,719,636 B)."
+- "Three raws, one per split folder (record layout: train 965, val 233, test 197 PNGs), as the draft; glob 'HepG2_spheroids_dataset/<split>/images/*.png' picks a split's images, which are the planes in member name order; z is a stack of independent 2D pictures (record dimensionality 2D), not depth. count pins each listing (the zip's directory: 965, 233 and 197 images, each with a table of its stem), so a changed zip is noticed."
+- "No canvas param, unlike the draft: this snippet takes the grid from the first image's PNG header (2456 x 2054, Y x X, the record's sampled shape) and holds every image it reads against it by that image's own header; a label plane never reads an image. RGB samples kept as c 0..2 = R, G, B (zcyx, uint8; record axes yxs, PIL mode RGB with samples not identical: a colour camera on brightfield, though the record counts 1 channel). Voxel size None (record: not found)."
+- "classes [None, Healthy, Unhealthy] in YOLO id order, from the record's label array classes (ids 0, 1, 2) and the zip's datasetv5.yaml, which the snippet's error quotes (nc: 3; names: 0: 'None'; 1: 'Healthy'; 2: 'Unhealthy'). 'None' is quoted in this file so that it stays a string. No row uses id 0: the 19,129 rows are 12,599 of class 1 and 6,530 of class 2, so semantic planes hold 2 (Healthy) and 3 (Unhealthy)."
+- "overhang 20 (train), 13 (val), 15 (test): the largest number of pixels by which a box of that split's tables reaches past its image, as the snippet's open measured it on all 1,395 tables: train 761 of 13,381 boxes in 349 of 965 tables (furthest Imaging_HepG2_KUG_Med5DPlate_Well2_226 row 6, pixel edges y 2245..2476 of 2456), val 193 of 3,145 in 86 of 233 (Well1_33 row 8, x 1909..2067 of 2054), test 143 of 2,603 in 69 of 197 (Well2_117 row 1, y -15..161). 602 of train's 761 overhang by 1 to 4 px. They are spheroids at the edge of the field whose box was drawn a little past it; each is clipped to its image. The number is exact: open raises on any other, so a split declares its own. The issue's examples agree: train Well2_76 rows 11, 19 and 20 overhang by 1, 1 and 4 px (row 20: x -3..65, y -4..86), train Well2_100 row 1 reaches y -1."
+- "zero_area_rows 2 on the val labels only: val holds two rows with a width of 0 among 3,145, Imaging_HepG2_KUG_Med5DPlate_Well4_2 row 4 (width 0, height 0.0016) and Imaging_HepG2_KUG_Med5DPlate_Well4_212 row 4 (width 0 and height 0), which the snippet's open lists; train and test hold none (default 0). Such a row covers no pixel and is left out; the other rows keep their row numbers (those two planes hold ids 1..3 and 5..9, and 1..3 and 5..18)."
+- "Each split's box tables are bound twice, boxes instance (the 1-based row number in the table, ids restart in every plane) and boxes semantic (class id + 1), with the raw's glob and count: the snippet finds each image's table as <split>/labels/<stem>.txt and refuses to open when one is missing, so plane k of a label is the table of plane k of its raw by construction. NEEDS A HUMAN DECISION, as in the draft and the catalog's other box bindings: the record's encoding is boxes-table, which has no segmentation_type; the labels are filled rectangles, not spheroid outlines, and where boxes overlap the smaller one is on top."
+- "label keys unknown-spheroid-instance / unknown-spheroid-semantic, as the draft: annotations.source mixed -> unknown; class spheroid from the record text (boxes mark HepG2 spheroids)."
+- "The smoke warning that a label's dtype uint16 is not the record's unknown is expected: the record describes the tables' text, the array is their boxes painted as ids."

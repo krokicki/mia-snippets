@@ -1,0 +1,48 @@
+record: zenodo-3572653-graz-pollen-layered-microscopy
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 55da794480c05a7a952074388f11b2022e420923
+raw:
+- snippet: jpeg-yolo-boxes-optional-tables-i564
+  urls:
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190523/layers/*.jpg
+  params: {count: 3769}
+- snippet: jpeg-yolo-boxes-optional-tables-i564
+  urls:
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190526/layers/*.jpg
+  params: {count: 5401}
+labels:
+- snippet: jpeg-yolo-boxes-optional-tables-i564
+  urls:
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190523/layers/*.jpg
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190523/labels/[0-9]*.txt
+  params: {boxes: instance, classes: [pollen, maybe], images_without_table: 1784, count: 3769}
+  pairs_with: 0
+  label_key: manual_gt-pollen-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-optional-tables-i564
+  urls:
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190523/layers/*.jpg
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190523/labels/[0-9]*.txt
+  params: {boxes: semantic, classes: [pollen, maybe], images_without_table: 1784, count: 3769}
+  pairs_with: 0
+  label_key: manual_gt-pollen-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-optional-tables-i564
+  urls:
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190526/layers/*.jpg
+  - https://zenodo.org/records/3572653/files/data.zip::data/pollen_20190526/labels/[0-9]*.txt
+  params: {boxes: instance, classes: [pollen], images_without_table: 2411, count: 5401}
+  pairs_with: 1
+  label_key: manual_gt-pollen-instance
+  segmentation_type: instance
+reasons:
+- "Two raws, one per acquisition day folder, as the draft: data/pollen_20190523/layers (3769 JPEGs) and data/pollen_20190526/layers (5401 JPEGs). count is the number of members each glob matches in the zip's directory (the record's layout tree says the same), on each raw and its labels, so a changed listing fails at open instead of shifting z. Every one of the 9170 files was decoded while testing: 8-bit, three components, 1200 x 1600, no Exif block, so one array per folder has one shape"
+- "jpeg-yolo-boxes-optional-tables-i564 instead of the draft's jpeg-yolo-boxes-2, for the two things that snippet does not read here (the issue's ValueError is the first). (1) 4195 of the 9170 layers have no table: this set leaves out the table of a layer without pollen (record alignment_notes), and such a layer is an all-background plane. (2) The tables are written with 6 decimals, and a box drawn on whole pixels then has edges up to 0.0012 px beside a pixel boundary; with jpeg-yolo-boxes-2's 1e-6 px allowance 222 boxes reach 1 px past the right or bottom image edge and raise (70 in pollen_20190523, 152 in pollen_20190526), and 5152 of pollen_20190526's 5945 boxes would be a pixel row or column larger than drawn. This snippet puts an edge within its table's rounding of a pixel boundary on it. It pairs table and image by file name stem in any folder (layers/<id>-<n>.jpg with labels/<id>-<n>.txt), which jpeg-yolo-boxes-glob does not (the issue's KeyError)"
+- "label urls: the raw's image glob, then labels/[0-9]*.txt. Every table's name starts with a digit (<sample id>-<layer>.txt); the pattern leaves out data/pollen_20190523/labels/classes.txt, a class list ('pollen', 'maybe') that labels/*.txt also matches and the snippet refuses as a table without an image. That file is why the folder lists 1986 .txt for 1985 tables (the question in the issue's report): no table lacks an image and no two tables share one. pollen_20190526/labels has no such file; the same pattern there matches all 2990 tables"
+- "images_without_table 1784 (pollen_20190523: 3769 images, 1985 tables) and 2411 (pollen_20190526: 5401 images, 2990 tables), counted in the zip's directory; the snippet counts them again at open and raises on another number, so a table that goes missing is not read as an empty layer. 4195 of the 9170 layers are background planes for this reason (46%), and 3 more because their table is empty (pollen_20190523 155645-01, 171445-00, 171445-01)"
+- "classes [pollen, maybe] for pollen_20190523 and [pollen] for pollen_20190526: each folder's classes.names, which the snippet's error for a missing classes quotes (pollen_20190523/classes.names and labels/classes.txt both read 'pollen', 'maybe'; pollen_20190526/classes.names reads 'pollen'). All 4975 tables were read while testing: 3114 rows in pollen_20190523 (2428 of class 0, 686 of class 1) and 5945 in pollen_20190526 (all class 0), each of five fields; no id is past its list"
+- "boxes instance with label_key manual_gt-pollen-instance on both raws, as the draft; NEEDS A HUMAN DECISION as in the catalog's other box bindings: the record's encoding is boxes-table, which has no segmentation_type. Each box is filled with its 1-based row number in its table (ids restart in every plane). The labels are filled rectangles around a grain, not its outline; where boxes overlap the smaller one is on top, and every one of the 9059 boxes keeps pixels of its own (checked on all planes). Source manual_gt from the draft (annotations.source manual)"
+- "a second label on raw 0, boxes semantic, label_key manual_gt-pollen-semantic (1 = pollen, 2 = maybe), added to the draft; NEEDS A HUMAN DECISION: 686 of pollen_20190523's 3114 boxes have class 1 'maybe' (by its name, objects not known to be pollen; on layers/011637-01.jpg two such boxes frame small particles beside a grain), and the instance label alone would count them as pollen. The semantic label keeps the class of every box so that a consumer can leave 'maybe' out; whether the instance label should hold them at all is the human's call. pollen_20190526 has one class, where a semantic label would only repeat the instance label as 0/1"
+- "RGB samples kept as c 0..2 (R, G, B; zcyx, uint8; record axes yxs, channels 3): colour brightfield. z is a stack of separate photographs in member name order, so the focus layers of one sample (<sample id>-00, -01, ...; 2 to 50 per sample) are neighbouring planes, but the array is not one volume: 506 and 571 samples follow each other, and the record's dimensionality is 2D. Voxel size None (record voxel_size_nm null; the JPEGs carry no calibration)"
+- "no overhang and no drawn_on: with the rounding rule no box of the 9059 leaves its image (843 end on an image edge), and no image has an Exif orientation"
+- "The smoke warning that the label dtype uint16 is not the record's float32 is expected: the record describes the tables' numbers, the array is their boxes painted as ids"

@@ -1,0 +1,62 @@
+record: zenodo-15374443-liver-spheroid-brightfield-atp
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+  # 1,734 crops of 1216x1216 from the 3040x3040 acquisitions (echo_rebel, echo_revolve_v0)
+  - snippet: png-zip-csv-box-crop-masks-i452
+    urls:
+      - https://zenodo.org/records/15374443/files/images_labeled_cropped_0.2.zip
+      - https://zenodo.org/records/15374443/files/data_labeled.csv
+    params: {crops: images_labeled_cropped_0.2, grid: [3040, 3040]}
+  # 380 crops of 960x960 from the 2400x2400 acquisitions (thorlabs)
+  - snippet: png-zip-csv-box-crop-masks-i452
+    urls:
+      - https://zenodo.org/records/15374443/files/images_labeled_cropped_0.2.zip
+      - https://zenodo.org/records/15374443/files/data_labeled.csv
+    params: {crops: images_labeled_cropped_0.2, grid: [2400, 2400]}
+  # 245 crops of 796x796 from the 1992x1992 acquisitions (cytation_v0)
+  - snippet: png-zip-csv-box-crop-masks-i452
+    urls:
+      - https://zenodo.org/records/15374443/files/images_labeled_cropped_0.2.zip
+      - https://zenodo.org/records/15374443/files/data_labeled.csv
+    params: {crops: images_labeled_cropped_0.2, grid: [1992, 1992]}
+labels:
+  - snippet: png-zip-csv-box-crop-masks-i452
+    urls:
+      - https://zenodo.org/records/15374443/files/images_labeled_cropped_0.2.zip
+      - https://zenodo.org/records/15374443/files/images_labeled_masks.zip
+      - https://zenodo.org/records/15374443/files/data_labeled.csv
+    params: {crops: images_labeled_cropped_0.2, masks: images_labeled_masks, grid: [3040, 3040]}
+    pairs_with: 0
+    label_key: unknown-spheroid-semantic
+    segmentation_type: binary
+  - snippet: png-zip-csv-box-crop-masks-i452
+    urls:
+      - https://zenodo.org/records/15374443/files/images_labeled_cropped_0.2.zip
+      - https://zenodo.org/records/15374443/files/images_labeled_masks.zip
+      - https://zenodo.org/records/15374443/files/data_labeled.csv
+    params: {crops: images_labeled_cropped_0.2, masks: images_labeled_masks, grid: [2400, 2400]}
+    pairs_with: 1
+    label_key: unknown-spheroid-semantic
+    segmentation_type: binary
+  - snippet: png-zip-csv-box-crop-masks-i452
+    urls:
+      - https://zenodo.org/records/15374443/files/images_labeled_cropped_0.2.zip
+      - https://zenodo.org/records/15374443/files/images_labeled_masks.zip
+      - https://zenodo.org/records/15374443/files/data_labeled.csv
+    params: {crops: images_labeled_cropped_0.2, masks: images_labeled_masks, grid: [1992, 1992]}
+    pairs_with: 2
+    label_key: unknown-spheroid-semantic
+    segmentation_type: binary
+reasons:
+  - "png-zip-csv-box-crop-masks-i452 for every array, reading (a) of the match agent's report: raw = the crops of images_labeled_cropped_0.2.zip at acquisition resolution, label = the same-named mask of images_labeled_masks.zip cut to its crop's box. The draft's png-zip-staged-glob-krokicki-20 reads either zip alone, and the masks are on the whole acquisition grid (3040, 2400 or 1992 px) where the deposit holds no image: 'label 0 zyx [1734, 3040, 3040] does not match raw 0 zyx [2359, 256, 256]'. Reading (b), the 256 px images with each mask reduced by 11.875, 9.375 or 7.78, would have the snippet resample a 1-bit mask; a snippet does not resample (SPEC 2), and here no pixel is: a crop pixel and the mask pixel returned for it are the same pixel of the acquisition"
+  - "where a crop sits is not stated in the deposit, and the table's box is the spheroid's, not the crop's (first row: box 740x728 px, crop 1216x1216), so 'box times h, w = the crop's size' (the match agent's proposed check) does not hold. The files give the rule the snippet uses: a crop of ch x cw is centred on the box, top = floor((ymin + ymax) / 2 * h - ch / 2), left = floor((xmin + xmax) / 2 * w - cw / 2), with 0 in the crop file where that window passes the image's edge. Established on all 2,359 images against the 256 px version of each whole image (images_labeled_256.zip): the crop, placed there and reduced as OpenCV INTER_LINEAR reduces, reproduces the 256 px image to 0.09-0.25 grey levels for the 1,979 images of 3040 and 1992 px, every other offset within 2 px being off by 1.0 or more; the 380 thorlabs images, whose 256 px versions have other intensities, correlate best at the rule's offset (0.99915 or more), each of the 380. The snippet reads ch x cw from each crop's header and h, w and the box from the table, and checks each mask against the table's h, w"
+  - "three raws, each with its label, by params.grid: the crops of one acquisition size have one size and an array has one shape (the snippet's error without grid: 'grid: [3040, 3040] (1734 rows ...); grid: [2400, 2400] (380 rows ...); grid: [1992, 1992] (245 rows ...)'). [3040, 3040]: echo_rebel and echo_revolve_v0, crops 1216x1216; [2400, 2400]: thorlabs, 960x960; [1992, 1992]: cytation_v0, 796x796. harness smoke reports raw and label shapes [1734, 1216, 1216], [380, 960, 960], [245, 796, 796]. No plane is padded to a common canvas"
+  - "planes: the rows of data_labeled.csv of that grid in file name order, the same for a raw and its label, so plane k of the label is the mask of plane k of the raw. All 2,359 rows have a crop and a mask. The crops zip holds 2,430 PNGs: the 71 without a row are *_brightfield.png crops of the ChromaLive subset, which have no mask, and are not read"
+  - "crops: images_labeled_cropped_0.2 and masks: images_labeled_masks are the folders inside the two zips (record path patterns); a label takes crops too, since it reads each crop's header for the window it cuts. masks makes an array the label"
+  - "urls: the two zips and the table as the plain files of the deposit, the folders in params, not `<zip>::<glob>` urls: harness fetch and stage fetch every binding url, and a zip is one download in pieces where a member glob would be 2,359 requests to zenodo.org, which limits requests per minute"
+  - "label_key unknown-spheroid-semantic, segmentation_type binary, as in the draft: annotations.source unknown (how the masks were made is not stated), class spheroid, encoding binary (record). The masks are 1-bit PNGs whose stored samples 0/1 are returned as uint8 0/1; smoke warns that the record says bool. Read through the snippet, every one of the 2,359 label planes holds 0 and 1, none is empty (the spheroid is 10% to 41% of a plane) and the crop is darker inside the mask than outside on all of them"
+  - "the raw is the crop files as they are: 246 crops reach past their image's edge and hold 0 there (up to 219 columns or 203 rows), which is in the raw and 0 in the label. For 5 images a part of the mask lies outside the crop (125,252 of 641,564,904 mask pixels) and is not in the label"
+  - "voxel size: none. Neither the PNGs nor the table state a pixel size, and the record found none (four microscopes, no pixel size in the paper)"
+  - "not bound: images_labeled_256.zip (the same images reduced to 256x256; no mask on that grid without resampling), the unlabeled and ChromaLive zips (no masks), and the per-image ATP value, split and domain of data_labeled.csv, which are not pixel labels"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

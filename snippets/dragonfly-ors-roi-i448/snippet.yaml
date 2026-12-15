@@ -1,0 +1,11 @@
+name: dragonfly-ors-roi-i448
+spec_version: 1
+summary: "One Dragonfly (ORS) .ORSObject file that holds one volume ROI (CxvVolume_ROI), read by range as a zyx uint8 {0,1} mask. The file is a sorted table of voxel runs and an XML document with the ROI's title, grid and box; a read bisects the table and fetches the runs of the rows it is asked for. The mask is returned in the world axes the ROI's box names (frame box), which is the grid of the image the ROI was drawn on, or as stored (frame stored)."
+formats: [other]
+containers: [http, s3]
+params:
+  frame: {type: str, required: false, doc: "box (default) or stored. box: each axis of the stored grid is put on the world axis the ROI's orientationBox points it along (x, y or z, reversed where the direction is negative), so a ROI that Dragonfly holds rotated by a quarter turn comes back on the axes of the image it annotates; refused when the box leans more than 5 degrees from the axes or direction2 is not z. stored: x = direction0, y = direction1, z = direction2, nothing reversed. Leave it absent unless the mask's shape or orientation then differs from the raw's; the error and the README say what each frame gives. Reason required in binding"}
+  title: {type: str, required: false, doc: "the ROI's title as the file's XML gives it (e.g. 'Nucleus (Copied) (Copied)'), compared exactly. Changes nothing that is read: it makes the binding say which structure a url holds, and a title that is not the file's raises an error that gives the file's title and grid. Absent: not checked"}
+requires: [numpy]
+tested_on: [figshare-24033777-anaeramoeba-flamelloides-fib-sem]
+supersedes: null

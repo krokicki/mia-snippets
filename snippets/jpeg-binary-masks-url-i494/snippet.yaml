@@ -1,0 +1,9 @@
+name: jpeg-binary-masks-url-i494
+spec_version: 1
+summary: Binary masks kept as grey 8-bit JPEGs, one file per URL (a plain file URL, a zip member, or a glob over a zip's members or an HTTP directory index), one mask per z plane in the order of the urls (zyx, or yx for one url; uint8) - 1 where the stored grey is 128 or more, 0 elsewhere, so the greys that JPEG leaves next to 0 and 255 are not read as classes. No params. Refuses a colour JPEG and a file that is mostly mid greys (a picture, not a mask).
+formats: [jpeg]
+containers: [http, zip]
+params: {}
+requires: [numpy, imagecodecs]
+tested_on: [github-mp-idb-malaria-thin-smear]
+supersedes: null

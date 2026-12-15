@@ -1,0 +1,57 @@
+record: s-biad4439-spombe-haploid-diploid-spinning-disk
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: dd40a37565ab8a793d272570345e74e283ba3001
+raw:
+  # raw 0: 20261028_110440_432 (run 7, 40x), the 3,088 of its 3,168 fields that have a mask: zcyx (3088, 3, 1952, 1952) uint16
+  - snippet: nd2-tiff-mask-pairs-glob-i513
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261028_110440_432/::*.nd2"]
+    params: {pair: "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261028_110440_432/processed/per_image/::*_mask.tiff"}
+  # raw 1: 20261029_110541_403 (run 8 and run 7's row N, 40x), 3,532 of 3,744 fields: zcyx (3532, 3, 2304, 2304) uint16
+  - snippet: nd2-tiff-mask-pairs-glob-i513
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261029_110541_403/::*.nd2"]
+    params: {pair: "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261029_110541_403/processed/per_image/::*_mask.tiff"}
+  # raw 2: 20261031_115314_049 (run 9, 40x with the 2.8x SoRa lens), 3,344 of 3,456 fields: zcyx (3344, 3, 2304, 2304) uint16
+  - snippet: nd2-tiff-mask-pairs-glob-i513
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261031_115314_049/::*.nd2"]
+    params: {pair: "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261031_115314_049/processed/per_image/::*_mask.tiff"}
+  # raw 3-5: runs 4, 5 and 6 (20x), which have no masks: all 1,944 fields of each, zcyx (1944, 3, 2048, 2048) uint16
+  - snippet: nd2-tiff-mask-pairs-glob-i513
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20260923_142855_252/::*.nd2"]
+    params: {}
+  - snippet: nd2-tiff-mask-pairs-glob-i513
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20260924_105848_813/::*.nd2"]
+    params: {}
+  - snippet: nd2-tiff-mask-pairs-glob-i513
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20260925_113145_064/::*.nd2"]
+    params: {}
+labels:
+  # label 0-2: the Cellpose masks of raw 0-2, the same stems in the same order, zyx uint16
+  - snippet: nd2-tiff-mask-pairs-glob-i513
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261028_110440_432/processed/per_image/::*_mask.tiff"]
+    params: {pair: "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261028_110440_432/::*.nd2"}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: nd2-tiff-mask-pairs-glob-i513
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261029_110541_403/processed/per_image/::*_mask.tiff"]
+    params: {pair: "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261029_110541_403/::*.nd2"}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: nd2-tiff-mask-pairs-glob-i513
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261031_115314_049/processed/per_image/::*_mask.tiff"]
+    params: {pair: "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/439/S-BIAD4439/Files/20261031_115314_049/::*.nd2"}
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "nd2-tiff-mask-pairs-glob-i513 for every array, one raw per run folder: the dataset is 16,200 single-frame ND2 files of 3 components (ImageAttributesLV: uiSequenceCount 1, uiComp 3, 16 bits, eCompression 2), one field of view per file, in six folders whose HTTP index io.list reads. The draft's nd2-http takes one url per array and nd2-tiff-zip-glob refuses 3 components. Each raw's url is the folder's glob <folder>/::*.nd2; a file is one z plane and its components are c, so a raw is zcyx where the record describes one file as cyx. z is the file's place in the order of the names, not a depth"
+  - "one raw per folder because the files of one array must agree and the folders differ, as the snippet read from the first file of each and from 2 to 6 further planes of each: 20261028_110440_432 is 1952x1952 at 162.5 nm; 20261029_110541_403 2304x2304 at 162.5 nm; 20261031_115314_049 2304x2304 at 58.04 nm; the three 20x folders 2048x2048 at 324.82 nm. These are the sizes of the record's alignment_notes and its notes' pixel sizes (0.325 / 0.1625 / 0.0580357 um), with one difference: the plate row N in 20261029_110541_403, which the record's layout and the BioStudies file list give to run 7, is 2304x2304 like the rest of that folder (3 of its fields were read), not run 7's 1952, so the folder is one array and needs no glob by row. A file that differs from its array's first file raises when its plane is read"
+  - "pair on raw 0-2 and on their labels, each naming the other's glob url: the masks are <stem>_mask.tiff in <folder>/processed/per_image/ for <stem>.nd2 in <folder>/ (record alignment_notes), and the folders differ in count: 3,168 ND2 and 3,088 masks in 20261028_110440_432, 3,744 and 3,532 in 20261029_110541_403, 3,456 and 3,344 in 20261031_115314_049 (per_image/ also holds four CSV files per stem, which '*_mask.tiff' does not match). With pair an ND2 file is kept only when its mask exists and a mask only with its ND2 file, and both arrays are ordered by stem, so plane k of a label is the mask of plane k of its raw: the shapes are (3088, 3, 1952, 1952) / (3088, 1952, 1952), (3532, 3, 2304, 2304) / (3532, 2304, 2304) and (3344, 3, 2304, 2304) / (3344, 2304, 2304), 9,964 masks in all, the record's count. The 404 ND2 files of these folders without a mask are not bound (by the BioStudies file lists: 339 fields of wells marked empty, 62 of row N that were not analysed, and 3 others)"
+  - "raw 3-5, the 20x runs 4 to 6, have no pair and no labels: these folders have no processed/per_image/ (the record: only runs 7-9 have masks), so every one of their 1,944 files is a plane, ordered by name. They are bound because the record's raw array is Files/*/*.nd2; whether crops without labels are wanted from them is a human decision, and leaving out the last three raws drops them without touching the rest"
+  - "channels: c is the file's components in file order, Brightfield, FITC (BODIPY 493/503), DAPI (calcofluor white), as the record says and as the sample file's ImageMetadataSeqLV names its three planes. Read through the snippet, the sample file (run 7, well B02, Seq0000) has the per-channel ranges 164-1138, 140-23672 and 45-65535, the record's nd2-package reading, and is equal in every pixel to nd2-http's reading of the same file"
+  - "labels: single-page YX uint16 TIFFs written by tifffile, uncompressed in one strip, read by row range and returned as stored; one integer per Cellpose object, 0 background (record encoding instance-ids), so segmentation_type instance. The sample mask has 468 ids, 157 of them in the central 1024x1024 (the match agent's count) with 0.20 of those pixels nonzero. That the masks lie on the images was looked at on the sample field: the brightfield gradient is larger inside the mask than outside (97.2 against 89.8) and that difference is gone when the mask is flipped or transposed (91 against 91), and FITC and DAPI are brighter inside (medians 1220 against 748 and 425 against 112); on the overlays of a test crop job (8 crops, seed 513) the mask outlines follow the cells of the DAPI channel in 20261028_110440_432 and in 20261031_115314_049"
+  - "label_key unknown-cell-instance (from the draft): annotations.source is mixed -> unknown; the masks are Cellpose segmentations of fission yeast cells on brightfield -> cell; instance ids -> instance"
+  - "voxel size: each raw reports what its first file's ImageCalibrationLV states (SLxCalibration.dCalibration, bValid true), y and x in nm, and every file read must state the same. The record's voxel_size_nm is null because it differs by run; the arrays give it per run folder. The label arrays report None: the masks carry no resolution and are on the grid of their images"
+  - "the record's third array, the hand-graded droplet marks (CSV points in per-cell crops, located through droplet_key_*.csv), is not bound: this snippet reads images and masks, and placing those points on the fields is another reader's work"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

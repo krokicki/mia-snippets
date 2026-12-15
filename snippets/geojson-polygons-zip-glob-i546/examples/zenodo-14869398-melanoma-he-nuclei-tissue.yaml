@@ -1,0 +1,89 @@
+record: zenodo-14869398-melanoma-he-nuclei-tissue
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2b8fd5165fa762f4bf0ac270bea5f99b3044b519
+raw:
+- snippet: image-tiles-glob-krokicki-344
+  urls:
+  - https://zenodo.org/records/14869398/files/01_training_dataset_tif_ROIs.zip::01_training_dataset_tif_ROIs/*.tif
+  params: {}
+labels:
+- snippet: geojson-polygons-zip-glob-i546
+  urls:
+  - https://zenodo.org/records/14869398/files/01_training_dataset_geojson_nuclei.zip::*_nuclei.geojson
+  params:
+    pair_urls:
+    - https://zenodo.org/records/14869398/files/01_training_dataset_tif_ROIs.zip::01_training_dataset_tif_ROIs/*.tif
+    suffix: _nuclei
+  pairs_with: 0
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+- snippet: geojson-polygons-zip-glob-i546
+  urls:
+  - https://zenodo.org/records/14869398/files/01_training_dataset_geojson_nuclei.zip::*_nuclei.geojson
+  params:
+    pair_urls:
+    - https://zenodo.org/records/14869398/files/01_training_dataset_tif_ROIs.zip::01_training_dataset_tif_ROIs/*.tif
+    suffix: _nuclei
+    classes:
+    - nuclei_tumor
+    - nuclei_lymphocyte
+    - nuclei_apoptosis
+    - nuclei_stroma
+    - nuclei_endothelium
+    - nuclei_histiocyte
+    - nuclei_melanophage
+    - nuclei_plasma_cell
+    - nuclei_neutrophil
+    - nuclei_epithelium
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: semantic
+- snippet: geojson-polygons-zip-glob-i546
+  urls:
+  - https://zenodo.org/records/14869398/files/01_training_dataset_geojson_tissue.zip::01_training_dataset_geojson_tissue/*_tissue.geojson
+  params:
+    pair_urls:
+    - https://zenodo.org/records/14869398/files/01_training_dataset_tif_ROIs.zip::01_training_dataset_tif_ROIs/*.tif
+    suffix: _tissue
+    classes:
+    - tissue_tumor
+    - tissue_necrosis
+    - tissue_stroma
+    - tissue_epidermis
+    - tissue_blood_vessel
+    - tissue_white_background
+  pairs_with: 0
+  label_key: unknown-tissue-semantic
+  segmentation_type: semantic
+reasons:
+- 'urls: all 205 ROIs, where the issue''s draft bound one. The raw is the member glob of the ROI zip, one file
+  per z plane in name order (z counts separate 2D fields, not depth); each label is the member glob of its GeoJSON
+  zip. The 205 stems of the three zips are the same set (checked on the zips'' directories).'
+- 'raw: image-tiles-glob-krokicki-344, no params, as in the draft; smoke gives zcyx 205 x 4 x 1024 x 1024 uint8,
+  the record''s yxs 1024 x 1024 x 4. Sample 3 is an alpha of 255 everywhere on the 6 planes read (TIFF
+  ExtraSamples: unassociated alpha).'
+- 'labels: geojson-polygons-zip-glob-i546. pair_urls is the raw''s url, which lies in another zip: the planes
+  follow the raw''s files, each <roi>.tif taking <roi>_nuclei.geojson or <roi>_tissue.geojson by stem (suffix
+  _nuclei, _tissue; the record''s pairing rule), so the order does not rest on the zips sorting alike (the nuclei
+  zip''s directory starts with roi_100). The grid 1024 x 1024 is the first TIFF''s header; no shape is given.'
+- 'label 0 unknown-nucleus-instance: no classes, so uint32 instance ids over the nuclei of all classes, a
+  feature''s position in its file; 168 to 1118 ids per plane, 97,193 nuclei in all, each with pixels of its own
+  but one that encloses no pixel centre. Provenance unknown as in the draft (annotations.source is mixed).'
+- 'label 1 unknown-nucleus-semantic: the same files with classes, added to the draft because every nucleus
+  carries its cell type and the instance label drops it. The ten names are the strings of
+  properties.classification.name found in all 205 files, in the record''s order of classes; the record wrote
+  seven of them without the nuclei_ prefix (stroma, vascular endothelium, histiocyte, melanophage, plasma cell,
+  neutrophil, epithelium), which the files spell nuclei_stroma, nuclei_endothelium, nuclei_histiocyte,
+  nuclei_melanophage, nuclei_plasma_cell, nuclei_neutrophil, nuclei_epithelium. Ids 1 to 10 in that order.'
+- 'label 2 unknown-tissue-semantic: one semantic label of six ids, replacing the draft''s two binary masks of
+  one ROI (the old snippet made no semantic ids). The six names are those found in all 205 tissue files, in the
+  record''s order: tissue_tumor 1, tissue_necrosis 2, tissue_stroma 3, tissue_epidermis 4, tissue_blood_vessel 5,
+  tissue_white_background 6 (the record''s stroma, epidermis, blood vessel, background). 32 files hold
+  tissue_tumor alone, which the snippet does not take for an error. The polygons tile the image: 0.003 % of
+  the pixels lie in no feature and stay 0.'
+- 'No drop_classes: every feature of every file is drawn. Where features overlap (0.1 % of the nucleus pixels,
+  0.02 % of the tissue pixels) the snippet keeps the one of the smaller area.'
+- 'smoke warns that the labels'' dtypes (uint32, uint8) are not the record''s unknown: the record gives no dtype
+  for polygon files, the labels are the rasters drawn from them.'
+- 'Voxel size: the label reports 226.3 nm from the ROI TIFF''s resolution tags (44186 pixels per centimetre);
+  the record''s 230 nm is the deposit''s rounded figure. The raw snippet reports none.'

@@ -1,0 +1,99 @@
+record: mendeley-34gymtj5yc-tb-sputum-zn-bounding-boxes
+record_commit: 203092f7245a44365fcf74c632791d971b3702ca
+snippets_commit: 99ed7029289f3d38349dfb4e35a4a4e1b26c4ec3
+raw:
+- snippet: jpeg-png-yolo-boxes-zip-canvas-i489
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/be7f76fa-89b4-4f87-98e7-6bff09b0231d
+  params:
+    images: images/*/*
+    tables: labels/*/*.txt
+    canvas: [1224, 1632]
+    leave_out:
+    - labels/train/sputum_train_0705.txt
+    - labels/train/sputum_train_0853.txt
+    count: 1436
+labels:
+- snippet: jpeg-png-yolo-boxes-zip-canvas-i489
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/be7f76fa-89b4-4f87-98e7-6bff09b0231d
+  params:
+    images: images/*/*
+    tables: labels/*/*.txt
+    canvas: [1224, 1632]
+    leave_out:
+    - labels/train/sputum_train_0705.txt
+    - labels/train/sputum_train_0853.txt
+    count: 1436
+    boxes: instance
+    classes:
+    - mycobacterium_tuberculosis
+    overhang: 1
+  pairs_with: 0
+  label_key: manual_gt-mycobacterium_tuberculosis-instance
+  segmentation_type: instance
+reasons:
+- 'jpeg-png-yolo-boxes-zip-canvas-i489 instead of the draft''s jpeg-yolo-boxes-2: 212 file name stems have a .jpg
+  and a .png that are different pictures (different fields of view and sizes) with one box table between them, and
+  the images have 23 shapes. jpeg-yolo-boxes-2 pairs by stem alone and wants one shape per array. This snippet makes
+  one plane per table, takes for each table the image of its stem that its boxes fit, and places every image at
+  the top left of a canvas'
+- 'How a table picks its image, and why not the issue''s rule (full-precision numbers -> the 1632x1224 JPEG,
+  6 decimals -> the PNG): read over all 1,438 tables and all 1,650 image headers, that rule does not hold. The
+  JPEGs have three sizes (1,297 of 1632x1224, 108 of 640x640, 21 of 640x480), not one; 143 of the 281 6-decimal
+  tables have whole-pixel corners on a 1632x1224 JPEG, 9 of them with a PNG beside it; 100 tables are written in
+  full with centres and sizes in hundredths of a pixel of a 640x640 JPEG, 9 of them with a PNG beside it; and 20
+  6-decimal tables lie on a 640x480 JPEG, 2 of them with a PNG beside it (sputum_train_0430: its 7 boxes sit on
+  bacilli in the JPEG and on empty background in the PNG). What does hold for every table: on exactly one image of
+  its stem every box has its edges, or its centre and size, on multiples of 0.01 px, within the rounding of the
+  table''s numbers (0.5e-6 per number for the 6-decimal tables, none for the others). That is the snippet''s
+  test. Of the 1,397 tables with boxes each fits exactly one image of its stem: none fits two, none fits none,
+  and the nearest miss among the 211 images not taken is 1.9 times the rounding (the next 3.6 times)'
+- 'What the tables take: 1,318 JPEGs (1,199 of 1632x1224, 99 of 640x640, 20 of 640x480) and 118 PNGs (1074..1079
+  high, 1430..1448 wide, 19 shapes). Of the 211 stems with two images and a table with boxes, 105 take the JPEG
+  and 106 the PNG; the other picture of each has no table and no plane, as has the JPEG or PNG of the stems left
+  out: 1,436 planes from 1,650 images'
+- 'urls: the zip itself, with the folders in params.images (images/*/*, 1,650 members: 1,426 .jpg and 224 .png
+  under images/{train,val,test}/) and params.tables (labels/*/*.txt, 1,438 members), not the draft''s
+  `<zip>::<glob>` urls: the snippet reads every table at open, and the 1,438 tables lie together in the first
+  384 KB of the zip, one range read, where member urls would be 1,438 requests. The same images and tables are
+  given to the raw and its labels, so plane k of both is table k (sorted by member name: test, train, val)'
+- 'leave_out labels/train/sputum_train_0705.txt: the one table without boxes whose stem has two images
+  (sputum_train_0705.jpg, 1632x1224, and .png, 1079x1440). A table without boxes cannot say which picture it
+  describes, and the snippet raises at open until it is left out. Looked at, the PNG shows many bacilli and the
+  JPEG none, so the table is most likely the JPEG''s; that is a judgement by eye, so the plane is left out instead
+  of being bound to either picture. The other 40 tables without boxes have one image each (a JPEG) and are
+  all-background planes'
+- 'leave_out labels/train/sputum_train_0853.txt: its one row has class id 1, the only row of 11,447 that is not
+  id 0 (the snippet reads every table at open and lists the ids). The record describes one class, M. tuberculosis
+  bacilli, and nothing read names an id 1 (metadata.csv could not be fetched: data.mendeley.com answers with a
+  Cloudflare challenge), so the box is not painted as a bacillus and its image is not given a plane without it.
+  NEEDS A HUMAN DECISION if id 1 turns out to have a name: add it to classes and drop this entry'
+- 'count 1436: the 1,438 tables less the two left out (record n_items 1438 counts the label stems); the zip
+  listing is complete (record layout.listing_complete), and open fails on another number'
+- 'canvas [1224, 1632]: the largest image height and width (the 1632x1224 JPEGs; every PNG and the 640x640 and
+  640x480 JPEGs are smaller in both), from the headers of all 1,650 images. An image is unchanged at the top left
+  of its plane and the rest is 0: 237 of the 1,436 planes are padded, the 640x640 and 640x480 JPEG planes mostly
+  (79% and 85% fill), the PNG planes by 22%. NEEDS A HUMAN DECISION as for other canvas bindings: a crop that
+  crosses an image''s right or bottom edge shows black the photograph does not have. Nothing is cropped or
+  resampled'
+- 'classes [mycobacterium_tuberculosis]: the record describes boxes of M. tuberculosis bacilli only (Ziehl-Neelsen
+  sputum smears); id 0 is the id of all 11,446 rows of the 1,436 bound tables'
+- 'boxes instance, label_key manual_gt-mycobacterium_tuberculosis-instance, segmentation_type instance: as in the
+  draft; one id per table row, ids restart per plane; the record''s encoding is boxes-table. They are filled
+  rectangles around bacilli, not outlines. Where boxes overlap the smaller is on top; no box of the 11,446 is
+  hidden altogether'
+- 'overhang 1: one box, the only one of labels/train/sputum_train_0099.txt, ends at y 640.005 on its 640x640 JPEG
+  and is clipped to the image. 35 other tables have an edge up to 0.5e-6 of the image past it, which is the
+  rounding of their 6 decimals; the snippet takes an edge within the table''s rounding of a pixel boundary to be on
+  it, so they need no overhang'
+- 'tested on all files: all 1,436 image planes read through the snippet equal a separate decode of the image the
+  header survey expects, at the top left of the canvas with 0 beyond; all 1,436 label planes hold only their
+  table''s row numbers, inside each box''s extent. Among them the tables the issue names: labels/test/sputum_test_0001.txt
+  (plane 0, JPEG only), labels/test/sputum_test_0005.txt (plane 4, both, takes the JPEG),
+  labels/test/sputum_test_0080.txt (plane 79, PNG only, 1079x1443) and labels/train/sputum_train_0351.txt (plane
+  497, both, takes the 1441x1078 PNG)'
+- 'voxel size unset: record voxel_size_nm is null, and JPEG, PNG and YOLO tables carry none'
+- 'not bound: metadata.csv (a table about the images, not pixels)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

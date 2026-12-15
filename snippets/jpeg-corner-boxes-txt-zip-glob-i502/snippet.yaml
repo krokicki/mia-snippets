@@ -1,0 +1,13 @@
+name: jpeg-corner-boxes-txt-zip-glob-i502
+spec_version: 1
+summary: A set of 8-bit JPEG images (RGB samples kept as c), or of the pixel-corner box tables that belong to them (one headerless .txt per image, rows `class a b c d` separated by blanks - a whole class index and the four corners of a box in pixels of the image, which may be fractions), rasterised on the grid of the image with the same file name stem, from zip members or an HTTP directory chosen by glob (or plain URLs), one image per z plane. Not YOLO tables (centre and size as fractions of the image). The binding names the order of the four corners (`order`); the error for a missing or unfit order lists the orders that fit. A corner between pixels is moved outwards, a box the frame cuts is clipped to its image, and a box with nothing on the image raises. A label array's urls are its raw's image urls plus the tables' urls, so its planes follow the raw's order. An empty table is an all-background plane.
+formats: [jpeg, other]
+containers: [zip, http]
+params:
+  boxes: {type: str, required: false, doc: "label arrays only, and required for them: how the boxes are painted on the yx grid. 'instance' fills each box with its 1-based row number in its table; 'semantic' fills it with its class index + 1. 0 is background; where boxes overlap the smaller one is on top. Reason required in binding"}
+  order: {type: list, required: false, doc: "label arrays only, and required for them: the names y_min, x_min, y_max, x_max in the order the four numbers stand in a row after the class index, e.g. [y_min, x_min, y_max, x_max]. Without it, or with an order in which a row of the first table is no box on its image, open raises with the ranges of the four numbers and the orders that fit every row of that table. Where several fit, the tables do not decide: it is what the deposit documents or what puts the boxes on the objects. Reason required in binding"}
+  classes: {type: list, required: false, doc: "label arrays only; required for boxes semantic, optional for instance: the class names in class index order, the first is index 0 (semantic value = index + 1 = position in this list, from 1). With it a row whose class index is past the list raises, in both modes, with the indices its table uses. Reason required in binding"}
+  count: {type: int, required: false, doc: "the number of images (z planes) the array must have, from a complete listing. Open fails on another number, so a changed listing is noticed instead of shifting z; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-8266484-fecral-stem-defect-boxes]
+supersedes: null

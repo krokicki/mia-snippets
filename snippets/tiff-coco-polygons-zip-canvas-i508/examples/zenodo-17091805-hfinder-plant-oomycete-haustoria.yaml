@@ -1,0 +1,64 @@
+record: zenodo-17091805-hfinder-plant-oomycete-haustoria
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 54f253528798ecfa8d81d1f00a4de8bdfab5bf24
+raw:
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [828, 828], skip_larger: true}
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [1180, 1180], skip_fitting: [828, 828], skip_larger: true}
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [1240, 1240], skip_fitting: [1180, 1180], skip_larger: true}
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [1656, 1656], skip_fitting: [1240, 1240], skip_larger: true}
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [2484, 2484], skip_fitting: [1656, 1656]}
+labels:
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [828, 828], skip_larger: true, labels: instance, categories: [haustorium]}
+    pairs_with: 0
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [1180, 1180], skip_fitting: [828, 828], skip_larger: true, labels: instance, categories: [haustorium]}
+    pairs_with: 1
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [1240, 1240], skip_fitting: [1180, 1180], skip_larger: true, labels: instance, categories: [haustorium]}
+    pairs_with: 2
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [1656, 1656], skip_fitting: [1240, 1240], skip_larger: true, labels: instance, categories: [haustorium]}
+    pairs_with: 3
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+  - snippet: tiff-coco-polygons-zip-canvas-i508
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {images: "Arabidopsis_Hpa/*.tif", canvas: [2484, 2484], skip_fitting: [1656, 1656], labels: instance, categories: [haustorium]}
+    pairs_with: 4
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-coco-polygons-zip-canvas-i508 for every array, instead of the draft's tiff-channels-glob and coco-url-polygons-krokicki-30: the 30 TIFFs of Arabidopsis_Hpa/ have five heights and widths that no file name tells apart (828x828: 4 files, 1180x1180: 2, 1240x1240: 19, 1656x1656: 2, 2484x2484: 3), and each has a COCO JSON of its own beside it. This snippet reads every TIFF's first IFD at open, chooses the files of an array by size, and paints the JSON of the same file on the same plane"
+  - "five raws, one per size, so no plane has fill: canvas [h, w] with skip_larger true leaves the larger files out and skip_fitting [h', w'] of the next smaller size leaves the smaller ones out (the last raw needs no skip_larger: nothing is larger than 2484x2484). Raw 0 is the 4 files of 828x828 (Arabidopsis_Hpa-005, -009, -015, -016), raw 1 the 2 of 1180x1180 (-029, -030), raw 2 the 19 of 1240x1240 (-001 ... -028, the record's sample among them as plane 0), raw 3 the 2 of 1656x1656 (-006, -007), raw 4 the 3 of 2484x2484 (-008, -012, -019; -008 is the issue's second test file, plane 0). One canvas [2484, 2484] for all 30 would be 68% fill and would mix three pixel sizes"
+  - "the sizes are also the pixel sizes: the ImageJ calibration (XResolution with unit micron) is 171.13 nm/px for 828, 1656 and 2484 (once, twice and three times 828), 114.37 nm/px for 1180 and 171.41 nm/px for 1240 (the record's 171.4 nm/px, from Arabidopsis_Hpa-001.tif). Each array's files state one pixel size, which the snippet reports as voxel_size_nm; the record's voxel_size_nm is null because it differs between files"
+  - "urls: the zip itself, with the members in params.images, not `<zip>::<glob>` urls: the snippet pairs <stem>.tif with <stem>.json inside the zip. The members are deflated and open needs every JSON and the start of every TIFF, so the snippet fetches this 63 MB zip whole once (harness smoke of all ten arrays: 63,217,040 bytes); read by range it took one request per MiB, which Zenodo's request limit slowed to 2 or 3 a minute"
+  - "images Arabidopsis_Hpa/*.tif, canvas, skip_larger and skip_fitting are given alike to each raw and its label, so both hold the same file in the same plane with pixel (y, x) of the file at (y, x) of the plane. Planes are the files sorted by name; they are independent images, not a volume (record dimensionality 2D)"
+  - "no channel is dropped: the raws are zcyx with c = the two pages of each ImageJ file (channels=2, uint8, uncompressed), stored values as they are. Seen on Arabidopsis_Hpa-001.tif, c 0 is the fluorescence in which the haustoria are bright and c 1 a transmitted-light image; the two 1180x1180 files store an ImageJ lookup table (photometric palette) and are read as their grey values"
+  - "labels instance with categories [haustorium], as in the draft: each polygon annotation is filled with its 1-based number among its image's annotations, in annotations[] order (ids restart in every plane). All 529 annotations of the 30 JSON files are of category 2 haustorium (44, 14, 299, 63 and 109 in labels 0 to 4), one ring each, iscrowd 0; every one keeps pixels in its plane, and the painted pixel count of each is within 1% of the file's `area`. The other categories the JSON files list (chloroplast, hypha, nucleus) have no annotation in this folder, so they are not bound"
+  - "label_key unknown-haustorium-instance, as in the draft: annotations.source mixed -> unknown; class haustorium from the record's classes and the COCO categories (id 2); one polygon per object -> instance. The polygons are coarse outlines of 4 to 9 points drawn around each haustorium, not pixel-accurate masks; an overlay of Arabidopsis_Hpa-001.tif shows each on a bright haustorium of c 0"
+  - "every JSON's images[0] states its TIFF's height and width (checked by the snippet at open for all 30); images[0].file_name is not used to pair, the member names are"
+  - "label dtype uint16: harness smoke warns that it is not the record's 'unknown' (the record describes the label as polygons in JSON; the arrays here are those polygons painted on their images' planes). The raws are uint8 as the record says"
+  - "tested on all files: all 30 image planes read through the snippet equal a separate tifffile reading of a downloaded copy of the zip. harness smoke against zenodo.org: ok, raws [4, 2, 828, 828], [2, 2, 1180, 1180], [19, 2, 1240, 1240], [2, 2, 1656, 1656], [3, 2, 2484, 2484] and labels of the same z, y, x. harness crop --n 4 made 4 crops of 4 with none rejected, and the label overlays lie around the haustoria"
+  - "not bound: the other five image zips of the record (Niben-infection_Ppalmivora, Niben_NRC4-GFP_Ppalmivora, Nucleus, Plant-sample, Ppalmivora; 512 TIFFs, 360 with a JSON). The snippet opens each of them and states what a binding has to choose: they mix 2 to 5 channels (channels), up to 39 pixel sizes under one height and width, and 12 Z-stacks or time series, none of which has a JSON. A TIFF without a JSON is left out of every array: HFinder's training instructions label such images by intensity thresholds, so they are not images without objects. HFinder_pre-trained.zip (weights) and Training instructions.zip hold no images"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,29 @@
+record: s-biad4044-pyrin-puncta-hek293-widefield
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2b8fd5165fa762f4bf0ac270bea5f99b3044b519
+raw:
+  # 233 widefield images, uint16 2044x2048, one per z plane in name order
+  - snippet: tiff-single-plane-glob-i540
+    urls:
+      - "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/044/S-BIAD4044/Files/::HEK293_*[0-9].tif"
+    params: {suffix: ".tif", pairs_suffix: "_mask.tif", skip: ["HEK293_Rep4_WT_Lo_UT13_mask.tif"], count: 233}
+labels:
+  # 233 of the 234 Cellpose masks: HEK293_Rep4_WT_Lo_UT13_mask.tif has no image
+  - snippet: tiff-single-plane-glob-i540
+    urls:
+      - "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/044/S-BIAD4044/Files/::HEK293_*_mask.tif"
+    params: {suffix: "_mask.tif", pairs_suffix: ".tif", skip: ["HEK293_Rep4_WT_Lo_UT13_mask.tif"], count: 233}
+    pairs_with: 0
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-single-plane-glob-i540 instead of the draft's tiff-tiles-canvas-glob: every file is a tifffile 'shaped' TIFF of one page whose description is {\"shape\": [1, 2044, 2048], \"axes\": \"ZYX\"}, which tiff-tiles-canvas-glob, image-tiles-glob-krokicki-344 and tiff-zip-glob-rgb refuse at open (the match agent's report), and tiff-zip-member-krokicki-17 takes one file per array (466 entries, every file fetched whole). This snippet reads a file of one page as one plane, dropping the size-1 Z axis, and needs no canvas: all files have one size, and it adds no pixels"
+  - "urls: data.download_url is the Files/ folder of ftp.ebi.ac.uk, read as two globs over its HTTP directory index. harness list shows 471 names: 233 images HEK293_*[0-9].tif, 234 masks HEK293_*_mask.tif and four file lists (.json, .tsv). The raw glob ends in [0-9].tif so that it does not match the masks, whose names end in _mask.tif"
+  - "suffix '.tif' on raw and '_mask.tif' on labels, pairs_suffix the other one: <stem>.tif pairs with <stem>_mask.tif in the same folder (record alignment_notes, file API column source_image). The snippet orders both arrays by stem and fails the open unless both hold the same stems, so plane k of the label is the mask of plane k of the raw; it does not rest on the two sorted listings happening to agree"
+  - "skip ['HEK293_Rep4_WT_Lo_UT13_mask.tif'] on both arrays: that mask has no image (record alignment_notes; without skip the snippet's open fails and names exactly this file as the one partner without an image). Without leaving it out every later mask would lie one plane off its image"
+  - "count 233 on both arrays: 233 images in the listing (record n_items) and 234 masks minus the one skipped; a changed or incomplete listing then fails the open instead of shifting z"
+  - "checked on the data: all 233 planes hold <stem>.tif and <stem>_mask.tif of one stem at the same z; four pairs read through the snippet equal the files fetched whole and read with tifffile (UT01 at z 0, Rep4_WT_Lo_UT12 at z 219, Rep4_WT_Lo_UT14 at z 220, the last at z 232); the UT14 image has a mean of 5498 inside the mask at its plane and 177 inside the skipped UT13 mask, so the label is not one plane off after the gap"
+  - "each file is one independent 2D field of view (record dimensionality 2D); the files are stacked as z planes in stem order, so z is file order, not depth"
+  - "label_key auto_pred-cell-instance and segmentation_type instance (from the draft): the masks are Cellpose instance labels (annotations.source automatic), uint16 with 0 as background and one id per cell (record encoding instance-ids)"
+  - "voxel size: the snippet reports None; the TIFF headers carry no calibration (XResolution 1/1, no unit), and the record's 162.5 nm comes from the study text"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

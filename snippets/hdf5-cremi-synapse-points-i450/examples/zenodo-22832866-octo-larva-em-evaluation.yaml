@@ -1,0 +1,160 @@
+record: zenodo-22832866-octo-larva-em-evaluation
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+- snippet: tiff-zip-member-i396
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Neurons/raw/raw_x11162-11418_y10374-10630_z6000-6256.tif
+  params:
+    axes: zyx
+- snippet: tiff-zip-member-i396
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Mitochondria/raw/raw_octo_AL_z300-502_clahe.tiff
+  params: {}
+- snippet: tiff-zip-member-i396
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Glia/raw/raw_octo_AL_z300-502_clahe.tiff
+  params: {}
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube1_v2_8083_8765_y5878_6542_z4697_5319.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube2_v2_12485_13164_y6231_6901_z3971_4640.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube3_calyx_v2_5603_6267_y3254_3890_z7464_8163.hdf
+  params:
+    key: volumes/raw
+labels:
+- snippet: tiff-zip-member-i396
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Neurons/labels/label_x11162-11418_y10374-10630_z6000-6256.tif
+  params:
+    axes: zyx
+  pairs_with: 0
+  label_key: proofread-neurite-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-i396
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Mitochondria/labels/octo_AL_z300-502_clahe_instance.tif
+  params: {}
+  pairs_with: 1
+  label_key: proofread-mitochondria-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-i396
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Glia/labels/test_octo_AL_z300-502_glia_semantic.tif
+  params: {}
+  pairs_with: 2
+  label_key: proofread-glia-semantic
+  segmentation_type: binary
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube1_v2_8083_8765_y5878_6542_z4697_5319.hdf
+  params:
+    key: volumes/labels/neuron_ids
+  pairs_with: 3
+  label_key: proofread-neurite-instance
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-i450
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube1_v2_8083_8765_y5878_6542_z4697_5319.hdf
+  params:
+    sites: pre
+  pairs_with: 3
+  label_key: proofread-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-i450
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube1_v2_8083_8765_y5878_6542_z4697_5319.hdf
+  params:
+    sites: post
+  pairs_with: 3
+  label_key: proofread-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube2_v2_12485_13164_y6231_6901_z3971_4640.hdf
+  params:
+    key: volumes/labels/neuron_ids
+  pairs_with: 4
+  label_key: proofread-neurite-instance
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-i450
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube2_v2_12485_13164_y6231_6901_z3971_4640.hdf
+  params:
+    sites: pre
+  pairs_with: 4
+  label_key: proofread-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-i450
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube2_v2_12485_13164_y6231_6901_z3971_4640.hdf
+  params:
+    sites: post
+  pairs_with: 4
+  label_key: proofread-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube3_calyx_v2_5603_6267_y3254_3890_z7464_8163.hdf
+  params:
+    key: volumes/labels/neuron_ids
+  pairs_with: 5
+  label_key: proofread-neurite-instance
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-i450
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube3_calyx_v2_5603_6267_y3254_3890_z7464_8163.hdf
+  params:
+    sites: pre
+  pairs_with: 5
+  label_key: proofread-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-i450
+  urls:
+  - https://zenodo.org/records/22832866/files/Evaluation%20data.zip::Evaluation data/Synapses/OCTO_cube3_calyx_v2_5603_6267_y3254_3890_z7464_8163.hdf
+  params:
+    sites: post
+  pairs_with: 5
+  label_key: proofread-postsynaptic_site-points
+  segmentation_type: instance
+reasons:
+- 'Neurons: one tiff-zip-member-i396 array per 256^3 block (tiff-zip-member-krokicki-17 of the draft is superseded
+  by it and reads these files the same way). Only the first of the 356 raw/label block pairs (harness list: 356
+  members under Neurons/raw and 356 under Neurons/labels) is listed here; the other 355 bind the same way (label_<suffix>.tif
+  pairs with raw_<suffix>.tif) and were not written or tested in this round.'
+- 'axes: zyx on the Neurons blocks: the ImageJ header says CYX with channels=256, but the file name gives a 256-plane
+  z range (z6000-6256) and the record says axes zyx, blocks tiled along z.'
+- 'Mitochondria and Glia TIFFs need no axes override: the snippet presents them as zyx [202,1269,1572], the record''s
+  shape (202 planes = z300-502).'
+- Glia/raw and Mitochondria/raw are separate zip members of the same name and size; each is bound to its own label
+  rather than assumed identical.
+- 'Synapse cubes: key volumes/raw for raw. The files hold no volumes/labels/clefts (the record''s label; smoke KeyError
+  in all three cubes lists annotations/ids, annotations/locations, annotations/presynaptic_site/partners, volumes/labels/neuron_ids,
+  volumes/raw), so the label volume bound is volumes/labels/neuron_ids.'
+- 'neuron_ids holds neuron instance ids: harness describe --binding on cube1 gives fraction_nonzero 1.0, 337-393
+  ids per plane, median_components 1.0; hence proofread-neurite-instance. No background param: id_max is 63961-69321,
+  not a fill value. Its uint64 dtype is not in the record (smoke warning) because the record does not list this
+  dataset.'
+- 'Synapse annotations: hdf5-cremi-synapse-points-i450 marks the sites of annotations/locations on the grid of the
+  cube''s volumes/raw (z, y, x in nm over the volume''s resolution 8 nm; no offset is stored), each at its voxel
+  with its id + 1. Bound twice per cube, sites: pre and sites: post, so that a crop keeps the presynaptic sites
+  (336, 499 and 377 in cubes 1, 2 and 3) apart from the postsynaptic ones (598, 895 and 862): with sites: both the
+  value alone would not say which kind a site is.'
+- 'No radius: a site is marked at exactly its voxel, the position the file states; the tables give no size, so a
+  larger mark would be this binding''s invention. A crop of one plane therefore holds few marked pixels, or none.'
+- 'label_key: provenance proofread from annotations.source; classes neurite (record: one ID per neuron), mitochondria
+  and glia from the record''s folders and description, presynaptic_site and postsynaptic_site as annotations/types
+  names them in the files; kinds from the record''s encodings (instance-ids, instance-ids, binary) and points for
+  the annotation tables. Two labels of one raw need different keys.'
+- 'segmentation_type binary for glia: a single nonzero value 255 on all measured planes. instance for the points:
+  each site has its own id, and it is the nearest type the schema has to numbered points.'
+- 'The points labels are uint16 and the cubes'' neuron_ids uint64, neither in the record''s label dtypes (smoke
+  warnings): the record lists volumes/labels/clefts, which is not in the files.'

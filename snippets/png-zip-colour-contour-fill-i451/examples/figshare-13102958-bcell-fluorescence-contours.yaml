@@ -1,0 +1,52 @@
+record: figshare-13102958-bcell-fluorescence-contours
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://ndownloader.figshare.com/files/25115360::B cell microscopy images/cell[0-9]*.png
+  params: {}
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://ndownloader.figshare.com/files/25115360::B cell microscopy images/nucleus[0-9]*.png
+  params: {}
+labels:
+- snippet: png-zip-colour-contour-fill-i451
+  urls:
+  - https://ndownloader.figshare.com/files/25115360::B cell microscopy images/cell_gt[0-9]*.png
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: png-zip-colour-contour-fill-i451
+  urls:
+  - https://ndownloader.figshare.com/files/25115360::B cell microscopy images/nucleus_gt[0-9]*.png
+  params:
+    skip_unclosed_px: 8
+  pairs_with: 1
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'URLs: the record''s one download_url is a zip whose 84 members lie under ''B cell microscopy images/'', bound as
+  four member globs (cell[0-9]*.png, nucleus[0-9]*.png, cell_gt[0-9]*.png, nucleus_gt[0-9]*.png), 21 files each.'
+- 'Raw: png-zip-grey-glob-krokicki-92 because the record says the images are grey stored as RGB with identical
+  samples; smoke opens both raws as (21, 1040, 1388) uint8.'
+- 'Two raw arrays (F-actin cell images, DAPI nucleus images) because the record pairs cell<n>.png with
+  cell_gt<n>.png and nucleus<n>.png with nucleus_gt<n>.png. Each glob sorts by the three-digit number, so plane k
+  of a label array is the drawing of plane k of its raw.'
+- 'Labels: png-zip-colour-contour-fill-i451 because the *_gt PNGs hold one coloured contour per object on black,
+  about one pixel wide, not filled masks (issue 451). The snippet reads each colour as one object, closes its
+  contour and fills it: zyx uint16 instance ids. Measured on all 42 files (4543 colours): 2784 contours enclose an
+  area as drawn, 1755 are closed by 1 to 13 joints through pixels of other colours or along the image border, 4 do
+  not close (below).'
+- 'max_gap left at its default of 32: the longest stretch of a contour hidden under another in these files is
+  between 17 and 24 pixels (five files raise at max_gap 16, none at 24).'
+- 'skip_unclosed_px 8 on the nucleus labels: four files hold one colour each that outlines nothing, a straight
+  horizontal stroke of 4 or 8 pixels (nucleus_gt008 [0, 255, 68] 4 px at y 473, x 70..73; nucleus_gt013 [0, 187,
+  255] 8 px at y 815, x 355..363; nucleus_gt015 [255, 63, 0] 4 px; nucleus_gt016 [255, 0, 27] 4 px at y 616, x
+  1087..1090). Without the param those four planes raise; with it the strokes are background and every other
+  colour of the 21 files closes. The cell labels need no such param: all their colours close.'
+- 'Overlap: cells and nuclei overlap (their contours cross). A pixel holds one id, the smallest object''s; the
+  snippet''s README says so.'
+- 'label_key: annotations.source unknown -> unknown; classes cell and nucleus from the file names and the record
+  description; one id per drawn object -> instance.'

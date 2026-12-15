@@ -1,0 +1,79 @@
+record: zenodo-14947933-crcn-ne-micronucleus-lymphocytes
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2b8fd5165fa762f4bf0ac270bea5f99b3044b519
+raw:
+- snippet: tiff-yolo-boxes-zip-pair-i536
+  urls:
+  - https://zenodo.org/records/14947933/files/Images.zip::Images/*.tif
+  params: {}
+labels:
+- snippet: tiff-yolo-boxes-zip-pair-i536
+  urls:
+  - https://zenodo.org/records/14947933/files/Labels.zip::Labels/*.txt
+  params:
+    boxes: instance
+    classes:
+    - BN
+    - BNMN
+    - MN
+    images:
+    - https://zenodo.org/records/14947933/files/Images.zip::Images/*.tif
+    shape:
+    - 1536
+    - 2048
+  pairs_with: 0
+  label_key: unknown-binucleated_cell_micronucleus-instance
+  segmentation_type: instance
+- snippet: tiff-yolo-boxes-zip-pair-i536
+  urls:
+  - https://zenodo.org/records/14947933/files/Labels.zip::Labels/*.txt
+  params:
+    boxes: semantic
+    classes:
+    - BN
+    - BNMN
+    - MN
+    images:
+    - https://zenodo.org/records/14947933/files/Images.zip::Images/*.tif
+    shape:
+    - 1536
+    - 2048
+  pairs_with: 0
+  label_key: unknown-binucleated_cell_micronucleus-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: tiff-yolo-boxes-zip-pair-i536 over the member glob Images.zip::Images/*.tif with no params: 889 single-page
+  RGB uint8 TIFFs of 1536x2048 (record axes yxs), read as zcyx [889, 3, 1536, 2048], one independent 2D image
+  per z plane, sorted by the url without its extension (BN00 .. BN626, ''BN627 '', BN628 .. BNMN99)'
+- 'raw url: the record''s technical.sample.urls form https://zenodo.org/records/14947933/files/Images.zip,
+  with the folder Images/ from technical.layout and the zip''s listing'
+- 'labels: the record''s YOLO box tables Labels.zip::Labels/*.txt (class x_center y_center width height, fractions
+  of the image), one per image. The tables are in another zip than their images, which is what this snippet
+  was written for (issue 536): tiff-yolo-boxes-stems looks for the TIFF in the table''s own zip folder'
+- 'images: the raw''s own url, so the label''s planes are the raw''s images in the raw''s order and plane k is
+  the table with the file name stem of image k. The stems are compared with the blanks around them dropped,
+  which pairs Labels/BN627.txt with ''Images/BN627 .tif'' (plane 420), the one image whose name has a blank
+  before the extension (record alignment_notes; zip listing). The listings pair one to one, 889 with 889, or
+  open would raise'
+- 'shape [1536, 2048]: every image has this shape, so the tables are painted without fetching their images
+  (6 MB each, deflated, from a host that limits requests). Evidence: the zip directory gives all 889 image
+  members 9,437,492 bytes uncompressed (record notes; read again while testing), which is the 308-byte header
+  and 1536 * 2048 * 3 samples of the uncompressed RGB uint8 TIFFs whose headers were read (BN00, BN53, ''BN627
+  ''; the record probed BN53 and BN54). Not every header was read: an image of 2048x1536 would have the same
+  size. The raw array checks each image''s header against the first when it reads it, so a crop of such an
+  image fails instead of carrying a misplaced box'
+- 'classes [BN, BNMN, MN]: the record''s classes in id order 0, 1, 2 (technical.arrays[1].classes), so the
+  semantic values are 1 BN, 2 BNMN, 3 MN. All 889 tables were read while testing: 1,419 rows, ids 0 (600 rows),
+  1 (347) and 2 (472) and no other; the BN<n> tables hold id 0 but for two rows, the BNMN<n> tables ids 1 and
+  2 and 19 rows of id 0, which fits the names'
+- 'two labels on the one raw: boxes instance (each box its 1-based row number in its table, ids restart in
+  every plane) and boxes semantic (each box its class id + 1). The record''s encoding is boxes-table, so both
+  are filled rectangles, not outlines, and whether they may be called instance / semantic is a human''s
+  decision. Where boxes overlap the smaller is on top (a micronucleus box on the box of its cell); no box of
+  the 1,419 is hidden by another and none reaches past its image'
+- 'label_key: annotations.source unknown -> unknown; the class slug binucleated_cell_micronucleus is the draft''s
+  composition of the three box classes (binucleated cells BN / BNMN and micronuclei MN), no single listed class
+  fits and a reviewer should confirm it'
+- 'dtype: the labels are uint16 planes painted from the tables; the record''s float64 is the dtype of the
+  tables'' numbers (smoke warns of it)'
+- voxel size unknown (record voxel_size_nm null; no calibration in the TIFF headers per the record)

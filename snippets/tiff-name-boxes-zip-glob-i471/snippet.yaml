@@ -1,0 +1,12 @@
+name: tiff-name-boxes-zip-glob-i471
+spec_version: 1
+summary: "Bounding boxes that image files carry in their file names, '<stem>[n, n, n, n].<ext>' (one box and one file per image), rasterised as filled rectangles from the listing alone: one z plane per file, uint8, 1 inside the box and 0 outside. The files are zip members or the files of an HTTP directory, chosen by glob. The binding names the order of the four numbers and whether the upper ones are inside the box; the grid is params.shape (then no file is read) or each file's own TIFF header. Planes are ordered by the url up to the bracket, so they pair with images named '<stem>.<ext>'."
+formats: [tiff]
+containers: [zip, http]
+params:
+  order: {type: list, required: false, doc: "always needed: the names y_min, y_max, x_min, x_max in the order the four numbers stand in a file name, e.g. [y_min, y_max, x_min, x_max]. Without it, or with an order in which a name is no box inside the grid, open raises and the error gives the ranges of the four numbers and the orders that fit every name. Reason required in binding"}
+  inclusive: {type: bool, required: false, doc: "always needed: true when y_max and x_max are the last row and column inside the box (rows y_min..y_max), false when they are the first past it (rows y_min..y_max - 1). The names cannot tell the two apart where both fit; it is read off a box as drawn or documented. Reason required in binding"}
+  shape: {type: list, required: false, doc: "[rows, columns] of the image the boxes were drawn on, the y and x of the raw array. With it the label is made from the file names alone and no file is fetched. Absent: the grid is the size the files' own TIFF headers state, the first file's at open and each plane's own when it is read (a deflated zip member is staged whole for its header), and a file of another size raises. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [figshare-24712389-opisthorchis-viverrini-egg-detection]
+supersedes: null

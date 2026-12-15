@@ -1,0 +1,11 @@
+name: png-rar5-glob-i525
+spec_version: 1
+summary: Grey or RGB PNG members (8 or 16 bits) of one RAR 5 archive at a plain URL, stored or compressed (not solid, encrypted or multi-volume), unpacked by the snippet's own RAR 5 reader since no allowed dependency reads RAR. `members` is a glob over the member names; each match is one z plane, in the order of the names with digit runs as numbers (zyx, or zcyx with c = R, G, B). The images may differ in height and width - the snippet reads every matched member's PNG header at open, and `size` [height, width] makes the array the members of that size as they are (one array per size, nothing added), `size` canvas puts all of them on planes of the largest height and width, each file unchanged at the top left with 0 beyond it. The archive is read by range - its headers and 33 bytes per member at open, a member's bytes when its plane is read.
+formats: [png]
+containers: [http]
+params:
+  members: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error can list the archive's folders): a glob over the full member names in the RAR archive (fnmatch syntax, case-sensitive, `*` also crosses `/`), e.g. 'MIC_train/*.png', or one member's full name. The url is the archive's plain url, never <url>::<member>. Left out, or matching nothing, the error lists the archive's folders as ready globs with their file counts"}
+  size: {type: "list | str", required: false, doc: "which of the matched members the array holds, needed where they differ in height or width (left out there, or naming a size no member has, the error lists every size with its file count and first files): [height, width], e.g. [2653, 2653], takes the members of that size, in name order, each plane exactly its file; the string 'canvas' takes all members on planes of the largest height and the largest width, each file at the top left of its plane and 0 beyond it. Left out where all members have one size, the array is all of them; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-17120603-nantex-smlm-shareloc]
+supersedes: null

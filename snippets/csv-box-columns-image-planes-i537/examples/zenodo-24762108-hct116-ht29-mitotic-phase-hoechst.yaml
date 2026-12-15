@@ -1,0 +1,84 @@
+record: zenodo-24762108-hct116-ht29-mitotic-phase-hoechst
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2b8fd5165fa762f4bf0ac270bea5f99b3044b519
+raw:
+  # raw 0: HCT116, 108 fields x 2 channels, zcyx (108, 2, 2048, 2048) uint16
+  - snippet: tiff-zip-channel-files-krokicki-104
+    urls:
+      - "https://zenodo.org/records/24762108/files/20260928_GF_AP_NCT_MitoticIndex_BF_Hoechst.zip::*/*/*_ch0[01].tif"
+    params: {key: &key '(?P<z>[^/]+)_ch(?P<c>\d+)\.tif$'}
+  # raw 1: HT29, 108 fields x 2 channels, zcyx (108, 2, 2048, 2048) uint16
+  - snippet: tiff-zip-channel-files-krokicki-104
+    urls:
+      - "https://zenodo.org/records/24762108/files/20261104_GF_AP_NCT_MitoticIndex_BF_Hoechst_Redo.zip::*/*/*_ch0[01].tif"
+    params: {key: *key}
+labels:
+  # label 0: HCT116 phase classes, zyx (108, 2048, 2048) uint8
+  - snippet: csv-box-columns-image-planes-i537
+    urls:
+      - "https://raw.githubusercontent.com/gunar-f/Mitotic_Index_Analysis/main/data/labels_HCT116.csv"
+      - "https://zenodo.org/records/24762108/files/20260928_GF_AP_NCT_MitoticIndex_BF_Hoechst.zip::*/*/*_ch0[01].tif"
+    params: &semantic
+      key: *key
+      image_key: &image_key '/(?P<dish>[^/]+)/[^/]*_(?P<region>[A-Za-z]*)Pos(?P<field>\d+)_EDF\d+_ch\d+\.tif$'
+      row_key: &row_key {dish: '(?P<dish>.+)', field_id: '(?:None|(?P<region>[A-Za-z]+))_(?P<field>\d+)'}
+      box_columns: &box [bbox-0, bbox-1, bbox-2, bbox-3]
+      shape_columns: &shape [img_h, img_w]
+      boxes: semantic
+      class_column: phase
+      classes: [0, 1, 2, 3, 4, 8, 9]
+      count: 1310
+    pairs_with: 0
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: semantic
+  # label 1: HCT116 object numbers, zyx (108, 2048, 2048) uint32
+  - snippet: csv-box-columns-image-planes-i537
+    urls:
+      - "https://raw.githubusercontent.com/gunar-f/Mitotic_Index_Analysis/main/data/labels_HCT116.csv"
+      - "https://zenodo.org/records/24762108/files/20260928_GF_AP_NCT_MitoticIndex_BF_Hoechst.zip::*/*/*_ch0[01].tif"
+    params: &instance
+      key: *key
+      image_key: *image_key
+      row_key: *row_key
+      box_columns: *box
+      shape_columns: *shape
+      boxes: instance
+      id_column: label
+      count: 1310
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 2: HT29 phase classes, zyx (108, 2048, 2048) uint8
+  - snippet: csv-box-columns-image-planes-i537
+    urls:
+      - "https://raw.githubusercontent.com/gunar-f/Mitotic_Index_Analysis/main/data/labels_HT29.csv"
+      - "https://zenodo.org/records/24762108/files/20261104_GF_AP_NCT_MitoticIndex_BF_Hoechst_Redo.zip::*/*/*_ch0[01].tif"
+    params: {<<: *semantic, count: 643}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: semantic
+  # label 3: HT29 object numbers, zyx (108, 2048, 2048) uint32
+  - snippet: csv-box-columns-image-planes-i537
+    urls:
+      - "https://raw.githubusercontent.com/gunar-f/Mitotic_Index_Analysis/main/data/labels_HT29.csv"
+      - "https://zenodo.org/records/24762108/files/20261104_GF_AP_NCT_MitoticIndex_BF_Hoechst_Redo.zip::*/*/*_ch0[01].tif"
+    params: {<<: *instance, count: 643}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "raw (unchanged from the draft, which passes smoke): record.yaml technical.arrays gives one single-page 2048x2048 uint16 yx TIFF per field and channel (*_ch00.tif brightfield, *_ch01.tif Hoechst) in two zips (HCT116, HT29); tiff-zip-channel-files-krokicki-104 reads one file per plane and channel from zip members chosen by glob, so each zip is one zcyx array (108, 2, 2048, 2048): z = field, c 0 = ch00 brightfield, c 1 = ch01 Hoechst. One raw per zip: the record's layout tree lists the two zips as separate experiments"
+  - "key (?P<z>[^/]+)_ch(?P<c>\\d+)\\.tif$ on the raws (from the draft): member names are <dish>/<...>_Pos<NN>_EDF001_ch<CC>.tif; the z group takes the file name up to _ch (unique per field), the c group the channel digits. z is ordered by that text with digit runs as numbers: the nine dish folders in name order (AS2A, AS2B, AS2C, AS3A, AS3B, AS3C, EVA, EVB, EVC), twelve fields each"
+  - "labels with csv-box-columns-image-planes-i537 instead of the draft's csv-box-rows-tiff-grid, which wants a box as one dict cell, picks rows by one name column and returns one yx plane (its error is in the issue). The two tables (record technical.arrays[2], labels_*.csv on GitHub raw) are scikit-image regionprops tables with one row per candidate nucleus and a box in four columns; the new snippet draws each row's box on the plane of its field, giving zyx (108, 2048, 2048) per zip, the raw's z, y and x"
+  - "label urls: the table, then the paired raw's urls unchanged. Of the images the snippet reads only the names (the zip's directory), to know the planes; labels_HCT116.csv pairs with raw 0 (the 20260928 zip, dish folders HCT116_*), labels_HT29.csv with raw 1 (the 20261104 Redo zip, HT29_*), as the record's layout tree and the tables' cell_line column say"
+  - "key on the labels is the raw's key, verbatim (one YAML anchor): the snippet orders its planes by the same z text in the same way, so label plane z is raw plane z. Checked on the data: for each of the 216 raw planes the file the raw reads at that z was looked up, the rows of that file's dish folder and position were rasterised independently, and the label plane equalled it (both labels of both zips)"
+  - "image_key /(?P<dish>[^/]+)/[^/]*_(?P<region>[A-Za-z]*)Pos(?P<field>\\d+)_EDF\\d+_ch\\d+\\.tif$ and row_key {dish: (?P<dish>.+), field_id: (?:None|(?P<region>[A-Za-z]+))_(?P<field>\\d+)}: a row names its image by the columns dish (the member's folder, e.g. HCT116_EVB) and field_id (record alignment_notes: None_<NN> is Pos<NN>). The match report's None_<NN> is not the whole story: the twelve fields of dish HCT116_EVA are named ..._TopPos1..3, BottomPos1..3, LeftPos1..3 and RightPos1..3 in the zip and Top_01 .. Right_03 in field_id (79 rows, column region = Top/Bottom/Left/Right). So the image is (dish, region, field): region is the letters before Pos ('' in every other dish, where field_id says None) and field the number, compared as a number (Pos1 = _01). With these every one of the 1,310 and 643 rows is on exactly one of its zip's 108 fields"
+  - "box_columns [bbox-0, bbox-1, bbox-2, bbox-3] are first row, first column, row after the last, column after the last (regionprops min_row, min_col, max_row, max_col, half-open; record alignment_notes says the row/col order is inferred from the column names). Confirmed on the tables: area / ((bbox-2 - bbox-0) * (bbox-3 - bbox-1)) equals the extent column in every row, and centroid-0, centroid-1 lie inside. Confirmed on the pixels: on ten planes (seven of HCT116, among them BottomPos2, RightPos2 and TopPos1 of HCT116_EVA, and three of HT29) the maximum of the Hoechst channel inside the box equals the row's dna_max_raw for 79 of 80 rows, for none of them with rows and columns exchanged, and for none on the next plane; the mean inside the boxes is 12,000 to 24,000 against 1,000 to 2,200 over the plane"
+  - "shape_columns [img_h, img_w]: every row of both tables states 2048 and 2048, the grid of the TIFFs (record: shape 2048x2048, shape_varies false). No TIFF is opened for the labels; smoke checks the label's y and x against the raw's"
+  - "labels 0 and 2, boxes semantic with class_column phase and classes [0, 1, 2, 3, 4, 8, 9]: phase is the hand label (the repository's data/README.md: 'blinded (round-2) hand labels, one row per candidate object'; codes 0 interphase, 1 prophase, 2 metaphase, 3 anaphase, 4 telophase, 8 debris, 9 unscorable, the record's classes in the record's order). Ids are the position from 1, because 0 is background and code 0 is a class: the planes hold 1 = interphase, 2 = prophase, 3 = metaphase, 4 = anaphase, 5 = telophase, 6 = debris, 7 = unscorable, NOT the table's codes. Rows per class, HCT116: 419, 102, 72, 130, 42, 28, 517; HT29: 118, 25, 52, 23, 3, 48, 374. The pred column (a classifier's call) is not used. label_key manual_gt-nucleus-semantic is the draft's: hand labels of nuclei"
+  - "labels 1 and 3, boxes instance with id_column label: the same boxes filled with the object's number in its field (regionprops label of the authors' Cellpose-SAM segmentation, 4..800 in HCT116 and 1..924 in HT29, unique within every field), so an id with its plane's dish and field leads back to the table row and its phase. Ids are per field, not unique across planes, and not consecutive. The draft bound the semantic label only; the instance label is added because the classes alone do not separate touching boxes of one class. label_key manual_gt-nucleus-instance follows the draft's key"
+  - "count 1310 and 643: the tables lie on the main branch of a GitHub repository, which can change under the same url; the open fails if the number of rows is no longer the one this binding was checked with"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table. The planes are filled bounding rectangles (9 to 71 pixels on a side), not nucleus outlines; the masks the boxes were measured on are not published with the tables. Where two boxes of a field overlap the smaller one is on top (76 overlapping pairs in HCT116, 36 in HT29; none identical)"
+  - "NEEDS A HUMAN DECISION, sparse annotation: the tables hold the candidate objects that were hand-scored, 1 to 40 per field, of the 67 to 924 objects the n_in_field column counts per field. Background 0 therefore means 'no scored object', not 'no nucleus' and not 'interphase': most nuclei of a field are unboxed. Six HT29 fields have no row and are all-background planes (HT29_AS2A Pos08, HT29_AS2B Pos11, HT29_AS3B Pos11, HT29_AS3C Pos09, HT29_EVA Pos01, HT29_EVC Pos08)"
+  - "label dtypes uint8 and uint32; the record's label dtype is 'unknown' because a table of boxes has none, which smoke reports as four warnings"
+  - "voxel size: neither the TIFFs (as the raw's snippet reads them) nor the tables state one, so the arrays report None; the record gives 320 nm in x and y"

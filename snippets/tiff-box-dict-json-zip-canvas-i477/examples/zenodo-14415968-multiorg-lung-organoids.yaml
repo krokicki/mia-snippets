@@ -1,0 +1,43 @@
+record: zenodo-14415968-multiorg-lung-organoids
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 4ae0ebcab1e33f2fcdd01d9baf740c3694a065f7
+raw:
+  # test split, Plate_15 (Macros 7, Normal 12): 18 images of 6240x6940 and one of 6239x6940
+  - snippet: tiff-box-dict-json-zip-canvas-i477
+    urls: ["https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/test/*/Plate_15/image_*/image_*.tiff"]
+    params: {canvas: [6240, 6940]}
+  # test split, Plates 4, 23, 31 and 37 (36 images): 5720x6385 (28), 5720x6384 (7), 5721x6385 (1)
+  - snippet: tiff-box-dict-json-zip-canvas-i477
+    urls: ["https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/test/*/Plate_[2-4]*/image_*/image_*.tiff"]
+    params: {canvas: [5721, 6385]}
+  # the record's sample, the one image of train/Normal/Plate_13: 5720x6384
+  - snippet: tiff-box-dict-json-zip-canvas-i477
+    urls: ["https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/train/Normal/Plate_13/image_*/image_*.tiff"]
+    params: {canvas: [5720, 6384]}
+labels:
+  - snippet: tiff-box-dict-json-zip-canvas-i477
+    urls: ["https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/test/*/Plate_15/image_*/image_*_*.json"]
+    params: {canvas: [6240, 6940]}
+    pairs_with: 0
+    label_key: unknown-organoid-instance
+    segmentation_type: instance
+  - snippet: tiff-box-dict-json-zip-canvas-i477
+    urls: ["https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/test/*/Plate_[2-4]*/image_*/image_*_*.json"]
+    params: {canvas: [5721, 6385]}
+    pairs_with: 1
+    label_key: unknown-organoid-instance
+    segmentation_type: instance
+  - snippet: tiff-box-dict-json-zip-canvas-i477
+    urls: ["https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/train/Normal/Plate_13/image_*/image_*_*.json"]
+    params: {canvas: [5720, 6384]}
+    pairs_with: 2
+    label_key: unknown-organoid-instance
+    segmentation_type: instance
+reasons:
+  - "raw: record technical.arrays says single-page uint16 OME-TIFF, axes yx, deflate, zip members of multiorg.zip, shapes varying; this snippet reads each image as one z plane of a canvas, so the arrays are zyx where z counts independent 2D images, not depth"
+  - "scope: the 55 images of the test split and the record's sample (train/Normal/Plate_13/image_0), 56 of the 411; the first IFD of each of the 56 was read through io (height, width, dtype, pixel size), which is what the canvases rest on. Of the other 355 train images 42 were measured, one or two from each of the 25 train plates (5719x6385 to 5721x6385, and 6240x5552 in Plate_16 and Plate_17); a canvas for all of them would rest on a sample, so they are not bound here"
+  - "canvas: one raw per group of plates of nearly one size, as the snippet's README advises, each canvas the largest measured height and width of its group: [6240, 6940] for Plate_15, [5721, 6385] for Plates 4, 23, 31 and 37, [5720, 6384] for the sample. An image smaller by a row or a column leaves that row or column of its plane 0. The glob Plate_[2-4]* stands for Plate_4, Plate_23, Plate_31 and Plate_37 and not Plate_15"
+  - "labels: record says one JSON per image beside its TIFF (image_N_Annotator_X.json in train, image_N_t0_X.json in test), box id -> four corner points [row, col]; every image folder of the zip holds exactly one TIFF and one JSON (zip listing: 411 of each under image folders), so the glob image_*_*.json takes each image's one annotator (A or B) and pairs one to one with the raw's TIFF glob; the snippet finds each JSON's image in its folder and orders planes by image"
+  - "canvas on labels: the same as their raw's, required for the planes to have one shape"
+  - "row, col: the first number of a point is its row (record alignment_notes, from the Kaggle description); in the sample's JSON the second numbers reach 5762, beyond the image's 5720 rows, and the boxes drawn over the image frame the organoids"
+  - "label_key: annotations.source mixed -> unknown; record classes name organoid; one box per organoid filled with its own id -> instance"

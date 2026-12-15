@@ -1,0 +1,26 @@
+record: kaggle-michailpapachristos-draq5-eosin-prostate-gleason
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+  - snippet: czi-mosaic-zen-annotations-i460
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/michailpapachristos/draq5-and-eosin-images-dataset/DRAQ5_Eosin_Images%2FWCB%20TissueMicroArray%2FWCB_Sequential%2FUB_H15_A2.czi"]
+    params: {channels: ["DRAQ5", "Eosin Y"]}
+labels:
+  - snippet: czi-mosaic-zen-annotations-i460
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/michailpapachristos/draq5-and-eosin-images-dataset/DRAQ5_Eosin_Images%2FWCB%20TissueMicroArray%2FWCB_Sequential_Annotated%2FUB_H15_A2_Seq_Annotated.czi"]
+    params:
+      classes: {"#FF0000FF": 1, "#FF00FF00": 2, "#FFFF6600": 3, "#FFCC4E00": 4, "#FFFF00FF": 5, "#FF990000": 6}
+    pairs_with: 0
+    label_key: manual_gt-gleason_pattern-semantic
+    segmentation_type: semantic
+reasons:
+  - "urls: only the record's technical.sample pair, UB_H15_A2.czi and UB_H15_A2_Seq_Annotated.czi, the two per-file URLs the record holds. Every other file answers at a URL of the same form (the Kaggle download address followed by the percent-encoded path of the file), which is how the annotated files were surveyed for the snippet's README; they are not bound here because the record does not list them"
+  - "raw with czi-mosaic-zen-annotations-i460: UB_H15_A2.czi holds 8 uncompressed Gray16 subblocks (2 channels x 4 tiles of 1024x1024, X and Y starts -511 and 511), placed where the directory says: cyx 2x2046x2046 uint16, the record's shape and dtype, values 106 to 4095 (12-bit data, the record's value_range). czi-mosaic-imagej-roi reads the same pixels; this snippet is used for the raw as well so that the channels can be ordered by name"
+  - "channels [DRAQ5, Eosin Y]: the record says the channel order differs between files and to read the Fluor names. This file's order is Eosin Y (Ch1), DRAQ5 (Ch2); Commercial TMA A files have DRAQ5 first. Naming the two Fluors gives c=0 DRAQ5 (nuclei), c=1 Eosin Y in every file bound this way, the order of the record's labels_stains"
+  - "voxel size 518.9 nm (x and y) comes from the CZI's Scaling metadata; the record has voxel_size_nm null because it differs between subsets (691.9 nm in Commercial TMA A)"
+  - "label url is the annotated CZI alone: the Gleason outlines are Bezier elements of the ZEN graphics layer 'Annotation' in that file's own metadata XML, in pixel coordinates of that file's stitched mosaic. The snippet reads its header, directory and XML only and fills the 5 outlines (252 to 343 points each) on its 2046x2046 grid"
+  - "pairs_with 0: the annotated file holds the same acquisition as the raw (the raw form of both files reads equal in every pixel of both channels), so the outlines sit on the raw's grid; they run along the borders of glands in the DRAQ5 channel (mean 695 inside, 278 outside, 436 to 564 when moved 150 px, 514 with x and y exchanged)"
+  - "classes: stroke colour -> id as the record's alignment_notes give it from the authors' Retrieve_masks.ipynb and as the Kaggle page numbers the classes: #FF0000FF healthy 1, #FF00FF00 Gleason 3 2, #FFFF6600 Gleason 4 3, #FFCC4E00 cribriform 4, #FFFF00FF glomeruloid 5, #FF990000 Gleason 5 6, background 0. This file uses only #FFFF6600 (5 outlines, 316,349 pixels of id 3); the whole table is given so the same params serve every annotated file"
+  - "label dtype uint8, not the record's uint16: the record describes the annotated CZI's image channels, which are not label ids; the label is the filled outlines, ids 0 to 6 (smoke warns about the dtype for that reason)"
+  - "label_key manual_gt-gleason_pattern-semantic and segmentation_type semantic, as the match agent drafted: outlines drawn by pathologists, one id per Gleason pattern, outlines of one class not told apart"
+  - "coverage: 0 is tissue the pathologists left unmarked as well as the empty slide around the core, not a class of its own"

@@ -1,0 +1,49 @@
+record: zenodo-18032045-devonian-miospores-yolo
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 3fe01339e97936e8bdaf4dfe82e43595ce92ece1
+raw:
+- snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://zenodo.org/records/18032045/files/miospore-dataset.zip
+  params: {glob: "*/images/*.jpg", shape: [1080, 1920]}
+- snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://zenodo.org/records/18032045/files/miospore-dataset.zip
+  params: {glob: "*/images/*.jpg", shape: [720, 1280]}
+- snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://zenodo.org/records/18032045/files/miospore-dataset.zip
+  params: {glob: "*/images/*.jpg", shape: [1152, 2048]}
+labels:
+- snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://zenodo.org/records/18032045/files/miospore-dataset.zip
+  params: {glob: "*/images/*.jpg", shape: [1080, 1920], boxes: instance, classes: [miospores]}
+  pairs_with: 0
+  label_key: manual_gt-miospores-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://zenodo.org/records/18032045/files/miospore-dataset.zip
+  params: {glob: "*/images/*.jpg", shape: [720, 1280], boxes: instance, classes: [miospores]}
+  pairs_with: 1
+  label_key: manual_gt-miospores-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://zenodo.org/records/18032045/files/miospore-dataset.zip
+  params: {glob: "*/images/*.jpg", shape: [1152, 2048], boxes: instance, classes: [miospores]}
+  pairs_with: 2
+  label_key: manual_gt-miospores-instance
+  segmentation_type: instance
+reasons:
+- "jpeg-yolo-boxes-zip-shape-i481 instead of the draft's jpeg-yolo-boxes-2: the images come in three stored shapes under hashed names (<slide>_png.rf.<hash>.jpg), an array has one shape, and jpeg-yolo-boxes-2 needs a glob per shape, which these names cannot give (the issue's errors from harness describe on planes past the first). This snippet reads every matched JPEG's header at open and keeps the images of params.shape, for the raw and for its box tables alike."
+- "url: the record's one zip (data.download_url), not the draft's member globs; the snippet takes the zip and chooses inside it by params, so the zip is opened once and read in a few large requests (Zenodo answered most requests with 429 while testing; a member glob is a request per file)."
+- "glob '*/images/*.jpg' on every array, as the draft's url glob: the images of all three splits, 480 members (train 420, valid 40, test 20; record n_items 480). The planes of an array are its images in member name order, so test, train and valid images follow each other in one array; z is a stack of independent 2D pictures (record dimensionality 2D), not depth. A HUMAN MAY PREFER valid/ and test/ only: per README.roboflow.txt the 420 train images are 3 augmented versions of each source picture (flips, 90-degree and +-15-degree rotations, brightness, blur, salt-and-pepper noise; the rotations leave black corners with noise inside the frame), while valid and test are single versions. A glob of '[tv][ae]*/images/*.jpg' would keep those 60."
+- "shape [1080, 1920], [720, 1280] and [1152, 2048], one raw and one label each (raw 0, 1, 2): the three stored shapes of the 480 images, as the snippet's error without shape lists them: [720, 1280] (333 images), [1152, 2048] (97 images), [1080, 1920] (50 images). All 480 JPEG headers were read; there is no other shape and none is portrait (the record names two of the three). Per shape, train / valid / test: 45 / 4 / 1, 294 / 25 / 14 and 81 / 11 / 5. Raw 0 is the 1080x1920 one because its first plane is the record's sample, test/images/Er1-2-K72-2_png.rf.12ada26851a9dd1925acfa6d690df60e.jpg."
+- "RGB samples kept as c 0..2 = R, G, B (zcyx, uint8; record axes yxs, channels 3): colour brightfield micrographs. Voxel size None: neither the JPEGs nor the tables state one (record voxel_size_nm null). The pictures carry a burned-in scale bar (0.1 mm on the one looked at) and a date stamp, which are pixels of the raw."
+- "labels take their raw's glob and shape: the snippet finds each image's table as <split>/labels/<stem>.txt and refuses to open when one is missing, so plane k of a label is the table of plane k of its raw by construction. All 480 images have a table (checked on the zip's directory)."
+- "classes [miospores]: data.yaml in the zip says nc: 1, names: ['miospores'], as record.technical.arrays[1].classes does. All 480 tables were read: 384 rows, each of five fields and class 0; 50 boxes on the 1080x1920 images (one per image), 334 on the 720x1280 images (one per image, two on test/images/Er17-1-2-W44-1-1-_png.rf.7a99af197d7dcd326ddd7f4e468726e6.jpg). No overhang param: no box reaches past its image."
+- "label 2 (1152x2048) is background throughout, NEEDS A HUMAN DECISION whether to keep it: the 97 images of that shape are the set's background pictures (file names <slide>-b<N>, 43 source pictures; the one looked at, train/images/Er3-1-b1_png.rf.6b388f30c017ea3367952a336e2c4dd5.jpg, shows debris and no spore) and all 97 tables are empty, which YOLO reads as an image without objects. They are bound because they are a quarter of the record's images and the issue asks that they be read; their crops carry an empty label, which says no miospore is in them. Dropping raw 2 and label 2 leaves the 383 annotated pictures."
+- "boxes instance, label_key manual_gt-miospores-instance, segmentation_type instance, as the draft, NEEDS A HUMAN DECISION as in the catalog's other box bindings: the record's encoding is boxes-table, which has no segmentation_type. Each box is filled with its 1-based row number in its table (ids restart in every plane); with one class a semantic label would only repeat the instance label as 0/1, so there is one label per raw. The labels are filled rectangles, not spore outlines: a box covers every pixel it touches and on average a quarter of its picture (mean fraction nonzero 0.30 for label 0 and 0.24 for label 1; one spore fills much of the frame). Every one of the 384 boxes keeps pixels of its own. Source manual_gt from the draft (annotations.source manual); the boxes of the augmented train copies were transformed with their pictures by Roboflow. The boxes were drawn on the snippet's own planes of raw 0 z 0 and raw 1 z 183: each frames the one large spore."
+- "The smoke warning that the label dtype uint16 is not the record's unknown is expected: the record describes the tables' text, the array is their boxes painted as ids."

@@ -1,0 +1,56 @@
+record: zenodo-18661323-lung-mito-mitosis-subphases
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 3fe01339e97936e8bdaf4dfe82e43595ce92ece1
+raw:
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://zenodo.org/records/18661323/files/Lung_mito_extended.zip"]
+    params: {glob: "Lung_mito_extended/*.png"}
+labels:
+  - snippet: coco-json-polygons-i480
+    urls: ["https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png"]
+    params: {annotations: "../Lung_mito_extended.json", categories: [Prophase]}
+    pairs_with: 0
+    label_key: manual_gt-prophase-instance
+    segmentation_type: instance
+  - snippet: coco-json-polygons-i480
+    urls: ["https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png"]
+    params: {annotations: "../Lung_mito_extended.json", categories: [Prometaphase]}
+    pairs_with: 0
+    label_key: manual_gt-prometaphase-instance
+    segmentation_type: instance
+  - snippet: coco-json-polygons-i480
+    urls: ["https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png"]
+    params: {annotations: "../Lung_mito_extended.json", categories: [Metaphase]}
+    pairs_with: 0
+    label_key: manual_gt-metaphase-instance
+    segmentation_type: instance
+  - snippet: coco-json-polygons-i480
+    urls: ["https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png"]
+    params: {annotations: "../Lung_mito_extended.json", categories: [Anaphase]}
+    pairs_with: 0
+    label_key: manual_gt-anaphase-instance
+    segmentation_type: instance
+  - snippet: coco-json-polygons-i480
+    urls: ["https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png"]
+    params: {annotations: "../Lung_mito_extended.json", categories: [Telophase]}
+    pairs_with: 0
+    label_key: manual_gt-telophase-instance
+    segmentation_type: instance
+  - snippet: coco-json-polygons-i480
+    urls: ["https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png"]
+    params: {annotations: "../Lung_mito_extended.json", categories: [Negative]}
+    pairs_with: 0
+    label_key: manual_gt-non_mitotic-instance
+    segmentation_type: instance
+  - snippet: coco-json-polygons-i480
+    urls: ["https://zenodo.org/records/18661323/files/Lung_mito_extended.zip::Lung_mito_extended/*.png"]
+    params: {annotations: "../Lung_mito_extended.json", categories: [Atypical]}
+    pairs_with: 0
+    label_key: manual_gt-atypical_mitotic_figure-instance
+    segmentation_type: instance
+reasons:
+  - "raw: record.yaml technical.arrays says the tiles are RGB uint8 1024x1024 PNGs at Lung_mito_extended.zip::Lung_mito_extended/NNNNNN.png, so jpeg-png-zip-rgb-glob with glob 'Lung_mito_extended/*.png' (anchored at the folder), one tile per z plane: 3526 planes, zcyx"
+  - "labels: the annotations are COCO polygon segmentations in Lung_mito_extended.json at the zip root, one folder above the tiles, so annotations '../Lung_mito_extended.json'; the label urls are the glob over the same 3526 members the raw's glob matches, sorted alike, so planes pair by construction"
+  - "snippet coco-json-polygons-i480, not coco-json-polygons: the COCO file states height and width 0 for the 1456 tiles 002071-003526 (1024x1024 for the other 2070), on which coco-json-polygons raises; this snippet takes the grid of those from the PNG's own header (002071.png read at open: 1024x1024, the others checked when their plane is read)"
+  - "categories: the COCO file's categories are 1-7 Prophase, Prometaphase, Metaphase, Anaphase, Telophase, Negative, Atypical; each is bound as its own instance label (one array per class, ids default 'instance') because each annotation is one manually outlined object"
+  - "label_key: annotations are manual -> manual_gt; polygons of individual objects read as instance ids -> instance; class slugs from the category names, with Negative and Atypical named non_mitotic and atypical_mitotic_figure after the record's annotation description ('non-mitotic', 'atypical mitotic figure')"

@@ -1,0 +1,10 @@
+name: ome-tiff-staged-i576
+spec_version: 1
+summary: "One OME-TIFF at a plain URL, staged whole with io.fetch (one request per 8 MiB instead of one per IFD; tried again when the transfer is cut by a dropped connection, a 5xx such as a proxy's 502, or a timeout) and read from the local copy. The first image of the file with its channels and z planes, one grey page per plane: axes and the page of each plane from tifffile's OME series 0 (cyx for a channel stack such as an imaging mass cytometry ROI, zcyx or czyx for channels and z, zyx, yx), pixel sizes from OME PhysicalSizeX/Y/Z. `exclude_channels` leaves channels out by OME name or index (IMC exports keep the stage coordinates X, Y, Z as their first channels), and an entry the file does not have lists the file's channel names. Only the strips a read covers are decoded. For a stripped, compressed OME-TIFF whose IFDs lie between its pages, on a host where range requests are slow or fail; the file is fetched whole whatever its size."
+formats: [ome-tiff, tiff]
+containers: [http]
+params:
+  exclude_channels: {type: list, required: false, doc: "channels left out of the c axis: each entry an OME channel Name (text, exactly as the file spells it) or a 0-based index in file order (a YAML integer), e.g. [X, Y, Z] or [0, 1, 2] for the coordinate ramps of an imaging mass cytometry export. The channels that stay keep the file's order; when one stays the array has no c axis. An entry that is no channel of the file, or the name of several, raises an error that lists every channel of the file with its index and name, which is how the entries are chosen (an open with exclude_channels: ['?'] shows the list). Absent: every channel. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad2843-mouse-embryo-imc-he-stpt]
+supersedes: null

@@ -1,0 +1,158 @@
+record: zenodo-17329675-nori-kidney-tubule-segmentation
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 3d4853629004f2e49abfbd512b499c47008c6e57
+raw:
+  # 71 single fields of view and short strips <sample>_MAP<n>, 1970x1970 to 3914x1970 and 1970x3914
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_MAP[0-9]/*_raw.tiff"]
+    params: {suffix: _raw.tiff, canvas: [3914, 3914]}
+  # 11 tall stitched strips Fused_S<n>, 2942x1970 to 5858x1970
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/Fused_S*/*_raw.tiff"]
+    params: {suffix: _raw.tiff, canvas: [5858, 1970]}
+  # 18 wide panels S<n>_fullpanel_translated, all 1970x7820
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_translated/*_raw.tiff"]
+    params: {suffix: _raw.tiff, canvas: [1970, 7820]}
+labels:
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_MAP[0-9]/*_masks.tiff"]
+    params: {channel: tubule_gt, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [3914, 3914]}
+    pairs_with: 0
+    label_key: unknown-tubule_gt-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_MAP[0-9]/*_masks.tiff"]
+    params: {channel: tubule_auto, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [3914, 3914]}
+    pairs_with: 0
+    label_key: unknown-tubule_auto-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_MAP[0-9]/*_masks.tiff"]
+    params: {channel: nuclei, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [3914, 3914]}
+    pairs_with: 0
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_MAP[0-9]/*_masks.tiff"]
+    params: {channel: brushborder, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [3914, 3914]}
+    pairs_with: 0
+    label_key: unknown-brushborder-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_MAP[0-9]/*_masks.tiff"]
+    params: {channel: lumen, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [3914, 3914]}
+    pairs_with: 0
+    label_key: unknown-lumen-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_MAP[0-9]/*_masks.tiff"]
+    params: {channel: glomeruli, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [3914, 3914]}
+    pairs_with: 0
+    label_key: unknown-glomeruli-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_MAP[0-9]/*_tubule_class.tiff"]
+    params: {classes: [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 255]], suffix: _tubule_class.tiff, pairs_suffix: _raw.tiff, canvas: [3914, 3914]}
+    pairs_with: 0
+    label_key: unknown-tubule_class-semantic
+    segmentation_type: semantic
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/Fused_S*/*_masks.tiff"]
+    params: {channel: tubule_gt, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [5858, 1970]}
+    pairs_with: 1
+    label_key: unknown-tubule_gt-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/Fused_S*/*_masks.tiff"]
+    params: {channel: tubule_auto, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [5858, 1970]}
+    pairs_with: 1
+    label_key: unknown-tubule_auto-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/Fused_S*/*_masks.tiff"]
+    params: {channel: nuclei, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [5858, 1970]}
+    pairs_with: 1
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/Fused_S*/*_masks.tiff"]
+    params: {channel: brushborder, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [5858, 1970]}
+    pairs_with: 1
+    label_key: unknown-brushborder-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/Fused_S*/*_masks.tiff"]
+    params: {channel: lumen, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [5858, 1970]}
+    pairs_with: 1
+    label_key: unknown-lumen-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/Fused_S*/*_masks.tiff"]
+    params: {channel: glomeruli, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [5858, 1970]}
+    pairs_with: 1
+    label_key: unknown-glomeruli-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/Fused_S*/*_tubule_class.tiff"]
+    params: {classes: [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 255]], suffix: _tubule_class.tiff, pairs_suffix: _raw.tiff, canvas: [5858, 1970]}
+    pairs_with: 1
+    label_key: unknown-tubule_class-semantic
+    segmentation_type: semantic
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_translated/*_masks.tiff"]
+    params: {channel: tubule_gt, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [1970, 7820]}
+    pairs_with: 2
+    label_key: unknown-tubule_gt-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_translated/*_masks.tiff"]
+    params: {channel: tubule_auto, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [1970, 7820]}
+    pairs_with: 2
+    label_key: unknown-tubule_auto-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_translated/*_masks.tiff"]
+    params: {channel: nuclei, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [1970, 7820]}
+    pairs_with: 2
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_translated/*_masks.tiff"]
+    params: {channel: brushborder, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [1970, 7820]}
+    pairs_with: 2
+    label_key: unknown-brushborder-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_translated/*_masks.tiff"]
+    params: {channel: lumen, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [1970, 7820]}
+    pairs_with: 2
+    label_key: unknown-lumen-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_translated/*_masks.tiff"]
+    params: {channel: glomeruli, suffix: _masks.tiff, pairs_suffix: _raw.tiff, canvas: [1970, 7820]}
+    pairs_with: 2
+    label_key: unknown-glomeruli-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-channel-canvas-glob-i479
+    urls: ["https://zenodo.org/records/17329675/files/nori_kidney_dataset.zip?download=1::images/Segmentation Analysis/*_translated/*_tubule_class.tiff"]
+    params: {classes: [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 255]], suffix: _tubule_class.tiff, pairs_suffix: _raw.tiff, canvas: [1970, 7820]}
+    pairs_with: 2
+    label_key: unknown-tubule_class-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-zip-channel-canvas-glob-i479 for every array, instead of the draft's tiff-zip-member-krokicki-17 on one field of view (1 of 100): the 100 folders of images/Segmentation Analysis/ differ in height and width (record shape_varies; 1970x1970 to 5858x1970 and 1970x7820, read from the first IFD of all 100 raws), every member is deflated in a 7.3 GB zip, and the raws total 6.05 GB. This snippet takes member globs, puts one file on each z plane of a canvas, opens from the zip's directory and one file's first IFD, and fetches single members when a plane is read. tiff-zip-channel-pages-canvas-krokicki-137 reads every file's start at open and has no channel choice, tiff-zip-staged-glob-hue-classes-krokicki-223 stages the whole zip, tiff-zip-member-channel raises on white pixels"
+  - "three raws by folder name, not one: one canvas for all 100 files would be 5858x7820 and 84% fill, and the harness drops a crop that lies on fill. *_MAP[0-9] (71 folders <sample>_MAP<n>: 1970x1970, 2942x1970, 1970x2942 and five rarer sizes up to 3914x1970 and 1970x3914), Fused_S* (11 tall stitched strips, 2942x1970 to 5858x1970) and *_translated (18 panels S<n>_fullpanel_translated, all 1970x7820) together match each of the 100 folders once. The names do not say whether a MAP field is tall or wide, so raw 0 keeps a square canvas with 66% fill; raw 1 has 19% and raw 2 none"
+  - "canvas [3914, 3914], [5858, 1970], [1970, 7820], the same for a raw and its seven labels: the largest height and the largest width in each group, from the first IFD of every raw (a separate reading of the 100 headers through io, which is what the snippet reads when canvas is left out). They are stated so that a job opens each array with one request instead of one per file: zenodo.org limits requests, and the 100 headers took more than ten minutes. A file larger than its canvas would raise when read, not be cropped"
+  - "the planes are padded: each file's pixels are unchanged in the centre of its plane, at row (height - h) // 2 and column (width - w) // 2, and the rest is 0. The fill is not data and cannot be told from data by its value (0 is the masks' background and the class maps' black). A human should decide whether crops with fill at an image's edge are wanted; one array per file (800 entries) is the only reading without fill"
+  - "raw kept as zcyx with 6 channels, z being the field of view (independent images in name order, not depth): every raw's description JSON states axes CYX, shape [6, height, width] and the channels protein, lipid, endomucin, LTL, Ueomodulin (the files' spelling of uromodulin), AQP2, the same names in the same order in all 100 files, the 15 *_KIM1_* folders included. The record's labels_stains lists KIM1, but no file names a KIM1 channel; what the fourth to sixth channels show in those folders is for the dataset's README to say"
+  - "suffix on every array (_raw.tiff, _masks.tiff, _tubule_class.tiff) and pairs_suffix _raw.tiff on every label: planes are ordered by <folder>/<name> without the suffix, and open checks from the zip's directory that each label's files and the raw's are the same fields of view, so plane k of a label is plane k of its raw. The urls of a label are its raw's with the suffix changed"
+  - "channel by name (tubule_gt, tubule_auto, nuclei, brushborder, lumen, glomeruli) on *_masks.tiff: the names of the description JSON, which the snippet's error lists as pages 0 to 5 in this order; the record's classes give the same order. By name, each file's own page of that name is read, and a file without it raises. One label array per page, because the pages are different annotations of one image, not classes of one map"
+  - "segmentation_type instance for tubule_gt and tubule_auto, binary for the other four, as in the draft: the record says pages 0 and 1 hold instance ids and pages 2 to 5 are {0,1}. Read through the snippet, C10_Day1_MAP1 has 234 and 241 ids (the record's numbers) and IRI13_MAP3 191 and 176, and the other pages hold 0 and 1 only (glomeruli is all 0 in IRI13_MAP3)"
+  - "label_key as in the draft: provenance unknown because annotations.source is mixed (tubule_gt is human-corrected, tubule_auto automatic and ilastik-cleaned, by the description JSON); the class slugs tubule_gt and tubule_auto keep the two instance channels of one raw apart"
+  - "*_tubule_class.tiff bound as unknown-tubule_class-semantic, which the draft left out: classes [[255,0,0],[0,255,0],[0,0,255],[255,255,255]] give id 1 LTL+ tubule (red), 2 Umod+ tubule (green), 3 AQP2+ tubule (blue), 4 unknown tubule class (white), and black is background 0 (record classes, from the dataset's README). Colours are matched exactly, so white is its own class and not three channels at once; a colour outside the list raises when read. The two class maps read whole (C10_Day1_MAP1, IRI13_MAP3) hold exactly these five colours; the other 98 were not read"
+  - "label and raw sizes: a label is centred by its own height and width, so it lies on its raw only where the two files have one size. The record says so (alignment same-grid, same shape as <name>_raw.tiff), and it holds for all 100 fields: the first IFD of every mask stack and class map states its raw's height and width (a separate reading of the 300 headers through io). Two fields were also compared pixel for pixel with a separate decoding"
+  - "voxel size: the snippet states None (the TIFF headers carry resolution 1/1 and no unit); 414 nm in x and y is the record's, from the paper's Methods"
+  - "not bound: *_gold.csv and *_automatic.csv (per-tubule tables, no pixels), images/Fused_S4.tiff, Fused_S7_1.tiff, Fused_S7_2.tiff and images/Kidney Anatomy/ (no masks)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

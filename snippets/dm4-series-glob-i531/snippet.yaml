@@ -1,0 +1,11 @@
+name: dm4-series-glob-i531
+spec_version: 1
+summary: "A numbered series of Gatan DigitalMicrograph 4 files (.dm4), one grey 2D image per file and z plane, over HTTP as zyx (serial block-face SEM sections as the microscope wrote them). Each url is a file or a `<dir>/::<glob>` over one folder's index; the files are ordered by the number before the extension and the urls concatenated in order. The tag tree is parsed by the snippet: the image the document shows (not its RGB thumbnail), its size, type and byte order, the pixel size from its calibration and the section thickness from its tags. Pixels are stored raw, so a read takes the rows it is asked for by byte range. A lone file is yx."
+formats: [other]
+containers: [http]
+params:
+  count: {type: int, required: false, doc: "the number of files the urls must stand for, from a complete listing of the series. Open fails on another number and names the files it found, so a changed listing or a glob that matches too much is noticed. Without it the count is whatever the urls match; reason required in binding"}
+  image: {type: int, required: false, doc: "position, from 0, in the file's ImageList of the image to read, applied to every file. Only for files that do not say which image they show, or to read another one than they show; without it the image the document shows is read (DocumentObjectList/[0]/ImageSource -> ImageSourceList/[k]/ImageRef), or the only image. A file that leaves the choice open, or a number the file does not have, raises an error that lists the file's images with name, size and type; reason required in binding"}
+requires: [numpy]
+tested_on: [empiar-11953-rpe1-mitotic-chromosomes-sbf-sem]
+supersedes: null

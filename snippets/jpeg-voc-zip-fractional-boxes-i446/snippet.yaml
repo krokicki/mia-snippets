@@ -1,0 +1,14 @@
+name: jpeg-voc-zip-fractional-boxes-i446
+spec_version: 1
+summary: JPEG images in one folder of a zip and a Pascal VOC XML per image in another (with <size>, class in <object><name>, <bndbox>), paired by file name (a plain URL of the zip) - one image per z plane, or its boxes rasterised on the same plane (`boxes` instance or semantic, `classes`). Box corners may be fractions of a pixel - each is moved outwards to a whole pixel (min down, max up). An XML without <object> is a background plane. A file without a partner in the other folder raises and is named, or is left out with `unpaired` drop. The grid is the XML's <size>; where sizes differ within an array every plane is a canvas of the largest height and width, a file unchanged at its top left and 0 beyond it. A colour JPEG's samples (RGB) are the c axis.
+formats: [jpeg, other]
+containers: [zip, http]
+params:
+  images: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error can list the zip's folders): fnmatch pattern over the zip's member names for the JPEGs (`*` also crosses `/`), e.g. 'data/A_singlestack/JPEGImages/*.jpg'. One folder: two matches of one file name raise. Give the images and their boxes the same `images`, `annotations` and `unpaired`; reason required in binding"}
+  annotations: {type: str, required: false, doc: "needed by every array, as `images`: fnmatch pattern for the Pascal VOC XMLs, e.g. 'data/A_singlestack/Annotations/*.xml'. A plane is a file name (without folder and extension) that `images` and `annotations` both match, in sorted order; the XMLs' <size> give the grid. A name only one of them matches raises at open and is named, unless `unpaired` is drop; reason required in binding"}
+  unpaired: {type: str, required: false, doc: "'drop' leaves out every file whose name the other pattern does not match (an XML without image, an image without XML), so the array holds the names that have both. Absent, such a file raises at open with the names and counts. Set it only after reading that error, and on the images and their boxes alike; reason required in binding"}
+  boxes: {type: str, required: false, doc: "makes the array the boxes instead of the images: 'instance' fills each <object> box with its 1-based object number in its file, 'semantic' with the 1-based position of its <name> in `classes`. 0 is background and the plane beyond the image; where boxes overlap the smaller one is on top. Leave it out for the images; reason required in binding"}
+  classes: {type: list, required: false, doc: "with `boxes`, and required then: every object <name> the XMLs use, in class id order (semantic id = position, from 1). Open reads every XML, and a missing list or a name that is not listed raises with all the names the XMLs use and their object counts; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-26367562-msc-confluence-abnormal-boxes]
+supersedes: null

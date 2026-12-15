@@ -1,0 +1,95 @@
+record: s-biad1026-go-nuclear-plant-nuclei-3d
+record_commit: 061ca28620c4c1cff05493e8251cc119440428ab
+snippets_commit: 289cee35617cfb4376831fccb7313dd72e6e6aae
+raw:
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1135/1135_n_stain_TO-PRO-3.tif
+  params: {}
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1136/1136_n_stain_TO-PRO-3.tif
+  params: {}
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1137/1137_n_stain_TO-PRO-3.tif
+  params: {}
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1139/1139_n_stain_TO-PRO-3.tif
+  params: {}
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1170/1170_n_stain_TO-PRO-3.tif
+  params: {}
+labels:
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1135/1135_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 0
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1136/1136_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 1
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1137/1137_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 2
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1139/1139_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 3
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/026/S-BIAD1026/Files/Nuclei_training_segmentation/Training%20image%20dataset_Tiff%20Files.zip::Training
+    image dataset_Tiff Files/1170/1170_n_stain_StarDist_goldGT.tif
+  params: {}
+  pairs_with: 4
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'snippet tiff-zip-member-i566: each array is one TIFF member of a zip (record technical.arrays: format tiff, members
+  of ''Training image dataset_Tiff Files.zip''). It supersedes tiff-zip-member-i396, whose crops a reviewer rejected:
+  every <stack>_n_stain_StarDist_goldGT.tif carries the TIFF Orientation tag 4 (row 0 is the bottom of the picture)
+  on each page, and the <stack>_n_stain_TO-PRO-3.tif beside it carries none (row 0 is the top). i396 presented both
+  in stored order, so the labels lay mirrored top to bottom over the raw; i566 presents the labels as the tag says
+  they lie.'
+- 'five raw and five label entries, one per stack (1135, 1136, 1137, 1139, 1170) from the record''s layout tree;
+  label i pairs_with raw i by shared stack folder and stem (record alignment: same-grid).'
+- raw is <stack>_n_stain_TO-PRO-3.tif and label is <stack>_n_stain_StarDist_goldGT.tif, the record's two technical.arrays;
+  the other members (H2BtdTomato, cellwall, cellboundary_pred, nseg_initialGT, cellseg) are not arrays of the record
+  and are left unbound.
+- 'no params: the files are single-channel zyx stacks read with their own axes, which match the record''s axes zyx.
+  orientation is left at its default (the file''s tag is applied), on evidence from all five stacks read whole:
+  the raw''s mean inside the labels over its mean outside them is 51.0/7.9 (1135), 58.3/8.7 (1136), 16828/1985 (1137),
+  14243/1391 (1139) and 16068/2822 (1170) with the tag applied, against 21.0/9.1, 31.0/9.8, 7157/2462, 4893/1772
+  and 4878/3916 in stored order, and with the tag applied the mean inside is highest at no shift in y and x and
+  within one plane of it in z, and lower from a shift of two voxels on along every axis.'
+- 'label_key proofread-nucleus-instance: the name in downloads.json labels; it agrees with annotations.source proofread,
+  gold nuclei GT and encoding instance-ids.'
+- 'segmentation_type instance: record encoding instance-ids, value_range 0..1192, notes ''1173 distinct IDs, consistent
+  with nucleus instances (StarDist GT)'' for stack 1135.'
+- 'raw dtype is mixed: stack 1135 is uint8 (the record''s one sample), later stacks are uint16 (smoke warning);
+  the record says shape_varies and sampled one stack. No dtype param on raw: that param is for whole-number labels
+  and must not convert an intensity image.'

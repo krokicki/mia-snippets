@@ -1,0 +1,23 @@
+record: zenodo-11218961-he-ki67-seminoma-pairs
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+- snippet: png-region-i445
+  urls:
+  - https://zenodo.org/records/11218961/files/39.zip::39/77_HE_slide-167-A7-S1-B17.png
+  params: {}
+- snippet: png-region-i445
+  urls:
+  - https://zenodo.org/records/11218961/files/39.zip::39/77_Ki67_slide-168-A7-S2-B18.png
+  params: {}
+labels: []
+reasons:
+- 'png-region-i445, not png-image: each PNG is 48844 x 49550 px RGB, 1.2-1.8 GB as stored and 7.3 GB decoded,
+  and png-image decodes a file whole (MemoryError under the 10000 MB cap). This snippet inflates the image data
+  in cells of rows and unfilters only the rows and columns a region needs.'
+- 'One RGB PNG per array (cyx uint8); images differ in size across pairs (record shape_varies: true), so each
+  image is its own raw entry.'
+- 'The Ki67 image is the registered stain of a neighbouring section (record role target), an RGB picture and not
+  a mask, so it is bound as a raw array and there are no labels.'
+- 'Pair 77 of 39.zip only: the record''s sample urls, and the pair the match agent''s report asks the test to
+  read. Each PNG is a deflated zip member, fetched whole once (1,765,658,951 and 1,182,043,339 bytes).'

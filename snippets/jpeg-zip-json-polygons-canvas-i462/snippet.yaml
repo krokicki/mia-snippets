@@ -1,0 +1,13 @@
+name: jpeg-zip-json-polygons-canvas-i462
+spec_version: 1
+summary: "JPEG images of differing height and width chosen by glob from the members of a zip (RGB samples kept as c), or the cell outlines a separate JSON file holds for them (a list of entries {image: the JPEG's name without extension, width, height, species, polygons: [[[x, y], ...], ...]} with vertices in image pixels) filled as uint16 instance ids (a polygon's number in its image) or class ids (from the entry's species). One image per z plane on a canvas the binding gives - each image, or its polygons, unchanged in the centre of its plane, 0 around it - in the name order of the zip's members for every form."
+formats: [jpeg, json]
+containers: [zip, http]
+params:
+  read: {type: str, required: true, doc: "'image' reads the JPEG images (a raw; urls: the zip). 'instance' and 'semantic' read the JSON's polygons (a label; urls: the JSON and the zip): 'instance' fills each polygon with its 1-based position in its image's entry (ids restart in every plane), 'semantic' with the 1-based position of its entry's species in `classes`. In a label 0 is background and the canvas around the image; where polygons overlap the smaller one is on top. Reason required in binding"}
+  glob: {type: str, required: true, doc: "fnmatch pattern over the member names of the zip (`*` also crosses `/`), e.g. 'H*.jpg'; every match is one z plane, sorted by name. Give a raw and its labels the same glob: their planes are then the same images in the same order. A pattern that matches nothing raises and lists the zip's members. Reason required in binding"}
+  canvas: {type: list, required: true, doc: "[height, width] of every plane, at least the largest height and the largest width among the array's images; the same on a raw and its labels. An image sits unchanged in the centre of its plane, at row (height - h) // 2 and column (width - w) // 2, and so do its polygons; the rest of the plane is 0. Nothing is cropped. A label whose canvas is too small raises at open and names the height and width needed (from the JSON's width and height, which a label read checks against the JPEG); an image array raises when it reads an image that does not fit. Reason required in binding"}
+  classes: {type: list, required: false, doc: "read 'semantic' only, and required for it: the species values of the JSON's entries in class id order, e.g. ['E. coli', 'S. aureus'] (id = position, from 1). An entry read whose species is not listed raises and names the species the entries have. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-24993961-gram-smear-hand-outlined-cells]
+supersedes: null

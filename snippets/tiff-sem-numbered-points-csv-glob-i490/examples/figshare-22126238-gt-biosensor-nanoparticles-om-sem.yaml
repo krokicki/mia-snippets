@@ -1,0 +1,106 @@
+record: figshare-22126238-gt-biosensor-nanoparticles-om-sem
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 99ed7029289f3d38349dfb4e35a4a4e1b26c4ec3
+raw:
+- snippet: tiff-sem-numbered-points-csv-glob-i490
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/50 nm particles/SEM/*.tif
+  params: {}
+- snippet: tiff-sem-numbered-points-csv-glob-i490
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/200 nm particles/SEM/*.tif
+  params: {}
+- snippet: tiff-sem-numbered-points-csv-glob-i490
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/300 nm particles/SEM/*.tif
+  params: {}
+- snippet: tiff-sem-numbered-points-csv-glob-i490
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Main DL model/100 nm particles/SEM/*.tif
+  params:
+    tables:
+    - https://ndownloader.figshare.com/files/39596812::Data available/Main DL model/100 nm particles/Annotation/*.csv
+labels:
+- snippet: tiff-sem-numbered-points-csv-glob-i490
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/50 nm particles/Annotation/*.csv
+  params:
+    images:
+    - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/50 nm particles/SEM/*.tif
+  pairs_with: 0
+  label_key: unknown-bioparticle-points
+  segmentation_type: instance
+- snippet: tiff-sem-numbered-points-csv-glob-i490
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/200 nm particles/Annotation/*.csv
+  params:
+    images:
+    - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/200 nm particles/SEM/*.tif
+    pair_by: numbers
+  pairs_with: 1
+  label_key: unknown-bioparticle-points
+  segmentation_type: instance
+- snippet: tiff-sem-numbered-points-csv-glob-i490
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/300 nm particles/Annotation/*.csv
+  params:
+    images:
+    - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/300 nm particles/SEM/*.tif
+    pair_by: numbers
+  pairs_with: 2
+  label_key: unknown-bioparticle-points
+  segmentation_type: instance
+- snippet: tiff-sem-numbered-points-csv-glob-i490
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Main DL model/100 nm particles/Annotation/*.csv
+  params:
+    images:
+    - https://ndownloader.figshare.com/files/39596812::Data available/Main DL model/100 nm particles/SEM/*.tif
+    no_table: leave_out
+  pairs_with: 3
+  label_key: unknown-bioparticle-points
+  segmentation_type: instance
+reasons:
+- >-
+  tiff-sem-numbered-points-csv-glob-i490 for raws and labels instead of the draft's
+  tiff-imagej-results-points-glob-krokicki-289, which takes the tables' first line as a header: these tables
+  have none, each line being 'number,x,y' (first field the point's number, 1..n in order in all 2,197 tables),
+  with a last line 'GT,<count>' in 2,080 of them that equals the number of points
+- >-
+  raw: one array per set, a zip member glob each, one SEM TIFF per z plane read as zcyx (c = the page's R, G, B,
+  which are equal inside the scan). The draft bound the 50 nm set only; raws 1 to 3 add the 200 nm, 300 nm and
+  100 nm (main) sets, whose names and missing tables are the variants the issue names. The main set's glob
+  SEM/*.tif crosses the folders SEM/1 to SEM/8 and does not match the MATLAB .m scripts beside the TIFFs
+- >-
+  shape 1024 x 1536 where the record and the draft's raw have 1094 x 1536 (databar left at its default, drop):
+  the TIFFs' FEI header gives the scan as 1536 x 1024, and rows 1024 to 1093 of the page are the bar the
+  microscope draws under the image (the authors' CropSEM.m cuts the same 70 rows). No point of any table lies
+  there: y is 0 to 1022.5 over all 60,212 points
+- >-
+  labels: per-image CSV points in SEM pixel coordinates (record alignment same-grid), each marked at pixel
+  (floor(y), floor(x)) of its image with the point's number. params.images is the paired raw's urls, as the
+  snippet README requires; radius left at 0, the tables give no size
+- >-
+  pair_by numbers on labels 1 and 2: in the 200 nm and 300 nm sets the TIFFs are named 1_<n>.tif and the tables
+  200_1_<nnn>.csv / 300_1_<nnn>.csv, so the record's pairing rule (same file stem) does not hold there and the
+  default raises with both sets of names. By the numbers every table has one image (251 and 230), and the
+  points of 200_1_001.csv, 300_1_007.csv and 300_1_217.csv drawn on 1_1.tif, 1_7.tif and 1_217.tif lie one at
+  the centre of each sphere. Labels 0 and 3 pair by name (default): 50_1_003.csv with 50_1_003.tif
+- >-
+  no_table leave_out on label 3 and tables on raw 3: 18 of the main set's 1,614 TIFFs have no CSV (1_037, 1_038,
+  4_115, 5_001, 5_162, 5_223, 6_110, 7_044, 7_115, 7_132, 7_170, 7_171, 8_001, 8_002, 8_043, 8_123, 8_126,
+  8_209). Dataset indexing.xlsx classes 17 of them as multi-layer with more than 3 particles (5-001 has no
+  row), so they are uncounted piles, not images without particles: they are left out of both arrays (1,596
+  planes each) and get no empty plane
+- >-
+  label_key and segmentation_type kept from the draft: annotations.source unknown -> unknown; class bioparticle
+  from the record's title; encoding points-table -> points. instance is the draft's placeholder for a points
+  table: a pixel holds its point's number, one pixel per point, a position and not a particle's outline
+- >-
+  voxel size: the record has none, but each TIFF's FEI header gives its pixel size ([Scan] PixelWidth), which
+  differs from file to file inside one folder (1.349 nm in 50_1_003.tif; 2.698 and 6.745 nm in SEM/1 of the
+  main set; 2.698 and 4.497 nm in the 200 nm set). One array states one voxel size, so these arrays of several
+  files state none; an array bound to a single TIFF states its file's
+- >-
+  the OM JPEGs are not bound: crops of 21 x 31 to 205 x 307 pixels whose registration to the SEM frame is not
+  documented (record), so they are not on the labels' grid

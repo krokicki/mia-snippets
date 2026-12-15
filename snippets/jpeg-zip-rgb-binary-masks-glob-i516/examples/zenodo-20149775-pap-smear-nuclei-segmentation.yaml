@@ -1,0 +1,59 @@
+record: zenodo-20149775-pap-smear-nuclei-segmentation
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 836af45d247ed40d7efde2977863f04792562a16
+raw:
+# raw 0: the seven full pictures IMGS/im00122..im00128.jpg, zcyx (7, 3, 1536, 2040) uint8
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip
+  params:
+    glob: IMGS/im00*.jpg
+labels:
+# label 0: the nucleus masks IMGS/BW_00122..BW_00128.jpg of raw 0, zyx (7, 1536, 2040) uint8, 0/1
+- snippet: jpeg-zip-rgb-binary-masks-glob-i516
+  urls:
+  - https://zenodo.org/records/20149775/files/Pap%20Smear%20Cervical%20Cell%20Nuclei%20Segmentation%20Database.zip
+  params:
+    glob: IMGS/BW_00*.jpg
+    images: IMGS/im00*.jpg
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: the 7 full pictures IMGS/im00122..im00128.jpg, read by jpeg-zip-glob as zcyx (7, 3, 1536, 2040) uint8 with
+  the glob anchored at the folder and at ''im00'' (IMGS/ also holds the crops and the masks). Unchanged from the
+  draft. They are the only pictures with a mask (record: BW_<k>.jpg pairs with im<k>.jpg, same shape). Voxel size
+  none: the snippets report None and the record found no pixel size'
+- 'labels: jpeg-zip-rgb-binary-masks-glob-i516 instead of the draft''s jpeg-zip-binary-masks-glob-krokicki-416, which
+  refuses these files: the BW masks are colour JPEGs (3 components, 1536 x 2040). Measured on all 7: red, green and
+  blue are equal in every pixel, so the file is one grey plane stored three times, and this snippet takes that plane
+  and gives 1 where it is 128 or more, 0 elsewhere. The stored greys are 0 to 2 and 253 to 255 in every file; BW_00123
+  alone also holds 193 to 197 (6982 pixels, 0.22%: the rim of its regions, each such pixel touching both the white
+  of a region and the black around it; read as 1). No pixel of any file
+  lies between 3 and 192, so the threshold splits two well separated groups'
+- 'glob IMGS/BW_00*.jpg and images IMGS/im00*.jpg (the raw''s glob), as in the draft: open checks from the zip''s
+  directory that mask k and picture k are the same name once ''IMGS/BW_00'' / ''IMGS/im00'' and ''.jpg'' are taken off
+  (''122'' to ''128''), so plane k of the labels is the mask of plane k of the raw. IMGS/BW_*.jpg with IMGS/im*.jpg
+  pairs as well; IMGS/BW_*.jpg with IMGS/im00*.jpg does not (''00122'' against ''122'') and raises saying so'
+- 'label_key unknown-nucleus-semantic, kept from the draft: annotations.source is unknown -> unknown; record encoding
+  binary -> semantic; class nucleus. segmentation_type binary'
+- '1 is a nucleus, which the record left unconfirmed. Looked at here: the white of a mask is a filled ellipse over
+  each dark nucleus of its picture (overlays of planes 0 and 1 and the previews of 4 test crops); in all 7 planes
+  the picture is darker under the mask than outside it (mean of the three samples 76 to 141 against 158 to 192);
+  the masks hold 727 4-connected regions in all (304, 87, 155, 95, 18, 25, 43), where the deposit''s description
+  speaks of 711 nuclei; and the green marks of the crops'' <n>GT.jpg are outlines of the same ellipses (crops 1 and
+  100: 87% and 99.6% of the marked pixels lie within 3 pixels of the mask of their tile). The deposit calls the GT
+  images ground truth by an expert cytologist and does not say how the BW masks were made, so the source stays
+  unknown'
+- 'The 252 crops IMGS/<n>.jpg are not bound, and nothing is lost by it: they are the 6 x 6 tiles (256 x 340) of the
+  same seven pictures saved again as JPEG, crop n being tile (n - 1) mod 36 of picture (n - 1) div 36, counted down
+  the columns (crops 1, 2, 6, 7, 36, 37, 100 and 252 compared with their tile: mean absolute difference 0.01 to
+  1.1 of 255). Their <n>GT.jpg is the crop with green outlines drawn over it, not a mask; <n>MS.jpg and <n>R.jpg
+  are the deposit''s mean-shift and result images, not ground truth'
+- 'tested from zenodo.org: harness smoke ok, raw (7, 3, 1536, 2040) and labels (7, 1536, 2040), 2.1 MB fetched;
+  harness describe --binding --planes 7 gives 1 id on every plane (0.25% to 3.4% of the central 1024 x 1024, 6 to
+  157 components); every one of the 7 planes read through the snippet holds 0 and 1 only and equals the stored
+  plane thresholded at 128 (share of 1: 0.23% to 2.37%); harness crop --n 4 made 4 crops whose preview outlines
+  the nuclei'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

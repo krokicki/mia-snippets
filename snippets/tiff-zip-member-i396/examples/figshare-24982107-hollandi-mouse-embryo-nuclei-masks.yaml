@@ -1,0 +1,37 @@
+record: figshare-24982107-hollandi-mouse-embryo-nuclei-masks
+record_commit: 61876070a44f9dc202c1d952bb193d1e0fb6c1e2
+snippets_commit: 9ba2c35d691c7bf4514417c825b1179a15b147dd
+raw:
+- snippet: tiff-zip-member-i396
+  urls:
+  - https://ndownloader.figshare.com/files/5886078
+  params:
+    channel: 0
+labels:
+- snippet: tiff-zip-member-i396
+  urls:
+  - https://ndownloader.figshare.com/files/44001549::Expert1/embryo_manual/Labels.tiff
+  params:
+    axes: zyx
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'raw: the embryo image is the Zeiss LSM at figshare file 5886078 (record technical.sample.urls and notes). The
+  file''s own axes are ZCYX [99, 5, 512, 512] uint8; with one channel chosen the array is zyx [99, 512, 512], the
+  label''s grid.'
+- 'raw channel 0: the labels are nuclei, so the raw is the DNA stain. The snippet lists the LSM''s five channels
+  from its CZ_LSMINFO block: 0 Ch2-T1, track "DAPI ( Hoechst )", 405 nm laser, BP 420-480, blue; 1 Ch3-T2, 488 nm,
+  BP 505-550; 2 ChD-T2, the transmitted-light detector; 3 ChS1-T3, 543 nm, Alexa Fluor 568; 4 ChS1-T4, 633 nm,
+  Alexa Fluor 647. Channel 0 is the Hoechst track and the only one that stains every nucleus (1, 3 and 4 are
+  antibody stains). Read whole: its mean is 86.7 inside Expert 1''s labels and 0.7 outside; channel 2 is a grey
+  transmitted-light picture, 32.0 inside and 33.8 outside. With no channel named, as in the rejected binding, each
+  crop showed one of the five drawn at random, the transmitted-light one among them.'
+- 'label: Expert1/embryo_manual/Labels.tiff in Expert1.zip (figshare file 44001549), the record''s sample label;
+  record says int32 99x512x512, instance-ids, same grid as the LSM.'
+- 'label axes zyx override: the Labels.tiff has no axis tag (tifffile reports QYX), and z is first because the LSM
+  header has 99 z slices of 512x512, matching the raw''s Z=99, Y=512, X=512.'
+- 'label_key manual_gt-nucleus-instance: taken exactly from downloads.json labels; agrees with annotations.source
+  manual, 3D nucleus annotations, encoding instance-ids.'
+- 'Only one of the 12 alternative Labels.tiff (3 experts x 4 variants) is bound: all annotate the same single raw
+  volume and would share one label_key; the downloader converted this one (record sample).'

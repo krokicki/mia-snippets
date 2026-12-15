@@ -1,0 +1,23 @@
+record: zenodo-10204018-iii-v-nanowire-arrays-sem-labelled
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2b8fd5165fa762f4bf0ac270bea5f99b3044b519
+raw:
+  - snippet: tiff-jpeg-voc-zip-glob
+    urls: ["https://zenodo.org/records/10204018/files/SEM%20Images%20of%20Arrays%20of%20III-V%20Nanowires%20with%20Labelled%20Data.zip::Labelled Data/*.tif"]
+    params: {}
+labels:
+  - snippet: labelme-json-polygons-rectangles-i545
+    urls: ["https://zenodo.org/records/10204018/files/SEM%20Images%20of%20Arrays%20of%20III-V%20Nanowires%20with%20Labelled%20Data.zip::Labelled Data/*.json"]
+    params: {ids: instance}
+    pairs_with: 0
+    label_key: manual_gt-nanowire-instance
+    segmentation_type: instance
+reasons:
+  - "url is record data.download_url with zip member globs (as in the draft); harness list of the zip gives 480 members, 240 Labelled Data/<stem>.tif and 240 Labelled Data/<stem>.json, every .tif with a .json of the same stem. Every member is deflated (the zip's index), so each file read is fetched whole: a TIFF is 1.1 to 1.8 MB of the zip and a JSON, which embeds its image as base64, 1.0 to 1.8 MB"
+  - "raw tiff-jpeg-voc-zip-glob, no params (the draft's choice): single-page grey TIFFs, one file per z plane; it opens as zyx (240, 1103, 1536) uint16, the record's array (axes yx, shape 1103x1536, uint16)"
+  - "labels labelme-json-polygons-rectangles-i545 instead of the draft's labelme-json-polygons: the files are LabelMe 5.1.1 JSON, one per image, and they draw most straight wires as shape_type rectangle (two opposite corners), which labelme-json-polygons refuses (its error on AA41_280nm_005.json, plane 40: 53 of that file's 57 shapes are rectangles). This snippet fills a rectangle as the axis-aligned box between its corners and reads the polygons as labelme-json-polygons does; on plane 0 (AA32_140nm_001.json, 67 polygons) the two snippets give the same pixels. All 240 files were read while testing: 15,210 shapes, 6,419 polygons and 8,791 rectangles (8,789 Wire_Straight_Perfect, 2 Wire_Straight_Defect) and no other shape type; 144 files hold rectangles, the first of them plane 24 (AA41_140nm_001.json), and 96 hold polygons only. Every plane read without error and each of its shapes is an id in it (6 to 68 per plane)"
+  - "planes pair by stem: both snippets sort a glob's files by stem (url without extension), both globs are over the one folder Labelled Data/ and the 240 stems are the same on both sides (harness list), so plane i of the label is the JSON of plane i's TIFF; in all 240 files the JSON's imagePath is that TIFF's name and its imageHeight x imageWidth is 1103 x 1536, the TIFF's size (record alignment_notes: same stem as the TIFF, polygon vertices in pixel coordinates of the 1103x1536 image)"
+  - "ids instance (the snippet's default, stated because it decides the label): each shape is its own object, its 1-based number in its file's shapes list, polygons and rectangles counted together, ids restarting per plane; record annotation type instance-segmentation, one shape per wire or parasitic crystal. No shape of the 240 files has a group_id. No classes param: the label is instances, and the record lists only the three labels of its one sampled file (Wire_Tilted_Perfect, Wire_Tilted_Defect, Parasitic), while the files use five: Wire_Straight_Perfect (8,844 shapes), Wire_Tilted_Perfect (5,783), Wire_Tilted_Defect (281), Wire_Straight_Defect (264) and Parasitic (38)"
+  - "label_key manual_gt-nanowire-instance (the draft's): annotations.source manual -> manual_gt; class nanowire from the record (the shapes label the nanowires of each array); shapes painted as instance ids -> instance. The few Parasitic polygons (38 of the 15,210 shapes, in 32 files) are parasitic crystals, not wires, and are kept as instances under the same key"
+  - "smaller shapes on top (the snippet's rule) matters where a parasitic crystal's polygon reaches over wires: in plane 40 the crystal's polygon (shape 56) covers part of three wires' rectangles (shapes 8, 9 and 57, about 400 pixels of each), and the wires keep all their pixels"
+  - "voxel size unknown: record voxel_size_nm null; a LabelMe file states none and the TIFF's resolution tag 384 per inch is not taken as a pixel size"

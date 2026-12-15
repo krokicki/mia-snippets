@@ -1,0 +1,13 @@
+name: tiff-voc-zip-scaled-boxes-i447
+spec_version: 1
+summary: Single-page TIFF images of one shape (grey, or RGB with the samples as c), members of one zip (a plain URL), and the Pascal VOC XMLs (labelImg) that annotate some of them by file name - one image per z plane, or its <object> boxes rasterised on the image's own grid (`boxes` instance or semantic, `classes`). The planes are the file names of the XMLs that `annotations` matches, so one image folder serves a train and a test annotation folder; an image without an XML is no plane. The boxes need not be in image pixels - an XML's <size> may be the image reduced by a whole factor, alone or beside other pictures of the field (540x540 and 1080x540 for a 1080x1080 image). The factor is image height / <size> height, every box coordinate is multiplied by it, and a box reaching past the image is cut to it.
+formats: [tiff, other]
+containers: [zip, http]
+params:
+  images: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error can list the zip's folders): fnmatch pattern over the zip's member names for the TIFFs (`*` also crosses `/`), e.g. 'CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff'. One folder: two matches of one file name raise. It may match more images than there are XMLs; those without an XML are left out. Give the images and their boxes the same `images` and `annotations`; reason required in binding"}
+  annotations: {type: str, required: false, doc: "needed by every array, as `images`: fnmatch pattern for the Pascal VOC XMLs, e.g. 'CTC_CCA_dataset/Annotations/trainval/*.xml'. Its sorted file names (without folder and extension) are the z planes, for the images as for the boxes. An XML whose name no image has raises and names them; reason required in binding"}
+  boxes: {type: str, required: false, doc: "makes the array the boxes instead of the images: 'instance' fills each <object> box with its 1-based object number in its file, 'semantic' with the 1-based position of its <name> in `classes`. 0 is background; where boxes overlap the smaller one is on top. Leave it out for the images; reason required in binding"}
+  classes: {type: list, required: false, doc: "with `boxes`, and required then: every object <name> the XMLs use, in class id order (semantic id = position, from 1); it may list names these XMLs do not use, so that two annotation folders share one numbering. Open reads every XML, and a missing list or a name that is not listed raises with all the names the XMLs use and their object counts; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [figshare-19960232-cca-organoid-cells-bf-fluorescence]
+supersedes: null

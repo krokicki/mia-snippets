@@ -1,0 +1,38 @@
+record: zenodo-20308039-nematostella-epidermis-rosette-masks
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 26d52f4e98081b17e0c34f80da0f65c13b28bf3a
+raw:
+  - snippet: hdf5-dataset-zip-glob-i436
+    urls: ["https://zenodo.org/records/20308039/files/rosetteID_training_data.zip::training_data/*/processed_data_*.h5"]
+    params: {key: raw_data}
+labels:
+  - snippet: hdf5-dataset-zip-glob-i436
+    urls: ["https://zenodo.org/records/20308039/files/rosetteID_training_data.zip::training_data/*/processed_data_*.h5"]
+    params: {key: rosettes_binary}
+    pairs_with: 0
+    label_key: unknown-rosette-semantic
+    segmentation_type: binary
+  - snippet: hdf5-dataset-zip-glob-i436
+    urls: ["https://zenodo.org/records/20308039/files/rosetteID_training_data.zip::training_data/*/processed_data_*.h5"]
+    params: {key: rosettes_individual}
+    pairs_with: 0
+    label_key: unknown-rosette-instance
+    segmentation_type: instance
+  - snippet: hdf5-dataset-zip-glob-i436
+    urls: ["https://zenodo.org/records/20308039/files/rosetteID_training_data.zip::training_data/*/processed_data_*.h5"]
+    params: {key: segmentation_outlines}
+    pairs_with: 0
+    label_key: unknown-cell_outline-semantic
+    segmentation_type: binary
+reasons:
+  - "snippet: hdf5-dataset-zip-glob-i436 instead of the draft's hdf5-zip-member-krokicki-134, which takes exactly one url per array and does not expand a glob (KeyError: no member 'training_data/*/processed_data_*.h5'). The new snippet reads params.key of each HDF5 file the glob names, one file per z plane in sorted member-name order, so the 268 frames are one zyx array per dataset instead of 268 raw and 804 label entries"
+  - "urls (from the draft, unchanged): the glob training_data/*/processed_data_*.h5 over the record's download_url zip stands for its 268 frames. The zip has 1076 entries: the 268 files, their folders, training_data/.DS_Store and the __MACOSX/ resource forks (__MACOSX/training_data/<sample>/._processed_data_<sample>.h5), which the glob does not match because it is anchored at training_data/. The snippet skips nothing: every file the glob names is a plane"
+  - "key raw_data, rosettes_binary, rosettes_individual, segmentation_outlines: the dataset names in the record, and the four numeric datasets the snippet lists for the first file (uint16, uint8, uint16, uint8, all [1024, 1024]). One entry per dataset, all four on the same glob, so plane k of the raw and of each label is the same file and pairs_with 0 holds plane for plane"
+  - "every file agrees with the first: all 268 planes of the four arrays were read whole through the snippet (406 MB) and none was refused for another shape or dtype"
+  - "axes zyx [268, 1024, 1024]: a dataset's first dimension is y and its second x (record axes yx); z is the 268 frames in name order, a stack of independent images, not depth"
+  - "label_key provenance is unknown because annotations.source is mixed (from the draft)"
+  - "rosettes_binary: record encoding binary, class rosette -> unknown-rosette-semantic, segmentation_type binary. Measured on all 268 files: values 0 and 1; 23 frames hold no rosette and are all 0"
+  - "rosettes_individual: record encoding instance-ids -> unknown-rosette-instance, segmentation_type instance. Measured on all 268 files: nonzero exactly where rosettes_binary is 1; 0 to 23 ids a frame, 1,388 in all, largest 1138, not consecutive; on the 5 planes of harness describe --binding every id is one 4-connected component"
+  - "segmentation_outlines: record encoding binary, class 'cell outline' (outlines, not filled cells, so the slug is cell_outline rather than cell) -> unknown-cell_outline-semantic, segmentation_type binary. Measured on all 268 files: values 0 and 1, 6.2% to 12.3% of a frame; the mean of raw_data under the mask is higher than outside it in every frame (median ratio 2.0), so the outlines lie on the bright cell boundaries of their own plane"
+  - "voxel size: none from the files. They carry no calibration (in T0_9_3_z3 and R2_T0_2 the root attributes are num_cells, num_rosettes and sample_name, and the datasets of T0_9_3_z3 have no attributes) and the snippet reports voxel_size_nm null; the pixel size is the record's 133.6517 nm"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

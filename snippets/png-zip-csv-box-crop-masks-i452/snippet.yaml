@@ -1,0 +1,12 @@
+name: png-zip-csv-box-crop-masks-i452
+spec_version: 1
+summary: Crops of larger images (grey 8-bit PNGs in a zip, one crop per z plane) and, as their label, the same-named 1-bit PNG mask of each whole image cut to its crop's box, where the deposit holds no image on the masks' grid (Zenodo 15374443). A CSV table places each crop - columns location_in_bucket (the file name in both zips), h, w (the acquisition size) and xmin, xmax, ymin, ymax (the spheroid's box as fractions of it) - a crop of ch x cw is centred on the box, its top-left pixel at floor((ymin + ymax) / 2 * h - ch / 2), floor((xmin + xmax) / 2 * w - cw / 2) of the acquisition grid, with 0 where that window passes the image's edge. The mask is returned as 0/1 on the crop's pixels and nothing is resampled. The planes are the table's rows of one acquisition size (`grid`) in name order, the same for both arrays; crops without a row are not read.
+formats: [png, csv]
+containers: [zip, http]
+params:
+  crops: {type: str, required: true, doc: "the folder, inside one of the zips the urls name, of the crop PNGs, e.g. 'images_labeled_cropped_0.2'; a crop is the member '<crops>/<location_in_bucket>'. Give it to the raw and to its label alike: the label reads each crop's header for the size of the window it cuts. A folder that no zip holds, or one without a file for every row, raises with each zip's file counts by folder and extension"}
+  masks: {type: str, required: false, doc: "the folder, inside one of the zips, of the 1-bit masks of the whole images, e.g. 'images_labeled_masks'; a mask is the member '<masks>/<location_in_bucket>', of the size the table gives as h, w. With it the array is the label: each mask cut to its crop's box, 0/1. Without it the array is the crops themselves (the raw). A folder that no zip holds, or one without a file for every row, raises with each zip's file counts by folder and extension"}
+  grid: {type: list, required: false, doc: "[h, w]: read the table's rows of this acquisition size, e.g. [3040, 3040]. The crops of one acquisition size have one size and those of another differ, so a table with several sizes is bound as one array per size, the raw and its label with the same grid. Without it, a table with several sizes raises an error that lists each size as this param takes it, with its number of rows; a size no row has raises the same list; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-15374443-liver-spheroid-brightfield-atp]
+supersedes: null

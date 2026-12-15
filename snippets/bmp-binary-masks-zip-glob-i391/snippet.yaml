@@ -1,0 +1,9 @@
+name: bmp-binary-masks-zip-glob-i391
+spec_version: 1
+summary: Binary masks kept as uncompressed BMP files of mixed kinds under one numbering, from zip members or an HTTP directory chosen by glob (or plain URLs), one mask per z plane in binding order (zyx, uint8, no c axis) - 1 where the pixel is white (255), 0 where it is black. Reads a 24-bit BMP that holds grey as three identical samples (checked equal) and a 1-bit or 8-bit palette BMP mapped through its own colour table. Refuses a colour picture and a file with any value but black and white (it does not threshold).
+formats: [other]
+containers: [zip, http]
+params: {}
+requires: [numpy]
+tested_on: [figshare-22249291-prostate-cancer-he-nuclei-masks]
+supersedes: null

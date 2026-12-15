@@ -1,0 +1,48 @@
+record: figshare-26367562-msc-confluence-abnormal-boxes
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+  - snippet: jpeg-voc-zip-fractional-boxes-i446
+    urls: ["https://ndownloader.figshare.com/files/47913253"]
+    params: {images: "data/A_singlestack/JPEGImages/*.jpg", annotations: "data/A_singlestack/Annotations/*.xml", unpaired: drop}
+  - snippet: jpeg-voc-zip-fractional-boxes-i446
+    urls: ["https://ndownloader.figshare.com/files/47913253"]
+    params: {images: "data/B_multistack/JPEGImages/*.jpg", annotations: "data/B_multistack/Annotations/*.xml"}
+labels:
+  - snippet: jpeg-voc-zip-fractional-boxes-i446
+    urls: ["https://ndownloader.figshare.com/files/47913253"]
+    params:
+      images: "data/A_singlestack/JPEGImages/*.jpg"
+      annotations: "data/A_singlestack/Annotations/*.xml"
+      unpaired: drop
+      boxes: instance
+      classes: [Flatten]
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: jpeg-voc-zip-fractional-boxes-i446
+    urls: ["https://ndownloader.figshare.com/files/47913253"]
+    params:
+      images: "data/B_multistack/JPEGImages/*.jpg"
+      annotations: "data/B_multistack/Annotations/*.xml"
+      boxes: instance
+      classes: [Marking]
+    pairs_with: 1
+    label_key: unknown-marking-instance
+    segmentation_type: instance
+reasons:
+  - "jpeg-voc-zip-fractional-boxes-i446 for raw and labels instead of the draft's tiff-jpeg-voc-zip-glob: the full image set is JPEGImages/*.jpg with one Pascal VOC XML per image in the sibling folder Annotations/ (record arrays, alignment_notes), and every one of the 687 boxes in the XMLs has a fractional corner (A 2_36.xml: xmin 302.92063492063494, ymin 744.3809523809524, xmax 702.9206349206349, ymax 896.7619047619047; B 0_1.xml: xmin 1124.2475247524753), which tiff-jpeg-voc-zip-glob and jpeg-voc-zip-canvas-krokicki-28 refuse; jpeg-xml-boxes-numbers takes such corners but looks for the JPEG beside the XML. This snippet pairs the two folders by file name and takes the grid from the XML's <size>"
+  - "fractional corners are moved outwards to whole pixels (xmin, ymin down; xmax, ymax up), so a painted box covers every pixel the stated box touches and is up to one pixel larger on each side: A 2_36.xml is painted as x 302..703, y 744..897. The fractions come from the deposit (the boxes look scaled from another image size), so no whole-pixel box is the exact one"
+  - "urls: the zip itself, with the folders in params.images and params.annotations, not the draft's `<zip>::<glob>` urls: the snippet needs both folders of an array to pair them, and harness fetch and stage fetch every binding url, the zip being one 388 MB download where member globs would be 2,265 requests. Read by range, harness smoke of all four arrays fetched 5.3 MB"
+  - "unpaired: drop on raw 0 and label 0, instead of the draft's six globs: A_singlestack/Annotations holds 720 XMLs and JPEGImages 719 JPEGs; without the param the snippet raises '0 of 719 images have no XML (none) and 1 of 720 XMLs have no image (0_107); 719 names have both'. 0_107.xml has no <object> and its image is not in the zip, so nothing is lost by leaving it out. Raw 0 and label 0 get the same images, annotations and unpaired, so plane k of the label is the XML of plane k of the raw (planes in file-name order as strings: 0_1, 0_10, 0_100, ...)"
+  - "raw 1 / label 1: B_multistack has 413 JPEGs and 413 XMLs of the same names, so no unpaired; one array per subset because the shapes differ (A 1536x2048, B 960x1280). Every XML of a folder states one <size> and every JPEG has the height and width of its XML's <size> (all 1,132 checked), so no plane is padded. The planes are independent photographs, not a volume (record dimensionality 2D)"
+  - "no samples are dropped: the raws are zcyx with c = R, G, B (record axes yxs, brightfield colour)"
+  - "boxes instance, segmentation_type instance: the record's encoding is boxes-table; each box filled with its object number in its file keeps the boxes apart (up to 7 in one file of A, 11 in B), and with one class per subset a semantic copy adds nothing. NEEDS A HUMAN DECISION, boxes as labels: they are filled rectangles, not cell outlines (0.8% of the pixels of A and 4.1% of B lie in a box), and a consumer must not take them for pixel-accurate masks. Where boxes overlap (4 pairs in A, 3 in B) the smaller one is on top"
+  - "an XML without <object> is an all-background plane: 554 of the 719 planes of A and 36 of the 413 of B. The XML exists for every image, so such an image was looked at and nothing was marked in it"
+  - "classes [Flatten] for A: record classes (id 0 Flatten, from the VOC <name>); the snippet read all 719 paired XMLs and found 230 objects, all named Flatten, in 165 files. label_key unknown-cell-instance: annotations.source is unknown; the boxes mark abnormal ('Flatten') cells per the record description, so class cell (A 2_36.jpg with its box drawn shows one spread, flat cell inside it)"
+  - "NEEDS A HUMAN DECISION, classes [Marking] for B and label_key unknown-marking-instance: all 457 objects of the 413 B XMLs are named Marking, not Flatten, and the record description says only single-stack images carry abnormal-cell boxes. In B 0_1.jpg and 1_17.jpg with their boxes drawn, each box frames a dark, out-of-focus blot at the edge of the photograph (it looks like a pen mark on the flask), not a cell; 306 of the 457 boxes end at the right edge of the image. What 'Marking' marks is not documented; the class word is the file's own name, to be confirmed or the label dropped"
+  - "the boxes are as the files give them: a box that reaches the right or bottom edge ends at xmax = width - 1 or ymax = height - 1 in these XMLs (A: 9 and 6 boxes, B: 306 and 2), so the last column or row of the image is in no box; no box reaches past its image"
+  - "YOLOv8_training_data/*/labels/*.txt and train.csv not bound: the YOLO class id is the file-name prefix (B ALL 1_17.txt: '1 ...', A ALL 2_36.txt: '2 ...'), ids 0..3 whose names the deposit does not give (no data.yaml in the zip), the YOLO files cover only 165 of 719 (A) and 377 of 413 (B) images, and both hold fewer boxes than the XMLs (A 0_11: two objects in the XML, one row in 0_11.txt and one in train.csv, which has one row per image)"
+  - "tested on all files: all 1,132 image planes and 1,132 label planes read through the snippet equal a separate reading of a downloaded copy of the zip (plain zipfile, imagecodecs, ElementTree and a rasterisation written another way), among them the files the issue names: A 0_1.xml (plane 0, no object), A 2_36.xml (plane 569), A 0_119.xml (plane 21), A 3_55.xml (plane 689) and B 0_1.xml (plane 0)"
+  - "no voxel size: the snippet reports None (JPEG and VOC XML carry no pixel size) and the record's voxel_size_nm is null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

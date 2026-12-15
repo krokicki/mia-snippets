@@ -1,0 +1,187 @@
+record: empiar-13540-claudin15-tight-junction-cryoet
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: ce4b7f00bb47150234b8c51d3fa951af5f3fde6e
+raw:
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%201/P1_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%203/P3_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%204/P4_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%205/P5_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%206/P6_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%207/P7_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%209/P9_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%2010/P10_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%2011/P11_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%202/P2_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%208/P8_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%2012/P12_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%2013/P13_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%201/P1_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%202/P2_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%203/P3_rec.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%204/P4_rec.mrc"]
+    params: {}
+labels:
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%201/P1_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%201/P1_rec.mrc"
+    params: {objects: "1,2"}
+    pairs_with: 0
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%203/P3_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%203/P3_rec.mrc"
+    params: {objects: "2,3"}
+    pairs_with: 1
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%204/P4_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%204/P4_rec.mrc"
+    params: {objects: "1,2"}
+    pairs_with: 2
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%205/P5_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%205/P5_rec.mrc"
+    params: {objects: "1,2"}
+    pairs_with: 3
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%206/P6_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%206/P6_rec.mrc"
+    params: {objects: "2,3"}
+    pairs_with: 4
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%207/P7_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%207/P7_rec.mrc"
+    params: {objects: "1,2"}
+    pairs_with: 5
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%209/P9_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%209/P9_rec.mrc"
+    params: {objects: "2,3", between: none}
+    pairs_with: 6
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%2010/P10_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%2010/P10_rec.mrc"
+    params: {objects: "2,3"}
+    pairs_with: 7
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%2011/P11_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%2011/P11_rec.mrc"
+    params: {objects: "1,3"}
+    pairs_with: 8
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%202/P2_seg_1.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%202/P2_seg_2.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%202/P2_rec.mrc"
+    params: {objects: "P2_seg_1.mod:1; P2_seg_2.mod:1"}
+    pairs_with: 9
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%208/P8_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/CLDN15/Tomogram%208/P8_rec.mrc"
+    params: {objects: "2,3"}
+    pairs_with: 10
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%201/P1_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%201/P1_rec.mrc"
+    params: {objects: "1,2"}
+    pairs_with: 13
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%202/P2_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%202/P2_rec.mrc"
+    params: {objects: "2,3"}
+    pairs_with: 14
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%203/P3_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%203/P3_rec.mrc"
+    params: {objects: "1,2"}
+    pairs_with: 15
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-models-mrc-grid-i532
+    urls:
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%204/P4_seg.mod"
+      - "https://ftp.ebi.ac.uk/empiar/world_availability/13540/data/qKO/Tomogram%204/P4_rec.mrc"
+    params: {objects: "1,2"}
+    pairs_with: 16
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+reasons:
+  - "raw: every P<n>_rec.mrc of the 17 tomogram folders, one mrc-http-3 array each, no params; the record's arrays say mrc, zyx, shapes and dtypes vary per tomogram"
+  - "labels: every IMOD model of the dataset through imod-models-mrc-grid-i532, each with the MRC it belongs to as a further url: the snippet takes the grid, and how the model lies on it, from that header. CLDN15 P12 and P13 have no model"
+  - "objects per model, by the names the snippet's error lists: CLDN15 P1 1 'membrane 2' + 2 'membrane 1'; P3 2 'Membrane 1' + 3 'Membrane 2'; P4 1 'Membrane 1' + 2 'Membrane'; P5 1 'Membrane 1' + 2 'Membrane 2'; P6 2 '1' + 3 '2'; P7 1 '' + 2 'cell membrane2'; P8 2 'Membrane1' + 3 'Membrane2'; P9 2 'm1' + 3 'm2'; P10 2 'Membrane1' + 3 'Membrne2D'; P11 1 'membrane1' + 3 'membrane2'; qKO P1 1 'membrane1' + 2 'membrane 2'; qKO P2 2 'Membrane 1' + 3 'Membrane 2'; qKO P3 and P4 1 'membrane1' + 2 'membrane2'. The two membranes of a tomogram are one class (membrane), so they are drawn into one mask"
+  - "CLDN15 P2: the two membranes are in two models, P2_seg_1.mod (object 1 'Membrane 1') and P2_seg_2.mod (object 1 'Membrane 2'), both on the grid of P2_rec.mrc; both urls in one label, objects 'P2_seg_1.mod:1; P2_seg_2.mod:1', drawn as their union"
+  - "CLDN15 P7 object 1 has no name: taken as the first membrane because the model holds two objects, the other is 'cell membrane2', and both are open contours on the same sections, as the membrane pairs of the other models are; a person may want to confirm this"
+  - "left out: the empty object 1 of CLDN15 P6, P8, P9, P10 and qKO P2 (0 contours) and the unnamed third objects CLDN15 P3 1 and P11 2, whose class the model does not state"
+  - "between: none for CLDN15 P9: its objects have no mesh (the snippet's error says so); there only the 6 drawn sections carry lines and every other voxel is 0 = not drawn, not background"
+  - "CLDN15 P8 and qKO P1-P4 carry the flipped-y/z flag; the snippet places them itself (README): P8 and qKO P2-P4 with y and z exchanged on volumes stored with xz sections, qKO P1 exchanged and then rotated as its volume was by clip rotx after the model was saved"
+  - "label_key unknown-membrane-semantic: annotations.source unknown; class membrane from the object names and the record ('neighbouring cell membranes'); a binary mask folds to semantic. The mask is the membrane's traced line, one voxel wide, not its thickness"

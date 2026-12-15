@@ -1,0 +1,87 @@
+record: zenodo-13378559-p3hbv-3t3-cell-nuclei-masks
+record_commit: 2bb3409cf2bffde285db4b1d7b026011899bc95a
+snippets_commit: 4b2f3b8855bd545313a2dfd60e6be3c36cbdde44
+raw:
+# raw 0: the green sample (FITC, cytoplasm) of the 75 images, (75, 1440, 1920) uint8
+- snippet: tiff-zip-folder-object-masks-i561
+  urls:
+  - https://zenodo.org/api/records/13378559/files/P3HBV_scan_masks.zip/content
+  params:
+    glob: P3HBV_scan_masks/*/*/*.tif
+    sample: 1
+    shape: [1440, 1920]
+    count: 75
+# raw 1: the blue sample (DAPI, nuclei) of the same images, (75, 1440, 1920) uint8
+- snippet: tiff-zip-folder-object-masks-i561
+  urls:
+  - https://zenodo.org/api/records/13378559/files/P3HBV_scan_masks.zip/content
+  params:
+    glob: P3HBV_scan_masks/*/*/*.tif
+    sample: 2
+    shape: [1440, 1920]
+    count: 75
+labels:
+# label 0: the cell masks of each image as instance ids, (75, 1440, 1920) uint16
+- snippet: tiff-zip-folder-object-masks-i561
+  urls:
+  - https://zenodo.org/api/records/13378559/files/P3HBV_scan_masks.zip/content
+  params:
+    glob: P3HBV_scan_masks/*/*/*.tif
+    masks: cell_mask*/*.png
+    shape: [1440, 1920]
+    count: 75
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# label 1: the nucleus masks of each image as instance ids, (75, 1440, 1920) uint16
+- snippet: tiff-zip-folder-object-masks-i561
+  urls:
+  - https://zenodo.org/api/records/13378559/files/P3HBV_scan_masks.zip/content
+  params:
+    glob: P3HBV_scan_masks/*/*/*.tif
+    masks: nuclei_masks/*.png
+    shape: [1440, 1920]
+    count: 75
+  pairs_with: 1
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'tiff-zip-folder-object-masks-i561 for raws and labels, each url the zip itself: 75 folders
+  P3HBV_scan_masks/<conc>/<n>/ hold one RGB TIFF and two subfolders of binary PNG masks, one file per object,
+  named 1.png, 2.png, ... The masks hold nothing of the image''s name, so they are found from the image''s
+  folder, and the raw comes from the same snippet so that plane k of all four arrays is the k-th image by
+  construction (member-name order: plane 0 is 1.0/1/, plane 8 is 1.0/3/, plane 19 is 1.5/13/)'
+- 'glob P3HBV_scan_masks/*/*/*.tif: the 75 images, one per folder, and nothing else (the zip holds 75 .tif and
+  8,820 .png). z is an index of independent 2D images, not depth'
+- 'count 75 on every array: the number of images the record and the zip''s directory give; open raises if the
+  zip gives another'
+- 'shape [1440, 1920] on every array: the size the snippet measured on the first mask and on the first image
+  and the record states (yxs 1440x1920x3). Every image and mask read is checked against it'
+- 'sample 1 (green) for raw 0 and sample 2 (blue) for raw 1: the record says FITC (cytoplasm) and DAPI (nuclei)
+  are merged into one RGB image. The snippet''s list for the first image: sample 0 values 0 to 0, sample 1 0 to
+  255 with 99.3% of the pixels nonzero, sample 2 0 to 255 with 87.0%; red is 0 on planes 8 and 19 as well and is
+  not bound. Cells pair with green, nuclei with blue: on plane 8 green is 23.9 on average inside the cell masks
+  and 1.5 outside, blue 41.7 inside the nucleus masks and 1.7 outside (plane 19: 19.7 and 1.0, 38.5 and 1.6)'
+- 'masks cell_mask*/*.png for the cells: the folder is cell_masks/ in 74 image folders and cell_mask/ in 1.5/13;
+  with cell_masks/*.png the snippet raises for 1.5/13/3-3_Image019_ch00.tif and lists cell_mask/ (47 .png) and
+  nuclei_masks/ (46 .png). masks nuclei_masks/*.png for the nuclei, the name in all 75. In all 4,412 cell masks
+  and 4,408 nucleus masks'
+- 'segmentation_type instance, uint16: the masks of an image are merged in numeric name order, file k.png being
+  id k (every folder holds 1.png to n.png without a gap); where masks overlap the one covering fewer pixels is on
+  top. Smoke warns that the labels are not the record''s uint8, which describes the single 0/255 PNGs. Cell k and
+  nucleus k of an image are not stated to be the same cell (52 of the 75 images have different numbers of each)'
+- 'label_key unknown-cell-instance and unknown-nucleus-instance: annotations.source is unknown in the record;
+  the classes cell and nucleus are the record''s'
+- 'voxel size: none. The snippet reports None; the record found no calibration in the TIFF header or on Zenodo'
+- 'tested from zenodo.org: harness smoke ok, four arrays [75, 1440, 1920], 3,899,536 bytes, the two dtype
+  warnings and no error. harness crop --n 4 made 4 of 4 (7,045,264 bytes, none rejected) and the preview''s
+  outlines lie on the cell borders of the green sample. Read through the snippet besides, in this order: plane 8
+  (1.0/3/2-1_Image043_ch00.tif, cell_masks/, 39 cell ids and 37 nucleus ids, all present), then plane 19
+  (1.5/13/3-3_Image019_ch00.tif, cell_mask/, 47 cell ids and 46 nucleus ids, all present); on both every nucleus
+  pixel lies inside a cell mask. Six mask files of 1.5/13 fetched one by one through io.fetch and decoded apart
+  from the snippet have exactly the pixels their id has in the plane (nuclei 1, 2, 10, 46; cells 1, 47)'
+- '1.5/13/nuclei_masks/1.png and 10.png are not empty, other than the issue says: they hold 2,065 and 2,520
+  pixels of 255 and are ids 1 and 10 of plane 19. An empty mask file would leave its id unused; none was met on
+  the planes read'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

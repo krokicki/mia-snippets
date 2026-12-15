@@ -1,0 +1,337 @@
+record: figshare-14818080-trypan-blue-cells-yolo
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/[1-9].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/1[0-9].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[01].jpg
+  params:
+    count: 21
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/22.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/28.jpg
+  params:
+    count: 2
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[3-69].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[0-2].jpg
+  params:
+    count: 8
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/27.jpg
+  params:
+    count: 1
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[3-8].jpg
+  params:
+    count: 6
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/39.jpg
+  params:
+    count: 1
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Train/*.jpg
+  params:
+    count: 2192
+    canvas:
+    - 2464
+    - 3280
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Validation/*.jpg
+  params:
+    count: 250
+labels:
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/[1-9].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/1[0-9].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[01].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/[1-9].txt
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/1[0-9].txt
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[01].txt
+  params:
+    boxes: instance
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 21
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/[1-9].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/1[0-9].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[01].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/[1-9].txt
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/1[0-9].txt
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[01].txt
+  params:
+    boxes: semantic
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 21
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/22.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/28.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/22.txt
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/28.txt
+  params:
+    boxes: instance
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 2
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/22.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/28.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/22.txt
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/28.txt
+  params:
+    boxes: semantic
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 2
+  pairs_with: 1
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[3-69].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[0-2].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[3-69].txt
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[0-2].txt
+  params:
+    boxes: instance
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 8
+  pairs_with: 2
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[3-69].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[0-2].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/2[3-69].txt
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[0-2].txt
+  params:
+    boxes: semantic
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 8
+  pairs_with: 2
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/27.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/27.txt
+  params:
+    boxes: instance
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 1
+  pairs_with: 3
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/27.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/27.txt
+  params:
+    boxes: semantic
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 1
+  pairs_with: 3
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[3-8].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[3-8].txt
+  params:
+    boxes: instance
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 6
+  pairs_with: 4
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[3-8].jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/3[3-8].txt
+  params:
+    boxes: semantic
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 6
+  pairs_with: 4
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/39.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/39.txt
+  params:
+    boxes: instance
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 1
+  pairs_with: 5
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/39.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Real World Images/39.txt
+  params:
+    boxes: semantic
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 1
+  pairs_with: 5
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Train/*.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Train/*.txt
+  params:
+    boxes: instance
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 2192
+    canvas:
+    - 2464
+    - 3280
+  pairs_with: 6
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Train/*.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Train/*.txt
+  params:
+    boxes: semantic
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 2192
+    canvas:
+    - 2464
+    - 3280
+  pairs_with: 6
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Validation/*.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Validation/*.txt
+  params:
+    boxes: instance
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 250
+  pairs_with: 7
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-canvas-i457
+  urls:
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Validation/*.jpg
+  - https://ndownloader.figshare.com/files/28522848::Trypan blue stained animal cells Image Dataset/Synthetic Image
+    Dataset/Validation/*.txt
+  params:
+    boxes: semantic
+    classes:
+    - Live Cell
+    - Dead Cell
+    count: 250
+  pairs_with: 7
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+reasons:
+- 'jpeg-yolo-boxes-canvas-i457 for every array: the deposit is one zip of 8-bit RGB JPEGs (deflated members) with
+  one YOLO table (class cx cy w h, fractions) of the same stem beside each image (record technical.arrays). The
+  snippet reads zip member globs, pairs image and table by stem, clips a box that the frame cuts and can place images
+  of differing shape on a canvas, which the synthetic folders need and jpeg-yolo-boxes-2 does not do (issue 457).'
+- 'Real World Images bound as six raws, one per stored shape, because one array has one shape (record: shape_varies
+  true) and here the file numbers tell the shapes apart, so no canvas and no fill: 1-21 1936x2592 (rows x columns),
+  22 and 28 660x880, 23-26 and 29-32 330x440, 27 500x666, 33-38 399x532, 39 480x640 (the JPEG header of all 39,
+  read through io). The globs name the files by number, so classes.txt is not matched.'
+- Synthetic Image Dataset bound as two raws, Train/*.jpg and Validation/*.jpg (the record's splits).
+- 'canvas [2464, 3280] on Train and its labels: the record says shape_varies false, but the JPEG headers of all
+  2,192 Train images (read through io for this binding) give five shapes: 2,000 of 2464x3280 (1.jpg-2000.jpg), 136
+  of 1936x2592 (2001-2068, 2097-2164), 40 of 330x440 (2069-2072, 2081-2096, 2165-2168, 2177-2192), 8 of 500x666
+  (2073-2076, 2169-2172) and 8 of 660x880 (2077-2080, 2173-2176). 2464x3280 is the largest height and width, and
+  the shape the record gives. The 192 smaller images sit at the top left of their planes with 0 beyond them, in
+  the images and the boxes: 4.8% of the array is fill. The numbers above would also let Train be bound as five arrays
+  by glob without fill; one array on a canvas was chosen to keep the split in one piece.'
+- 'No canvas on Validation: all 250 images are 2464x3280 (their headers, read the same way), so the array is the
+  files as stored.'
+- 'count 21, 2, 8, 1, 6, 1 (39 real images in all) and 2192, 250 (record: Train 2,192 and Validation 250 jpg/txt
+  pairs; the zip''s directory agrees) on each raw and its labels, so a changed listing fails at open instead of
+  shifting z.'
+- 'RGB samples kept as c (zcyx uint8; record axes yxs, channels 3, brightfield colour). z is a stack of independent
+  2D images (record dimensionality 2D) in binding and name order (as strings: 10.jpg before 2.jpg), not depth. Voxel
+  size None (record voxel_size_nm null).'
+- label urls are the raw's image urls in the raw's order followed by the tables of the same numbers, as the snippet's
+  README requires; the label of a raw carries the raw's canvas and count.
+- 'classes [Live Cell, Dead Cell] in YOLO id order: record classes id 0 = Live Cell, id 1 = Dead Cell, as Real World
+  Images/classes.txt lists them. The tables use ids 0 and 1 only (all 2,481 read).'
+- 'Two labels per raw. boxes instance (each box filled with its 1-based row number, ids restart per plane) as unknown-cell-instance;
+  boxes semantic (1 = Live Cell, 2 = Dead Cell) as unknown-cell-semantic, which keeps the live/dead class that the
+  instance ids drop. Class ''cell'': both classes are cells. Provenance ''unknown'': the synthetic boxes were generated
+  with the images, how the real ones were drawn is not stated.'
+- 'NEEDS A HUMAN DECISION as in the catalog''s other box bindings: the record''s encoding is boxes-table, which
+  has no segmentation_type. The labels are filled rectangles, not cell outlines; where boxes overlap the smaller
+  one is on top.'
+- 'Boxes that reach past the image are clipped to it (the snippet has no param for this): 1,489 of the 102,361 Train
+  boxes in 762 tables, up to 37 px past the edge, and 200 of the 13,239 Validation boxes in 100 tables, up to 32
+  px (every table read and painted through the snippet and compared with a separate rasterisation); these are pasted
+  cells that the frame cuts, e.g. Validation/61.txt box 9 at y 2441..2483 of 2464 and Train/481.txt box 72 at x
+  3245..3305 of 3280. The real tables have 6 boxes one pixel past the right or bottom edge (8, 9, 21, 26, 35, 39.txt).
+  No box of the 2,481 tables lies wholly outside its image, which is the one thing the snippet raises on.'
+- '1,100 Train tables (1001-2000 and 100 of 2001-2192), 125 Validation tables and one real table are empty: their
+  images hold background, debris and clumps but no cell (looked at Train/1500.jpg and Train/2110.jpg), so their
+  label planes are all background.'

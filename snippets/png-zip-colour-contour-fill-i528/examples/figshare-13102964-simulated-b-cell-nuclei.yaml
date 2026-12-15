@@ -1,0 +1,40 @@
+record: figshare-13102964-simulated-b-cell-nuclei
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 4ae0ebcab1e33f2fcdd01d9baf740c3694a065f7
+raw:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://ndownloader.figshare.com/files/25115552::simulated nucleus images/*/nucleus[0-9][0-9][0-9].png
+  params: {}
+labels:
+- snippet: png-zip-colour-contour-fill-i528
+  urls:
+  - https://ndownloader.figshare.com/files/25115552::simulated nucleus images/*/nucleus_gt[0-9][0-9][0-9].png
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'raw: record arrays[0] says the nucleusNNN.png files are grey stored as RGB (yxs 1040x1392x3 uint8, the 3
+  samples identical); png-zip-grey-glob-krokicki-92 reads such files as one grey plane each (zyx), and raises if
+  the samples differ. One glob over the 10 overlap folders gives 300 planes of 1040x1392 uint8 (smoke), the
+  record''s n_items.'
+- 'pairing: record alignment_notes say nucleus_gtNNN.png pairs with nucleusNNN.png in the same overlap folder on
+  the same grid; both globs sort by folder then number, and both arrays are 300x1040x1392.'
+- 'labels: png-zip-colour-contour-fill-i528 because the nucleus_gt PNGs hold one coloured contour per nucleus on
+  black, one pixel wide, not filled masks (issue 528). The snippet reads each colour as one object, closes its
+  contour and fills it: zyx uint16 instance ids. Measured on all 300 files (8660 colours): 4383 contours enclose
+  an area as drawn, 4277 are closed by 1 to 12 joints through pixels of other colours or round the outside of the
+  image, none is left open.'
+- 'not png-zip-colour-contour-fill-i451: it raises on 74 of the 300 files (141 colours), all at the image border,
+  where these contours stop without running along the border: nuclei that reach one or two pixels into the image
+  are lines that enclose nothing, and a contour whose last pixels before the border lie under another nucleus''s
+  contour needs a joint through that colour and then outside the image.'
+- 'max_gap left at its default of 32: the most pixels of one joint that lie under other colours in these files
+  is 19 (2 of the 11246 joints hide more than 16, none more than 24).'
+- 'skip_unclosed_px left at its default of 0: every colour of the 300 files closes.'
+- 'overlap: the nuclei overlap by design (folders 0.00 to 0.62). A pixel holds one id, the smallest object''s;
+  the snippet''s README says so.'
+- 'label_key auto_pred-nucleus-instance: annotations.source automatic (ground truth made by the simulator), the
+  objects are nuclei, one colour per nucleus (record: 30 colours plus black per file), one id per nucleus ->
+  instance.'

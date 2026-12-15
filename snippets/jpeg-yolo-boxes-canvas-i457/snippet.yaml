@@ -1,0 +1,13 @@
+name: jpeg-yolo-boxes-canvas-i457
+spec_version: 1
+summary: A set of 8-bit JPEG images (RGB samples kept as c), or of the YOLO box tables that belong to them (one .txt per image, rows `class x_center y_center width height` as fractions of the image) rasterised on the grid of the image with the same file name stem, from zip members or an HTTP directory chosen by glob (or plain URLs), one image per z plane. A box that the frame cuts is clipped to its image however far it reaches past the edge; only a box with nothing on the image raises. `canvas` places images of differing height and width, and their boxes, at the top left of planes of one shape (0 beyond the image); without it every image must have the first one's shape. A label array's urls are its raw's image urls plus the tables' urls, so its planes follow the raw's order. An empty table is an all-background plane.
+formats: [jpeg, other]
+containers: [zip, http]
+params:
+  boxes: {type: str, required: false, doc: "label arrays only, and required for them: how the boxes are painted on the yx grid. 'instance' fills each box with its 1-based row number in its table; 'semantic' fills it with its class id + 1. 0 is background; where boxes overlap the smaller one is on top. Reason required in binding"}
+  classes: {type: list, required: false, doc: "label arrays only, and required for them: the class names in class id order, the first is id 0 (semantic value = id + 1 = position in this list, from 1). A row whose class id is past the list raises, in both modes, with the ids its table uses. Reason required in binding"}
+  canvas: {type: list, required: false, doc: "[Y, X] in pixels: the height and width of every plane, for a set whose images differ in shape. Each image, and each table's boxes, sits unchanged at the top left of its plane and the rest is 0. It must hold every image: a larger one raises at read with its shape. Without it every image must have the first one's shape, and one that differs raises at read with its shape and the canvas that would hold both. Give a raw and its labels the same canvas; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of images (z planes) the array must have, from a complete listing. Open fails on another number, so a changed listing is noticed instead of shifting z; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-14818080-trypan-blue-cells-yolo]
+supersedes: null

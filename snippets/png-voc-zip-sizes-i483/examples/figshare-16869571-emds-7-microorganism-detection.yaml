@@ -1,0 +1,143 @@
+record: figshare-16869571-emds-7-microorganism-detection
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2bbe5a3b86026c25a900b073bd84c433bab07771
+raw:
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [1536, 2048]}
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [768, 1024]}
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [768, 1025]}
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [769, 1024]}
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params: {images: "EMDS7/*.png", annotations: "EMDS7xml/*.xml", size: [769, 1025]}
+labels:
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [1536, 2048]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 0
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [1536, 2048]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 0
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [768, 1024]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 1
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [768, 1024]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 1
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [768, 1025]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 2
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [768, 1025]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 2
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [769, 1024]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 3
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [769, 1024]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 3
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [769, 1025]
+      boxes: instance
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 4
+    label_key: manual_gt-microorganism-instance
+    segmentation_type: instance
+  - snippet: png-voc-zip-sizes-i483
+    urls: ["https://ndownloader.figshare.com/files/31186899"]
+    params:
+      images: "EMDS7/*.png"
+      annotations: "EMDS7xml/*.xml"
+      size: [769, 1025]
+      boxes: semantic
+      classes: [G001, G002, G003, G004, G005, G006, G007, G008, G009, G010, G011, G012, G013, G014, G015, G016, G017, G018, G019, G020, G021, G022, G023, G024, G025, G026, G027, G028, G029, G030, G031, G032, G033, G034, G035, G036, G037, G038, G039, G040, G041, unknown]
+    pairs_with: 4
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: semantic
+reasons:
+  - "png-voc-zip-sizes-i483 instead of the draft's png-yolo-zip-glob (raw) and jpeg-voc-zip-canvas-krokicki-28 (labels): the PNGs are not of one size, against the record's shape_varies false. The XMLs state five sizes (height x width): 1536x2048 (1,088 files), 768x1024 (336), 768x1025 (331), 769x1025 (316), 769x1024 (294). png-yolo-zip-glob raises at read on a file that is not the first file's shape, and jpeg-voc-zip-canvas-krokicki-28 refuses PNG. This snippet reads the PNGs and the boxes of the XML of the same name, and pairs them by member name"
+  - "size, one raw per image size with its two labels (five raws, ten labels): each array holds the files whose XML states that <size>, in name order, and every plane is exactly its file, so nothing is padded and no label lies outside an image. The snippet's other choice, size canvas, is one raw of (2365, 3, 1536, 2048) with each file at the top left of its plane, as the draft's labels had it; 40% of it would be 0 that no file holds (1,277 of the 2,365 images cover a quarter of their plane), and a crop drawn on such a plane would mostly lie partly or wholly in that fill. The sizes are few, so one array per size reads every file as it is. The snippet lists the sizes and their counts in the error for a missing size"
+  - "all 2,365 files are in the five raws (1088 + 336 + 331 + 294 + 316). The planes are independent photographs, not a volume (record dimensionality 2D); the files of a class code are spread over the sizes (G003: 7, 72, 75, 74, 79 files)"
+  - "urls: the zip itself, with the folders in params.images (EMDS7/*.png) and params.annotations (EMDS7xml/*.xml), not the draft's `<zip>::EMDS7/*.png` url: which files an array holds follows from the XMLs' <size>, not from the names, and the snippet reads the zip by range (opening all fifteen arrays and reading one patch of each cost 13.8 MB of the 5.3 GB zip in harness smoke). images, annotations and size are given alike to a raw and its labels, so each holds the same file in the same plane; the snippet raises on an image without XML or an XML without image (2,365 names each, among them EMDS7-G006-0011-0400 with its four-digit number). The XMLs' <filename> and <path> say EMDS6 and are not read"
+  - "no samples are dropped: the raws are zcyx uint8 with c = R, G, B, as the record says (yxs, 3 channels). All 2,365 PNGs are 8-bit RGB, not interlaced"
+  - "classes [G001 .. G041, unknown], the same list for every size so that a semantic id means one class in all five arrays: the 42 names the snippet lists for the XMLs (13,216 objects, e.g. unknown 8088, G022 1216, G003 826, G001 178), matching the record's 'class code (G001...) or unknown'; code order with unknown last, so semantic id n = G<n> and 42 = unknown. Species names per code are in the paper, not in the files"
+  - "boxes as two labels per raw (instance and semantic), as in the draft. NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type. instance fills each box with its object number in its file, semantic with its class id. Both are filled rectangles, not organism outlines (18% to 25% of the pixels of an array lie in a box), and a consumer must not take them for pixel-accurate masks"
+  - "where boxes overlap the smaller box is on top and a pixel carries one value; in the instance planes every one of the 13,216 boxes keeps at least one pixel of its own. A box covers the pixels [ymin, ymax) x [xmin, xmax), the convention of the catalog's other VOC snippets; no box of the 13,216 reaches past its image or is empty (the smallest xmin and ymin are 1, the largest xmax and ymax the image's width and height)"
+  - "label_key manual_gt-microorganism-{instance,semantic}, as in the draft: annotations.source manual -> manual_gt; class microorganism from the record's title; kind from the box painting"
+  - "voxel size: none; the snippet reports None (a PNG's pHYs is a print density, VOC XML has none) and the record's voxel_size_nm is null. For a human: the images carry a scale bar drawn into the pixels (EMDS7-G022-115-0400.png, 768x1024, has a red bar labelled 10um at its lower left), which neither the record nor the snippet reads"
+  - "tested on all files: every plane of the fifteen arrays (2,365 images, and their instance and semantic box planes) read through the snippet equals a separate reading of a downloaded copy of the zip (plain zipfile, imagecodecs, ElementTree, a separate rasterisation; 27 of the PNGs also decoded with pypng, a pure Python decoder), and every PNG has the height and width of its XML's <size>. The files the issue names were also read through the snippet over the network, by range: EMDS7-G001-001-0400 (1536x2048, plane 0 of raw 0, 2 boxes), then EMDS7-G022-115-0400 (768x1024, plane 152 of raw 1, 6 boxes) and EMDS7-G003-152-0400 (769x1024, plane 40 of raw 3, 14 boxes), each with its XML's boxes"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,14 @@
+name: jpeg-yolo-boxes-zip-shape-i481
+spec_version: 1
+summary: A YOLO detection set in one zip (Roboflow / Ultralytics layout, <dir>/images/<stem>.jpg with <dir>/labels/<stem>.txt) whose JPEG images differ in stored shape under names that do not tell it. `glob` picks the images, `shape` keeps those of one [Y, X] (every matched JPEG header is read at open, and an error lists the shapes with their counts), one image per z plane with RGB samples as c; with `boxes` the array is the box tables of the same images (rows `class x_center y_center width height` as fractions of the image) painted on the same planes as instance or class ids. One raw and one label per shape; an empty table is an all-background plane. Every table row is checked at open.
+formats: [jpeg, other]
+containers: [zip, http]
+params:
+  glob: {type: str, required: true, doc: "fnmatch pattern over the member names of the zip the url names (`*` also crosses `/`) that picks the images, e.g. '*/images/*.jpg'; the matches, sorted by name, are the planes. Give a label array its raw's glob: its tables are found from the images (<dir>/labels/<stem>.txt for <dir>/images/<stem>.jpg). Missing, or matching nothing, it raises with the zip's folders that hold JPEGs"}
+  shape: {type: list, required: false, doc: "[Y, X] in pixels: keep only the matched images of this stored shape, for a set whose images differ in shape (an array has one shape; bind one raw and one label per shape, with the same glob and shape). Without it every matched image must have one shape. Either way an error lists the shapes found with how many images have each. Reason required in binding"}
+  boxes: {type: str, required: false, doc: "read the box tables instead of the images: 'instance' fills each box with its 1-based row number in its table, 'semantic' with its class id + 1. 0 is background, an empty table is an all-background plane, and where boxes overlap the smaller one is on top. Reason required in binding"}
+  classes: {type: list, required: false, doc: "with `boxes` only, and required for it: the class names in class id order, the first is id 0 (data.yaml's names). The tables hold ids only; a row whose id is past the list raises with the ids found and their box counts. Reason required in binding"}
+  overhang: {type: int, required: false, doc: "with `boxes` only: how many pixels a box may reach past the image edge; such a box is clipped to the image. Default 0: open raises with the overhangs found. Set it to the largest one, not higher; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-18032045-devonian-miospores-yolo]
+supersedes: null

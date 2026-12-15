@@ -1,0 +1,16 @@
+name: png-yolo-polygons-zip-table-select-i553
+spec_version: 1
+summary: A YOLO segmentation set of grey PNG images in a zip, the images chosen by a member glob and, where a set mixes image sizes under names no glob separates, by a column of a CSV table in the same zip (`table`, `name_column`, `column`, `value`), so that the choice costs the table and no image; one image per z plane as zyx, one grey plane per file whatever its PNG colour type (an RGB file's samples as the one value they share), or with `polygons` the polygons of each image's labels/.../<stem>.txt rasterised on that image's grid as instance or class ids.
+formats: [png, other]
+containers: [zip]
+params:
+  table: {type: str, required: false, doc: "member name of a CSV (or .tsv) table in the urls' zip with one row per image, e.g. 'data/mapping.csv'. With name_column, column and value (the four go together) the array keeps only the images whose row holds `value` in `column`; without them it holds every image the urls name. For a set whose images differ in size (an array has one shape) or that the table divides in another way. An image without a row raises. Give the raw and its label the same four. Reason required in binding"}
+  name_column: {type: str, required: false, doc: "the table's column that names each image: its member name in the zip, or its file name alone (no folders). A wrong name raises with the table's columns"}
+  column: {type: str, required: false, doc: "the table's column that is tested, e.g. a flag that marks the images of one size. A wrong name raises with the table's columns"}
+  value: {type: str, required: false, doc: "the cell of `column` that the kept images have, compared as text after stripping blanks (quote it: '0'). A value no image has raises with the values the column holds and how many images have each"}
+  rgb: {type: str, required: false, doc: "'red', 'green' or 'blue': the plane of every RGB (or RGB with alpha) file is that one sample as stored. Without it an RGB file's three samples must be identical copies, and the value they share is read; a file where they differ raises at read, saying on how many pixels. Grey files are not affected; not for a label array. Reason required in binding"}
+  polygons: {type: str, required: false, doc: "read the labels instead of the images: for each image <dir>/images/<sub>/<stem>.png, the polygons of <dir>/labels/<sub>/<stem>.txt (one per line: class id, then x y pairs as fractions of the image width and height) filled on the image's grid. 'instance' fills each polygon with its 1-based line number in its file; 'semantic' fills it with its class id + 1. 0 is background, and an empty or missing .txt is an all-background plane; where polygons overlap the smaller one is on top. Reason required in binding"}
+  classes: {type: list, required: false, doc: "with `polygons` only, and required for it: the class names in YOLO id order (the names of the set's data.yaml), e.g. ['wound']. A line whose class id is not one of their indices raises, in both modes"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-23453791-wound-healing-scratch-assay-brightfield]
+supersedes: null

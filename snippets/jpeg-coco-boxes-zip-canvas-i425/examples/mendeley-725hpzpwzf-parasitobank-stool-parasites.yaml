@@ -1,0 +1,51 @@
+record: mendeley-725hpzpwzf-parasitobank-stool-parasites
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+  - snippet: jpeg-coco-boxes-zip-canvas-i425
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/736dc243-2b34-4faa-a591-94434b55e318"]
+    params:
+      images: "parasitoBank/images/*.jpg"
+      annotations: "parasitoBank/ParasitoBank.json"
+      exclude: ["parasitoBank/images/parasiteField52.jpg"]
+  - snippet: jpeg-coco-boxes-zip-canvas-i425
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/736dc243-2b34-4faa-a591-94434b55e318"]
+    params:
+      images: "parasitoBank/images/parasiteField52.jpg"
+      annotations: "parasitoBank/ParasitoBank.json"
+labels:
+  - snippet: jpeg-coco-boxes-zip-canvas-i425
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/736dc243-2b34-4faa-a591-94434b55e318"]
+    params:
+      images: "parasitoBank/images/*.jpg"
+      annotations: "parasitoBank/ParasitoBank.json"
+      exclude: ["parasitoBank/images/parasiteField52.jpg"]
+      boxes: semantic
+    pairs_with: 0
+    label_key: manual_gt-parasite-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-coco-boxes-zip-canvas-i425
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/736dc243-2b34-4faa-a591-94434b55e318"]
+    params:
+      images: "parasitoBank/images/parasiteField52.jpg"
+      annotations: "parasitoBank/ParasitoBank.json"
+      boxes: semantic
+    pairs_with: 1
+    label_key: manual_gt-parasite-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-coco-boxes-zip-canvas-i425 for every array, instead of the draft's image-tiles-glob-krokicki-344 and svs-coco-boxes-i308 with one array per image (the draft bound 1 of the 779 images): the images differ in height and width (709 shapes among 779 files), and their only annotation is the bbox entries of one COCO JSON (1,620 annotations, no segmentation key). This snippet puts each JPEG the patterns choose on a z plane of one canvas and paints the COCO boxes of the same image on the same plane, taking every image's size from the COCO file's images[]"
+  - "two raws, split by size: parasiteField52.jpg is 4239x4246, twice the height and width of every other image (the other 778 are 1924 to 2269 high and 1958 to 2476 wide; median 2106x2120). The issue's report gives the sizes as about 2023..2168 a side; the COCO file and the JPEG headers say otherwise. It shows the same round field as the others at twice the pixels across, so its pixel size differs too. On one canvas for all 779 every plane would be 4239x4246 and 74.8% of the array fill. Raw 0 is images parasitoBank/images/*.jpg without it (exclude), raw 1 is that one member alone, with no fill"
+  - "the planes of raw 0 are padded: every plane is 2269x2476, the largest height (parasiteField363.jpg, 2269x2255) and the largest width (parasiteField137.jpg, 2097x2476) that images[] state for the 778 images; the snippet takes it from the COCO file, it is not a param. A file's pixels are unchanged at the top left of its plane and the rest is 0: 19.5% of raw 0 is fill. NEEDS A HUMAN DECISION: a crop that crosses an image's right or bottom edge shows black beyond it. The photographs are round fields on black (the JPEGs' own pixels), so the fill continues a black the image already has at its edges, and a box of fill alone is dropped by the content filter. Nothing is cropped or resampled, and one array per shape would be 709 raws"
+  - "urls: the zip itself (the S3 object behind parasitoBank.zip, the host of the record's technical.sample.urls), with the members in params.images and params.annotations, not `<zip>::<glob>` urls: harness fetch and stage fetch every binding url, and the zip is one 1.03 GB download in pieces where a member glob would be 779 requests. Read by range, harness smoke of all four arrays fetched 3,251,377 bytes (the zip's directory, the JSON of 66,116 bytes deflated, the header of each raw's first JPEG and the one JPEG its patch is cut from, in io's 1 MiB blocks). The record's data.download_url on data.mendeley.com answered 403 to the match agent (its report); it is not used"
+  - "images, exclude and annotations are given alike to each raw and its label, so both hold the same file in the same plane on the same canvas. Planes are in the natural order of the file names (parasiteField1.jpg, parasiteField2.jpg, ... parasiteField10.jpg), which is the order of images[] and of its ids 1..779; they are independent photographs, not a volume (record dimensionality 2D). annotations parasitoBank/ParasitoBank.json is the zip's only JSON, and images[].file_name is each JPEG's base name (record alignment_notes)"
+  - "no samples are dropped: the raws are zcyx with c = R, G, B (record channels 3, brightfield with Lugol iodine); all 779 JPEGs are baseline 8-bit with three samples"
+  - "boxes semantic, as in the draft: each box is filled with its category_id, the file's own ids, which are the record's 13 classes (1 chillomastix ... 13 strongyloides). Raw 0 has 1,617 boxes, 1 to 13 an image, of all 13 categories; raw 1 has 3 boxes, all of category 7 (blastocystis). Every image has at least one box. The snippet also offers boxes instance (the box's number among its image's annotations); it is not bound, since the record's annotation is the class of each box"
+  - "bbox is read as COCO's [x, y, width, height] in image pixels (record alignment_notes), not a param: every box of the file lies inside its image read so, and width * height equals the file's area for all 1,620. The numbers are floats: 1,352 boxes are whole numbers but for float noise (annotation 1 is [1036.999232, 922.001152, 130.000384, 132.000256]) and 268 have an edge between pixels. A box covers the pixels whose centre lies in it, so annotation 1 is rows 922..1054 and columns 1037..1167, the 130x132 box the issue names, and not one a pixel larger"
+  - "where boxes overlap the smaller one is on top and a pixel carries one value: 68 pairs of boxes of one image overlap; no box is hidden altogether (each of the 1,620 keeps pixels in the instance planes)"
+  - "label_key manual_gt-parasite-semantic, as in the draft: annotations.source manual; the boxes mark intestinal parasites of 13 kinds (class slug parasite); class ids -> semantic. NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type. The planes are filled rectangles, not outlines of the parasites: 1.0% of the image pixels of raw 0 lie in a box, and a consumer must not take them for pixel-accurate masks. Seen on the images, the boxes lie on the cysts and eggs they name (parasiteField1.jpg, parasiteField568.jpg, parasiteField52.jpg), some drawn with a wide margin"
+  - "tested on all files: every one of the 779 JPEGs has the height and width its images[] entry states, and all 779 image planes and 779 planes of boxes (semantic and instance) read through the snippet equal a separate reading of a downloaded copy of the zip, among them the files the issue names: parasiteField1.jpg (2035x2168, plane 0 of raw 0, one box of category 3) and after it parasiteField2.jpg (2106x2067, plane 1). harness crop --n 4 against the S3 host made 4 crops of 4 with each of two seeds, two of each run placed on an annotation, and the label overlays lie around the cysts"
+  - "label dtype uint16: harness smoke warns that it is not the record's 'unknown' (the record describes the label as a table of 1,620 boxes, shape [1620, 4]; the arrays here are those boxes painted on their images' planes). The raws are uint8 as the record says"
+  - "voxel size: none; the snippet reports None (COCO and the JPEGs state no pixel size) and the record's voxel_size_nm is null"
+  - "not bound: nothing; the zip holds the 779 JPEGs and the one JSON only"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

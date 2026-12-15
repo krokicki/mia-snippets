@@ -1,0 +1,26 @@
+record: osf-rjndg-ti64-fractography-sem-defects
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7beedd4f41fb2e01fddd7ef5332b22db27a92bc1
+raw:
+  # the 100 SEM images of Images/, zyx (100, 1024, 1024) uint16, ordered by file name
+  - snippet: png-osf-folder-glob-i470
+    urls: ["https://osf.io/rjndg/files/osfstorage"]
+    params: {glob: "Images/*.png", pair: ["Images/*.png", "Masks/*.png"], count: 100}
+labels:
+  # their 100 defect masks of Masks/, zyx (100, 1024, 1024) uint8 with the values 0 and 255, the same names in the same order
+  - snippet: png-osf-folder-glob-i470
+    urls: ["https://osf.io/rjndg/files/osfstorage"]
+    params: {glob: "Masks/*.png", pair: ["Masks/*.png", "Images/*.png"], count: 100}
+    pairs_with: 0
+    label_key: unknown-fracture_defect-semantic
+    segmentation_type: binary
+reasons:
+  - "png-osf-folder-glob-i470 for raw and labels, on the url https://osf.io/rjndg/files/osfstorage: the record's download_url, the page of the project's storage, on the record's host. The files lie in OSF folders that no glob url can stand for (harness list reads neither that page nor the API's JSON listing), and the page itself lists nothing (the OSF web app, the same bytes for every project). The snippet reads node rjndg and provider osfstorage from the url, asks the OSF API (api.osf.io) for the listing of that storage and of Images/ and Masks/, and takes the files from there, so the binding holds all 100 image/mask pairs where the draft (png-image on the record's two sample urls) held one"
+  - "glob 'Images/*.png' on the raw and 'Masks/*.png' on the labels: the record's path patterns. Models/ (unet.h5) and Scripts/ (*.py) match neither and are not listed"
+  - "pair ['Images/*.png', 'Masks/*.png'] on the raw and ['Masks/*.png', 'Images/*.png'] on the labels: a mask has its image's file name in the other folder (record: Masks/<name>.png <-> Images/<name>.png). An image is kept only with its mask and a mask only with its image, and both arrays are ordered by the name, so plane z of the labels is the mask of plane z of the raw. All 100 names have both files"
+  - "count 100 on both: the record's 100 pairs (n_items 100); a changed folder then fails at open instead of shifting z"
+  - "one zyx array of 100 planes for each, where the record describes one yx file: the files are 100 separate fracture surface images of one height and width (record: shape_varies false), and z is the file's place in the order of the names, not a depth. No canvas: the snippet fails on a file of another size or bit depth instead of padding, and all 200 files are 1024x1024, the images 16-bit and the masks 8-bit grey (every plane was read while the snippet was written)"
+  - "segmentation_type binary: record encoding binary, 0 background / 255 defect; the masks hold no other value (all 100 were read), and 6 of them hold only 0: images on which no defect was marked (planes 4, 12, 29, 40, 42, 63). The values are the files', unchanged"
+  - "label_key unknown-fracture_defect-semantic (from the draft): annotations.source unknown -> unknown; class from the record's classes (255: fracture defect, lack of fusion or keyhole); binary -> semantic"
+  - "voxel size: the arrays report None, the PNGs carry no pHYs chunk; the record gives 202.73 nm in x and y from the parent project's wiki"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

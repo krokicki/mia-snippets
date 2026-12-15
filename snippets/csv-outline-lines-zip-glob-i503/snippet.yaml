@@ -1,0 +1,10 @@
+name: csv-outline-lines-zip-glob-i503
+spec_version: 1
+summary: "A label only. Object outlines kept one per line in a headerless CSV beside each image of a zip (<stem>.csv beside <stem>.jpg or <stem>.bmp; comma-separated numbers, each line one object's outline as x1,y1,x2,y2,... in pixels of the image, origin top left, the lines of a file padded with empty fields to its longest line), filled on the grid of the images chosen by glob, one image per z plane in member-name order (the planes of an image reader given the same zip and glob, e.g. jpeg-zip-glob or jpeg-bmp-tiles-glob). zyx uint16: a pixel holds the 1-based number of its object's line in its file (ids restart in every plane), 0 where there is no object. The grid is the size in the first image's JPEG or BMP header; no pixel is decoded."
+formats: [csv, jpeg, other]
+containers: [zip, http]
+params:
+  glob: {type: str, required: false, doc: "Must be set (it is not marked required so that a binding without it gets the snippet's error, which lists the zip's folders that hold a <stem>.csv beside an image, as globs with their file counts, and not the loader's). fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`) that matches the IMAGES, e.g. 'MiDeSeC/train images/*.bmp'; every match is one z plane, sorted by member name. Take the glob (and the zip) of the raw the label pairs with, so that both have the same planes in the same order. Each image must be a JPEG or a BMP (its header gives the grid) and have <stem>.csv beside it in its folder; an image without one raises at open, and a glob that also matches the CSV files raises"}
+requires: [numpy]
+tested_on: [figshare-29525111-ankara-nusec-mitosec-breast-he]
+supersedes: null

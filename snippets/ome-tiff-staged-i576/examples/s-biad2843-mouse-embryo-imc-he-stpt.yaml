@@ -1,0 +1,43 @@
+labels: []
+raw:
+- params:
+    exclude_channels: [X, Y, Z]
+  snippet: ome-tiff-staged-i576
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/843/S-BIAD2843/Files/20250714_EMMET/IMC/ometiff/20250714_EMMET_20250714-160145-670957_Q003.ome.tiff
+- params:
+    exclude_channels: [X, Y, Z]
+  snippet: ome-tiff-staged-i576
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/843/S-BIAD2843/Files/20230714_EMMA/IMC/ometiff/20230714_EMMA_20230714-181349-894426_Q002.ome.tiff
+reasons:
+- 'PARTIAL, 2 of the dataset''s 31 arrays: the two IMC ROIs that issue 576 names as
+  the snippet''s test files (EMMET Q003, 393,013 B; EMMA Q002, 326,539,339 B). The
+  issue forbids the snippet job the STPT file (7.3 GB) and EMMA Q001 (666 MB), and
+  the other 26 ROIs were not fetched either. The dataset''s binding is the issue''s
+  draft with ome-tiff-staged-i576 in place of tiff-channels-glob (28 ROIs) and of
+  tiff-zip-member-i566 (the STPT file), and wsi-tiff-tiles-i200 for the two SVS
+  slides as drafted.'
+- 'ome-tiff-staged-i576 instead of a range reader: each file is a stripped ADOBE_DEFLATE
+  BigTIFF written by tifffile.py with one IFD per channel page between the pages''
+  data, so a range reader pays one 1 MiB request per IFD on ftp.ebi.ac.uk (EMMA
+  Q002: 258 s by range per the issue, 43 s staged whole in this test) and failed
+  on the large files with dropped requests and 502s. The snippet stages the file
+  whole and stages again after a failure in transit.'
+- 'exclude_channels [X, Y, Z]: channels 0-2 of both files carry these OME names and
+  are pixel coordinates, not pictures. Measured on the staged files: X is constant
+  down each column and runs 0-99 (EMMET Q003) and 0-2521 (EMMA Q002), Y is constant
+  along each row and runs 0-99 and 0-2012, Z runs 0-9999 and 0-5076785. The arrays
+  are the remaining 47 (EMMET) and 45 (EMMA) channels in file order.'
+- 'One raw per ROI: the record says shape_varies: true (here 100x100 and 2013x2522),
+  and the two embryos have different panels: EMMET 50 channels, EMMA 48, with different
+  names at the same index (e.g. file channel 4 is 120Sn in EMMET and 127I in EMMA),
+  so c does not mean one marker across the two.'
+- 'Axes cyx, float32 and 1 um pixels are the files'' own (OME-XML: DimensionOrder XYCZT,
+  SizeC 50 / 48, SizeZ 1, SizeT 1, PhysicalSizeX/Y 1 um), as the record says. No
+  axes override exists or is needed.'
+- 'No labels: the record has no annotations (IMC/STPT and H&E pairing only, no registration
+  given) and the ometiff folders hold only images.'
+record: s-biad2843-mouse-embryo-imc-he-stpt
+record_commit: 2bb3409cf2bffde285db4b1d7b026011899bc95a
+snippets_commit: b8b6e697c887dd2cc0894ef58a459c5ad7d6f4fe

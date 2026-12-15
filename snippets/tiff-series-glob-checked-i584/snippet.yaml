@@ -1,0 +1,10 @@
+name: tiff-series-glob-checked-i584
+spec_version: 1
+summary: A numbered series of single-page grey TIFF files over HTTP, one file per z plane, as zyx (each url a file or a `<dir>/::<glob>` over one folder's index, concatenated in order), for a host that drops and cuts connections over a pass of hundreds of files. Every file is checked against its own header when it is opened - the first IFD, the tag values and every strip must lie inside the size received - and a file that ends before one of them raises ShortFile with the url, the size seen and the offset wanted instead of a TIFF without pages. Requests that fail in transit (timeouts, dropped connections, proxy or gateway errors, 5xx) are tried 8 times over three minutes, a short file is opened again, and an error that stays names its url. Rows are read from the strips that hold them (access chunk for strips of a few rows, LZW included).
+formats: [tiff]
+containers: [http]
+params:
+  count: {type: int, required: false, doc: "the number of files (z planes) the urls must stand for, from a complete listing (`harness list <glob url>` or the record's layout). Open fails on another number and says how many files it found and the first and last of them, so a folder left out or a changed listing is noticed instead of shifting z. Without it the count is whatever the globs match; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [empiar-11849-huh7-gm130-immunogold-fib-sem]
+supersedes: null

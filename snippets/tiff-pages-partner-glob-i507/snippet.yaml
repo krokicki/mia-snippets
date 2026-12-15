@@ -1,0 +1,12 @@
+name: tiff-pages-partner-glob-i507
+spec_version: 1
+summary: "A set of multi-page TIFFs, one 2D field per file, chosen by `<dir url>/::<glob>` over an HTTP directory index, a zip member glob or plain URLs, stacked along z in the order of the file names. `suffix` reads each file's partner instead (`<stem>_thr.tif` beside `<stem>.tif`) in the order of the files the urls name, so a label array given the raw's urls has the raw's planes whatever its own names sort like (`x_10_thr` before `x_1_thr`). The pages of a file are its channels (zcyx), or `page` picks one page of every file (zyx): for files whose pages are several masks of one field although their ImageJ header calls them slices (ZYX). `exclude` leaves files out by name, for the few of another dtype, which are bound as their own array. Each file is checked against the first when it is read; uncompressed strips are read by range, only the rows a region covers, and an ImageJ stack from its first IFD (planes one after another, as ImageJ reads them) without the IFDs at the file's end. Pixel size from an ImageJ header's unit and X/YResolution."
+formats: [tiff]
+containers: [http, zip]
+params:
+  page: {type: int, required: false, doc: "index from 0 of the one page read from every file, as a plane (no c axis). Needed when the file names its pages z or time (tifffile axes ZYX, TYX) although they are separate images of one 2D field, e.g. two masks; the error of an open without it, or with a page the file does not have, lists the pages. Absent: the pages are channels (file axes CYX, or YX for one page). Reason required in binding"}
+  suffix: {type: str, required: false, doc: "read each file's partner: the file whose name has this text before the extension ('_thr': a/x_1.tif -> a/x_1_thr.tif). The urls stay those of the files the partners belong to (the raw's), which gives the partners the raw's order. A partner missing from the listing raises with the names. Reason required in binding"}
+  exclude: {type: list, required: false, doc: "file names (or fnmatch patterns over the file name alone, as the urls give it, before `suffix` is applied) left out of the array, e.g. ['x_4_C_1.tif']. For files that differ from the rest in dtype or shape: a read of such a file raises and names it. The same list goes into every array paired with this one. An entry that matches no file raises. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad1932-t-brucei-bloodstream-protein-localisation]
+supersedes: null

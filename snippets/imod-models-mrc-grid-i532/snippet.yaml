@@ -1,0 +1,11 @@
+name: imod-models-mrc-grid-i532
+spec_version: 1
+summary: "A label only. Objects of one or several IMOD binary models (.mod, IMODV1.2) drawn as one zyx uint8 {0,1} outline mask on the grid of the MRC volume they were drawn on: the contours as lines one voxel wide and, between drawn sections, the cut of the model's own MESH chunks through each stored section (a membrane as a continuous line on every plane). The urls are the models and the MRC, told apart by their first bytes, in any order; of the MRC only the 1024-byte header is read (grid, voxel size, tilt angles). A model with the flipped-y/z flag (drawn in 3dmod -Y on a tomogram stored with xz sections) is put back on the stored grid: y and z exchanged, and, when the model's MINX chunk and the volume's header say the volume was rotated by clip rotx after the model was saved, rotated with it. Several models of one image (one class held in two models) are drawn into one mask."
+formats: [other, mrc]
+containers: [http, s3]
+params:
+  objects: {type: str, required: false, doc: "the 1-based numbers of the objects to draw, as 3dmod and imodinfo number them (the order of the OBJT chunks), comma-separated and each once. One model: '2,3'. Several models: one entry per model, separated by ';', each '<end of the model's url>:<numbers>', e.g. 'P2_seg_1.mod:1; P2_seg_2.mod:1'. Left out or not fitting, the error lists every object of every model: number, name, closed/open/scattered, contours, the sections they are on, whether it has a mesh"}
+  between: {type: str, required: false, doc: "'mesh' (default): besides the contours, every stored section holds the cut of the object's mesh through it, so the lines are continuous through the volume. 'none': the contours alone; every voxel no contour passes through is 0, which then means 'not drawn' and not background. Needed for an object without a mesh (the error says so). Reason required in binding when set"}
+requires: [numpy]
+tested_on: [empiar-13540-claudin15-tight-junction-cryoet]
+supersedes: null

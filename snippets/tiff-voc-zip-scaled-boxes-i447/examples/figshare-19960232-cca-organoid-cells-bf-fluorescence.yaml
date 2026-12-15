@@ -1,0 +1,122 @@
+record: figshare-19960232-cca-organoid-cells-bf-fluorescence
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/trainval/*.xml"
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/fluorescence/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/trainval/*.xml"
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/test/Unioned/*.xml"
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/fluorescence/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/test/Unioned/*.xml"
+labels:
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/trainval/*.xml"
+      boxes: instance
+      classes: [R, G, U]
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/trainval/*.xml"
+      boxes: semantic
+      classes: [R, G, U]
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/fluorescence/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/trainval/*.xml"
+      boxes: instance
+      classes: [R, G, U]
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/fluorescence/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/trainval/*.xml"
+      boxes: semantic
+      classes: [R, G, U]
+    pairs_with: 1
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/test/Unioned/*.xml"
+      boxes: instance
+      classes: [R, G, U]
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/brightfield/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/test/Unioned/*.xml"
+      boxes: semantic
+      classes: [R, G, U]
+    pairs_with: 2
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/fluorescence/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/test/Unioned/*.xml"
+      boxes: instance
+      classes: [R, G, U]
+    pairs_with: 3
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-voc-zip-scaled-boxes-i447
+    urls: ["https://ndownloader.figshare.com/files/38630201"]
+    params:
+      images: "CTC_CCA_dataset/raw_images_for_model/fluorescence/*.tiff"
+      annotations: "CTC_CCA_dataset/Annotations/test/Unioned/*.xml"
+      boxes: semantic
+      classes: [R, G, U]
+    pairs_with: 3
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-voc-zip-scaled-boxes-i447 instead of the draft's tiff-jpeg-voc-zip-glob: the labelImg XMLs are not in image pixels (boxes in a 540x540 frame, images 1080x1080), 247 boxes reach past the frame, which that snippet refuses, and the XMLs of one folder cover only part of the 1,207 images, so a glob over the images does not pair with a glob over the XMLs. This snippet takes the planes from the XMLs' file names, multiplies each box by image height / <size> height and cuts it to the image"
+  - "urls: the zip itself, with the folders in params.images and params.annotations, not the draft's `<zip>::<glob>` urls: every member is deflated, so the 1,207 XMLs as glob members would be a request each, while they lie together in the first 2 MB of the zip and are read as two blocks. Opening all 12 arrays (harness smoke) cost 43.4 MB: 27.6 MB of that is the zip's directory (166,228 members), the rest the XMLs and the first image of each raw. harness fetch takes the 3.4 GB zip whole; the bound images are 2.9 GB of it"
+  - "four raws, the two image folders for each of the two annotation folders: raw 0 brightfield and raw 1 fluorescence with Annotations/trainval/*.xml (1,087 fields), raw 2 brightfield and raw 3 fluorescence with Annotations/test/Unioned/*.xml (120 fields). The planes are the XMLs' file names, sorted, so a raw holds exactly the images its XML folder annotates: 1,087 + 120 = 1,207, every image of each folder once (the two XML folders share no name). The publication's test split stays visible as raws 2 and 3; train.txt (967 names) and val.txt (120) divide trainval further and are not expressed in the binding"
+  - "brightfield raws are zyx uint16, fluorescence raws zcyx uint8 with c = R, G, B: the fluorescence TIFFs are RGB renderings of the two dyes (red = cancer cells, green = normal cells per the record) and no sample is dropped. Planes are independent fields in file name order, not a volume (record dimensionality 2D)"
+  - "NEEDS A HUMAN DECISION, labels on all four raws where the draft pairs them with the brightfield only: the boxes annotate a field, and the brightfield and fluorescence image of a field are the same 1080x1080 grid (record alignment same-grid; the dataset's own single-cell crops are cut from both images at the same boxes). With the labels on the brightfield alone, a test `harness crop --n 8` drew all 8 crops from the fluorescence raw, which has three planes per field, and none had a label. The classes R and G were assigned from the dyes, so on the fluorescence raws the semantic label restates what the image shows: in the three fields compared the G boxes are green (mean green 30 to 34 of 255, red below 1) and the R boxes red (mean red about 4 to 9, green about 1)"
+  - "images and annotations are given alike to each raw and its labels, so both hold the same field in the same plane: the snippet takes the planes of images and boxes from the same sorted XML names and raises on an XML without an image"
+  - "classes [R, G, U] in the record's order (R tumor cell, G normal cell, U unknown), so semantic ids are 1 R, 2 G, 3 U; the snippet read every XML: trainval has 81,167 boxes (G 27,834, R 25,623, U 27,710) and no other name. test/Unioned has 3,338 boxes, all named R (as the record says: the test set marks cancer cells only); it is given the same list, which the snippet allows, so that R is 1 in both splits"
+  - "box frame, found by the snippet, not a param: 51 trainval XMLs declare <size> 540x540 and 1,036 declare 1080x540 (width x height; the record names only 540x540), with the same coordinate spread in both (x and y from 1 to about 540), so the boxes are in a 540x540 frame and every coordinate is doubled (image height 1080 / <size> height 540); the 1080 width is a second picture that lay to the right while annotating. Checked against the authors' single-cell crops in raw_cell_images/, which are named <field>_<n>_<x0>_<y0>_<x1>_<y1>: for r06c04f01p01 (<size> 540x540, 105 boxes) and r06c04f500p01 (<size> 1080x540, 87 boxes) every fluorescence crop is pixel for pixel the image at the doubled box, cut at the image edge, in the class folder of the box's name. test/Unioned declares <size> 1080x1080 and is in image pixels (factor 1): each of its 3,338 boxes is a box of test/Expert1 or test/Expert2 (both <size> 1080x540) times 2. The record's alignment_notes assumed the 540 frame for the test XMLs and should say 1080"
+  - "boxes are cut to the image: 168 trainval boxes end past x 540 (xmax up to 545 in the 540x540 files, up to 579 in the 1080x540 ones, where the box runs into the neighbouring picture) and 79 test/Unioned boxes past x 1080 (up to 1088); none passes the bottom edge and none is left without a pixel. The issue's box (U, x 522..543, y 134..163 of r06c04f01p01) covers x 1044..1079, y 268..325"
+  - "NEEDS A HUMAN DECISION, boxes as two labels per raw as in the draft: the record's encoding is boxes-table, which has no segmentation_type. boxes instance (each box filled with its 1-based object number in its XML, ids restart in every plane) keeps the boxes apart and boxes semantic (each box filled with its class id) keeps R/G/U. Both are filled rectangles around cells, not cell outlines: on average 32.5% of a trainval plane and 14.4% of a test plane lies in a box, and a consumer must not take them for pixel-accurate masks. Where boxes overlap the smaller is on top; no box is hidden completely in any of the 1,207 XMLs"
+  - "label_key unknown-cell-instance and unknown-cell-semantic as in the draft: annotations.source is mixed, hence provenance unknown; class cell, what the boxes mark"
+  - "not bound: Annotations/test/Expert1 and Expert2 (the two experts' boxes behind Unioned, one class each, named 'w' (2,908 boxes) and 'cancer' (3,266); the snippet opens them with classes [w] and [cancer]); raw_cell_images/ (162,334 single-cell cut-outs of the bound images); train.txt, val.txt, test.txt and expert_annotation_id.csv, which have no representation in the binding format"
+  - "tested on all files: every one of the 2,414 images was read through the snippet (2.91 GB, 17 minutes by range) and has the shape and dtype of its array, 1080x1080 uint16 for the 1,207 brightfield files (values 420 to 23,713) and 1080x1080x3 uint8 for the 1,207 fluorescence files (0 to 255); every one of the 1,207 bound XMLs was parsed and placed at open. The planes of four fields equal a separate reading of downloaded copies, images and both box labels: r06c04f01p01 (plane 0 of raws 0 and 1; 105 boxes, <size> 540x540), r06c04f20p01 and r06c04f500p01 (planes 118 and 423; <size> 540x540 and 1080x540) and the test field r06c04f525p01 (plane 0 of raws 2 and 3; 30 boxes, all R, <size> 1080x1080). harness crop made labelled crops of brightfield and fluorescence planes, and its overlays show the boxes around the cells"
+  - "voxel size: none; the snippet reports None and the record's voxel_size_nm is null (VOC XML has no pixel size, and the brightfield TIFFs' resolution tag, 1550.3 px/cm, is not a sample-plane size per the record)"
+  - "smoke warns that the label dtype uint16 is not the record's 'unknown': the record gives no dtype for a boxes table, and uint16 is what the snippet paints ids in"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

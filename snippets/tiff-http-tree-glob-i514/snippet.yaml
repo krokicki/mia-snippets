@@ -1,0 +1,12 @@
+name: tiff-http-tree-glob-i514
+spec_version: 1
+summary: Single-page TIFFs (YX, or YXS with one sample chosen) of one height, width and dtype that lie in folders below one HTTP folder, one file per z plane (zyx), values unchanged. The url is either the folder (ending in /; its directory index is walked one level per `/` of `glob`, one listing for each folder a segment matches) or a text file list that names the files as paths below its own folder (first tab-separated cell of each line, e.g. a BioStudies file list; one fetch whatever the number of folders). `glob` chooses the files by path, one segment per folder level ('*/*.tif'); planes are ordered by folder names, then file name. `sample` picks one sample of an RGB(A) file, `count` pins the number of planes. A missing or unmatched `glob` lists the folders with their file counts and first names; a missing `sample` lists the file's samples. Files are fetched whole, one per plane read.
+formats: [tiff]
+containers: [http]
+params:
+  glob: {type: str, required: false, doc: "needed (not marked required so that the snippet's own error can list what the folder or the file list holds when it is missing): fnmatch pattern over the paths of the files below the folder (the url, or the folder a file list lies in), one segment per folder level, e.g. '*/*.tif' for the TIFFs of every subfolder or 'normal/*/*.tif' in a file list. `*`, `?` and `[...]` stay inside one name and do not cross `/`. Names of a directory index are matched as the index gives them (percent-encoded). Every match is one z plane, ordered by the folder names and then the file name"}
+  sample: {type: int, required: false, doc: "0-based index of the one sample (the S of a YXS page: red, green, blue, alpha) that makes the plane. Needed when the files have several samples per pixel; the error of a missing or unfitting one lists the file's samples. Not allowed for files without a sample axis; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of z planes the array must have, i.e. the files the glob matches over all urls (smoke's `shapes` gives it, and so does the error of a wrong count). Open fails on another number, so a changed listing is noticed instead of shifting z; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad1989-colopola-colorectal-polarimetry]
+supersedes: null

@@ -1,0 +1,22 @@
+record: zenodo-14991205-sinfnet-nematodes-protists
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 99ed7029289f3d38349dfb4e35a4a4e1b26c4ec3
+raw:
+  # raw 0: the 261 nematode body images of 1040x1392 (of 288)
+  - snippet: jpeg-tarbz2-glob-i487
+    urls: ["https://zenodo.org/api/records/14991205/files/Nematodes_Trophic_Body.tar.bz2/content"]
+    params: {members: "*.jpg", shape: [1040, 1392]}
+  # raw 1: the 27 nematode body images of 1936x2584
+  - snippet: jpeg-tarbz2-glob-i487
+    urls: ["https://zenodo.org/api/records/14991205/files/Nematodes_Trophic_Body.tar.bz2/content"]
+    params: {members: "*.jpg", shape: [1936, 2584]}
+labels: []
+reasons:
+  - "jpeg-tarbz2-glob-i487 instead of the draft's tiff-tarbz2-glob-krokicki-22: the record's sample url is a bzip2-compressed tar of 288 JPEGs, and the catalog's only bzip2 tar reader takes TIFF members (it fails at dataset/Omnivore/Microdorylaimus_3.jpg, header ff d8 ff e0), while its JPEG tar readers take a plain tar or a tar.gz"
+  - "members *.jpg, as in the draft (the record's path_pattern **/*.jpg; * crosses /): all 288 regular members of the archive, dataset/<trophic class>/<Genus>_<n>.jpg in the five folders Bacterivore (109), Fungivore (46), Herbivore (90), Omnivore (19) and Predator (24). It equals the snippet's default; it is written so the binding states what it reads"
+  - "two raws with shape [1040, 1392] and [1936, 2584] instead of the draft's one: the JPEGs have two sizes (the record gives 1040x1392 with shape_varies true), 261 of 1040x1392 and 27 of 1936x2584, which the member names do not tell apart (the 27 lie in all five folders: Bacterivore 16, Herbivore 6, Omnivore 3, Fungivore 1 and Predator 1, e.g. dataset/Bacterivore/Butlerius_1.jpg). An array has one shape, so each size is its own array of the JPEGs' own pixels, nothing padded, cropped or resampled; the snippet lists the sizes with their counts when shape is left out. Every member is in exactly one of the two arrays"
+  - "axes zcyx, uint8: z is the order of the member names (digit runs as numbers), a stack of independent 2D images and not depth (record dimensionality 2D); c is the JPEG's three samples as RGB, the record's axes yxs with the samples first"
+  - "the harness draws a raw in proportion to its crop positions, so about 31% of the crops come from the 27 larger images (3.9 million positions per channel plane each, against 0.9 million for a 1040x1392 image)"
+  - "no label array bound (as in the draft): this archive carries a trophic class per image as its folder name, an image-level classification and not a mask. The record's polygon and box labels are in Nematodes.tar.bz2, Amoeba.tar.bz2 and Cells.tar.bz2, for which the record lists no url; they need those urls and a reader that draws them"
+  - "voxel size: the snippet reports None. The JPEGs carry a JFIF header with density units 0 (an aspect ratio of 1:1, no resolution) and no Exif, and the record found no pixel size"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,11 @@
+name: png-zip-colour-contour-fill-i528
+spec_version: 1
+summary: Object contours drawn in colours on black in 8-bit RGB PNGs cut out of a larger picture (one colour per object, a line one pixel wide, broken where the contours of other objects cross or cover it, and stopping at the image border, where an object that barely reaches into the image is a short line on the outermost row or column), one file per z plane from zip members chosen by glob or plain urls, read as uint16 instance ids (zyx) of the filled objects - each colour's pieces are joined through the pixels of other colours and round the outside of the image, never across black, into one closed contour, which is filled; where objects overlap the smallest gets the pixel; a colour that does not close raises.
+formats: [png]
+containers: [zip, http]
+params:
+  max_gap: {type: int, required: false, doc: "the most pixels of one joint of a contour that may lie hidden under the contours of other objects; default 32, at most 512. A joint runs over pixels of other colours and outside the image only, so a larger value bridges no black pixel. A file with a colour that does not close raises with that colour's open ends; reason required in binding"}
+  skip_unclosed_px: {type: int, required: false, doc: "a colour that does not close to a contour and has at most this many pixels is left out as background (a stroke of a few pixels that outlines nothing); default 0, every such colour raises with its pixel count, pieces and open ends, the smallest first. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-13102964-simulated-b-cell-nuclei]
+supersedes: null

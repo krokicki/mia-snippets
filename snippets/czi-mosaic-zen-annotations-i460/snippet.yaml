@@ -1,0 +1,11 @@
+name: czi-mosaic-zen-annotations-i460
+spec_version: 1
+summary: One tiled Zeiss CZI mosaic (one scene, one z, one time; uncompressed Gray8/Gray16/Gray32Float tiles) at a plain URL, stitched as cyx by placing each full-resolution tile where the file says, read tile by tile by byte range with its own ZISRAW parser, channels optionally chosen and ordered by Fluor or Name; or, with params.classes, the outlines ZEN keeps in that file's own metadata XML (Bezier and MultiPolygon elements of its graphics layers) filled onto the mosaic's grid as yx uint8 class ids chosen by stroke colour.
+formats: [czi]
+containers: [http, s3]
+params:
+  classes: {type: dict, required: false, doc: "label form. Maps each stroke colour of the file's outlines, as the XML writes it ('#AARRGGBB', case ignored), to a class id 1..255. With it the array is the filled outlines (yx uint8, 0 where no outline is); without it the array is the file's pixels. A stroke colour of the file that is missing here is an error that lists the file's elements and colours"}
+  channels: {type: list, required: false, doc: "raw form only. Channel names (a channel's Fluor or its Name in the XML), which become c in this order; channels not named are left out. Absent: every channel in file order. A name the file does not have is an error that lists the file's channels. Reason required in binding"}
+requires: [numpy]
+tested_on: [kaggle-michailpapachristos-draq5-eosin-prostate-gleason]
+supersedes: null

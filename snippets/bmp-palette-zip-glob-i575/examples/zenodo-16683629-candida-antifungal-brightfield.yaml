@@ -1,0 +1,54 @@
+record: zenodo-16683629-candida-antifungal-brightfield
+record_commit: 2bb3409cf2bffde285db4b1d7b026011899bc95a
+snippets_commit: b8b6e697c887dd2cc0894ef58a459c5ad7d6f4fe
+raw:
+# raw 0: the 121 palette BMPs of 1920x1200, (121, 1200, 1920) uint8: ATCC MYA574 (z 0-39), Isolate 363 (z 40-88),
+# PU 332 (z 89-120)
+- snippet: bmp-palette-zip-glob-i575
+  urls:
+  - https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::ATCC MYA574/*.bmp
+  - https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate 363/*.bmp
+  - https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::PU 332/*.bmp
+  params:
+    count: 121
+# raw 1: the 4 palette BMPs of 1920x1080, (4, 1080, 1920) uint8
+- snippet: bmp-palette-zip-glob-i575
+  urls:
+  - https://zenodo.org/records/16683629/files/Brightfield%20microscopy%20images.zip::Isolate 368/MCF_368_6h/piece2/*.bmp
+  params:
+    count: 4
+labels: []
+reasons:
+- 'bmp-palette-zip-glob-i575 for the 125 uncompressed 8-bit palette BMPs, which the draft left unbound: no other
+  snippet reads a palette BMP as a picture (png-bmp-zip-canvas-glob-krokicki-74 and jpeg-bmp-tiles-glob read 24-bit
+  BMP only, bmp-binary-masks-zip-glob-i391 reads black-and-white masks and refuses greys). Every file has a 256-entry
+  colour table that is the grey identity, so the arrays are zyx uint8 without a c axis and a pixel is its stored
+  byte'
+- 'this binding holds the palette BMPs only. The other 818 pictures of the zip are other formats and stay as the
+  draft binds them, with the snippets that read them: 141 + 36 RGB TIFFs (tiff-rgb-zip-size-table-glob-i539, canvas
+  [1080, 1920] and [1200, 1920]), 289 grey TIFFs (tiff-single-plane-glob-i540), 336 JPEGs
+  (jpeg-zip-grey-canvas-glob-krokicki-91) and the 16 24-bit BMPs of ''ATCC [69]*.bmp''
+  (png-bmp-zip-canvas-glob-krokicki-74). Those five arrays are not repeated here, so that the crops tested for this
+  snippet come from it'
+- 'urls are member globs of the one zip; ''*'' crosses ''/'', so ''ATCC MYA574/*.bmp'' takes the files of
+  MCF/Piece1, Piece2 and Piece3. The globs name whole strain folders that hold no other BMP: the 24-bit BMPs lie
+  under ''ATCC 6258/'' and ''ATCC 90028/'', and ''Isolate 368/'' holds BMPs in MCF_368_6h/piece2/ only'
+- 'two arrays because the files have two sizes and the snippet pads nothing: raw 0 = the 121 files of 1920 wide x
+  1200 high (2,305,080 bytes each: ATCC MYA574 40 at z 0-39, Isolate 363 49 at z 40-88, PU 332 32 at z 89-120),
+  raw 1 = the 4 files of 1920 wide x 1080 high (2,074,680 bytes) of Isolate 368/MCF_368_6h/piece2/'
+- 'count 121 (40 + 49 + 32) and count 4, from the complete listing of the zip (harness list), so that a changed zip
+  fails the open instead of shifting z'
+- 'no labels bound: the record says the annotations are the experimental conditions in folder and file names, with
+  no mask or box files; the 2 result.csv members are filament tracing tables, not image labels'
+- 'each file is one independent 2D picture (record dimensionality 2D); z is the order of the urls and, within a
+  glob, of the member names as text, not depth'
+- 'no voxel size: the snippet reports None and the record''s voxel_size_nm is null. The BMP headers say 3779 pixels
+  per metre, which is 96 dpi, a print size. The pictures carry a drawn scale bar (100 um), and some carry
+  measurement lines with their text, in black and white: they are part of the stored pictures and are read as such'
+- 'tested from zenodo.org: harness smoke ok ([121, 1200, 1920] and [4, 1080, 1920], 3.4 MB). All 125 planes read
+  through the snippet equal imagecodecs.bmp_decode of the same member; ''ATCC MYA574/MCF/Piece1/MCF_574_0.25_6H-1.bmp''
+  (z 0 of raw 0, the file the other BMP readers refused) was read after ''Isolate 363/MCF/piece2/MCF_363_0.25_6H
+  (1).bmp'' (z 56), and ''Isolate 368/MCF_368_6h/piece2/368_0.25_6h.bmp'' is z 0 of raw 1. harness crop --n 8 made 8
+  of 8 crops, none rejected for content'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

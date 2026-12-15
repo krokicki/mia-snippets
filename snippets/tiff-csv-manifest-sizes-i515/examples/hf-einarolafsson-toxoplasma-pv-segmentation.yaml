@@ -1,0 +1,139 @@
+record: hf-einarolafsson-toxoplasma-pv-segmentation
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 836af45d247ed40d7efde2977863f04792562a16
+raw:
+  # raw 0: lab fields of 1998x1998: 77 files (4hMEFRNF213), no fill
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: [4hMEFRNF213, NAS_gold, mtocScreen, old_new_set]}, size: [1998, 1998], count: 77}
+  # raw 1: lab fields of 1994x1994: 136 files (NAS_gold 80, old_new_set 56), no fill
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: [4hMEFRNF213, NAS_gold, mtocScreen, old_new_set]}, size: [1994, 1994], count: 136}
+  # raw 2: lab fields of 1996x1996: 76 files (old_new_set), no fill
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: [4hMEFRNF213, NAS_gold, mtocScreen, old_new_set]}, size: [1996, 1996], count: 76}
+  # raw 3: lab fields of 2000x2000: 160 files (old_new_set 67, mtocScreen 59, NAS_gold 34), no fill
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: [4hMEFRNF213, NAS_gold, mtocScreen, old_new_set]}, size: [2000, 2000], count: 160}
+  # raw 4: literature crops up to 350x350: 37 files, 205x220 to 350x350, canvas 350x350
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, within: [350, 350], count: 37}
+  # raw 5: literature crops up to 450x450: 15 files, 232x360 to 450x450, canvas 450x450
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [350, 350], within: [450, 450], count: 15}
+  # raw 6: literature crops up to 600x600: 18 files, 500x500 to 600x600, canvas 600x600
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [450, 450], within: [600, 600], count: 18}
+  # raw 7: literature crops up to 758x758: 6 files, 311x643 to 758x758, canvas 758x758
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [600, 600], within: [758, 758], count: 6}
+  # raw 8: literature crops up to 1024x1024: 12 files, 670x939 to 1024x1024, canvas 1024x1024
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [758, 758], within: [1024, 1024], count: 12}
+  # raw 9: literature crops of 1200x1200: 14 files, no fill
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: [1200, 1200], count: 14}
+  # raw 10: literature crops up to 1489 wide: 4 files, 1008x1337 to 1118x1489, canvas 1118x1489
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [1200, 1200], within: [1489, 1489], count: 4}
+  # raw 11: literature crop of 1771x1771: 1 file, no fill
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "images/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: [1771, 1771], count: 1}
+labels:
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: [4hMEFRNF213, NAS_gold, mtocScreen, old_new_set]}, size: [1998, 1998], count: 77}
+    pairs_with: 0
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: [4hMEFRNF213, NAS_gold, mtocScreen, old_new_set]}, size: [1994, 1994], count: 136, dtype: uint16}
+    pairs_with: 1
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: [4hMEFRNF213, NAS_gold, mtocScreen, old_new_set]}, size: [1996, 1996], count: 76}
+    pairs_with: 2
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: [4hMEFRNF213, NAS_gold, mtocScreen, old_new_set]}, size: [2000, 2000], count: 160}
+    pairs_with: 3
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, within: [350, 350], count: 37}
+    pairs_with: 4
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [350, 350], within: [450, 450], count: 15}
+    pairs_with: 5
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [450, 450], within: [600, 600], count: 18}
+    pairs_with: 6
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [600, 600], within: [758, 758], count: 6}
+    pairs_with: 7
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [758, 758], within: [1024, 1024], count: 12}
+    pairs_with: 8
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: [1200, 1200], count: 14}
+    pairs_with: 9
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: canvas, larger_than: [1200, 1200], within: [1489, 1489], count: 4}
+    pairs_with: 10
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv"]
+    params: {column: stem, files: "masks/{name}.tif", sizes: "masks/{name}.tif", where: {domain: literature}, size: [1771, 1771], count: 1}
+    pairs_with: 11
+    label_key: unknown-parasitophorous_vacuole-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-csv-manifest-sizes-i515 instead of the draft's tiff-csv-manifest-canvas-i291: that snippet refuses the six literature stems with a '+' in them (lit__PMC11377541__..._DCS1+IAA__p0 and five more) and needs each file's shape from a manifest column, which split.csv and fields.csv do not have. This one percent-encodes names (+ as %2B; all six pairs were read) and measures every file's height and width from its TIFF header when an array is opened. The draft bound two of the five domains with canvases that were not measured; all 556 pairs are bound here"
+  - "urls: the manifest, https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset/resolve/main/split.csv (556 rows, columns stem, set, domain), because the folders of a HuggingFace dataset repo cannot be listed (resolve/main/images/ answers 404, the tree/ page is not a directory index). resolve/ so that the files are below the manifest's folder, as the record's sample urls are"
+  - "column stem, files 'images/{name}.tif' on raw and 'masks/{name}.tif' on labels: the record's layout and sample urls; the stem column is the file name without .tif. Every one of the 556 stems resolved to an image and a mask"
+  - "sizes 'masks/{name}.tif' on raw and labels alike: the rows are measured from the masks' headers, which costs 24 MB for all 556, staged whole (the images' headers would cost 531 MB, a megabyte each). A raw and its label so divide the rows by the same measurements and hold the same stems in the same planes. It rests on each mask having its image's size (record: alignment same-grid), which the snippet checks whenever it reads an image: all 556 images were read and have their mask's height and width"
+  - "where and size, lab fields (raw 0-3): the four screen domains (4hMEFRNF213, NAS_gold, mtocScreen, old_new_set; 449 files) measure four sizes, 1994x1994 (136), 1996x1996 (76), 1998x1998 (77) and 2000x2000 (160), so there is one array per size with size [h, w]: every plane is its file and nothing is added. The 1998x1998 array is raw 0, so smoke's patch is from the record's sampled field 4hMEFRNF213_20250117_122515__plate1_A03_6_1 (plane 0)"
+  - "where, size, within and larger_than, literature (raw 4-11): the 107 published-figure crops measure 50 sizes from 205x220 to 1771x1771, and an array has one shape. The 14 crops of 1200x1200 and the one of 1771x1771 are arrays of their own size without fill. The others are put on canvases (size canvas: each file unchanged at the top left of its plane, 0 beyond it; the 0 is not data, black in the raw and background in the label), divided by size with within / larger_than boxes so that each canvas is close to its files: up to 350x350 (37 files, canvas 350x350, files cover 70% of it), up to 450x450 (15, 450x450, 77%), up to 600x600 (18, 600x600, 89%), up to 758x758 (6, 758x758, 74%), up to 1024x1024 (12, 1024x1024, 93%), and larger than 1200x1200 but within 1489x1489 (4, canvas 1118x1489, 89%). The canvases are what the snippet measured, not params"
+  - "count: the number of files each array selects, as measured; 77 + 136 + 76 + 160 = 449 lab fields and 37 + 15 + 18 + 6 + 12 + 14 + 4 + 1 = 107 literature crops, 556 in all, so every row is in exactly one array. Open fails if the manifest or a file's size (both on the repo's main branch) changes these numbers, instead of shifting z"
+  - "dtype uint16 on label 1: one of the 556 masks, masks/plate2_G24_16.tif (NAS_gold, 1994x1994), is stored as int32 while all others are uint16 (record: uint16). Its ids fit uint16 and are read unchanged; the snippet raises if a value ever does not fit. Without the param the snippet refuses the array at open and names that file"
+  - "pairing: masks/<stem>.tif labels images/<stem>.tif by same file name (record alignment_notes). Checked on the data: every mask has its image's height and width, and the number of distinct ids in it equals fields.csv's n_objects for its stem, in all 556 masks. 84 masks are empty (n_objects 0; among them the one 1771x1771 crop, so label 11 is background only), and in 164 masks the ids are not consecutive (the record says 1..N; the largest id is 398), which an instance encoding does not need"
+  - "label_key unknown-parasitophorous_vacuole-instance and segmentation_type instance (from the draft): annotations.source unknown -> unknown; class parasitophorous vacuole from the record's classes; encoding instance-ids, one id per vacuole, restarting in every file"
+  - "voxel size: none; record voxel_size_nm is null, the TIFF resolution tags are the writer's default 1, and the fields come from four screens and many papers"
+  - "the file urls are made by the snippet and are not binding urls: `harness fetch` and the stage's prefetch stage the manifest only, and the images and masks are read when they are asked for (README, Known limits)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

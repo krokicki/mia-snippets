@@ -1,0 +1,96 @@
+record: zenodo-24993961-gram-smear-hand-outlined-cells
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+- snippet: jpeg-zip-json-polygons-canvas-i462
+  urls:
+  - https://zenodo.org/records/24993961/files/ground_truth_images_24.zip
+  params:
+    read: image
+    glob: H*.jpg
+    canvas: [1655, 2213]
+labels:
+- snippet: jpeg-zip-json-polygons-canvas-i462
+  urls:
+  - https://zenodo.org/records/24993961/files/ground_truth_hand_masks.json
+  - https://zenodo.org/records/24993961/files/ground_truth_images_24.zip
+  params:
+    read: instance
+    glob: H*.jpg
+    canvas: [1655, 2213]
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-zip-json-polygons-canvas-i462
+  urls:
+  - https://zenodo.org/records/24993961/files/ground_truth_hand_masks.json
+  - https://zenodo.org/records/24993961/files/ground_truth_images_24.zip
+  params:
+    read: semantic
+    glob: H*.jpg
+    canvas: [1655, 2213]
+    classes: [E. coli, S. aureus]
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  jpeg-zip-json-polygons-canvas-i462 for the raw instead of the draft's jpeg-zip-canvas-glob: the draft's raw
+  passes smoke as it is, but an example binding names the snippet it tests throughout, and one snippet for both
+  sides means the planes of the raw and of its labels are chosen, ordered and placed by the same code. Its image
+  form (read image) gives the same array: zcyx (24, 3, 1655, 2213) uint8, R, G, B as c 0..2, and all 24 planes
+  were compared with jpeg-zip-canvas-glob's on a copy of the zip and are equal
+- >-
+  glob H*.jpg and canvas [1655, 2213], the draft's, on the raw and on both labels: the zip's 24 members are all
+  H<n>_<E|S><n>.<n>.<0H|72H>.jpg, flat, with no sidecars, and each is one z plane in name order. The images have
+  three sizes (3 of 1655x2213, 12 of 1532x2048, 9 of 1242x1660; every JPEG was decoded, and each agrees with
+  its JSON entry's height and width), so each sits unchanged in the centre of a 1655x2213 plane, the largest
+  height and width, with 0 around it: at row 61, column 82 for 1532x2048 and row 206, column 276 for 1242x1660.
+  14% and 44% of those planes are fill, a black frame the bright-field images do not have. z is a stack of
+  independent fields of view, not depth (record dimensionality 2D)
+- >-
+  urls: the raw names the zip whole, and each label the JSON and the zip. The JSON is a plain url that is not
+  beside its images, so the snippet takes the plane order from the zip's member list (its directory, read by
+  range) and finds each plane's entry by image = the member's name without extension. The JSON's own order is
+  not the name order (it lists the 12 E. coli images first, 0 h before 72 h), so pairing by position would be
+  wrong. All 24 members have an entry and all 24 entries a member
+- >-
+  read instance, label_key manual_gt-cell-instance (the draft's): each polygon of ground_truth_hand_masks.json
+  is one hand-drawn closed outline of one bacterial cell (record: annotations manual, encoding polygons; the
+  deposit README: one closed outline per cell), filled with its 1-based position in its image's entry, so ids
+  restart in every plane. The draft's via-json-polygons cannot read it: the file is not VIA, and that snippet
+  lists the JSON's folder for the images
+- >-
+  read semantic with classes [E. coli, S. aureus], label_key manual_gt-cell-semantic: the record's label array
+  has these two classes, given per image by the entry's species, and an instance label does not carry them. Ids
+  are 1 E. coli, 2 S. aureus in the record's class order, 0 background; each plane holds one class id (12 planes
+  of each). NEEDS A HUMAN DECISION: the draft binds the instance label only; this second label and its key are
+  my addition and can be dropped without touching the first
+- >-
+  placement checked on all 24 images: vertices are [x, y] in the pixels of the entry's image (x right, y down),
+  and a pixel is filled when its centre is enclosed. The mean grey inside the filled outlines is 5 to 64 levels
+  darker than outside in every image (the stain) against 0 to 19 with the labels moved 25 px and within 1.4
+  mirrored, and overlays show the outlines on the cocci and rods. Every label plane is 0 outside its image.
+  Vertices reach 8.8 px before and 13.5 px past the image edge (record: a few lie just outside); that part is
+  cut off
+- >-
+  fill rule: nonzero winding, not even-odd. The E. coli outlines are pen strokes that often run past their own
+  start, so a part of the cell is enclosed twice; even-odd would leave it empty (1.1% of the E. coli pixels,
+  in 844 of 1,624 polygons; no S. aureus polygon is affected). Where two polygons overlap (up to 1.7% of a
+  plane's labelled pixels) the smaller is on top
+- >-
+  0 is not always background on the E. coli planes: the deposit README says the E. coli ground truth is a
+  verified subset (outlines enclosing no stained object were discarded, and unmatched predictions are mostly
+  real cells that were never outlined), and the overlays show unoutlined rods beside outlined ones. The
+  S. aureus outlines are dense. A human should decide whether the 12 E. coli planes are wanted as labelled
+  data; glob H*_S*.jpg binds the S. aureus images alone
+- >-
+  counts: the JSON holds 13,429 polygons (1,624 E. coli, 11,805 S. aureus) where the README says 13,427 cells.
+  All are filled as the file has them. 13,428 keep at least one pixel: polygon 533 of H4_S2.1.0H is a copy of
+  polygon 534 and lies under it
+- >-
+  smoke warns that the labels' dtype uint16 is not the record's float64: the record's dtype is that of the
+  polygon vertices, the arrays hold the ids of the filled polygons
+- >-
+  no voxel size bound: neither the JPEGs nor the JSON carry one (the record's 31.847 nm per pixel is from the
+  deposit README's 0.031847 um/px at 100x)

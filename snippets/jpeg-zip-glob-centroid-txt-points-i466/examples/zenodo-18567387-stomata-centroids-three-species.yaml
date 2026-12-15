@@ -1,0 +1,104 @@
+record: zenodo-18567387-stomata-centroids-three-species
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7beedd4f41fb2e01fddd7ef5332b22db27a92bc1
+raw:
+- snippet: jpeg-zip-glob-centroid-txt-points-i466
+  urls:
+  - https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content
+  params:
+    glob: StomataImagesCentroidsDataset/Light (Ctenanthe)/*10x.jpg
+- snippet: jpeg-zip-glob-centroid-txt-points-i466
+  urls:
+  - https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content
+  params:
+    glob: StomataImagesCentroidsDataset/Light (Trandescantia)/*[0-9].jpg
+    exclude: '*/natural/tzn5.jpg'
+- snippet: jpeg-zip-glob-centroid-txt-points-i466
+  urls:
+  - https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content
+  params:
+    glob: StomataImagesCentroidsDataset/Light (Trandescantia)/natural/tzn5.jpg
+- snippet: jpeg-zip-glob-centroid-txt-points-i466
+  urls:
+  - https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content
+  params:
+    glob: StomataImagesCentroidsDataset/C02 (Callisia Repens)/*[0-9].jpg
+labels:
+- snippet: jpeg-zip-glob-centroid-txt-points-i466
+  urls:
+  - https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content
+  params:
+    glob: StomataImagesCentroidsDataset/Light (Ctenanthe)/*10x.jpg
+    points: '{stem}Lcentroids.txt'
+  pairs_with: 0
+  label_key: manual_gt-stoma-points
+  segmentation_type: instance
+- snippet: jpeg-zip-glob-centroid-txt-points-i466
+  urls:
+  - https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content
+  params:
+    glob: StomataImagesCentroidsDataset/Light (Trandescantia)/*[0-9].jpg
+    exclude: '*/natural/tzn5.jpg'
+    points: '{stem}Lcentroids.txt'
+  pairs_with: 1
+  label_key: manual_gt-stoma-points
+  segmentation_type: instance
+- snippet: jpeg-zip-glob-centroid-txt-points-i466
+  urls:
+  - https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content
+  params:
+    glob: StomataImagesCentroidsDataset/Light (Trandescantia)/natural/tzn5.jpg
+    points: '{stem}Lcentroids.txt'
+  pairs_with: 2
+  label_key: manual_gt-stoma-points
+  segmentation_type: instance
+- snippet: jpeg-zip-glob-centroid-txt-points-i466
+  urls:
+  - https://zenodo.org/api/records/18567387/files/StomataImagesCentroidsDataset.zip/content
+  params:
+    glob: StomataImagesCentroidsDataset/C02 (Callisia Repens)/*[0-9].jpg
+    points: '{stem}Lcentroids.txt'
+  pairs_with: 3
+  label_key: manual_gt-stoma-points
+  segmentation_type: instance
+reasons:
+- >-
+  jpeg-zip-glob-centroid-txt-points-i466 for the raws instead of the draft's jpeg-zip-glob: an example binding
+  names the snippet it tests throughout, and this snippet's image form reads the same members into the same
+  planes (urls, glob and member-name order as jpeg-zip-glob; every image equal to imagecodecs' decode). The
+  arrays are zcyx, c the three samples R, G, B of a colour JPEG, z one image per plane and not depth (record
+  dimensionality 2D)
+- >-
+  raw split by species folder as in the draft: Ctenanthe images are 1920x2560x3, Tradescantia and Callisia
+  1038x1388x3 (record technical.arrays), and an array has one size
+- >-
+  exclude '*/natural/tzn5.jpg' on raw 1 and label 1, and raw 2 / label 2 for that one image: 'Light
+  (Trandescantia)/natural/tzn5.jpg' is 1034x1336 where the other 17 Tradescantia images are 1038x1388 (read
+  from the frame header of all 69 images; the record says 1038x1388 for all). The draft's raw 1 passed smoke
+  only because smoke reads plane 0; a read of that plane raises. Its table and its marker image tzn5L.jpg are in
+  its own 1034x1336 grid (largest x 1332.2, y 1017.5)
+- >-
+  globs end in 10x.jpg / [0-9].jpg (draft) so that the <name>L.jpg marker images (record role other) are not
+  taken as images
+- >-
+  points '{stem}Lcentroids.txt' on every label: the table of an image lies in its folder under the image's name
+  without .jpg followed by Lcentroids.txt (record alignment_notes; 'tzn2.0.jpg' -> 'tzn2.0Lcentroids.txt',
+  'cala24h2.110x.jpg' -> 'cala24h2.110xLcentroids.txt'). All 69 images have one. glob and exclude are those of
+  the raw each label pairs with, so the planes are the same images in the same order
+- >-
+  no radius: the tables give positions and no size, so a point marks the one pixel (floor(y), floor(x)) that
+  holds it, with its 1-based row number; the label is a points table (record encoding points-table)
+- >-
+  frame checked on the files: the marker image <name>L.jpg, white with a black dot per stoma, has a mean of 0.6
+  to 1.5 of 255 under its table's points against 240 to 253 with x or y mirrored or the points moved 40 px
+  (tzn1, tzn2.0, tzn5, callisia1, CO2H1), so x is the column and y the row from the upper left corner with no
+  flip or offset. Ctenanthe has no marker images and its tables no header: the first column reaches 2548 on
+  images 1920 high, so it is x, and rings drawn at the points on cala24h2.110x.jpg and cala4h3.210x.jpg lie on
+  the stomata. Whether those whole numbers count from 0 or 1 the files do not say; they are read from 0
+- >-
+  label_key manual_gt-stoma-points and segmentation_type instance as the draft proposed: annotations.source
+  manual, class 'stoma centroid'. instance is the placeholder for a points table: a pixel holds the number of
+  its point in the plane, one pixel per point, a position and not the outline of a stoma
+- >-
+  no voxel size: the JPEGs and tables state none and the species differ (record voxel_size_nm null; 347 nm for
+  Ctenanthe on the Zenodo page, which its burned-in 100 um scale bar of about 290 px agrees with)

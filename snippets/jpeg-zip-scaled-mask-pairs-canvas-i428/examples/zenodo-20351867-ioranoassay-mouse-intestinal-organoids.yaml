@@ -1,0 +1,73 @@
+record: zenodo-20351867-ioranoassay-mouse-intestinal-organoids
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7fef2f64397612abefb9fb8df5bfa71b2e6c907c
+raw:
+# raw 0: the 28 validation brightfield pictures (14 Ctrl, 14 DSS), (28, 1082, 1428) uint8
+- snippet: jpeg-zip-scaled-mask-pairs-canvas-i428
+  urls:
+  - https://zenodo.org/records/20351867/files/iOrganoAssay%20v1.1.0.zip::iOrganoAssay v1.1.0/6.Validation/*/*_BF.jpg
+  params:
+    read: image
+    canvas: [1082, 1428]
+labels:
+# label 0: the manual masks of raw 0 on the pictures' grid, (28, 1082, 1428) uint8, 0/1
+- snippet: jpeg-zip-scaled-mask-pairs-canvas-i428
+  urls:
+  - https://zenodo.org/records/20351867/files/iOrganoAssay%20v1.1.0.zip::iOrganoAssay v1.1.0/6.Validation/*/*_GT.jpg
+  params:
+    read: mask
+    images: iOrganoAssay v1.1.0/6.Validation/*/*_BF.jpg
+    canvas: [1082, 1428]
+  pairs_with: 0
+  label_key: manual_gt-organoid-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: the 28 validation brightfield pictures 6.Validation/{Ctrl,DSS}/*_BF.jpg (14 Ctrl, 14 DSS), the only images of
+  the deposit with manual ground truth (record). Bound as the draft has it, a member glob url, which io.expand
+  resolves; the snippet fetches each member with io.fetch and never opens the zip. The BadZipFile the match met is
+  not a fault of the zip: zipfile reads its directory through io.open of the zip url (1264 entries), and harness
+  list reads it the same way. jpeg-zip-glob and jpeg-zip-grey-canvas-glob-krokicki-91 take the zip as the url and
+  the pattern as params.glob; given a member glob url they expand it and hand zipfile the first JPEG'
+- 'read image: the pictures as one grey plane each, zyx (28, 1082, 1428) uint8. The files are 3-component JPEGs of a
+  grey micrograph: read here, red, green and blue are the same in 99.4% to 100% of the pixels of every one of the
+  28 (6 files have no differing pixel), and every differing pixel lies in the bottom 45 rows, where the file name
+  and a scale bar are drawn with coloured fringes. The snippet returns the green sample and refuses a file whose
+  samples differ in more than 2% of its pixels'
+- 'labels: *_GT.jpg of the same stems, read mask with images naming the pictures (the raw''s glob): a mask belongs
+  to the picture with the same name between ''iOrganoAssay v1.1.0/6.Validation/'' and ''_GT.jpg'' / ''_BF.jpg'', all
+  28 pair, and the planes are in the pictures'' order. The masks are black and white saved as 3-component JPEGs
+  (three samples the same in every pixel of all 28; 0.1% to 0.3% of the pixels between 64 and 191), thresholded
+  at 128 to 0/1, zyx'
+- 'masks on the pictures'' grid: each mask is stored at about two thirds of its picture (606x908 to 721x856 against
+  909x1360 to 1082x1284; the factors are 1.4978 to 1.5022 and the two of a pair differ by at most 1.33 mask pixels
+  over the image, which is rounding). The snippet checks that from the two JPEG headers of each pair and takes for
+  picture pixel (y, x) the mask pixel ((2y+1)h//2H, (2x+1)w//2W), nearest neighbour, so values stay 0/1. Read
+  through the snippet without canvas, all 28 pairs pass the check at open; all 28 planes of both arrays equal a
+  separate decoding of the members put through the same formula. That the masks lie on the pictures was looked
+  at, not assumed: the outline follows the organoid edge on the overlays of Ctrl_01, DSS_01, DSS_03, DSS_04 and
+  DSS_09 and on the 4 test crops, and in every one of the 28 pairs the picture is darker inside the mask than
+  outside (mean grey lower by 76 to 132)'
+- 'frame lines: Ctrl_01_GT.jpg and DSS_06_GT.jpg have a last row that is white over the whole width (the row above
+  it is black), the frame of the export. The snippet reads such an edge line as 0; with that, no mask of the 28
+  touches its picture''s border. The masks cover 7.5% to 26.4% of their pictures (median 16.8%)'
+- 'canvas [1082, 1428] on both arrays: the pictures have 28 different sizes (909 to 1082 high, 1116 to 1428 wide;
+  record shape_varies), so each sits unchanged in the centre of a plane with 0 around it, the mask the same way.
+  The canvas is the largest height and width, as the snippet measured it when opened without canvas (harness smoke
+  then reports raw and labels [28, 1082, 1428]). It is given because measuring fetches all 56 files at open and
+  zenodo.org limits requests per address: here 84 member requests took 13 minutes, most of them answered 429 first.
+  With it smoke fetched 480,828 bytes in 40 s; a pair is then checked when its plane is read. 11.5% of the planes is
+  fill, which is 0 in both arrays and not data; a human should decide whether crops that show it are wanted'
+- 'label_key manual_gt-organoid-semantic, segmentation_type binary, as in the draft: the record calls *_GT.jpg manual
+  ground truth, the class is the organoid, binary folds into semantic. Seen on the overlays: a mask marks the
+  organoid in the middle of its picture; organoids cut by the picture''s border (Ctrl_01 top right, DSS_04 right,
+  DSS_03 and DSS_09 top left) are not marked, so the labels are not exhaustive'
+- 'voxel size: none. The snippet reports None (a JPEG''s density is a print size) and the record found none. A scale
+  bar labelled 20 um is drawn into the pictures (bottom left of Ctrl_01); nothing is derived from it'
+- 'not bound: *_Seg.jpg, the automatic segmentation at the masks'' size (the snippet would read it as it reads GT);
+  1.Microscopy/*.png and 4.Microscopy High Resolution TIFF/*.tif have no masks; 2.Segmentation and 5.Segmentation
+  High Resolution JPEG are overlay renderings (record)'
+- 'tested from zenodo.org: harness smoke ok, raw and labels [28, 1082, 1428]; the planes of Ctrl_01 (713x886 mask
+  on a 1069x1329 picture) and of DSS_01 (680x919 on 1019x1378) read against their pictures; harness crop --n 4
+  made 4 crops, 2 placed on annotation, whose label outlines lie on the organoid edge'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

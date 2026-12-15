@@ -1,0 +1,37 @@
+record: zenodo-17120603-nantex-smlm-shareloc
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: cf400293f13d5d5c33671dd268ce2926d47351c5
+raw:
+  # MIC (microtubules): 19 images in MIC_test/, MIC_train/, MIC_val/, each of its own size
+  - snippet: png-rar5-glob-i525
+    urls:
+      - "https://zenodo.org/api/records/17120603/files/NanTex%20SRM%20Dataset%20%E2%80%94%20SMLM%20I%20(ShareLoc).rar/content"
+    params:
+      members: "MIC_*/*.png"
+      size: canvas
+  # ACT (actin): 5 images in ACT_test/, ACT_train/, ACT_val/, each of its own size
+  - snippet: png-rar5-glob-i525
+    urls:
+      - "https://zenodo.org/api/records/17120603/files/NanTex%20SRM%20Dataset%20%E2%80%94%20SMLM%20I%20(ShareLoc).rar/content"
+    params:
+      members: "ACT_*/*.png"
+      size: canvas
+  # LNP (lipid nanoparticles): 7 images in LNP_test/, LNP_train/, LNP_val/, all 2653 x 2653
+  - snippet: png-rar5-glob-i525
+    urls:
+      - "https://zenodo.org/api/records/17120603/files/NanTex%20SRM%20Dataset%20%E2%80%94%20SMLM%20I%20(ShareLoc).rar/content"
+    params:
+      members: "LNP_*/*.png"
+labels: []
+reasons:
+  - "png-rar5-glob-i525 instead of the draft's tiff-rar5-glob-krokicki-133: the data are 31 PNG members of one RAR 5 archive (first bytes 52 61 72 21 1a 07 01 00; not solid, 24 members stored and 7 compressed with method 3). The catalog's RAR 5 readers find the members and refuse them as not TIFF or not JPEG (the match agent's report), and its PNG readers open zip, tar and 7z. This snippet lists the archive from its headers by range and decodes the chosen PNG members, unpacking the compressed ones with its own RAR 5 decoder; all 31 members read through it equal a separate decoding"
+  - "urls are the archive's plain url and the members are named by params.members, as in the draft: the <url>::<member> form is a zip member's address, which the harness expands through a zip directory and fails on for a RAR ('File is not a zip file')"
+  - "three raws by class prefix instead of the draft's one glob MIC_train/*.png: the record's raw array is */*.png, all 31 images in nine folders <class>_<train|val|test>/, and the draft took 13 of them. members MIC_*/*.png (19 images), ACT_*/*.png (5) and LNP_*/*.png (7) together are the 31. The three classes are bound apart because their images differ in size by class (LNP 2653 x 2653, ACT and MIC about 3800 x 3800), so that each canvas stays close to its images; the train, val and test folders of a class are one array, in name order (test, train, val; digit runs as numbers), since the harness makes its own splits. z is that order of independent 2D images (record dimensionality 2D), not depth"
+  - "size canvas on raw 0 and raw 1: the 31 images have 25 sizes (record shape_varies), the 19 MIC images 19 of them, from [3743, 3796] and [3784, 3693] to [3918, 3944] (height, width), and the 5 ACT images 5, from [3782, 3795] to [3821, 3795]; the snippet reads them from every member's PNG header at open, and without size it raises and lists them. One array per size would be 24 raws of one image each. With canvas every plane of raw 0 is 3918 x 3944 and of raw 1 3821 x 3798, the largest height and the largest width of the array's members; each file is unchanged at the top left of its plane and the rest of the plane is 0"
+  - "the planes of raw 0 and raw 1 are padded: 6.1% of raw 0 and 0.7% of raw 1 is fill, a band of up to 175 rows at the bottom and up to 251 columns at the right of a MIC plane (39 rows and 11 columns of an ACT plane). The fill is 0, which is also the images' own background (they are 27% to 99% zeros), so it cannot be told from data by its value: a plane's image extent is its file's height and width. A crop at the right or bottom edge of a plane can hold some fill; nothing is cropped or resampled. A human should decide whether that is acceptable; one array per image (size [height, width]: 24 entries of one image each in place of these two) is the reading without fill"
+  - "raw 2 has no size: the 7 LNP images are all 2653 x 2653, so the array is the files as they are, zyx (7, 2653, 2653), with no fill"
+  - "one canvas over all 31 images (members */*.png) was not chosen: it would be 3918 x 3944 and 17% fill, the LNP images covering 46% of their planes"
+  - "every image is an 8-bit grey PNG (colour type 0, not interlaced, chunks IHDR, IDAT and IEND only), uint8 with values 0 to 255 in all 31, as the record states; there is no channel choice and no axis override"
+  - "no labels bound, as drafted: the record has image-level class labels only (the folder prefix ACT, LNP or MIC), no masks. The class of a plane is its array here: raw 0 MIC (microtubules), raw 1 ACT (actin), raw 2 LNP (lipid nanoparticles)"
+  - "voxel size: the snippet reports None. The PNGs have no pHYs chunk or other calibration, and the record sets none (the paper's 10 nm/pixel rendering is followed by a rescaling it gives no value for)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

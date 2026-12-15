@@ -1,0 +1,11 @@
+name: jpeg-tarbz2-glob-i487
+spec_version: 1
+summary: One JPEG per member from the members of bzip2-compressed tar archives (.tar.bz2) chosen by a glob over their names, stacked along z in the order of their names (digit runs as numbers); a colour JPEG's samples are a c axis (zcyx, RGB uint8), a grey one is a plane (zyx). Where the chosen JPEGs differ in height and width, `shape` names the size whose members are the array, one array per size and no pixel added, and the error raised without it lists each size with its number of members. Each archive is staged whole, its bzip2 blocks are indexed and every chosen member's JPEG header read at open, and a read inflates only the blocks holding the member asked for.
+formats: [jpeg]
+containers: [http, s3]
+params:
+  members: {type: str, required: false, doc: "glob over the tar member names (fnmatch syntax, case-sensitive; `*` also crosses `/`; a leading ./ of a name is dropped), e.g. dataset/Predator/*.jpg; applied to every url's archive. Default: every regular member whose name ends in .jpg, .jpeg or .jpe (any case), macOS `._` files left out. When nothing matches, the error lists the archive's members by folder"}
+  shape: {type: list, required: false, doc: "[height, width] in pixels: the chosen JPEGs of exactly this size are the array and the others are left out of it, to be read by another array with their size. Needed only where the chosen JPEGs differ in size: open then fails and lists each size with its number of members and one member's name, and a shape that no member has fails with the same list. Say in the binding how many members each array holds; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-14991205-sinfnet-nematodes-protists]
+supersedes: null

@@ -1,0 +1,53 @@
+record: figshare-24712389-opisthorchis-viverrini-egg-detection
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7beedd4f41fb2e01fddd7ef5332b22db27a92bc1
+raw:
+- snippet: tiff-jpeg-voc-zip-glob
+  urls:
+  - https://ndownloader.figshare.com/files/43420104::03_obj_det_testing_dataset/*.tif
+  params: {}
+labels:
+- snippet: tiff-name-boxes-zip-glob-i471
+  urls:
+  - https://ndownloader.figshare.com/files/43420101::04_bounding_box_expert/*.tif
+  params:
+    order: [y_min, y_max, x_min, x_max]
+    inclusive: true
+    shape: [1920, 2448]
+  pairs_with: 0
+  label_key: manual_gt-opisthorchis_viverrini_egg-instance
+  segmentation_type: instance
+reasons:
+- 'raw: the 148 full-field test TIFFs (record technical.arrays 03_obj_det_testing_dataset/*.tif,
+  1920x2448 RGB uint8, uncompressed TIFF in deflated zip members) bound as one zip member glob
+  with tiff-jpeg-voc-zip-glob, as in the draft; RGB samples kept as c, one file per z, shape
+  [148, 3, 1920, 2448]'
+- 'label: the expert boxes exist only as four numbers in the member names of
+  04_bounding_box_expert/<stem>[a, b, c, d].tif (no annotation file in the deposit), so the
+  label is tiff-name-boxes-zip-glob-i471 on that glob: one plane per name, the box filled with
+  1. Each image has exactly one box (148 names, 148 distinct stems), so the object number is 1
+  on every plane: segmentation_type instance, label_key manual_gt-opisthorchis_viverrini_egg-instance
+  (record: class 1 Opisthorchis viverrini egg, boxes drawn by the expert). A filled rectangle
+  is not an egg outline: a consumer must not take it for a pixel-accurate mask'
+- 'order [y_min, y_max, x_min, x_max], not the record''s guess [y1, x1, y2, x2]: in all 148
+  names a < b and c < d, b is at most 1795 (1920 rows) and d reaches 2383 (2448 columns), so
+  it is the only one of the 24 orders in which every name is a box inside the grid (the
+  snippet''s error for another order lists it alone). Confirmed on pixels while testing: every
+  one of the 148 expert TIFFs was decoded, and its burned-in rectangle (pure red 237, 28, 36,
+  a 5 px outline) has the bounding box rows a..b, columns c..d exactly'
+- 'inclusive true: in all 148 expert TIFFs the red outline covers rows a..a+4 and b-4..b and
+  columns c..c+4 and d-4..d, and the count of red pixels is that of a 5 px outline of the
+  rectangle a..b x c..d with both ends inside, so b and d are the last row and column of the
+  box, not one past it'
+- 'shape [1920, 2448]: the y, x of the raw (smoke: raw shape [148, 3, 1920, 2448]) and of all
+  148 expert TIFFs (all headers read while testing: 1920 x 2448 x 3 uint8). Given as a param
+  so that the label is made from the zip listing alone; without it the snippet would stage each
+  8 MB expert TIFF for its header only'
+- 'pairing: the label planes are ordered by the member name up to the bracket (the stem), the
+  raw planes by the member name without its extension. The 148 stems of the two zips are the
+  same set (Ov(Pt)_NNNN, Ov(Pt)_NNN, Ov_NNN) and the two orders were compared while testing
+  and are identical, so z index k of the label is the box of z index k of the raw; on 3 pairs
+  the expert TIFF differs from the raw TIFF of the same stem only in the red outline'
+- 'not bound: the classification patches (01_im_recog_training_dataset, 02_im_recog20crop: 200x200
+  PNG, class from the folder name) carry no pixel label; 05_bounding_box_model, 06_heatmap_model
+  and 07_iou are model outputs, not ground truth'

@@ -1,0 +1,10 @@
+name: bmp-palette-zip-glob-i575
+spec_version: 1
+summary: Pictures kept as uncompressed 8-bit palette BMP files (one byte per pixel, an index into the file's colour table; BITMAPINFOHEADER or later, BI_RGB), from zip members or an HTTP directory chosen by glob (or plain URLs), one file per z plane in binding order, every pixel mapped through its file's own colour table - zyx uint8 (the grey value of the pixel's table entry) where the first file's table is grey, zcyx with c = R, G, B where it has colours. All files of an array have one height and width (nothing is padded); `count` pins their number. Refuses 24-bit, 1/4/16/32-bit and RLE BMP, naming the header. Access is plane; a region's rows are read by range from a stored member or plain URL, and a deflated member is fetched whole once.
+formats: [other]
+containers: [zip, http]
+params:
+  count: {type: int, required: false, doc: "the number of files (z planes) the array must have, from a complete listing. Open fails on another number and states how many files each url stands for, so a changed or incomplete listing is noticed instead of shifting z; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-16683629-candida-antifungal-brightfield]
+supersedes: null

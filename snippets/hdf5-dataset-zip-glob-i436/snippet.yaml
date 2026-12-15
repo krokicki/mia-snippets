@@ -1,0 +1,10 @@
+name: hdf5-dataset-zip-glob-i436
+spec_version: 1
+summary: One 2-D numeric dataset (params.key, e.g. raw_data or rosettes_binary) of each HDF5 file, from zip members or an HTTP directory chosen by glob (or single members and plain urls), one file per z plane in sorted name order (zyx; yx for one file). For sets that keep one image per HDF5 file with its masks beside it as further datasets, so the raw and each label are bound with the same urls and their own key and plane k of each is the same file. Read with h5py, by range where the file allows it and staged whole where it does not (a deflated member); opening reads the first file only, every file must have the first file's shape and dtype, and a file that differs raises at read of its plane. Values as stored; voxel size None.
+formats: [hdf5]
+containers: [zip, http]
+params:
+  key: {type: str, required: false, doc: "HDF5 path of the dataset to read from every file, e.g. 'raw_data' or 'labels/cells'; it must be a 2-D array of numbers (bool, integer or float; first dimension y, second x) of the same shape and dtype in every file. The snippet does not open without it: a binding that leaves it out, or names something the file does not hold, is refused with the first file's numeric datasets listed (name, dtype, shape), and the key is chosen from that list. One array per key: the raw and each label dataset of the same files are separate entries with the same urls"}
+requires: [numpy, h5py]
+tested_on: [zenodo-20308039-nematostella-epidermis-rosette-masks]
+supersedes: null

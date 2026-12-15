@@ -1,0 +1,22 @@
+record: s-biad1989-colopola-colorectal-polarimetry
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: dd40a37565ab8a793d272570345e74e283ba3001
+raw:
+  # the 288 healthy slices, 36 polarization-state images each: zyx (10368, 1024, 1280) uint8
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/989/S-BIAD1989/Files/full_list2.tsv"]
+    params: {glob: "normal/*/*.tif", sample: 0, count: 10368}
+  # the 284 cancer slices, 36 polarization-state images each but 35 in CLC12007: zyx (10223, 1024, 1280) uint8
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/989/S-BIAD1989/Files/full_list2.tsv"]
+    params: {glob: "cancer/*/*.tif", sample: 0, count: 10223}
+labels: []
+reasons:
+  - "No label arrays: the record's only annotation is a slice-level class, given by the top folder (normal/ = 0, cancer/ = 1) and the Label column of full_list2.tsv; there is no mask, outline or point file to bind"
+  - "tiff-http-tree-glob-i514 on the url Files/full_list2.tsv, the submission's file list (one of the record's two sample urls, on the record's host): the TIFFs lie two folder levels below Files/, in 572 slice folders, and a glob url reaches one folder (the draft's Files/normal/::*/*.tif matches nothing in smoke, in harness list and in harness fetch). The snippet takes the paths from the list's Files column, one fetch of 529,824 B. It can walk the folder indexes instead (url Files/normal/, glob '*/*.tif'), and that was tested on NCL0101 and NCL0102, where it gives the same planes; it is not bound because it costs a listing per slice folder at every open (572 listings took 1325 s through the job's proxy, which dropped a quarter of the requests), and three of those listings arrived as a page without entries, which the snippet's walk refuses"
+  - "The list is taken on its word, so it was compared once with the folders while the snippet was written: the indexes of all 572 slice folders (the three empty listings asked again) hold exactly the 20,591 files the list names, 10,368 under normal/ and 10,223 under cancer/, the same 36 names in every folder but cancer/CLC12007/"
+  - "glob 'normal/*/*.tif' and 'cancer/*/*.tif': two raw arrays, one per class folder, so that the slice-level class stays readable from the array. One segment per folder level: class folder, slice folder (NCL0101, NCL0103.2, CLC23024.10), polarization state (HH.tif ... VV.tif). Planes are ordered by slice folder name and then by state name, so the 36 states of a slice are consecutive planes"
+  - "count 10368 for normal/: 288 slice folders x 36 files, the record's number. count 10223 for cancer/, one less than the record's 10,224: the list has 10,224 cancer rows, but names cancer/CLC12007/MH.tif twice, once where HM.tif would stand, and the index of cancer/CLC12007/ holds 35 files, no HM.tif. The twice-named file is one plane. A changed list then fails at open instead of shifting z"
+  - "sample 0: the files are RGBA uint8 (the snippet's error without the param: 0 (red), 1 (green), 2 (blue), 3 (unassociated alpha)), and the record says the first sample holds the signal. Measured while the snippet was written: per-sample maxima 250, 15, 19, 255 on normal/NCL0101/HH.tif, 255, 12, 21, 255 on normal/NCL0102/HH.tif and 255, 3, 8, 255 on cancer/CLC23029.3/PM.tif; means of sample 0 are 4.6, 47.0 and 10.2 against at most 0.15 for samples 1 and 2; alpha is 255 everywhere. The planes are the red sample's values unchanged"
+  - "z counts files (one polarization-state image per plane), not depth; the record's dimensionality is 2D. Voxel size: the array reports None (the TIFFs' resolution tags are a 96 dpi default), and the record's voxel_size_nm is null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

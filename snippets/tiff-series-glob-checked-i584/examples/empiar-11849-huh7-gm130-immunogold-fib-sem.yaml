@@ -1,0 +1,41 @@
+record: empiar-11849-huh7-gm130-immunogold-fib-sem
+record_commit: c6a14f6b8afee3bfcb0a1dcba45cb42ac34fa40e
+snippets_commit: 7d52511d881771692aa9fdcc7c398048f2d98085
+raw:
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11849/data/Images/::Huh7_GM130_OTO_*.tif
+  params:
+    count: 564
+labels:
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11849/data/Labels/::Labels_R01_immuno_signal_*.tif
+  params:
+    count: 564
+  pairs_with: 0
+  label_key: auto_pred-immunogold_particle-semantic
+  segmentation_type: binary
+reasons:
+- 'snippet tiff-series-glob-checked-i584 for both arrays: record.yaml technical.arrays gives one single-page uint8
+  LZW YX TIFF (1397x3269) per z slice in data/Images and data/Labels, stacked in name order along z; the record''s
+  download_url is a directory, so each series is bound as one glob url over its folder. tiff-series-glob reads the
+  same urls, but a stage job on it died after 6.3 h on an unnamed label file that reached the reader shorter than
+  its header says (tifffile ''invalid offset to first page 33138'', then a bare IndexError), and a describe pass
+  ended with ''ProxyError: 502 Bad Gateway'' after its 4 tries: ftp.ebi.ac.uk drops and cuts connections over a
+  pass of 1,128 files. This snippet checks each file against its own header when it opens it, raises ShortFile
+  with the url, the size seen and the offset wanted, tries a failed request 8 times over three minutes, and names
+  the url in an error that stays'
+- 'count 564 on both arrays: record technical.layout lists 564 files in each folder
+  (Huh7_GM130_OTO_001..564.tif, Labels_R01_immuno_signal_001..564.tif) with listing_complete true; harness list
+  of each glob returned 001..564, and smoke opens both as (564, 1397, 3269)'
+- 'pairs_with 0: record alignment_notes say Labels_R01_immuno_signal_NNN.tif pairs with Huh7_GM130_OTO_NNN.tif
+  (same slice number), identical shapes, alignment same-grid; both globs are ordered by that number'
+- 'label_key auto_pred-immunogold_particle-semantic: annotations.source automatic (DeepMIB segmentation) ->
+  auto_pred; class id 1 ''immunogold particle'' from the label array''s classes; encoding binary -> semantic in
+  the key'
+- 'segmentation_type binary: record label array encoding binary, value_range [0, 1]; harness describe --binding
+  --planes 120 on this binding ended ok and measured id 1 only (id_min 1, id_max 1) on the 100 label planes its
+  report lists, 0.006%-0.51% nonzero, 3-65 components per plane (a class id, not instance ids)'
+- voxel size 4 x 4 x 8 nm (x, y, z) comes from record imaging.voxel_size_nm; the files state none (their
+  resolution tags are a print size, and the snippet returns voxel_size_nm None), no override given

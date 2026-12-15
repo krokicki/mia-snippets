@@ -1,0 +1,189 @@
+record: zenodo-23857687-mitofi-mitochondria-morphology-labels
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 55da794480c05a7a952074388f11b2022e420923
+raw:
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_0?_[lo]*.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_1[2-5]_*.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_[23][!04]_[lo]*.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_1[01]_olympus.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_24_leica.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_05_allen.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_17_allen.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_18_allen.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_19_allen.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_20_allen.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_30_allen.tif"]
+    params: {}
+  - snippet: tiff-zip-staged-glob-krokicki-53
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_31_allen.tif"]
+    params: {}
+labels:
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_0?_[lo]*.tif"
+      count: 8
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_1[2-5]_*.tif"
+      count: 4
+    pairs_with: 1
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_[23][!04]_[lo]*.tif"
+      count: 9
+    pairs_with: 2
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_1[01]_olympus.tif"
+      count: 2
+    pairs_with: 3
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_24_leica.tif"
+      count: 1
+      axes: yx
+    pairs_with: 4
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_05_allen.tif"
+      count: 1
+      axes: yx
+    pairs_with: 5
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_17_allen.tif"
+      count: 1
+      axes: yx
+    pairs_with: 6
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_18_allen.tif"
+      count: 1
+      axes: yx
+    pairs_with: 7
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_19_allen.tif"
+      count: 1
+      axes: yx
+    pairs_with: 8
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_20_allen.tif"
+      count: 1
+      axes: yx
+    pairs_with: 9
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_30_allen.tif"
+      count: 1
+      axes: yx
+    pairs_with: 10
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-i563
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_31_allen.tif"
+      count: 1
+      axes: yx
+    pairs_with: 11
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+reasons:
+- 'Only the scribbles zip is bound (from the draft): the 500 fields of MitoFI_pilot_images_deflate.zip carry
+  image-level morphology classes in CSV tables (record arrays[1], encoding other), which are not pixel labels. The
+  pixel labels are the ilastik brush strokes on the 31 fields of MitoFI_scribbles_ilastik.zip, which the record
+  lists (layout.tree, notes) without describing them as an array.'
+- 'label snippet ilastik-pixel-labels-zip-i563 instead of the draft''s ilastik-pixel-labels-zip-krokicki-368: the
+  lanes of this project are grey images stated as axes yx with a shape of two entries, and their label blocks have
+  three (y, x and the channel 0:1, e.g. blockSlice [345:506,252:504,0:1] with shape [161, 252, 1]), which -368
+  refuses at open. -i563 reads such blocks and is otherwise that snippet: planes by the images glob, the lane by
+  filePath or nickname, zeros where nothing was painted, values as stored.'
+- 'One raw/label pair per image size (from the draft), because the raw snippet needs one size per array: the
+  project states 1024x1024 for 21 fields (00-04, 06, 07, 09, 12-15, 21-23, 25-29, 32), 512x512 for 3 (10, 11, 24)
+  and seven sizes for the 7 Allen fields (05 334x275, 17 331x338, 18 310x240, 19 319x318, 20 251x357, 30 282x305,
+  31 371x276); the TIFF headers say the same. One array on a canvas (params.canvas with a canvas raw) was not
+  chosen: a 251x357 field would be a tenth of a 1024x1024 plane and the rest of it padding.'
+- 'The 1024x1024 fields are three arrays (8 + 4 + 9 files) and the 512x512 fields two (2 + 1), because the label
+  snippet takes one fnmatch pattern and no single pattern selects those files only (from the draft; counts from the
+  zip''s listing).'
+- 'images: each label takes its raw''s glob, so its planes are the raw''s files. Both order them the same: the raw
+  by file name with digit runs as numbers, the label by member name as strings, which agree for these zero-padded
+  names (the label snippet raises and asks for params.order where they do not).'
+- 'count on every label: the number of files its glob matches in the zip''s listing, so that a changed zip fails at
+  open instead of shifting planes.'
+- 'axes yx on the eight labels of one file (field_24_leica and the seven Allen fields): the raw snippet
+  tiff-zip-staged-glob-krokicki-53 drops the z axis for a single member, and a label must have its raw''s axes.
+  Without it the label is zyx with z of 1.'
+- 'label_key manual_gt-mitochondria-semantic, segmentation_type semantic (from the draft): the strokes were painted
+  by hand in ilastik and the values are class ids as stored, 0 not labelled, 1 Mitochondria, 2 Background
+  (PixelClassification/LabelNames). They are scribbles, not a segmentation: 83029 of 23464111 pixels are labelled
+  (13643 Mitochondria, 69386 Background) on 30 of the 31 fields; field_26_leica has no stroke and is a plane of
+  zeros.'
+- 'smoke warns that the labels'' dtype uint8 is not the record''s "unknown": the record''s label array describes
+  the CSV tables, not the scribbles.'
+- 'Checked on all 12 pairs: every label array equals an independent painting of the project''s blocks with h5py
+  (file by filePath), every raw array equals the TIFFs of the same files in the same order, and 720 regions (ints,
+  slices of both directions, steps) equal numpy indexing of the whole array. Alignment with the raw: of the 19
+  Olympus and Leica fields that have strokes of both classes, the mean raw value under the Mitochondria strokes is
+  1.9 to 94 times the mean under the Background strokes on 17 (1640 against 84 on field_00_leica), and on 16 of
+  those that ratio is larger as bound than with the label flipped in y, flipped in x or transposed (not on
+  field_25_leica: 855 against 386 as bound). On field_13_olympus and field_27_leica it is the other way round
+  (467 against 974): Background was painted inside the nuclei, which are brighter than the thin peripheral
+  mitochondria marked there; an overlay of field_13 shows the strokes following the nuclear outlines and the
+  tubules. The seven Allen fields have too little contrast between the classes for this test (ratios 0.99 to
+  1.42).'

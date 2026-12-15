@@ -1,0 +1,41 @@
+record: zenodo-21931379-hcci-sem-phase-segmentation
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 26d52f4e98081b17e0c34f80da0f65c13b28bf3a
+raw:
+- snippet: png-colour-class-masks-zip-canvas-i439
+  urls:
+  - https://zenodo.org/records/21931379/files/HCCI%20Dataset%20.zip?download=1
+  params:
+    glob: Images/[0-9]*.png
+    alpha: ignore
+    canvas: [2019, 2889]
+labels:
+- snippet: png-colour-class-masks-zip-canvas-i439
+  urls:
+  - https://zenodo.org/records/21931379/files/HCCI%20Dataset%20.zip?download=1
+  params:
+    glob: Images/[0-9]*.png
+    masks: ../Masks/{stem}_Mask.png
+    colours:
+    - [0, 0, 255]
+    - [0, 255, 255]
+    - [255, 0, 255]
+    - [135, 100, 65]
+    - [0, 255, 0]
+    - [255, 255, 0]
+    - [247, 148, 29]
+    canvas: [2019, 2889]
+  pairs_with: 0
+  label_key: manual_gt-phase-semantic
+  segmentation_type: semantic
+reasons:
+- "png-colour-class-masks-zip-canvas-i439 instead of the draft's png-rgb-colour-class-ids: the masks differ in height and width (12 sizes over the 774 files, 1762 to 2019 high and 1959 to 2889 wide), an array has one shape, and that snippet takes the first file's size and has no canvas (the issue's error: label zyx [774, 2019, 2764] against raw zcyx [774, 3, 2019, 2889]). This snippet puts each mask in the centre of a canvas plane, where the picture form puts its picture."
+- "The draft's pairing was wrong and is corrected: it said 'both globs sort by name as strings, so the k-th image and k-th mask have the same number'. They do not: Images/1.png sorts before Images/10.png ('.' is before '0'), Masks/1_Mask.png after Masks/10_Mask.png and after Masks/19_Mask.png ('_' is after every digit), so 772 of the 774 planes would have paired an image with another image's mask. The label therefore takes the raw's glob, Images/[0-9]*.png, and names the mask from each picture with masks '../Masks/{stem}_Mask.png' (Images/828.png -> Masks/828_Mask.png, the record's pairing rule): plane k of the label is the mask of the k-th picture, by construction, and open raises if a picture has no mask. The zip's directory has 774 Images/<n>.png and 774 Masks/<n>_Mask.png with the same 774 numbers (1 to 830)."
+- "url: the record's one zip (data.download_url) on both arrays, not the draft's member glob url for the label: the snippet chooses inside the zip by params. Raw glob Images/[0-9]*.png is the record's path_pattern (technical.arrays[0]); anchored at the folder and the leading digit so that the macOS sidecars (Images/._8.png, __MACOSX/Images/._8.png) are not matched."
+- "raw: this snippet's picture form instead of the draft's jpeg-png-zip-canvas-glob-krokicki-65 (superseded at this snippets commit by jpeg-png-zip-sizes-glob-i565, which reads the same planes with glob and canvas). The issue says the raw side works; it opens, but both of those snippets raise at read on every picture whose alpha is not 255 everywhere, the first being Images/100.png, plane 1 ('the PNG's alpha is not 255 everywhere (its minimum is 0)'). The picture form places a picture as they do (unchanged in the centre, row (height - h) // 2, column (width - w) // 2, 0 around; pictures sorted by member name as strings) and gives zcyx with c = R, G, B (record axes yxs; the three colour samples are equal on every pixel of all 774 pictures, so the micrographs are grey stored as colour, and the array keeps them as stored)."
+- "alpha ignore: all 774 pictures were decoded: each is an 8-bit RGBA PNG, and 762 are opaque everywhere. Twelve (Images/99, 100, 158, 163, 188, 189, 196, 198, 273, 426, 433, 434) have pixels that are not: 112 to 12,036 per picture, at most 0.26% of it and 60,358 in all (40,156 of them alpha 0), every one within 18 pixels of an edge of its picture - the sliver a picture leaves at its border when it is rotated or shifted in registration to its stack. Without the param the snippet raises on these planes with the count and place (Images/100.png: 1298 pixels, alpha 0..254, rows 0..1). With ignore their stored R, G, B samples are read as they are, as for every other pixel; the masks give these pixels a class like their neighbours. A HUMAN MAY PREFER them read as 0; no snippet does that."
+- "canvas [2019, 2889] on both arrays: the largest height and the largest width among the files. Either form opened without canvas reads every header and says so ('the 774 pictures are 1762 to 2019 high and 1959 to 2889 wide, in 12 sizes ... so the canvas that holds them all is [2019, 2889], of which 14% would be fill'; the label form says the same of the masks), and each of the 774 pictures has exactly its mask's height and width. The snippet checks that again for every plane it reads (mask size against the picture's header) and raises on a difference. The 12 sizes are 60 to 66 files each (2019x2764, 1983x2749, 1974x2889, 1920x2515, 1983x2679, 1762x2476, 1963x2329, 1810x2697, 1922x2860, 1792x1959, 1971x2824, 1896x2651: one per registered stack), and 14% of the array is fill (0 in raw and label; the smallest size, 1792x1959, fills 60% of its plane). A HUMAN MAY PREFER one raw and one label array per size, which has no fill but needs a snippet that selects these pictures and masks by size; this binding is the canvas the issue asks for."
+- "colours: ids 1-7 are the seven classes of Classes.txt (PALETTE) in file order: 1 Austenite_AsCast (0,0,255), 2 FreshMartensite_AsCast (0,255,255), 3 EutecticCarbides_all (255,0,255), 4 TemperedMartensite_Q980_inclSecCarb (135,100,65), 5 SecondaryCarbides_Q980 (0,255,0), 6 TemperedMartensite_Q980_pure (255,255,0), 7 RetainedAustenite_Q980_0h (247,148,29). The snippet counts ids from 1, so no class is 0 (which the harness reads as unlabelled) and the draft's unused (0,0,0) first entry is not needed. No `background`: all 774 masks were decoded and hold these seven colours and no other (every pixel of every mask is a class; 2 to 4 colours per file), so 0 occurs only in the plane around a mask, and a pixel of any other colour would raise at read."
+- "label_key: annotations.source manual -> manual_gt; the masks mark metallographic phases (record: 'phase masks', seven phase classes) -> phase; encoding rgb-colors read as class ids -> semantic."
+- "z is a stack of independent 2D micrographs (record dimensionality 2D), not depth. Voxel size None: the PNGs state none and the pixel size differs per image (Metadata_All_Samples.xlsx, record voxel_size_nm null)."
+- "The record's shapes ([1792, 1959, 4] raw, [1792, 1959, 3] label) are its one sampled pair (shape_varies true); the arrays' planes are the canvas, the raw's c is R, G, B without the opaque alpha, and the label is one id per pixel (zyx uint8) instead of the stored colour samples."

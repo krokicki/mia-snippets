@@ -1,0 +1,138 @@
+record: zenodo-6768583-mouse-intestinal-organoids-yolo
+record_commit: 0200e2ec4b08fcfb7d4fcf61cf53d8406508f355
+snippets_commit: 375601e603facafe667b8f0c283cb715bab8b8fe
+raw:
+- snippet: jpeg-yolo-boxes-zip-grey-rgb-i520
+  urls:
+  - https://zenodo.org/api/records/6768583/files/OrganoidDataset.zip/content
+  params:
+    images: OrganoidDataset/train/images/*.jpeg
+    grey_as_rgb: true
+    count: 756
+- snippet: jpeg-yolo-boxes-zip-grey-rgb-i520
+  urls:
+  - https://zenodo.org/api/records/6768583/files/OrganoidDataset.zip/content
+  params:
+    images: OrganoidDataset/val/images/*.jpeg
+    grey_as_rgb: true
+    count: 84
+labels:
+- snippet: jpeg-yolo-boxes-zip-grey-rgb-i520
+  urls:
+  - https://zenodo.org/api/records/6768583/files/OrganoidDataset.zip/content
+  params:
+    images: OrganoidDataset/train/images/*.jpeg
+    tables: OrganoidDataset/train/labels/*.txt
+    boxes: instance
+    classes:
+    - organoid0
+    - organoid1
+    - organoid3
+    - spheroid
+    zero_area_rows: 1
+    count: 756
+  pairs_with: 0
+  label_key: manual_gt-organoid-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-zip-grey-rgb-i520
+  urls:
+  - https://zenodo.org/api/records/6768583/files/OrganoidDataset.zip/content
+  params:
+    images: OrganoidDataset/train/images/*.jpeg
+    tables: OrganoidDataset/train/labels/*.txt
+    boxes: semantic
+    classes:
+    - organoid0
+    - organoid1
+    - organoid3
+    - spheroid
+    zero_area_rows: 1
+    count: 756
+  pairs_with: 0
+  label_key: manual_gt-organoid-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-boxes-zip-grey-rgb-i520
+  urls:
+  - https://zenodo.org/api/records/6768583/files/OrganoidDataset.zip/content
+  params:
+    images: OrganoidDataset/val/images/*.jpeg
+    tables: OrganoidDataset/val/labels/*.txt
+    boxes: instance
+    classes:
+    - organoid0
+    - organoid1
+    - organoid3
+    - spheroid
+    zero_area_rows: 1
+    count: 84
+  pairs_with: 1
+  label_key: manual_gt-organoid-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-zip-grey-rgb-i520
+  urls:
+  - https://zenodo.org/api/records/6768583/files/OrganoidDataset.zip/content
+  params:
+    images: OrganoidDataset/val/images/*.jpeg
+    tables: OrganoidDataset/val/labels/*.txt
+    boxes: semantic
+    classes:
+    - organoid0
+    - organoid1
+    - organoid3
+    - spheroid
+    zero_area_rows: 1
+    count: 84
+  pairs_with: 1
+  label_key: manual_gt-organoid-semantic
+  segmentation_type: semantic
+reasons:
+- 'jpeg-yolo-boxes-zip-grey-rgb-i520 for the raws and the labels, instead of the draft''s
+  jpeg-png-zip-canvas-glob-krokicki-65 and jpeg-yolo-boxes-glob: both image folders mix one-component (grey) and
+  three-component JPEGs, and one table of each split holds a row of zero width, on which jpeg-yolo-boxes-glob
+  raises. This snippet reads both kinds of JPEG into one array and has a stated rule for rows without area. One
+  snippet for raws and labels also gives both the same z order: the images matched by `images`, sorted by member
+  name'
+- 'urls: the zip itself (the record''s data.download_url), with the folders in params.images and params.tables
+  (technical.layout.tree), not the draft''s `<zip>::<glob>` urls: the snippet reads every table of an array at
+  open, and the 756 train tables lie together in 423 KB of the zip and the 84 val tables in 50 KB, one 1 MiB
+  range read each, where member urls would be 840 requests to a host that limits them (zenodo.org answered 40
+  of 42 requests of one listing with 429). The patterns are anchored at OrganoidDataset/<split>/, which keeps
+  .DS_Store, data.yaml and the __MACOSX sidecars out'
+- 'two raws: the record''s split, train (756 images) and val (84). count 756 and 84: the members each `images`
+  pattern matches in the complete listing (record layout.listing_complete, n_items 840); every image has exactly
+  one table of its stem and every table an image, which open checks'
+- 'grey_as_rgb true: read from the headers of all 840 JPEGs, train holds 300 three-component and 456
+  one-component files, val 31 and 53; all are 8-bit baseline, 960x1280, without Exif. The record''s raw array is
+  yxs with 3 samples, so each raw is zcyx with c = R, G, B, and a one-component file is its grey values in each
+  of the three, unchanged. NEEDS A HUMAN DECISION: 509 of the 840 planes are grey files given as three equal
+  channels. The three-component files are grey pictures as well, apart from the label of a burnt-in "1000 um"
+  scale bar (in the four looked at, train Image0, Image1, Image618 and val Image617, R, G and B differ in 838 to
+  1,442 of 1,228,800 pixels, all inside that label; over all 331 the mean difference between two channels is
+  under 0.02 grey levels). A one-channel array would need those files reduced to grey, which a reader does not do'
+- 'zero_area_rows 1 on the labels of each split: the snippet reads every table at open and counts the rows whose
+  width or height is 0. There are two among 23,065 rows: OrganoidDataset/train/labels/Image18.txt box 67
+  (0 0.45078125 0.7515625 0.0 0.0010416666666666667) and OrganoidDataset/val/labels/Image710.txt box 7
+  (0 0.40703125 0.16927083333333334 0.0 0.0010416666666666667), each 0 px wide and 1 px high: a click without a
+  drag. Such a row covers no pixel and is left out; the other rows keep their row numbers, so Image710 has ids
+  1..6 and 8..33. The issue knew of the val row only; the train row was found by the snippet''s open'
+- 'classes [organoid0, organoid1, organoid3, spheroid]: ids 0..3 in the order of the record''s
+  arrays[label].classes, which is `names` in the zip''s OrganoidDataset/data.yaml (nc 4). Rows per id, read at
+  open: train 10,627 / 4,962 / 2,966 / 2,041, val 1,295 / 548 / 401 / 225; no other id occurs'
+- 'boxes instance and semantic, label_key manual_gt-organoid-{instance,semantic}, segmentation_type from the
+  mode: as in the draft. One row is one hand-drawn box with a class id: instance planes hold a table''s row
+  numbers (ids restart in every plane), semantic planes class id + 1 (1 organoid0 .. 4 spheroid). They are filled
+  rectangles around organoids, not outlines; where boxes overlap the smaller is on top, and no box of the 23,063
+  painted is hidden altogether'
+- 'no canvas: all 840 images are 960x1280 (every header read), the record''s shape. No box reaches past its
+  image, so nothing needed clipping, which this snippet does not do'
+- 'tested on all files: the 840 image planes read through the snippet equal a separate decode of the same member
+  (a one-component file in each of the three channels), and the 1,680 label planes equal a separately written
+  rasteriser. The planes the issue names were read in its order, by range from zenodo.org: train plane 0
+  (Image0.jpeg, three components) then plane 378 (Image46.jpeg, one component); val labels plane 64
+  (Image758.txt, 34 ids) then plane 57 (Image710.txt, 32 ids of 33 rows). Image758.txt has 34 rows, not the 35
+  the record''s sample description gives'
+- 'voxel size unset: record voxel_size_nm is null, and JPEGs and YOLO tables carry none. The three-component
+  files show a "1000 um" scale bar; it was not measured'
+- 'not bound: OrganoidDataset/data.yaml (the class names, used for `classes`), .DS_Store and __MACOSX members'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

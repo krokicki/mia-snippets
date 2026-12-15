@@ -1,0 +1,9 @@
+name: png-region-i445
+spec_version: 1
+summary: One 8- or 16-bit PNG per array (yx, or cyx for colour), from a zip member (stored or deflated) or a plain URL, read by region without decoding the image whole - for a PNG too large to hold (a slide exported at full size, gigabytes decoded). The image data is inflated in cells of rows with a resumable mark kept at each, and only the rows and columns a region needs are unfiltered; only the PNG header is read at open, so images of different sizes are bound one entry per image.
+formats: [png]
+containers: [zip, http]
+params: {}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-11218961-he-ki67-seminoma-pairs]
+supersedes: null

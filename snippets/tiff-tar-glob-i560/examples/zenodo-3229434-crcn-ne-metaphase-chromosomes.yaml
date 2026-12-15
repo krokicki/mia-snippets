@@ -1,0 +1,32 @@
+record: zenodo-3229434-crcn-ne-metaphase-chromosomes
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 4b2f3b8855bd545313a2dfd60e6be3c36cbdde44
+raw:
+  - snippet: tiff-tar-glob-i560
+    urls: ["https://zenodo.org/api/records/3229434/files/CRCN_NE_chromosomes_dataset.tar/content"]
+    params:
+      members: "CRCN_NE_chromosomes_dataset/original_images/*.tif"
+      start: 527881216
+      count: 74
+labels:
+  - snippet: tiff-tar-glob-i560
+    urls: ["https://zenodo.org/api/records/3229434/files/CRCN_NE_chromosomes_dataset.tar/content"]
+    params:
+      members: "CRCN_NE_chromosomes_dataset/rotulated_images/*.tif"
+      start: 1226309120
+      count: 74
+      foreground: 128
+    pairs_with: 0
+    label_key: unknown-chromosome-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-tar-glob-i560: the record's only data URL is one plain, uncompressed 1.94 GB tar (data.download_url); the raw/label pairs are its members original_images/<n>.tif and rotulated_images/<n>.tif (record technical.layout, technical.arrays). The other plain-tar readers decode PNG/JPEG only, tiff-tar-zip-member needs a zip inside the tar, and the tiff-targz/tarbz2 readers need a compressed tar. The tar's plain URL is bound and the members are named by params.members, because io reads '::' as a zip member"
+  - "raw: the 74 RGB uint8 photographs original_images/1.tif .. 74.tif (1536 x 2048 x 3, uncompressed), the colour samples read as c, so the array is zcyx (74, 3, 1536, 2048), one photograph per z plane"
+  - "start 527881216 (raw) and 1226309120 (label): the bytes of the tar headers of original_images/1.tif and rotulated_images/1.tif, the first file of each folder in the tar's order. The two folders lie behind 528 MB of cut-out folders, most of them small files, which a walk from the tar's first byte reads through. Found with the snippet's listing: without members it named original_images files from byte 612825088 on and examples_cutouts/9.tif at byte 490615808 before them, and the walk from start 490615808 reached original_images/1.tif at byte 527881216; the original_images files are 9,438,208 bytes of tar each, so the folder ends at 527881216 + 74 x 9438208 = 1226308608, the header of the folder rotulated_images, whose first file follows at 1226309120"
+  - "count 74 (both): the record's number of files in each folder (technical.layout.tree, 1..74.tif), which the bytes bear out for original_images (above) and the listing from start 1226309120 for rotulated_images. It stops the walk at the folder's last file; tar stores a folder's files together, so no match lies behind it"
+  - "plane order and pairing: the tar stores the files in the order of their names as text (1, 10, 11, ..); the snippet orders both arrays by name with digit runs as numbers, so plane k of each array is file k+1.tif, and the label of original_images/<n>.tif is rotulated_images/<n>.tif (record technical.arrays[1].alignment_notes: pairs by file number, same 2048 x 1536 grid)"
+  - "foreground 128: the label files are RGB pictures saved by Photoshop, not masks: black background, white chromosomes, smoothed edges (record: 6,411 colours in file 1). The snippet gives one binary plane per file, 1 where the mean of the three samples is at least 128, that is where the pixel is at least half white. In rotulated_images/20.tif 98.53% of the pixels are 0 and 1.15% are 255; the values between are 0.32%, and 128 puts the outline in the middle of that edge (1.28% of the pixels are 1; a threshold of 1 would give 1.47%, one of 255 1.15%)"
+  - "label_key unknown-chromosome-semantic, segmentation_type binary: annotations.source is unknown; the label images are black with white chromosome regions, a binary mask, which the key folds into semantic. Touching chromosomes are one region: there are no instance ids"
+  - "the cut-out folders (colorful_cutouts, adaptative_segmentation_cutouts) are left out: they are classification crops of varying shape whose crop coordinates are not stored (record technical.arrays alignment_notes), so they pair with no raw array"
+  - "voxel size: none; the TIFF resolution tags say 300 per inch, a print size, and the record found no pixel size (voxel_size_nm null)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,90 @@
+record: zenodo-21361695-nanoparticle-counting-light-microscopy
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 26d52f4e98081b17e0c34f80da0f65c13b28bf3a
+raw:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/img_patch/*.png
+  params: {}
+- snippet: tiff-json-labels-points-zip-glob-i437
+  urls:
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/Full_size_image_annotation/IMG/*.tiff
+  params:
+    exclude: [Tianle10ng_0210, Tianle1ug_0208, Tianle1ug_0210]
+- snippet: tiff-json-labels-points-zip-glob-i437
+  urls:
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/Full_size_image_annotation/IMG/Tianle10ng_0210.tiff
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/Full_size_image_annotation/IMG/Tianle1ug_0208.tiff
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/Full_size_image_annotation/IMG/Tianle1ug_0210.tiff
+  params: {}
+labels:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/img_mask/*.png
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+- snippet: tiff-json-labels-points-zip-glob-i437
+  urls:
+  - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/Full_size_image_annotation/IMG_ANN/*.json
+  params:
+    images:
+    - https://zenodo.org/records/21361695/files/Dataset.zip::Dataset/Full_size_image_annotation/IMG/*.tiff
+    order: row-column
+    exclude: [Tianle10ng_0210, Tianle1ug_0208, Tianle1ug_0210]
+    max_outside: 3
+  pairs_with: 1
+  label_key: manual_gt-nanoparticle-points
+  segmentation_type: semantic
+reasons:
+- >-
+  img_patch/*.png and img_mask/*.png (508 files each) with png-zip-grey-glob-krokicki-92, kept from the draft,
+  which the match agent's report says already passes smoke: the two folders hold the same file names (README:
+  'Each annotation has the same filename as its corresponding image'), so the sorted globs pair plane for
+  plane. segmentation_type binary: the masks are binary dot annotations of particle centres (README; record
+  values 0 and 255)
+- >-
+  tiff-json-labels-points-zip-glob-i437 for the full-size images and their JSON files instead of the draft's
+  tiff-json-cell-cores-zip-glob-krokicki-313: that snippet pairs an annotation file with the image beside it
+  in the same folder and reads the keys scaling and cell_cores; here the JSON files are in the sibling folder
+  IMG_ANN/ and hold img_name and labels. The image form reads the single-page grey uint8 LZW TIFFs
+  (1200x1920, all 130 headers read) as zyx, one image per z plane; z is a stack of independent fields of view
+  (record dimensionality 2D)
+- >-
+  images on the points label: the urls of raw 1 as that raw lists them. The label's planes are those images in
+  that order, each with the JSON of the same file name without folders and extension (IMG/<name>.tiff and
+  IMG_ANN/<name>.json; record alignment_notes, and the README: 'Each annotation has the same filename as its
+  corresponding image'). The key img_name is not what pairs them: in 52 of the 130 files it names another image
+  (9 of them another image of this folder, 43 one that is not in the zip), and in those files the points lie on
+  the particles of the image with the file's own name, not on the image img_name names (measured on the
+  pixels, numbers in the snippet's README)
+- >-
+  order row-column: a pair is [row, column], against the README, which calls it [x, y]. In all 127 annotated
+  files the first value stays within about 1200 (the image height) and the second runs up to about 1920 (its
+  width), so column-row puts points outside in every file. The pixels agree: the local contrast at the points
+  read as [row, column] is 3.8 to 11 times the image's mean in every file, and 0.5 to 1.5 with the values swapped,
+  mirrored or shifted. So do the dataset's own masks: on the 10 images compared, every dot of
+  img_mask/<name>_<k>.png is the floored [row, column] pixel of a JSON point
+- >-
+  exclude [Tianle10ng_0210, Tianle1ug_0208, Tianle1ug_0210] on raw 1 and on its label: the JSON of these three
+  holds "labels": null. They are not images without particles: all three show particles, and they are the only
+  three images for which the dataset has no img_patch/img_mask files. An empty label plane would say 'no
+  particle here', so the label leaves them out and the raw it pairs with leaves out the same three. They are
+  bound as raw 2, by their three urls and without a label, so that the images are still read
+- >-
+  max_outside 3: 11 of the 23,959 points, in 8 files and at most 3 in one file, lie outside the 1200x1920
+  image: 5 with a row of -4 to -1, 2 with row 1200 or 1288.3, 4 with column 1920 or 1921. They are on no pixel
+  of the image and mark nothing; the other 23,948 are each marked in a pixel of their own. The dataset's own
+  masks also have no dot for 7 of them; for the other 4 they have a dot that is not the point's pixel, which
+  this binding does not copy (the snippet's README lists them)
+- >-
+  segmentation_type semantic for the points label, kept from the draft: a marked pixel holds the one class id,
+  1 = particle centre, not an object id. It is a points table: one pixel per particle, at its centre, so 0
+  means 'no centre here', not background
+- >-
+  label_key manual_gt-nanoparticle-semantic and manual_gt-nanoparticle-points, kept from the draft: the
+  annotations are dots given by human annotators (README), the class is the nanoparticle of the record's title
+- >-
+  no voxel size bound (record voxel_size_nm null): the TIFFs carry only a 72 dpi print resolution and the JSON
+  none. Synthetic_dataset.zip is not bound: the record's download_url and arrays describe Dataset.zip only

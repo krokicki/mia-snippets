@@ -1,0 +1,35 @@
+record: zenodo-20597920-irm-microtubules
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 99ed7029289f3d38349dfb4e35a4a4e1b26c4ec3
+raw:
+  # 206 training images, 706x732 to 2048x2048: 79 uint8 grey, 40 uint8 palette (grey LUT), 87 uint16 grey
+  - snippet: tiff-grey-lut-zip-canvas-glob-i493
+    urls: ["https://zenodo.org/records/20597920/files/Training_dataset.zip"]
+    params: {glob: "Training_dataset/Training_source/img_*.tif", canvas: [2048, 2048], dtype: uint16}
+  # 31 test images, 1022x1024 to 1952x1952, all uint16 grey
+  - snippet: tiff-grey-lut-zip-canvas-glob-i493
+    urls: ["https://zenodo.org/records/20597920/files/Test_dataset.zip"]
+    params: {glob: "Test_dataset/Prediction_source/img_*.tif", canvas: [1952, 1952], dtype: uint16}
+labels:
+  - snippet: tiff-grey-lut-zip-canvas-glob-i493
+    urls: ["https://zenodo.org/records/20597920/files/Training_dataset.zip"]
+    params: {glob: "Training_dataset/Training_target/img_*.tif", canvas: [2048, 2048], dtype: uint8}
+    pairs_with: 0
+    label_key: manual_gt-microtubule-semantic
+    segmentation_type: binary
+  - snippet: tiff-grey-lut-zip-canvas-glob-i493
+    urls: ["https://zenodo.org/records/20597920/files/Test_dataset.zip"]
+    params: {glob: "Test_dataset/Prediction_target/img_*.tif", canvas: [1952, 1952], dtype: uint8}
+    pairs_with: 1
+    label_key: manual_gt-microtubule-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-grey-lut-zip-canvas-glob-i493 for every array, instead of the draft's tiff-png-zip-canvas-glob-i393, which stops at the first palette file: the images differ in height and width and Training_source is not of one kind. Read from the zips, every member: of its 206 TIFFs 79 are uint8 grey (MINISBLACK), 87 uint16 grey (9 of them with a ColorMap beside MINISBLACK) and 40 uint8 PALETTE (img_100 to img_149 less the ten that are in the test set), all single-page big-endian ImageJ files, uncompressed, in deflated members. Prediction_source is 31 uint16 grey files (11 with a ColorMap); the 237 masks are uint8 grey without a colormap. This snippet reads the three kinds into one array, one image per z plane; tiff-palette-nested-zip-canvas-krokicki-75 reads a palette only when it is the plain ramp and needs one dtype"
+  - "what the palette files' values are: their stored indices, unchanged. All 40 carry one colormap, the same that sits beside the 20 uint16 MINISBLACK files of the same acquisitions (img_101 ... img_159; ImageJ Info 'c:2/2 - 20 nM tau011.nd2' and alike): 256 entries, every one grey (red = green = blue), never falling, from 0 at index 0 to 49152 at index 255 in 193 distinct levels, i.e. grey level i * 192 // 255. That is a display LUT that dims the picture, not data: applied, it would merge 256 intensities into 193, and beside 16-bit samples it cannot be the value at all. ImageJ writes an 8-bit image with a LUT other than the plain ramp as PALETTE, which is why only the 8-bit files of these acquisitions are palette files. The snippet accepts a palette only when its colormap is grey and never falls, and raises on any other with a description of it"
+  - "8 and 16 bits in one array, values unchanged: raw 0 is uint16 because 87 of its files are, and its 119 8-bit files keep their values 0..255 beside 16-bit files of 112..65535. Nothing is rescaled (a snippet does not normalise); a crop is of one image and is stretched by its own percentiles"
+  - "the planes are padded: each file's pixels are unchanged in the centre of its plane, at row (height - h) // 2 and column (width - w) // 2, and the rest of the plane is 0. The fill is not data and cannot be told from data by its value: 1,830,005 of the 413,488,027 training image pixels are 0, and 0 is the masks' background. 52.1% of raw 0 and 55.8% of raw 1 is fill. A crop drawn on these planes shows microtubules, or part of an image with black around it; a box with no image, or with an image on less than 5% of it, is dropped by the harness's content filter. A human should decide whether crops of this kind are wanted; nothing is cropped or resampled, and one array per file (474 binding entries) is the only reading without fill"
+  - "one raw and one label per zip (the record's train/test split), as in the draft; urls name the zip and the member pattern is params.glob, anchored at the *_source / *_target folder, which keeps out .DS_Store and the __MACOSX sidecars. Default key (the base name without its extension, img_N, digit runs comparing as numbers): a source and its target have the same file name (record alignment_notes), so the planes of a raw and its label are in the same order, img_2, img_3, ... img_10 (not img_10 before img_2). Checked on every member: both folders of each zip hold the same names, and all 237 pairs have one height and width, so each mask is centred exactly as its image is"
+  - "canvas [2048, 2048] (training) and [1952, 1952] (test) with dtype uint16 (raws) and uint8 (labels), the same canvas for a raw and its label: what the snippet measured itself from every header when opened without them (harness smoke reported shapes [206, 2048, 2048] and [31, 1952, 1952] and no dtype warning), and what a separate reading of the downloaded zips gives. They are stated so that a job does not take both zips whole (549,214,772 bytes fetched by that smoke; 7,220,506 with them) to open the arrays; an image larger than its canvas, or a 16-bit file in a uint8 array, would raise at read and not be cropped or cut. All 474 planes were read through the snippet and compared with a separate decoding of every member"
+  - "label_key manual_gt-microtubule-semantic, segmentation_type binary, as in the draft: annotations.source manual, record says manually drawn binary masks of microtubules, encoding binary. Every mask holds exactly the values 0 and 255, returned as stored in uint8 (the record's dtype)"
+  - "voxel size: the snippet states None, and the record's voxel_size_nm is null. The files state their own pixel sizes (ImageJ XResolution, unit micron) and they differ within each array: 64.54 nm (106 images), 73.10 nm (81), 72.22, 72.45, 65.00, 72.15, 108.22, 109.64 and 72.37 nm, and one image and two masks state none"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

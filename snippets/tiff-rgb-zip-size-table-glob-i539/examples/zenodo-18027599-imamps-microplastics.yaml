@@ -1,0 +1,32 @@
+record: zenodo-18027599-imamps-microplastics
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2b8fd5165fa762f4bf0ac270bea5f99b3044b519
+raw:
+  # raw 0: Class_1 (microplastics), 2,226 images of 2040x1528
+  - snippet: tiff-rgb-zip-size-table-glob-i539
+    urls: ["https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/*.tif", "https://zenodo.org/records/18027599/files/DATA_ImaMPs.csv"]
+    params: {size: [1528, 2040], int8_as_uint8: true}
+  # raw 1: Class_1 (microplastics), 774 images of 1016x760
+  - snippet: tiff-rgb-zip-size-table-glob-i539
+    urls: ["https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/*.tif", "https://zenodo.org/records/18027599/files/DATA_ImaMPs.csv"]
+    params: {size: [760, 1016]}
+  # raw 2: Class_0 (no microplastics), 2,046 images of 2040x1528
+  - snippet: tiff-rgb-zip-size-table-glob-i539
+    urls: ["https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/*.tif", "https://zenodo.org/records/18027599/files/DATA_ImaMPs.csv"]
+    params: {size: [1528, 2040]}
+  # raw 3: Class_0 (no microplastics), 954 images of 1016x760
+  - snippet: tiff-rgb-zip-size-table-glob-i539
+    urls: ["https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/*.tif", "https://zenodo.org/records/18027599/files/DATA_ImaMPs.csv"]
+    params: {size: [760, 1016]}
+labels: []
+reasons:
+  - "tiff-rgb-zip-size-table-glob-i539 for all 6,000 images, instead of the draft's tiff-zip-member-krokicki-17 on two of them: the images are single-page RGB uint8 TIFFs, deflated members of CLASE_0.zip (14.5 GB) and CLASE_1.zip (15.1 GB), of two sizes mixed in each folder with no pattern in the names. This snippet takes a member glob, opens from the zip's directory and the table alone, fetches one member (about 5 MB) when a plane is read, and keeps the colour as c. tiff-tiles-canvas-glob has no c axis, tiff-zip-glob-rgb collapses the colour, tiff-zip-staged-glob-krokicki-53 stages the whole zip and needs one shape"
+  - "four raws, one per zip and size, instead of one canvas: size [1528, 2040] and size [760, 1016] on each zip's glob. Each plane is then exactly its file. On one canvas of 1528x2040 a 760x1016 image fills a quarter of its plane and the other three quarters are 0 that no file holds, for 1,728 of the 6,000 planes. The sizes are the ones the snippet's error lists when the array is opened without params: [1528, 2040] (2226 files) and [760, 1016] (774 files) for CLASE_1, [1528, 2040] (2046 files) and [760, 1016] (954 files) for CLASE_0; together 6,000 planes"
+  - "DATA_ImaMPs.csv as the second url of every raw: it is the table the sizes are taken from (Name is the file's name without .tif, Size is <width>x<height>, e.g. 2040x1528 for 1528 rows of 2040). A file's own header cannot be read cheaply: the IFD lies after the pixels of these TIFFs and the members are deflated, so a header costs its whole member. The table agrees with the zips' directories for all 6,000 files (a separate reading: every member the table calls 2040x1528 is 9,360,656 or 9,363,766 bytes uncompressed, every 1016x760 one 2,318,888), and the snippet checks each file's header against its row when the file is read"
+  - "int8_as_uint8 true on raw 0: CLASE_1/MP1.tif and MP2.tif declare SampleFormat INT (int8); they are big-endian, carry more tags than the rest, and are the only two members of 9,363,766 bytes (every other 2040x1528 member of both zips is 9,360,656). Their bytes read as unsigned are an ordinary picture (MP1: 29 to 254, mean 146.8, the bright filter membrane with fibres, like MP3 and MP1664 beside it, and a histogram that is continuous across 127/128); read as signed the bright membrane wraps to negative values. So the label is wrong, not the pixels. The other three raws do not set it: their members all have the one length of their size, and a file that did declare signed samples would raise when read, not be misread"
+  - "raw kept as zcyx with c = red, green, blue (record axes yxs, channels 3, brightfield colour); z is the image, in name order as text (MP1, MP10, MP100, ...), independent pictures and not depth"
+  - "two zips kept as separate raws and not joined: the folder is the image-level class (CLASE_0 no microplastics, CLASE_1 microplastics; Label_Class in the table says the same), which is the dataset's only annotation, so a crop's raw index tells its class"
+  - "labels: none, as in the draft. The record's label array is the image-level class of DATA_ImaMPs.csv (encoding other); there is no pixel label to bind"
+  - "voxel size: none. The snippet states None (it reads no file at open, and the TIFFs carry no resolution tags); the record's voxel_size_nm is null"
+  - "what was read: through the snippet, CLASE_1/MP1664.tif (1528x2040) and then MP2227.tif (760x1016) whole and MP1.tif in part, each equal to tifffile's own decoding of the fetched member; harness smoke read MP1.tif, and harness crop one image of raw 0 and one of raw 2. The header of CLASE_0/N_MP2047.tif (760x1016) was read separately. The other files are known by the table and the zips' directories only"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

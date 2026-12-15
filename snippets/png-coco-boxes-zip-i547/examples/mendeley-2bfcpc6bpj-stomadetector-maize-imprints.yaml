@@ -1,0 +1,110 @@
+record: mendeley-2bfcpc6bpj-stomadetector-maize-imprints
+record_commit: 2f01f08151a6c31ff660731e02572427999f2a14
+snippets_commit: 605731888d48224b01cd69d7b10d791cacad0193
+raw:
+- snippet: png-coco-boxes-zip-i547
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa::data/splits/train.json
+  params:
+    images: data/images/*.png
+- snippet: png-coco-boxes-zip-i547
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa::data/splits/val.json
+  params:
+    images: data/images/*.png
+- snippet: png-coco-boxes-zip-i547
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa::data/splits/test.json
+  params:
+    images: data/images/*.png
+labels:
+- snippet: png-coco-boxes-zip-i547
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa::data/splits/train.json
+  params:
+    images: data/images/*.png
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-stoma-instance
+  segmentation_type: instance
+- snippet: png-coco-boxes-zip-i547
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa::data/splits/val.json
+  params:
+    images: data/images/*.png
+    boxes: instance
+    empty: drop
+  pairs_with: 1
+  label_key: manual_gt-stoma-instance
+  segmentation_type: instance
+- snippet: png-coco-boxes-zip-i547
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa::data/splits/test.json
+  params:
+    images: data/images/*.png
+    boxes: instance
+  pairs_with: 2
+  label_key: manual_gt-stoma-instance
+  segmentation_type: instance
+reasons:
+- 'one raw per COCO split file, data/splits/train.json, val.json and test.json (150, 50 and 50 images[] entries),
+  each with its boxes as an instance label: the three files list different images of the one folder data/images/,
+  and every one of its 250 PNGs is listed by exactly one of them. png-coco-boxes-zip-i547 takes its planes from
+  the COCO file, in the natural order of the file names, and leaves out the PNGs of the folder that the file does
+  not list'
+- 'urls: data.zip (1,503,148,375 bytes) at the S3 address of the record''s technical.sample.urls, a plain url, and
+  the COCO JSON as a member of the same zip. The record''s notes say that the data.mendeley.com download_url answered
+  the probe with 403; it was not tried here'
+- 'images ''data/images/*.png'': the record''s raw path_pattern data/images/im*.png; the zip holds 250 PNGs there
+  (im000.png .. im249.png) and no other PNG. No size param: all three files state height 1920, width 2448 for every
+  image'
+- 'raw arrays: zcyx, 150/50/50 x 3 x 1920 x 2448 uint8, c = R, G, B as the record''s axes yxs and channels 3 say.
+  The header of every one of the 250 PNGs was read: all are 8-bit RGB, 2448 x 1920, not interlaced'
+- 'boxes instance, label_key manual_gt-stoma-instance, segmentation_type instance: the record''s label is the COCO
+  boxes-table, alignment same-grid, classes id 1 ''Stoma''; each box is drawn by hand around one stoma and is filled
+  with its 1-based number among its image''s annotations. The three files have one category, id 1, named ''Stoma''
+  in train.json and val.json and ''S'' in test.json, so a semantic label would be the same mask with value 1 and
+  is not bound. NEEDS A HUMAN DECISION, boxes as labels: the planes are filled rectangles around the stomata, not
+  their outlines, and a consumer must not take them for pixel-accurate masks'
+- 'bbox is read as COCO''s [x, y, width, height] in image pixels (record alignment_notes), not a param: all 10,793
+  boxes are whole numbers with area equal to width * height, and all lie inside their image. A box covers rows y
+  .. y+height-1 and columns x .. x+width-1. No box reaches the last column or row (the largest x + width is 2447,
+  the largest y + height 1919; 242 and 472 boxes end exactly there), so boxes at the right and bottom edge are one
+  pixel short of the image''s edge; they are painted as written'
+- 'empty drop on the val label only: val.json holds one box without a size, annotation 51 of im003.png, bbox [1543,
+  1919, 0, 0] with area 0, the last of that image''s 51 annotations. Without the param the snippet raises and names
+  it; with it im003.png''s plane (plane 0 of raw 1) carries the other 50 boxes as 1..50. train.json and test.json
+  have no box that covers no pixel, so their labels do not set the param and would raise if one appeared'
+- 'where boxes overlap the smaller one is on top and a pixel carries one value: 185, 59 and 62 pairs of boxes of
+  one image overlap in train, val and test (neighbouring stomata)'
+- 'tested on the host: harness smoke of the 6 arrays passes with an empty cache, 20,437,641 bytes fetched (the zip''s
+  directory, the three COCO files and the first PNG of each raw, whose header gives the array''s bit depth and samples).
+  harness crop --n 4 made 4 crops of 4 (4,777,701 bytes more, one PNG of raw 1), and the overlay shows a box around
+  a stoma; harness verify''s only finding on them is ''crop.json has no licence'', which the issue''s record block
+  does not carry. As the issue asks, im209.png (plane 43 of raw 1, the record''s sample) was read and then im003.png
+  (plane 0 of raw 1), both 3 x 1920 x 2448 uint8, values 21..255 and 47..255; im209''s label has the ids 1..33 and
+  im003''s 1..50. All 250 raw planes read through the snippet equal a decode of the same member by another library
+  (libspng), and the first 48 rows of im209 and im003 equal a plain unfilter of the inflated IDAT data (no gamma
+  or background applied). All 250 label planes equal a separate rasterisation of the three COCO files (pixel centres
+  inside each bbox, largest box first); none is empty'
+- 'label dtype uint16: harness smoke warns that it is not the record''s ''unknown'' (the record describes the labels
+  as box tables). The raws are uint8 as the record says'
+- 'voxel size: the snippet reports None and the record''s voxel_size_nm is null, but the files do state one. NEEDS
+  A HUMAN DECISION: 176 of the 250 PNGs carry the microscope''s OME-XML as a `comment` text chunk (zTXt in 171,
+  all read; iTXt in 5, im023.png read), and every one read states PhysicalSizeX = PhysicalSizeY = 0.34484509524022738
+  µm for SizeX 2448, SizeY 1920, i.e. 344.845 nm per pixel in y and x (objective NominalMagnification 10, CalibratedMagnification
+  10.0045). The other 74 PNGs have only IHDR, IDAT and IEND and state nothing; they have the same size and, by the
+  paper, the same microscope and objective. Each array holds files of both kinds (105 of 150, 34 of 50, 37 of 50
+  state it), so the snippet states no size for an array; a person can put 344.845 nm into the record. The PNGs''
+  pHYs chunk (3779 pixels per metre, 96 dpi) is a print density'
+- 'not bound: data/annotations/imNNN.csv (centre points of the same stomata; the record notes box columns that are
+  all 0 in im060.csv), data/dataset.csv (image_type per image), data/splits/*.csv (name lists), NIL.zip and ZmAbh_mutants.zip
+  (counts only, no boxes), models.zip, predictions.zip, inference.zip'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet

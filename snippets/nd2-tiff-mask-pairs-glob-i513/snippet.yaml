@@ -1,0 +1,10 @@
+name: nd2-tiff-mask-pairs-glob-i513
+spec_version: 1
+summary: A set of single-frame Nikon ND2 files (NIS-Elements Ver3.0 chunk container; one uncompressed 8- or 16-bit frame of one or more components each) chosen by a glob over an HTTP directory index or a zip, one file per z plane with the components as c (zcyx), rows read by range; and the single-page YX TIFF masks that label them, stacked the same way (zyx). `pair` names the other side's glob - a file is kept only when the other side holds a file of the same stem (`<stem>.nd2` and `<stem>_mask.tiff`), and both arrays are ordered by stem, so plane k of the masks is the mask of plane k of the images where the two folders differ in count. The ND2 container is parsed by the snippet. All files of one array must agree in size, dtype and pixel size; one that differs raises when its plane is read.
+formats: [nd2, tiff]
+containers: [http, zip]
+params:
+  pair: {type: str, required: false, doc: "the glob url of the files this array's files pair with, `<dir url>/::<glob>` or `<zip url>::<glob>` - on the images the url of the masks (e.g. 'https://host/run/processed/per_image/::*_mask.tiff'), on the masks the url of the images ('https://host/run/::*.nd2'), so each array's `pair` is the other's url. The array then has exactly one url, a glob url too. A file's stem is its name before the text that follows its glob's last wildcard ('.nd2', '_mask.tiff'); a file is kept only when the other glob matches a file of the same stem, and the planes are ordered by stem, the same on both arrays. Give it on both. When no stem is on both sides the error shows the two endings and the first names of each side, and a glob that matches nothing lists what its folder holds. Without it every file the urls stand for is a plane, in url order (a glob's matches by name); reason required in binding"}
+requires: [numpy, tifffile]   # no nd2 package (not on the allowlist): chunk map, attributes and calibration are parsed in snippet.py
+tested_on: [s-biad4439-spombe-haploid-diploid-spinning-disk]
+supersedes: null

@@ -1,0 +1,13 @@
+name: jpeg-coco-boxes-zip-canvas-i425
+spec_version: 1
+summary: JPEG images of differing height and width, members of one zip (a plain URL), with the one MS COCO JSON in the zip that lists them (images[] with file_name, width, height) - one image per z plane, or its COCO `bbox` [x, y, width, height] entries painted on the same plane (`boxes` instance or semantic; no `segmentation` needed). Every plane is a canvas the snippet takes from the COCO file, the largest height and width its images[] state for the array's images, so open fetches no JPEG but the first one's header - a file's pixels unchanged at the top left of its plane, 0 beyond them. A colour JPEG's samples (RGB) are the c axis. An image the COCO file lists without annotations is an all-background plane.
+formats: [jpeg, json]
+containers: [zip, http]
+params:
+  images: {type: str, required: false, doc: "needed by every array (not marked required so that the snippet's own error can list the zip's folders): fnmatch pattern over the zip's member names for the JPEGs (`*` also crosses `/`), e.g. 'parasitoBank/images/*.jpg'. Every match must be the file_name (by base name) of one images[] entry of the COCO file; the matches are the z planes, in the natural order of their names (image2 before image10). Give the images and their boxes the same `images`, `exclude` and `annotations`; reason required in binding"}
+  annotations: {type: str, required: false, doc: "needed by every array, as `images`: the whole name of the zip member that is the COCO JSON, e.g. 'parasitoBank/ParasitoBank.json' (left out or wrong, the error lists the zip's .json members). Its images[] give every plane's height and width, and so the canvas; its annotations[] the boxes; reason required in binding"}
+  exclude: {type: list, required: false, doc: "fnmatch patterns over the zip's member names: members that `images` matches and this array leaves out, e.g. ['parasitoBank/images/parasiteField52.jpg'] for one image twice the size of the others, which is then bound as an array of its own. A pattern that leaves nothing out raises; reason required in binding"}
+  boxes: {type: str, required: false, doc: "makes the array the boxes instead of the images: 'instance' fills each box with its 1-based number among its image's annotations, in annotations[] order (ids restart in every plane); 'semantic' fills it with its category_id, the file's own id (one that is not an id of categories[] raises). 0 is background and the plane beyond the image; where boxes overlap the smaller one is on top, the later one among equals. Leave it out for the images; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [mendeley-725hpzpwzf-parasitobank-stool-parasites]
+supersedes: null

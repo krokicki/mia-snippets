@@ -1,0 +1,34 @@
+record: github-h26liu-gbm-db-tcga-mitotic-figures
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 7beedd4f41fb2e01fddd7ef5332b22db27a92bc1
+raw:
+  - snippet: wsi-czi-svs-rgb
+    urls: ["https://api.gdc.cancer.gov/data/3188036e-674b-4699-9e6e-a23ee9ea7bed"]
+    params: {}
+labels:
+  - snippet: svs-corner-boxes-json-i468
+    urls: &pair
+      - https://api.gdc.cancer.gov/data/3188036e-674b-4699-9e6e-a23ee9ea7bed
+      - https://raw.githubusercontent.com/h26liu/gbm-db/main/annotations/TCGA-06-0130-DX1.json
+    params: &pins {boxes: instance, count: 3, slide_name: TCGA-06-0130-01Z-00-DX1.0391b65f-4e1d-4444-abb0-e5804606d461.svs}
+    pairs_with: 0
+    label_key: unknown-mitotic_figure-instance
+    segmentation_type: instance
+  - snippet: svs-corner-boxes-json-i468
+    urls: *pair
+    params: {<<: *pins, boxes: semantic, classes: [normal, atypical, granular, uncertain]}
+    pairs_with: 0
+    label_key: unknown-mitotic_figure-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (the draft's, unchanged): the record's sample slide, GDC file 3188036e-674b-4699-9e6e-a23ee9ea7bed, an Aperio SVS whose first page wsi-czi-svs-rgb reads tile by tile as cyx (3, 7350, 6000) uint8 (record: yxs [7350, 6000, 3], uint8, JPEG), voxel size 501.5 nm from the file's 'MPP = 0.5015'"
+  - "labels: svs-corner-boxes-json-i468 instead of the draft's svs-coco-boxes-i308, which refuses the file ('not a COCO JSON'): the per-slide JSON is {created, name, data[]: {isFalse, isNew, className, tl, tr, bl, br}}. urls are the slide (only its first page's tags are read: the 7350 x 6000 grid and the MPP) and the record's technical.sample.urls[1], annotations/TCGA-06-0130-DX1.json (815 bytes, 3 boxes)"
+  - "slide_name: the JSON's name field, TCGA-06-0130-01Z-00-DX1.0391b65f-4e1d-4444-abb0-e5804606d461.svs (the draft's file_name). It is the file_name that https://api.gdc.cancer.gov/files/3188036e-674b-4699-9e6e-a23ee9ea7bed states for the raw's file id, which is how the JSON and the slide are paired; the /data/<file_id> url does not show it. count 3: the number of data[] entries (the record's sample description: 3 boxes), so a changed file fails at open instead of renumbering the ids"
+  - "frame: the corners are level-0 pixels of the slide, x right and y down (record alignment_notes), read as the pixels [floor(top), ceil(bottom)) x [floor(left), ceil(right)). Checked on the pixels: laid over the slide, each of the 3 boxes frames one mitotic figure (entry 1 y 4835..4898 x 5043..5101 and entry 2 y 2080..2128 x 4931..5003 a metaphase each, entry 3 y 4627..4674 x 4611..4673 an anaphase pair). The same held for 12 boxes looked at on two other slides of the dataset whose GDC ids were looked up by the JSON's name (TCGA-06-0141, 4 of 4; TCGA-02-0003, 8 sampled of 161)"
+  - "label 0, boxes instance (uint32): each box filled with its 1-based position in data[], ids 1..3, all of which keep pixels; no two boxes of this slide touch"
+  - "label 1, boxes semantic (uint8) with classes [normal, atypical, granular, uncertain]: the record's four classes in the record's order, so 1 = normal, 2 = atypical, 3 = granular, 4 = uncertain, 0 = no box; the same list gives every slide the same ids. This slide has 2 atypical boxes and 1 normal one, so only ids 1 and 2 occur"
+  - "isFalse: false in all 3 entries here (and in all 639 entries of the 8 annotation files read while writing the snippet), so is_false is not set; a file with a true one fails at open until the binding says drop or keep. isNew (false throughout) is not looked at. No entry of this file lacks a className, so drop_classes is not set; TCGA-02-0003-DX1.json has one such entry (data[] entry 142), which the instance form fills and the semantic form refuses until classes or drop_classes names null"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type and no label-key kind. As in the catalog's other box bindings (svs-coco-boxes-i308, csv-box-rows-tiff-grid, png-csv-boxes-table), the raw gets the boxes twice: instance (box number) and semantic (class id). Both are filled rectangles of 47 to 72 px (24 to 36 um) drawn around a mitotic figure and the cell it lies in, not outlines: a consumer must not take them for pixel-accurate masks. The 3 boxes cover 10,024 of the slide's 44,100,000 pixels, so nearly every crop drawn at random is all background"
+  - "label_key unknown-mitotic_figure-instance is the draft's (annotations.source mixed -> unknown; class mitotic figure from the record's title); unknown-mitotic_figure-semantic follows it for the class form. The repository's README calls the annotations 'manually curated', which a human may read as manual_gt; the ambiguous/ folder of model detections is not read by this binding"
+  - "other slides: only the record's sample pair is bound, because the record gives no GDC file id for the other 76 slides. Each binds the same way (its /data/<file_id> url as the raw; that url and its annotations/<case>-DXn.json as the two labels, with its own count and slide_name) once the ids are in the record; the file id is the hit of GDC's files endpoint for file_name = the JSON's name"
+  - "label dtypes uint32 and uint8; the record's label dtype is 'unknown' because boxes have none, which smoke reports as a warning"

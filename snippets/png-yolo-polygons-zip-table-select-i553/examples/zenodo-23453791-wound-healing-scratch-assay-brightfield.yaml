@@ -1,0 +1,34 @@
+record: zenodo-23453791-wound-healing-scratch-assay-brightfield
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: f067bc15648741640181dd3eb63e50aa657c4893
+raw:
+  - snippet: png-yolo-polygons-zip-table-select-i553
+    urls: ["https://zenodo.org/records/23453791/files/dataset.zip::dataset_v3/images/*/*.png"]
+    params: {table: data/mapping_dataset_v3_poco.csv, name_column: arquivo_b, column: recorte_640, value: "0"}
+  - snippet: png-yolo-polygons-zip-table-select-i553
+    urls: ["https://zenodo.org/records/23453791/files/dataset.zip::dataset_v3/images/*/*.png"]
+    params: {table: data/mapping_dataset_v3_poco.csv, name_column: arquivo_b, column: recorte_640, value: "1"}
+labels:
+  - snippet: png-yolo-polygons-zip-table-select-i553
+    urls: ["https://zenodo.org/records/23453791/files/dataset.zip::dataset_v3/images/*/*.png"]
+    params: {table: data/mapping_dataset_v3_poco.csv, name_column: arquivo_b, column: recorte_640, value: "0", polygons: instance, classes: [wound]}
+    pairs_with: 0
+    label_key: proofread-wound-instance
+    segmentation_type: instance
+  - snippet: png-yolo-polygons-zip-table-select-i553
+    urls: ["https://zenodo.org/records/23453791/files/dataset.zip::dataset_v3/images/*/*.png"]
+    params: {table: data/mapping_dataset_v3_poco.csv, name_column: arquivo_b, column: recorte_640, value: "1", polygons: instance, classes: [wound]}
+    pairs_with: 1
+    label_key: proofread-wound-instance
+    segmentation_type: instance
+reasons:
+  - "png-yolo-polygons-zip-table-select-i553 instead of the draft's image-tiles-glob-krokicki-344 and yolo-polygons-glob: the glob dataset_v3/images/*/*.png (record path_pattern) holds two image sizes under hashed names that no glob separates, 1,248 frames of 2056 x 2452 and 115 exports of 640 x 640 scattered over train/val/test, and an array has one shape; the draft's snippets raise at the first 640 x 640 plane. This snippet keeps the images that a column of a CSV table in the zip marks, so each size is one array, and reads the images and the polygons of their label files"
+  - "table data/mapping_dataset_v3_poco.csv, name_column arquivo_b, column recorte_640: the dataset's own partition map (dataset_v3/README.md: recorte_640 is 1 for the 115 images that exist only as the 640 x 640 export). arquivo_b holds each image's file name; all 1,363 globbed PNGs have exactly one row (checked on the zip's directory against the table), the table's 6 other rows are excluded files that are not in the zip. Choosing by the table costs one 300 kB member; testing the sizes on the files costs a request and 1 MiB per image at zenodo.org, which limits requests (png-zip-canvas-glob-krokicki-73 did not finish in 20 minutes)"
+  - "value '0' for raw 0 / label 0 (1,248 frames of 2056 x 2452: 824 train, 202 val, 222 test) and value '1' for raw 1 / label 1 (115 exports of 640 x 640: 79 train, 11 val, 25 test; README: the central square of the raw frame, resized). Both sizes are bound, so no image of the record is left out. The splits are not bound apart (one glob over images/*/, as in the draft); the folder of a plane's file gives its split. The table is trusted for the choice only: the snippet checks every image's PNG header against the array's shape when its plane is read"
+  - "each raw is a z stack of independent 2D frames in member-name order, not a volume (record dimensionality 2D, axes yx). One grey plane per file, no rgb param: the record says 1 channel and colour type grey, but the files read while testing are 8 bit RGB PNGs (colour type 2) whose three samples are identical copies; the snippet reads the value they share and raises on a file where they differ. NOT VERIFIED for all 1,363 images: 11 were decoded while testing (6 frames of 2056 x 2452, 5 of 640 x 640; the two the issue names and 9 drawn at random): 9 are RGB with identical samples and 2 are stored grey (colour type 0), so the set mixes both and each reads as its grey plane; an image whose samples differ would raise at the read of its plane, naming the rgb param"
+  - "labels take the same urls and table params as their raw, so z index k of a label is the annotation of z index k of its raw by construction; the label file of dataset_v3/images/<split>/<stem>.png is dataset_v3/labels/<split>/<stem>.txt (record alignment_notes), and every one of the 1,363 images has that member in the zip's directory"
+  - "polygons instance, segmentation_type instance: one line per wound-gap polygon (class id, then x y pairs as fractions of the image width and height), each filled with its 1-based line number in its file (ids restart in every plane). All 1,363 label files were parsed with this snippet's parser: 1,350 polygons (1,245 on the frames, 105 on the 640 x 640 exports; 6 to 868 vertices, at most 10 in a file), every class id 0, every coordinate in [0, 1], and 150 empty files (131 and 19), which read as all-background planes; the counts are the README's (1,350 polygons, 150 images without one). In the 9 planes with a polygon that were read with their image, the filled polygon is 11 to 36 % of the plane and lies on the smooth wound gap (mean absolute pixel gradient inside 1.9-5.3 against 2.7-11.6 outside, lower inside in all 9), so x/y and the grid are right. The fills are polygon interiors by pixel centre, which can differ by a pixel along outlines from a rasteriser that rounds vertices. harness describe --binding on 5 planes of each label: one id with one component per plane, except one frame with two polygons whose ids each have a second component of 14 and of 1 pixel, where the drawn outline pinches within a pixel (looked at on the whole plane), and one frame without a polygon"
+  - "classes [wound]: the one YOLO class, id 0 = wound (record classes, names of data_v3.yaml); a line with another class id would raise"
+  - "label_key proofread-wound-instance: annotations.source proofread; class wound (record classes); polygons filled as instance ids. As in the draft"
+  - "the COCO JSON of the same polygons (coco_partitions_v3/instances_*.json, record's third array) is not bound: the README says it holds the same polygons as the YOLO labels, and this snippet does not read COCO"
+  - "voxel size: the snippet reports None (PNG and YOLO .txt carry no pixel size) and the record found none either"

@@ -1,0 +1,93 @@
+record: figshare-29525111-ankara-nusec-mitosec-breast-he
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 4baf881dbfcbb22fa86f0fa75fda2c4fa8131139
+raw:
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/train nuclei/*.tif
+  params: {}
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/test nuclei/*.tif
+  params: {}
+- snippet: jpeg-bmp-tiles-glob
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/MiDeSeC/train images/*.bmp
+  params: {}
+- snippet: jpeg-bmp-tiles-glob
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/MiDeSeC/test images/*.bmp
+  params: {}
+labels:
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/mask of train nuclei/*.tif
+  params:
+    pair_urls:
+    - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/train nuclei/*.tif
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/mask of test nuclei/*.tif
+  params:
+    pair_urls:
+    - https://ndownloader.figshare.com/files/56111276::Ankara university datasets/NuSeC/test nuclei/*.tif
+  pairs_with: 1
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: csv-outline-lines-zip-glob-i503
+  urls:
+  - https://ndownloader.figshare.com/files/56111276
+  params:
+    glob: Ankara university datasets/MiDeSeC/train images/*.bmp
+  pairs_with: 2
+  label_key: manual_gt-mitosis-instance
+  segmentation_type: instance
+- snippet: csv-outline-lines-zip-glob-i503
+  urls:
+  - https://ndownloader.figshare.com/files/56111276
+  params:
+    glob: Ankara university datasets/MiDeSeC/test images/*.bmp
+  pairs_with: 3
+  label_key: manual_gt-mitosis-instance
+  segmentation_type: instance
+reasons:
+- 'NuSeC images are RGB TIFF members of the one Figshare zip (record technical.arrays: yxs uint8
+  1024x1024x3), read with tiff-zip-staged-glob-krokicki-53, which keeps the RGB samples as a c
+  axis; train and test folders are separate raw arrays, following the record''s split. Unchanged
+  from the issue''s draft.'
+- 'NuSeC masks pair with the images by identical file name in ''mask of <split> nuclei'' (record
+  alignment_notes); pair_urls makes the snippet check the keys plane for plane, with the default
+  key (member file name) on both sides. segmentation_type instance and label_key
+  manual_gt-nucleus-instance as in the draft: record encoding instance-ids, manual nuclei masks,
+  and harness describe finds ids 1..N with one connected component each (max_components 1) on 5
+  planes of each mask array.'
+- 'MiDeSeC raw is the BMP of each field, not the JPEG of the draft and of the record''s arrays.
+  Every one of the 50 .jpg files has the mitosis outlines of its CSV drawn into it as a red line
+  about 2 px wide, and a yellow frame around the image; the .bmp of the same stem is the same
+  1024x1024 field without either (uncompressed 24-bit RGB). Measured on all 50 pairs while
+  testing: 13269 of the 13286 CSV vertices lie on a red pixel of the JPEG and 17 on one of the
+  BMP. A raw with its own ground truth drawn in is no raw for this label, so the record''s note
+  that the BMPs are undocumented near-duplicates left out of the draft is reversed here.'
+- 'jpeg-bmp-tiles-glob reads the BMPs: it tells a BMP by its first bytes and reads uncompressed
+  24-bit files with a 40-byte or a 124-byte info header, both of which occur here, as zcyx
+  uint8 with R, G, B as c (smoke: [35, 3, 1024, 1024] and [15, 3, 1024, 1024]). One member
+  glob url per split folder, following the record''s split.'
+- 'MiDeSeC labels: csv-outline-lines-zip-glob-i503 on the zip, with params.glob the member glob
+  of the raw it pairs with (the part after :: of the raw''s url), so both list the same members
+  sorted by name and plane k of the label is <stem>.csv of plane k''s <stem>.bmp; every one of
+  the 35 and 15 images has its CSV. The snippet fills each line''s outline (x1,y1,x2,y2,... in
+  image pixels, origin top left, per MiDeSeC.pdf as the record quotes it, and confirmed against
+  the lines drawn into the JPEGs: every edge pixel of the label lies within 2 px of the drawn
+  line on all 50 images).'
+- 'segmentation_type instance, label_key manual_gt-mitosis-instance: one CSV line is one mitosis
+  (record: encoding polygons, class mitosis, one line per mitosis), and a pixel holds the 1-based
+  line number of its mitosis in its file. harness describe on 5 planes of each label array: 2 to
+  5 ids per plane, ids 1..n, every id one connected component. All 163 lines of the 50 files are
+  drawn and no two outlines overlap.'
+- 'smoke warns that labels 2 and 3 are uint16 where the record says int64: the record''s dtype is
+  that of the CSV''s table of coordinates, the label is the raster of ids drawn from it.'
+- 'No voxel size is given: the record has voxel_size_nm null (pixel size not stated in any of
+  the deposit''s PDFs), and neither the BMP headers nor the CSVs carry one.'

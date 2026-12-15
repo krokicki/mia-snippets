@@ -1,0 +1,87 @@
+record: zenodo-22161880-wound-healing-collagen-mt-shg
+record_commit: 2f01f08151a6c31ff660731e02572427999f2a14
+snippets_commit: efbe643a70c61ad3d50bbf63048cc6096b442b01
+raw:
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/records/22161880/files/Wound_Healing_Collagen_Dataset.zip
+  params:
+    glob: Wound_Healing_Collagen_Dataset/MT_dataset/MT_images/*/*/*.jpg
+    size: [1088, 1920]
+    staged: true
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/records/22161880/files/Wound_Healing_Collagen_Dataset.zip
+  params:
+    glob: Wound_Healing_Collagen_Dataset/MT_dataset/MT_images/*/*/*.jpg
+    size: [792, 1424]
+    staged: true
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/records/22161880/files/Wound_Healing_Collagen_Dataset.zip
+  params:
+    glob: Wound_Healing_Collagen_Dataset/SHG_dataset/SHG_images/*/*/*.png
+    size: [1024, 1024]
+    staged: true
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/records/22161880/files/Wound_Healing_Collagen_Dataset.zip
+  params:
+    glob: Wound_Healing_Collagen_Dataset/SHG_dataset/SHG_images/*/*/*.png
+    size: [4096, 4096]
+    staged: true
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/records/22161880/files/Wound_Healing_Collagen_Dataset.zip
+  params:
+    glob: Wound_Healing_Collagen_Dataset/SHG_dataset/SHG_images/*/*/*.png
+    size: [512, 512]
+    staged: true
+labels: []
+reasons:
+- Both kinds of raw picture are members of the record's single zip (data.download_url);
+  the globs are the record's technical.arrays path_patterns for the MT JPEGs (521
+  files) and the SHG PNGs (188 files), anchored at their folders.
+- 'One array per picture size, with `size`, instead of one canvas per kind: the pictures
+  of each kind differ in size (the record''s shape_varies: null is in fact true),
+  and the earlier binding, jpeg-png-zip-canvas-glob-krokicki-65 with canvas [4096,
+  4096] for SHG, put every smaller picture in a plane of zeros, so that 80% of the
+  SHG array was fill and a reviewer was shown a crop with 38 rows of picture above
+  218 rows of 0 (a 1024x1024 picture lies in rows 1536 to 2559 of its 4096x4096 plane;
+  no file has a row of zeros). With `size` a plane is exactly its file and nothing
+  is added.'
+- 'MT sizes [1088, 1920] and [792, 1424]: the snippet''s own error for the MT glob
+  without `size`: ''the 521 files matched have 2 different sizes [height, width]:
+  [1088, 1920] has 481 (the first is .../MT_images/0day/mice1/0day_mice1_image1.jpg);
+  [792, 1424] has 40 (the first is .../MT_images/14day/mice1/14day_mice1_image1.jpg)''.
+  481 + 40 = 521, so the two arrays hold every MT picture once. [1088, 1920] is the
+  record''s shape.'
+- 'SHG sizes [1024, 1024], [4096, 4096] and [512, 512]: the snippet''s own error for
+  the SHG glob without `size`: ''the 188 files matched have 3 different sizes [height,
+  width]: [1024, 1024] has 159 (the first is .../SHG_images/0day/mice4/0day_mice4_image1.png);
+  [4096, 4096] has 28 (the first is .../SHG_images/0day/mice1/0day_mice1_image1.png);
+  [512, 512] has 1 (the first is .../SHG_images/3day/mice11/3day_mice11_image9.png).
+  The canvas that holds them all is [4096, 4096], of which 80% would be fill''. 159
+  + 28 + 1 = 188, so the three arrays hold every SHG picture once. [4096, 4096] is
+  the record''s shape, which only 28 of the 188 files have.'
+- 'staged: true on every array: `size` needs the header of every matched file, which
+  by range is one request per file (709 for the two globs), and zenodo.org limits
+  requests (it answered most of them with 429 while this was tested; the debugging
+  round of the earlier binding took about 40 minutes for the 188 PNG headers). The
+  zip is 1,068,027,527 bytes, well under the job''s byte cap, and is fetched once
+  for all five arrays.'
+- 'Channels as stored: c = 0, 1, 2 is R, G, B of each file. 163 of the 188 SHG PNGs
+  (every 1024x1024 and 512x512 one and 3 of the 4096x4096) hold signal in green only,
+  red and blue being 0 at every pixel of the file; 25 of the 4096x4096 ones have all
+  three. A crop of c = 0 or c = 2 of the green-only files is constant, as the file
+  is there.'
+- 'labels: [] - the record''s two label arrays are image-level class tables (MT_image_metadata.csv,
+  SHG_image_metadata.csv: class_name, animal_id, image_name, relative_path, data_batch;
+  encoding: other), the class also being the folder name (0day, 3day, 7day, 10day,
+  14day, 14day_delay, control). The deposit''s README.md (read from the zip) mentions
+  no mask, segmentation or annotation, and the record notes say ''Labels are image-level
+  experimental groups (time after wounding), not pixel annotations''. A whole-image
+  class is not a segmentation and no catalog snippet reads one as a label plane.'
+- 'Voxel size left as the record''s null: the deposit''s README gives 0.26 um/pixel
+  for MT only, SHG is not stated, and the snippet reports none (a JPEG''s density
+  and a PNG''s pHYs are print sizes).'

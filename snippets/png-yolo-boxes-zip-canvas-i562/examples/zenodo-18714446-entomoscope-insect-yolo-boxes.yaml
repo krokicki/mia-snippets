@@ -1,0 +1,26 @@
+record: zenodo-18714446-entomoscope-insect-yolo-boxes
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 4b2f3b8855bd545313a2dfd60e6be3c36cbdde44
+raw:
+- snippet: png-yolo-boxes-zip-canvas-i562
+  urls:
+  - https://zenodo.org/api/records/18714446/files/YOLO-Fast-dataset.zip/content
+  params: {glob: "images/*.png", canvas: [3040, 4056], count: 257}
+labels:
+- snippet: png-yolo-boxes-zip-canvas-i562
+  urls:
+  - https://zenodo.org/api/records/18714446/files/YOLO-Fast-dataset.zip/content
+  params: {glob: "images/*.png", canvas: [3040, 4056], count: 257, boxes: instance, classes: [insect]}
+  pairs_with: 0
+  label_key: manual_gt-insect-instance
+  segmentation_type: instance
+reasons:
+- "png-yolo-boxes-zip-canvas-i562 instead of the draft's jpeg-yolo-boxes-2: the 257 PNGs come in 112 shapes (every PNG header was read) under names that do not tell them, an array has one shape, and jpeg-yolo-boxes-2 raises on the first image that differs from the first (the issue's error on images/BGP0010529_stacked.png). One array per shape, as jpeg-yolo-boxes-zip-shape-i481 binds a set, would be 112 raws and 112 labels, 82 of them of a single image; this snippet places every image and its boxes on planes of one canvas instead."
+- "url: the record's one zip (data.download_url), not the draft's member globs; the snippet takes the zip and chooses inside it by params, so the zip is opened once and harness fetch takes it whole (2,410,909,532 B)."
+- "glob 'images/*.png' on both arrays, as the draft's url glob: the 257 images, which are the planes in member name order; z is a stack of independent 2D photographs (record dimensionality 2D), not depth. count 257: the zip's directory lists 257 images/*.png and 257 labels/*.txt with the same stems (record n_items 257)."
+- "canvas [3040, 4056] on both arrays: the smallest canvas that holds every image, as the snippet's error without canvas names it after reading all 257 headers ('have 112 shapes ... set params.canvas to [3040, 4056]'; 89 images are 3040x4056, the largest height and the largest width both occur, and the record's range is 1280x1024 .. 4056x3040). Each image sits unchanged at the top left of its plane and the plane beyond it is 0 in raw and label. 247 of the 257 images fill more than 90% of their plane (focus-stacked pictures trimmed by a few pixels); seven fill 11 to 13% (1024x1280: 1.3M-2-merged and three 'Other beetle - ...' pictures; 1080x1433..1439: three BGP*_stacked_01 pictures) and three 82 to 89%. A HUMAN MAY PREFER to leave those seven out with a narrower glob: most of a crop drawn on their planes is padding."
+- "RGB samples kept as c 0..2 = R, G, B (zcyx, uint8; record axes yxs, channels 3): colour photographs, all 257 PNGs 8-bit RGB by their headers. Voxel size None: neither the PNGs nor the tables state one (record voxel_size_nm null)."
+- "the label takes its raw's glob, canvas and count: the snippet finds each image's table as labels/<stem>.txt and refuses to open when one is missing, so plane k of the label is the table of plane k of the raw by construction."
+- "classes [insect], as the draft: all 257 tables were read and each has exactly one row of five fields with class id 0; the zip holds no data.yaml or classes.txt (the snippet's error says so) and the deposit documents no class name, so 'insect' is taken from the record's text (title 'insect specimen images with YOLO bounding boxes'). NEEDS A HUMAN DECISION if another name is wanted."
+- "boxes instance, label_key manual_gt-insect-instance, segmentation_type instance, as the draft, NEEDS A HUMAN DECISION as in the catalog's other box bindings: the record's encoding is boxes-table, which has no segmentation_type. Each box is filled with its 1-based row number in its table, so every plane holds the id 1 only; with one class and one box per image a semantic label would be the same array. The labels are filled rectangles, not insect outlines: a box covers every pixel it touches and 3.5% to 99.7% of its image, the median 31%; no box reaches past its image. Source manual_gt from the draft (annotations.source manual). The boxes were drawn on the snippet's own planes z 0 (1.3M-2-merged, 1024x1280) and z 15 (BGP0010529_stacked, 3040x4056): each frames the one insect of the picture, wings and legs included."
+- "The smoke warning that the label dtype uint16 is not the record's unknown is expected: the record describes the tables' text, the array is their boxes painted as ids. The record's raw shape [1024, 1280, 3] is its sample's (shape_varies true); the array's planes are the canvas."

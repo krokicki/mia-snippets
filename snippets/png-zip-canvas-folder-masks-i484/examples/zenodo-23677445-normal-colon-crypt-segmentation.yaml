@@ -1,0 +1,76 @@
+record: zenodo-23677445-normal-colon-crypt-segmentation
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 2bbe5a3b86026c25a900b073bd84c433bab07771
+raw:
+# raw 0: the 24 pictures of the valid split, (24, 3, 6281, 5143) uint8
+- snippet: png-zip-canvas-folder-masks-i484
+  urls:
+  - https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip
+  params:
+    glob: Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/valid/Images/*
+    canvas: [6281, 5143]
+labels:
+# label 0: the crypt masks of raw 0 as instance ids, (24, 6281, 5143) uint16
+- snippet: png-zip-canvas-folder-masks-i484
+  urls:
+  - https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip
+  params:
+    glob: Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/valid/Images/*
+    masks: ../Annotation/{stem}_*.png
+    canvas: [6281, 5143]
+  pairs_with: 0
+  label_key: manual_gt-crypt-instance
+  segmentation_type: instance
+# label 1: the gland masks of raw 0 as instance ids, (24, 6281, 5143) uint16
+- snippet: png-zip-canvas-folder-masks-i484
+  urls:
+  - https://zenodo.org/records/23677445/files/Normal_Colon_Crypt_Segmentation_Dataset.zip
+  params:
+    glob: Normal_Colon_Crypt_Segmentation_Dataset/training/raw_patches_wsi/valid/Images/*
+    masks: ../Annotation_gland/{stem}_*.png
+    unclaimed: 1
+    canvas: [6281, 5143]
+  pairs_with: 0
+  label_key: manual_gt-gland-instance
+  segmentation_type: instance
+reasons:
+- 'raw: the 24 pictures of training/raw_patches_wsi/valid/Images/, one per z plane in member name order, read from
+  the one zip by range. The valid split only, as in the draft: zenodo.org limits requests per address (here one
+  or two requests a minute were answered, the others 429), and a canvas for train and test takes the header of
+  each of their 269 pictures. They have the same layout and bind the same way with their own glob and canvas'
+- 'png-zip-canvas-folder-masks-i484 for raw and labels: the pictures differ in size, a picture named .png can be a
+  JPEG (50HD0006.png starts ff d8 ff e1; the snippet goes by the first bytes), and the masks are one PNG per
+  object, of their picture''s size, in the sibling folders Annotation/ and Annotation_gland/'
+- 'canvas [6281, 5143] on all three arrays: the largest height and the largest width of the 24 pictures, as the
+  match measured them from the headers (494 to 6281 high, 936 to 5143 wide, 16 sizes). Each picture sits
+  unchanged in the centre of its plane with 0 around it and its masks are put the same way; the fill is not data'
+- 'masks ../Annotation/{stem}_*.png (crypts) and ../Annotation_gland/{stem}_*.png (glands): from Images/ one
+  folder up, then the masks'' folder; {stem} is the picture''s file name without .png. The ending _*.png is wider
+  than _<n>.png on purpose: 28 of the 137 gland files are named <stem>_<n>_.png, and they are masks of the same
+  series (test/Annotation_gland has ..., 2270)_1_.png to _4_.png and ..., 2270)_5.png, _6.png for one picture).
+  With it the zip''s directory gives 86 crypt masks on 24 pictures and 136 gland masks on 21; 4.png, 5.png and
+  1005491.svs (1, 13730, 41176, 936, 2039).png have no gland mask and are planes of zeros there, which says no
+  gland was drawn, not that there is none'
+- 'unclaimed 1 on the gland labels: valid/Annotation_gland/''1005465 (1, 10761, 27004, 1602, 634) 1_.png'' is the
+  mask of no picture of valid/Images/ (no picture there has that stem), so it is left out; the snippet raised
+  with this one name and this number. The crypt folder has no such file'
+- 'ids: a picture''s masks are numbered 1, 2, ... in name order with digits as numbers, so an id is an object of
+  one picture, not a class; uint16, which is why smoke warns that the labels are not the record''s uint8 (the
+  record describes the 0/255 mask files). An object is where a mask is at least half its largest value: of the
+  223 mask files here 219 hold 0/255, 3 hold 0/251 (multi3_1, _2, _6) and 50HD0143_34.png is empty, so id 34 of
+  that plane does not occur'
+- 'label keys and segmentation_type instance as in the draft: manual annotation (record), classes crypt and
+  gland, one object per file'
+- 'voxel size: none. The snippet reports None and the record found none'
+- 'not bound: train and test (see raw), training/color_normalized/ (colour-normalised copies of the same pictures
+  with the same masks) and Inference/ (no labels)'
+- 'tested from zenodo.org: harness smoke ok, raw [24, 3, 6281, 5143], labels [24, 6281, 5143] twice, 5,458,463
+  bytes in 5 answered requests (the zip''s size, its directory, the first picture, one read for each masks
+  folder). Read through the snippet besides: plane 0 (a 944x1151 PNG, rows 2668 to 3611 and columns 1996 to 3146
+  of the canvas, 1 crypt and 2 gland masks named _1_ and _2_, all inside the picture''s box); plane 14, 50HD0006.png,
+  the JPEG named .png, read after it (1536x2048, 4 crypts, 4 glands); plane 13, 5.png, no gland mask, zeros
+  without a request; plane 2, whose crypt masks (3457x4112) passed the check against the picture''s header.
+  Outlines drawn over planes 0 and 14 lie on the crypts and on the gland walls. harness crop was not run here
+  (each further plane is a picture of 1 to 54 MB at one or two answered requests a minute)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

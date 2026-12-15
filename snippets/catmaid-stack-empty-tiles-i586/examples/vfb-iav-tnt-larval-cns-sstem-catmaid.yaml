@@ -1,0 +1,62 @@
+record: vfb-iav-tnt-larval-cns-sstem-catmaid
+record_commit: b5167055cb9b843ad0aa4989ffeb8ce87acc7917
+snippets_commit: d0978cd39b7978359eb03fb84389d39596e13c07
+raw:
+- snippet: catmaid-stack-empty-tiles-i586
+  urls:
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/stack/2/info
+  - https://virtualflybrain.org/data/EM/IAV-TNT/
+  params: {}
+labels:
+- snippet: catmaid-stack-empty-tiles-i586
+  urls:
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/stack/2/info
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/skeletons/
+  params:
+    marks: nodes
+  pairs_with: 0
+  label_key: manual_gt-neurite-points
+  segmentation_type: instance
+- snippet: catmaid-stack-empty-tiles-i586
+  urls:
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/stack/2/info
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/skeletons/
+  params:
+    marks: connectors
+  pairs_with: 0
+  label_key: manual_gt-synapse-points
+  segmentation_type: binary
+reasons:
+- >-
+  catmaid-stack-empty-tiles-i586 instead of catmaid-stack-krokicki-24, which it supersedes and equals in
+  everything (urls, params, arrays, label semantics) but one rule: a zoom-0 tile file that the mirror serves with
+  no bytes reads as 0 over its 512 x 512 area instead of raising. The stage of 2026-12-15 failed on
+  https://virtualflybrain.org/data/EM/IAV-TNT/60/10_35_0.jpg, which the mirror answers with 200, Content-Length 0
+  (ETag "607138dd-0", last modified 2021-04-10: stored empty, not cut short in transfer); its neighbour
+  60/10_34_0.jpg is a 512 x 512 grey JPEG of 82,621 B
+- >-
+  such a block is missing data, not dark tissue. 0 is what the stack already has for missing image: the stack
+  info's placeholder_color is black (r 0, g 0, b 0) and the broken section 289 reads as 0. It is a rule, not a
+  list of one tile: the mirror's indexes give no sizes, so other empty tiles among the stack's 840,000 zoom-0
+  tiles cannot be counted. Nothing is filled from zoom 1 (upsampling would invent resolution). A file with bytes
+  that is neither a JPEG nor a PNG still raises, and so does a tile the mirror does not have (404): neither has
+  been seen here
+- >-
+  raw urls: the stack info (dimension x 23736, y 15072, z 599; resolution 3.8, 3.8, 40 nm; 512 x 512 .jpg tiles,
+  tile source type 1; broken_slices 289) and the image_base of its VFB mirror. The Janelia mirror
+  (neurocean.janelia.org) is not bound: its host is not granted to the job. Array zyx uint8 [599, 15072, 23736],
+  the record's shape and voxel size. No param for the raw
+- >-
+  marks nodes, label_key manual_gt-neurite-points, instance: the pixel holding a treenode has its skeleton's id
+  (uint32), 0 elsewhere, which is 'no point here'. Urls: the stack info and the project's skeleton list
+  /4/skeletons/ (40 skeletons); voxel = (nm - translation) / resolution with the stack info's translation, which
+  is 0, 0, 0
+- >-
+  marks connectors, label_key manual_gt-synapse-points, binary: the pixel holding a connector, CATMAID's synapse
+  point, has 1 (uint8), 0 elsewhere
+- >-
+  radius left at its default 0 for both labels: nearly all treenodes state no size, a disc would invent an extent
+- >-
+  dtype: the labels are uint32 and uint8 against the record's 'unknown' (smoke warns): the record states no dtype
+  for the JSON tracings. The record's path_pattern '[0-9]*/*_*_0.jpg' is the tile layout this snippet reads; no
+  glob is bound because the snippet builds each tile's url from the stack info

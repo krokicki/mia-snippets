@@ -1,0 +1,15 @@
+name: svs-corner-boxes-json-i468
+spec_version: 1
+summary: The boxes of one per-slide annotation JSON of the form {"created", "name", "data"} whose data[] entries hold a className, isFalse, isNew and four corners tl, tr, bl, br as float {x, y} (the gbm-db mitotic figure annotations of TCGA slides), filled on the full-resolution grid of the Aperio SVS they were drawn on, yx. urls are the JSON and the SVS, in any order; of the SVS only the first page's tags are read (ImageLength x ImageWidth for the grid, the Aperio MPP for the voxel size). Each box is filled with its 1-based position in data[] (instance, uint32) or with the 1-based position of its className in `classes` (semantic, uint8); 0 is background, and where boxes overlap the smaller one is on top.
+formats: [json, svs]
+containers: [http]
+params:
+  boxes: {type: str, required: false, doc: "Always needed (not marked required, so that the snippet's own error can list what the file holds): 'instance' fills each box with its 1-based position in data[] (an entry left out keeps its number unused); 'semantic' fills it with the 1-based position of its className in `classes`. 0 is background; where boxes overlap the smaller one is on top, the later one among equals. Reason required in binding"}
+  classes: {type: list, required: false, doc: "boxes: semantic only, and required for it: the className strings in the order of their ids, the first being 1; null in the list stands for an entry without a className. The same list for every slide of a dataset keeps the ids the same (a name no entry of this file has is allowed). A className of the file that is neither here nor in drop_classes fails the open, and the error lists the file's classNames with their counts. Reason required in binding"}
+  drop_classes: {type: list, required: false, doc: "classNames whose boxes are left out, in either form; null stands for an entry without a className. Reason required in binding"}
+  is_false: {type: str, required: false, doc: "what to do with an entry whose isFalse is true: 'drop' leaves it out, 'keep' fills it as any other box. Without it a file that has such an entry fails the open and the error names the entries: the files do not say what the flag means. Reason required in binding"}
+  count: {type: int, required: false, doc: "the number of data[] entries the file must have (all of them, left out or not). Open fails on another number, so a changed file is noticed instead of renumbering the instance ids; reason required in binding"}
+  slide_name: {type: str, required: false, doc: "the SVS file name the JSON's `name` field must give, e.g. TCGA-06-0130-01Z-00-DX1.0391b65f-4e1d-4444-abb0-e5804606d461.svs. It pins the pairing where the SVS url does not show the file's name (a GDC /data/<file_id> url); the snippet cannot compare it with the SVS itself. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [github-h26liu-gbm-db-tcga-mitotic-figures]
+supersedes: null
