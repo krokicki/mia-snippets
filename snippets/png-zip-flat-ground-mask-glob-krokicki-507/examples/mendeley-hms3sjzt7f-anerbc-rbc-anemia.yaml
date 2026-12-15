@@ -1,0 +1,37 @@
+record: mendeley-hms3sjzt7f-anerbc-rbc-anemia
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: fa68e88c5b379d6aeab14afdec6074cd261fb7c7
+raw:
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://data.mendeley.com/public-api/zip/hms3sjzt7f/download/1"]
+    params:
+      glob: "*/AneRBC_dataset/AneRBC-I/*_individuals/Original_images/*.png"
+      canvas: [960, 1224]
+      count: 1000
+labels:
+  - snippet: png-zip-flat-ground-mask-glob-krokicki-507
+    urls: ["https://data.mendeley.com/public-api/zip/hms3sjzt7f/download/1::*/AneRBC_dataset/AneRBC-I/*_individuals/Binary_segmented/*.png"]
+    params:
+      images: ["/Binary_segmented/", "/Original_images/"]
+      alpha: ignore
+    pairs_with: 0
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+reasons:
+  - "url: record data.download_url, the Mendeley v1 zip; harness list shows its 43,002 members, all deflated, so the zip's directory is read by range and each bound member is one request (the per-file sample links answer 403)"
+  - "raw glob: AneRBC-I Original_images of Anemic_individuals and Healthy_individuals (record technical.arrays raw path_pattern; 1000 such members), one RGB image per z plane, zcyx, sorted by member name"
+  - "canvas [960, 1224]: the size of every AneRBC-I image (record shape 960x1224x3; readme.txt: 1224x960 pixels; the PNG header of all 1000 masks says the same), so no plane holds fill; the raw's snippet needs a canvas and fails at open if an image is larger"
+  - "count 1000: 500 anaemic + 500 healthy originals in the zip listing and readme.txt"
+  - "label snippet png-zip-flat-ground-mask-glob-krokicki-507 instead of the draft's png-zip-grey-glob-krokicki-92: the Binary_segmented files are pictures of the cells, dark on a flat ground, with no 0 = background value; 992 of the 1000 have a colour cast (R, G and B differ). The snippet returns 0 on each file's ground level (its most frequent darkest-sample value) or lighter and 1 on every darker pixel"
+  - "the ground level is found per file because it is not always white: 988 masks are on 255, but 285_h to 296_h (12 healthy masks) are painted on grey 126 and hold no white pixel, except a corner of 296_h. A fixed 'not white' rule would return those 12 planes as all cell"
+  - "no threshold for the lighter rim of a cell: every pixel darker than the ground is cell. For 983 of the 988 white-ground masks the RGB_segmented file of the same name (the cells in their own colours on white) is non-white on exactly the pixels read as 1; 3 files differ on 4 to 29 pixels, and RGB_segmented/096_a and 271_a are not segmentations. A cut at 128 would drop 8.0% of the cell pixels"
+  - "images ['/Binary_segmented/', '/Original_images/']: the record's alignment_notes give the pairing rule as the same file name in Original_images/ and Binary_segmented/. The param has open check from the zip's directory that the 1000 members matching the raw's glob, sorted by name as the raw's snippet sorts them, are the images of the 1000 masks plane by plane (Anemic_individuals 001_a to 500_a, then Healthy_individuals 001_h to 500_h)"
+  - "alpha ignore: Binary_segmented/045_a.png is RGB with alpha, the other 999 are RGB. 98,293 of its pixels are partly transparent (alpha 171 to 254, none fully), over white ground on 7,618 and over cells on 90,675, so its colour samples hold the same kind of picture as the other files and the alpha carries nothing; RGB_segmented/045_a.png has the same alpha"
+  - "all 1000 label planes were read through the snippet while it was written and compared with a mask computed from each file apart from it: none raises, all agree; the share of cell pixels is 8.8% to 59.2% a plane (median 40.3%)"
+  - "segmentation_type binary: record encoding binary, class RBC foreground; the snippet returns 0 and 1"
+  - "label_key manual_gt-cell-semantic: annotations.source manual; the mask marks red blood cells (cell); binary folds into semantic"
+  - "mask quality is the deposit's: several masks mark thousands of isolated pixels between the cells, and 096_a and 101_a mark smear and noise over large areas. They are bound as published; a human may want those planes left out, which needs a raw reader that can skip files"
+  - "AneRBC-II is not bound: readme.txt says it is the sub-division of AneRBC-I, each image cut into 12 tiles of 306x320, so it holds the same pixels again"
+  - "RGB_segmented is not bound: record encoding other, classes null (the RBC foreground in its original colours), so it states no label ids beyond the binary mask"
+  - "voxel size: both snippets report None; the record found no pixel size (PNG headers, readme.txt, Mendeley record, paper)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
