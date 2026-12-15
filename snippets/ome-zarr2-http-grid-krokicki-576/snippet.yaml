@@ -1,0 +1,12 @@
+name: ome-zarr2-http-grid-krokicki-576
+spec_version: 1
+summary: One resolution level of an OME-Zarr v2 image (NGFF multiscales, axes from t c z y x stored in any order) at a plain HTTP(S) URL, presented and read with its axes in the order c z y x whatever order the store keeps them in (an EM stored x y z is presented z y x, each plane rows of y and columns of x), so it pairs voxel for voxel with a label stored z y x instead of transposed; optionally presented on the voxel grid of another OME-Zarr v2 level (grid), placed axis by axis by the scale and translation both images' multiscales give that level, fill_value outside its own extent; chunk keys derived from .zarray, so no directory listing is needed (S3 over https).
+formats: [ome-zarr]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of a level array of another OME-Zarr v2 image (directory or .zarray), normally the raw level this label pairs with. The array then has that level's spatial shape: its voxel 0 sits at index (translation - grid translation) / scale, both taken from the multiscales coordinateTransformations of the two levels and compared axis by axis by name, whatever order either store keeps its axes in (same scale and a whole-voxel shift required; an error lists every level's scale and translation of both images), and every voxel outside its own extent reads as fill_value. For a label that is an offset crop of its raw, or to have a same-shape label's placement checked; reason required in binding"}
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the image has more than one timepoint, not allowed when it has no t axis; a t axis of length 1 is dropped without it. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis. Without it the c axis stays; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-13122509-jrc-choroid-plexus-2-organelles-fib-sem]
+supersedes: ome-zarr2-http-grid-krokicki-26
