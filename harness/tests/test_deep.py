@@ -8,14 +8,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 import yaml
+import zarr
 from rangeserver import server  # noqa: F401  (fixture)
 from test_smoke import SNAP, write
 from test_stage import VOXEL, io, plan_input, served  # noqa: F401  (io: fixture)
 
 from mia_harness.check import check_stage
 from mia_harness.png import sample_pngs
-from mia_harness.pyramid import open_pyramid
-from mia_harness.stage import keeper, stage
+from mia_harness.pyramid import open_pyramid, write_pyramid
+from mia_harness.stage import _planned, keeper, stage
 from mia_harness.tensorize import read_stack, tensorize
 
 TENSORIZERS = Path(__file__).resolve().parents[2]      # the repo: tensorizers/<name>/ + WITHDRAWN.yaml
@@ -220,10 +221,12 @@ def test_labelled_keeps_a_deep_crop_annotated_on_the_last_plane_of_its_footprint
     keep = keeper(rule, raw, [label])
     sample = {"plane": {}, "size": {"z": DEPTH}, "levels": [1, 2], "patch": PATCH, "centre_nm": [0, 0, 0],
               "starts": {"1": [10, 40, 40], "2": [4, 12, 12]}}
-    assert keep(sample) is None and label.read_planes == list(range(8, 16)) and not raw.read_planes
+    assert keep(sample) is None and not raw.read_planes
+    # a plane, then boxes that double in depth; the first box of an array is compared with its end planes read alone
+    assert label.read_planes == [8, slice(9, 11), 9, 10, slice(11, 15), 15]
     label.read_planes.clear()
     data[15, 40, 40], data[9, 30, 30] = 0, 1
-    assert keep(sample) is None and label.read_planes == [8, 9]   # no plane is read past the one that settles it
+    assert keep(sample) is None and label.read_planes == [8, slice(9, 11)]   # no box past the one that settles it
     data[9, 30, 30] = 0
     assert keep(sample) == "labelled"
 
@@ -244,10 +247,63 @@ def test_a_deep_crop_of_a_plane_reader_is_read_by_its_window():
     sample = {"plane": {}, "size": {"z": DEPTH}, "levels": [1, 2], "patch": PATCH, "centre_nm": [0, 0, 0],
               "starts": {"1": [10, 40, 40], "2": [4, 12, 12]}}
     assert keep(sample) == "labelled"
-    assert label.regions == [(slice(24, 56), slice(24, 56))] * 8 and not raw.regions   # its footprint, plane by plane
+    assert set(label.regions) == {(slice(24, 56), slice(24, 56))} and not raw.regions   # its footprint only
     label.data[8, 30, 30] = 1
     assert keep(sample) is None
-    assert raw.regions == [(slice(40, 56), slice(40, 56))] * DEPTH                     # its full-resolution box
+    assert set(raw.regions) == {(slice(40, 56), slice(40, 56))}                         # its full-resolution box
+
+
+DEEP_SAMPLE = {"plane": {}, "size": {"z": DEPTH}, "levels": [1, 2], "patch": PATCH, "centre_nm": [0, 0, 0],
+               "starts": {"1": [10, 40, 40], "2": [4, 12, 12]}}   # planes 10..13 at level 1, 8..15 at level 2
+
+
+def written(tmp_path, array, kind: str):
+    """The levels `write_pyramid` stores of DEEP_SAMPLE on `array`."""
+    rule = deep_plan(levels=(1, 2)).rule
+    plan = _planned(array, {"train": [DEEP_SAMPLE]}, rule)[1]
+    write_pyramid(array, tmp_path / kind, plan=plan, voxel_size_nm={"z": 1.0, "y": 1.0, "x": 1.0}, kind=kind,
+                  coordinate_system="r.v0", mia={}, downsampling_metadata={})
+    group = zarr.open_group(tmp_path / kind, mode="r")
+    return group["s0"][:], group["s1"][:]
+
+
+def test_a_deep_stage_asks_a_chunk_reader_for_a_box_not_for_each_plane(tmp_path):
+    """figshare-13122509 (2026-12-15): labels in chunks of 256 voxels a side, 25 of them under one plane of a crop's
+    footprint and more than the reader keeps decoded. Asked for the crop a plane at a time, the reader decoded them
+    again for every plane: ten minutes a crop."""
+    raw = Counting(np.random.default_rng(0).integers(0, 255, (40, 100, 100), dtype=np.uint8))
+    raw.access = "chunk"
+    fine, coarse = written(tmp_path, raw, "raw")
+    # each level's column of chunks is one box; the first box of the array is compared with its end planes
+    assert raw.read_planes == [slice(10, 14), 10, 13, slice(8, 16)]
+    np.testing.assert_array_equal(fine, raw.data[10:14, 40:56, 40:56])
+    np.testing.assert_array_equal(coarse, mean_3d(raw.data[8:16, 24:56, 24:56], 2))
+
+
+def test_a_deep_stage_reads_of_a_label_only_the_planes_it_stores(tmp_path):
+    label = Counting(np.random.default_rng(1).integers(0, 9, (40, 100, 100), dtype=np.uint8))
+    label.access = "chunk"
+    fine, coarse = written(tmp_path, label, "label")
+    assert label.read_planes == [slice(10, 14), 10, 13, slice(8, 16, 2)]   # a level of factor 2 keeps every other plane
+    np.testing.assert_array_equal(fine, label.data[10:14, 40:56, 40:56])
+    np.testing.assert_array_equal(coarse, label.data[8:16:2, 24:56:2, 24:56:2])
+
+
+@pytest.mark.parametrize("answer", ["reversed", "refused"])
+def test_a_reader_whose_box_is_not_its_planes_is_read_a_plane_at_a_time(tmp_path, answer):
+    class Odd(Counting):
+        def read(self, region: dict) -> np.ndarray:
+            block = super().read(region)
+            if isinstance(region["z"], slice) and answer == "refused":
+                raise TypeError("z must be a whole number")
+            return block[::-1] if isinstance(region["z"], slice) else block
+
+    raw = Odd(np.random.default_rng(0).integers(0, 255, (40, 100, 100), dtype=np.uint8))
+    raw.access = "chunk"
+    fine, coarse = written(tmp_path, raw, "raw")
+    np.testing.assert_array_equal(fine, raw.data[10:14, 40:56, 40:56])
+    np.testing.assert_array_equal(coarse, mean_3d(raw.data[8:16, 24:56, 24:56], 2))
+    assert [z for z in raw.read_planes if isinstance(z, slice)] == [slice(10, 14)]   # asked once, never again
 
 
 @pytest.mark.parametrize("shape,cut", [((9, 300, 300), "z"), ((1, 700, 300), "y")])

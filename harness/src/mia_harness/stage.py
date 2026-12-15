@@ -1,6 +1,7 @@
 """`harness stage`: a binding's arrays and a plan rule → one sparse OME-Zarr 0.6 image per raw volume, labels
 alongside, provenance under `attributes.mia` and stage.json from the same model (staging spec §4.1, §5, §6)."""
 from datetime import datetime, timezone
+import itertools
 import json
 import os
 from collections.abc import Callable
@@ -21,7 +22,7 @@ from .plan import (LevelPlan, PlanInput, PlanRule, StagePlan, planned_bytes, roo
 from .provenance import (VOXEL_AXIS, Artifact, Geometry, Plan, Provenance, SourceFile, Verification,
                          convention_attributes, stage_step,
                          VolumeSummary, VoxelAxis, merge_geometry, stage_json, summary)
-from .pyramid import (Pyramid, PyramidInfo, _canonical, _read_yx, block_mean, down_planes, open_pyramid,
+from .pyramid import (Pyramid, PyramidInfo, _canonical, _read_yx, block_mean, down_planes, open_pyramid, read_run,
                       reads_whole_planes, stride, write_pyramid, write_volume_groups)
 
 from .run import open_arrays
@@ -103,32 +104,35 @@ def _channels(array: Array) -> int:
     return dict(zip(array.axes, array.shape)).get("c", 1)
 
 
-def _planes(array: Array, sample: dict, patch: int, last: dict, factor: int = 1):
+def _planes(array: Array, sample: dict, patch: int, last: dict, factor: int = 1, ramp: bool = False):
     """The raw pixels of `array` under the sample's box at level `factor`, one (C, rows, cols) block per raw plane
     the box covers, in order: its full-resolution box at 1, its whole footprint at the coarsest. A plane crop has
-    one plane. Lazy, so a test that is satisfied early reads no further plane. A plane crop of an array read by
-    whole planes (`reads_whole_planes`) keeps the last plane read in `last` (per array and channel), for the next
-    draw on it. A deep crop looks at each of its planes once, so it reads the box of each and no whole plane."""
+    one plane, and of an array read by whole planes (`reads_whole_planes`) keeps the last plane read in `last` (per
+    array and channel), for the next draw on it. A deep crop is read as boxes of planes (`read_run`), each when its
+    first plane is wanted, and with `ramp` as boxes that start one plane deep: a test that is satisfied early reads
+    little past the plane that settles it."""
     deep = sample.get("size") or {}
     starts = dict(zip(["z"] * ("z" in deep) + ["y", "x"], sample["starts"][str(factor)]))
     rows = slice(starts["y"] * factor, (starts["y"] + patch) * factor)
     cols = slice(starts["x"] * factor, (starts["x"] + patch) * factor)
+    channels = [{"c": channel} if "c" in array.axes else {} for channel in range(_channels(array))]
     if "z" in deep:
-        planes: list[dict] = [{"z": z} for z in range(starts["z"] * factor, (starts["z"] + deep["z"]) * factor)]
-    else:
-        planes = [{"z": sample["plane"]["z"]} if "z" in sample["plane"] else {}]
-    for plane in planes:
-        blocks = []
-        for channel in range(_channels(array)):
-            outer = plane | ({"c": channel} if "c" in array.axes else {})
-            if "z" in deep or not reads_whole_planes(array):
-                blocks.append(_read_yx(array, outer, rows, cols))
-                continue
-            kept = (id(array), channel)
-            if last.get(kept, (None,))[0] != outer:
-                last[kept] = (outer, _read_yx(array, outer, slice(None), slice(None)))
-            blocks.append(last[kept][1][rows, cols])
-        yield np.stack(blocks)
+        along = range(starts["z"] * factor, (starts["z"] + deep["z"]) * factor)
+        for blocks in zip(*(read_run(array, channel, along, rows, cols, ramp=ramp) for channel in channels)):
+            yield np.stack(blocks)
+        return
+    plane = {"z": sample["plane"]["z"]} if "z" in sample["plane"] else {}
+    blocks = []
+    for number, channel in enumerate(channels):
+        outer = plane | channel
+        if not reads_whole_planes(array):
+            blocks.append(_read_yx(array, outer, rows, cols))
+            continue
+        kept = (id(array), number)
+        if last.get(kept, (None,))[0] != outer:
+            last[kept] = (outer, _read_yx(array, outer, slice(None), slice(None)))
+        blocks.append(last[kept][1][rows, cols])
+    yield np.stack(blocks)
 
 
 def _box(array: Array, sample: dict, patch: int, last: dict) -> np.ndarray:
@@ -139,10 +143,11 @@ def _box(array: Array, sample: dict, patch: int, last: dict) -> np.ndarray:
 
 class _Footprint:
     """The labels over a sample's whole footprint, a plane at a time across every label paired with its raw: what a
-    label filter is given. Each pass reads afresh, and stops reading where the filter stops looking."""
+    label filter is given. Each pass reads afresh, and reads no box past the one where the filter stops looking."""
 
     def __init__(self, labels: list[Array], sample: dict, patch: int, last: dict, coarsest: int):
-        self.read = lambda: (plane for label in labels for plane in _planes(label, sample, patch, last, coarsest))
+        self.read = lambda: (plane for label in labels
+                             for plane in _planes(label, sample, patch, last, coarsest, ramp=True))
 
     def __iter__(self):
         return self.read()
@@ -251,8 +256,8 @@ def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule
 def geometry_check(group: _Group, p: Pyramid, samples: dict[str, list[dict]], patch: int,
                    errors: list[str]) -> dict:
     """The first GEOMETRY_SAMPLES planned samples (train, val, test), every level and every plane of each, read
-    through the reader against a fresh snippet read of their raw_index_box, block-meaned or strided afresh (staging
-    spec §6)."""
+    through the reader against a fresh snippet read of their raw_index_box (a deep one as boxes of planes,
+    `read_run`), block-meaned or strided afresh (staging spec §6)."""
     down = block_mean if group.kind == "raw" else stride
     drawn = [s for split in ("train", "val", "test") for s in samples.get(split, [])][:GEOMETRY_SAMPLES]
     channels = _channels(group.array)
@@ -266,17 +271,21 @@ def geometry_check(group: _Group, p: Pyramid, samples: dict[str, list[dict]], pa
             depth = (region["z"].stop - region["z"].start) if deep else 1
             staged = np.asarray(p.read(level, region)).reshape(channels, depth, patch, patch)
 
-            def fresh_plane(channel: int, index: int) -> np.ndarray:
-                """Staged plane `index` of the sample, from the raw planes it covers."""
+            def fresh_planes(channel: int) -> list[np.ndarray]:
+                """The sample's staged planes of one channel, from the raw planes they cover: the mean of `thick`
+                raw planes, or of a label the middle one."""
                 outer = {"c": channel} if "c" in group.axes else {}
-                raw_planes = [_read_yx(group.array, outer | ({"z": box["z"][0] + index * thick + part} if "z" in box
-                                                               else {}), slice(*box["y"]), slice(*box["x"]))
-                              for part in range(thick)]
-                return down(raw_planes[0], info.factor) if thick == 1 else down_planes(raw_planes, info.factor,
-                                                                                         group.kind)
+                rows, cols = slice(*box["y"]), slice(*box["x"])
+                if "z" not in box:
+                    return [down(_read_yx(group.array, outer, rows, cols), info.factor)]
+                first, stop = box["z"][0], box["z"][0] + depth * thick
+                if thick == 1 or group.kind == "label":
+                    along = range(first + (thick - 1) // 2, stop, thick)
+                    return [down(plane, info.factor) for plane in read_run(group.array, outer, along, rows, cols)]
+                planes = read_run(group.array, outer, range(first, stop), rows, cols)
+                return [down_planes(list(itertools.islice(planes, thick)), info.factor, "raw") for _ in range(depth)]
 
-            fresh = np.stack([np.stack([fresh_plane(c, index) for index in range(depth)])
-                              for c in range(channels)]).astype(staged.dtype, copy=False)
+            fresh = np.stack([np.stack(fresh_planes(c)) for c in range(channels)]).astype(staged.dtype, copy=False)
             if not np.array_equal(staged, fresh, equal_nan=True):   # a NaN pixel staged as NaN is the same pixel
                 ours, theirs = staged.astype(np.float64), fresh.astype(np.float64)
                 diff = float(np.where(np.isnan(ours) & np.isnan(theirs), 0, np.abs(ours - theirs)).max())
