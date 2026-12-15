@@ -1,0 +1,57 @@
+record: zenodo-10204018-iii-v-nanowire-arrays-sem-labelled
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: tiff-jpeg-voc-zip-glob
+  urls:
+  - https://zenodo.org/records/10204018/files/SEM%20Images%20of%20Arrays%20of%20III-V%20Nanowires%20with%20Labelled%20Data.zip::Labelled
+    Data/*.tif
+  params: {}
+labels:
+- snippet: labelme-json-polygons-rectangles-krokicki-539
+  urls:
+  - https://zenodo.org/records/10204018/files/SEM%20Images%20of%20Arrays%20of%20III-V%20Nanowires%20with%20Labelled%20Data.zip::Labelled
+    Data/*.json
+  params:
+    ids: instance
+  pairs_with: 0
+  label_key: manual_gt-nanowire-instance
+  segmentation_type: instance
+reasons:
+- url is record data.download_url with the member globs of the record's path_pattern; harness list shows
+  Labelled Data/<stem>.tif and <stem>.json side by side for every stem (480 members, 240 of each, the two sets of
+  stems equal)
+- 'raw tiff-jpeg-voc-zip-glob, no params (the draft''s choice, unchanged): single-page grey TIFFs, one file per z
+  plane; opens as zyx (240, 1103, 1536) uint16, matching the record''s yx 1103x1536 uint16 for each file'
+- 'label labelme-json-polygons-rectangles-krokicki-539 instead of the draft''s labelme-json-polygons: the labels
+  are LabelMe JSON files and 144 of the 240 hold shape_type rectangle shapes, which labelme-json-polygons refuses
+  at read. All 240 files were read while testing (labelme 5.1.1, 15,210 shapes): 8,791 rectangles (two corner
+  points, in either drag order: 3,530 start at the top left corner, 5,261 at another) and 6,419 polygons (3 to
+  168 points), no other shape type and no group_id. 96 files hold polygons only (the record''s sample
+  AA32_140nm_001.json, z 0, is one), 27 rectangles only (AA41_140nm_001.json, z 24, is one) and 117 both. The
+  rectangles are straight wires (8,789 of the 8,844 Wire_Straight_Perfect shapes and 2 of the 264
+  Wire_Straight_Defect); every tilted wire and parasitic crystal and the other straight wires are polygons'
+- 'grid 1103x1536 from imageHeight/imageWidth, the same in all 240 files and equal to the raw'
+- 'planes pair by stem: both snippets sort their glob by stem (their READMEs), the two globs match the same 240
+  stems, and the imagePath of every one of the 240 JSON files is its own stem with .tif (record alignment_notes)'
+- 'ids instance (the snippet''s default, stated because it decides the label): one shape per wire or parasitic
+  crystal, each painted with its 1-based number in its file''s shapes list, polygons and rectangles numbered
+  together (record annotations.format, types instance-segmentation). Read through the snippet, every one of the
+  15,210 shapes keeps at least one pixel on its plane, and no rectangle is overlapped by a smaller shape; harness
+  describe on 10 planes (z 12 to 228) found 36 to 52 ids in the central 1024x1024, all with one component except
+  2 ids on z 84 (max 2)'
+- 'no classes param: the files use five labels (Wire_Straight_Perfect 8,844 shapes, Wire_Tilted_Perfect 5,783,
+  Wire_Tilted_Defect 281, Wire_Straight_Defect 264, Parasitic 38), two more than the record''s classes list, which
+  came from one sample file. Instance ids need no class list. A class label (ids semantic with these five in
+  classes) is not bound: the draft binds the instances only, and whether the wire classes are wanted as a
+  second label is a human''s decision'
+- 'smaller shape on top (the snippet''s rule): a parasitic crystal''s polygon can overlap the wires beside it. In
+  AA32_140nm_001.json the Parasitic polygon (shape 1, 74,636 px as painted) overlaps the wire polygon 58, two of
+  whose four corners lie inside it; painting largest first leaves that wire whole and the crystal the rest'
+- 'label_key manual_gt-nanowire-instance, segmentation_type instance (the draft''s): annotations.source manual;
+  the shapes mark the nanowires of the array (record description; parasitic crystals are among the shapes)'
+- 'smoke warns that the label dtype uint16 is not the record''s float64: the record''s dtype is that of the
+  vertex coordinates in the JSON; the painted ids are uint16'
+- 'not decided here (the raw is the draft''s): each TIFF carries the microscope''s data bar (date, dwell, HV, HFW,
+  scale bar) burned into about its bottom 80 rows, seen on AA32_140nm_001.tif and AA41_140nm_001.tif; a crop
+  that reaches those rows shows it'

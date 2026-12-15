@@ -1,0 +1,11 @@
+name: labelme-json-polygons-rectangles-krokicki-539
+spec_version: 1
+summary: LabelMe JSON annotation files (one per image), their polygon and rectangle shapes filled on the imageHeight x imageWidth grid as instance or class ids with smaller shapes on top, from zip members or an HTTP directory chosen by glob (or plain URLs) sorted by stem, one file per z plane. Other shape types raise and name themselves.
+formats: [json, other]
+containers: [zip, http]
+params:
+  ids: {type: str, required: false, doc: "how the shapes are painted on the yx grid. 'instance' (the default) fills each shape with its 1-based number in the file's shapes list; 'semantic' fills it with the 1-based index of its label in `classes`. 0 is background; where shapes overlap the smaller one is on top. Reason required in binding"}
+  classes: {type: list, required: false, doc: "every shape label the files use, in class id order (semantic id = position, from 1); required for ids semantic. When given, a shape whose label is not listed raises, in both modes, and the error lists the labels of that file. ids semantic without it raises with the first file's labels. Files may use labels the record does not list; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-10204018-iii-v-nanowire-arrays-sem-labelled]
+supersedes: labelme-json-polygons
