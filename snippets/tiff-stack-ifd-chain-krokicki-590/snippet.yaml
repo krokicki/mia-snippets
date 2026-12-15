@@ -1,0 +1,10 @@
+name: tiff-stack-ifd-chain-krokicki-590
+spec_version: 1
+summary: One multi-page grey TIFF at a plain HTTP(S) URL as zyx, one page per z plane, compressed or not and of any length, whose page directories (IFDs) are followed only as far as a read needs. Open reads the first IFD alone and takes the page count from what the file states (the shape in tifffile's description of the first page, or ImageJ's `images=`; a file that states none has its chain walked at open). A read walks the chain from the last IFD it knows to the page asked for, in long runs where the IFDs lie close (a deflated mask stack of hundreds of MB, an IFD in front of every page) and inside the file's tail where they lie behind one block of pixels (tifffile's uncompressed stacks of many GB), then reads only the strips of the rows asked for - a byte range of an uncompressed page, the strips to inflate of a compressed one (deflate, LZW, zstd, packbits). Every step that makes requests is tried up to 12 times, with waits up to 30 s, when it fails in transit.
+formats: [tiff]
+containers: [http]
+params:
+  count: {type: int, required: false, doc: "the number of pages (z planes) the file must have, from the record's shape for the array. Open fails on another number and names the file's own, so a raw and its label cannot pair at different depths. Without it the count is what the file states; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [s-biad4303-placenta-synchrotron-microct-villous-tree]
+supersedes: null
