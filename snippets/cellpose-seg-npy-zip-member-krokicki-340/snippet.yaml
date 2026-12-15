@@ -1,0 +1,10 @@
+name: cellpose-seg-npy-zip-member-krokicki-340
+spec_version: 1
+summary: The instance id map (`masks`) of one Cellpose `_seg.npy` file, a zip member or a plain URL, as a yx label array (zyx for a 3-D segmentation), values as stored. A `_seg.npy` is a .npy of dtype object and shape () whose body is a pickled Python dict; the pickle is not unpickled - its opcodes are walked as bytes, nothing is imported or called, and the array's dtype, shape and the offset of its raw values are read from how numpy pickles a plain array. A file whose dict lacks the entry raises with the dict's keys and what each holds. One file per array; a deflated member is staged whole. Labels only - the image beside it is read by an image snippet.
+formats: [other]
+containers: [zip, http]
+params:
+  key: {type: str, required: false, doc: "the entry of the file's dict to read, when it is not `masks` (e.g. `outlines`, the same ids on the outline pixels only). It must be a 2-D or 3-D bool or integer array; a key the file does not have, or one that is something else, raises with every key of the dict, what it holds and which can be read. Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-13833478-mudrapp-seq-influenza-mdck-cellpose]
+supersedes: null

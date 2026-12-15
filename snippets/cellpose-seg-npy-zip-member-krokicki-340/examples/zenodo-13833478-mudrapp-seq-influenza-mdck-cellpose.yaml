@@ -1,0 +1,122 @@
+record: zenodo-13833478-mudrapp-seq-influenza-mdck-cellpose
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: c3eb275e1a216c292f717653b90fe54537b08f96
+raw:
+  # raw 0-4: the DAPI images of the nucleus model's training set (2048x2048 float32, yx)
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov1.tif"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov2.tif"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov3.tif"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov4.tif"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov5.tif"]
+    params: {}
+  # raw 5-11: the images of the cell model's training set (2048x2048, 3 samples, float64)
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_0.3MOI_5hpi_fov4.tiff"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_0.3MOI_7hpi_fov1.tiff"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_0.3MOI_8hpi_fov1.tiff"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_0.3MOI_8hpi_fov4.tiff"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_1.0MOI_7hpi_fov1.tiff"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_1.0MOI_8hpi_fov1.tiff"]
+    params: {}
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep2_0.3MOI_8hpi_fov2.tiff"]
+    params: {}
+labels:
+  # label i is the `masks` entry of the Cellpose _seg.npy beside raw i (<stem>.tif(f) -> <stem>_seg.npy)
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov1_seg.npy"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov2_seg.npy"]
+    params: {}
+    pairs_with: 1
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov3_seg.npy"]
+    params: {}
+    pairs_with: 2
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov4_seg.npy"]
+    params: {}
+    pairs_with: 3
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/nuclei/dapi_strain_PR8_rep3_hpi5_fov5_seg.npy"]
+    params: {}
+    pairs_with: 4
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_0.3MOI_5hpi_fov4_seg.npy"]
+    params: {}
+    pairs_with: 5
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_0.3MOI_7hpi_fov1_seg.npy"]
+    params: {}
+    pairs_with: 6
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_0.3MOI_8hpi_fov1_seg.npy"]
+    params: {}
+    pairs_with: 7
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_0.3MOI_8hpi_fov4_seg.npy"]
+    params: {}
+    pairs_with: 8
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_1.0MOI_7hpi_fov1_seg.npy"]
+    params: {}
+    pairs_with: 9
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep1_1.0MOI_8hpi_fov1_seg.npy"]
+    params: {}
+    pairs_with: 10
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: cellpose-seg-npy-zip-member-krokicki-340
+    urls: ["https://zenodo.org/records/13833478/files/mudRapp-seq-segmentation.zip::data/training/cellpose/cells/adjusted_image_2nt_rep2_0.3MOI_8hpi_fov2_seg.npy"]
+    params: {}
+    pairs_with: 11
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "one entry per training image: nuclei are 2048x2048 float32 yx and cells 2048x2048x3 float64 (record technical.arrays), so the two sets cannot share one stack"
+  - "labels pair <stem>.tif(f) with <stem>_seg.npy in the same folder (record alignment_notes); each _seg.npy is bound as its own label entry, since the snippet reads one file per array"
+  - "label_key: provenance unknown because annotations.source is mixed; class from the folders cells/ and nuclei/; kind instance from record encoding instance-ids"
+  - "cellpose-seg-npy-zip-member-krokicki-340 reads the labels: every _seg.npy is a .npy of dtype object holding a pickled Cellpose dict, which image-npy-zip-member and npy-planes-zip-glob-krokicki-179 refuse; it walks the pickle's opcodes without unpickling and returns the dict's masks entry (2048x2048, uint32 in nuclei fov1 and uint16 in the other eleven), the instance id map on the image grid"
+  - "params.key is left at its default, masks: 0 is background and n the n-th cell or nucleus; the dict's other id map, outlines, holds the same ids on outline pixels only"
