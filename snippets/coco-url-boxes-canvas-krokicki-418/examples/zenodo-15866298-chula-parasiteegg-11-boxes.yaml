@@ -1,0 +1,54 @@
+record: zenodo-15866298-chula-parasiteegg-11-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f7fd6c37b5ac564ef28d20037f08ab019532a4fa
+raw:
+  - snippet: jpeg-zip-canvas-glob
+    urls: ["https://zenodo.org/records/15866298/files/Chula-ParasiteEgg-11.zip"]
+    params: {glob: "Chula-ParasiteEgg-11/Chula-ParasiteEgg-11/data/*.jpg", canvas: [4032, 3024]}
+  - snippet: jpeg-zip-canvas-glob
+    urls: ["https://zenodo.org/records/15866298/files/Chula-ParasiteEgg-11_test.zip"]
+    params: {glob: "test/data/*.jpg", canvas: [4032, 3024]}
+labels:
+  - snippet: coco-url-boxes-canvas-krokicki-418
+    urls: &train ["https://zenodo.org/records/15866298/files/Chula-ParasiteEgg-11.zip::Chula-ParasiteEgg-11/Chula-ParasiteEgg-11/labels.json"]
+    params: &train_boxes
+      images: ["https://zenodo.org/records/15866298/files/Chula-ParasiteEgg-11.zip::Chula-ParasiteEgg-11/Chula-ParasiteEgg-11/data/*.jpg"]
+      canvas: [4032, 3024]
+    pairs_with: 0
+    label_key: manual_gt-parasite_egg-instance
+    segmentation_type: instance
+  - snippet: coco-url-boxes-canvas-krokicki-418
+    urls: *train
+    params: {<<: *train_boxes, ids: semantic, category_offset: 1}
+    pairs_with: 0
+    label_key: manual_gt-parasite_egg-semantic
+    segmentation_type: semantic
+  - snippet: coco-url-boxes-canvas-krokicki-418
+    urls: &test ["https://zenodo.org/records/15866298/files/test_labels_200.json"]
+    params: &test_boxes
+      images: ["https://zenodo.org/records/15866298/files/Chula-ParasiteEgg-11_test.zip::test/data/*.jpg"]
+      canvas: [4032, 3024]
+    pairs_with: 1
+    label_key: manual_gt-parasite_egg-instance
+    segmentation_type: instance
+  - snippet: coco-url-boxes-canvas-krokicki-418
+    urls: *test
+    params: {<<: *test_boxes, ids: semantic, category_offset: 1}
+    pairs_with: 1
+    label_key: manual_gt-parasite_egg-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw, as the draft: jpeg-zip-canvas-glob, one JPEG per z plane, c = R, G, B (zcyx uint8, 11000 x 3 x 4032 x 3024 and 2200 x 3 x 4032 x 3024). The images differ in size: labels.json states 13 sizes for the 11,000 training images (505 x 1546 up to 4032 x 3024, height x width) and test_labels_200.json 9 for the 2,200 test images; the largest height is 4032 and the largest width 3024 in both, so canvas [4032, 3024]. Each image sits unchanged in the centre of its plane and the rest is 0: 42% of raw 0 and 48% of raw 1 is image. The stated sizes equal the decoded JPEGs' for the 46 images decoded here (at least two of every size in each zip), and none carries an EXIF orientation"
+  - "glob anchored at each zip's data folder, as the record's path_pattern gives it: Chula-ParasiteEgg-11/Chula-ParasiteEgg-11/data/*.jpg matches the 11,000 JPEGs (the zip's only other file is labels.json) and test/data/*.jpg the 2,200 (test/data/irfanview/i_view32.ini is not matched)"
+  - "labels: coco-url-boxes-canvas-krokicki-418 instead of the draft's coco-url-polygons-krokicki-30. Both COCO files hold only bbox (annotation keys id, image_id, category_id, bbox, area; no segmentation), which that snippet does not read, and it needs one image size per array. The urls are the COCO files as in the draft: labels.json, a deflated member of the training zip one folder above the images (5,258,995 bytes, fetched as the member alone), and test_labels_200.json, a plain url (despite its name it lists all 2,200 test images)"
+  - "images: the raw's zip url and glob joined as <zip url>::<glob>, which lists the same members in the same order as jpeg-zip-canvas-glob does (sorted by name), so plane k of a label is plane k of its raw. Every image has exactly one images[] entry of its file name (11,000 of 11,000 and 2,200 of 2,200; the names have spaces, e.g. 'Hymenolepis nana_0001.jpg'), and no entry is left over"
+  - "canvas [4032, 3024]: the raw's canvas, copied, so the boxes of an h x w image lie at row (4032 - h) // 2 and column (3024 - w) // 2, where the raw has the image's pixels. Checked on the pixels: in the overlays of 8 crops made by harness crop through both snippets, and on 46 whole images, each box frames an egg"
+  - "bbox left at its default xywh, COCO's [x, y, width, height] in pixels: area equals width x height in all 13,259 annotations (33276 = 177 x 188 for the first), and the boxes drawn that way frame the eggs. The numbers are whole numbers that passed through floating point (862.0000000000001, 182.99999999999997 in 2,616 boxes; none is a real fraction); the snippet's pixel-centre rule gives them the whole number's pixels"
+  - "labels 0 and 2, ids instance (the default): each box filled with its 1-based number among its image's annotations (uint16). 10,971 training images have one box, 27 two and 2 three; 2,172 test images have one and 28 two. Ids restart in every plane"
+  - "labels 1 and 3, ids semantic with category_offset 1: each box filled with its category_id + 1, because the files' category ids run 0..10 and 0 is background. Values: 1 Ascaris lumbricoides, 2 Capillaria philippinensis, 3 Enterobius vermicularis, 4 Fasciolopsis buski, 5 Hookworm egg, 6 Hymenolepis diminuta, 7 Hymenolepis nana, 8 Opisthorchis viverrine, 9 Paragonimus spp, 10 Taenia spp. egg, 11 Trichuris trichiura: the record's class id plus one (the record lists the files' ids 0..10). Both files give the 11 categories the same ids and names. In the training set the species in an image's file name is the category of each of its boxes (all 11,031)"
+  - "label keys: manual_gt-parasite_egg-instance is the draft's (annotations.source manual -> manual_gt; class parasite egg, the eggs of 11 species); manual_gt-parasite_egg-semantic follows it for the class form, as in the catalog's other box bindings (jpeg-xml-boxes-numbers, svs-coco-boxes-i308), which give each raw its boxes twice"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type. The labels are filled rectangles drawn around each egg, not egg outlines, and a consumer must not take them for pixel-accurate masks. They cover 1.1% of the training images' pixels and 1.0% of the test images'. Where boxes overlap the smaller one is on top; no box of either file is hidden under another"
+  - "boxes at the image edge: 98 training and 18 test boxes reach over their image's edge (by up to 268 and 152 pixels) and are cut there. 3 training boxes lie wholly outside their image and leave no pixel, each the only box of its image, so planes 4338 (Hookworm egg_0339.jpg, y 763..885 of 756 rows), 7011 (Opisthorchis viverrine_0012.jpg, x -143..-44) and 7142 (Opisthorchis viverrine_0143.jpg, y 811..891 of 672 rows) of labels 0 and 1 are empty although an egg is in each picture: the file's coordinates for them are wrong. Nothing else is dropped"
+  - "NEEDS A HUMAN DECISION, the fill: a 256 x 256 crop is drawn anywhere on the 4032 x 3024 canvas, so a crop may hold fill only (dropped by the content filter) or cross an image's edge and show a black frame the photograph does not have. One array per size is not possible: the member names do not tell the sizes apart (every species has images of at least 9 of the 13 sizes)"
+  - "label dtype uint16; the record's label dtype is 'unknown' because a box table has none, which smoke reports as a warning. Voxel size: none; the images come from several cameras and phones and neither the JPEGs nor the COCO files state a pixel size (record voxel_size_nm null)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
