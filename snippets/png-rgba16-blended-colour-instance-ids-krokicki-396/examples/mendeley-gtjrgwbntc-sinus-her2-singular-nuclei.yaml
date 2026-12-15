@@ -1,0 +1,79 @@
+record: mendeley-gtjrgwbntc-sinus-her2-singular-nuclei
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # Original/Image 1.JPG
+  - snippet: image-tiles-glob-krokicki-9
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/8c9a3225-571e-47b9-a8c6-13daecfed95f"]
+    params: {}
+labels:
+  # Exclusive Nuclei Selection/Image 1/Image 1_Binary Mask_ens.png
+  - snippet: png-field-sample-geojson
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/e710d5b0-56e7-4b87-b333-88b3db952bc6"]
+    params: {sample: 0}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # Exclusive Nuclei Selection/Image 1/Image 1_MultiColour Mask_ens.png
+  - snippet: png-rgba16-blended-colour-instance-ids-krokicki-396
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/889d9e93-ce4c-4e52-ba5f-5306296612e4"]
+    params: {objects: [21]}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+- 'urls (from the draft): only the record''s technical.sample files of Image 1 (Original/Image 1.JPG, urls[0];
+  Exclusive Nuclei Selection/Image 1/Image 1_Binary Mask_ens.png, urls[1]; Image 1_MultiColour Mask_ens.png,
+  urls[2]). The other 38 images, the inclusive set and the JSON polygons have no URL in the record (download_url is
+  the landing page, which harness list refuses: ''NeedsFetch ... has no Content-Length''), so they are not bound.
+  The Mendeley API lists all 431 files, but its file links (data.mendeley.com/public-files/...) answer 403 with a
+  Cloudflare challenge and the S3 names are not in the listing, so no other file was read while the snippet was
+  written either.'
+- 'raw on image-tiles-glob-krokicki-9, no params (from the draft): the file is a JPEG, 1600x1200, 8 bit, 3
+  components; the snippet opens it as cyx (3, 1200, 1600) uint8, c = R, G, B, matching the record''s yxs
+  1200x1600x3 uint8.'
+- 'binary label on png-field-sample-geojson with sample: 0 (from the draft): the mask is a 16-bit grey+alpha PNG
+  (1600x1200) whose alpha is one value (65535 in every pixel, decoded here), so sample 0 (grey) is the mask and is
+  returned as yx (1200, 1600) uint16 on the raw''s grid.'
+- 'segmentation_type binary and label_key manual_gt-nucleus-semantic (from the draft): record encoding binary, class
+  ''singular nucleus''; annotations.source manual -> manual_gt; class -> nucleus; encoding binary -> semantic. The
+  nuclei are drawn with anti-aliased edges (sample 0 is 0 in 98.92% of the pixels, 65535 in 0.85% and 3048 values
+  between in the rest), so foreground is every nonzero pixel, not one value.'
+- 'instance label on png-rgba16-blended-colour-instance-ids-krokicki-396, which the draft could not bind: Image
+  1_MultiColour Mask_ens.png is a 16-bit RGB+alpha PNG, 1600x1200, alpha 65535 in every pixel, with one flat colour
+  per nucleus on black [0, 0, 0] and a rim of blended colours around each (7971 distinct 16-bit colours; 9724
+  pixels are neither black nor inside a flat area). The snippet returns one yx (1200, 1600) uint16 plane of
+  instance ids on the raw''s grid: 0 for black, one id per flat area (pixels of one colour that touch by an edge
+  and hold a 3x3 block of it), ids 1..21 in reading order. background is left at its default, black.'
+- 'edge rule (the snippet''s, no param): a rim pixel joins the nucleus it touches when its colour is nearer to the
+  nucleus colour than to black, i.e. the nucleus covers more than half of it, and reads 0 otherwise. In Image 1,
+  6154 of the 9724 rim pixels join a nucleus (147 to 370 a nucleus, on 623 to 1828 flat pixels) and 3570 read 0.
+  Checked against the binary mask of the same folder, an independent rendering: all 18390 pixels of the 13 nuclei
+  that the binary mask also holds have a binary value above half (min 32776 of 65535), and 57 pixels above half
+  read 0 (0.3%, where the two renderings differ along an outline). Exact colours alone would give 14440 of them.'
+- 'objects: [21] is the number of nuclei the snippet finds in Image 1, in 21 colours (8-bit values repeated to 16 bit:
+  [6, 6, 252], [0, 255, 255], [255, 0, 255], [255, 165, 0], [240, 128, 128], [128, 0, 128], [184, 134, 11], [230,
+  230, 250], [0, 128, 128], [75, 0, 130], [255, 192, 203], [0, 100, 0], [0, 0, 139], [165, 42, 42], [255, 215, 0],
+  [255, 105, 180], [255, 99, 71], [173, 255, 47], [72, 61, 139], [139, 69, 19], [139, 0, 139], in id order). Each
+  colour is one 4-connected flat area of 623 to 1828 pixels and each id one 4-connected component. The count was
+  read from the file (bound once with objects: [0]), not from a table of the deposit: Exclusive_nuclei_property.csv
+  and the annotation JSON have no URL. It is set so that the file changing shows.'
+- 'the two labels of Image 1 do not hold the same nuclei: the MultiColour mask has 21, the Binary mask 13 of them
+  (12 connected areas, two nuclei touch) and nothing else. The 8 nuclei in the MultiColour mask only are ids 2, 3,
+  6, 8, 9, 12, 13 and 18. Both files are named _ens and lie in Exclusive Nuclei Selection/Image 1/; which of them
+  is the three-pathologist consensus cannot be told from these two files (the set has 1,284 exclusive and 1,856
+  inclusive nuclei over 39 images, 33 and 48 an image), so the instance label keeps the draft''s label_key
+  manual_gt-nucleus-instance and both are bound as the deposit names them. A reviewer who can open the _ins files
+  or the CSV tables should check whether this file is the inclusive mask of Image 1 under an _ens name.'
+- 'pairing: the record''s alignment_notes say Original/Image <n>.JPG pairs with the masks of Image <n> on the same
+  grid; all three files are 1600x1200. As a check of the content, the mean red of the raw under an id is 128 to 165 in 18 of the 21 nuclei and
+  182 in id 20, against 187 for the whole image, and 189 and 190 under ids 5 and 8, two pale nuclei; the outlines
+  of the ids drawn over the raw run around nuclei.'
+- 'coverage is partial (record): only singular, non-overlapping nuclei are marked, so 0 means not annotated, not
+  background.'
+- 'the instance label''s dtype is uint16 ids where the record says yxs 1200x1600x4 uint16: the record describes the
+  stored R, G, B and alpha samples, and the snippet returns ids, not samples.'
+- 'no voxel size from the files (JPEG and PNG carry none that is a pixel size; the PNGs'' pHYs says 5905 px/m, 150
+  dpi, a print resolution); the record''s 325 nm x/y is from the paper.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'
