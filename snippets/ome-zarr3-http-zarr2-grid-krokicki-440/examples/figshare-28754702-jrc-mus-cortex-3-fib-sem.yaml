@@ -1,0 +1,45 @@
+record: figshare-28754702-jrc-mus-cortex-3-fib-sem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 8839ab74446a0dc6b36003e4f49531650e5a9438
+raw:
+  - snippet: ome-zarr2-http-grid-krokicki-576
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/em/fibsem-int16/s0/.zarray"]
+    params: {}
+labels:
+  - snippet: ome-zarr3-http-zarr2-grid-krokicki-440
+    urls:
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1033/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1034/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1035/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1036/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1037/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1045/cell/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1046/cell/zarr.json"
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/em/fibsem-int16/s0/.zarray", level: 1, class_name: cell}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: ome-zarr3-http-zarr2-grid-krokicki-440
+    urls:
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1033/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1034/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1035/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1036/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1037/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1045/ecs/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/labels/groundtruth/crop1046/ecs/zarr.json"
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-cortex-3/jrc_mus-cortex-3.zarr/recon-1/em/fibsem-int16/s0/.zarray", level: 1, class_name: ecs}
+    pairs_with: 0
+    label_key: unknown-ecs-semantic
+    segmentation_type: binary
+reasons:
+  - "raw: em/fibsem-int16 is OME-Zarr 0.4 on Zarr v2 (.zattrs/.zarray, zstd chunks of 128^3, dimension_separator '/'), s0 = zyx 5910x6395x6351 int16 at 4 nm, translation 0, per the record and the group's multiscales; read by ome-zarr2-http-grid-krokicki-576, which supersedes the draft's ome-zarr2-http-grid-krokicki-26 (the same reader, presenting c z y x), and bound by its .zarray as that snippet's README prefers"
+  - "labels: the ground-truth crops are OME-Zarr 0.5 on Zarr v3 (zarr.json, sharding_indexed shards of 64^3 inner chunks, bytes + zstd, crc32c-checked index at the end) while their raw is Zarr v2, so ome-zarr3-http-zarr2-grid-krokicki-440: it reads the v3 images as the draft's ome-zarr3-http-krokicki-36 does and places them on the grid of a Zarr v2 level, which no other snippet does (ome-zarr3-http-krokicki-36 ignores translations: 'label 0 zyx [200, 200, 200] does not match raw 0 zyx [5910, 6395, 6351]'; the v3 grid readers take a Zarr v3 grid only)"
+  - "urls are image groups with '/zarr.json' appended, as in the draft: the snippet takes a group or its zarr.json, and the zarr.json is an object that exists, so a whole-file fetch of a binding url gets a file with validators instead of the directory's 404"
+  - "grid on both labels = the raw's own url, em/fibsem-int16/s0/.zarray: the labels are offset crops of the raw and pair with it only when placed on its grid by the two images' multiscales (the labels' in attributes.ome of <crop>/<class>/zarr.json, the raw's in em/fibsem-int16/.zattrs). Outside the crops a label reads as fill_value 0: not annotated there"
+  - "level 1 on both labels: every crop's multiscales give s0 scale 2 nm (crop1034: translation [17199, 13599, 18399]) and s1 scale 4 nm (crop1034: [17200, 13600, 18400]); the raw's s0 is 4 nm with translation 0, so s1 is the level on the raw's grid, and s0 is refused (2 nm against 4 nm, half a raw voxel off). The crops' s1 voxel 0 is raw index (z, y, x) crop1033 (2300, 4600, 6000), crop1034 (4300, 3400, 4600), crop1035 (150, 900, 3900), crop1036 (3500, 3900, 2300), crop1037 (1600, 3400, 800), crop1045 (200, 3200, 1800), crop1046 (1400, 3900, 300), whole-voxel shifts; the blocks (200^3 to 300x400x200) lie inside the raw and do not overlap"
+  - "each label has the record's seven crops (crop1033 to crop1037, crop1045, crop1046, named in technical.layout.tree) as one array, where the draft bound crop1034 alone: they are crops of the same raw with the same label_key, and the harness takes a label_key once per raw. The bucket gives no directory index, so each crop is one url"
+  - "the per-class images cell and ecs, not the record's cropN/all: all states no encoding and no names for its ids (1 and 60), while each class image says what its values mean. Binding a crop group (.../crop1034/zarr.json) makes the snippet list what each of its 41 to 61 classes offers: in all seven crops only ecs and cell have a voxel that is not absent at s0 (complement_counts), every other class (nuc among them: absent 64000000 of 64000000 in crop1034) is absent everywhere, and no class has an unknown (255) voxel at s0, of which s1 is the downsampling. class_name cell and class_name ecs have the snippet check that each of the seven urls is the image of that class (attributes.cellmap.annotation.class_name), the class the label_key names"
+  - "class cell, segmentation_type instance: crop*/cell/zarr.json say class_name cell, annotation_type instance_segmentation (absent 0, unknown 255, every other value an instance id); crop1034/cell/s0 states complement_counts absent 5578838, unknown 0 of 64000000. Ids are per crop (uint8), so the same id in two crops is two cells; the two nearest blocks that share z planes (crop1037 and crop1046) are 100 voxels apart in y and 300 in x, so no 256x256 box holds two blocks"
+  - "class ecs, segmentation_type binary: crop*/ecs/zarr.json say class_name ecs, annotation_type semantic_segmentation with encoding absent 0, present 1, unknown 255; crop1034/ecs/s0 states present 5578838, unknown 0, so the values are 0 and 1. ecs = extracellular space per the record description's class list (nuc, ne, ld, ribo, cell, ecs); the key folds binary to semantic"
+  - "provenance unknown in both label_keys: the record's annotations.source is unknown (annotation method not stated on the figshare page or in the files)"
