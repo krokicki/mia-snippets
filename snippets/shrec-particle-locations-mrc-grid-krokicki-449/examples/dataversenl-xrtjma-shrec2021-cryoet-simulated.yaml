@@ -1,0 +1,226 @@
+record: dataversenl-xrtjma-shrec2021-cryoet-simulated
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 8839ab74446a0dc6b36003e4f49531650e5a9438
+raw:
+  - snippet: mrc-em-zip-member-krokicki-127
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_0/reconstruction.mrc"]
+    params: {}
+  - snippet: mrc-em-zip-member-krokicki-127
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_1/reconstruction.mrc"]
+    params: {}
+  - snippet: mrc-em-zip-member-krokicki-127
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_2/reconstruction.mrc"]
+    params: {}
+  - snippet: mrc-em-zip-member-krokicki-127
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_3/reconstruction.mrc"]
+    params: {}
+  - snippet: mrc-em-zip-member-krokicki-127
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_4/reconstruction.mrc"]
+    params: {}
+  - snippet: mrc-em-zip-member-krokicki-127
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_5/reconstruction.mrc"]
+    params: {}
+  - snippet: mrc-em-zip-member-krokicki-127
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_6/reconstruction.mrc"]
+    params: {}
+  - snippet: mrc-em-zip-member-krokicki-127
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_7/reconstruction.mrc"]
+    params: {}
+  - snippet: mrc-em-zip-member-krokicki-127
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_8/reconstruction.mrc"]
+    params: {}
+labels:
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_0/class_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 0
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_0/occupancy_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 0
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+  - snippet: shrec-particle-locations-mrc-grid-krokicki-449
+    urls:
+      - "https://dataverse.nl/api/access/datafile/309088::model_0/particle_locations.txt"
+      - "https://dataverse.nl/api/access/datafile/309088::model_0/occupancy_mask.mrc"
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_1/class_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 1
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_1/occupancy_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 1
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+  - snippet: shrec-particle-locations-mrc-grid-krokicki-449
+    urls:
+      - "https://dataverse.nl/api/access/datafile/309088::model_1/particle_locations.txt"
+      - "https://dataverse.nl/api/access/datafile/309088::model_1/occupancy_mask.mrc"
+    params: {}
+    pairs_with: 1
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_2/class_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 2
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_2/occupancy_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 2
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+  - snippet: shrec-particle-locations-mrc-grid-krokicki-449
+    urls:
+      - "https://dataverse.nl/api/access/datafile/309088::model_2/particle_locations.txt"
+      - "https://dataverse.nl/api/access/datafile/309088::model_2/occupancy_mask.mrc"
+    params: {}
+    pairs_with: 2
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_3/class_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 3
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_3/occupancy_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 3
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+  - snippet: shrec-particle-locations-mrc-grid-krokicki-449
+    urls:
+      - "https://dataverse.nl/api/access/datafile/309088::model_3/particle_locations.txt"
+      - "https://dataverse.nl/api/access/datafile/309088::model_3/occupancy_mask.mrc"
+    params: {}
+    pairs_with: 3
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_4/class_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 4
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_4/occupancy_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 4
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+  - snippet: shrec-particle-locations-mrc-grid-krokicki-449
+    urls:
+      - "https://dataverse.nl/api/access/datafile/309088::model_4/particle_locations.txt"
+      - "https://dataverse.nl/api/access/datafile/309088::model_4/occupancy_mask.mrc"
+    params: {}
+    pairs_with: 4
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_5/class_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 5
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_5/occupancy_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 5
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+  - snippet: shrec-particle-locations-mrc-grid-krokicki-449
+    urls:
+      - "https://dataverse.nl/api/access/datafile/309088::model_5/particle_locations.txt"
+      - "https://dataverse.nl/api/access/datafile/309088::model_5/occupancy_mask.mrc"
+    params: {}
+    pairs_with: 5
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_6/class_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 6
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_6/occupancy_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 6
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+  - snippet: shrec-particle-locations-mrc-grid-krokicki-449
+    urls:
+      - "https://dataverse.nl/api/access/datafile/309088::model_6/particle_locations.txt"
+      - "https://dataverse.nl/api/access/datafile/309088::model_6/occupancy_mask.mrc"
+    params: {}
+    pairs_with: 6
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_7/class_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 7
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_7/occupancy_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 7
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+  - snippet: shrec-particle-locations-mrc-grid-krokicki-449
+    urls:
+      - "https://dataverse.nl/api/access/datafile/309088::model_7/particle_locations.txt"
+      - "https://dataverse.nl/api/access/datafile/309088::model_7/occupancy_mask.mrc"
+    params: {}
+    pairs_with: 7
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_8/class_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 8
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: mrc-zip-member-ids-krokicki-212
+    urls: ["https://dataverse.nl/api/access/datafile/309088::model_8/occupancy_mask.mrc"]
+    params: {ids: true}
+    pairs_with: 8
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+  - snippet: shrec-particle-locations-mrc-grid-krokicki-449
+    urls:
+      - "https://dataverse.nl/api/access/datafile/309088::model_8/particle_locations.txt"
+      - "https://dataverse.nl/api/access/datafile/309088::model_8/occupancy_mask.mrc"
+    params: {}
+    pairs_with: 8
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+reasons:
+  - "Files: the record's arrays describe shrec21_full_dataset.zip (download_url datafile/309088) only; each tomogram model_N is one raw entry (reconstruction.mrc) and its class mask, occupancy mask and particle table pair with it by folder (record alignment_notes: same 512x512x512 grid). Unchanged from the draft, but for model_9 (below)"
+  - "model_9 is left out of this example: mrc-em-zip-member-krokicki-127 and mrc-zip-member-ids-krokicki-212 stage a deflated member whole when they open it, the ten reconstruction.mrc deflate to 4,982,373,180 B and the twenty masks to 59,280,751 B, so the draft's ten tomograms cost 5.04 GB from an empty cache, over the 5,000,000,000 B of a job. Nine cost 4.54 GB. model_9 reads the same way: its table and masks were measured with the other nine (README)"
+  - "Raw snippet mrc-em-zip-member-krokicki-127 instead of mrc-zip-member-ids-krokicki-212: reconstruction.mrc has mapc/mapr/maps = (0, 0, 0), which 212 refuses and 127 reads as an unset order, x fastest, zyx; the record gives axes zyx. Unchanged from the draft"
+  - "Mask labels with mrc-zip-member-ids-krokicki-212 and ids: true: class_mask.mrc and occupancy_mask.mrc are mode 2 float32, axis order 1 2 3, and hold whole numbers only (class ids 0-15, particle ids 0-N); ids: true returns them as int32 and refuses any other value. segmentation_type semantic for class_mask.mrc (record encoding semantic-ids) and instance for occupancy_mask.mrc (record encoding instance-ids). Unchanged from the draft"
+  - "Points labels with shrec-particle-locations-mrc-grid-krokicki-449, one per tomogram, for the record's fourth array (encoding points-table), which the draft could not bind: model_N/particle_locations.txt, 7 fields a row 'class X Y Z rotation_Z1 rotation_X rotation_Z2' (1401, 2078, 2201, 2909, 2159, 1882, 1919, 1192, 1466 rows in model_0 to model_8, 17,207 together; the rotations are NaN for every vesicle and fiducial row). Each row marks one voxel with its 1-based row number"
+  - "The second url of a points label, the grid, is the tomogram's occupancy_mask.mrc: it is the array the dataset's misc/eval.py indexes with these coordinates (occupancy_mask[p_z, p_y, p_x]), its header (512 x 512 x 512, axis order 1 2 3) gives the shape of the raw it pairs with, which smoke checks, and it deflates to 2.5 to 3.8 MB and is already staged for the instance label, where reconstruction.mrc is 498 MB. The snippet reads reconstruction.mrc's header (order 0 0 0) to the same grid; only the header is used"
+  - "Frame of the table, fixed by the snippet and so not a param: X Y Z are array indices from 0, x the column, y the row, z the section of the stored arrays. Stated by the dataset: misc/eval.py and misc/example_visualization.py index the arrays mrcfile returns with them as [z, y, x], eval.py clipping to 0..511. Measured on all nine tomograms against occupancy_mask.mrc: the box of id N is centred on row N's coordinate (median difference 0.00 voxel on x, y and z in every tomogram; centroid +0.08 to +0.14), where counting from 1 would give -1; 13,587 of 17,207 rows lie on a voxel of their own id, 3,616 on background (a centre in a cavity or cleft of its particle: one and two voxels to either side the count is 2 % lower to 8 % higher, on both sides alike) and 4 on a neighbouring particle; mirrored in x, y or z or with two axes swapped 0.7 to 3.5 % do"
+  - "Ids: row N of the table is id N of occupancy_mask.mrc (readme; measured: in every tomogram the ids are 1..rows, and class_mask.mrc gives all the voxels of id N one class, that of row N, for 17,207 of 17,207 rows), so the points label and the instance label of a tomogram share their ids"
+  - "No classes param: every row is marked; the class of a particle is in class_mask.mrc under the same voxels. No radius: a mark is the one voxel the table names, because the particle's extent is already bound as occupancy_mask.mrc and the table states no size"
+  - "label_key: annotations.source automatic -> auto_pred, class 'particle' as for the masks (the record calls the 13 protein complexes, vesicles and fiducials particles); kind points for the table (record encoding points-table), semantic and instance for the masks. segmentation_type instance for the points: each particle has its own id and the binding schema has no points type; background 0 means 'no particle centre here'"
+  - "Voxel size: no header carries one (cell 0 0 0 in the masks and in reconstruction.mrc, so raws and labels report none); the record gives 1 nm isotropic from the readme"
+  - "The label dtype warnings are expected: the record gives the masks as float32 and the table as 'unknown'; the labels are int32 (ids: true) and uint16 (row numbers)"
+  - "grandmodel.mrc and the projections are not record arrays and are not bound. Unchanged from the draft"
