@@ -1,0 +1,11 @@
+name: tiff-unit-axes-glob-pair-krokicki-508
+spec_version: 1
+summary: Grey TIFF files of one page each, chosen by glob from an HTTP directory index or a zip (or listed one by one), one file per z plane (zyx), where the file's own metadata gives the page further axes of length 1 - a tifffile 'shaped' series with axes ZYX (1, 2044, 2048) over one YX page, which the other glob readers refuse. The page is read and the axes of length 1 are dropped; a file of several pages, with colour samples, or whose series holds more than its page raises, stating its pages and series. `pair` keeps the files that have a partner by name ending in the same directory or zip (`<stem>.tif` and `<stem>_mask.tif`) and orders both arrays by stem, `count` pins the number of planes. A file of at most 8 MiB is read whole in one request (access plane); a longer one by range where its pixels are stored uncompressed in one run, the rows of the region only (access chunk), and decoded whole otherwise (access plane).
+formats: [tiff]
+containers: [http, zip]
+params:
+  pair: {type: list, required: false, doc: "[this, other]: the name ending of this array's files and that of their partners, e.g. ['.tif', '_mask.tif'] on the images and ['_mask.tif', '.tif'] on the masks. Every file the urls stand for must end with `this`; a file `<stem><this>` is kept only when `<stem><other>` is in the same directory or zip, and the planes are ordered by `<stem>` (the file's url without the ending, as strings), so that both arrays hold the same stems in the same order although one of them has a file the other lacks. Give it on both arrays; the urls must then be glob or member urls (with `::`). Without it every match is a plane, each url's files by name and the urls in binding order; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of z planes the array must have, i.e. the files the urls stand for and `pair` keeps (smoke's `shapes` gives it). Open fails on another number and names the files without a partner, so a changed listing is noticed instead of shifting z; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad4044-pyrin-puncta-hek293-widefield]
+supersedes: null
