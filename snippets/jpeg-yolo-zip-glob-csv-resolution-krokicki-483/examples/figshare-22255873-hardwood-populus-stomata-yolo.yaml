@@ -1,0 +1,135 @@
+record: figshare-22255873-hardwood-populus-stomata-yolo
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d3181f0c6082d4693c0f869664757c27d793d323
+raw:
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 118
+    resolution_length_nm: 100000
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 239
+    resolution_length_nm: 100000
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 465
+    resolution_length_nm: 100000
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 476
+    resolution_length_nm: 100000
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 930
+    resolution_length_nm: 100000
+labels:
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 118
+    resolution_length_nm: 100000
+    boxes: semantic
+    classes:
+    - whole_stomata
+    - inner_guard_cell_walls
+  pairs_with: 0
+  label_key: unknown-stomata-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 239
+    resolution_length_nm: 100000
+    boxes: semantic
+    classes:
+    - whole_stomata
+    - inner_guard_cell_walls
+  pairs_with: 1
+  label_key: unknown-stomata-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 465
+    resolution_length_nm: 100000
+    boxes: semantic
+    classes:
+    - whole_stomata
+    - inner_guard_cell_walls
+  pairs_with: 2
+  label_key: unknown-stomata-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 476
+    resolution_length_nm: 100000
+    boxes: semantic
+    classes:
+    - whole_stomata
+    - inner_guard_cell_walls
+  pairs_with: 3
+  label_key: unknown-stomata-semantic
+  segmentation_type: semantic
+- snippet: jpeg-yolo-zip-glob-csv-resolution-krokicki-483
+  urls:
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.jpg
+  - https://ndownloader.figshare.com/files/42078687::Labeled Stomatal Images/*.txt
+  - https://ndownloader.figshare.com/files/42094881
+  params:
+    resolution: 930
+    resolution_length_nm: 100000
+    boxes: semantic
+    classes:
+    - whole_stomata
+    - inner_guard_cell_walls
+  pairs_with: 4
+  label_key: unknown-stomata-semantic
+  segmentation_type: semantic
+reasons:
+- 'jpeg-yolo-zip-glob-csv-resolution-krokicki-483 for every array, instead of the draft''s jpeg-yolo-boxes-2: the images come in two sizes that interleave along the file names (STMHD0001 is 1024x768, STMHD3645 2048x1536), and jpeg-yolo-boxes-2 holds one shape per array. Of the issue''s two ways this is (a), the files chosen through the deposit''s CSV, with nothing padded; the canvas (b) would make three quarters of each of the 6,704 small planes fill. The CSV is figshare file 42094881 (the url the match agent''s report names): 618,010 bytes, a UTF-8 BOM, header FileName, Species, ScientificName, Magnification, Witdh, Heigth, Resolution (the width and height columns are spelt so in the file; the record''s layout tree writes Width, Height), 10,715 rows'
+- 'five raws, one per Resolution value, not the two per shape the issue proposes: the CSV has exactly five combinations of Magnification, Witdh, Heigth and Resolution, and the snippet''s own error lists them when params.resolution is left out: 118 (805 images, 1024x768, 100x), 239 (2,572 images, 1024x768, 200x), 465 (3,327 images, 1024x768, 400x), 476 (3,168 images, 2048x1536, 200x), 930 (843 images, 2048x1536, 400x). That is 6,704 images of 1024x768 and 4,011 of 2048x1536, the record''s counts, 10,715 in all (record n_items). Each value is one shape and one pixel size (record technical.notes: ''Voxel size: per-image in the CSV (5 values), not one value''), which an array per shape would mix (118 to 465 within 1024x768). The Zenodo copy of this deposit (zenodo-8271253-hardwood-populus-stomata-yolo) is bound the same way by jpeg-yolo-zip-csv-resolution-krokicki-271, which cannot be used here: it finds the table by a url ending in .csv, and figshare''s file urls carry no name'
+- 'urls: the draft''s two globs, anchored at the folder ''Labeled Stomatal Images/'', plus the CSV, the same three for every array: the snippet takes every .jpg member as an image, every .txt member as a box table and the one url left over as the table of images. The zip''s directory has 10,715 .jpg and 10,715 .txt members in that folder (STMHD<N> 7,647 and STMPP<N> 3,068 of each); every array opened, so each of the CSV''s 10,715 FileName values has exactly one .jpg and one .txt (the snippet raises on a row without both). Every member read was deflated and came as one request'
+- 'z: plane k of an array is the k-th CSV row of its Resolution (the CSV is in file name order). STMHD0001 is plane 0 of raw 0 (Resolution 118, 768x1024) and STMHD3645, the record''s sample, plane 60 of raw 4 (Resolution 930, 1536x2048); both were read in one job, STMHD3645 after STMHD0001, and each equals its JPEG decoded directly. STMHD3645 reads uint8 56..236, mean 176.7, the record''s value_range and notes'
+- 'RGB samples kept as c (record axes yxs): raws are zcyx uint8. The images read (the first of each array, STMHD0001 among them, STMHD3645 and 20 random planes, four per array) are all 3-component JPEGs of the size their CSV row gives; an image of another size or kind raises at read. The other JPEG headers were not read'
+- 'resolution_length_nm 100000, so the voxel size is 100000 / Resolution nm on y and x (847.5, 418.4, 215.1, 210.1, 107.5 nm for 118, 239, 465, 476, 930). NEEDS A HUMAN DECISION: the CSV does not state the unit of Resolution, and neither the paper nor the figshare page could be read from this job (nature.com and figshare.com are refused). ''Pixels per 0.1 mm'' is what the binding of the Zenodo copy of the same files uses (same param, same value), there from that record''s note. What the files say for it: Resolution doubles with the magnification and with the image width (118, 239, 465 at 100x, 200x, 400x for 1024 px; 476, 930 at 200x, 400x for 2048 px), and with this unit the long side of the outer (class 0) boxes has a median of 22 to 25 um in four of the arrays and 45 um at 100x (300 tables sampled, 15,869 class 0 boxes), the size of hardwood stomata; per 1 mm or per 0.01 mm they would be ten times larger or smaller. The record''s voxel_size_nm is null because no single value holds for
+  the set; drop the param to bind without a voxel size'
+- 'boxes semantic, as in the draft: each box filled with its class id + 1 (1 or 2), 0 background, the smaller box on top where two overlap, so an inner box stays visible on the outer box that encloses it; the record''s encoding is boxes-table, which has no kind'
+- 'classes [whole_stomata, inner_guard_cell_walls], id 0 first: NEEDS A HUMAN DECISION, this is the reverse of the record (id 0 inner_guard_cell_walls, id 1 whole_stomata) and of the draft. The zip has no classes file. In the files class 0 is the outer box and class 1 the inner one: in 300 tables sampled (seeded random, 60 per Resolution, 26,926 boxes: 15,869 of class 0, 11,057 of class 1) the centre of 11,023 of the 11,057 class 1 boxes lies in a larger class 0 box and no class 0 box lies in a class 1 box; the class 0 boxes are longer (median long side 22 to 45 um against 12 to 24 um); and 26 tables hold class 0 only, none class 1 only. STMHD0001.txt, in the issue''s own errors: box 9 (class 1) is 25 px wide and lies in box 10 (class 0), 63 px wide. A whole stoma encloses its inner guard cell walls, not the reverse. The pixel values do not depend on the names: 1 is class id 0 and 2 is class id 1 either way'
+- 'no overhang param, unlike the draft''s overhang 2: boxes that reach past the image edge are cut to the image, with no bound to measure. They are routine here, the boxes of stomata that the border cuts: of the 26,926 boxes sampled, 1,409 (5.2 %, in 275 of the 300 tables) reach past the edge, by 1 px up to 18 px (STMHD5447 box 41), every one with its centre inside its image. STMHD0001.txt boxes 9 and 10 (y -1..33 and -2..47 on 1024x768, the two that stopped jpeg-yolo-boxes-2) are painted from row 0. A box with nothing inside the image, or without width or height, raises; none was found in the sample'
+- 'label grid: a label plane is painted on the width and height of its CSV row and reads only its .txt (STMHD0001.txt: 168 box rows, STMHD3645.txt: 29, the record''s), not the JPEG; the JPEG''s size is checked against the same row when the raw reads it. Overlays of STMHD0001 (1024x768) and STMHD3645 (2048x1536) were looked at: the boxes lie on the stomata, an inner box within each outer one'
+- 'label_key unknown-stomata-semantic and segmentation_type semantic, as in the draft: annotations.source is mixed, so provenance unknown; class slug stomata (both classes are parts of stomata). The key repeats for the five raws, one label array each'
+- 'not bound: nothing; the CSV''s Species, ScientificName and Magnification columns have no place in a binding'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet
