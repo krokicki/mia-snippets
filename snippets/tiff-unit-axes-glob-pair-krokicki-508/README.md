@@ -41,8 +41,8 @@ header. `read` opens the file of each plane it is asked for.
   block and then the blocks of its rows, 2 to 3 MiB for a 256 x 256 box of a 2044 x 2048 uint16 file; the whole
   file is one request for 8 MiB, and the harness draws four crops on a plane of a `plane` array where it draws
   one on a plane of a `chunk` array. A 16-crop job on the example fetched 86 and 94 MB in 34 and 32 requests
-  this way, and 133 MB in 153 requests by range (the snippet's first version), on a host that dropped one
-  request in six (see the limits).
+  this way, and 133 MB in 153 requests by range (the snippet's first version), on a route that left one
+  request in six without a connection that day (see the limits).
 - A longer file whose page is stored uncompressed in one run of strips in row order is read **by range**: the
   bytes of the region's rows, first to last, and no others (the harness fetches them in 1 MiB blocks). `access`
   is `chunk`.
@@ -84,24 +84,35 @@ A glob that matches nothing raises with the number of files in the directory or 
 - With `pair`, the planes are ordered by stem over all urls, not by binding order.
 - A region of a file of at most 8 MiB costs the whole file (see above); a job that wants one small box of each
   of many such files pays 8 MiB where a range read would pay 2 to 3.
-- Requests that fail in transit are retried by the harness alone, three times; the snippet only keeps their
-  number down. The route to `ftp.ebi.ac.uk` dropped 46 of the 269 requests of the test runs (the connection
-  ended before an answer), three times in a row for three of them, and a fourth in a row ends the job with the
-  crops made so far. The first version read every region by range, about ten requests a crop, and its crop job
-  on the worker made 2 of the 8 crops it needed. Its report was not seen here: the bytes it fetched are those
-  of whole blocks of a few files, and no file's header differs from the first's, which leaves a request that
-  failed for good. One request a file leaves about two requests a crop.
+- What fails on the way to `ftp.ebi.ac.uk` is opening a connection, and the snippet can neither ask again nor open
+  fewer. The job's proxy answers `CONNECT ftp.ebi.ac.uk:443` with `502 Bad Gateway` within 0.09 s: for 13 of 60, 57
+  of 150 and 86 of 420 new connections in the three series of the last test, up to seven in a row. Once a
+  connection is open its requests are answered: of the 20 range answers of the logged runs, one ended early
+  (4,967,648 of a file's 8,372,496 bytes) and was asked again. The harness asks again after 1, 4 and 16 s, and a
+  fourth refusal ends the job (`ProxyError: 502 Bad Gateway`) with the crops made so far, or with none when it
+  happens at open: in the two longer series a connection was refused at all four of those times for 2 of 398 and 4
+  of 121 starts.
+- A file costs one new connection, however it is read. The harness asks for a file's size with a HEAD before
+  its first byte and closes that answer unread, which ends the connection it came on (httpx 0.28: 12 such
+  HEADs opened 12 connections, 12 whose empty body was read first opened one), so the GET after it opens
+  another. Opening the two arrays takes four (the listing's HEAD and GET, the first image, the first mask) and
+  each further file one: an 8-crop job on the example asked for 12 and 15 connections, of which 2 and 5 were
+  refused, for 8 and 9 HEADs. Reading a file whole (above) saves requests and bytes, not connections. The first
+  version's crop job on the worker made 2 of the 8 crops it needed, and the job on the version that reads files
+  whole fetched the listing (114,757 bytes) and was refused the next connection four times, at open.
 
 ## Tested on
 
 `examples/s-biad4044-pyrin-puncta-hek293-widefield.yaml`: raw and labels `zyx (233, 2044, 2048) uint16`, `access`
 `plane` (each file is 8,372,496 bytes). `harness smoke`: ok, 16,859,749 bytes fetched (the listing and the first
 image and mask). The 233 image names and the 233 mask names were compared stem by stem
-(`HEK293_Rep4_WT_Lo_UT13_mask.tif`, which has no image, is left out), and the first 272 bytes of all 467 files,
-the header up to the pixels, are the same. Planes 0, 117 and 232 of both arrays were compared with tifffile's
-own reading of the whole file, as a 256 x 256 box, a whole plane and a strided column: all equal. `harness crop
---n 16` was run twice with different seeds: 16 crops each, half of them placed on an annotation, 85,936,869 and
-94,309,365 bytes; `harness verify` passed 16 of 16 with a licence in the record (the issue's record block has
-none), and the overlays show the mask outlines on the cells. On synthetic files, short and long, raw, deflated,
-tiled, big-endian and with zero to two axes of length 1, every region equalled numpy's indexing of the array
-written.
+(`HEK293_Rep4_WT_Lo_UT13_mask.tif`, which has no image, is left out), and the first 272 bytes of all 467 files, the
+header up to the pixels, are the same. Planes 0, 117 and 232 of both arrays were compared with tifffile's own
+reading of the whole file, as a 256 x 256 box, a whole plane and a strided column: all equal. `harness crop --n 16`
+was run twice with different seeds: 16 crops each, half of them placed on an annotation, 85,936,869 and 94,309,365
+bytes; `harness verify` passed 16 of 16 with a licence in the record (the issue's record block has none), and the
+overlays show the mask outlines on the cells. `harness crop --n 8` was run twice more when the worker's job had
+failed at open, with httpx's connections logged: 8 crops each, 44,074,389 and 52,446,885 bytes, with 2 and 5
+refused connections that the harness asked for again; `harness verify` found nothing but the licence that the
+issue's record block lacks. On synthetic files, short and long, raw, deflated, tiled, big-endian and with zero to
+two axes of length 1, every region equalled numpy's indexing of the array written.
