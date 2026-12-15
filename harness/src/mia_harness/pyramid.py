@@ -16,7 +16,7 @@ from .plan import StagePlan, level_start, patch_start, start_index
 CANON = "czyx"
 UNIT_NM = {None: 1.0, "nanometer": 1.0, "nm": 1.0, "micrometer": 1e3, "um": 1e3, "µm": 1e3, "micron": 1e3,
            "millimeter": 1e6, "mm": 1e6}
-WHOLE_PLANE_MAX = 1 << 28   # pixels of the largest plane read whole from a plane-access array (`reads_whole_planes`)
+WHOLE_PLANE_MAX = 1 << 28   # pixels of the largest plane of a plane-access array held at once (`reads_whole_planes`)
 
 
 class NotStaged(LookupError):
@@ -99,9 +99,10 @@ def _axis_meta(axis: str) -> dict:
 
 
 def reads_whole_planes(array: Array) -> bool:
-    """Whether a reader takes whole planes of `array` and cuts them itself: a plane-access array whose planes hold at
-    most WHOLE_PLANE_MAX pixels. A larger plane is read by region, whatever its access says, so it never has to fit
-    in memory at once (a label painted from annotations on a whole-slide image)."""
+    """Whether what is needed of a plane of `array` is read at once and cut here: a plane-access array, where any box
+    costs its plane, whose planes hold at most WHOLE_PLANE_MAX pixels. A stage reads the box its chunks cover, the
+    crop job the plane. A larger plane is read by region, whatever its access says, so it never has to fit in memory
+    at once (a label painted from annotations on a whole-slide image)."""
     # ponytail: a source that decodes its whole plane on every region read pays that once per chunk past the limit
     size = dict(zip(array.axes, array.shape))
     return getattr(array, "access", None) == "plane" and size["y"] * size["x"] <= WHOLE_PLANE_MAX
@@ -166,19 +167,31 @@ def write_pyramid(array: Array, out: Path, *, plan: StagePlan, voxel_size_nm: di
                 raw = tuple(channel if a == "c" else level.origin["z"] + at["z"] * thick + part for a in outer)
                 todo[raw].append((i, stored, at["y"], at["x"], part))
     sums: dict[tuple, np.ndarray] = {}   # block sums of the stored planes whose raw planes are not all read yet
+    def cut(i: int, cy: int, cx: int) -> tuple[slice, slice, slice, slice]:
+        """A chunk's rows and columns in its level, and the raw rows and columns they are made from."""
+        level, factor = plan.levels[i], plan.levels[i].factor
+        ny, nx = level.shape[-2:]
+        y0, x0 = cy * patch, cx * patch
+        y1, x1 = min(y0 + patch, ny), min(x0 + patch, nx)
+        return (slice(y0, y1), slice(x0, x1),
+                slice(level.origin["y"] + y0 * factor, level.origin["y"] + y1 * factor),
+                slice(level.origin["x"] + x0 * factor, level.origin["x"] + x1 * factor))
+
     for raw in sorted(todo):
         region = dict(zip(outer, raw))
-        plane = _read_yx(array, region, slice(None), slice(None)) if reads_whole_planes(array) else None
+        plane = None
+        if reads_whole_planes(array):   # one read of the plane: the box its chunks cover, which is all it needs
+            cuts = [cut(i, cy, cx) for i, _, cy, cx, _ in todo[raw]]
+            top, left = min(rows.start for *_, rows, _ in cuts), min(cols.start for *_, cols in cuts)
+            plane = _read_yx(array, region, slice(top, max(rows.stop for *_, rows, _ in cuts)),
+                             slice(left, max(cols.stop for *_, cols in cuts)))
         for i, stored, cy, cx, part in sorted(todo[raw]):
-            level, factor = plan.levels[i], plan.levels[i].factor
+            factor = plan.levels[i].factor
             thick = factor if "z" in plan.scaled else 1
-            ny, nx = level.shape[-2:]
-            y0, x0 = cy * patch, cx * patch
-            y1, x1 = min(y0 + patch, ny), min(x0 + patch, nx)
-            rows = slice(level.origin["y"] + y0 * factor, level.origin["y"] + y1 * factor)
-            cols = slice(level.origin["x"] + x0 * factor, level.origin["x"] + x1 * factor)
-            block = plane[rows, cols] if plane is not None else _read_yx(array, region, rows, cols)
-            where = stored + (slice(y0, y1), slice(x0, x1))
+            inside_y, inside_x, rows, cols = cut(i, cy, cx)
+            block = (plane[rows.start - top:rows.stop - top, cols.start - left:cols.stop - left] if plane is not None
+                     else _read_yx(array, region, rows, cols))
+            where = stored + (inside_y, inside_x)
             if thick == 1:
                 arrays[i][where] = down(block, factor).astype(dtype, copy=False)
             elif kind == "label":

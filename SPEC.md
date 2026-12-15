@@ -38,8 +38,10 @@ A change goes into the harness only when all three hold:
 
 A failure that one host or one file causes is not a harness defect unless the harness broke one of its own
 promises: it asked a reader for more than it needed, it wrote or reported something it did not check, or it let a
-limit through. The harness asks a reader for the boxes it needs, and reads a whole plane of a `plane`-access array
-only when the plane is small enough to hold. A host that the generic transport cannot serve is a finding of the
+limit through. The harness asks a reader for the boxes it needs. Of a `plane`-access array, where any box costs its
+plane, it asks once per plane: for the box its crops cover there when it writes a stage, and for the whole plane,
+when that is small enough to hold, where the next crop or a search for annotation may need the rest of it (the
+crop job, a filter's test of a plane crop). A host that the generic transport cannot serve is a finding of the
 debugging round, decided by a person; `io` gets no new branch for one server.
 
 What transport promises is a closed list: the behaviours that the mock-server tests in `harness/tests/test_io.py`

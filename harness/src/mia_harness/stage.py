@@ -106,9 +106,9 @@ def _channels(array: Array) -> int:
 def _planes(array: Array, sample: dict, patch: int, last: dict, factor: int = 1):
     """The raw pixels of `array` under the sample's box at level `factor`, one (C, rows, cols) block per raw plane
     the box covers, in order: its full-resolution box at 1, its whole footprint at the coarsest. A plane crop has
-    one plane. Lazy, so a test that is satisfied early reads no further plane. An array read by whole planes
-    (`reads_whole_planes`) keeps the last one read in `last` (per array and channel), as `write_pyramid` keeps its
-    plane."""
+    one plane. Lazy, so a test that is satisfied early reads no further plane. A plane crop of an array read by
+    whole planes (`reads_whole_planes`) keeps the last plane read in `last` (per array and channel), for the next
+    draw on it. A deep crop looks at each of its planes once, so it reads the box of each and no whole plane."""
     deep = sample.get("size") or {}
     starts = dict(zip(["z"] * ("z" in deep) + ["y", "x"], sample["starts"][str(factor)]))
     rows = slice(starts["y"] * factor, (starts["y"] + patch) * factor)
@@ -121,7 +121,7 @@ def _planes(array: Array, sample: dict, patch: int, last: dict, factor: int = 1)
         blocks = []
         for channel in range(_channels(array)):
             outer = plane | ({"c": channel} if "c" in array.axes else {})
-            if not reads_whole_planes(array):
+            if "z" in deep or not reads_whole_planes(array):
                 blocks.append(_read_yx(array, outer, rows, cols))
                 continue
             kept = (id(array), channel)

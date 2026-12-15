@@ -111,6 +111,29 @@ def test_plane_access_reads_each_planned_plane_once(tmp_path):
     assert [r["z"] for r in arr.reads] == [0, 4]
     y2, x2 = info.levels[2].origin["y"], info.levels[2].origin["x"]
     np.testing.assert_array_equal(zarr.open_group(tmp_path / "raw", mode="r")["s2"][4], block_mean(arr.data[4, y2:y2 + 256, x2:x2 + 256], 4))
+    # of each plane the box its chunks cover, not the plane: a reader that can read less than a plane does
+    assert all((r["y"], r["x"]) == (slice(y2, y2 + 256), slice(x2, x2 + 256)) for r in arr.reads)
+
+
+def test_plane_access_reads_one_box_around_the_chunks_of_two_crops(tmp_path):
+    class PlaneArray(NpArray):
+        access = "plane"
+
+        def read(self, region):
+            self.reads.append(region)
+            return super().read(region)
+
+    arr = PlaneArray("zyx", volume(z=2).data)
+    arr.reads = []
+    plan = plan_for((2, 600, 700), levels=(1,), centres=((1000.0, 1500.0), (3000.0, 3500.0)))
+    info = write_pyramid(arr, tmp_path / "raw", plan=plan, voxel_size_nm=VOX, kind="raw", coordinate_system="r.v0", mia={}, downsampling_metadata={})
+    (read,) = arr.reads
+    top, left = info.levels[0].origin["y"], info.levels[0].origin["x"]
+    assert (read["y"].start, read["x"].start) == (top, left) == (68, 118)     # the first crop's corner
+    assert read["y"].stop <= 268 + 2 * 64 and read["x"].stop <= 318 + 2 * 64  # to the end of the second's chunks
+    staged = zarr.open_group(tmp_path / "raw", mode="r")["s0"][0]
+    for y, x in ((68, 118), (268, 318)):
+        np.testing.assert_array_equal(staged[y - top:y - top + 64, x - left:x - left + 64], arr.data[1, y:y + 64, x:x + 64])
 
 
 def test_a_plane_past_the_size_limit_is_read_by_region(tmp_path, monkeypatch):

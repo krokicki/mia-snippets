@@ -228,6 +228,28 @@ def test_labelled_keeps_a_deep_crop_annotated_on_the_last_plane_of_its_footprint
     assert keep(sample) == "labelled"
 
 
+def test_a_deep_crop_of_a_plane_reader_is_read_by_its_window():
+    """jrc-mus-heart-4 (2026-12-15): four small label crops on a 9038 x 18005 grid, read by whole planes. Each plane
+    of a deep crop is looked at once, so each rejected draw built 128 whole planes to test a window of each, and the
+    stage job met its time limit."""
+    rule = deep_plan(levels=(1, 2), filters=({"name": "labelled"}, {"name": "content"})).rule
+    raw = Counting(np.random.default_rng(0).integers(0, 255, (40, 100, 100), dtype=np.uint8))
+    label = Counting(np.zeros((40, 100, 100), np.uint8))
+    raw.access = label.access = "plane"
+    raw.regions, label.regions = [], []
+    for array in (raw, label):
+        array.read = lambda region, array=array: (array.regions.append((region["y"], region["x"])),
+                                                  array.data[region["z"], region["y"], region["x"]])[1]
+    keep = keeper(rule, raw, [label])
+    sample = {"plane": {}, "size": {"z": DEPTH}, "levels": [1, 2], "patch": PATCH, "centre_nm": [0, 0, 0],
+              "starts": {"1": [10, 40, 40], "2": [4, 12, 12]}}
+    assert keep(sample) == "labelled"
+    assert label.regions == [(slice(24, 56), slice(24, 56))] * 8 and not raw.regions   # its footprint, plane by plane
+    label.data[8, 30, 30] = 1
+    assert keep(sample) is None
+    assert raw.regions == [(slice(40, 56), slice(40, 56))] * DEPTH                     # its full-resolution box
+
+
 @pytest.mark.parametrize("shape,cut", [((9, 300, 300), "z"), ((1, 700, 300), "y")])
 def test_a_plane_stage_cuts_a_stack_along_z_and_a_single_image_along_y(tmp_path, io, server, shape, cut):  # noqa: F811
     binding, record = write(tmp_path, shape)
