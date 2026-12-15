@@ -1,0 +1,39 @@
+record: mendeley-2bfcpc6bpj-stomadetector-maize-imprints
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # all 250 images of data.zip, one per z plane, in name order (im000 to im249)
+  - snippet: png-zip-csv-points-coco-boxes-krokicki-288
+    urls: &zip ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/91dbd1c6-3ab8-496a-9614-13319cbefbfa"]
+    params: {images: "data/images/*.png", count: 250}
+labels:
+  # the stoma centres of data/annotations/imNNN.csv: 1 at a centre labelled S, 2 at one labelled S_i
+  - snippet: png-zip-csv-points-coco-boxes-krokicki-288
+    urls: *zip
+    params: {images: "data/images/*.png", count: 250, points: "data/annotations/*.csv", x: x_slc, y: y_slc,
+             ids: semantic, class_column: label, classes: [S, S_i]}
+    pairs_with: 0
+    label_key: manual_gt-stoma-points
+    segmentation_type: semantic
+  # the COCO boxes of data/splits/{train,val,test}.json, each filled with its number among its image's boxes
+  - snippet: png-zip-csv-points-coco-boxes-krokicki-288
+    urls: *zip
+    params: {images: "data/images/*.png", count: 250, boxes: "data/splits/*.json", ids: instance}
+    pairs_with: 0
+    label_key: manual_gt-stoma-instance
+    segmentation_type: instance
+reasons:
+  - "png-zip-csv-points-coco-boxes-krokicki-288 for the raw and both labels instead of the draft's png-image and svs-coco-boxes-i308: those take one image per array, so the draft bound one of the 250 images and the set would need 250 raw and 250 label entries; and no catalog snippet reads the record's third array, the per-image CSV tables of stoma centres (jpeg-zip-glob-points-csv wants JPEGs and one table, png-zip-xy-class-points-krokicki-85 headerless 'x y class' lines). This snippet reads the images of the zip as one z stack and paints each image's table and each image's COCO boxes on the same planes, so plane k of the raw and of both labels is the same image"
+  - "urls: data.zip itself, through the S3 address of the record's technical.sample.urls (the part before '::'), read by range; the patterns go in params. The record's download_url (data.mendeley.com .../file_downloaded) answers the harness with 403 Forbidden, as the record's notes say it did for the probe"
+  - "images data/images/*.png, count 250: the record's raw array (data/images/im*.png, 250 files, im000 to im249), opened as zcyx 250 x 3 x 1920 x 2448 uint8 (record: yxs 1920 x 2448 x 3 uint8, shape_varies false); the three samples are kept as c (record channels 3; they differ in every image). All 250 were read while testing and have this size. z is the image's place in name order, not depth: the planes are separate fields of view (record dimensionality 2D). count states the 250 so that a changed zip is noticed"
+  - "points data/annotations/*.csv: one table per image, joined by file name (im209.csv to im209.png); all 250 images have one. x x_slc, y y_slc: the header is label,plant_id,x_slc,y_slc,slc_size,xmin,ymin,xmax,ymax and xmin..ymax are 0 in every row of every file (the record's notes saw this in im060.csv), so the centres are the only position; x_slc is the pixel column and y_slc the pixel row from the top left (laid over im003 and im209, each point sits on the pore of a stoma)"
+  - "ids semantic with class_column label and classes [S, S_i], segmentation_type semantic: the label is 0 with 1 at the centre of a row labelled S (10,063 points) and 2 at one labelled S_i (730), so the table's own distinction is kept. The files do not say what S_i means and the record gives no classes for this array; 461 of the 730 S_i boxes touch the image border against 815 of 10,063 S, and the S_i of im209 are stomata cut by the border, which fits 'incomplete', but 269 lie inside the image. NEEDS A HUMAN DECISION whether the two values are wanted apart: with ids instance the same points hold their row number instead, which is the number of the same stoma's box in the label below"
+  - "no radius: a point marks exactly its pixel, which is all the table states (slc_size 320 is the same in every row and is not an object size). A plane is nearly all 0, and 0 means 'no stoma centre here'. A human who wants a visible mark can set radius, a disc in pixels (the stomata's boxes are about 96 x 117 pixels at the median); it is a mark size, not a stoma's extent"
+  - "label_key manual_gt-stoma-points: annotations.source manual and class Stoma as in the draft's key, encoding points-table. The binding schema has no points type; semantic is the type whose values are class ids"
+  - "boxes data/splits/*.json: the three COCO files together name every image once (train 150, val 50, test 50; 6,546 + 2,202 + 2,045 = 10,793 boxes), so one pattern over them gives each plane its boxes; the draft read val.json for im209 alone. Which split an image is in is not kept in the array. bbox is COCO's [x, y, width, height] as the record's alignment_notes state: widths are 0 to 188 and heights 0 to 179 pixels, area equals width x height in every annotation, and no box passes the image's edge"
+  - "ids instance, segmentation_type instance, label_key manual_gt-stoma-instance (the draft's): the files have one category (id 1, named Stoma in train.json and val.json and S in test.json), so each manual box is one stoma and is filled with its 1-based number among its image's annotations; the numbers restart in every plane. The boxes are filled rectangles around stomata, not outlines: a consumer must not take them for pixel-accurate masks. Where two overlap the smaller is on top; no box is hidden entirely. One box has no width or height (val.json annotation 51 of im003.png, bbox [1543, 1919, 0, 0]) and leaves no pixel, so id 51 is missing from plane 3"
+  - "the two labels describe the same stomata: every image has as many table rows as annotations, in the same order, and each centre lies within half a pixel of the centre of the box with its number"
+  - "voxel size: the snippet reports None (record voxel_size_nm null). Some of the PNGs carry a pHYs chunk of 96 dpi, a print density that an image tool wrote, not a calibration; the record's notes found no pixel size in the paper either"
+  - "the label dtype warnings are expected: the record gives 'unknown' for tables; the painted labels are uint16"
+  - "not bound: data/dataset.csv (image_type per image: default 48, imperfect 90, out_of_focus 112) and the other zips of the record (NIL.zip, ZmAbh_mutants.zip: images with counts only, per the record)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
