@@ -1,0 +1,33 @@
+record: mendeley-34gymtj5yc-tb-sputum-zn-bounding-boxes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d8e14193da87ff2b60596ddf56486a9a6deb22e4
+raw:
+  # the 1,226 stems that have one picture: 1,214 JPEGs (1,105 of 1224x1632, 91 of 640x640, 18 of 480x640) and
+  # 12 PNGs (1076..1079 x 1435..1443), each in the centre of a 1224x1632 plane
+  - snippet: jpeg-png-yolo-zip-canvas-krokicki-379
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/be7f76fa-89b4-4f87-98e7-6bff09b0231d"]
+    params: {images: "images/*/*", twins: skip, canvas: [1224, 1632]}
+labels:
+  - snippet: jpeg-png-yolo-zip-canvas-krokicki-379
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/be7f76fa-89b4-4f87-98e7-6bff09b0231d"]
+    params:
+      images: "images/*/*"
+      twins: skip
+      canvas: [1224, 1632]
+      tables: "labels/*/*.txt"
+      boxes: instance
+      classes: [mycobacterium_tuberculosis, unnamed_class_1]
+      overhang: 1
+    pairs_with: 0
+    label_key: manual_gt-mycobacterium_tuberculosis-instance
+    segmentation_type: instance
+reasons:
+  - "jpeg-png-yolo-zip-canvas-krokicki-379 instead of the draft's jpeg-yolo-boxes-2 (13 raws, 13 label arrays, 24 table globs): the pictures have sizes the file names do not show (JPEGs of 1224x1632, 640x640 and 480x640 in one numbering, PNGs of 19 sizes), and jpeg-yolo-boxes-2 needs one shape per array. This snippet puts each picture in the centre of a z plane of one canvas and fills its boxes on the picture's own grid, read from its header, at the same offset"
+  - "url: the zip itself, a plain url; the members are chosen by params.images 'images/*/*' (all three splits, both extensions) and params.tables 'labels/*/*.txt', the two patterns the snippet's own errors list the folders for (images/train/ 1141 .jpg + 178 .png, images/val/ 140 + 27, images/test/ 145 + 19; labels/train/ 1149 .txt, labels/val/ 142, labels/test/ 147). One array for the deposit, splits together: z is a stack of independent photographs in member-name order (test, train, val), not depth (record dimensionality 2D)"
+  - "twins: skip, the decision a person should review. 212 of the 1,438 stems have both a .jpg and a .png for one box table. They are not one field in two formats: the two pictures of a stem are different photographs (13 pairs compared after scaling to one size: none shows one field, r from -0.21 to 0.35, 7 within 0.1 of zero; train_0521 is 640x640 as JPEG and 1079x1435 as PNG), and with the boxes drawn on both, those of test_0005, test_0032 and val_0137 sit on rods in the JPEG and on nothing in the PNG, those of train_0012 and train_0136 the other way round. So the table of such a stem belongs to one of two photographs, differently from stem to stem, and nothing in the zip says which; the issue's question (which picture the boxes were drawn on) has no single answer. skip leaves the 212 stems out, pictures and tables, and reads the 1,226 stems whose table has one picture (1,214 JPEG and the 12 PNG-only stems: test 0080, 0138; train 0013, 0068, 0154, 0193, 0731, 0779, 0842, 0937; val 0040, 0075). twins: jpg (or png) would read all 1,438 with boxes on the wrong photograph for part of the 212. metadata.csv, which may attribute them, could not be read (data.mendeley.com answers 403 to the harness)"
+  - "canvas [1224, 1632]: measured by the snippet, which reads every picture's header when params.canvas is left out: 'the 1226 pictures have 10 different sizes (height x width: 1105 of 1224x1632, 91 of 640x640, 18 of 480x640, 3 of 1079x1438, 3 of 1079x1442, 2 of 1079x1435, 1 of 1079x1443, 1 of 1078x1441, 1 of 1079x1439, 1 of 1076x1439 ...), so the canvas that holds them all is [1224, 1632]'; the same sizes came from reading the zip separately. 1,105 pictures fill their plane; the 109 small JPEGs and the 12 PNGs have 0 around them (7% of the array is fill, which is not data). Nothing is cropped or resampled"
+  - "classes [mycobacterium_tuberculosis, unnamed_class_1]: record classes is null. Class id 0 is the bacillus box of the record's description (11,446 of the zip's 11,447 rows). Id 1 occurs once, the only row of labels/train/sputum_train_0853.txt (a 640x640 JPEG), and no document read names it; the box sits on a red rod like the others, so it is read as a box, under a name that says it is not named. With boxes: instance the names decide no pixel value. A person may know what id 1 is"
+  - "boxes instance / segmentation_type instance / key manual_gt-mycobacterium_tuberculosis-instance: record encoding is boxes-table; each box is filled with its 1-based row number in its table, as in the catalog's other box bindings. A filled box is the annotation's extent, not the bacillus's outline; a human should confirm boxes may be called instance. the 1,226 tables read hold 9,551 boxes; an empty table (41 of the zip's 1,438) is a picture without boxes, an all-background plane"
+  - "overhang 1: with 0 the label raises on 'labels/train/sputum_train_0584.txt: box 2 (class 0) reaches outside its 1632x1224 picture (width x height): pixels x -1..202, y 442..631; that is 1 px past the edge'. Reading every table of the zip against its picture's size (a twin stem's against either picture) gave 40 boxes of 11,447 that are 1 px out and none further (rounded fractions of boxes at the border); they are cut to the picture"
+  - "RGB kept as c (zcyx uint8, record axes yxs); voxel size None (record voxel_size_nm null; JPEG density and PNG pHYs are print sizes). Label dtype uint16 (row numbers)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
