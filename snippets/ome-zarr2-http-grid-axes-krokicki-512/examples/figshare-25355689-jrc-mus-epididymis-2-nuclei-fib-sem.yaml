@@ -1,0 +1,26 @@
+record: figshare-25355689-jrc-mus-epididymis-2-nuclei-fib-sem
+record_commit: 203092f7245a44365fcf74c632791d971b3702ca
+snippets_commit: fa68e88c5b379d6aeab14afdec6074cd261fb7c7
+raw:
+  - snippet: ome-zarr2-http-grid-axes-krokicki-512
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-epididymis-2/jrc_mus-epididymis-2.zarr/recon-1/em/fibsem-uint8/s4/.zarray"]
+    params: {axes: zyx}
+labels:
+  - snippet: ome-zarr2-http-grid-axes-krokicki-512
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-epididymis-2/jrc_mus-epididymis-2.zarr/recon-1/labels/inference/segmentations/nuc/s0/.zarray"]
+    params:
+      axes: xyz
+      grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-epididymis-2/jrc_mus-epididymis-2.zarr/recon-1/em/fibsem-uint8/s4/.zarray"
+      grid_axes: zyx
+    pairs_with: 0
+    label_key: proofread-nucleus-semantic
+    segmentation_type: binary
+reasons:
+  - "ome-zarr2-http-grid-axes-krokicki-512: both arrays are levels of OME-Zarr v2 images (NGFF 0.4 multiscales, zstd chunks, dimension_separator '/') in an S3 bucket read over https, which has no directory index, and they are stored in opposite orders (raw [109, 320, 326], label [326, 320, 109]), so one has to be transposed by the reader; ome-zarr2-http-grid-krokicki-26 presents each in storage order and the crop job then reads transposed planes"
+  - "urls are level arrays with '/.zarray' appended: the snippet takes a level's directory or its .zarray, and the .zarray is an object that exists, so a whole-file fetch of a binding url gets a file with validators instead of the directory's 404"
+  - "raw level s4 (64 nm isotropic, translation 30 nm, stored [109, 320, 326]), not s0: it is the EM level on the grid of the label's finest level (nuc/s0: scale 64, translation 30, stored [326, 320, 109]) per both .zattrs, and the snippet places a label only on a level of its own voxel size; the record's 4 nm is EM s0"
+  - "raw axes zyx: em/fibsem-uint8/.zattrs names the stored dimensions x, y, z, but their extents at 64 nm are 6.98, 20.48 and 20.86 um, and the Figshare record states x, y, z = 20.9 x 20.5 x 7.0 um, so dimension 0 (109) is z and dimension 2 (326) is x (record alignment_notes: axes zyx per the docs)"
+  - "label axes xyz: nuc/.zattrs names the stored dimensions z, y, x, but dimension 0 (326, 20.86 um) is x and dimension 2 (109, 6.98 um) is z by the same extents; the reader transposes the label to z, y, x [109, 320, 326]"
+  - "grid on the label = the raw level s4, with grid_axes zyx as the raw is bound: the label's placement on the raw is then computed from both multiscales (same scale 64 nm, shift 0 voxels on every axis) instead of assumed from equal shapes"
+  - "the axis correspondence and the absence of a mirrored axis were checked on the pixels, which shapes and names cannot show: in the overlays of four crops (z 50, 76, 89, 81) the label outlines follow the dark sperm nuclei of the EM, and over the whole volume the EM under the transposed label has mean 45 against 119 outside it, while under each of the seven mirrored placements it is 122 to 130"
+  - "label_key proofread-nucleus-semantic, as in the issue's draft binding: annotations.source proofread; class nucleus (record classes id 1 nucleus, .zattrs class_name nuc); the array holds only 0 and 1 (4.4 % of the volume nonzero; one id with 8 to 18 components on the z planes measured), so it folds to semantic; segmentation_type binary (.zattrs encoding absent 0, present 1; unknown 255 does not occur in the array)"
