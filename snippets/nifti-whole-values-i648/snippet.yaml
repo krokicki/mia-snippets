@@ -1,0 +1,11 @@
+name: nifti-whole-values-i648
+spec_version: 1
+summary: One single-file NIfTI-1 volume (.nii.gz or .nii), a zip member or a plain URL, whose values are whole numbers, presented as an integer array (a mask stored as float32 0.0/1.0 reads as integers); zyx in the file's voxel order; every value a read decodes is checked and one that is not a whole number, or that the integer type does not hold, is an error, never rounded; header parsed by the snippet, scl_slope/scl_inter applied, a gzip file is fetched whole and inflated as a stream that resumes from kept states.
+formats: [nifti]
+containers: [zip, http, s3]
+params:
+  dtype: {type: str, required: false, doc: "uint8, int8, uint16, int16, uint32, int32, uint64 or int64: the integer type the values are presented in. Default: the stored type for an integer file without header scaling, int32 for a float file or one with scl_slope/scl_inter. A read that meets a value the type does not hold raises an error that names the types that hold what it met; reason required in binding"}
+  pixdim_unit: {type: str, required: false, doc: "m, mm or um: the unit of pixdim when the header's xyzt_units leaves the spatial unit unset (code 0), so voxel_size_nm can be reported instead of None; refused when the header states a different unit; reason required in binding"}
+requires: [numpy]   # no nibabel (not on the allowlist): the header is parsed in snippet.py, zlib is stdlib
+tested_on: [zenodo-22092756-mouse-brain-micro-pcct-vessels]
+supersedes: null

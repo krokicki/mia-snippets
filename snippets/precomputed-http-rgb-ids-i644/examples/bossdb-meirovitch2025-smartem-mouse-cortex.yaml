@@ -1,0 +1,24 @@
+record: bossdb-meirovitch2025-smartem-mouse-cortex
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 421353eb5e522d2e6bc1c6ee8da11c1e0b338f38
+raw:
+  - snippet: precomputed-http-rgb-ids-i644
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/meirovitch2025/composite_dwell_time/composite_em/info"]
+    params: {scale: "8_8_30"}
+labels:
+  - snippet: precomputed-http-rgb-ids-i644
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/meirovitch2025/composite_dwell_time/composite_3dseg/info"]
+    params:
+      scale: "8_8_30"
+      grid: "https://bossdb-open-data.s3.amazonaws.com/meirovitch2025/composite_dwell_time/composite_em/info"
+      colour_ids: true
+    pairs_with: 0
+    label_key: auto_pred-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "precomputed-http-rgb-ids-i644 on both arrays: the record's format is precomputed, and both layers are unsharded, raw-encoded layers in an S3 bucket read over https, with chunk objects stored gzip content-coded, which the snippet names from info and decodes. The urls are the record's layer roots (technical.sample.urls) with '/info' appended: the info is an object with validators, the layer directory is not (404)"
+  - "raw scale '8_8_30' instead of the default scale 0 (4_4_30, 34816 x 32768 x 94): the label's finest scale is 8 x 8 x 30 nm, 17408 x 16384 x 94, the same grid as the EM's 8_8_30 scale with voxel_offset 0 in both (record: alignment 'scaled', alignment_notes 'same 8x8x30 grid as EM scale 8_8_30'), and a label pairs with a raw of its own shape. The voxel size is therefore 8 x 8 x 30 nm (x, y, z), from the scale's resolution, not the record's 4 x 4 x 30. Raw opens as zyx uint16 [94, 16384, 17408]"
+  - "label scale '8_8_30': the segmentation's finest scale (record), the resolution the raw is read at"
+  - "label colour_ids true: composite_3dseg is a segmentation stored as colours, not ids (info: type segmentation, data_type uint8, num_channels 3; record: encoding rgb-colors, 'each segment is one RGB colour', 'ids must be derived from the colour triplets'). Read as stored it is a czyx array of three colour channels in which segments that share a channel value merge. With colour_ids it is one zyx uint32 array, id = R*65536 + G*256 + B, black (0, 0, 0) = 0 = background; smoke's warning that the dtype uint32 is not the record's uint8 follows from that and is expected: the array holds ids, the record describes the stored colour samples"
+  - "label grid = the raw's info: the label is presented on the grid of the EM's scale of the same resolution, so its voxel_offset is checked against the raw's instead of assumed; both are 0 and both sizes 17408 x 16384 x 94, so the label opens as [94, 16384, 17408] with nothing shifted"
+  - "label_key auto_pred-neurite-instance, segmentation_type instance: the record calls the layer the automated 3D neuron segmentation (automatic -> auto_pred, neurons' processes in cortex neuropil -> neurite), and the ids behave as instance ids. harness describe --binding --planes 5 with this binding: 401 to 459 ids in the central 1024 x 1024 window of each plane (z 9, 28, 47, 65, 84), id_max about 16.7 million, 322 to 382 of them in one 4-connected component, median 1 component per id, fraction_nonzero 0.63 to 0.65. The colours are kept from section to section: in chunk 8192-9216_8192-9216 of sections 47 and 48, 379 ids are shared of 402 and 400"

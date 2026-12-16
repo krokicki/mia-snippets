@@ -1,0 +1,24 @@
+record: zenodo-22092756-mouse-brain-micro-pcct-vessels
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 49674ae4a738ec893bd04c5abc75b4f31756f51c
+raw:
+  - snippet: nifti-whole-values-i648
+    urls: ["https://zenodo.org/records/22092756/files/mouse_02.zip::mouse_02/images/contrast_whole_brain.nii.gz"]
+    params: {}
+labels:
+  - snippet: nifti-whole-values-i648
+    urls: ["https://zenodo.org/records/22092756/files/mouse_02.zip::mouse_02/labels/vessel_mask.nii.gz"]
+    params: {dtype: uint8}
+    pairs_with: 0
+    label_key: manual_gt-blood_vessel-semantic
+    segmentation_type: binary
+reasons:
+  - "raw is mouse_02's contrast_whole_brain.nii.gz, not the draft's contrast_intracranial.nii.gz (the record's sample url): the intracranial volumes are the whole-brain ones with everything outside the cranial cavity set to -1000, and the vessel mask is drawn on the whole brain. Read whole through this snippet, 30.8 % of the mask's vessel voxels of mouse_02 lie where contrast_intracranial is -1000, against 0.1 % for contrast_whole_brain (mean value under the mask 23.8, outside it 10.0), so a crop of the intracranial volume shows vessels labelled over blank image. Both are int16 on the same grid, of the record's raw path_pattern (mouse_*.zip::mouse_*/images/*.nii.gz)"
+  - "raw and label are .nii.gz members stored (not deflated) in mouse_02.zip. Both headers say dim 541 x 438 x 670 (x, y, z), read as zyx 670 x 438 x 541, the record's shape, with the same pixdim (0.02292 mm, xyzt_units mm, so 22920 nm per axis) and the same sform, so the mask is on its image's grid as the record says (alignment same-grid)"
+  - "nifti-whole-values-i648 for the label: vessel_mask.nii.gz stores float32 (datatype 16, no scl scaling) and a label array must be of an integer type (SPEC §2); nifti-http returns it as float32 with or without stored_values and smoke refuses that. This snippet presents the values as integers after checking that each is a whole number. The whole mask of mouse_02 was read through it and holds only 0 and 1 (1.2 % of voxels are 1), equal to an independent gunzip of the member"
+  - "dtype uint8 for the label: the record gives the mask as binary with values 0 and 1 (value_range 0..1, encoding binary, classes id 1 = vessel), which uint8 holds; without the param a float file is presented as int32. A read that met any other value would raise, not wrap"
+  - "nifti-whole-values-i648 for the raw too, with no params: the image stores int16 with the identity scaling (scl_slope 1, scl_inter 0), which the snippet returns as stored, int16 as the record says (values -1000..52 over the volume). nifti-http reads such a member as well; one snippet reads both arrays here"
+  - "label_key: annotations.source manual -> manual_gt, class vessel (record classes id 1 = vessel) -> blood_vessel, encoding binary -> semantic; segmentation_type binary, as in the draft"
+  - "smoke warns that the label's dtype uint8 is not the record's float32: that is the presentation as integers this binding is for, the stored type is float32 as the record says"
+  - "one case and one of its five image volumes are bound, as in the draft. The other nine zips (mouse_01, mouse_03..mouse_10) bind the same way; shapes differ per case (mouse_01 is 1523 x 799 x 1048), so each case's images are separate raw arrays, each paired with that case's own vessel_mask (mouse_01's mask opens through this snippet with dtype uint8 as zyx 1523 x 799 x 1048 at 10540 nm, and the seven planes read of it held only 0 and 1). Of a case's other images, total_whole_brain and hap_whole_brain are on the same grid and uncut; the two intracranial ones are cut as said above"
+  - "the snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it)"

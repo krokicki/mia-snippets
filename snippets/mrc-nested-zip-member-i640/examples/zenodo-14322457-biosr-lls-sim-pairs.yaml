@@ -1,0 +1,41 @@
+record: zenodo-14322457-biosr-lls-sim-pairs
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 421353eb5e522d2e6bc1c6ee8da11c1e0b338f38
+raw:
+  # raws 0-2: clathrin-coated pits (SUM cells, clathrin-mEmerald), czyx [3, 301, 512, 256] uint16
+  - snippet: mrc-nested-zip-member-i640
+    urls: ["https://zenodo.org/api/records/14322457/files/testing%20dataset%20and%20pretrained%20models.zip/content::Demo_Data_for_VSI_SR.zip"]
+    params: {member: "Demo_Data_for_VSI_SR/Lattice-SIM/08_CCPs_20210610-SUM-clathrin-mEmerald-KI/cell24_20210610_213743/Illum488_Cyc1_Ch1_St4.mrc"}
+  - snippet: mrc-nested-zip-member-i640
+    urls: ["https://zenodo.org/api/records/14322457/files/testing%20dataset%20and%20pretrained%20models.zip/content::Demo_Data_for_VSI_SR.zip"]
+    params: {member: "Demo_Data_for_VSI_SR/Lattice-SIM/08_CCPs_20210610-SUM-clathrin-mEmerald-KI/cell25_20210610_214425/Illum488_Cyc1_Ch1_St4.mrc"}
+  - snippet: mrc-nested-zip-member-i640
+    urls: ["https://zenodo.org/api/records/14322457/files/testing%20dataset%20and%20pretrained%20models.zip/content::Demo_Data_for_VSI_SR.zip"]
+    params: {member: "Demo_Data_for_VSI_SR/Lattice-SIM/08_CCPs_20210610-SUM-clathrin-mEmerald-KI/cell26_20210610_215441/Illum488_Cyc1_Ch1_St4.mrc"}
+  # raws 3-5: F-actin (HeLa, Lifeact), czyx [3, 151, 512, 256] uint16
+  - snippet: mrc-nested-zip-member-i640
+    urls: ["https://zenodo.org/api/records/14322457/files/testing%20dataset%20and%20pretrained%20models.zip/content::Demo_Data_for_VSI_SR.zip"]
+    params: {member: "Demo_Data_for_VSI_SR/Lattice-SIM/16_F-actin_20210118-0121-hela-lifeact/cell24-488_20210118_201724/Illum488_Cyc1_Ch1_St4.mrc"}
+  - snippet: mrc-nested-zip-member-i640
+    urls: ["https://zenodo.org/api/records/14322457/files/testing%20dataset%20and%20pretrained%20models.zip/content::Demo_Data_for_VSI_SR.zip"]
+    params: {member: "Demo_Data_for_VSI_SR/Lattice-SIM/16_F-actin_20210118-0121-hela-lifeact/cell25-488_20210118_202347/Illum488_Cyc1_Ch1_St4.mrc"}
+  - snippet: mrc-nested-zip-member-i640
+    urls: ["https://zenodo.org/api/records/14322457/files/testing%20dataset%20and%20pretrained%20models.zip/content::Demo_Data_for_VSI_SR.zip"]
+    params: {member: "Demo_Data_for_VSI_SR/Lattice-SIM/16_F-actin_20210118-0121-hela-lifeact/cell26-488_20210118_203726/Illum488_Cyc1_Ch1_St4.mrc"}
+  # raw 6: the draft's volume, F-actin LLSM, zyx [301, 512, 512] uint16
+  - snippet: mrc-nested-zip-member-i640
+    urls: ["https://zenodo.org/api/records/14322457/files/testing%20dataset%20and%20pretrained%20models.zip/content::Demo_Data_for_3D_IsoRecon.zip"]
+    params: {member: "Demo_Data_for_3D_IsoRecon/data/F-actin/rLLSM_488_Cyc1_Ch1_St5.mrc"}
+labels: []
+reasons:
+  - "mrc-nested-zip-member-i640 instead of the draft's mrc-zip-member-ids-placed-krokicki-286: every MRC is a deflated member of a zip (Demo_Data_for_VSI_SR.zip, Demo_Data_for_3D_IsoRecon.zip) that is itself a stored member of 'testing dataset and pretrained models.zip', and the existing MRC zip readers take everything after the first '::' as one member name of the outer zip (smoke: KeyError no member 'Demo_Data_for_3D_IsoRecon.zip::data/F-actin/rLLSM_488_Cyc1_Ch1_St5.mrc'). This snippet reads the inner zip by range inside the outer one and inflates the MRC in place, so only the members bound are fetched, not the 2 GB inner zip"
+  - "urls and member: the url is the inner zip, '<outer zip url>::<inner zip member>', and params.member the MRC in it, not the draft's third '::' part: io.fetch and harness fetch take a url with one '::', so the inner zip is what a fetch job stages. The outer name is url-encoded as Zenodo serves it; the member names are the inner zips' own, read from their directories through the snippet's error (smoke without member lists them with their sizes)"
+  - "the draft's member data/F-actin/rLLSM_488_Cyc1_Ch1_St5.mrc is corrected to Demo_Data_for_3D_IsoRecon/data/F-actin/rLLSM_488_Cyc1_Ch1_St5.mrc: every member of both inner zips lies under a folder named like its zip, which the record's layout tree leaves out. It is raw 6: zyx [301, 512, 512] uint16"
+  - "raws 0-5 are added to the draft, which left the VSI_SR pairs out because the record gives their names only as a pattern: the six files the record's raw path_pattern Demo_Data_for_VSI_SR/Lattice-SIM/*/*/Illum488_Cyc1_Ch1_St4.mrc matches, three clathrin-coated-pit cells (08_CCPs_20210610-SUM-clathrin-mEmerald-KI) and three F-actin cells (16_F-actin_20210118-0121-hela-lifeact)"
+  - "raws 0-5 are czyx, not the record's zyx [903, 512, 256]: these are raw structured illumination data, three sections for each z plane (one per phase of the pattern, the phase running fastest), and their headers say so (3 phases at byte 164, 301 or 151 z planes at byte 98, 903 or 453 sections). No phases param is set: the snippet takes the header's count. Read as zyx the volume would be three times too deep with each plane repeated; as czyx its z has the planes and the z step of its reconstruction (301, 180.8 nm), and c holds the three phase images, whose mean is the diffraction-limited LLSM image. phases: 1 would give the stored sections"
+  - "shapes differ between specimens, which the record's shape_varies: false does not say: the clathrin raws are [3, 301, 512, 256] (903 sections), the F-actin raws [3, 151, 512, 256] (453 sections, z step 390.6 nm)"
+  - "the six reconstructions (..._St5-wiener0.02-fixk0-Fd.mrc, role target in the record: float32, zyx [301, 768, 384] or [151, 768, 384], 1.5 times finer laterally) are left out: a binding has raws and labels, and these are neither a label (float intensities on another grid) nor the record's role raw; smoke would warn that float32 is not the record's raw dtype. They read with the same url and their member names (the README's table) if a person wants the super-resolution volumes as further raws"
+  - "no labels, as in the draft: the record has no annotations (restoration pairs)"
+  - "voxel size: the files carry the DeltaVision header id (-16224 at byte 96), whose bytes 40-51 are the pixel spacing in micrometres, so the arrays report 92.6 x 92.6 x 180.8 nm (clathrin raws, raw 6) and 92.6 x 92.6 x 390.6 nm (F-actin raws). The record leaves voxel_size_nm null because no document states the unit; the unit here is the header format's (README, 'The header')"
+  - "Demo_Data_for_RL_DFN.zip (TIFF views) and Pretrained_Model_RL_DFN.zip are not MRC and are not bound"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

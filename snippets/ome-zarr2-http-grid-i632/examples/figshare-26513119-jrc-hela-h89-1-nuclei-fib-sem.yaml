@@ -1,0 +1,23 @@
+record: figshare-26513119-jrc-hela-h89-1-nuclei-fib-sem
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 421353eb5e522d2e6bc1c6ee8da11c1e0b338f38
+raw:
+  - snippet: ome-zarr2-http-grid-i632
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-h89-1/jrc_hela-h89-1.zarr/recon-1/em/fibsem-uint16/s3/.zarray"]
+    params: {}
+labels:
+  - snippet: ome-zarr2-http-grid-i632
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-h89-1/jrc_hela-h89-1.zarr/recon-1/labels/inference/segmentations/nuc/s0/.zarray"]
+    params:
+      grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-h89-1/jrc_hela-h89-1.zarr/recon-1/em/fibsem-uint16/s3/.zarray"
+      unknown: absent
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr2-http-grid-i632 for both arrays: levels of OME-Zarr v2 groups (NGFF 0.4 multiscales, axes z y x in nanometer, zstd) on the janelia-cosem-datasets S3 bucket read over https, which has no directory index; urls are the record's technical.sample.urls plus the level and '/.zarray'. It is the snippet that reads a label on a raw level of another voxel size: the label is anisotropic (s0 z 32, y 64, x 64 nm, every level z half of y/x) and every EM level is isotropic, so no level of the label has the voxel size of an EM level, which ome-zarr2-http-grid-i380 and -i402 require"
+  - "raw level s3 (zyx 772 x 125 x 781, 64 nm isotropic), not s0: it is the EM level with the label's y/x voxel size (label s0 is zyx 1544 x 125 x 781), so every label pixel is one raw pixel in the plane a crop is drawn in and only z differs, by a factor 2. The other choice the snippet offers is EM s2 (32 nm, the label's z voxel size), on which every label pixel would be read on 2 x 2 raw pixels"
+  - "grid on the label = the raw's level: the label is presented with the raw's shape and voxel size, each raw voxel reading the stored label voxel that holds its centre by both groups' multiscales (label s0 scale 32/64/64, translation 15/30/30 nm; EM s3 scale 64, translation 28 nm). Raw plane j is centred at z 28 + 64 j nm and spans -4 + 64 j to 60 + 64 j; label planes 2j and 2j + 1 span -1 + 64 j to 31 + 64 j and 31 + 64 j to 63 + 64 j, so raw plane j reads label plane 2j and label plane 2j + 1 is not read. In y and x raw pixel i (centre 28 + 64 i) reads label pixel i (spanning -2 + 64 i to 62 + 64 i). The voxel faces of the two lie 3 nm apart in z and 2 nm in y and x, less than an EM s0 voxel. Ids are copied, nothing is interpolated: the whole label read this way equals the stored array's planes 0, 2, 4, ... (values 0, 1, 2), and its outline follows the nuclear envelope in the EM in an xy plane (z 386) and an xz section (y 60)"
+  - "unknown absent: the label group's .zattrs give the CellMap encoding absent 0 / unknown 255, and s0 has no .zattrs of its own (404) to say how many voxels hold 255, so the snippet asks how 255 is read; it is not an object id. The stored s0 array, read whole, holds only 0 (144701628 voxels), 1 (4910640) and 2 (1120732), so the choice changes no voxel"
+  - "label_key manual_gt-nucleus-instance: annotations.source manual -> manual_gt; class nucleus (record classes id 1 nucleus, .zattrs cellmap class_name nuc); kind instance: the label .zattrs declare annotation_type instance_segmentation, and the array holds two ids, 1 on label planes z 396 to 865 and 2 on planes z 0 to 200, one nucleus each; the record's 'binary' came from one central crop that held only id 1"
+  - "segmentation_type instance: same evidence"

@@ -1,0 +1,26 @@
+record: figshare-26513200-jrc-hela-h89-2-nuclei-fib-sem
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 176605b989879c4a3e659e62c9053bbf8a8d351d
+raw:
+  - snippet: ome-zarr2-http-grid-i631
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-h89-2/jrc_hela-h89-2.zarr/recon-1/em/fibsem-uint16/s0/.zarray"]
+    params: {}
+labels:
+  - snippet: ome-zarr2-http-grid-i631
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-h89-2/jrc_hela-h89-2.zarr/recon-1/labels/inference/segmentations/nuc/s0/.zarray"]
+    params:
+      grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-h89-2/jrc_hela-h89-2.zarr/recon-1/em/fibsem-uint16/s0/.zarray"
+      residual: 0.375
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr2-http-grid-i631: both arrays are levels of OME-Zarr v2 image groups (NGFF 0.4 multiscales, axes z y x in nanometer, zstd chunks, '/' chunk keys) on the janelia-cosem-datasets S3 bucket read over https. The nucleus label is anisotropic (s0 z 32 y 64 x 64 nm, every level halving all three axes) and the EM isotropic (s0 8 nm, s1 16, s2 32, s3 64, ...), so no level of one has the voxel size of a level of the other, and every other OME-Zarr snippet needs equal voxel sizes or equal shapes (ome-zarr2-http-grid-i380: 'an array is only placed on a grid of its own voxel size'; ome-zarr2-http-i381: label 1590 x 93 x 1250 against raw 795 x 93 x 1250). This snippet presents the label on a level of the EM whose voxel size is a whole fraction or multiple of its own on each axis, reading each grid voxel from the one stored voxel that holds its centre, and returns the CellMap unknown code as 0"
+  - "urls are the record's technical.sample.urls plus the level and '/.zarray': the snippet takes a level array, and the .zarray is an object with validators"
+  - "raw is EM level s0 (zyx 6363 x 750 x 10000 uint16, 8 nm), the full-resolution array the record describes (technical.arrays raw, imaging.voxel_size_nm 8). Every EM level fits the label by a whole factor (s0: z *4 y *8 x *8; s2: z *1 y *2 x *2; s3: z /2 y *1 x *1), so the level is a choice: s0 keeps the EM's resolution, repeats every stored label voxel and leaves none out, and is the only level more than 256 rows high (s2 has 187 rows, s3 93)"
+  - "label level s0 (zyx 1590 x 93 x 1250 uint8, z 32 y 64 x 64 nm), the full-resolution annotation"
+  - "label params.grid = the raw's s0 level array: the label is then presented as zyx 6363 x 750 x 10000 at 8 nm, each stored voxel filling 4 planes x 8 rows x 8 columns of the EM (grid index z y x reads stored voxel z // 4, y // 8, x // 8), ids as stored and never mixed. 1590 x 4 = 6360 planes and 93 x 8 = 744 rows are covered: EM planes 6360-6362 and rows 744-749 lie beyond the label and read its fill_value 0 (0.85 % of the volume, not annotated rather than absent); 1250 x 8 = 10000 columns cover x whole"
+  - "label params.residual 0.375: by the two multiscales the label's voxel edges lie 3 nm in z and 2 nm in y and x from the EM s0's (label s0 translation z 15 y 30 x 30 nm with scale 32 x 64 x 64: voxel 0 starts at -1, -2, -2 nm; EM s0 translation 0 with scale 8: voxel 0 starts at -4 nm). That is 0.375 and 0.25 of an 8 nm EM voxel, the snippet's measure, and 0.09 and 0.03 of a label voxel; the snippet's error named 0.375 as the least value to set. Accepted because the offset is far below the annotation's own 32 x 64 x 64 nm voxel, places each label voxel on whole EM voxels (0-3, 4-7, ... in z; 0-7, 8-15, ... in y and x) with the two volumes starting together, and was checked on the data: on EM s0 plane 3440 (y 0-749, x 2152-3351) and in the xz section y 46 of EM s3 the label's outline follows the nuclear envelope"
+  - "label value 255: the label's .zattrs declare the CellMap encoding absent 0, unknown 255, and this snippet returns the unknown code as 0, so 255 is never an instance id. The array holds none (all 1000 chunks of s0 decoded: 0 on 179580461 voxels, 1 on 556782, 2 on 4700257), so no voxel is changed here"
+  - "label_key manual_gt-nucleus-instance: annotations.source manual -> manual_gt (record title; the array lies under labels/inference/segmentations in the store); class nucleus (record title and notes, .zattrs cellmap class_name nuc); encoding instance-ids (record; .zattrs annotation_type instance_segmentation; ids 1 and 2 stored) -> instance"
+  - "segmentation_type instance: record encoding instance-ids, .zattrs instance_segmentation"

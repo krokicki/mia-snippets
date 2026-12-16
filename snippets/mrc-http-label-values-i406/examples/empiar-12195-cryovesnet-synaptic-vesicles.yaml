@@ -1,0 +1,217 @@
+record: empiar-12195-cryovesnet-synaptic-vesicles
+record_commit: 0200e2ec4b08fcfb7d4fcf61cf53d8406508f355
+snippets_commit: ce3ff34a79626262b4c07a71fe33130053fd0692
+raw:
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/processed/spray_ctrl_1/spray_ctrl_1.processed.rec.nad
+  params: {}
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/processed/spray_ctrl_2/spray_ctrl_2.processed.rec.nad
+  params: {}
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/processed/spray_ctrl_3/spray_ctrl_3.processed.rec.nad
+  params: {}
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/processed/spray_ctrl_4/spray_ctrl_4.processed.rec.nad
+  params: {}
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/processed/spray_ctrl_5/spray_ctrl_5.processed.rec.nad
+  params: {}
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/processed/spray_ctrl_6/spray_ctrl_6.processed.rec.nad
+  params: {}
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/processed/spray_ctrl_7/spray_ctrl_7.processed.rec.nad
+  params: {}
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/processed/spray_ctrl_8/spray_ctrl_8.processed.rec.nad
+  params: {}
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/processed/spray_ctrl_9/spray_ctrl_9.processed.rec.nad
+  params: {}
+labels:
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_1/labels-16bit.mrc
+  params:
+    min_id: 10
+  pairs_with: 0
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_1/labels-16bit.mrc
+  params:
+    mask_values: [2]
+  pairs_with: 0
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_2/labels-16bit.mrc
+  params:
+    min_id: 10
+  pairs_with: 1
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_2/labels-16bit.mrc
+  params:
+    mask_values: [2]
+  pairs_with: 1
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_3/labels-16bit.mrc
+  params:
+    min_id: 10
+  pairs_with: 2
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_3/labels-16bit.mrc
+  params:
+    mask_values: [2]
+  pairs_with: 2
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_4/labels-16bit.mrc
+  params:
+    min_id: 10
+  pairs_with: 3
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_4/labels-16bit.mrc
+  params:
+    mask_values: [2]
+  pairs_with: 3
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_5/labels-16bit.mrc
+  params:
+    min_id: 10
+  pairs_with: 4
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_5/labels-16bit.mrc
+  params:
+    mask_values: [2]
+  pairs_with: 4
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_6/labels-16bit.mrc
+  params:
+    min_id: 10
+  pairs_with: 5
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_6/labels-16bit.mrc
+  params:
+    mask_values: [2]
+  pairs_with: 5
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_7/labels-16bit.mrc
+  params:
+    min_id: 10
+  pairs_with: 6
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_7/labels-16bit.mrc
+  params:
+    mask_values: [2]
+  pairs_with: 6
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_8/labels-16bit.mrc
+  params:
+    min_id: 10
+  pairs_with: 7
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_8/labels-16bit.mrc
+  params:
+    mask_values: [2]
+  pairs_with: 7
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_9/labels-16bit.mrc
+  params:
+    min_id: 10
+  pairs_with: 8
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: mrc-http-label-values-i406
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12195/data/annotation/spray_ctrl_9/labels-16bit.mrc
+  params:
+    mask_values: [2]
+  pairs_with: 8
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+reasons:
+- >-
+  raw: the nine processed/spray_ctrl_N/spray_ctrl_N.processed.rec.nad files, as in the draft. They are MRC
+  mode 1 despite the .nad extension (header read by the snippet), one url per array, so one raw entry per
+  tomogram. No params: int16 as stored. The processed tomograms and not tomograms/*.rec are bound because the
+  label volumes are on their grid: smoke gives the same shape for each raw and its labels, all nine.
+- >-
+  mrc-http-label-values-i406 for every array, the raws included: without params it reads a file as
+  mrc-http-3 does, which it supersedes (the same rows of spray_ctrl_1's raw and label volume read through both
+  are equal).
+- >-
+  min_id 10 on labels-16bit.mrc for manual_gt-vesicle-instance: the record's classes, and the EMPIAR entry's
+  own description of the mrc file, give 0 outside the segmentation region, 1 background of the region, 2
+  active zone and 10 to the maximum one integer per synaptic vesicle. Read as stored, the background and the
+  active zone were two objects of the vesicle label (the draft's defect: id_min 1 on every non-empty plane,
+  7.5-16.1 percent nonzero on spray_ctrl_1). With min_id 10, harness describe gives id_min 10 or more and one
+  4-connected component per id on every non-empty measured plane of all nine volumes (spray_ctrl_1, z 22, 66,
+  110, 154, 198: 0.2-1.8 percent nonzero, 4-28 ids, id_min 10, 52, 130, 194, 224).
+- >-
+  mask_values [2] on the same nine files for manual_gt-active_zone-semantic, segmentation_type binary: the
+  record's class 2, active zone, as a 0/1 mask of its own (uint8, which smoke notes as a warning against the
+  record's int16). Every one of the nine volumes holds value 2 (counted on every 8th plane); describe finds it
+  as one component on the middle planes and nothing near the first and last sections.
+- >-
+  value 3 is bound to nothing. Eight of the nine volumes hold it (not spray_ctrl_4, on every 8th plane), on
+  spray_ctrl_1 more voxels than the vesicles have, but neither the record nor the EMPIAR entry names it, so no
+  label_key can be given. min_id 10 returns it as 0, like the background.
+- >-
+  label keys: manual_gt-vesicle-instance as in the draft (annotations.source manual, class synaptic vesicle,
+  encoding instance-ids); manual_gt-active_zone-semantic for the record's class 'active zone'.
+  annotation/spray_ctrl_N/cell_outline.mod, the IMOD model beside each label volume, is not bound: this
+  snippet reads MRC only.

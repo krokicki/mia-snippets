@@ -1,0 +1,24 @@
+record: figshare-8235482-phmamm-9-ascidian-embryo-spim
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 421353eb5e522d2e6bc1c6ee8da11c1e0b338f38
+raw:
+  - snippet: nifti-targz-member-i641
+    urls: ["https://figshare.com/ndownloader/files/53427491"]
+    params: {timepoint: 32}
+labels:
+  - snippet: nifti-targz-member-i641
+    urls: ["https://figshare.com/ndownloader/files/53424128"]
+    params: {timepoint: 32, background: 1}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "nifti-targz-member-i641: both URLs are tar.gz archives of one .nii.gz per time point (record technical.layout), gzip inside tar inside gzip, which nifti-http (a plain single-file URL) refuses with 'not a NIfTI-1 file (sizeof_hdr)' and no tar.gz snippet reads. This snippet inflates both gzip streams by range reads as far as the rows asked for, so neither the 6.3 GB archive nor a 445 MB volume is fetched or held whole"
+  - "urls on figshare.com, not the draft's ndownloader.figshare.com: the record's download_url is the article's page, so figshare.com is the record's only host and the worker refuses a url on another. https://figshare.com/ndownloader/files/<file id> is the same file as the draft's https://ndownloader.figshare.com/files/<file id>; figshare.com answers a script with an empty firewall challenge (202), so the snippet asks it once and reads the file id from ndownloader.figshare.com, which the job may reach"
+  - "file ids from the draft: 53427491 is Phmamm-9-v2_intrareg_fuse.tar.gz (6,298,342,140 bytes) and 53424128 is Phmamm-9-v2_intrareg_post.tar.gz (155,634,113 bytes), the record's 6.30 GB and 156 MB; the snippet opens members Phmamm-9-v2_intrareg_fuse/Phmamm-9-v2_intrareg_fuse_t032.nii.gz and Phmamm-9-v2_intrareg_post/Phmamm-9-v2_intrareg_post_t032.nii.gz, both zyx 603 x 623 x 592 uint16 as the record says"
+  - "timepoint 32 on the raw: t032 is the first member of the fuse archive (record notes), so it costs the fewest bytes; a member further in costs every compressed byte before it, about 100 MB a time point"
+  - "timepoint 32 on the label: intrareg_post_t<NNN> segments intrareg_fuse_t<NNN> (record alignment_notes), so the label is the member of the raw's time point, not the archive's first: the post archive is in another order (t003, 62, 11, ...; t032 is its 60th of 63 members, listed by opening it with a time point it lacks), which costs 147 MB of its 156 MB"
+  - "background 1 on the label: the stored ids are 1 to 173 with no 0; id 1 is 73.8% of the volume and all of planes 0 and 602, i.e. the space around the embryo, and the cells count from 2 (ASTEC's labelling). As stored every voxel would be labelled and the background would be one more instance; the snippet returns id 1 as 0 and the cell ids unchanged"
+  - "pixdim_unit left out, so no voxel size is reported: the headers say pixdim 0.3 with xyzt_units mm, which the record judges a wrong unit (0.3 mm is implausible for a ~150 um embryo) and for which it found no source, leaving imaging.voxel_size_nm null. pixdim_unit: um would report 300 nm once a source states the fused voxel size"
+  - "label_key unknown-cell-instance, segmentation_type instance, from the draft: annotations.source unknown, whole-cell segmentation (record description), encoding instance-ids"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

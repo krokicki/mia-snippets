@@ -1,0 +1,69 @@
+record: figshare-24968724-linajea-zebrafish-embryo-tracks
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 176605b989879c4a3e659e62c9053bbf8a8d351d
+raw:
+  - snippet: ome-zarr3-zip-i330
+    urls:
+      - https://www.dropbox.com/scl/fi/q2ebijooee4mup4sizgvl/160328_zebrafish_resampled.zarr.zip?rlkey=xc1j65t8m3pgv2dkywuccxl8q&st=a7aec72u&dl=1::160328_zebrafish_resampled.zarr/SPM00/0/zarr.json
+    params: {t: 0}
+  - snippet: ome-zarr3-zip-i330
+    urls:
+      - https://www.dropbox.com/scl/fi/q2ebijooee4mup4sizgvl/160328_zebrafish_resampled.zarr.zip?rlkey=xc1j65t8m3pgv2dkywuccxl8q&st=a7aec72u&dl=1::160328_zebrafish_resampled.zarr/SPM01/0/zarr.json
+    params: {t: 0}
+  - snippet: ome-zarr3-zip-i330
+    urls:
+      - https://www.dropbox.com/scl/fi/q2ebijooee4mup4sizgvl/160328_zebrafish_resampled.zarr.zip?rlkey=xc1j65t8m3pgv2dkywuccxl8q&st=a7aec72u&dl=1::160328_zebrafish_resampled.zarr/SPM00/0/zarr.json
+    params: {t: 361}
+  - snippet: ome-zarr3-zip-i330
+    urls:
+      - https://www.dropbox.com/scl/fi/q2ebijooee4mup4sizgvl/160328_zebrafish_resampled.zarr.zip?rlkey=xc1j65t8m3pgv2dkywuccxl8q&st=a7aec72u&dl=1::160328_zebrafish_resampled.zarr/SPM01/0/zarr.json
+    params: {t: 361}
+labels:
+  - snippet: linajea-track-points-zarr3-zip-i646
+    urls:
+      - https://ndownloader.figshare.com/files/46209276::gt_tracks/tracks_side_1.txt
+      - https://ndownloader.figshare.com/files/46209276::gt_tracks/tracks_side_2.txt
+      - https://www.dropbox.com/scl/fi/q2ebijooee4mup4sizgvl/160328_zebrafish_resampled.zarr.zip?rlkey=xc1j65t8m3pgv2dkywuccxl8q&st=a7aec72u&dl=1::160328_zebrafish_resampled.zarr/SPM00/0/zarr.json
+    params: {t: 0}
+    pairs_with: 0
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+  - snippet: linajea-track-points-zarr3-zip-i646
+    urls:
+      - https://ndownloader.figshare.com/files/46209276::gt_tracks/tracks_side_1.txt
+      - https://ndownloader.figshare.com/files/46209276::gt_tracks/tracks_side_2.txt
+      - https://www.dropbox.com/scl/fi/q2ebijooee4mup4sizgvl/160328_zebrafish_resampled.zarr.zip?rlkey=xc1j65t8m3pgv2dkywuccxl8q&st=a7aec72u&dl=1::160328_zebrafish_resampled.zarr/SPM01/0/zarr.json
+    params: {t: 0}
+    pairs_with: 1
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+  - snippet: linajea-track-points-zarr3-zip-i646
+    urls:
+      - https://ndownloader.figshare.com/files/46209276::gt_tracks/tracks_side_1.txt
+      - https://ndownloader.figshare.com/files/46209276::gt_tracks/tracks_side_2.txt
+      - https://www.dropbox.com/scl/fi/q2ebijooee4mup4sizgvl/160328_zebrafish_resampled.zarr.zip?rlkey=xc1j65t8m3pgv2dkywuccxl8q&st=a7aec72u&dl=1::160328_zebrafish_resampled.zarr/SPM00/0/zarr.json
+    params: {t: 361}
+    pairs_with: 2
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+  - snippet: linajea-track-points-zarr3-zip-i646
+    urls:
+      - https://ndownloader.figshare.com/files/46209276::gt_tracks/tracks_side_1.txt
+      - https://ndownloader.figshare.com/files/46209276::gt_tracks/tracks_side_2.txt
+      - https://www.dropbox.com/scl/fi/q2ebijooee4mup4sizgvl/160328_zebrafish_resampled.zarr.zip?rlkey=xc1j65t8m3pgv2dkywuccxl8q&st=a7aec72u&dl=1::160328_zebrafish_resampled.zarr/SPM01/0/zarr.json
+    params: {t: 361}
+    pairs_with: 3
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. ome-zarr3-zip-i330 reads the sharded Zarr v3 / OME-Zarr 0.5 store inside the record's download_url zip; SPM00 and SPM01 are the two registered camera views, two separate arrays, each its own raw entry by its zarr.json member; t 0 and t 361 are the first and last timepoints the track tables cover. Each is zyx 709 x 695 x 697."
+  - "labels with linajea-track-points-zarr3-zip-i646, written for this issue: the draft's xyz-text-points-mrc-volume-krokicki-121 needs an MRC volume and reads three columns. Each label is the two side tables (gt_tracks/tracks_side_1.txt and tracks_side_2.txt, the two halves of the embryo's ground truth, marked together) and the zarr.json of the array its raw entry reads, so the label has that raw's grid (709 x 695 x 697). Only the array's and its group's zarr.json are read of the store."
+  - "t: the same number as the paired raw entry's t (0 and 361). The table's first column is the index on the array's time axis (the group's time scale is 1, translation 0; the tables have rows at t 0..361 of the array's 365 timepoints). At t 0 the two tables mark 41 cells (22 + 19), at t 361 106 (51 + 55)."
+  - "coordinates, not indices: the record says the tables are in BigDataViewer shared-space units and that each view's OME scale (3) and translation (-98.2, -35.7, -22.9) map voxels into them. The snippet reads both from SPM0x/zarr.json and inverts them, index = floor((coordinate - translation) / scale + 0.5). Measured on the pixels: the mean raw at the marked voxels is 229 (SPM00, t 0), 195 (SPM01, t 0), 148 (SPM00, t 361) and 202 (SPM01, t 361) against 16, 9, 34 and 54 at 60 random voxels of the box the cells span; at t 0 the raw averaged around the cells peaks at the marked voxel in both views, and with the columns read as x, y, z it is background (5 and 4). The intensity centroid around the marks is within 0.41 voxels of them on every axis in all four entries (mean -0.1)."
+  - "both views take the same tables: the two arrays share one grid (same shape, scale and translation), and the store says SPM00's image was shifted by (-5, -8, -2) so that the ground truth lands on both views unchanged; the measurement above holds for SPM00 and SPM01 alike."
+  - "values: a marked voxel holds the row's cell_id (column 5), unique over both tables (1..207937, so uint32); parent_id and track_id are not painted (track_id counts from 0 and is shared by a lineage's cells after a division). No row of either table at any timepoint 0..361 lies outside the grid; the snippet would refuse one."
+  - "no radius: the tables state an annotated centre and no size; the record's encoding is tracks-table. A cell is one voxel."
+  - "discarded.txt and full_frame_divisions.txt are not bound: the first is by its name the tracks the authors set aside, the second (5 columns) holds divisions at 18 timepoints between 50 and 351, for evaluation only per the match report, none of them at t 0 or t 361."
+  - "label_key manual_gt-cell-points: annotations.source manual -> manual_gt; the rows are cell positions (column cell_id) -> cell; a table of centres -> points. Unchanged from the draft."
+  - "segmentation_type instance: each row is one cell with its own id; the binding schema has no points type. Background 0 means 'no annotated centre here', not 'no nucleus': the tables hold a few dozen tracked cells of an embryo full of nuclei, so a sample must be taken where the annotations are."
+  - "the label dtype warning is expected: the record gives the tables' dtype as float64, the dtype of their coordinates; the painted ids are uint32."

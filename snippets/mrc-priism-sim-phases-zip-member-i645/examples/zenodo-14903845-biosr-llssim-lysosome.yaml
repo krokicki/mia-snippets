@@ -1,0 +1,41 @@
+record: zenodo-14903845-biosr-llssim-lysosome
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 421353eb5e522d2e6bc1c6ee8da11c1e0b338f38
+raw:
+- snippet: mrc-priism-sim-phases-zip-member-i645
+  urls:
+  - https://zenodo.org/records/14903845/files/LLS%20SIM%20dataset%20of%20Lysosome.zip::LLS
+    SIM dataset of Lysosome/Cell_001/GT_LLS_SIM.mrc
+  params: {}
+- snippet: mrc-priism-sim-phases-zip-member-i645
+  urls:
+  - https://zenodo.org/records/14903845/files/LLS%20SIM%20dataset%20of%20Lysosome.zip::LLS
+    SIM dataset of Lysosome/Cell_001/Raw_LLS_SIM_SNR1.mrc
+  params: {}
+labels: []
+reasons:
+- 'mrc-priism-sim-phases-zip-member-i645 for both files: their headers are the Priism/IVE dialect of MRC (int16
+  -16224 at byte 96, no MAP), whose bytes 40-51 are the pixel spacing in micrometres per pixel. The MRC2014
+  readers take them for a cell in Angstrom and report 0.00926 nm; this snippet reports x = y = 92.6 nm,
+  z = 390.6 nm for the raw stack and x = y = 61.73334 nm, z = 390.6 nm for GT_LLS_SIM.mrc, which is what the
+  record gives (92.6 x 92.6 x 390.6 nm raw grid; 61.73 nm laterally for the GT).'
+- 'No params on Raw_LLS_SIM_SNR1.mrc: its 453 sections are 151 z positions x 3 illumination phases, the phase
+  fastest, and its header says so (int16 at byte 98: 151, int16 at byte 164: 3), so the snippet returns it as czyx
+  (3, 151, 512, 512), c the phase, without phases being set. The order was measured on this file, not taken from
+  the header: the illumination pattern (58 cycles across the 512 rows) shifts by -114.5, -114.2 and -131.0
+  degrees from one section to the next inside a triple and by -0.2 degrees between the same phase of
+  neighbouring triples; the mean over each triple correlates with GT_LLS_SIM.mrc at 0.81 per z, against 0.40
+  with the sections split as three runs of 151.'
+- 'No params on GT_LLS_SIM.mrc: its header gives 151 z positions of 1 section, so it is zyx (151, 768, 768)
+  float32 as stored.'
+- 'No labels: the record''s annotations are restoration pairs (GT_LLS_SIM.mrc is a float32 reconstructed image,
+  role target), not segmentation; the GT volume is listed as a raw image array, first, as the match report asks.
+  Smoke warns that its dtype float32 is not the uint16 of the record''s raw role, which is right: it is the
+  record''s target array.'
+- 'The two arrays are not on one grid (512 x 512 raw pixels of 92.6 nm, 768 x 768 reconstructed pixels of 61.73 nm
+  over the same field), so neither is bound as a label or a channel of the other.'
+- Only Cell_001 SNR1 and GT were tested; the zip listing shows the same member names
+  for Cell_001..Cell_021 (Raw_LLS_SIM_SNR1..5.mrc, GT_LLS_SIM.mrc) and Raw SNR1..4
+  only for Cell_022.
+- Zip members are deflated (93.8 MB stored for the 237.5 MB raw member), so each is
+  staged whole (access file).

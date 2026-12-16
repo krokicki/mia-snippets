@@ -1,0 +1,59 @@
+record: zenodo-8112442-cement-paste-microct-segmented
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 421353eb5e522d2e6bc1c6ee8da11c1e0b338f38
+raw:
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://zenodo.org/records/8112442/files/original_030_412_Ring%20artifact%20removed.tif
+  params: {}
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://zenodo.org/records/8112442/files/original_040_550.tif
+  params: {}
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://zenodo.org/records/8112442/files/original_045_550.tif
+  params: {}
+labels:
+- snippet: npy-volume-i633
+  urls:
+  - https://zenodo.org/records/8112442/files/segmented_030_412_upload.npy
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cement_phase-semantic
+  segmentation_type: semantic
+- snippet: npy-volume-i633
+  urls:
+  - https://zenodo.org/records/8112442/files/segmented_040_550_void_extracted.npy
+  params: {}
+  pairs_with: 1
+  label_key: unknown-cement_phase-semantic
+  segmentation_type: semantic
+- snippet: npy-volume-i633
+  urls:
+  - https://zenodo.org/records/8112442/files/segmented_045_550_void_extracted.npy
+  params: {}
+  pairs_with: 2
+  label_key: unknown-cement_phase-semantic
+  segmentation_type: semantic
+reasons:
+- 'labels: each segmented_*.npy is one whole 3-D NumPy array at a plain URL (uint8, C order, 412^3 or 550^3),
+  which npy-volume-i633 reads by byte range: the header at open, then the rows of the planes a read asks for.
+  The draft''s npy-planes-zip-glob-krokicki-179 reads 2-D files only, one per z plane, and refused these.'
+- 'labels, no params: a 3-D .npy is zyx in the order stored without `axes`, which is the record''s axis order
+  (alignment_notes: NumPy C-order arrays, same axis order as the TIFF). Values as stored, semantic ids 0-4.'
+- 'labels pair with raws by name (from the draft): segmented_<wc>_<size>*.npy with original_<wc>_<size>*.tif,
+  same w/c and size in the name and the same shape; one raw and one label array per file since shapes differ
+  (412^3 and 550^3).'
+- 'label_key (from the draft): annotations.source unknown -> unknown; the mask marks cement paste phases (pore,
+  hydrates, portlandite, clinker, air void) -> cement_phase; encoding semantic-ids -> semantic.'
+- 'raw: tiff-zip-member-i566 in place of the draft''s tiff-pages-staged-i383. Each original_*.tif is an
+  uncompressed ImageJ stack (uint8, zyx), which tiff-zip-member-i566 opens from its first IFD and reads by
+  range; tiff-pages-staged-i383 stages every file whole before anything is read (its README keeps it for
+  compressed multi-page files on a host that drops requests, and sends uncompressed ImageJ stacks to the range
+  reader). Smoke of this binding fetched 8.7 MB; with the staged reader for the raws it fetched 406 MB, for the
+  same shapes. No params: the files'' own axes are used.'
+- 'voxel size: none from the files (.npy carries none, the TIFFs no unit); the record gives 1 um isotropic from
+  the Zenodo description.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

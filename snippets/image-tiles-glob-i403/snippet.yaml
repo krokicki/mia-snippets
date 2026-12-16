@@ -1,0 +1,12 @@
+name: image-tiles-glob-i403
+spec_version: 1
+summary: One image per file (PNG, JPEG or one-image TIFF, told apart by magic bytes) from zip members or an HTTP directory chosen by glob (or plain URLs), stacked along z; a colour file's samples are a c axis (zcyx), or one plane with samples grey when they are identical copies; `dtype` reads integer files of different dtypes as one. As image-tiles-glob-krokicki-344, and a file whose bytes cannot be decoded (a TIFF cut before its IFD, which that snippet ends on with a bare IndexError) is read once more by io.fetch and, when that read is no better, named in a ValueError with the bytes read, the size its handle states and the header's first-IFD offset; `exclude` drops files by name from the urls' expansion.
+formats: [png, jpeg, tiff]
+containers: [zip, http]
+params:
+  samples: {type: str, required: false, doc: "'grey': every file's samples are identical copies (a class map or grey image saved as RGB), so sample 0 is returned and the array has no c axis; differing samples raise, and a file without a sample axis passes through. Without it a file with samples is read as c (zcyx) and a file without as zyx; reason required in binding"}
+  dtype: {type: str, required: false, doc: "the array's dtype when its files store different integer dtypes: one of int8, uint8, int16, uint16, int32, uint32, int64, uint64. Every file is converted to it with its values unchanged; a file holding a value outside that dtype raises, and so does a float file. Without it every file must have the first file's dtype; reason required in binding"}
+  exclude: {type: list, required: false, doc: "file names, or globs over file names (fnmatch, case-sensitive), left out of the files the urls stand for, e.g. [r05c07f13p01-ch1sk1fk1fl1.tiff]. A pattern is matched against a file's last path component as the url spells it and, for a zip member, also against its whole member path. The planes after a dropped file move up by one, so an array paired with this one needs the same exclude. A pattern that matches no file raises with the files' names, and so does a list that drops every file. Taken from the error that names an undecodable file; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad1851-antibiotic-moa-brightfield]
+supersedes: image-tiles-glob-krokicki-344

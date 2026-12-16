@@ -1,0 +1,30 @@
+record: figshare-23992869-phmamm-16-ascidian-embryo-spim
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: b4b94833c07552b3d69a4b2165c2b0fe53763dd1
+raw:
+  - snippet: nifti-targz-member-i650
+    urls: ["https://figshare.com/ndownloader/files/58493164"]
+    params:
+      member: Phmamm-16-v2_intrareg_fuse/Phmamm-16-v2_intrareg_fuse_t015.nii.gz
+      pixdim_unit: unknown
+labels:
+  - snippet: nifti-targz-member-i650
+    urls: ["https://figshare.com/ndownloader/files/58493155"]
+    params:
+      member: Phmamm-16-v2_intrareg_post/Phmamm-16-v2_intrareg_post_t015.nii.gz
+      pixdim_unit: unknown
+      background: 1
+    pairs_with: 0
+    label_key: proofread-cell-instance
+    segmentation_type: instance
+reasons:
+  - "nifti-targz-member-i650: the record's two data files are tar.gz archives (16,284,061,832 B fuse, 387,953,197 B post) whose members are .nii.gz volumes. nifti-http reads a NIfTI at its own URL and image-targz-member only PNG and TIFF members; this snippet inflates the archive's gzip stream by range reads up to the member and the member's own stream up to the rows asked for, so neither archive is fetched whole"
+  - "urls are the archives' own, as files of figshare.com, the host of the record's download_url: https://figshare.com/ndownloader/files/<id> with the Figshare file ids 58493164 (fuse) and 58493155 (post) of article 23992869. A binding's urls are on the record's hosts, and ndownloader.figshare.com is not one of them. The snippet opens the url as it is given; figshare.com answers that address with 202, x-amzn-waf-action: challenge and no body to a client that is no browser (0 bytes), and the snippet then reads file <id> from Figshare's download host, https://ndownloader.figshare.com/files/<id> (which redirects to 44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com): the job needs the three hosts the issue grants it. A crop's source validators are the ones io records for these urls, which are figshare.com's answer (no ETag, no Last-Modified, size 0) and not the archives' own (snippet README)"
+  - "the member is named by params.member, not by <url>::<member>, which io reads as a zip member"
+  - "time point t015 for both: the raw and the label are paired by the t<NNN> in the member name (record alignment_notes: intrareg_post_t<NNN> segments intrareg_fuse_t<NNN>). A member costs every compressed byte of its archive before it, and fuse_t015 is the first volume of the 16.3 GB fuse archive (83,256,725 B; record technical.notes), so the raw costs 83 MB. post_t015 lies 366 MB into the 388 MB post archive, which a label of any time point costs at most. The draft's t080 is the first member of the post archive, but fuse_t080 is not among the 14 volumes in the first 1.4 GB of the fuse archive (in archive order t015, t115, t068, t076, t107, t007, t119, t019, t064, t131, t031, t052, t023, t123)"
+  - "both members by their full names: the fuse archive also holds a t083 '_original' volume (record layout), which a pattern such as *_t083* could take for t083"
+  - "pixdim_unit unknown on both: the headers state pixdim 0.3 with xyzt_units 2 (mm), and 0.3 mm is implausible for a ~150 um embryo; no source states the fused voxel size (record technical.notes), so the record's voxel_size_nm is null and the arrays report none instead of 300000 nm"
+  - "background 1 on the label: ASTEC stores id 1 outside the embryo and never 0. In post_t015, read whole, id 1 is 81.06% of the voxels and all eight corners, no voxel is 0, and the other 44 ids (2..134) are at most 0.67% each; post_t080 is the same (81.35%, 218 other ids). Unset, the background would be written as one more cell and every pixel would count as annotated; set, it is 0 and the cells keep their ids"
+  - "label_key proofread-cell-instance: annotations.source proofread, whole-cell ASTEC segmentation, encoding instance-ids (one id per cell); segmentation_type instance"
+  - "the arrays are zyx 702x678x585 uint16, the record's shape and dtype (NIfTI dim x, y, z = 585, 678, 702, x fastest); scl_slope 1 and scl_inter 0, so the values are the stored ones and stored_values is not set"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

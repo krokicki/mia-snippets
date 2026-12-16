@@ -1,0 +1,28 @@
+record: figshare-23898933-asaspe-1-ascidiella-embryo-spim
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 421353eb5e522d2e6bc1c6ee8da11c1e0b338f38
+raw:
+  - snippet: nifti-targz-member-i643
+    urls: ["https://figshare.com/ndownloader/files/58493188"]
+    params:
+      member: Asaspe-1-v3_intrareg_fuse/Asaspe-1-v3_intrareg_fuse_t063.nii.gz
+labels:
+  - snippet: nifti-targz-member-i643
+    urls: ["https://figshare.com/ndownloader/files/58493185"]
+    params:
+      member: Asaspe-1-v3_intrareg_post/Asaspe-1-v3_intrareg_post_t063.nii.gz
+      background: 1
+    pairs_with: 0
+    label_key: proofread-cell-instance
+    segmentation_type: instance
+reasons:
+  - "nifti-targz-member-i643: both data files are tar.gz archives of .nii.gz members, one per time point (files/58493188 is Asaspe-1-v3_intrareg_fuse.tar.gz, 6,058,320,143 bytes; files/58493185 is Asaspe-1-v3_intrareg_post.tar.gz, 214,086,941 bytes; record layout). nifti-http, the draft's snippet, reads a NIfTI file at its own URL and fails on an archive with 'not a NIfTI-1 file (sizeof_hdr)'; image-targz-member reaches the member and fails with 'not a PNG or TIFF file'. Each url is the archive's own and the member is named by params.member, because io reads `<url>::<member>` as a zip member"
+  - "urls https://figshare.com/ndownloader/files/<id>, the links the dataset's Figshare page gives for its files, instead of the draft's https://ndownloader.figshare.com/files/<id>: a binding's urls are on the record's hosts, which are figshare.com alone (data.download_url is the page, https://figshare.com/articles/dataset/Asaspe-1/23898933), and the test crops refused the draft's ('host ndownloader.figshare.com is not one of the record's hosts'). figshare.com serves a client that is no browser no file: every path there, these links and the page included, answered the harness with status 202 and no bytes (x-amzn-waf-action: challenge). The snippet opens the link, finds no gzip stream and reads the file of that id at https://ndownloader.figshare.com/files/<id>, which the job may reach and which Figshare's API gives as the download_url of files 58493188 and 58493185 of article 23898933 (looked up by hand: api.figshare.com is not one of the job's hosts, and the snippet does not ask it)"
+  - "raw member Asaspe-1-v3_intrareg_fuse_t063.nii.gz: the first member of the raw archive (record notes), so it costs the fewest bytes: a member further in costs every compressed byte before it, and each fuse member is about 50 MB of a 6.06 GB archive. dim 609 x 530 x 508 (x, y, z) is read as zyx 508 x 530 x 609 uint16, the record's shape and dtype"
+  - "label member Asaspe-1-v3_intrareg_post_t063.nii.gz: the segmentation of the same time point (record alignment_notes: intrareg_post_t<NNN> segments intrareg_fuse_t<NNN>), paired by the number in the name and not by position. The archives order their members differently: the label archive starts t095, t099, t087 and holds t063 as the 120th of its 125 time points, 204 MB in, which smoke fetches. It opens on the raw's grid, zyx 508 x 530 x 609 uint16"
+  - "background: 1 on the label: the stored ids are 1..199 with no 0 anywhere in the member (119 ids, read whole), and planes 0, 10 and 507, outside the embryo, hold only id 1; ASTEC, which the record says wrote the segmentation, gives the background id 1 and cells 2 and up. Returned as 0, so that the space around the embryo is unlabelled: without it every crop counts as labelled and the background is drawn as one instance"
+  - "no pixdim_unit, so no voxel size is reported: both headers have pixdim 0.4 on all axes, the label's xyzt_units is 0 (no unit) and the raw's says mm, which would make the ~150 um embryo 0.24 m long. The record leaves voxel_size_nm null because no source states the fused voxel size (0.4 um would fit, and is a guess)"
+  - "stored_values not set: both headers have scl_slope 1 and scl_inter 0, so the values are the stored uint16"
+  - "label_key proofread-cell-instance: annotations.source proofread, whole-cell segmentation, encoding instance-ids (one id per cell); segmentation_type instance"
+  - "Asaspe-1-v3_properties.tar.gz (cell properties, 4.8 MB) is not image data and is not bound; the other time points bind the same way, one raw and one label entry per time point"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

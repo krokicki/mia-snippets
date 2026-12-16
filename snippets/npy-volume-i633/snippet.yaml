@@ -1,0 +1,10 @@
+name: npy-volume-i633
+spec_version: 1
+summary: One NumPy .npy file holding one whole array of 2 to 4 dimensions (bool, integer or float; C or Fortran order; read without pickle), from a plain URL or a zip member, e.g. a 3-D label volume saved with np.save. 3-D is zyx and 2-D is yx in the order stored, unless `axes` names them; 4-D needs `axes`. Opening reads the header only; a read takes the bytes its region covers by range (the rows of the planes asked for), so a patch of a 550^3 volume costs a block or two, not the file. A deflated zip member is fetched whole. Values as stored.
+formats: [other]
+containers: [http, zip]
+params:
+  axes: {type: str, required: false, doc: "the file's axes in the order stored, a letter per dimension out of czyx, each once, with y and x: e.g. 'yxc' for a (y, x, samples) file, 'czyx' for a 4-D one. Without it a 2-D file is yx and a 3-D file zyx; a 4-D file raises with its shape and the strings that fit. An .npy file names no axis, so the order comes from the record or from whoever wrote the file. Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-8112442-cement-paste-microct-segmented]
+supersedes: null

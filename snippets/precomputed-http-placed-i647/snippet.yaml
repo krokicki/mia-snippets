@@ -1,0 +1,12 @@
+name: precomputed-http-placed-i647
+spec_version: 1
+summary: One scale of an unsharded Neuroglancer precomputed layer (image or segmentation) at a plain HTTP(S) URL (the layer directory or its info), read chunk by chunk with chunk names derived from info, so no directory listing is needed (S3 over https); encodings raw and compressed_segmentation, bodies stored brotli- or gzip-coded included; voxel size from the scale's resolution; optionally placed on another layer's grid, by voxel_offset or at an explicit index (z, y, x) where the two layers' voxel_offsets are not in one frame.
+formats: [precomputed]
+containers: [http, s3]
+params:
+  scale: {type: any, required: false, doc: "which of the layer's scales to read: its position in info's scales (an integer, 0 = the first, which is full resolution) or its key (a string, exactly as info gives it, e.g. '16_16_40'). Default 0. A value that names no scale raises an error listing every scale's position, key, resolution, size, voxel_offset and encoding; reason required in binding"}
+  grid: {type: str, required: false, doc: "url of another precomputed layer (directory or info), normally the raw this label pairs with. The array is then presented on the voxel grid of that layer's scale of the same resolution: its shape is that scale's size, its voxel 0 sits at index (voxel_offset - grid voxel_offset) unless grid_index says otherwise, and every voxel outside its own extent reads as 0. A placement that leaves no voxel of the array on the grid raises an error giving both extents; reason required in binding"}
+  grid_index: {type: any, required: false, doc: "three integers [z, y, x]: the index on the grid layer's scale at which this array's voxel 0 sits, replacing (voxel_offset - grid voxel_offset); negative where the array starts before the grid. Needs grid. Only for two layers whose voxel_offsets are not in one frame (the offsets alone put the label where it does not belong, or wholly outside its raw); the value comes from the deposit's documents or from an overlay of the two layers, never from a guess. A value that is not three integers, or that leaves no voxel of the array on the grid, raises an error giving both layers' size and voxel_offset, the index the offsets alone give and the range of each axis; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [bossdb-nguyen-thomas2022-cerebellar-cortex-tem]
+supersedes: null

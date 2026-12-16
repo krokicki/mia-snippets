@@ -1,0 +1,12 @@
+name: precomputed-http-rgb-ids-i644
+spec_version: 1
+summary: One scale of an unsharded Neuroglancer precomputed layer (image or segmentation) at a plain HTTP(S) URL (the layer directory or its info), read chunk by chunk with chunk names derived from info, so no directory listing is needed (S3 over https); encodings raw and compressed_segmentation, bodies stored gzip- or brotli-coded included; voxel size from the scale's resolution; optionally placed on another layer's grid by voxel_offset. With colour_ids, a segmentation stored as RGB colours (uint8, num_channels 3, one colour per segment) is one zyx uint32 array of ids, R*65536 + G*256 + B, black = 0 = background.
+formats: [precomputed]
+containers: [http, s3]
+params:
+  scale: {type: any, required: false, doc: "which of the layer's scales to read: its position in info's scales (an integer, 0 = the first, which is full resolution) or its key (a string, exactly as info gives it, e.g. '8_8_30'). Default 0. A value that names no scale raises an error giving the layer's type, data_type and num_channels and every scale's position, key, resolution, size, voxel_offset and encoding; reason required in binding"}
+  grid: {type: str, required: false, doc: "url of another precomputed layer (directory or info), normally the raw this label pairs with. The array is then presented on the voxel grid of that layer's scale of the same resolution: its shape is that scale's size, its voxel 0 sits at index (voxel_offset - grid voxel_offset), and every voxel outside its own extent reads as 0. For a label that covers part of its raw, or to have a same-size label's voxel_offset checked instead of assumed; reason required in binding"}
+  colour_ids: {type: bool, required: false, doc: "true for a label layer that stores one RGB colour per segment instead of an id (info: data_type uint8, num_channels 3). The three channels are then one zyx uint32 array, id = R*65536 + G*256 + B, so black (0, 0, 0) is 0, the background, and every other colour is its own id. Default false: the channels as stored (czyx). True on a layer that is not uint8 with 3 channels raises an error giving its type, data_type and num_channels; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [bossdb-meirovitch2025-smartem-mouse-cortex]
+supersedes: null

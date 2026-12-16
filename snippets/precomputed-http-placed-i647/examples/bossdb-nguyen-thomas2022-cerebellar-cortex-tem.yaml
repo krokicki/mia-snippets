@@ -1,0 +1,29 @@
+record: bossdb-nguyen-thomas2022-cerebellar-cortex-tem
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 49674ae4a738ec893bd04c5abc75b4f31756f51c
+raw:
+  - snippet: precomputed-http-placed-i647
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/nguyen_thomas2022/cb2/em/info"]
+    params: {scale: "16_16_40"}
+labels:
+  - snippet: precomputed-http-placed-i647
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/nguyen_thomas2022/cb2/seg/info"]
+    params:
+      scale: "16_16_40"
+      grid: "https://bossdb-open-data.s3.amazonaws.com/nguyen_thomas2022/cb2/em/info"
+      grid_index: [-64, 0, 0]
+    pairs_with: 0
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+reasons:
+  - "precomputed-http-placed-i647: both arrays are unsharded Neuroglancer precomputed layers (encoding raw, gzip-coded chunk objects) in an S3 bucket read over https, as precomputed-http-i331 reads them, but the seg layer's voxel_offset is not in the em layer's frame, and only this snippet's grid_index can place the label on the raw"
+  - "urls are the record's layer roots (technical.sample.urls) with '/info' appended: the info is an object that exists, so the commands that fetch every binding url whole get a file with validators instead of the directory's 404"
+  - "raw scale '16_16_40' (not the default '4_4_40'): the seg layer's finest scale is 16 x 16 x 40 nm (seg info), and a label and its raw must be read at one resolution; the em layer's scale of that key is 1200 x 57600 x 62400 (z, y, x) in raw chunks of 512 x 512 x 25. The record's voxel_size_nm (4, 4, 40) is the em layer's first scale, so the arrays read here are 4 times coarser in y and x than the record states"
+  - "label scale '16_16_40': the seg layer's first scale, named by key to match the raw"
+  - "grid = em/info: seg is 1248 x 57600 x 62464 against em 1200 x 57600 x 62400 at 16 nm, so it pairs only when presented on the em grid; the 64 extra x columns are chunk padding (62464 = 244 x 256) and are not reachable"
+  - "grid_index [-64, 0, 0] (z, y, x): seg info gives voxel_offset 0, 0, -1280 (x, y, z) with 1248 sections (z -1280 to -32; the seg provenance bounds say the same) while em is z 0 to 1200, so the voxel_offsets alone put the label wholly before the raw, and no document of the deposit states the mapping. The placement was measured: seg section index i lies on em section i - 64 (in info's terms em z = seg z + 1216). In two 256 x 256 windows 12,000 voxels apart (y 28672, x 31232 and y 20480, x 43264), every em section of z 100-124, 350-374, 600-624, 850-874 and 1100-1124 was compared with every seg section from 16 before to 96 after its own index (87 to 137 candidates), by how much darker the EM is on the seg's id boundaries than inside the segments, in standard deviations of the window. 15 of the 125 sections are blank in the em; of the 220 comparisons left, index + 64 is the best candidate on 198, with a median score of 1.25 against 0.49 at -63 and at -65 and 0.00 at offset 0. The other 22 lie beside a blank em section or on em 605, 610 and 619, which fit no seg section (every score under 0.9); there the seg repeats itself (97 to 99 % of the voxels of neighbouring sections are equal) and a neighbour (-62 to -66) scores at most 0.05 more than -64. x and y are 0: both layers start at x 0, y 0, and the outlines of the test crops lie on the membranes"
+  - "the label does not cover the whole raw: seg sections 0 to 63 fall before em z 0 and are dropped, em z 1184 to 1199 lie past the seg's last section and read 0, and the seg is empty on its first sections (the match agent's report: empty on seg sections 16 to 112 of the central window, labelled from 144, which is em z 48 and 80); such crops are unlabelled, and choosing among crops is the harness's label filter's work"
+  - "the seg's ids are not continuous through the volume: every 512 voxels along x and y at 16 nm and every 100 sections (em z 170, 270, 370) every labelled voxel changes id across the plane (613 of 613 rows at x 44032, against 4 of 594 at x 44288; the stored chunk objects say the same), so an object that crosses such a face has one id on each side and a crop that holds a face shows it as a straight outline. Inside a block the ids are instances. The reader presents the layer as stored"
+  - "axes zyx (num_channels 1) and voxel size z 40, y 16, x 16 nm from the scale's resolution"
+  - "segmentation_type instance: record encoding instance-ids; `harness describe --binding` measures a median of 1 connected component per id on every labelled plane"
+  - "label_key unknown-neuron-instance: annotations.source mixed -> unknown; record: 'CNN-based automatic neuron segmentation' (somata and processes alike, so no listed class fits better) -> neuron; instance-ids -> instance"
