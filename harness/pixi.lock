@@ -2955,6 +2955,8 @@ packages:
   requires_dist:
   - numpy
   - zarr>=3
+  - numcodecs
+  - google-crc32c
   - pyyaml
   - pydantic>=2
   - tifffile ; extra == 'stage'

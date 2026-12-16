@@ -14,6 +14,7 @@ from zarr.core.sync import sync
 
 from .api import Array
 from .plan import StagePlan, level_start, patch_start, start_index
+from .shard import ShardWriter, missing_chunks, shard_file, shard_shape
 
 CANON = "czyx"
 UNIT_NM = {None: 1.0, "nanometer": 1.0, "nm": 1.0, "micrometer": 1e3, "um": 1e3, "µm": 1e3, "micron": 1e3,
@@ -24,7 +25,7 @@ _BOXES: dict[int, tuple[Array, bool]] = {}   # per opened array: whether a box o
 
 
 class NotStaged(LookupError):
-    """A sample's region leaves the staged level box or touches a chunk the plan never wrote; `keys` names them."""
+    """A sample's region leaves the staged level box or touches a chunk that was not staged; `keys` names them."""
 
     def __init__(self, keys: list[str], message: str):
         super().__init__(message)
@@ -240,8 +241,9 @@ def write_pyramid(array: Array, out: Path, *, plan: StagePlan, voxel_size_nm: di
 
     Each level holds its plan's box (origin in raw index space). Levels scale y and x, and z when the plan says so
     (`plan.scaled`, a deep rule's): a plane of such a level is built from `factor` raw planes. Raw levels are block
-    means, label levels nearest samples. Chunks are one plane of patch×patch, written even when all zero, so a
-    missing chunk always means "not planned". The half-pixel translation per level follows the lead's crops.
+    means, label levels nearest samples. Chunks are one plane of patch×patch, kept in shards that are written by
+    appending (`shard.py`), and written even when all zero, so a chunk that its shard's index does not hold always
+    means "not planned". The half-pixel translation per level follows the lead's crops.
 
     Only the raw planes a stored plane is made from are read: all `factor` of them for a raw level that scales z,
     the middle one for a label level. The reads are `chunk_blocks`': along z the planes of a column of chunks
@@ -264,15 +266,14 @@ def write_pyramid(array: Array, out: Path, *, plan: StagePlan, voxel_size_nm: di
     outer = [a for a in axes if a in "cz"]
     down = block_mean if kind == "raw" else stride
     group = zarr.open_group(Path(out), mode="w", zarr_format=3)
-    infos, arrays = [], []
-    # ponytail: a deep crop touches a chunk per plane, up to 4 × depth files per level and channel; chunks several
-    # planes deep, set by a key of the rule, if a deep buffer cannot feed a trainer
+    infos, writers = [], []
     for i, level in enumerate(plan.levels):
         factor = level.factor
         shape = tuple(channels if a == "c" else n for a, n in zip(axes, level.shape))
         chunks = tuple(1 if a in "cz" else patch for a in axes)
-        arrays.append(group.create_array(name=f"s{i}", shape=shape, chunks=chunks, dtype=dtype,
-                                         config={"write_empty_chunks": True}))
+        created = group.create_array(name=f"s{i}", shape=shape, chunks=chunks, shards=shard_shape(axes, shape, chunks),
+                                     dtype=dtype, compressors=zarr.codecs.ZstdCodec(level=0))
+        writers.append(ShardWriter(Path(out) / f"s{i}", created))
         scale = {a: voxel_size_nm[a] * (factor if a in plan.scaled else 1) for a in axes if a != "c"}
         translation = {a: (level.origin[a] + ((factor - 1) / 2 if a in plan.scaled else 0)) * voxel_size_nm[a]
                        for a in axes if a != "c"}
@@ -281,16 +282,17 @@ def write_pyramid(array: Array, out: Path, *, plan: StagePlan, voxel_size_nm: di
     for i, stored, cy, cx, part, block in chunk_blocks(array, plan, axes, channels, kind):
         factor = plan.levels[i].factor
         thick = factor if "z" in plan.scaled else 1   # raw planes per stored plane
-        inside_y, inside_x, _, _ = chunk_cut(plan, i, cy, cx)
-        where = stored + (inside_y, inside_x)
+        at = stored + (cy, cx)   # the chunk's place in the chunk grid: a chunk is one plane of one channel
         if thick == 1 or kind == "label":
-            arrays[i][where] = down(block, factor).astype(dtype, copy=False)
+            writers[i].write(at, down(block, factor).astype(dtype, copy=False)[(None,) * len(stored)])
         else:   # the raw planes of a stored plane come in order: sum them, write the mean with the last
             key = (i, stored, cy, cx)
             sums[key] = block_sum(block, factor) if part == 0 else sums[key] + block_sum(block, factor)
             if part == thick - 1:
                 mean = mean_of(sums.pop(key), factor * factor * thick, block.dtype)
-                arrays[i][where] = mean.astype(dtype, copy=False)
+                writers[i].write(at, mean.astype(dtype, copy=False)[(None,) * len(stored)])
+    for writer in writers:
+        writer.close()
     datasets = [{"path": info.path, "coordinateTransformations": [{
         "type": "sequence", "input": {"path": info.path}, "output": {"name": coordinate_system},
         "transformations": [{"type": "scale", "scale": [1.0 if a == "c" else info.scale_nm[a] for a in axes]},
@@ -404,8 +406,10 @@ class Pyramid:
 
         Sparse: along an axis the sample is placed on, the start the plan gave it less the box origin: the
         coarsest level's by `start_index` about the centre, a finer one's by `level_start` inside the raw voxels
-        the coarsest covers. NotStaged when the region leaves the box or touches a chunk not on disk (only those
-        chunks are checked). Dense or foreign: the pre-0.6 rule, the level's
+        the coarsest covers. NotStaged when the region leaves the box or touches a chunk that was not staged: one
+        that the index of its shard does not hold (one read of an index per shard the region touches; a shard with
+        no file or no complete index holds none), or, in an array that declares no shards, one with no file. Dense
+        or foreign: the pre-0.6 rule, the level's
         own transform inverted and clamped to the array, z the level-0 plane divided by the level's z factor; never
         NotStaged for a missing chunk (all-zero ones may be legitimately absent)."""
         info = self.levels[level]
@@ -438,16 +442,26 @@ class Pyramid:
             spans[axis] = (index.start, index.stop) if isinstance(index, slice) else (index, index + 1)
         arr = self._arrays[level]
         chunk = dict(zip(self.storage_axes, arr.chunks))
-        keys = [arr.metadata.chunk_key_encoding.encode_chunk_key(coords) for coords in itertools.product(
-            *(range(spans[a][0] // chunk[a], (spans[a][1] - 1) // chunk[a] + 1) for a in self.storage_axes))]
+        touched = list(itertools.product(
+            *(range(spans[a][0] // chunk[a], (spans[a][1] - 1) // chunk[a] + 1) for a in self.storage_axes)))
+        keys = [arr.metadata.chunk_key_encoding.encode_chunk_key(coords) for coords in touched]
         outside = [f"{a}={lo}" for a, (lo, hi) in spans.items() if a != "c" and not 0 <= lo <= size[a] - (hi - lo)]
         if outside:
             raise NotStaged(keys, f"{info.path}: region {', '.join(outside)} is outside the staged box {info.shape}")
-        # ponytail: one exists() per touched chunk, 4 x C for a plane crop and that per plane for a deep one; batch
-        # them with asyncio.gather if NFS latency shows
-        absent = [key for key in keys if not sync(arr.store.exists(f"{arr.path}/{key}"))] if self.sparse else []
-        if absent:
-            raise NotStaged(absent, f"{info.path}: chunks {absent} were not staged")
+        if not self.sparse:
+            return region
+        if arr.shards is None:   # a file per chunk
+            absent = [key for key in keys if not sync(arr.store.exists(f"{arr.path}/{key}"))]
+            if absent:
+                raise NotStaged(absent, f"{info.path}: chunks {absent} were not staged")
+            return region
+        count = tuple(shard // inner for shard, inner in zip(arr.shards, arr.chunks))
+        missing = set(missing_chunks(self.path / info.path, count, touched))
+        if missing:
+            absent = [key for key, at in zip(keys, touched) if at in missing]
+            files = sorted({shard_file(Path(info.path), tuple(i // n for i, n in zip(at, count))).as_posix()
+                            for at in missing})
+            raise NotStaged(absent, f"{info.path}: chunks {absent} were not staged: not in the index of {files}")
         return region
 
     def raw_index_box(self, level: int, region: dict) -> dict[str, tuple[int, int]]:

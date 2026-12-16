@@ -15,6 +15,7 @@ from mia_harness.cache import DatasetCache
 from mia_harness.io import IO
 from mia_harness.loader import load_snippet
 from mia_harness.png import sample_pngs
+from mia_harness.shard import shard_file
 from mia_harness.pyramid import NotStaged, block_mean, open_pyramid
 from mia_harness.stage import stage
 from mia_harness.tensor_api import bbox_of, check_sample
@@ -75,8 +76,10 @@ def test_stack_from_a_sparse_pyramid_matches_the_source(staged_sparse, source):
 def test_an_absent_label_chunk_under_a_planned_sample_is_not_staged(staged_sparse):
     p = open_pyramid(staged_sparse / "labels" / "gt")
     region = p.locate(0, D)
-    key = f"c/{region['z']}/{region['y'].start // 64}/{region['x'].start // 64}"
-    (staged_sparse / "labels" / "gt" / "s0" / key).unlink()
+    at = (region["z"], region["y"].start // 64, region["x"].start // 64)
+    key = "c/" + "/".join(map(str, at))
+    count = tuple(shard // chunk for shard, chunk in zip(p._arrays[0].shards, p._arrays[0].chunks))
+    shard_file(staged_sparse / "labels" / "gt" / "s0", tuple(i // n for i, n in zip(at, count))).unlink()
     with pytest.raises(NotStaged) as e:
         read_stack(staged_sparse, D)
     assert key in e.value.keys

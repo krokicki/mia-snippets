@@ -9,7 +9,9 @@ description = "The MIA harness: reads staged OME-Zarr pyramids and turns planned
 readme = "README.md"
 license = "BSD-3-Clause"
 requires-python = ">=3.12"
-dependencies = ["numpy", "zarr>=3", "pyyaml", "pydantic>=2"]  # what reading a staged pyramid and a tensorizer need
+# what reading a staged pyramid and a tensorizer need; numcodecs and google-crc32c encode a chunk and check a
+# shard's index (zarr depends on both)
+dependencies = ["numpy", "zarr>=3", "numcodecs", "google-crc32c", "pyyaml", "pydantic>=2"]
 
 [project.optional-dependencies]
 stage = ["tifffile", "imagecodecs", "mrcfile", "h5py", "pypng", "httpx", "jsonschema"]  # the `harness` command and the snippets

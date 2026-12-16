@@ -11,10 +11,12 @@ import yaml
 import zarr
 from rangeserver import server  # noqa: F401  (fixture)
 from test_smoke import SNAP, write
+from test_shard import written_chunks
 from test_stage import VOXEL, io, plan_input, served  # noqa: F401  (io: fixture)
 
 from mia_harness.check import check_stage
 from mia_harness.png import sample_pngs
+from mia_harness.shard import shard_file
 from mia_harness.pyramid import open_pyramid, write_pyramid
 from mia_harness.stage import _planned, keeper, stage
 from mia_harness.tensorize import read_stack, tensorize
@@ -76,8 +78,7 @@ def test_a_deep_stage_writes_a_chunk_per_plane_and_only_the_planned_ones(staged)
     for level, info in enumerate(raw.levels):
         array = raw._arrays[level]
         assert array.chunks == (1, PATCH, PATCH)
-        written = {tuple(int(part) for part in path.relative_to(out / "v0.zarr" / "raw" / info.path / "c").parts)
-                   for path in (out / "v0.zarr" / "raw" / info.path / "c").rglob("*") if path.is_file()}
+        written = written_chunks(out / "v0.zarr" / "raw" / info.path, array)
         planned = set()
         for split in volume["samples"].values():
             for sample in split:
@@ -88,15 +89,48 @@ def test_a_deep_stage_writes_a_chunk_per_plane_and_only_the_planned_ones(staged)
         assert written == planned and len(written) < int(np.prod([-(-n // c) for n, c in zip(array.shape, array.chunks)]))
 
 
-def test_a_missing_chunk_of_a_middle_plane_fails_check_stage(staged):
+def shard_of_a_middle_plane(staged) -> tuple[Path, Path]:
+    """The staged artifact and the file of the shard that holds a middle plane of a train sample at level 1."""
     out, report, _ = staged
     raw = open_pyramid(out / "v0.zarr" / "raw")
     sample = report["volumes"][0]["samples"]["train"][0]
     region = raw.locate(1, sample)
     middle = (region["z"].start + 1, region["y"].start // PATCH, region["x"].start // PATCH)
-    (out / "v0.zarr" / "raw" / raw.levels[1].path / "c" / "/".join(str(part) for part in middle)).unlink()
+    count = tuple(s // c for s, c in zip(raw._arrays[1].shards, raw._arrays[1].chunks))
+    file = shard_file(out / "v0.zarr" / "raw" / raw.levels[1].path, tuple(i // n for i, n in zip(middle, count)))
+    return out, file
+
+
+@pytest.mark.parametrize("damage", ["removed", "cut short"])
+def test_a_shard_that_is_missing_or_incomplete_fails_check_stage(staged, damage):
+    out, file = shard_of_a_middle_plane(staged)
+    if damage == "removed":
+        file.unlink()
+    else:
+        file.write_bytes(file.read_bytes()[:-1])
     result = check_stage(out)
     assert not result["ok"] and any("not staged" in error for error in result["errors"])
+
+
+def test_a_crop_64_planes_deep_in_one_column_of_shards_is_at_most_two_files_per_level(tmp_path, io, server):  # noqa: F811
+    shape = (200, 250, 250)   # four chunks across, so one column of shards
+    binding, record = write(tmp_path, shape, shape)
+    served(server, binding)
+    plan = plan_input((1,), 64, {"train": 3})
+    plan = dataclasses.replace(plan, rule=dataclasses.replace(plan.rule, size={"z": 64}))
+    report = stage(binding, SNAP, record, io, plan=plan, voxel=VOXEL, out=tmp_path / "out")
+    assert report["ok"], report["errors"]
+    for group in ("raw", "labels/gt"):
+        pyramid = open_pyramid(tmp_path / "out" / "v0.zarr" / group)
+        array = pyramid._arrays[0]
+        assert array.chunks == (1, 64, 64) and array.shards[0] == 64
+        assert all(size <= shard for size, shard in zip(array.shape[1:], array.shards[1:]))   # one shard across
+        files = {path for path in (tmp_path / "out" / "v0.zarr" / group / "s0" / "c").rglob("*") if path.is_file()}
+        assert len(files) == -(-array.shape[0] // 64)
+        for sample in report["volumes"][0]["samples"]["train"]:
+            region = pyramid.locate(0, sample)
+            assert region["z"].stop - region["z"].start == 64
+            assert len({z // 64 for z in range(region["z"].start, region["z"].stop)}) <= 2
 
 
 def test_no_two_splits_of_a_deep_stage_share_a_voxel(staged):

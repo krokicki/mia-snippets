@@ -7,6 +7,7 @@ import pytest
 import yaml
 import zarr
 from test_io import make_io  # noqa: F401  (fixture)
+from test_shard import written_chunks
 from test_smoke import SNAP, write
 from rangeserver import server  # noqa: F401  (fixture)
 
@@ -157,7 +158,7 @@ def test_stage_pairs_a_channel_raw_with_a_label_without_channels(tmp_path, io, s
     assert raw.axes == "cyx" and lab.axes == "yx" and len(rep["volumes"][0]["intensity_sample"]) == 2
 
     def chunks(p):
-        return [sum(1 for f in (p.path / lv.path).rglob("*") if f.is_file() and f.name != "zarr.json") for lv in p.levels]
+        return [len(written_chunks(p.path / lv.path, array)) for lv, array in zip(p.levels, p._arrays)]
     assert chunks(raw) == [2 * n for n in chunks(lab)]        # one chunk per channel over the same boxes
     assert [lv.origin for lv in raw.levels] == [lv.origin for lv in lab.levels]
 

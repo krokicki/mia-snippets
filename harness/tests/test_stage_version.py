@@ -16,7 +16,7 @@ from test_stage import VOXEL, io, plan_input, served  # noqa: F401  (io: fixture
 from mia_harness.stage import STAGE_VERSION, stage
 
 # (the staging version, the digest of what it writes): change both together, and only when the output changed
-STAGED = ("2", "212ad4a804c269b8255f5801e746afe9fb0eaa7524342a961ccff271efe157b1")
+STAGED = ("3", "34152e865cde7c1871920729b1db249eeda46ba6c70e8751a01607b7b94102b1")
 SHAPE = (5, 600, 700)
 # raw and label data types: the common unsigned ones, a float (its means are exact: quarters), a label type numpy
 # names apart from its width, and a raw with no labels
@@ -47,14 +47,14 @@ def write_case(directory: Path, raw: str, label: str | None) -> tuple[Path, Path
 
 
 def staged_digest(out: Path) -> list:
-    """Every array under `out` (path, shape, data type, chunks, its decoded values) and every group's levels and
+    """Every array under `out` (path, shape, data type, chunks, shards, its decoded values) and every group's levels and
     geometry. Left out: what says who wrote it and when, and the bytes of a codec, which a library may change."""
     found = []
     for meta in sorted(out.rglob("zarr.json")):
         node, path = zarr.open(meta.parent, mode="r"), meta.parent.relative_to(out).as_posix()
         if isinstance(node, zarr.Array):
             values = hashlib.sha256(np.ascontiguousarray(node[...]).tobytes()).hexdigest()
-            found.append([path, list(node.shape), str(node.dtype), list(node.chunks), values])
+            found.append([path, list(node.shape), str(node.dtype), list(node.chunks), list(node.shards), values])
             continue
         attributes = node.attrs.asdict()
         scales = [{**scale, "metadata": {key: value for key, value in (scale.get("metadata") or {}).items()

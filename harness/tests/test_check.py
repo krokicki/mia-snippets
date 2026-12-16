@@ -68,13 +68,13 @@ def test_check_stage_is_idempotent_and_its_digests_describe_the_files_on_disk(st
 
 
 def test_check_stage_fails_on_a_removed_chunk_and_on_bad_metadata(staged_out):
-    chunk = next(p for p in (staged_out / "v0.zarr/raw/s0/c").rglob("*") if p.is_file())
-    chunk.unlink()
+    shard = next(p for p in (staged_out / "v0.zarr/raw/s0/c").rglob("*") if p.is_file())
+    shard.unlink()
     rep = check_stage(staged_out)
     assert not rep["ok"] and rep["checks"]["coverage"]["missing"]
     assert rep["checks"]["coverage"]["missing"][0]["group"] == "v0.zarr/raw"
-    deleted = chunk.relative_to(staged_out / "v0.zarr/raw/s0").as_posix()
-    assert any(deleted in miss["keys"] for miss in rep["checks"]["coverage"]["missing"] if miss["level"] == 0)
+    missed = [miss for miss in rep["checks"]["coverage"]["missing"] if miss["level"] == 0]
+    assert missed and all(key.startswith("c/") for miss in missed for key in miss["keys"])   # the chunks, by name
     sj = json.loads((staged_out / "stage.json").read_text())
     assert not sj["ok"] and any(e.startswith("check-stage: ") for e in sj["errors"])
     z = staged_out / "v0.zarr/raw/zarr.json"

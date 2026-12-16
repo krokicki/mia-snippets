@@ -1,5 +1,6 @@
 import itertools
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,7 @@ from mia_harness.plan import LevelPlan, StagePlan, patch_start, stage_plan, star
 from mia_harness.pyramid import (LevelInfo, NotStaged, block_mean, open_pyramid, stride, write_pyramid,
                                  write_volume_groups)
 from mia_harness.schemas import ngff
+from mia_harness.shard import missing_chunks, shard_file
 from mia_harness.tensor_api import LevelPatch, bbox_of
 from mia_harness import pyramid as pyramid_module
 
@@ -73,7 +75,7 @@ def test_writes_0_6_sparse_levels(tmp_path):
         "transformations": [{"type": "scale", "scale": [300.0, 20.0, 20.0]},
                             {"type": "translation", "translation": [o["z"] * 300.0, (o["y"] + 0.5) * 10.0, (o["x"] + 0.5) * 10.0]}]}]
     assert ms["type"] == "mean" and ms["metadata"] == {"factors": [1, 2, 4]}
-    assert g["s0"].shape == (1, 64, 64) and g["s0"].chunks == (1, 64, 64)
+    assert g["s0"].shape == (1, 64, 64) and g["s0"].chunks == (1, 64, 64) and g["s0"].shards == (1, 64, 64)
     y0, x0 = info.levels[0].origin["y"], info.levels[0].origin["x"]
     np.testing.assert_array_equal(g["s0"][0], arr.data[1, y0:y0 + 64, x0:x0 + 64])
     y2, x2 = info.levels[2].origin["y"], info.levels[2].origin["x"]
@@ -85,15 +87,44 @@ def test_writes_0_6_sparse_levels(tmp_path):
 def test_unplanned_plane_chunks_are_absent_and_background_label_chunks_are_present(tmp_path):
     plan = plan_for((5, 600, 700), levels=(1,), z=(0, 4))
     write_pyramid(volume(z=5), tmp_path / "raw", plan=plan, voxel_size_nm=VOX, kind="raw", coordinate_system="r.v0", mia={}, downsampling_metadata={})
-    assert (tmp_path / "raw" / "s0" / "c" / "0" / "0" / "0").is_file() and (tmp_path / "raw" / "s0" / "c" / "4" / "0" / "0").is_file()
-    assert not (tmp_path / "raw" / "s0" / "c" / "2").exists()
+    planes = [(z, 0, 0) for z in range(5)]
+    assert missing_chunks(tmp_path / "raw" / "s0", (5, 1, 1), planes) == [(1, 0, 0), (2, 0, 0), (3, 0, 0)]
     zeros = NpArray("zyx", np.zeros((5, 600, 700), dtype=np.uint8))
     write_pyramid(zeros, tmp_path / "lab", plan=plan, voxel_size_nm=VOX, kind="label", coordinate_system="r.v0", mia={"segmentation_type": "binary"}, downsampling_metadata={})
-    assert (tmp_path / "lab" / "s0" / "c" / "0" / "0" / "0").is_file()   # write_empty_chunks=True
+    assert missing_chunks(tmp_path / "lab" / "s0", (5, 1, 1), [(0, 0, 0)]) == []   # written though all zero
     lab = zarr.open_group(tmp_path / "lab", mode="r").attrs["ome"]
     assert lab["image-label"]["source"] == {"image": "../../raw"} and [c["label-value"] for c in lab["image-label"]["colors"]] == [0, 1]
     assert lab["multiscales"][0]["type"] == "nearest"
     assert ngff.errors("label", {"ome": lab}) == []
+
+
+def test_a_level_keeps_its_plane_chunks_in_shards_of_64_planes_by_4_by_4_chunks(tmp_path):
+    arr = volume(z=70, y=600, x=700, dtype=np.uint8)
+    write_pyramid(arr, tmp_path / "raw", plan=dense_plan("zyx", arr.shape, (1,), 64), voxel_size_nm=VOX, kind="raw",
+                  coordinate_system="r.v0", mia={}, downsampling_metadata={})
+    s0 = zarr.open_group(tmp_path / "raw", mode="r")["s0"]
+    assert s0.chunks == (1, 64, 64) and s0.shards == (64, 256, 256)
+    files = [path for path in (tmp_path / "raw" / "s0" / "c").rglob("*") if path.is_file()]
+    assert len(files) == 2 * 3 * 3            # 70 planes of 10 x 11 chunks
+    np.testing.assert_array_equal(s0[...], arr.data)
+
+
+def test_a_level_written_again_starts_from_nothing(tmp_path):
+    """A stage job that runs again in its directory: what an earlier write appended is gone, not appended to."""
+    arr = volume(z=3, y=200, x=200, dtype=np.uint8)
+
+    def write(out: Path) -> dict[str, int]:
+        write_pyramid(arr, out, plan=dense_plan("zyx", arr.shape, (1,), 64), voxel_size_nm=VOX, kind="raw",
+                      coordinate_system="r.v0", mia={}, downsampling_metadata={})
+        return {path.relative_to(out).as_posix(): path.stat().st_size for path in out.rglob("*") if path.is_file()}
+
+    once = write(tmp_path / "once")
+    write(tmp_path / "twice")
+    stale = tmp_path / "twice" / "s0" / "c" / "9" / "9" / "9"     # a shard of a write that was stopped
+    stale.parent.mkdir(parents=True)
+    stale.write_bytes(b"left behind")
+    assert write(tmp_path / "twice") == once
+    np.testing.assert_array_equal(zarr.open_array(tmp_path / "twice" / "s0", mode="r")[...], arr.data)
 
 
 def test_plane_access_reads_each_planned_plane_once(tmp_path):
@@ -346,25 +377,81 @@ def test_scale_only_0_5_pyramid_keeps_the_pre_0_6_read_path(tmp_path):
     assert region["z"] == 1                                              # level-0 z 3 // z factor 2, as _plane_index
 
 
-def test_sparse_locate_checks_only_the_touched_chunks(staged_sparse, monkeypatch):
-    """No listing of the store: a sample costs one exists() per chunk it touches."""
-    calls = []
-    real_exists = zarr.storage.LocalStore.exists
-
+def refuse_listing(monkeypatch) -> None:
     def refuse(*args, **kwargs):
         raise AssertionError("listed the store")
 
-    async def counting_exists(self, key):
-        calls.append(key)
-        return await real_exists(self, key)
-
     monkeypatch.setattr(zarr.storage.LocalStore, "list_prefix", refuse)
     monkeypatch.setattr(zarr.storage.LocalStore, "list_dir", refuse)
+
+
+def test_sparse_locate_reads_the_index_of_each_shard_the_sample_touches(staged_sparse, monkeypatch):
+    """No listing of the store and no look per chunk: a sample costs one read of an index per shard."""
+    import mia_harness.shard as shard_module
+
+    read, real_read = [], shard_module.read_index
+    refuse_listing(monkeypatch)
+    monkeypatch.setattr(shard_module, "read_index", lambda file, count: read.append(file) or real_read(file, count))
     p = open_pyramid(staged_sparse / "raw")
-    monkeypatch.setattr(zarr.storage.LocalStore, "exists", counting_exists)
     p.locate(0, {"centre_nm": PLANNED_CENTRES[0], "patch": 64, "plane": {"z": 1}})
-    assert 1 <= len(calls) <= 4 and all(key.startswith("s0/c/0/") for key in calls)
-    assert all((staged_sparse / "raw" / key).is_file() for key in calls)   # the store key is the chunk on disk
+    # the sample lies across two shards along y: each index is read once
+    assert read == [staged_sparse / "raw" / "s0" / "c" / "0" / str(y) / "0" for y in (0, 1)]
+
+
+def as_chunk_files(group: Path) -> None:
+    """Rewrite each level of the staged group at `group` the way staging version 2 wrote it: a file per chunk, no
+    shards, the same chunks and values."""
+    for meta in sorted(group.glob("*/zarr.json")):
+        directory, old = meta.parent, zarr.open_array(meta.parent, mode="r")
+        count = tuple(s // c for s, c in zip(old.shards, old.chunks))
+        grid = list(itertools.product(*(range(-(-n // c)) for n, c in zip(old.shape, old.chunks))))
+        held = sorted(set(grid) - set(missing_chunks(directory, count, grid)))
+        values = old[...]
+        shutil.rmtree(directory)
+        new = zarr.create_array(directory, shape=old.shape, chunks=old.chunks, dtype=old.dtype, zarr_format=3,
+                                compressors=zarr.codecs.ZstdCodec(level=0), config={"write_empty_chunks": True})
+        for at in held:
+            box = tuple(slice(i * c, (i + 1) * c) for i, c in zip(at, old.chunks))
+            new[box] = values[box]
+
+
+def test_a_volume_with_a_file_per_chunk_is_located_and_read(staged_sparse, monkeypatch):
+    """What staging version 2 wrote: served as it is, a chunk's presence read from its file."""
+    sharded = open_pyramid(staged_sparse / "raw")
+    sample = {"centre_nm": PLANNED_CENTRES[0], "patch": 64, "plane": {"z": 1}}
+    expected = [sharded.read(level, sharded.locate(level, sample)) for level in range(3)]
+    as_chunk_files(staged_sparse / "raw")
+    refuse_listing(monkeypatch)
+    p = open_pyramid(staged_sparse / "raw")
+    assert p._arrays[0].shards is None and (staged_sparse / "raw" / "s0" / "c" / "0" / "0" / "5").is_file()
+    for level in range(3):
+        np.testing.assert_array_equal(p.read(level, p.locate(level, sample)), expected[level])
+
+
+def test_a_chunk_file_removed_from_such_a_volume_is_not_staged(staged_sparse):
+    as_chunk_files(staged_sparse / "raw")
+    p = open_pyramid(staged_sparse / "raw")
+    sample = {"centre_nm": PLANNED_CENTRES[0], "patch": 64, "plane": {"z": 1}}
+    region = p.locate(0, sample)
+    key = f"c/0/{region['y'].start // 64}/{region['x'].start // 64}"
+    (staged_sparse / "raw" / "s0" / key).unlink()
+    with pytest.raises(NotStaged) as e:
+        p.locate(0, sample)
+    assert key in e.value.keys
+
+
+def test_a_sample_in_a_shard_that_was_not_completed_is_not_staged(staged_sparse):
+    p = open_pyramid(staged_sparse / "raw")
+    sample = {"centre_nm": PLANNED_CENTRES[0], "patch": 64, "plane": {"z": 1}}
+    region = p.locate(0, sample)
+    file = shard_file(staged_sparse / "raw" / "s0", (0, 0, 0))
+    file.write_bytes(file.read_bytes()[:-1])
+    with pytest.raises(NotStaged, match="s0/c/0/0/0") as e:
+        p.locate(0, sample)
+    assert f"c/0/{region['y'].start // 64}/{region['x'].start // 64}" in e.value.keys
+    file.unlink()
+    with pytest.raises(NotStaged, match="s0/c/0/0/0"):
+        p.locate(0, sample)
 
 
 def test_sparse_pyramid_reads_its_plan_and_origins(staged_sparse):

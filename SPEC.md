@@ -398,10 +398,21 @@ level inside the source voxels the coarsest reads, as near the centre as that al
 outside its split's range; a draw with no such place is drawn again (`rejected.levels`). `plan.split_ranges` and
 `plan.level_start` are the two places that decide this, and a registry that checks a staged volume repeats them.
 
+**Chunks and shards (the staged layout).** A chunk of a staged level is one plane of patch × patch voxels of one
+channel, and only the chunks a planned crop touches are written. Chunks are kept in Zarr v3 shards: a shard is one
+file that holds 64 planes by 4 × 4 chunks of one channel (for a patch of 256, a slab of 64 × 1,024 × 1,024 voxels
+along z, y, x), or as many chunks as the array has along an axis where it has fewer. The stage job adds each chunk
+to the end of its shard's file as the chunk is ready and writes the shard's index, with its checksum, when the
+array is written (`shard.py`); a shard none of whose chunks was planned has no file. The index is the one place
+that says whether a chunk was staged, and a staged array is a plain Zarr v3 array that any reader of the sharding
+codec opens. `PER_SHARD` is part of what the staging version names.
+
 A `Stack` comes from a sparse 0.6 artifact: the harness resolves each level's patch from the dataset transform
-(`Pyramid.locate`), and `LevelPatch.start_px` is the array index inside the staged box. A descriptor whose patch is
-not covered by the planned chunks raises `NotStaged` (a `LookupError` with `.keys`) instead of returning fill values.
-Legacy dense 0.5 artifacts still read as before.
+(`Pyramid.locate`), and `LevelPatch.start_px` is the array index inside the staged box. A descriptor whose patch
+touches a chunk that was not staged raises `NotStaged` (a `LookupError` whose `.keys` name the chunks by their
+place in the chunk grid) instead of returning fill values: a chunk that the index of its shard does not hold, or
+whose shard has no file or no index that passes its checksum. An array that declares no shards is checked by its
+chunk files. Legacy dense 0.5 artifacts still read as before.
 
 A plan row may carry a **channel recipe** (buffers spec v0.5 §2), passed to the tensorizer as the `channels` param:
 `{op: channel, index: k}`, `{op: mean}`, `{op: luminance}` make one channel; `{op: replicate}`, `{op: rgb}`,
