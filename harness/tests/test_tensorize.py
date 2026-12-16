@@ -111,10 +111,11 @@ def test_stack_is_co_centred_and_bbox_is_in_nm(staged, planned):
 
 def test_unplanned_edge_centres_are_not_staged(staged, planned):
     """Samples are drawn at least a coarsest half footprint from the edges, so the clamped edge patches were never
-    written: the reader refuses them instead of serving fill values."""
+    written: the reader refuses a descriptor that names a centre there and no starts, instead of serving fill
+    values."""
     for centre in ([0.0, 0.0], [1e9, 1e9]):
         with pytest.raises(NotStaged):
-            read_stack(staged, {**planned, "centre_nm": centre})
+            read_stack(staged, {**planned, "centre_nm": centre, "starts": None})
 
 
 def test_muvit_2d_sample(staged, planned):

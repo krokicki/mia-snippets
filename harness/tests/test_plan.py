@@ -395,3 +395,114 @@ def test_stage_plan_of_deep_samples_scales_z_and_plans_a_chunk_per_plane():
     assert coarse.shape == (1, 4, 64, 64) and coarse.chunks == {(0, z, 0, 0) for z in range(4)}
     assert stage_plan({"train": [{**sample, "plane": {"z": 3}, "size": {}, "starts": {"1": [100, 200], "2": [50, 100]}}]},
                       "zyx", (40, 600, 700), (1, 2), 64).scaled == "yx"
+
+
+# ---- a raw the rule gathers: its crops lie on as few planes as hold them (a read of it costs the plane)
+
+ONE_SPLIT = {"policy": "fractions", "fractions": {"train": 1.0}, "seed": 0}
+
+
+def gathering(levels=(1,), patch=256, split=None, **more) -> PlanRule:
+    return PlanRule(seed=0, patch=patch, levels=levels, samples={}, split=split or RULE.split, channel_recipe=None,
+                    gather=(0,), **more)
+
+
+def planes_of(samples: list[dict]) -> list[int]:
+    """The z each crop starts at, in the order they were drawn, each once."""
+    starts = [sample["plane"]["z"] if "z" in sample["plane"] else sample["starts"]["1"][0] for sample in samples]
+    return list(dict.fromkeys(starts))
+
+
+def test_a_rule_that_gathers_nothing_documents_no_gather_and_keeps_its_digest():
+    assert "gather" not in golden_rule().document() and golden_rule(gather=()).digest() == golden_rule().digest()
+    assert golden_rule(gather=(0, 2)).document()["gather"] == [0, 2]
+    # mia-workflows pins the same hex from its own plan_digest(rule_dict)
+    assert golden_rule(gather=(0,)).digest() == "830dd7d1617b56c48cfce4b6a0f64088d75641919256389ca766deaddbd83433"
+
+
+def test_load_plan_reads_gather(tmp_path):
+    rule = {"seed": 0, "patch": 64, "levels": [1, 2], "samples": {"train": 1}, "split": {}, "channel_recipe": None}
+    path = tmp_path / "plan-rule.json"
+    path.write_text(json.dumps({"artifact_id": "a", "levels_key": "k", "rule": {**rule, "gather": [1]}}))
+    assert load_plan(path).rule.gather == (1,)
+
+
+def test_a_raw_the_rule_does_not_name_is_drawn_as_without_the_rule():
+    counts = {"train": 10, "val": 3, "test": 3}
+    assert select(counts, rule=dataclasses.replace(RULE, gather=(1,))) == select(counts)
+
+
+@pytest.mark.parametrize("levels, holds, planes", [((1,), 64, 1), ((1, 2), 16, 4)])
+def test_gathered_crops_come_from_as_few_planes_as_hold_them(levels, holds, planes):
+    """64 crops of 256 from a stack of 2,048 × 2,048 planes: a plane holds 64 footprints of one level and 16 of two."""
+    samples, selection = select({"train": 64}, shape=(100, 2048, 2048), rule=gathering(levels))
+    assert len(samples["train"]) == 64 and len(planes_of(samples["train"])) == planes
+    assert selection["train"] == {"wanted": 64, "staged": 64, "draws": 64, "rejected": {}, "units": planes}
+    places = [tuple(sample["starts"]["1"]) for sample in samples["train"]]
+    assert len(set(places)) > 60                                    # placed at random along y and x
+    boxes = [(sample["plane"]["z"], *sample["starts"]["1"]) for sample in samples["train"]]
+    assert any(a[0] == b[0] and abs(a[1] - b[1]) < 256 and abs(a[2] - b[2]) < 256
+               for i, a in enumerate(boxes) for b in boxes[:i])     # and some overlap
+    assert any(start % 256 for place in places for start in place)  # on no grid
+
+
+def test_a_larger_gathered_count_keeps_the_smaller_counts_crops_and_planes():
+    few, _ = select({"train": 20}, shape=(100, 2048, 2048), rule=gathering((1, 2)))
+    more, _ = select({"train": 64}, shape=(100, 2048, 2048), rule=gathering((1, 2)))
+    assert more["train"][:20] == few["train"]
+    assert planes_of(more["train"])[:2] == planes_of(few["train"]) and len(planes_of(more["train"])) == 4
+
+
+def test_splits_cut_along_x_draw_from_the_same_planes():
+    """The volume's one order of planes serves every split whose range is not along z."""
+    shape = (8, 512, 4096)   # x holds the most footprints, so the volume is cut along x
+    assert split_ranges("r/v0.zarr", dict(zip("zyx", shape)), {"z": 1, "y": 64, "x": 64}, RULE.split)[0] == "x"
+    samples, _ = select({"train": 40, "val": 16, "test": 8}, shape=shape, rule=gathering(patch=64))
+    planes = {split: planes_of(drawn) for split, drawn in samples.items()}
+    assert planes["train"][:len(planes["val"])] == planes["val"] and planes["val"][:len(planes["test"])] == planes["test"]
+    assert len(planes["test"]) == 1 and len(set(planes["train"])) < 8
+
+
+def test_a_deep_gathered_crops_run_of_planes_is_one_unit():
+    """Crops 4 planes deep at the levels 1 and 2 cover 8 raw planes: a run holds 16 footprints of 512."""
+    rule = gathering((1, 2), size={"z": 4}, split=ONE_SPLIT)
+    samples, selection = select({"train": 64}, shape=(64, 2048, 2048), rule=rule)
+    runs = [sample["starts"]["2"][0] * 2 for sample in samples["train"]]   # where each crop's footprint starts
+    assert len(samples["train"]) == 64 and len(set(runs)) == 4 and selection["train"]["units"] == 4
+    assert all(runs.count(run) == 16 and run % 2 == 0 and run + 8 <= 64 for run in set(runs))
+
+
+def test_planes_are_gone_through_again_when_crops_are_still_owed():
+    """A plane of 300 × 300 holds one footprint of 256 and 2,025 places for it: owed 64 crops it gives 64."""
+    one, selection = select({"train": 64}, shape=(1, 300, 300), rule=gathering(split=ONE_SPLIT))
+    assert len({tuple(sample["starts"]["1"]) for sample in one["train"]}) == 64 and selection["train"]["units"] == 1
+    stack, _ = select({"train": 64}, shape=(8, 512, 512), rule=gathering(split=ONE_SPLIT))   # a plane holds 4
+    planes = [sample["plane"]["z"] for sample in stack["train"]]
+    assert sorted(planes.count(z) for z in set(planes)) == [8] * 8
+    assert planes[:32] == [z for z in planes_of(stack["train"]) for _ in range(4)]   # 4 from each, then 4 more
+
+
+def test_under_a_filter_a_plane_that_holds_nothing_is_left_for_the_next():
+    rule = gathering((1, 2), split=ONE_SPLIT)   # a plane of 2,048 holds 16 footprints of 512
+    first = planes_of(select({"train": 1}, shape=(100, 2048, 2048), rule=rule)[0]["train"])[0]
+    samples, selection = select({"train": 20}, lambda sample: "labelled" if sample["plane"]["z"] == first else None,
+                                shape=(100, 2048, 2048), rule=rule)
+    assert len(samples["train"]) == 20 and first not in planes_of(samples["train"])
+    assert selection["train"]["rejected"] == {"labelled": plan.UNIT_GIVE_UP * 16} and selection["train"]["units"] == 2
+
+
+def test_a_gathered_volume_with_nothing_ends_after_the_run_of_rejections():
+    samples, selection = select({"train": 20}, lambda sample: "labelled", shape=(100, 2048, 2048),
+                                rule=gathering((1, 2), split=ONE_SPLIT))
+    assert samples["train"] == [] and selection["train"]["draws"] == plan.GIVE_UP
+    assert selection["train"]["rejected"] == {"labelled": plan.GIVE_UP} and selection["train"]["units"] == 0
+
+
+def test_gathered_draws_are_the_same_in_two_runs_and_inside_their_split():
+    rule = gathering((1, 2), patch=64)
+    counts = {"train": 30, "val": 6, "test": 6}
+    samples, _ = select(counts, shape=(40, 600, 700), rule=rule)
+    assert select(counts, shape=(40, 600, 700), rule=rule)[0] == samples
+    cut, ranges = split_ranges("r/v0.zarr", {"z": 40, "y": 600, "x": 700}, footprint(rule, "zyx"), rule.split)
+    assert cut == "z" and all(ranges[split][0] <= sample["plane"]["z"] < ranges[split][1]
+                              for split, drawn in samples.items() for sample in drawn)

@@ -16,7 +16,7 @@ from test_stage import VOXEL, io, plan_input, served  # noqa: F401  (io: fixture
 from mia_harness.stage import STAGE_VERSION, stage
 
 # (the staging version, the digest of what it writes): change both together, and only when the output changed
-STAGED = ("3", "34152e865cde7c1871920729b1db249eeda46ba6c70e8751a01607b7b94102b1")
+STAGED = ("4", "b3ee7d6c7daf094fb08491804cc843ee49f43d2aa0011d1d6bf6e6a7cb30e3fa")
 SHAPE = (5, 600, 700)
 # raw and label data types: the common unsigned ones, a float (its means are exact: quarters), a label type numpy
 # names apart from its width, and a raw with no labels
@@ -82,6 +82,13 @@ def test_what_stage_writes_is_what_the_staging_version_names(tmp_path, io, serve
     report = stage(binding, SNAP, binding.with_name("record.yaml"), io, plan=deep, voxel=VOXEL, out=tmp_path / "out-deep")
     assert report["ok"], report["errors"]
     found.append(staged_digest(tmp_path / "out-deep"))
+    # a rule that gathers the raw's crops on planes chosen at random, over the same arrays
+    gathered = plan_input((1, 2), 64, {"train": 12, "val": 2, "test": 2})
+    gathered = dataclasses.replace(gathered, rule=dataclasses.replace(gathered.rule, gather=(0,)))
+    report = stage(binding, SNAP, binding.with_name("record.yaml"), io, plan=gathered, voxel=VOXEL,
+                   out=tmp_path / "out-gathered")
+    assert report["ok"], report["errors"]
+    found.append(staged_digest(tmp_path / "out-gathered"))
     digest = hashlib.sha256(json.dumps(found, sort_keys=True).encode()).hexdigest()
     assert (STAGE_VERSION, digest) == STAGED, (
         "what `harness stage` writes changed, or STAGE_VERSION did. If the output changed, every staged volume "

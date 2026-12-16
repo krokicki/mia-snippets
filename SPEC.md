@@ -36,16 +36,15 @@ A change goes into the harness only when all three hold:
 2. no snippet, binding or rerun can do it;
 3. it is small and can be tested without a real host.
 
-A failure that one host or one file causes is not a harness defect unless the harness broke one of its own
-promises: it asked a reader for more than it needed, it wrote or reported something it did not check, or it let a
-limit through. The harness asks a reader for the boxes it needs. A crop with a size along z it asks for as boxes
-several planes deep (a range of z, with a step where a label level keeps one plane in several), so that a reader
-decodes what lies under a box once and not again for each plane; a reader whose box is not its planes is read a
-plane at a time. Of a `plane`-access array, where any box costs its plane, it asks once per plane: for the box its
-crops cover there when it writes a stage, and for the whole plane, when that is small enough to hold, where the
-next crop or a search for annotation may need the rest of it (the crop job, a filter's test of a plane crop). A
-host that the generic transport cannot serve is a finding of the debugging round, decided by a person; `io` gets no
-new branch for one server.
+A failure that one host or one file causes is not a harness defect unless the harness broke one of its own promises: it
+asked a reader for more than it needed, it wrote or reported something it did not check, or it let a limit through. The
+harness asks a reader for the boxes it needs. A crop with a size along z it asks for as boxes several planes deep (a
+range of z, with a step where a label level keeps one plane in several), so that a reader decodes what lies under a box
+once and not again for each plane; a reader whose box is not its planes is read a plane at a time. Of a `plane`-access
+array, where any box costs its plane, it asks once per plane: for the box that spans what its crops cover there when it
+writes a stage, and for the whole plane, when that is small enough to hold, where the next crop or a search for
+annotation may need the rest of it (the crop job, a filter's test of a plane crop). A host that the generic transport
+cannot serve is a finding of the debugging round, decided by a person; `io` gets no new branch for one server.
 
 What transport promises is a closed list: the behaviours that the mock-server tests in `harness/tests/test_io.py`
 pin, the same for every host. A host they cannot serve rests, or a person drops its files (`manual://`). The list
@@ -283,11 +282,13 @@ harness verify  DIR --binding <binding.yaml> [--existing MANIFEST] [--size 256] 
 harness preview DIR --out PREVIEW                                      # label overlay PNG per crop
 harness stage   <binding.yaml> --snippets <dir> --record <record.yaml> --plan plan-rule.json
                 --voxel-size voxel_size.json --out DIR [--seed N]      # one sparse OME-Zarr 0.6 image per raw: only
-                                                                       # the plan's chunks, refused over
+                                                                       # the plan's chunks, each holding what
+                                                                       # crops cover of it, refused over
                                                                        # MIA_HARNESS_STAGE_BYTES; provenance under
                                                                        # attributes.mia; geometry check of 8 planned
-                                                                       # samples per group; intensity_sample from 8
-                                                                       # written level-0 chunks per channel
+                                                                       # samples per group; intensity_sample from
+                                                                       # what crops cover of 8 written level-0
+                                                                       # chunks per channel
                                                                        # a rule with `filters` (`content`: the
                                                                        # crop job's test; `labelled`: a nonzero
                                                                        # pixel in a label paired with the raw, a
@@ -300,7 +301,9 @@ harness stage   <binding.yaml> --snippets <dir> --record <record.yaml> --plan pl
                                                                        # (wanted, staged, draws, rejected by
                                                                        # reason) and lists a raw that kept no
                                                                        # sample under `unstaged`, unwritten, with
-                                                                       # its selection and its planes
+                                                                       # its selection and its planes; a volume
+                                                                       # that kept fewer crops than it was owed
+                                                                       # has its selection without a filter too
                                                                        # what writing a kept draw reads is read
                                                                        # at the draw, so the job's byte cap ends
                                                                        # the draws, not the stage: the crops kept
@@ -309,6 +312,9 @@ harness stage   <binding.yaml> --snippets <dir> --record <record.yaml> --plan pl
                                                                        # a rule with `size` ({"z": 32}) places
                                                                        # crops that deep: levels then scale z as
                                                                        # they scale y and x, never time
+                                                                       # a rule with `gather` ([0]: raw indices)
+                                                                       # takes those raws' crops from as few
+                                                                       # planes as hold them
                                                                        # a stage that fails says why in
                                                                        # stage.json's `errors` and on stderr
 harness check-stage DIR   # 0.6 schemas, sample coverage and zarr.json digests of a stage output, recorded in it;
@@ -398,17 +404,28 @@ level inside the source voxels the coarsest reads, as near the centre as that al
 outside its split's range; a draw with no such place is drawn again (`rejected.levels`). `plan.split_ranges` and
 `plan.level_start` are the two places that decide this, and a registry that checks a staged volume repeats them.
 
-**Chunks and shards (the staged layout).** A chunk of a staged level is one plane of patch × patch voxels of one
-channel, and only the chunks a planned crop touches are written. Chunks are kept in Zarr v3 shards: a shard is one
-file that holds 64 planes by 4 × 4 chunks of one channel (for a patch of 256, a slab of 64 × 1,024 × 1,024 voxels
-along z, y, x), or as many chunks as the array has along an axis where it has fewer. The stage job adds each chunk
-to the end of its shard's file as the chunk is ready and writes the shard's index, with its checksum, when the
-array is written (`shard.py`); a shard none of whose chunks was planned has no file. The index is the one place
-that says whether a chunk was staged, and a staged array is a plain Zarr v3 array that any reader of the sharding
-codec opens. `PER_SHARD` is part of what the staging version names.
+**Crops are placed at random, each by itself**, and may overlap. Where a read of a raw costs the plane it lies in,
+the rule names the raw (`gather`) and its crops are taken from as few planes as hold them: the starts along z come
+in one order per volume, drawn from the seed, the record and the volume; a split goes through those in its range,
+each giving as many crops as footprints fit side by side in it, at random places along y and x, and through them
+again while crops are owed. The rule says which raws are gathered, never the `access` an opened array reports: a
+reader may report another in the next job, and two jobs of one rule place their crops alike.
 
-A `Stack` comes from a sparse 0.6 artifact: the harness resolves each level's patch from the dataset transform
-(`Pyramid.locate`), and `LevelPatch.start_px` is the array index inside the staged box. A descriptor whose patch
+**Chunks and shards (the staged layout).** A chunk of a staged level is one plane of patch × patch voxels of one
+channel, and only the chunks a planned crop touches are written. A chunk holds the source in the parts of it that crops
+cover and the fill value beside them: a stage reads from the source the box of each crop at each level and no more,
+except that an array read by whole planes is asked for the box that spans its crops on a plane. So a planned chunk is
+not the source everywhere, and only a planned sample's region is. Chunks are kept in Zarr v3 shards: a shard is one file
+that holds 64 planes by 4 × 4 chunks of one channel (for a patch of 256, a slab of 64 × 1,024 × 1,024 voxels along z, y,
+x), or as many chunks as the array has along an axis where it has fewer. The stage job adds each chunk to the end of its
+shard's file as the chunk is ready and writes the shard's index, with its checksum, when the array is written
+(`shard.py`); a shard none of whose chunks was planned has no file. The index is the one place that says whether a chunk
+was staged, and a staged array is a plain Zarr v3 array that any reader of the sharding codec opens. `PER_SHARD` is part
+of what the staging version names.
+
+A `Stack` comes from a sparse 0.6 artifact: the harness takes each level's patch from the starts the descriptor
+names (`Pyramid.locate`; from its centre when it names none), and `LevelPatch.start_px` is the array index inside
+the staged box. A descriptor whose patch
 touches a chunk that was not staged raises `NotStaged` (a `LookupError` whose `.keys` name the chunks by their
 place in the chunk grid) instead of returning fill values: a chunk that the index of its shard does not hold, or
 whose shard has no file or no index that passes its checksum. An array that declares no shards is checked by its

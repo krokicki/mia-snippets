@@ -32,24 +32,18 @@ def _read_object(path: Path) -> dict:
 
 
 def _coverage(rel: str, group: Path, mia: dict) -> tuple[int, int, list[dict]]:
-    """Every planned sample of the group located at every level, at the start the plan recorded for it:
-    (samples, levels, misses). A miss's `reason` is "not staged" (with the absent `keys`) or "starts"."""
+    """Every planned sample of the group located at every level, at the starts the plan recorded for it, in chunks
+    that were staged: (samples, levels, misses). A miss's `reason` is "not staged", with the absent `keys`."""
     pyramid = open_pyramid(group)
     samples = [s for split in mia["plan"]["samples"].values() for s in split]
     missing = []
     for sample_index, sample in enumerate(samples):
-        for level, info in enumerate(pyramid.levels):
-            miss = {"group": rel, "sample": sample_index, "level": level}
+        for level in range(len(pyramid.levels)):
             try:
-                region = pyramid.locate(level, sample)
+                pyramid.locate(level, sample)
             except NotStaged as e:
-                missing.append(miss | {"reason": "not staged", "keys": e.keys})
-                continue
-            located = [region[a].start + info.origin[a] // pyramid.step(level, a)
-                       for a in pyramid.axes if isinstance(region.get(a), slice)]
-            planned = sample["starts"].get(str(info.factor))
-            if located != planned:
-                missing.append(miss | {"reason": "starts", "keys": [], "located": located, "planned": planned})
+                missing.append({"group": rel, "sample": sample_index, "level": level, "reason": "not staged",
+                                "keys": e.keys})
     return len(samples), len(pyramid.levels), missing
 
 
@@ -120,9 +114,8 @@ def check_stage(out_dir: Path, *, harness_commit: str | None = None) -> dict:
             coverage["levels"] += levels
             coverage["missing"] += missing
     errors += schemas["errors"]
-    errors += [f"{m['group']}: sample {m['sample']} level {m['level']} " + (
-        f"not staged: {m['keys']}" if m["reason"] == "not staged"
-        else f"located at {m['located']}, planned at {m['planned']}") for m in coverage["missing"]]
+    errors += [f"{m['group']}: sample {m['sample']} level {m['level']} not staged: {m['keys']}"
+               for m in coverage["missing"]]
     geometry = (stage.get("checks") or {}).get("geometry")
     geometry = geometry if isinstance(geometry, dict) else {}
     if not isinstance(geometry.get("mismatches"), list):

@@ -322,7 +322,9 @@ def test_intensity_sample_is_per_channel_and_reads_only_written_chunks():
 
     written = {(0, z, y, x) for z in range(3) for y in range(2) for x in range(2)}
     level = LevelPlan(factor=1, origin={"z": 0, "y": 0, "x": 0}, extent={"z": 3, "y": 100, "x": 100},
-                      shape=(1, 3, 100, 100), chunks=frozenset(written))
+                      shape=(1, 3, 100, 100),
+                      covered={(c, z, y, x): frozenset({(y * 64, min(y * 64 + 64, 100), x * 64, min(x * 64 + 64, 100))})
+                               for c, z, y, x in written})
     reads = []
 
     class FakePyramid:

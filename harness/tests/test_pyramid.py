@@ -45,9 +45,15 @@ def plan_for(shape, levels=(1, 2, 4), patch=64, centres=((3000.0, 3500.0),), z=(
     return stage_plan(samples, "zyx", shape, tuple(levels), patch)
 
 
+def whole_chunk(at: dict[str, int], level_size: dict[str, int], patch: int) -> tuple[int, int, int, int]:
+    """The part of a chunk that is the whole chunk, as far as the level reaches."""
+    return (at["y"] * patch, min((at["y"] + 1) * patch, level_size["y"]),
+            at["x"] * patch, min((at["x"] + 1) * patch, level_size["x"]))
+
+
 def dense_plan(axes: str, shape: tuple[int, ...], levels: tuple[int, ...], patch: int) -> StagePlan:
-    """The whole volume as a plan (origin 0, every plane and chunk, y/x trimmed to whole level blocks): the writer's
-    dense edge cases without deriving samples."""
+    """The whole volume as a plan (origin 0, every plane and chunk, each covered whole, y/x trimmed to whole level
+    blocks): the writer's dense edge cases without deriving samples."""
     size = dict(zip(axes, shape))
     out = []
     for factor in levels:
@@ -58,7 +64,8 @@ def dense_plan(axes: str, shape: tuple[int, ...], levels: tuple[int, ...], patch
                              extent={axis: size[axis] if axis == "z" else level_size[axis] * factor
                                      for axis in axes if axis != "c"},
                              shape=tuple(level_size[axis] for axis in axes),
-                             chunks=frozenset(itertools.product(*(grid[axis] for axis in axes)))))
+                             covered={chunk: frozenset({whole_chunk(dict(zip(axes, chunk)), level_size, patch)})
+                                      for chunk in itertools.product(*(grid[axis] for axis in axes))}))
     return StagePlan(levels=tuple(out), patch=patch)
 
 

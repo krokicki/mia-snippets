@@ -121,7 +121,8 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rep = {"requested_n": n, "n": 0, "capacity": 0, "made": 0, "rejected_content": 0, "rejected_overlap": 0,
-           "rejected_unlabeled": 0, "bytes_fetched": 0, "source_shapes": {}, "warnings": [], "errors": []}
+           "rejected_unlabeled": 0, "bytes_fetched": 0, "source_shapes": {}, "source_access": {}, "warnings": [],
+           "errors": []}
     rej = Counter()
     try:
         binding = load_binding(binding_path)
@@ -130,6 +131,7 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
         rep["warnings"], mismatched = check_binding(binding, record, raws, labels)
         rep["errors"] += mismatched
         rep["source_shapes"] = {str(i): {"axes": a.axes, "shape": list(a.shape)} for i, a in enumerate(raws)}
+        rep["source_access"] = {str(i): a.access for i, a in enumerate(raws)}   # what a read of each raw costs
         vols = [Volume(i, a.axes, tuple(a.shape), a.access) for i, a in enumerate(raws)]
         edges = {i: _edge(a, size) for i, a in enumerate(raws)}   # a raw smaller than size: whole-image crops
         rep["capacity"] = capacity(vols, edges)

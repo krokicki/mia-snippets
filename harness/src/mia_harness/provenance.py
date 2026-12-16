@@ -189,8 +189,10 @@ class VolumeSummary(_Strict):
     labels: dict[str, str]
     intensity_sample: list[list[float]]
     samples: dict[str, list[dict]]
-    # how the samples were found when the plan rule has filters (plan.select_samples), per split; else absent
+    # how the samples were found (plan.select_samples), per split: there when the plan rule has filters, when a
+    # split kept fewer crops than it owed and when the raw's crops were gathered; else absent
     selection: dict[str, dict] | None = None
+    access: str | None = None   # what a read costs, as the opened raw array said in this job
 
 
 def stage_json(ok: bool, errors: list[str], artifact: Artifact | None, volumes: list[VolumeSummary],

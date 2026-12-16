@@ -93,7 +93,7 @@ def test_crop_makes_half_the_capacity_with_full_provenance(made):
     assert code == 0
     assert {k: rep[k] for k in ("requested_n", "n", "capacity", "made", "errors")} == \
         {"requested_n": 16, "n": 4, "capacity": 8, "made": 4, "errors": []}
-    assert rep["source_shapes"] == {"0": {"axes": "zyx", "shape": [2, 600, 600]}}
+    assert rep["source_shapes"] == {"0": {"axes": "zyx", "shape": [2, 600, 600]}} and rep["source_access"] == {"0": "chunk"}
     assert sorted(p.name for p in out.iterdir() if p.is_dir()) == IDS
     m = meta(out, IDS[0])
     assert m["licence"] == "CC-BY-4.0" and m["crop_id"] == IDS[0] and m["round_id"] == "i12-e99"

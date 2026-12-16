@@ -5,7 +5,7 @@ import itertools
 import json
 import os
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, TypeVar
 
@@ -35,7 +35,7 @@ STAGE_VERSION = (Path(__file__).parent / "STAGE_VERSION").read_text().strip()
 
 T = TypeVar("T")
 GEOMETRY_SAMPLES = 8   # planned samples per volume re-read through the snippet, at every level
-SAMPLE_CHUNKS = 8      # written level-0 chunks per channel that feed the intensity sample
+SAMPLE_CHUNKS = 8      # written level-0 chunks per channel whose covered parts feed the intensity sample
 SAMPLE_KEEP = 4096     # values kept per channel (sorted) in stage.json's intensity_sample
 
 
@@ -54,8 +54,8 @@ class _Group:
 @dataclass
 class _Volume:
     """One raw volume planned for writing: its voxel size, samples and groups, raw first. `selection` is how the
-    samples were found when the rule has filters (`select_samples`); a volume none of whose draws passed has no
-    groups and is not written."""
+    samples were found (`select_samples`), where that is worth telling (`_plan_volume`); a volume none of whose
+    draws passed has no groups and is not written."""
     index: int
     voxel: dict[str, VoxelAxis]
     samples: dict[str, list[dict]]
@@ -66,8 +66,8 @@ class _Volume:
 def intensity_sample(p: Pyramid, level_plan: LevelPlan, patch: int, rng: np.random.Generator) -> list[list[float]]:
     """Per channel, up to SAMPLE_KEEP values from SAMPLE_CHUNKS random written level-0 chunks, sorted: what
     registration turns into normalisation bounds for `normalize.scope: volume|dataset` (buffers spec §3). Only
-    chunks the plan wrote are read, so no fill value enters the sample, and only finite values are kept: JSON holds
-    no NaN or infinity. `p` is an open Pyramid."""
+    the parts of a chunk that samples cover are read (`LevelPlan.covered`), so no fill value enters the sample,
+    and only finite values are kept: JSON holds no NaN or infinity. `p` is an open Pyramid."""
     size = dict(zip(p.axes, p.levels[0].shape))
     chunks = sorted(level_plan.chunks)
     out = []
@@ -75,9 +75,10 @@ def intensity_sample(p: Pyramid, level_plan: LevelPlan, patch: int, rng: np.rand
         values = []
         for k in rng.choice(len(chunks), min(SAMPLE_CHUNKS, len(chunks)), replace=False):
             at = dict(zip(p.axes, chunks[k]))
-            region: dict = {a: slice(at[a] * patch, min((at[a] + 1) * patch, size[a])) for a in "yx"}
-            region |= ({"z": at["z"]} if "z" in at else {}) | ({"c": channel} if "c" in at else {})
-            values.append(np.asarray(p.read(0, region)).ravel())
+            plane = ({"z": at["z"]} if "z" in at else {}) | ({"c": channel} if "c" in at else {})
+            for top, bottom, left, right in sorted(level_plan.covered[chunks[k]]):
+                region = {"y": slice(top, bottom), "x": slice(left, right)} | plane
+                values.append(np.asarray(p.read(0, region)).ravel())
         pooled = np.concatenate(values)
         pooled = pooled[np.isfinite(pooled)]
         if pooled.size > SAMPLE_KEEP:
@@ -198,32 +199,28 @@ def _raw_planes(plan: StagePlan, axes: str, level: int, chunk: tuple[int, ...], 
 
 def _ahead(arrays: list[Array], rule: PlanRule) -> Callable[[dict], None]:
     """`select_samples`' `fetch`: ahead of the write, the reads writing the kept samples makes, so the job's byte
-    cap is met at the draw, where ending costs nothing written, and the samples kept are fetched whole. A kept
-    sample adds to each array the chunks its volume's plan gains with it (`stage_plan` over every sample kept so
-    far; a sample at a new corner moves a level's grid, and every chunk is then read again, from the job's blocks),
-    cut as `write_pyramid` cuts them (`chunk_blocks`); an array read by whole planes is read as the write reads it,
-    the box every planned chunk on a plane covers, for each plane the sample touches.
-    ponytail: the plan is recomputed over every kept sample per kept sample, n² in the crops of a volume."""
+    cap is met at the draw, where ending costs nothing written, and the samples kept are fetched whole. Of an
+    array read by region a kept sample's reads are its own box at every level (`stage_plan` over it alone),
+    whatever was kept before it: `write_pyramid` asks for the same voxels part by part, so it fetches nothing
+    more. An array read by whole planes is read as the write reads it: for each raw plane the sample touches, the
+    box that spans every part the samples kept so far cover of it (`chunk_blocks`), so the last read of a plane
+    is the write's.
+    ponytail: for an array read by whole planes the plan is recomputed over every kept sample per kept sample, n²
+    in the crops of a volume."""
     kept: list[dict] = []
-    seen: dict[int, tuple[list[dict], list[frozenset]]] = {}   # per array: its levels' origins, chunks fetched
 
     def fetch(sample: dict) -> None:
         kept.append(sample)
         for n, array in enumerate(arrays):
             kind = "raw" if n == 0 else "label"
-            axes, plan, _ = _planned(array, {"": kept}, rule)
-            origins = [level.origin for level in plan.levels]
-            before = seen[n][1] if n in seen and seen[n][0] == origins else [frozenset()] * len(plan.levels)
-            new = [level.chunks - old for level, old in zip(plan.levels, before)]
+            axes, plan, _ = _planned(array, {"": [sample]}, rule)
+            touched = None
             if reads_whole_planes(array):
-                planes = frozenset().union(*(_raw_planes(plan, axes, i, c, kind)
-                                             for i, chunks in enumerate(new) for c in chunks))
-                new = [frozenset(c for c in level.chunks if _raw_planes(plan, axes, i, c, kind) & planes)
-                       for i, level in enumerate(plan.levels)]
-            part = replace(plan, levels=tuple(replace(level, chunks=chunks) for level, chunks in zip(plan.levels, new)))
-            for _ in chunk_blocks(array, part, axes, _channels(array), kind):
+                touched = frozenset().union(*(_raw_planes(plan, axes, i, chunk, kind)
+                                              for i, level in enumerate(plan.levels) for chunk in level.chunks))
+                plan = _planned(array, {"": kept}, rule)[1]
+            for _ in chunk_blocks(array, plan, axes, _channels(array), kind, touched):
                 pass
-            seen[n] = (origins, [level.chunks for level in plan.levels])
 
     return fetch
 
@@ -268,7 +265,9 @@ def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule
     """Raw `i`'s samples (`counts` per split, its share of the record's) and its groups' plans, or None after an
     error line. Under filters each draw's boxes are read and tested (`keeper`); what writing a kept draw reads is
     read from every array (`_ahead`), so a volume whose draws the job's byte cap ends keeps what it had and its
-    selection says `ended`. A raw none of whose draws was kept comes back without groups, and with `cap` (the stage
+    selection says `ended`. The selection is kept where the rule has filters, where a split kept fewer crops than
+    it owed and where the raw's crops were gathered. A raw none of whose draws was kept comes back without groups,
+    and with `cap` (the stage
     cap, `used` bytes of it planned by the volumes before) the draws end with BudgetExceeded once what they kept is
     over it (`_within`)."""
     rule = rule_input.rule
@@ -291,7 +290,8 @@ def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule
         fetch = _within(fetch, arrays, rule, used, cap, i)
     samples, selection = select_samples(rule, binding.record, i, axes, _shape(raw), {a: v.nm for a, v in vox.items()},
                                         counts, _ends_at_cap(keep) if keep else None, fetch)
-    if not rule.filters and not _ended(selection):
+    told = any(counts["staged"] < counts["wanted"] or "units" in counts for counts in selection.values())
+    if not rule.filters and not _ended(selection) and not told:
         selection = None
     if not any(samples.values()):
         return _Volume(i, vox, samples, [], selection)
@@ -421,7 +421,8 @@ def _write_volume(volume: _Volume, out: Path, binding: Binding, artifact: Artifa
               for li, lp in zip(raw_info.levels, raw_plan.levels)]
     return VolumeSummary(path=vdir.name, axes=raw_info.axes, shape=list(raw_info.shape), dtype=raw_info.dtype,
                          voxel_size_nm=nm, levels=levels, labels=labels, intensity_sample=sample,
-                         samples=volume.samples, selection=volume.selection), checks
+                         samples=volume.samples, selection=volume.selection,
+                         access=volume.groups[0].array.access), checks
 
 
 def _ended(selection: dict[str, dict] | None) -> bool:
@@ -430,13 +431,13 @@ def _ended(selection: dict[str, dict] | None) -> bool:
 
 
 def _nothing_passed(rule: PlanRule, unstaged: list[dict]) -> str:
-    """The error of a record none of whose draws passed its rule's filters: the filters, and per volume and split
-    the draws taken and what rejected them."""
+    """The error of a record none of whose draws was kept: the rule's filters, and per volume and split the draws
+    taken and what rejected them."""
     searched = [f"{entry['volume'].removesuffix('.zarr')} {split}: {counts['draws']} draws, rejected "
                 + ", ".join(f"{reason} {count}" for reason, count in counts["rejected"].items())
                 for entry in unstaged for split, counts in entry["selection"].items() if counts["wanted"]]
-    return (f"no crop passed the filters ({', '.join(entry['name'] for entry in rule.filters)}): "
-            + "; ".join(searched))
+    filters = f"passed the filters ({', '.join(entry['name'] for entry in rule.filters)})" if rule.filters else "was kept"
+    return f"no crop {filters}: " + "; ".join(searched)
 
 
 def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan: PlanInput,
