@@ -1,0 +1,12 @@
+name: tiff-url-planes-rows-krokicki-506
+spec_version: 1
+summary: Single-page grey TIFF files at plain urls as zyx, one file per z plane in the binding's order (the urls are not sorted), with an optional run of each page's rows. For a deposit of loose image files whose urls hold an id and no name and that has no directory to glob - figshare (ndownloader.figshare.com/files/<id>) - so every file of the array is a url of the binding, written in the order of the files' names from the deposit's own listing; the snippet asks no listing and no API, only the files' hosts. `count` pins how many urls the binding holds. No glob and no zip member; a url bound twice raises. All files have one height, width and dtype; one that differs raises when read, naming it. `y_first`/`y_last` present only a run of each page's rows, for micrographs whose page also holds an instrument's caption strip. Each file is fetched whole; open fetches the first file only.
+formats: [tiff]
+containers: [http]
+params:
+  count: {type: int, required: false, doc: "the number of urls (files, z planes) the binding must hold, from a complete listing of the deposit. Open fails on another number, so a url lost from or added to a long list is noticed instead of shifting z; reason required in binding"}
+  y_first: {type: int, required: false, doc: "0-based index of the page's row that becomes row 0 of the array; rows above it are left out (an instrument's caption strip or data bar above the image), in every file alike. Without it the array starts at the page's first row. Out of range, the error gives the page's height; reason required in binding"}
+  y_last: {type: int, required: false, doc: "0-based index of the page's row that becomes the array's last row (included); rows below it are left out (an instrument's caption strip or data bar below the image, e.g. 889 for 1024-row SEM pages whose last 134 rows are the caption), in every file alike. Without it the array ends at the page's last row. Out of range, the error gives the page's height; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [figshare-11783661-pd-nanoparticle-ordering-sem]
+supersedes: null

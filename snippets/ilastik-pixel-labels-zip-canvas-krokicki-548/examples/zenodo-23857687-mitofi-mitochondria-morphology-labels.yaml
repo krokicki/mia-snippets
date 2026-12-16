@@ -1,0 +1,100 @@
+record: zenodo-23857687-mitofi-mitochondria-morphology-labels
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 74cc559246efd997cd339ad9a8acfc3e237e3f6c
+raw:
+  - snippet: tiff-png-masks-zip-canvas-glob-krokicki-309
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_*.tif"]
+    params:
+      canvas: [1024, 1024]
+      skip_fitting: [512, 512]
+      count: 21
+  - snippet: tiff-png-masks-zip-canvas-glob-krokicki-309
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_*.tif"]
+    params:
+      canvas: [512, 512]
+      skip_larger: true
+      skip_fitting: [371, 357]
+      count: 3
+  - snippet: tiff-png-masks-zip-canvas-glob-krokicki-309
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/fields/field_*.tif"]
+    params:
+      canvas: [371, 357]
+      skip_larger: true
+      count: 7
+labels:
+  - snippet: ilastik-pixel-labels-zip-canvas-krokicki-548
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_*.tif"
+      label_names: [Mitochondria, Background]
+      canvas: [1024, 1024]
+      skip_fitting: [512, 512]
+      count: 21
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-canvas-krokicki-548
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_*.tif"
+      label_names: [Mitochondria, Background]
+      canvas: [512, 512]
+      skip_larger: true
+      skip_fitting: [371, 357]
+      count: 3
+    pairs_with: 1
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+  - snippet: ilastik-pixel-labels-zip-canvas-krokicki-548
+    urls: ["https://zenodo.org/api/records/23857687/files/MitoFI_scribbles_ilastik.zip/content::mitofi_scribbles/mitofi_scribbles.ilp"]
+    params:
+      images: "mitofi_scribbles/fields/field_*.tif"
+      label_names: [Mitochondria, Background]
+      canvas: [371, 357]
+      skip_larger: true
+      count: 7
+    pairs_with: 2
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: semantic
+reasons:
+- 'What is bound: MitoFI_scribbles_ilastik.zip, the record''s only pixel labels (ilastik scribbles on 31 fields) with
+  the 31 field TIFFs they were painted on. The record''s main annotation, one morphology class per image for the 500
+  fields of MitoFI_pilot_images_deflate.zip (labels_*.csv), is not a pixel label and is not bound; the record''s one
+  label array describes those CSVs (dtype unknown), which is why smoke warns that the labels'' uint8 is not the
+  record''s dtype.'
+- 'raw snippet, instead of the draft''s tiff-zip-member-krokicki-17 on field_00_leica.tif alone: the 31 fields are
+  single-page uint16 grey ImageJ TIFFs of 9 sizes (21 of 1024x1024, 3 of 512x512, 7 from 251x357 to 371x276), not
+  all 1024x1024 as the match report says. tiff-png-masks-zip-canvas-glob-krokicki-309 reads them by glob, one field
+  per z plane in name order, and chooses them by size.'
+- 'three raws, one per size class, so that no plane is mostly canvas: raw 0 canvas [1024, 1024] with skip_fitting
+  [512, 512] is the 21 fields of 1024x1024 as stored; raw 1 canvas [512, 512] with skip_larger and skip_fitting
+  [371, 357] is the 3 fields of 512x512 as stored (field_10_olympus, field_11_olympus, field_24_leica); raw 2 canvas
+  [371, 357] with skip_larger is the 7 smaller fields (field_05, 17, 18, 19, 20, 30, 31, all _allen), each in the
+  centre of the smallest canvas that holds them all, 0 around it. count 21, 3 and 7 pin the classes; 31 in all,
+  the record''s complete listing (numbers 08 and 16 do not exist).'
+- 'label snippet, instead of the draft''s hdf5-zip-member-krokicki-134 with key .../labels000/block0000 (one 161x252
+  block of one field): ilastik-pixel-labels-zip-canvas-krokicki-548 writes every block of a field''s lane at its
+  blockSlice into zeros of the field''s size (from the lane''s shape and axistags) and lays that on the canvas where
+  the raw snippet lays the field. The blocks'' third axis ([161, 252, 1], blockSlice [345:506,252:504,0:1]) is the
+  channel axis that these grey yx fields lack and is dropped. ilastik-pixel-labels-zip-krokicki-368 refuses this
+  project on that axis and on the differing sizes. The draft''s param key is not this snippet''s and is dropped.'
+- 'images: the raws'' glob, and canvas, skip_larger, skip_fitting and count as the paired raw has them, so each label
+  holds its raw''s files in its raw''s order (both sort the matches by name and apply the same size rules). Each
+  file gets the lane that names it by filePath (fields\field_NN_x.tif) or nickname, not the lane of its position:
+  lane k is not field k here (lane0008 is field_09, lane0030 is field_32).'
+- 'label_names [Mitochondria, Background]: PixelClassification/LabelNames of the project, which neither the record
+  nor DATA_DICTIONARY.md states; value 1 is Mitochondria, value 2 Background, 0 not labelled. Open fails if the
+  project says otherwise.'
+- 'label_key manual_gt-mitochondria-semantic and segmentation_type semantic (from the draft): annotations.source
+  manual -> manual_gt; the values are class ids. The labels are sparse brush strokes: 13643 pixels of Mitochondria
+  and 69386 of Background on 30 of the 31 fields (field_26_leica has none and is a plane of zeros; 4 more fields
+  have Background strokes only), 182 blocks. Background (2) is a painted class, not the absence of a label.'
+- 'voxel size: the fields'' pixel sizes differ (49.7 to 180.4 nm among the 1024 and 512 fields), so arrays 0 and 1
+  report none, raw and label alike; the 7 fields of array 2 all state 108.333 nm, in the TIFFs (raw) and in the
+  project''s axistags and axis_units (label).'
+- 'Checked on the whole arrays, read through the harness loader: each label equals an independent painting of the
+  blocks with h5py on a canvas made from the TIFFs'' own sizes (which equal the lanes'' shapes for all 31), each raw
+  equals the TIFFs on that canvas, and 481 regions (ints, slices of both directions, steps, 256x256 boxes) equal
+  numpy indexing. Alignment with the raw: on each of the 26 fields with Mitochondria strokes, the raw under the
+  strokes is brighter than the ring 3 to 8 pixels around them, by 46 to 2826 grey values, and by less (-200 to 368)
+  with the labels flipped in y, in x or in both.'

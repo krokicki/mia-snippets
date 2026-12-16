@@ -1,0 +1,10 @@
+name: tiff-particlepositions-lines-krokicki-248
+spec_version: 1
+summary: "One single-page grey TIFF (axes YX, any integer or float dtype) at a plain URL, as yx with the values and dtype stored, uncompressed pages by range, only the rows asked for; voxel size from the file's OlympusSIS tag (analySIS / iTEM pixel size) where it has one. Or, bound with that image's url beside it (two urls, any order, told apart by their first bytes), its particle positions text file as the TEM virus dataset (Mendeley x4dwwfwtw3) writes it ('image size', 'W;H', then per particle a line 'particleposition' and one or more 'x;y' lines in image pixels) painted on the image's grid as a yx instance label (uint16): 0 background and each particle's 1-based block number at its point, or along the straight lines that join its points (a centreline), or within `radius` pixels of them."
+formats: [tiff, other]
+containers: [http]
+params:
+  radius: {type: int, required: false, doc: "label only (two urls). Pixels, 0 to 255; default 0: a particle of one point marks exactly that pixel, a particle of several points the pixels whose centres are within half a pixel of its centreline, a connected line one pixel thick. With radius r every pixel whose centre is within r pixels of the point or the centreline holds the id too (a disc 2r + 1 pixels across, a stroke that wide with round ends, cut at the image's edge), a pixel in reach of several particles taking the nearest (the lower id of two equally near). The file states centres and centrelines and no size, so a radius is the binding's choice of mark, not the particle's extent. Refused on an image alone (one url). Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [mendeley-x4dwwfwtw3-tem-virus-benchmark]
+supersedes: null

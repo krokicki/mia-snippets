@@ -1,0 +1,12 @@
+name: tiff-zip-stack-planes-krokicki-431
+spec_version: 1
+summary: "Listed planes of one grey TIFF stack (zyx; a zip member or a plain URL), cut along z, y or x and presented as a zyx stack of those planes in the order listed: for the raw volume of a label stack that holds selected, non-contiguous sections of it in one orientation. `axis` z gives pages (y, x), y gives pages (z, x), x gives pages (z, y); `positions` are 1-based plane numbers; `flip` mirrors the pages' rows and/or columns for a label stack saved mirrored. A deflated member is staged whole with io.fetch and only the rows a read asks for are taken from the staged file."
+formats: [tiff]
+containers: [zip, http]
+params:
+  axis: {type: str, required: false, doc: "'z', 'y' or 'x': the axis of the file's stack the planes are cut across. z: page k is file[p, :, :] (rows y, columns x). y: file[:, p, :] (rows = file z, columns = file x). x: file[:, :, p] (rows = file z, columns = file y). Needed; left out or not one of the three, the error gives the file's shape and, for each axis, the range of positions and the page size it yields, so it is chosen as the axis whose page size is the label stack's. Reason required in binding"}
+  positions: {type: list, required: false, doc: "the 1-based numbers of the planes along `axis`, one per page of the array and in its page order (index = position - 1), e.g. [100, 200, 300]; as the deposit's list of labelled sections gives them. Needed; left out, or with a number outside 1..the axis's length, the error names that length. Reason required in binding"}
+  flip: {type: str, required: false, doc: "'y', 'x' or 'yx': the array's pages are mirrored against the file's planes: 'y' reverses a page's rows, 'x' its columns, 'yx' both. Without it pages are as the file has them. For a label stack whose pages were saved mirrored against the volume (it cannot be flipped by its own reader); chosen by measuring the label against the raw in the four orientations (README), never assumed. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-7120569-poplar-leaf-microct-dehydration]
+supersedes: null

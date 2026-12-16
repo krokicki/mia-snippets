@@ -1,0 +1,13 @@
+name: tiff-yolo-boxes-image-urls-krokicki-445
+spec_version: 1
+summary: Single-page TIFF images (grey, or RGB samples kept as c), or the YOLO box tables that annotate them (rows 'class_id x_center y_center width height' as fractions of the image size) rasterised on the grid of the TIFF with the same stem among the images that `images` names by url, so tables and images may be members of two zips. From zip members or an HTTP directory chosen by glob (or plain URLs), one file per z plane ordered by stem. Stems are compared without surrounding whitespace ('BN627 .tif' is the image of 'BN627.txt'); tables and images must pair one to one; `skip` leaves stems out. A table without rows is an all-background plane.
+formats: [tiff, other]
+containers: [zip, http]
+params:
+  boxes: {type: str, required: false, doc: "YOLO tables only, and required for them (with it, `classes` and `images` the urls are tables, without all three they are images): how the boxes are painted on the yx grid. 'instance' fills each box with its 1-based row number among the file's boxes; 'semantic' fills it with its class id + 1. 0 is background; where boxes overlap the smaller one is on top. Reason required in binding"}
+  classes: {type: list, required: false, doc: "YOLO tables only, and required for them: every class name in class id order (the dataset's description, data.yaml `names`, classes.txt or obj.names; semantic id = class id + 1 = position from 1). A row whose class id has no name raises, in both modes. Reason required in binding"}
+  images: {type: list, required: false, doc: "YOLO tables only, and required for them: the urls of the TIFF images the tables were drawn on, written as an array's urls are (plain urls, zip members, or globs <zip>::<glob> and <dir>/::<glob>), normally the urls of the raw array the label pairs with. Each table is painted on the grid of the image with its stem (name without folder and last extension, surrounding whitespace dropped), and plane k is the table of the k-th image by stem; open fails, listing the stems, unless tables and images pair one to one. Reason required in binding"}
+  skip: {type: list, required: false, doc: "stems (file name without folder and last extension, as strings: quote a stem of digits, '0007') left out of the array: an image that has no table, a table that has no image, a file of another shape, which is then bound as an array of its own. For a table array it leaves out the table and the image of each stem; give the raw the same image stems, so the two keep the same planes. Every stem must be a file's. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-14947933-crcn-ne-micronucleus-lymphocytes]
+supersedes: null

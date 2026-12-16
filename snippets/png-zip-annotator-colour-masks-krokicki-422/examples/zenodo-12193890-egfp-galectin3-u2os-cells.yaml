@@ -1,0 +1,89 @@
+record: zenodo-12193890-egfp-galectin3-u2os-cells
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: b3b939e3f5664720b0ee91cecd5f6a7013bfd3f0
+raw:
+  # raw 0: development, 12 images
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/records/12193890/files/development_cells.zip::development_cells/original_png/*.png"]
+    params: {}
+  # raw 1: test, 12 images
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/records/12193890/files/test_cells.zip::test_cells/original_png/*.png"]
+    params: {}
+  # raw 2: train, 36 images
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls: ["https://zenodo.org/records/12193890/files/train_cells.zip::train_cells/original_png/*.png"]
+    params: {}
+labels:
+  - snippet: png-zip-annotator-colour-masks-krokicki-422
+    urls: ["https://zenodo.org/records/12193890/files/development_cells.zip::development_cells/original_png/*.png"]
+    params:
+      masks: "development_cells/annotations/{stem}_{annotator}.png"
+      annotators: [SK, MA, RA]
+      same_colour: merge
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-zip-annotator-colour-masks-krokicki-422
+    urls: ["https://zenodo.org/records/12193890/files/test_cells.zip::test_cells/original_png/*.png"]
+    params:
+      masks: "test_cells/annotations/{stem}_{annotator}.png"
+      annotators: [SK, MA, RA]
+      same_colour: merge
+    pairs_with: 1
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-zip-annotator-colour-masks-krokicki-422
+    urls: ["https://zenodo.org/records/12193890/files/train_cells.zip::train_cells/original_png/*.png"]
+    params:
+      masks: "train_cells/annotations/{stem}_{annotator}.png"
+      annotators: [SK, MA, RA]
+      same_colour: merge
+    pairs_with: 2
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+reasons:
+- 'raw (from the draft): original_png members are 8-bit grey 1104x1104 PNGs, read as zyx uint8 by
+  png-zip-grey-glob-krokicki-92 with default params, one file per plane, matching the record''s yx 1104x1104 uint8.
+  All 60 images were decoded while this snippet was written: every one is colour type 0 (grey), 8 bit, 1104x1104.
+  normalized_png/ holds a contrast-normalised copy of the same images under the same names and is not bound (it
+  would show every field twice); original_C01/ holds the microscope''s files.'
+- 'Three raw arrays, one per zip (development 12 planes, test 12, train 36), where the draft bound development
+  only: the three zips have the same layout (<split>_cells/original_png/*.png and
+  <split>_cells/annotations/<image>_<XX>.png), and every image and mask of all three was decoded.'
+- 'label snippet png-zip-annotator-colour-masks-krokicki-422 instead of the draft''s png-rgb-colour-class-ids: the
+  masks are 8-bit RGB PNGs in which every cell is filled with one flat colour on black [0, 0, 0] (record encoding
+  rgb-colors), 5 to 75 colours a mask and other colours in the next mask, so no colour table can name them and a
+  colour is an object, not a class. The snippet reads each mask as one zyx plane of uint16 instance ids made from
+  that file alone, 0 for black, ids unique within a plane.'
+- 'label urls are the raw''s image globs, not the masks: the masks outnumber the images (test 15 masks for 12
+  images, train 39 for 36), so a glob over annotations/*.png does not pair with the raw. The snippet gives one
+  plane per image and finds the image''s mask by name; the images themselves are not read.'
+- 'masks <split>_cells/annotations/{stem}_{annotator}.png: the record''s alignment_notes say
+  annotations/<stem>_<annotator initials>.png pairs with original_png/<stem>.png, and the listing of each zip shows
+  it: every one of the 66 masks is <image name>_<XX>.png of an image in original_png/ of its zip, XX one of SK,
+  MA, RA, SA, and every image has at least one mask.'
+- 'annotators [SK, MA, RA]: five images have masks of several annotators (train G15f03d1, I12f07d1 and K05f07d1:
+  MA and SK; test I02f15d1: RA, SA and SK; test I12f05d1: MA and SK) and an array holds one mask per image.
+  Neither the record nor the Zenodo description names a reference annotator, so the order is by the number of
+  masks each drew over the three zips (SK 30, MA 25, RA 10, SA 1), which gives the five images the mask of the
+  annotator who drew the most others: all five have one by SK. The 60 planes are then 30 masks by SK, 21 by MA and
+  9 by RA. SA is not in the list: SA''s one mask is of test I02f15d1, which SK drew too, and the development and
+  train zips have no mask by SA (a name no image has a mask of raises). The six masks not read are the second and
+  third opinions on those five images.'
+- 'without_mask is not set: every image has a mask of the three annotators, and an image without one should raise
+  rather than become an empty plane.'
+- 'same_colour merge: 9 of the 66 masks have one colour with several pieces (development A08f09d1_MA and
+  A01f04d1_SK, test H04f01d1_SK, train B14f07d1_MA, A10f11d1_MA, C09f01d1_MA, L21f03d1_SK, G15f03d1_MA and
+  I12f07d1_SK). In eight the pieces are one cell of 1453 to 26200 pixels and one to four bits of 1 to 7 pixels,
+  2 to 10 pixels from it; in B14f07d1_MA two pieces of 2339 and 4295 pixels, 4 pixels apart, both end at the
+  bottom edge of the picture. These are one outline each (loose pixels of a thin tip, and a cell whose outline
+  dips below the edge), not two cells given the same colour, so the pieces of a colour get one id. split would
+  make 13 objects of a few pixels.'
+- 'Pairing: plane k of each label is the mask of the image that is plane k of its raw, by construction (both take
+  the same glob, sorted by name) and checked by name on all 60 planes. As a check of the content, the mean image
+  value under the labelled pixels is 2.1 to 4.5 times the mean elsewhere in each of the 60 pairs.'
+- 'segmentation_type instance and label_key manual_gt-cell-instance (from the draft): annotations.source manual;
+  the record says hand-drawn cell outlines, one colour per cell. The 60 planes hold 1961 cells, 5 to 75 a plane.'
+- 'The label dtype is uint16 where the record says uint8: the record describes the stored RGB samples (yxs, 3
+  samples of uint8), and the snippet returns ids, not samples, so smoke warns about the dtype.'

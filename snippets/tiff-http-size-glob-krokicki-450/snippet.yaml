@@ -1,0 +1,12 @@
+name: tiff-http-size-glob-krokicki-450
+spec_version: 1
+summary: One image per file, each a TIFF of one page (grey, or with samples), from HTTP directories chosen by glob (or plain URLs) whose files differ in height, width or samples - `size` ([samples, height, width]) keeps the files of that size, so that one array holds the files of one size, unpadded, and the folders bind as one array per size; stacked along z in url order, the samples of a colour file a c axis (zcyx), a grey file without one (zyx). Every file's size is measured at open from its TIFF header (1 MiB a file, one file after another or up to four at once by `at_once`, no pixel decoded), and kept for the job, so the per-size arrays of the same urls measure them once. Without `size` on files of several sizes the error lists each size as the `size` and `planes` that bind it. A read takes the rows it is asked for by range where the page is uncompressed, and follows the Orientation tag.
+formats: [tiff]
+containers: [http]
+params:
+  size: {type: list, required: false, doc: "[samples, height, width]: samples 1 for a grey file, 3 for RGB, height and width in pixels. Of the files the urls name, the array holds those whose TIFF header states this size, in url order; the others are another array's. Needed when the files are not of one size: open then fails and lists every size with its number of files and its first file, written as the size and planes to bind it with. A size no file has raises with the same list; reason required in binding"}
+  planes: {type: int, required: false, doc: "how many z planes the array is to have: the number of files of `size` (of all files without `size`), as the size list states it. Another number raises, so a changed folder does not shift z unnoticed; reason required in binding"}
+  at_once: {type: int, required: false, doc: "how many files are measured at once at open, 1 to 4. Default 1, one file after another, which a host that drops connections takes (ftp.ebi.ac.uk refused the job after 100 to 180 files measured four at once, and served them one at a time). 4 is four times as fast on a host that takes it. It changes no array; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad598-tara-oceans-marquesas-protists-sem]
+supersedes: null

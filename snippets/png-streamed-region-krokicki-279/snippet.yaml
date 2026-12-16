@@ -1,0 +1,9 @@
+name: png-streamed-region-krokicki-279
+spec_version: 1
+summary: One large PNG per array (a whole-slide image saved as a single PNG), from a zip member (stored or deflated) or a plain URL, read by region without holding the decoded image, where png-image's whole decode passes the memory limit. read inflates the IDAT stream incrementally, unfilters a band of rows at a time and keeps only the rows and columns asked for; marks left in the stream every few hundred rows let later reads start near their region. Non-interlaced grey, RGB and alpha PNGs of 8 or 16 bits; greyscale is yx, samples are a c axis (cyx). Only the PNG header is read at open, so images of different sizes are bound one entry per image.
+formats: [png]
+containers: [zip, http]
+params: {}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-11218961-he-ki67-seminoma-pairs]
+supersedes: null

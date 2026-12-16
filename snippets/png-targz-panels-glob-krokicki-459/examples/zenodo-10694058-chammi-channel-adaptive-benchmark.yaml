@@ -1,0 +1,21 @@
+record: zenodo-10694058-chammi-channel-adaptive-benchmark
+record_commit: 203092f7245a44365fcf74c632791d971b3702ca
+snippets_commit: d7ab2001bc2712ed7d049a52892dba1959a93ce0
+raw:
+  - snippet: png-targz-panels-glob-krokicki-459
+    urls: ["https://zenodo.org/records/10694058/files/CHAMMI.tar.gz"]
+    params:
+      members: "CHAMMI/HPA/crops/*.png"
+      panels: 4
+      count: 100
+labels: []
+reasons:
+  - "png-targz-panels-glob-krokicki-459: the HPA crops are grey PNG members of an unindexed tar.gz, each a montage of its channels side by side along x (record technical.arrays[0]: 512 x 2048, 'HPA crops: 4 channels ... concatenated along x, 512 px each'). image-targz-glob reads the same members as stored, zyx (100, 512, 2048), where x is not one spatial axis (seams at x = 512, 1024, 1536) and a crop can lie across two stains; this snippet presents the panels as c, zcyx (100, 4, 512, 512). The archive's plain URL is bound and the members are named by params.members, because io reads '::' as a zip member"
+  - "panels 4: the record's alignment_notes give 4 channels of channel_width 512 for the HPA crops (the num_channels and channel_width columns of CHAMMI/combined_metadata.csv), and the files are 512 rows by 2048 columns, so each panel is 512 x 512. c index 0..3 is the record's order along x: 0 microtubules, 1 target protein, 2 DAPI (nucleus), 3 ER. Looked at on planes 0, 37 and 99: panel 0 shows filaments through the cell body, panel 2 one compact nucleus, panel 3 a reticulum around it, which fits that order"
+  - "the split was checked on the data: for each of the 100 members, panel k of this snippet equals the columns k * 512 to k * 512 + 511 of the member as image-targz-glob reads it, and every member is 512 x 2048 8 bit grey (the PNG headers, read at open)"
+  - "members CHAMMI/HPA/crops/*.png: the HPA folder, the first image folder of the archive (after CHAMMI/combined_metadata.csv and CHAMMI/HPA/enriched_meta.csv)"
+  - "count 100: a part of the 66,936-file HPA folder, not the whole folder. A tar.gz is inflated from byte 0 on every job, the folder is about 20 GB and Zenodo served this archive at about 150 kB/s, so a job reaches only the archive's start; 100 members cost 32,505,856 bytes (smoke: 4 minutes at the match, 14 minutes here). The 100 are the first in archive order, sorted by name"
+  - "no labels bound: the deposit has only per-image classification CSVs (cell line, protein localization, train/test split), which are not spatial"
+  - "Allen (*.ome.tiff, 3 channels) and Cell Painting (*.png, 5 channels) crops not bound: they lie behind the HPA folder in the archive, beyond what a job can inflate; the Allen members are OME-TIFF, which this snippet does not read"
+  - "no voxel size: record voxel_size_nm null, the PNGs have no pHYs and the crops were resized from three sources"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

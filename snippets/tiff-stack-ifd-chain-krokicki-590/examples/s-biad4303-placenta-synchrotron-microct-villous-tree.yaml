@@ -1,0 +1,85 @@
+record: s-biad4303-placenta-synchrotron-microct-villous-tree
+record_commit: c6a14f6b8afee3bfcb0a1dcba45cb42ac34fa40e
+snippets_commit: 351ef4f2beb1b00db267b29c9a6e207fd1b457d0
+raw:
+- snippet: tiff-stack-ifd-chain-krokicki-590
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/CROP/DAPHNE-72_167918-CROP.tif
+  params: {}
+- snippet: tiff-stack-ifd-chain-krokicki-590
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/CROP/DAPHNE-72_167915-CROP.tif
+  params: {}
+- snippet: tiff-stack-ifd-chain-krokicki-590
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/CROP/DAPHNE-61_167971-CROP.tif
+  params: {}
+labels:
+- snippet: tiff-stack-ifd-chain-krokicki-590
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-72_167918-CROP_VILLI.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-villi-semantic
+  segmentation_type: binary
+- snippet: tiff-stack-ifd-chain-krokicki-590
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VASCULATURE_SEGMENTATION/DAPHNE-72_167918-CROP_VASCULATURE.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-vasculature-semantic
+  segmentation_type: binary
+- snippet: tiff-stack-ifd-chain-krokicki-590
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-72_167915-CROP_VILLI.tif
+  params: {}
+  pairs_with: 1
+  label_key: unknown-villi-semantic
+  segmentation_type: binary
+- snippet: tiff-stack-ifd-chain-krokicki-590
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VASCULATURE_SEGMENTATION/DAPHNE-72_167915-CROP_VASCULATURE.tif
+  params: {}
+  pairs_with: 1
+  label_key: unknown-vasculature-semantic
+  segmentation_type: binary
+- snippet: tiff-stack-ifd-chain-krokicki-590
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-61_167971-CROP_VILLI.tif
+  params: {}
+  pairs_with: 2
+  label_key: unknown-villi-semantic
+  segmentation_type: binary
+- snippet: tiff-stack-ifd-chain-krokicki-590
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VASCULATURE_SEGMENTATION/DAPHNE-61_167971-CROP_VASCULATURE.tif
+  params: {}
+  pairs_with: 2
+  label_key: unknown-vasculature-semantic
+  segmentation_type: binary
+reasons:
+- 'tiff-stack-ifd-chain-krokicki-590 for the crops: each CROP/<stem>-CROP.tif is one tifffile stack of uncompressed
+  float32 pages, 3.9 to 35 GB (record technical.arrays: plain shaped multi-page TIFF, one page per z slice; BigTIFF
+  above 4 GB), its pixels one block behind the first IFD and the IFDs of the other pages in the file''s last megabyte.
+  The snippet opens it from the first IFD, finds a page through the IFDs in the tail and reads the rows of a crop
+  by range.'
+- 'The same snippet for the masks, which is why it was written: each mask is a tifffile stack of deflated int64
+  pages with an IFD in front of every page, 36 to 322 MB (villi) and 29 to 151 MB (vasculature). tiff-stack-ifd-stride-krokicki-568
+  refuses a compressed stack over 64 MiB, and tiff-series-glob walks every IFD at open, which is the whole file
+  for each mask of the binding. This snippet opens a mask from its first block and walks to the page a crop needs.'
+- 'Three of the 79 crops, each with both of its masks: DAPHNE-72_167918 is the record''s sample (technical.sample.urls,
+  the smallest crop, a classic TIFF); DAPHNE-72_167915 (7.2 GB) and DAPHNE-61_167971 (26 GB) are BigTIFFs with a
+  vasculature mask, which only 20 crops have (record technical.arrays alignment_notes; file names from the directory
+  indexes of CROP/, VILLI_SEGMENTATION/ and VASCULATURE_SEGMENTATION/). The other crops bind the same way.'
+- 'Pairing by file stem (pairs_with 0, 0, 1, 1, 2, 2): record technical.arrays alignment_notes, VILLI_SEGMENTATION/<stem>-CROP_VILLI.tif
+  and VASCULATURE_SEGMENTATION/<stem>-CROP_VASCULATURE.tif lie on the grid of CROP/<stem>-CROP.tif. Each mask opens
+  with its crop''s shape: 600x860x2020, 1300x840x1640, 2010x1610x2010.'
+- 'No params: the page count is what each file states in its first page''s description ({"shape": [z, y, x]}), and
+  it differs per volume (record shape_varies), so the record''s one shape is not a count for every file. Axes zyx
+  with pages as z: record technical.arrays axes zyx (Image Size (PIX)_Z/Y/X = 600/860/2020 for the sample).'
+- 'label_key unknown-villi-semantic and unknown-vasculature-semantic, segmentation_type binary: record technical.arrays
+  encoding binary, value_range [0, 1], classes villi and vasculature; the record block names no annotation source,
+  hence unknown. The masks are int64 in the files and are read as int64.'
+- 'RAW/*-RAW.h5 is not bound: the record does not describe it as an array (the masks align with the crops only and
+  the RAW axis order is not stated). Voxel size 810 nm is the record''s (imaging.voxel_size_nm); the TIFFs carry
+  none and the snippet reports none.'

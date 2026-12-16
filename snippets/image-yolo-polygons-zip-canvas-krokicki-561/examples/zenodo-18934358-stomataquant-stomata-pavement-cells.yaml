@@ -1,0 +1,198 @@
+record: zenodo-18934358-stomataquant-stomata-pavement-cells
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 74cc559246efd997cd339ad9a8acfc3e237e3f6c
+raw:
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/9.*
+  params:
+    canvas: [1200, 1600]
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/wt*
+  params:
+    canvas: [1024, 1024]
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/cby_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/czq_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/fsq_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/hlz_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/wzy_*
+  params:
+    canvas: [1944, 2592]
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/wyy_*
+  params:
+    canvas: [1536, 2048]
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/gp15-001-001z.png
+  params:
+    canvas: [734, 977]
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - 'https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/gp15-010-001 4x.JPG'
+  params:
+    canvas: [2270, 2052]
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/gp15-012_003.png
+  params:
+    canvas: [707, 972]
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/gp17-009-ab-edit_mb.jpg
+  params:
+    canvas: [1308, 1758]
+labels:
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/9.*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/9.*.txt
+  params:
+    canvas: [1200, 1600]
+    fill: instance
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/wt*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/wt*.txt
+  params:
+    canvas: [1024, 1024]
+    fill: instance
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/cby_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/czq_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/fsq_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/hlz_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/wzy_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/cby_*.txt
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/czq_*.txt
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/fsq_*.txt
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/hlz_*.txt
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/wzy_*.txt
+  params:
+    canvas: [1944, 2592]
+    fill: instance
+  pairs_with: 2
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/wyy_*
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/wyy_*.txt
+  params:
+    canvas: [1536, 2048]
+    fill: instance
+  pairs_with: 3
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/gp15-001-001z.png
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/gp15-001-001z.txt
+  params:
+    canvas: [734, 977]
+    fill: instance
+  pairs_with: 4
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - 'https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/gp15-010-001 4x.JPG'
+  - 'https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/gp15-010-001 4x.txt'
+  params:
+    canvas: [2270, 2052]
+    fill: instance
+  pairs_with: 5
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/gp15-012_003.png
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/gp15-012_003.txt
+  params:
+    canvas: [707, 972]
+    fill: instance
+  pairs_with: 6
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: image-yolo-polygons-zip-canvas-krokicki-561
+  urls:
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/imgs/gp17-009-ab-edit_mb.jpg
+  - https://zenodo.org/records/18934358/files/Supplementary%20Dataset%20S2.zip::Test_stomata_and_pavement_cells_segmentation_model/groundtruth_labels/gp17-009-ab-edit_mb.txt
+  params:
+    canvas: [1308, 1758]
+    fill: instance
+  pairs_with: 7
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- >-
+  urls: record.yaml gives only the landing page https://zenodo.org/records/18934358; its API record names the five
+  files, bound as https://zenodo.org/records/18934358/files/<key>. Bound here is the stomata + pavement cell test
+  set of 'Supplementary Dataset S2.zip' (the draft's choice): the 45 pictures of
+  Test_stomata_and_pavement_cells_segmentation_model/imgs/ and the 45 YOLO segmentation files of
+  groundtruth_labels/, which pair by file name stem (imgs/9.01.2.1.tif and groundtruth_labels/9.01.2.1.txt). Every
+  member is deflated, so a file is fetched whole when its plane is read
+- >-
+  image-yolo-polygons-zip-canvas-krokicki-561 for raws and labels, instead of the draft's image-tiles-glob-krokicki-9
+  and yolo-polygons-glob: the folder mixes 39 TIFF, 4 JPEG and 2 PNG files of 8 sizes, 16 of the TIFFs (9.*.tif)
+  carry a 120 x 160 thumbnail as a second page, which every TIFF glob snippet refuses, and yolo-polygons-glob wants
+  every picture to have the first one's size. The snippet reads each picture by its first bytes, a TIFF's first page
+  only, and fills each label file on its own picture's pixels
+- >-
+  eight raws instead of the draft's one, so that no plane holds a pixel its file does not: a plane is the array's
+  canvas, and the pictures have 8 sizes, found by reading every one of the 45 files while testing. The file names
+  fall into groups of one size: raw 0, 9.* (16 TIFF, 1200 x 1600, each with the thumbnail page); raw 1, wt* (10 LZW
+  TIFF written by ZEN, 1024 x 1024); raw 2, cby_*, czq_*, fsq_*, hlz_* and wzy_* (11 TIFF and 2 JPEG, 1944 x 2592);
+  raw 3, wyy_* (2 TIFF, 1536 x 2048); raws 4 to 7, the four gp1* pictures, which have a size each and are bound by
+  name: gp15-001-001z.png 734 x 977, 'gp15-010-001 4x.JPG' 2270 x 2052, gp15-012_003.png 707 x 972 and
+  gp17-009-ab-edit_mb.jpg 1308 x 1758. A single picture keeps its z axis (1 plane)
+- >-
+  canvas: for each raw the one size of its pictures, so every plane is its picture and nothing is fill (one raw
+  of all 45 would need [2270, 2592] and be fill for the most part: a 707 x 972 picture covers 12% of such a plane).
+  A picture of another size than its raw's canvas would raise when read if larger and get a 0 margin if smaller;
+  all 45 were read through the binding and none does. Each label has the canvas of its raw
+- >-
+  axes zcyx uint8 with c = R, G, B (record axes yxs, 3 samples): one picture per z plane in name order, a stack of
+  independent fields of view (record dimensionality 2D), not a volume. 44 of the 45 files hold three samples;
+  fsq_0054.jpg is a JPEG of one component and gives its sample three times. No file here has an alpha sample
+- >-
+  label urls: the picture urls of the paired raw plus the same names under groundtruth_labels/ with .txt, so plane k
+  of a label is the file of picture k of its raw; open fails when a picture has no file or a file no picture
+- >-
+  fill: instance (the draft's): each line of a file is one outlined object, filled with its 1-based line number;
+  ids restart in every plane. All 45 files were read while testing: 9,193 polygons, 64 to 444 per file, every line a
+  class id and 3 or more x y pairs within 0..1. Polygons of neighbouring cells meet along shared outlines; where two
+  overlap the smaller one is on top
+- >-
+  no classes and no semantic fill: the files hold class ids 0 (1,138 polygons, none in 8 of the files) and 1 (8,055
+  polygons), and nothing in the deposit names them (no data.yaml in the zips). By count and size 0 is the stomata
+  and 1 the pavement cells, the order of the dataset's title, but that is read off the data, not stated; with the
+  names confirmed from the paper, fill: semantic with classes [stomata, pavement cell] is a second label of the same
+  raws
+- >-
+  label_key unknown-cell-instance (the draft's): the record states no annotation source; the polygons outline the
+  stomata and pavement cells of the leaf epidermis, so class cell; instance from fill
+- >-
+  voxel size: none. The snippet reports None and the record's voxel_size_nm is null; the TIFFs' resolution tags
+  (96, 72 and 87.7 per inch) are print sizes
+- >-
+  not bound: the 613 pictures of 'Supplementary Dataset S1-3_Stomata_and_pavement_cells_segmentation_model.zip'
+  (images/{train,val} with labels/{train,val}: 151 TIFF, 382 PNG, 56 JPEG and 24 BMP by extension), which the same
+  snippet reads the same way once the sizes of its pictures are known for the canvas - they are in the files only
+  and every member is deflated, so that is 1.1 GB to read once, which was not done here. Its 613 label files were
+  all read and parse (74,297 lines, 57 of them two-point lines, which the snippet reads as specks); and the detection (boxes) and stomata + pore sets
+  of the other zips, which belong to other records
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet

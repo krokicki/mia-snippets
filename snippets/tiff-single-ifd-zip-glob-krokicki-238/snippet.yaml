@@ -1,0 +1,10 @@
+name: tiff-single-ifd-zip-glob-krokicki-238
+spec_version: 1
+summary: One image per TIFF file of exactly one IFD, from zip members or an HTTP directory chosen by glob (or plain URLs), stacked along z; samples are a c axis (zcyx) whether interleaved or stored as separate planes, or `sample` returns one of them. Reads the IFDs itself and names the file's tags in its errors, and opens one-IFD files that carry the Zeiss tag 34412 (early Zeiss LSM, Software 'ZIF 1.81 MAR-93'), which tifffile takes for LSM 5 files and fails to open with 'IndexError - index out of range'.
+formats: [tiff]
+containers: [zip, http]
+params:
+  sample: {type: int, required: false, doc: "0-based number of the one sample (of a file with several samples per pixel) that is returned; the array then has no c axis. For files whose samples are unlike channels of which one is the image wanted (a transmitted-light image beside a fluorescence channel and an empty one). A number the file does not have raises an error listing the file's samples with each one's value range and mean, which is how it is chosen; a file with one sample per pixel raises. Without it a file with samples is read as c (zcyx); reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [bbbc019-collective-cell-migration-bf]
+supersedes: null

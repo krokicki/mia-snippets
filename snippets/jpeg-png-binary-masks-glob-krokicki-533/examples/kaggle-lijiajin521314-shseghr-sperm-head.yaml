@@ -1,0 +1,77 @@
+record: kaggle-lijiajin521314-shseghr-sperm-head
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 00da8ddc02c6bc7df78007eac8d4d36da5d46daa
+raw:
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/test/img/sperm_*
+  params:
+    samples: grey
+- snippet: image-tiles-glob-krokicki-9
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/img/sperm_[!4]??.jpg
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/img/sperm_4[!56]?.jpg
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/img/sperm_45[!8].jpg
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/img/sperm_46[!0].jpg
+  params:
+    samples: grey
+labels:
+- snippet: jpeg-png-binary-masks-glob-krokicki-533
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/test/mark/sperm_*
+  params:
+    images:
+    - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/test/img/sperm_*
+  pairs_with: 0
+  label_key: manual_gt-sperm_head-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-binary-masks-glob-krokicki-533
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/mark/sperm_[!4]??.jpg
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/mark/sperm_4[!56]?.jpg
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/mark/sperm_45[!8].jpg
+  - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/mark/sperm_46[!0].jpg
+  params:
+    images:
+    - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/img/sperm_[!4]??.jpg
+    - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/img/sperm_4[!56]?.jpg
+    - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/img/sperm_45[!8].jpg
+    - https://www.kaggle.com/api/v1/datasets/download/lijiajin521314/high-resolution-sperm-head-seg-shseghr-dataset::SHSegHR/train/img/sperm_46[!0].jpg
+  pairs_with: 1
+  label_key: manual_gt-sperm_head-semantic
+  segmentation_type: binary
+reasons:
+- 'raw (from the draft, unchanged): image-tiles-glob-krokicki-9 reads the pictures, 204 test and 472 train planes of 1200x1920
+  uint8. samples grey: 548 of the 677 pictures are JPEGs of 3 components and 129 of 1 (40 in test, 89 in train); the record
+  says the pictures are grey, and in every one of the 548 the three decoded samples are equal (all 677 decoded while the
+  snippet was written), so none raises'
+- 'label snippet jpeg-png-binary-masks-glob-krokicki-533 instead of the draft''s image-tiles-glob-krokicki-9: the masks
+  are binary masks saved as lossy JPEGs of 3 components (plus one RGB PNG), and that snippet returns the stored greys (22
+  to 27 distinct nonzero values per plane in harness describe). This one returns 1 where the value is 128 or more and 0
+  elsewhere, the record''s threshold: zyx (204, 1200, 1920) and (472, 1200, 1920), uint8, 0/1. Measured on all 677 mask
+  files: the values below 128 run from 0 to 35 and those from 128 on from 235 to 255, no pixel of any file lies from 64
+  to 191, so the threshold splits two groups 200 grey values apart. harness describe now gives 1 id (id_min 1, id_max 1)
+  with 1 component on every measured plane that holds a head'
+- 'the three samples of a mask need not be equal, where the issue asked for a file whose samples differ to raise: train/mark/sperm_116.jpg,
+  sperm_136.jpg and sperm_205.jpg decode with samples that differ by up to 5, 2 and 12 grey values at 1152, 1024 and 1509
+  pixels (a faint colour on the background, all values there 35 or less), so a rule of equal samples would fail on those
+  three planes of the train array. The snippet reads a file when its three samples give the same 0/1 mask, which holds at
+  every pixel of all 677 files, and raises when they do not'
+- 'test masks globbed as sperm_* (from the draft): test/mark holds 203 .jpg and sperm_010.png, an RGB PNG of 0 and 255,
+  which the snippet tells from the JPEGs by its first bytes; sorted by name it is plane 3, between sperm_005.jpg and sperm_036.jpg,
+  where test/img/sperm_010.jpg is plane 3 of the raw'
+- 'train bound as four globs that leave out stems 458 and 460 (from the draft), the same four for img and mark: train/img/sperm_460.jpg
+  has no mask and train/mark/sperm_458.jpg no picture. They are not a pair under two names: drawn on img/sperm_460.jpg,
+  the mask of mark/sperm_458.jpg does not lie on the sperm head'
+- 'images on both label arrays, the urls of the raw each pairs with: open then checks from the zip''s directory that mask
+  k and picture k have the same file name up to the extension, so plane k of the labels is the mask of plane k of the raw
+  (the harness compares shapes only). It holds for the 204 test and 472 train planes; with the whole train folders (sperm_*)
+  instead of the four globs open raises and names mark/sperm_458.jpg and img/sperm_460.jpg'
+- 'pairs_with 0 and 1: <split>/mark/<stem> is the mask of <split>/img/<stem>.jpg on the same grid (record alignment same-grid),
+  all 1354 files 1200x1920. In the overlays that harness preview drew of the crops made here, the mask outline
+  lies on the sperm head, in a train crop and in a test crop'
+- 'label_key manual_gt-sperm_head-semantic (from the draft): annotations.source manual, class ''sperm head'' (record classes),
+  encoding binary. segmentation_type binary: the arrays hold 0 and 1 only; 1 is the sperm head (white in the files)'
+- 'voxel size: none. The record found none, and a JPEG''s JFIF density is a print size'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written
+  by the worker names a commit that contains the snippet

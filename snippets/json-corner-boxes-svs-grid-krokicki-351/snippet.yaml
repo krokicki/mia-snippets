@@ -1,0 +1,13 @@
+name: json-corner-boxes-svs-grid-krokicki-351
+spec_version: 1
+summary: "A label only. The boxes of one per-slide annotation JSON of the gbm-db repository (Glioblastoma TCGA-WSI-Annotations; {created, name, data: [{isFalse, isNew, className, tl, tr, bl, br}]}, each corner an {x, y} in full-resolution pixels of the slide), rasterised on the pixel grid of that slide's TIFF, an Aperio SVS, of which only the first page's tags are read (the JSON states no image size). Two urls, the JSON and the slide, told apart by their first bytes. The JSON's `name` must be `slide_name`. yx, each box filled with its 1-based number in data[] (instance, uint32) or with the 1-based position of its className in `classes` (semantic, uint8); 0 is background, and where boxes overlap the smaller one is on top. A box with isFalse or isNew set, or one that is not axis-aligned or lies outside the slide, is refused."
+formats: [json, svs]
+containers: [http]
+params:
+  slide_name: {type: str, required: true, doc: "the file name of the slide at the TIFF url, as the slide's host states it (for a GDC data url https://api.gdc.cancer.gov/data/<file_id>, the file_name the GDC files API gives for that file_id, e.g. TCGA-06-0130-01Z-00-DX1.0391b65f-4e1d-4444-abb0-e5804606d461.svs). Open fails unless the JSON's `name` equals it, and the error quotes the JSON's name: take the value from the slide's side, not from the JSON, or the check checks nothing. Reason required in binding"}
+  boxes: {type: str, required: true, doc: "'instance' fills each box with its 1-based number in data[], whatever its className; 'semantic' fills it with the 1-based position of its className in `classes`. 0 is background; where boxes overlap the smaller one is on top, the later one among equals. Reason required in binding"}
+  classes: {type: list, required: false, doc: "with boxes: semantic only, and required for it: the className values in class id order (semantic id = position, from 1, because 0 is background); null in the list stands for boxes whose className is null or absent. Values the file does not use may be listed (one list for all slides of a dataset); a box whose className is not listed raises, and the error lists the classNames the file's boxes have with their counts. From the record's classes; reason required in binding"}
+  count: {type: int, required: false, doc: "the number of boxes the JSON's data[] must hold (0 for a slide annotated with none). Open fails on another number, so a changed file is noticed instead of renumbering the instance ids; reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [github-h26liu-gbm-db-tcga-mitotic-figures]
+supersedes: null

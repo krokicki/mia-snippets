@@ -1,0 +1,53 @@
+record: zenodo-14679303-spheroidpicker-2d-spheroids
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: fa68e88c5b379d6aeab14afdec6074cd261fb7c7
+raw:
+  - snippet: png-yolo-zip-glob
+    urls: ["https://zenodo.org/records/14679303/files/SpheroidPicker_dataset.zip::train/images/*.png"]
+    params: {}
+  - snippet: png-yolo-zip-glob
+    urls: ["https://zenodo.org/records/14679303/files/SpheroidPicker_dataset.zip::val/images/*.png"]
+    params: {}
+  - snippet: png-yolo-zip-glob
+    urls: ["https://zenodo.org/records/14679303/files/SpheroidPicker_dataset.zip::test/images/*.png"]
+    params: {}
+  - snippet: png-yolo-zip-glob
+    urls: ["https://zenodo.org/records/14679303/files/SpheroidPicker_dataset.zip::Unseen_annotation/images/*.png"]
+    params: {}
+labels:
+  - snippet: tiff-zip-glob-mixed-dtype-krokicki-519
+    urls: ["https://zenodo.org/records/14679303/files/SpheroidPicker_dataset.zip::train/masks/*.tiff"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-spheroid-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-glob-mixed-dtype-krokicki-519
+    urls: ["https://zenodo.org/records/14679303/files/SpheroidPicker_dataset.zip::val/masks/*.tiff"]
+    params: {}
+    pairs_with: 1
+    label_key: unknown-spheroid-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-glob-mixed-dtype-krokicki-519
+    urls: ["https://zenodo.org/records/14679303/files/SpheroidPicker_dataset.zip::test/masks/*.tiff"]
+    params: {}
+    pairs_with: 2
+    label_key: unknown-spheroid-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-glob-mixed-dtype-krokicki-519
+    urls: ["https://zenodo.org/records/14679303/files/SpheroidPicker_dataset.zip::Unseen_annotation/masks/*.tiff"]
+    params: {}
+    pairs_with: 3
+    label_key: unknown-spheroid-instance
+    segmentation_type: instance
+reasons:
+  - "one raw and one label array per split folder (train, val, test, Unseen_annotation), as in the draft: <split>/masks/<stem>.tiff is the mask of <split>/images/<stem>.png (record alignment_notes). z is a stack of separate 2D images (record dimensionality 2D), not depth"
+  - "raw: png-yolo-zip-glob without params, unchanged from the draft: the RGB PNG members as zcyx, 717/153/153/134 x 3 x 1080 x 1920 uint8 (harness smoke)"
+  - "labels: tiff-zip-glob-mixed-dtype-krokicki-519 instead of the draft's tiff-jpeg-voc-zip-glob, which takes the first file's dtype and raises at read on a file of another. The headers of all 1,157 mask TIFFs, read at open, say: Unseen_annotation/masks holds 22 little-endian uint8 and 112 big-endian uint16 files (ImageJ), and train/masks holds 715 uint8 (PackBits) and 2 uint16 files (ImageJ: s__201981-920_H12_W07.tiff, s__201981-920_H12_W08.tiff) that no sampled plane of the match had met; val/masks and test/masks are 153 uint8 files each. All are single-page grey 1080x1920. So the train and Unseen_annotation labels are uint16 and the val and test labels uint8, each plane holding its file's stored values. All four mask folders are bound to this snippet because it checks every file of a folder at open; the draft's snippet would have failed on train at planes 612 and 613"
+  - "no params: the snippet has none"
+  - "smoke's two warnings (label 0 and label 3: dtype uint16 is not the record's uint8) are this finding: the record's dtype is that of the files it sampled, and the arrays are uint16 because 2 and 112 of their files are"
+  - "pairs_with by stem: in the zip's directory each split's masks/ and images/ hold the same stems (717, 153, 153, 134; compared for all four), every mask is .tiff and every image .png, and both snippets sort a glob's files by stem, so plane k of a label is the mask of plane k of its raw. Sorting by whole name gives the same order for these names"
+  - "label_key unknown-spheroid-instance and segmentation_type instance for all four labels, where the draft had unknown-spheroid-semantic / binary for train, val and test and a placeholder for Unseen_annotation. Every one of the 1,157 masks was decoded: in each file the nonzero values are exactly 1..N with no gap (N up to 22 in train, 15 in val, 15 in test, 8 in Unseen_annotation; 1,341, 287, 312 and 178 ids in all), and 2,116 of the 2,118 ids are a single 4-connected component. That is one id per spheroid, numbered per image, not a class per value. The record's encoding binary and value range 0-1 (0-2 for Unseen_annotation) describe the few files it sampled, most of which hold one spheroid. annotations.source is unknown and the class is spheroid (record classes id 1 = spheroid). Ids restart in every plane"
+  - "the two exceptions are the two uint16 files of train (s__201981-920_H12_W07 and _W08): each holds the single value 1 in two components, so two spheroids share an id there. They are read as stored; a human may want those two planes left out of instance training"
+  - "Unseen_annotation: its 22 uint8 masks are all zero, so 22 of the 134 planes have an empty label, and 5 masks hold an id that covers a single pixel (Scandata_25mm_2023221-19h55m17s_Image_06, Scandata_29mm_2023224-18h22m42s_Image_94, Scandata_29mm_2023322-21h21m9s_Image_33 and _Image_44, Scandata_30mm_2023321-20h16m5s_Image_13). Both are returned as stored; whether an empty mask means no spheroid or not annotated is not documented"
+  - "voxel size: the snippets report None and the record found none"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

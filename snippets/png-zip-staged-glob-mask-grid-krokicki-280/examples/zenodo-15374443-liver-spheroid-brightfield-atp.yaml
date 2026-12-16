@@ -1,0 +1,26 @@
+record: zenodo-15374443-liver-spheroid-brightfield-atp
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: png-zip-staged-glob-mask-grid-krokicki-280
+    urls: ["https://zenodo.org/records/15374443/files/images_labeled_256.zip"]
+    params: {glob: "images_labeled_256/*.png"}
+labels:
+  - snippet: png-zip-staged-glob-mask-grid-krokicki-280
+    urls: ["https://zenodo.org/records/15374443/files/images_labeled_masks.zip"]
+    params: {glob: "images_labeled_masks/*.png", grid: [256, 256]}
+    pairs_with: 0
+    label_key: unknown-spheroid-semantic
+    segmentation_type: binary
+reasons:
+  - "raw: images_labeled_256.zip holds 2,359 grey 8-bit PNGs, all 256x256 (PNG headers of every member), read as stored, one per z plane in name order: zyx [2359, 256, 256] uint8. z is a stack of separate images (record dimensionality 2D), not depth"
+  - "png-zip-staged-glob-mask-grid-krokicki-280 instead of the draft's png-zip-staged-glob-krokicki-20: images_labeled_masks.zip holds the 2,359 masks on each microscope's acquisition grid, 1-bit grey PNGs of 3040x3040 (1,734 files: echo_rebel 1,022, echo_revolve_v0 712), 2400x2400 (380, thorlabs) and 1992x1992 (245, cytation_v0), and the deposit holds no image on those grids, so the draft's label [1734, 3040, 3040] could not pair with the raw [2359, 256, 256]. This snippet returns every mask on one grid, and reads the raw as the draft's snippet did"
+  - "urls name the zips themselves and params.glob the members: each zip is staged whole (86,681,497 and 8,728,459 bytes), one request each, and the PNG headers of all members are read from the local file"
+  - "glob images_labeled_masks/*.png: the 2,359 masks; the zip also holds images_labeled_masks/.DS_Store, which the pattern leaves out"
+  - "grid [256, 256]: the y and x of raw 0. Each mask covers the whole acquisition frame of the image with the same file name (record alignment: scaled, the 256 px image is the acquisition frame scaled down; data_labeled.csv h, w equal the mask's size in all 2,359 rows), so the mask's frame is laid over the image's edge to edge and a grid pixel is 1 where the mask covers at least half of the 11.875 x 11.875 (3040), 9.375 x 9.375 (2400) or 7.78125 x 7.78125 (1992) mask pixels it stands for. The label is therefore a reduced copy of the published mask: its outline is within one 256 px pixel of the full-resolution one. A human should decide whether that is wanted; the alternative that reduces nothing pairs the masks with images_labeled_cropped_0.2.zip through the boxes of data_labeled.csv, which no snippet reads"
+  - "placement checked on the pixels: for every plane the image's gradient along the outline of the mask as read was compared with the same mask shifted by 1 to 8 pixels, flipped, transposed, turned and zoomed by 5 and 10%; the mask as read scores highest for echo_rebel, thorlabs and cytation_v0, and the image is darker inside the mask than outside in 2,358 of 2,359 planes. For echo_revolve_v0 the mask as read and the mask one pixel up or right score alike (24.3, 25.3, 24.9; flips at most 5.0): right to within one pixel, not finer"
+  - "pairs_with 0: images_labeled_256/ and images_labeled_masks/ hold the same 2,359 file names (compared on the staged zips), so the two sorted stacks hold the same frames plane for plane"
+  - "label_key unknown-spheroid-semantic: annotations.source unknown (the paper does not say how the masks were made), class spheroid (record arrays classes id 1 = spheroid), encoding binary -> semantic; segmentation_type binary. The snippet returns the stored 0/1 as uint8, where the record gives bool"
+  - "not bound: images_labeled_cropped_0.2.zip (2,430 crops of the full-resolution frame, sizes vary), the unlabelled and ChromaLive zips, and data_labeled.csv, whose ATP value per image is an image-level regression target, not a mask"
+  - "voxel size: the snippet reports None; the record found no pixel size (four microscopes, none stated)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

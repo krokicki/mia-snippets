@@ -1,0 +1,99 @@
+record: czcdp-10337-npc1-hek293t-cryoet-annotations
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Tomograms/101/25jul29a_Position_3.mrc
+    params: {}
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Tomograms/100/25jul29a_Position_3.mrc
+    params: {}
+labels:
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/100/membrane-1.0_segmentationmask.mrc
+    params: {}
+    pairs_with: 0
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/101/lysosome-1.0_segmentationmask.mrc
+    params: {}
+    pairs_with: 0
+    label_key: unknown-lysosome-semantic
+    segmentation_type: binary
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/102/mitochondrion-1.0_segmentationmask.mrc
+    params: {}
+    pairs_with: 0
+    label_key: unknown-mitochondria-semantic
+    segmentation_type: binary
+  - snippet: ndjson-points-mrc-volume-krokicki-301
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/103/cytosolic_ribosome-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Tomograms/101/25jul29a_Position_3.mrc
+    params: {}
+    pairs_with: 0
+    label_key: unknown-cytosolic_ribosome-points
+    segmentation_type: instance
+  - snippet: ndjson-points-mrc-volume-krokicki-301
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/104/microtubule-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Tomograms/101/25jul29a_Position_3.mrc
+    params: {outside: drop}
+    pairs_with: 0
+    label_key: unknown-microtubule-points
+    segmentation_type: instance
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/100/membrane-1.0_segmentationmask.mrc
+    params: {}
+    pairs_with: 1
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/101/lysosome-1.0_segmentationmask.mrc
+    params: {}
+    pairs_with: 1
+    label_key: unknown-lysosome-semantic
+    segmentation_type: binary
+  - snippet: mrc-http-3
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/102/mitochondrion-1.0_segmentationmask.mrc
+    params: {}
+    pairs_with: 1
+    label_key: unknown-mitochondria-semantic
+    segmentation_type: binary
+  - snippet: ndjson-points-mrc-volume-krokicki-301
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/103/cytosolic_ribosome-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Tomograms/100/25jul29a_Position_3.mrc
+    params: {}
+    pairs_with: 1
+    label_key: unknown-cytosolic_ribosome-points
+    segmentation_type: instance
+  - snippet: ndjson-points-mrc-volume-krokicki-301
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Annotations/104/microtubule-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10456/25jul29a_Position_3/Reconstructions/VoxelSpacing14.985/Tomograms/100/25jul29a_Position_3.mrc
+    params: {outside: drop}
+    pairs_with: 1
+    label_key: unknown-microtubule-points
+    segmentation_type: instance
+reasons:
+  - "raw 0 and 1: the denoised (Tomograms/101) and filtered (Tomograms/100) MRC tomograms of run 25jul29a_Position_3, read with mrc-http-3, no params; smoke gives zyx 394x1011x1011 float32 for both, as the record does. Unchanged from the draft"
+  - "only run 25jul29a_Position_3 is bound: the record names file URLs for this run only and the host has no directory index (harness list of .../10456/ answers 404), so the tomograms of the three other, unannotated runs cannot be listed. From the draft"
+  - "every label is bound twice, once for each raw (labels 0-4 pair with raw 0, labels 5-9 are the same files paired with raw 1). The draft paired them with raw 0 only. The two tomograms are one grid (record: same 394x1011x1011, offset 0, identity affine) and the annotation files lie under Reconstructions/VoxelSpacing14.985/Annotations/, beside Tomograms/100 and Tomograms/101 and under neither, so they annotate both; left on raw 0 alone, a crop of raw 1 would show annotated cell without its labels"
+  - "masks with mrc-http-3, no params: int8 0/1 per the record (header min/max 0/1), so no mode0 override; segmentation_type binary from the record's encoding binary. From the draft"
+  - "label keys: provenance unknown because annotations.source is 'mixed'; classes membrane, lysosome, mitochondria (record: mitochondrion, the listed class name fits), cytosolic_ribosome and microtubule from technical.arrays classes; kind semantic for the binary masks and points for the points-table arrays. From the draft"
+  - "points with ndjson-points-mrc-volume-krokicki-301 (the draft had ndjson-points-mrc-volume-krokicki-35, which cannot leave a point out): each point marks its one voxel with its 1-based number in the file; segmentation_type instance (the binding schema has no points type). The second url is the tomogram of the raw the label pairs with, read for its 1024-byte header only; both headers give the same grid and voxel size"
+  - "ribosome points, no params: all 2300 points are on the grid, and the label is voxel for voxel what ndjson-points-mrc-volume-krokicki-35 gives"
+  - "microtubule points, outside: drop. Without it the snippet refuses the file and lists why: 2 of its 2366 points lie outside the 1011 x 1011 x 394 voxels, line 1 (x -3.23582, y 858.768, z 159.558: 4 voxels before x 0) and line 2 (x -1.07848, y 855.006, z 158.84: 2 voxels before x 0). They are the first two points of a filament traced as a straight line of points 4.4 voxels apart that leaves through the x = 0 face (points 3, 4, 5 follow at x 1.08, 3.24, 5.41), which the record notes as 'a few locations slightly negative, at the edge'; the tomogram is the right one (same run and voxel spacing, the other 2364 points inside). With drop those two are left out, the label holds 2364 marked voxels and the ids 3..2366: ids 1 and 2 do not occur"
+  - "no radius: the files give a position and an orientation but no size. A human who wants a visible mark can set radius (a ball in voxels); it is a mark size, not an outline"
+  - "the frame of the points was checked on this run, on planes 140..239 of the denoised tomogram: at the points as read the density is 0.63 sd below the volume's mean for the ribosomes (dense particles) and 0.23 sd above it for the microtubules (the lumen, with the wall as a darker ring 6 to 9 voxels out); with y, x or z mirrored or x and y swapped it is within 0.12 sd of the mean, as at random voxels (figures in the snippet's README)"
+  - "the dtype warnings on the four points labels are expected: the record gives the ndjson as float64 coordinates, the painted ids are uint16"

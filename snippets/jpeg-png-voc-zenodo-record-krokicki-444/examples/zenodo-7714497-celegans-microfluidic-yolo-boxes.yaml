@@ -1,0 +1,98 @@
+record: zenodo-7714497-celegans-microfluidic-yolo-boxes
+record_commit: 0a60a95a0e04a4a45991e309840b9fb6159ef5e1
+snippets_commit: 8839ab74446a0dc6b36003e4f49531650e5a9438
+raw:
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444    # raw 0: the 279 images of 384x512 (height x width)
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params:
+      images: "*.jpg"
+      annotations: "*.xml"
+      exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml]
+      size: [384, 512]
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444    # raw 1: the 108 images of 720x1280
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [720, 1280]}
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444    # raw 2: the 24 images of 512x640
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [512, 640]}
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444    # raw 3: the 7 images of 2160x3840
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [2160, 3840]}
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444    # raw 4: the one image of 324x508
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [324, 508]}
+labels:
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [384, 512], boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 0
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [384, 512], boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 0
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [720, 1280], boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 1
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [720, 1280], boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 1
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [512, 640], boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 2
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [512, 640], boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 2
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [2160, 3840], boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 3
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [2160, 3840], boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 3
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [324, 508], boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 4
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-krokicki-444
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {images: "*.jpg", annotations: "*.xml", exclude: [2_583.jpg, 2_584.jpg, 2_585.jpg, 2_586.jpg, 2_684.xml, 2_685.xml, 2_686.xml, 2_687.xml], size: [324, 508], boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 4
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+reasons:
+  - "url: the record's API document instead of the draft's globs over https://zenodo.org/records/7714497/files/, which has no index (404). It lists the 846 files with size and md5; the snippet reads each chosen file at https://zenodo.org/records/7714497/files/<name>, the url form of the record's sample"
+  - "images '*.jpg' and annotations '*.xml' over the whole record, one extension each: the draft's split into 2_*.jpg (JPEG) and [1c]*.jpg (PNG) is not needed, since the snippet tells JPEG from PNG by a file's first bytes (97 JPEG and 322 PNG among the 419 images read, all named .jpg) and the split that an array needs is by size, which the names do not show (the names 1000000.* alone hold 384x512, 720x1280 and 2160x3840 images)"
+  - "exclude: the 4 images without XML (2_583..2_586.jpg) and the 4 XMLs without image (2_684..2_687.xml), the files the snippet's error names when they are not excluded and the same eight advice.md names; a plane is an image with its XML, so 419 of the 423 images are bound"
+  - "size: five raws, one per <size> of the 419 XMLs, which the snippet reads at open: 384x512 (279 files, the 97 2_* JPEGs among them), 720x1280 (108), 512x640 (24), 2160x3840 (7) and 324x508 (1, c652aa73d1f3827c5510ba38d886681.jpg), height x width. The record gives two shapes from two probed files. An array has one shape, and with `size` it holds the images of exactly that size, unpadded. Left out (which the snippet also reads, and was tested in), all 419 images are one (419, 3, 2160, 3840) array with each image at the top left of its plane: a 384x512 frame fills 2.4% of its plane and 95% of the array is fill. Every image was decoded here and has the <size> of its XML"
+  - "raw 4, one image: c652aa73d1f3827c5510ba38d886681.jpg is an RGB PNG with an alpha channel that is 255 at every pixel (its XML says depth 3); the snippet leaves the alpha out, so the raw is c = R, G, B like the others. NEEDS A HUMAN DECISION if a raw of one image, or raw 3 with its 7 images of 2160x3840, is not wanted: drop the raw and its two labels"
+  - "raws are zcyx with c = R, G, B, uint8 (record channels 3, axes yxs, dtype uint8). The XMLs' <depth> is 1 for 43 files whose images are RGB PNGs all the same; the snippet does not read it. The frames are independent photographs, not a volume (record dimensionality 2D): z is the file, in name order"
+  - "classes [WT-channel, GFP-channel] in the record's order, as in the draft, the same list for all arrays: semantic id 1 WT-channel, 2 GFP-channel. The snippet read every XML and found exactly these two <name>s (551 GFP-channel and 175 WT-channel objects in the 419 XMLs)"
+  - "boxes bound twice, instance and semantic, as in the draft: the record's encoding is boxes-table, which has no segmentation_type; instance tells the worms of a frame apart (ids restart in every plane; 1 to 6 boxes a frame), semantic carries the two classes. NEEDS A HUMAN DECISION, boxes as labels: both are filled rectangles, not worm outlines (a fifth of a 384x512 frame lies in a box on average, 4% of a 720x1280 one), and a consumer must not take them for pixel-accurate masks"
+  - "box pixels: a box covers [ymin, ymax) x [xmin, xmax). The XMLs are LabelImg's: no corner is below 1, and boxes end exactly at their image's width or height in 42 files; no box reaches past its image and none is empty. Where boxes overlap the smaller one is on top and a pixel carries one value"
+  - "label_key manual_gt-worm-instance / -semantic, as in the draft: annotations.source manual; the boxes mark worms (record classes 'wild-type worm in channel', 'GFP worm in channel'). The same two keys for every raw"
+  - "pairing by file name without extension (<stem>.jpg with <stem>.xml, the record's alignment_notes); the XMLs' <filename> names the file as it was on the annotator's disk ('2 (587).png' for 2_587.jpg) and is not read"
+  - "voxel size not set: the snippet reports None and the record's voxel_size_nm is null (frames from about 20 videos with different imaging conditions)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

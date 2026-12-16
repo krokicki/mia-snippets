@@ -1,0 +1,251 @@
+record: empiar-13387-plasmodium-sporozoite-budding-et
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 46bb53122756e5df689230aa47efe70fac3792d3
+raw:
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8A/Tomo_WT_Initiation.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8B/Tomo_WT_elongation.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8C/Tomo_SFA1KO_initiation.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8D/Tomo_SFA1KO_elongation_bin.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8E/Tomo_SFA2KO_initiation_old.mrc"]
+    params: {}
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8F/Tomo_SFA2KO_elongation.mrc"]
+    params: {}
+labels:
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8A/Segmentation_WT_initiation.mod"]
+    params: {objects: "1,6", y_origin: top, draw: outline}
+    pairs_with: 0
+    label_key: manual_gt-plasma_membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8A/Segmentation_WT_initiation.mod"]
+    params: {objects: "3,8", y_origin: top, draw: outline, between: mesh-if-any}
+    pairs_with: 0
+    label_key: manual_gt-inner_membrane_complex-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8A/Segmentation_WT_initiation.mod"]
+    params: {objects: "4,10,17", y_origin: top, draw: outline}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8A/Segmentation_WT_initiation.mod"]
+    params: {objects: "2,7,19", y_origin: top}
+    pairs_with: 0
+    label_key: manual_gt-rhoptry-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8A/Segmentation_WT_initiation.mod"]
+    params: {objects: "12,20", y_origin: top}
+    pairs_with: 0
+    label_key: manual_gt-centriolar_plaque-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8B/Segmentation_WT_elongation.mod"]
+    params: {objects: "1", y_origin: top, draw: outline}
+    pairs_with: 1
+    label_key: manual_gt-plasma_membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8B/Segmentation_WT_elongation.mod"]
+    params: {objects: "7,19,22", y_origin: top, draw: outline, between: mesh-if-any}
+    pairs_with: 1
+    label_key: manual_gt-inner_membrane_complex-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8B/Segmentation_WT_elongation.mod"]
+    params: {objects: "6,15", y_origin: top, draw: outline, between: mesh-if-any}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8B/Segmentation_WT_elongation.mod"]
+    params: {objects: "2,3,23,25,26,28", y_origin: top}
+    pairs_with: 1
+    label_key: manual_gt-rhoptry-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8B/Segmentation_WT_elongation.mod"]
+    params: {objects: "8-10", y_origin: top}
+    pairs_with: 1
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8B/Segmentation_WT_elongation.mod"]
+    params: {objects: "13", y_origin: top}
+    pairs_with: 1
+    label_key: manual_gt-centriolar_plaque-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8B/Segmentation_WT_elongation.mod"]
+    params: {objects: "11,16", y_origin: top, between: mesh-if-any}
+    pairs_with: 1
+    label_key: manual_gt-apicoplast-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8C/Segmentation_SFA1KO_initiation.mod"]
+    params: {objects: "2,5,7,8", y_origin: top, draw: outline, between: mesh-if-any}
+    pairs_with: 2
+    label_key: manual_gt-plasma_membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8C/Segmentation_SFA1KO_initiation.mod"]
+    params: {objects: "4,13-19,22,29", y_origin: top, draw: outline, between: mesh-if-any}
+    pairs_with: 2
+    label_key: manual_gt-inner_membrane_complex-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8C/Segmentation_SFA1KO_initiation.mod"]
+    params: {objects: "1,9-12,20,21,23", y_origin: top, draw: outline, between: mesh-if-any}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8C/Segmentation_SFA1KO_initiation.mod"]
+    params: {objects: "28,30-33,35", y_origin: top}
+    pairs_with: 2
+    label_key: manual_gt-centriolar_plaque-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8C/Segmentation_SFA1KO_initiation.mod"]
+    params: {objects: "3,6,24-26,34", y_origin: top, draw: outline}
+    pairs_with: 2
+    label_key: manual_gt-microtubule-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8D/Segmentation_SFA1KO_elongation.mod"]
+    params: {objects: "3,4", y_origin: top, draw: outline}
+    pairs_with: 3
+    label_key: manual_gt-plasma_membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8D/Segmentation_SFA1KO_elongation.mod"]
+    params: {objects: "2,5", y_origin: top, draw: outline}
+    pairs_with: 3
+    label_key: manual_gt-inner_membrane_complex-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8D/Segmentation_SFA1KO_elongation.mod"]
+    params: {objects: "1", y_origin: top, draw: outline}
+    pairs_with: 3
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8D/Segmentation_SFA1KO_elongation.mod"]
+    params: {objects: "6", y_origin: top}
+    pairs_with: 3
+    label_key: manual_gt-centriolar_plaque-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8D/Segmentation_SFA1KO_elongation.mod"]
+    params: {objects: "7", y_origin: top, draw: outline}
+    pairs_with: 3
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8D/Segmentation_SFA1KO_elongation.mod"]
+    params: {objects: "8", y_origin: top, between: none}
+    pairs_with: 3
+    label_key: manual_gt-multi_membrane_structure-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8E/Segmentation_SFA2KO_initiation.mod"]
+    params: {objects: "1", y_origin: top, draw: outline}
+    pairs_with: 4
+    label_key: manual_gt-plasma_membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8E/Segmentation_SFA2KO_initiation.mod"]
+    params: {objects: "3,6,11,15,19,23", y_origin: top, draw: outline, between: mesh-if-any}
+    pairs_with: 4
+    label_key: manual_gt-inner_membrane_complex-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8E/Segmentation_SFA2KO_initiation.mod"]
+    params: {objects: "2,4,9,13,17,20", y_origin: top, draw: outline, between: mesh-if-any}
+    pairs_with: 4
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8E/Segmentation_SFA2KO_initiation.mod"]
+    params: {objects: "7,21", y_origin: top}
+    pairs_with: 4
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8E/Segmentation_SFA2KO_initiation.mod"]
+    params: {objects: "8,10,12,14,18", y_origin: top}
+    pairs_with: 4
+    label_key: manual_gt-centriolar_plaque-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8E/Segmentation_SFA2KO_initiation.mod"]
+    params: {objects: "22", y_origin: top}
+    pairs_with: 4
+    label_key: manual_gt-apicoplast-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8F/Segmentation_SFA2KO_elongation.mod"]
+    params: {objects: "1", y_origin: top, draw: outline}
+    pairs_with: 5
+    label_key: manual_gt-plasma_membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8F/Segmentation_SFA2KO_elongation.mod"]
+    params: {objects: "2-5,12,14", y_origin: top, draw: outline}
+    pairs_with: 5
+    label_key: manual_gt-inner_membrane_complex-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8F/Segmentation_SFA2KO_elongation.mod"]
+    params: {objects: "6", y_origin: top, draw: outline}
+    pairs_with: 5
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8F/Segmentation_SFA2KO_elongation.mod"]
+    params: {objects: "9", y_origin: top}
+    pairs_with: 5
+    label_key: manual_gt-mitochondria-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8F/Segmentation_SFA2KO_elongation.mod"]
+    params: {objects: "10", y_origin: top}
+    pairs_with: 5
+    label_key: manual_gt-centriolar_plaque-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8F/Segmentation_SFA2KO_elongation.mod"]
+    params: {objects: "11", y_origin: top, between: none}
+    pairs_with: 5
+    label_key: manual_gt-multi_membrane_structure-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-467
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13387/data/PbSFA_Tomo/Figure8F/Segmentation_SFA2KO_elongation.mod"]
+    params: {objects: "15", y_origin: top}
+    pairs_with: 5
+    label_key: manual_gt-apicoplast-semantic
+    segmentation_type: binary
+reasons:
+  - "Scope: the six figure folders, each model on the tomogram it was drawn on. 8D's model is bound to Tomo_SFA1KO_elongation_bin.mrc (its README; model image 1282x1274x382 = that file) and 8E's to Tomo_SFA2KO_initiation_old.mrc (its README; 2205x2271x295 = that file). Tomo_SFA1KO_elongation.mrc (2826x2811x899) and Tomo_SFA2KO_initiation.mrc (2257x2251x342) have no model on their grid and stay unbound: the 8D model at twice its coordinates does not lie on the membranes of the full 8D tomogram (darkness under the plasma membrane line of section 101 between -0.07 and +0.01 sd on planes 198..206)"
+  - "raw: mrc-http-3, no params. All files are mode 0 with the IMOD stamp and imodFlags 13 (bytes stored as value - 128), which the snippet opens as uint8; the record's int8 and -124..117 are the stored bytes, hence smoke's dtype warning. mode0 is refused on a stamped file and is not set. Voxel size comes from each header: 1.9058 nm (8A, 8B, 8C, 8E), 3.8116 nm (8D bin), 2.236 nm (8F)"
+  - "y_origin: top on every label: every raw is an MRC file read in stored row order by mrc-http-3, and IMOD's y counts from an MRC's first stored row, so row = y. This is what the rejected binding had wrong: imod-model-mask takes row = ny - y, which mirrored every label in y, so the reviewer saw the lines beside and across the membranes. Measured on five drawn sections per tomogram (raw's 5 px box mean minus its 61 px box mean, in sd of the plane, under the membrane lines): top / bottom = -0.79 / +0.01 (8A), -1.74 / +0.04 (8B), -1.16 / -0.02 (8C), -1.28 / -0.03 (8E), -0.63 / -0.02 (8F); 8D on section 101 -1.59 / -0.08. No offset: of all shifts within 80 px the darkest is 0,0 (8F: 4 px in y); each model's MINX origin equals its MRC header's, and no model has the flipped-y/z flag"
+  - "8D: sections 11..367 of the model lie on their own plane of the bin tomogram (the darkest plane under each section's lines is that section or its neighbour). 21 drawn sections of object 4 and 4 of object 5 (z 383..423) are beyond the file's 382 sections and are not drawn: that part of the cell is not in the deposited volume"
+  - "Classes and objects (numbers as 3dmod counts them; names from each model's own list, read from the snippet's error). 8A: plasma membrane 1 'plasma membrane 1', 6 'Plasma membrane 2'; IMC 3 'inner membrane', 8 'IMC'; nucleus 4 'nucleus ', 10 'nucl 2', 17 'Nucleus3'; rhoptry 2 'Prethoptry', 7 'RH 2', 19 'rhoptry3'; centriolar plaque 12, 20. 8B: plasma membrane 1; IMC 7 'IMC', 19 'IMC2', 22 'Bud2_IMC_thesis'; nucleus 6 'nuc', 15 'nucleus2'; rhoptry 2 'Rhop', 3 'Rh 2', 23, 25, 26, 28 'Bud*_Rhop*_thesis'; mitochondria 8-10 'mit', 'mit part 2', 'mit 3'; centriolar plaque 13; apicoplast 11, 16. 8C: plasma membrane 2, 5, 7, 8 'Plasma Membrane everything/middle/Left/Right'; IMC 4, 13-19, 22, 29 'inner membrane complex ...'; nucleus 1, 9-12, 20, 21, 23 'inner nucleus membrane ...'; centriolar plaque 28, 30-33 'cp N', 35 'centriolar plaques BH'; microtubule 3, 6, 24-26, 34. 8D: plasma membrane 3, 4; IMC 2, 5; nucleus 1; centriolar plaque 6 'CP'; mitochondria 7; multi-membrane structure 8. 8E: plasma membrane 1; IMC 3, 6, 11, 15, 19 'Inner membrane complex N', 23 'IMC bh'; nucleus 2, 4, 9, 13, 17 'inner nucleus membrane N', 20 'Nucleus BH'; mitochondria 7, 21; centriolar plaque 8, 10, 12, 14, 18 'CP N'; apicoplast 22 'apicoplast bh'. 8F: plasma membrane 1; IMC 2-5, 12, 14 'IMC N'; nucleus 6; mitochondria 9; centriolar plaque 10; multi-membrane structure 11; apicoplast 15 'apicoplast bh'"
+  - "Not bound: objects whose class the record does not name or whose name disowns them: 'RF*' and 'RF-density*', 'ub', 'measure' / 'Measurement_thesis' / unnamed two-point rulers, 'rhoptry connector*', 'RT 3', 'SPMT2', 'Bud2_SPMT_thesis', 'Bud2_APR_thesis', 'APR2', 8E 5 'Apicoplast wrong', 8E 16 'Microtublue 5', 8F 13 'maybe rhoptries'"
+  - "draw: outline for the classes traced as membranes or lines: plasma membrane, IMC, the nuclear envelope (label key nucleus: the line of the inner nuclear membrane, open objects in most models, not the nucleus' interior), microtubules (3D lines) and 8D's mitochondria (object 7 is an open object, which has no inside). Filled (default) for the bodies drawn as closed contours: rhoptries, mitochondria, centriolar plaques, apicoplasts, multi-membrane structures"
+  - "between: mesh (default) where every chosen object with undrawn sections has a mesh. The modellers drew every 2nd to 5th section and meshed most objects; on sections that only the mesh joins the lines are still on the membranes (8A plasma membrane -0.95 sd against -0.95 on drawn sections, 8B plasma membrane and IMC -1.32 against -1.80, 8E plasma membrane -0.80 against -1.49)"
+  - "between: mesh-if-any on the ten labels whose class mixes meshed and un-meshed objects (label_key may appear once per raw, so they cannot be two entries): the un-meshed objects are drawn on their contour sections only and are 0 between them, meaning 'not drawn': 8A IMC 8; 8B IMC 19, 22, nucleus 15, apicoplast 16; 8C plasma membrane 2, 5, 8, IMC 4, 14, 16-19, 22, 29, nucleus 1, 21; 8E IMC 11, 15, 19, nucleus 9, 13 (the array's `sparse`)"
+  - "between: none on the two multi-membrane structures (8D object 8, 8F object 11): closed objects without a mesh, drawn on 10 of 23 and 73 of 714 sections; the sections between are 0 = not drawn"
+  - "Annotation is partial: each model traces the budding cells of interest, not every membrane of the tomogram, so a crop away from them shows unlabelled membranes. All labels binary, key manual_gt-<class>-semantic (manual tracing in 3dmod)"

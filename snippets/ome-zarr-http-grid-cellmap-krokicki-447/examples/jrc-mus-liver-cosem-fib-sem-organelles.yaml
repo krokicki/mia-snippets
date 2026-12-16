@@ -1,0 +1,34 @@
+record: jrc-mus-liver-cosem-fib-sem-organelles
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 8839ab74446a0dc6b36003e4f49531650e5a9438
+raw:
+  - snippet: ome-zarr-http-grid-cellmap-krokicki-447
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/em/fibsem-uint8/.zattrs"]
+    params: {}
+labels:
+  - snippet: ome-zarr-http-grid-cellmap-krokicki-447
+    urls:
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop132/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop135/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop136/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop137/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop124/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop125/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop131/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop133/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop138/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop143/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop144/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop145/mito/zarr.json"
+      - "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/labels/groundtruth/crop150/mito/zarr.json"
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-liver/jrc_mus-liver.zarr/recon-1/em/fibsem-uint8/.zattrs", class_name: mito}
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr-http-grid-cellmap-krokicki-447: the label crops are OME-Zarr 0.5 images on Zarr v3 (zarr.json, 192^3 shards of 64^3 inner chunks, bytes + zstd + crc32c, index at the end) and the raw they are cut from is an OME-Zarr 0.4 image on Zarr v2 (.zattrs, .zarray, zstd chunks of 128^3), in an S3 bucket read over https that has no directory index. The crops pair with the raw only when they are placed on its grid by the two images' multiscales, and no earlier snippet places a Zarr v3 image on a Zarr v2 grid (the issue's errors: ome-zarr3-http-krokicki-36 opens the crop as 200x200x200, the Zarr v2 grid readers answer 404 for the crop's .zarray). This snippet reads both versions, so it reads the raw as well"
+  - "raw: the record's EM image em/fibsem-uint8 (technical.arrays[0]), bound by its group's .zattrs, the object that holds the multiscales and that exists on S3 (the directory url answers 404); level 0 by default = s0 (zyx 8932x12728x12747 uint8, scale 8 nm, translation 0, as the record says). The draft's url s0/.zarray reads the same array"
+  - "label: crop<N>/mito, the per-class image, not the record's crop<N>/all, as in the draft: the record gives no id-to-class map for 'all' (classes null), while each crop<N>/mito/zarr.json states class_name mito and annotation_type instance_segmentation (encoding absent 0, unknown 255, every other value an instance id). class_name mito has the snippet check that every url is the image of that class"
+  - "urls: the draft's crop132 and the 12 other ground-truth crops whose mito image has a voxel that is not absent, as one label array, because they are crops of the same raw under the same label_key and the harness takes a label_key once per raw. The 40 crops were found by listing the bucket prefix (the record's layout: 40 crop groups); all 40 are Zarr v3 (the record's '16 of the 40' did not hold). Left out: the crops without a mito image (crop1039 to crop1044, crop1118 to crop1122), those whose mito image is absent in every voxel by its complement_counts (crop1038, 139, 142, 151, 171, 172, 175, 416, 417, 546 to 549), crop177 (16 nm at its finest level, so it has no level on the raw's 8 nm grid), and crop157 and crop183, which are two annotations of the same block (the same translation and shape, 7822904 and 7826045 absent voxels): which of the two a voxel is read from is not the binding's to guess"
+  - "grid = the raw's image group, whose first level s0 is the level the raw is read at. No level param: with grid the snippet reads each crop at its level of the grid's scale (8 nm). That is s0 for crop132, 135, 136 and 137 (scale 8 nm; crop132's translation 35544/45728/26576 nm puts its voxel 0 at raw index (4443, 5716, 3322), as the draft computed) and s1 for the nine crops annotated at 4 nm (crop124, 125, 131, 133, 138, 143, 144, 145, 150: s0 scale 4 nm, s1 scale 8 nm with a translation that is a whole number of raw voxels, e.g. crop124 s1 43800/36360/76840 nm = index (5475, 4545, 9605)); the record's alignment_notes say that some crops sit on a finer grid than the EM. s1 is the file's own 8 nm version of the annotation, read as stored; the snippet resamples nothing. The 13 blocks lie inside the raw and do not overlap (the snippet refuses both otherwise); outside them the label reads as fill_value 0: not annotated there"
+  - "label_key manual_gt-mitochondria-instance and segmentation_type instance, as in the draft: annotations.source manual, class mito, instance ids per the files' annotation_type. No mito image has an unknown (255) voxel (complement_counts unknown 0 in all 13), so every nonzero value is an instance id. Ids are per crop (uint8), so one id in two crops is two mitochondria"

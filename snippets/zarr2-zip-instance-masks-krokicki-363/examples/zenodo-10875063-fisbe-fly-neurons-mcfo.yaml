@@ -1,0 +1,35 @@
+record: zenodo-10875063-fisbe-fly-neurons-mcfo
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: f110b47d497b9ca38537e98fb81a4735e8425928
+raw:
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/R54A09-20181019_64_H1.zarr/volumes/raw/.zarray"]
+    params: {axes: czyx}
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT027175-20171031_62_H3.zarr/volumes/raw/.zarray"]
+    params: {axes: czyx}
+labels:
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/R54A09-20181019_64_H1.zarr/volumes/gt_instances/.zarray"]
+    params: {axes: izyx}
+    pairs_with: 0
+    label_key: proofread-neuron-instance
+    segmentation_type: instance
+  - snippet: zarr2-zip-instance-masks-krokicki-363
+    urls: ["https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/VT027175-20171031_62_H3.zarr/volumes/gt_instances/.zarray"]
+    params: {axes: izyx}
+    pairs_with: 1
+    label_key: proofread-neuron-instance
+    segmentation_type: instance
+reasons:
+  - "snippet zarr2-zip-instance-masks-krokicki-363 for all 4 arrays: plain Zarr v2 arrays (blosc zstd bitshuffle chunks, '.' keys) stored as deflated members of a zip, with only .zgroup files above them; ome-zarr2-zip-i303 (the draft's snippet) needs NGFF multiscales in the parent group's .zattrs, which these stores lack, and zarr2-zip-jpegxr-cz-markers reads JPEG XR chunks"
+  - "two of the seven stores of completely/test in fisbe_v1.0_completely.zip are bound, one raw and one label each: R54A09-20181019_64_H1 (the record's sample store, the one the draft bound; 1 neuron) and VT027175-20171031_62_H3 (3 neurons, so the fold of the neuron axis has something to do). The other 28 stores of that zip and the 71 of fisbe_v1.0_partly.zip have the same layout and take the same two entries each; in 'partly' only some neurons of an image are marked, which is a choice for the binding that uses it"
+  - "why these two and not all seven of completely/test (an earlier head of this example bound the seven, and its crop job ran out of time after 7 crops): Zenodo limits requests per address, and an array's chunk members lie in the zip in no order, so each raw chunk of a crop is a request of its own. These two stores are chunked [1, 54, 171, 172] and [1, 54, 172, 171], 4 to 9 raw chunks for a 256x256 patch; the other five are chunked [3, 64, 64, 64], 16 to 25 raw chunks a patch (as 26 of the zip's 30 stores are, by the chunk keys in its directory). Labels cost next to nothing in either (a whole gt_instances array is one or two requests, whatever is read of it). A binding that lists the 64x64x64 stores reads them through the same code and pays about four times the requests per crop"
+  - "urls are the arrays' .zarray members (the snippet also takes the array directory): .zarray is a member of the zip that harness fetch can fetch, the directory is not"
+  - "raw axes czyx: the stores name no axes, so the param says them. From the record (technical.arrays, notes: czyx by the datasheet) and the dataset's view_data.py, which shows raw[0], raw[1], raw[2] as red, green and blue; shape [3, ~400, ~685, ~685] with 3 channels as the record says. c stays a plane axis, so a crop is one channel of one z plane, while the label has no channel: MCFO gives each neuron its own mix of the three channels, so a crop's label can mark a neuron that the crop's channel hardly shows (seen in a test crop of R14A02-20180905_65_A6: neurons 2 and 3, bright in channel 1, marked on channel 2)"
+  - "label axes izyx: the first axis of gt_instances counts neurons (view_data.py adds each gts[k] as one label layer; its length differs per store, 1 and 3 here, up to 9 in completely/test), so it is the snippet's object axis i, folded into one zyx id volume on the raw's grid: id = index + 1. In the masks read (R14A02-20180905_65_A6, VT027175-20171031_62_H3) mask k holds only 0 and k + 1, so the ids are also the values the stores hold, and they are the numbers gt_instances/.zattrs dim_neurons uses ([3, 5, 7] in R14A02 A6)"
+  - "overlaps: where two neurons' masks share a voxel the id volume keeps the lower-numbered one (the snippet's rule; an id image holds one object per voxel). In the six busiest 64x64x64 boxes of R14A02-20180905_65_A6, 94 of 104,368 labelled voxels were in two masks"
+  - "voxel size: none reported. The stores hold none (.zarray only, .zattrs with dim_neurons only), so the arrays say nothing; the record's 440 nm is from the paper and the snippet does not borrow it"
+  - "label_key proofread-neuron-instance and segmentation_type instance as the draft derived them: annotations.source is proofread, the masks mark manually segmented whole neurons (none of the listed class names fits, the slug is neuron), and one mask per neuron is instances"
+  - "the record's label dtype is uint8 and so is every label here (fewer than 256 neurons); the record's label shape [1, 430, 683, 686] is the stored one, the array read is [430, 683, 686]"
+  - "placement check on the data: in the boxes read from R14A02-20180905_65_A6 and VT027175-20171031_62_H3 the label equals a fold of the same chunk members decoded separately with numcodecs, the raw equals that decode, and the raw is 3.6 to 14 times brighter inside the label than outside it in at least one channel of every box (details in the snippet README)"

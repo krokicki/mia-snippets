@@ -1,0 +1,23 @@
+record: zenodo-11218961-he-ki67-seminoma-pairs
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: png-streamed-region-krokicki-279
+  urls:
+  - https://zenodo.org/records/11218961/files/39.zip::39/77_HE_slide-167-A7-S1-B17.png
+  params: {}
+- snippet: png-streamed-region-krokicki-279
+  urls:
+  - https://zenodo.org/records/11218961/files/39.zip::39/77_Ki67_slide-168-A7-S2-B18.png
+  params: {}
+labels: []
+reasons:
+- 'png-streamed-region-krokicki-279 and not png-image: each file is an 8-bit RGB PNG of whole-slide size (pair
+  77 is 48844 x 49550, 6.76 GiB decoded), which png-image decodes whole and the harness memory limit refuses;
+  this snippet inflates and unfilters the rows down to a region and keeps only the region'
+- one RGB PNG zip member per array (cyx); the record says shapes vary between pairs, so each image is its own
+  raw entry
+- the Ki67 image is the record's restoration target (an RGB stain image, role target), not a segmentation, so
+  it is bound as raw beside its H&E image and not as a label
+- 'only pair 77 (the record''s sample urls, 39.zip) is bound: each PNG is 1.2-1.8 GB, a deflated zip member
+  that is staged whole, and zenodo.org rate-limits the fetch to about 100 MB a minute'

@@ -1,0 +1,79 @@
+record: empiar-12287-cryoem-ice-contamination-labels
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d93420a515187754f864751df4b87a04e8dae3bd
+raw:
+- snippet: mrc-anylabeling-json-polygons-krokicki-505
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12287/data/ice_images/::*.mrc
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12287/data/ice_images/::*.json
+  params:
+    read: image
+labels:
+- snippet: mrc-anylabeling-json-polygons-krokicki-505
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12287/data/ice_images/::*.mrc
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12287/data/ice_images/::*.json
+  params:
+    read: label
+    scale: 4
+    ids: semantic
+    classes: [ice]
+    linestrip: fill
+  pairs_with: 0
+  label_key: unknown-ice-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  mrc-anylabeling-json-polygons-krokicki-505 for the raw and the label, instead of the draft's image-tiles-glob-krokicki-9
+  and labelme-json-polygons: labelme-json-polygons refuses every annotation file that holds a polygon of fewer
+  than 3 points (the match agent found 15 among 56 files; read whole, the set has 65 such shapes in 50 of its 678
+  files) and the 2 files that hold a linestrip, and no catalog snippet paints these polygons on the micrograph
+  grid. Both arrays are listed, paired and ordered by the same code
+- >-
+  raw is the ice_images MRCs, not the draft's jpegs_for_labeling JPEGs: the MRC is the record's first raw array
+  (3710 x 3838 float32, frame-aligned micrograph), the JPEG a 4x reduced, colour-mapped 8-bit copy of it made
+  for labelling (record alignment_notes; its three samples differ, medians about 143 / 214 / 67). The draft took the
+  JPEG only because no snippet rescaled the polygons
+- >-
+  urls ice_images/::*.mrc and ice_images/::*.json on both arrays: harness list gives 678 .mrc, 678 .json and
+  good_images_with_defocus.txt there, every stem with both files, so the pairs are the 678 annotated micrographs
+  in stem order (zyx 678 x 3710 x 3838; a stack of independent micrographs, record dimensionality 2D, not a
+  volume). The draft's three hand-picked globs (56 pairs) were a way round the 222 JPEGs without a JSON in
+  jpegs_for_labeling; ice_images has no unannotated file, and the snippet would leave one out. The .txt is not
+  matched by either glob. The JSONs here are the ones in jpegs_for_labeling (same 678 stems; the two compared
+  are byte-identical)
+- >-
+  read image on the raw, read label on the label: the same urls give the micrographs or the polygons
+- >-
+  scale 4: the annotations were drawn on the 928 x 960 JPEG (imageHeight x imageWidth in all 678 files) and the
+  micrograph is 3710 x 3838; without scale the snippet answered 'params.scale from 3.99792 to under 4.00209
+  fits; 4 is the whole number among them'. 4 rather than the record's 'about 4x' ratio 3710 / 928 = 3.998
+  because the JPEG is the micrograph binned 4 x 4: for 17may18h_1_00013gr_00003sq_v02_00002hln_v01_00005enn-a
+  the JPEG correlates best with the 4 x 4 block means of the MRC at an offset of 0 MRC pixels in all four
+  corners (0.63 to 0.68 at 0, 0.52 to 0.60 one MRC pixel either way), where a resize to fit would be 2 pixels off
+  at the far corner; 928 = ceil(3710 / 4) and 960 = ceil(3838 / 4). The same comparison shows no flip (0.41 as
+  stored, 0.00 flipped up-down or left-right), and the largest outline of that plane, drawn over the micrograph
+  binned by 4, lies on a dark ice patch
+- >-
+  ids semantic with classes [ice] (the draft's, which gives the record's annotation type as semantic
+  segmentation): every one of the 15,358 shapes in the 678 files has the label 'ice', so no file raises for an
+  unlisted label. 1 is ice, 0 is everything else
+- >-
+  polygons of 2 points are left out (the snippet's rule, no param): 65 shapes, 2.4 to 15.5 JPEG pixels long,
+  which enclose no pixel; shape 7 of ...00002hln_v01_00005enn-a.json, the file the match agent named, lies
+  inside the bounding box of shape 8, a triangle on the same speck
+- >-
+  linestrip fill: 17may18h_2_00018gr_00016sq_v02_00003hln_v01_00012enn-a.json (shape 1) and ..._00013enn-a.json
+  (shape 13) each hold one 'ice' linestrip, a 5- and a 4-point outline 11 and 7 JPEG pixels across whose ends
+  are 3.3 and 2.3 pixels apart: an outline drawn with the line tool. Drawn over its JPEG the first encloses an
+  ice speck. Filled it adds 122 of that plane's 25,962 ice pixels; skip would drop them, and without the param
+  the two planes raise
+- >-
+  label_key unknown-ice-semantic and segmentation_type semantic (the draft's): annotations.source is unknown,
+  the class is the shape label 'ice'
+- >-
+  voxel size: the MRC header's cell is 0, so both arrays report none; the record gives 0.1096 nm in x and y for
+  the micrographs
+- >-
+  2 of the 678 planes have an annotation file without shapes and are all background; the annotations cover 1.9 %
+  of the pixels

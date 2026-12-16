@@ -1,0 +1,47 @@
+record: s-biad1130-pony-placenta-microct-labels
+record_commit: 2bb3409cf2bffde285db4b1d7b026011899bc95a
+snippets_commit: 018e3c31d7541d5d484d0fe8e6f129aff59d66f4
+raw:
+- snippet: tiff-pages-fixed-stride-krokicki-551
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/130/S-BIAD1130/Files/_Laundon_Pony_Placenta_Files/Pony_Placenta_microCT.tif
+  params:
+    count: 363
+labels:
+- snippet: tiff-series-glob
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/130/S-BIAD1130/Files/_Laundon_Pony_Placenta_Files/Pony_Placenta_Labels.tif
+  params:
+    count: 363
+  pairs_with: 0
+  label_key: unknown-placenta_tissue-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw on tiff-pages-fixed-stride-krokicki-551: Pony_Placenta_microCT.tif is one classic little-endian, uncompressed,
+  untiled, multi-page grey TIFF of 2,360,566,502 B (363 pages of 3132x2076 uint8, record axes zyx 363x3132x2076)
+  whose page directories lie between its 6.5 MB pages. tiff-series-glob and tiff-zip-member-krokicki-17 let
+  tifffile visit every directory at open, about 1 GB in 1 MiB blocks from ftp.ebi.ac.uk, which never finished
+  (''has 66 pages, params.count says 363'' after 207 MB; ProxyError: 502 Bad Gateway after 213909504 B). The file
+  is regular: 8 B header, then per page 6,502,032 B of pixels and a 906 B directory, 8 + 363 x 6,502,938 = the
+  file size. This snippet reads the header, the first directory (at 6502040) and the last (at 2360565596, where
+  the stride puts it: same tags, strips 362 strides on, next pointer 0), and then a row range of a plane by one
+  range read, each step retried in transit'
+- 'count 363 on both arrays: record technical.arrays shape [363, 3132, 2076] for raw and label, and the MIB resample
+  note in both TIFF descriptions (''->[3132 2076 1 363 1]''). The raw snippet derives 363 from the file size and
+  the stride and fails at open on another count; tiff-series-glob fails at open when the label file has another
+  number of pages, so a wrong page count cannot shift z'
+- 'labels on tiff-series-glob: Pony_Placenta_Labels.tif is one plain multi-page uint8 LZW TIFF of 47,211,536 B
+  (under that snippet''s 64 MiB whole-read limit); compressed pages have no computed offsets, so the raw''s snippet
+  refuses it (compression 5). The debugging agent''s smoke of it passed as zyx 363x3132x2076 uint8, access plane,
+  47211536 B fetched'
+- 'segmentation_type semantic: record encoding semantic-ids, values 0-7; harness describe --binding --planes 9
+  measured seven ids 1-7 at z=60, 100, 141 with 30-41% non-zero and a median of 5-14 connected components per id
+  (up to 82), i.e. few ids with many components each: class ids, not instances'
+- 'label_key unknown-placenta_tissue-semantic: provenance unknown because annotations.source is unknown; the 7
+  non-background values are undocumented structures of the placenta (study text: ''segmented labels of an entire
+  pony placenta''; file list says only Data Type ''Label''; no colormap, no names in the TIFF description), taken
+  as one multi-class label under one category slug; no names are given to values 1-7'
+- 'pairs_with 0: record alignment same-grid (same shape, resample note and BoundingBox as the microCT TIFF)'
+- 'no voxel size in the binding: both snippets return none; the record gives 172000 nm isotropic (Pony File
+  List.tsv). The raw TIFF agrees without stating it in a pixel unit: XResolution = YResolution = 4294967295/29122245
+  per inch (172.2 um a pixel) and the MIB BoundingBox spans 2075, 3131 and 362 steps of 172.226 with no unit'

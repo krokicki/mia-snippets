@@ -1,0 +1,10 @@
+name: dragonfly-orsobject-roi-krokicki-337
+spec_version: 1
+summary: "One region of interest (CxvVolume_ROI) of a Dragonfly / ORS .ORSObject file as a zyx uint8 {0,1} mask, read by range: the XML that ends the file gives the ROI's grid (orientationBox: voxels, spacing and direction per box axis) and where its voxel runs are, sorted uint32 (RecordOffset) and uint64 (RecordOffsetLL) pairs of first and last linear voxel index, uncompressed. A read bisects the run tables for the rows it needs and fetches only those runs. The array is laid out on the world axes the box's directions point along (here direction 0 runs up the rows of the MRC volume the ROIs were drawn on), so it pairs voxel for voxel with that raw. A file holding another object class (a multi-ROI, an image) is refused with the classes it holds."
+formats: [other]
+containers: [http, s3]
+params:
+  orientation: {type: str, required: false, doc: "three signed axes, one per box direction 0, 1, 2 of the file (direction 0 is the fastest stored), each of x, y, z once: which axis of the returned zyx array each direction runs along, and whether backwards. '+x+y+z' is the grid as stored (x = direction 0); '-y+x+z' puts direction 0 down the rows, reversed. The default is what the file's orientationBox says: each direction's unit vector snapped to the axis it is nearest. Set it only when that does not put the mask on the raw (a raw exported in another orientation than Dragonfly showed it); a malformed value, or a box whose directions are not each within 26 degrees of a different axis, raises an error that gives the box's voxel counts, its direction vectors and the orientation they stand for. Reason required in binding"}
+requires: [numpy]
+tested_on: [figshare-24033777-anaeramoeba-flamelloides-fib-sem]
+supersedes: null

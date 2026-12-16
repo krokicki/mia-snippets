@@ -1,0 +1,66 @@
+record: zenodo-17091805-hfinder-plant-oomycete-haustoria
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: the 19 images of 1240 x 1240 pixels
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [1240, 1240]}
+  # raw 1: the 4 images of 828 x 828 pixels
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [828, 828]}
+  # raw 2: the 2 images of 1180 x 1180 pixels
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [1180, 1180]}
+  # raw 3: the 2 images of 1656 x 1656 pixels
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [1656, 1656]}
+  # raw 4: the 3 images of 2484 x 2484 pixels
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [2484, 2484]}
+labels:
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [1240, 1240], categories: [haustorium]}
+    pairs_with: 0
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [828, 828], categories: [haustorium]}
+    pairs_with: 1
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [1180, 1180], categories: [haustorium]}
+    pairs_with: 2
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [1656, 1656], categories: [haustorium]}
+    pairs_with: 3
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+  - snippet: tiff-coco-json-zip-canvas-krokicki-315
+    urls: ["https://zenodo.org/records/17091805/files/Arabidopsis_Hpa.zip"]
+    params: {size: [2484, 2484], categories: [haustorium]}
+    pairs_with: 4
+    label_key: unknown-haustorium-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-coco-json-zip-canvas-krokicki-315 for raw and labels instead of the draft's tiff-channels-glob and coco-url-polygons-krokicki-30: the 30 images of Arabidopsis_Hpa.zip have five sizes and each has its own COCO file, which those two cannot bind (one height and width per array, one COCO file per array). This snippet reads the first IFD of every TIFF and every JSON at open, keeps the TIFFs that have a JSON of the same name (all 30 here), and makes one z plane per file, in name order for raw and labels alike"
+  - "the url is the zip itself, not the draft's member globs: the snippet then stages the zip whole (63,065,800 bytes in 8 range requests) and reads its members locally, where a member glob costs one request per file, 60 here, against a host that answered most requests of the test runs with 429 (about five answered a minute). The zip holds one folder, so no glob param is needed: every TIFF with a JSON is taken"
+  - "size on every array: the snippet's error without it states 'the 30 TIFFs with a JSON are (height x width): 4 of 828x828 with 2 channels, uint8; 2 of 1180x1180 with 2 channels, uint8; 19 of 1240x1240 with 2 channels, uint8; 2 of 1656x1656 with 2 channels, uint8; 3 of 2484x2484 with 2 channels, uint8'. One raw per size holds the files as they are (19 + 4 + 2 + 2 + 3 = 30); canvas [2484, 2484] would make one array of them, but an 828 x 828 image would cover 11% of its plane and the rest would be 0 that no file holds"
+  - "raw 0 is the record's sample: z 0 of size [1240, 1240] is Arabidopsis_Hpa/Arabidopsis_Hpa-001.tif, 2 x 1240 x 1240 uint8 (values 2 to 255), and its label plane holds the 16 haustorium polygons of Arabidopsis_Hpa-001.json as ids 1 to 16. z is the order of the file names among the files of that size, a stack of independent images (record dimensionality 2D), not depth"
+  - "axes zcyx, c = 2: the two pages of each ImageJ TIFF are its channels (ImageJ description images=2, channels=2; the record's axes cyx). The files' own metadata name them Ch1 (fluorescence, 561 nm excitation, detected 700 to 740 nm) and T PMT (transmitted light) in Arabidopsis_Hpa-001.tif; the snippet reads no channel names. No channels param: all 30 files have 2 channels. No stacks param: none of the 30 is a z stack or a time series"
+  - "labels: categories [haustorium] with the raw's size, so each label holds the same files as its raw, plane for plane (pairs_with 0 to 4). All 529 annotations of the 30 JSONs are haustorium (category 2); chloroplast, hypha and nucleus have none in this zip, and binding one of them raises with that count. A pixel holds the 1-based number of the annotation among its file's annotations, 0 outside all polygons, hence segmentation_type instance"
+  - "label_key unknown-haustorium-instance, from the draft: record annotations.source is mixed, which maps to unknown; class from the COCO category name"
+  - "voxel size: each array states the pixel size its files state (ImageJ calibration, unit micron): y = x = 171.41 nm for the 19 files of 1240 x 1240 (the record's notes give 171.4 nm for image 001), 171.13 nm for the files of 828, 1656 and 2484 pixels, 114.37 nm for the two of 1180. The snippet states a size only where every file of an array states the same one, which holds for each of the five; the record's voxel_size_nm is null because the size differs between files"
+  - "the other five zips (Niben-infection_Ppalmivora, Niben_NRC4-GFP_Ppalmivora, Nucleus, Plant-sample, Ppalmivora) bind the same way, one raw per size and channel count that the snippet's error lists for each; they are left out of this example to keep its test to one 63 MB zip"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

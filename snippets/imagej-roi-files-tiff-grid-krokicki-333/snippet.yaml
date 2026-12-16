@@ -1,0 +1,9 @@
+name: imagej-roi-files-tiff-grid-krokicki-333
+spec_version: 1
+summary: Loose ImageJ .roi files (one outline per file - polygon, freehand, traced or plain rectangle, int16 or sub-pixel float coordinates, a spline-fit outline as the curve ImageJ fits through its vertices) filled onto the yx grid of the single-page grey TIFF each was drawn on, as instance ids; without .roi urls, those TIFFs' pixels. Plain URLs or zip members, listed in the binding (no directory index is needed). One TIFF is yx and takes every .roi given; several TIFFs of one size are the z planes of zyx in file name order, each with the .roi of its own name (<stem>.tif with <stem>.roi). Shape, dtype and voxel size (ImageJ calibration or OME) come from the TIFF header; a plane's files are read when the plane is.
+formats: [tiff, other]
+containers: [http, zip]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-16311731-cerebral-organoid-brightfield-rois]
+supersedes: null

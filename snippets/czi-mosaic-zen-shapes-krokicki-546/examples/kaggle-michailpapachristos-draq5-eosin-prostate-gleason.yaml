@@ -1,0 +1,25 @@
+record: kaggle-michailpapachristos-draq5-eosin-prostate-gleason
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: czi-mosaic-zen-shapes-krokicki-546
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/michailpapachristos/draq5-and-eosin-images-dataset/DRAQ5_Eosin_Images%2FWCB%20TissueMicroArray%2FWCB_Sequential%2FUB_H15_A2.czi"]
+    params: {channels: [DRAQ5, Eosin Y]}
+labels:
+  - snippet: czi-mosaic-zen-shapes-krokicki-546
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/michailpapachristos/draq5-and-eosin-images-dataset/DRAQ5_Eosin_Images%2FWCB%20TissueMicroArray%2FWCB_Sequential_Annotated%2FUB_H15_A2_Seq_Annotated.czi"]
+    params:
+      stroke_ids: {"#FF0000FF": 1, "#FF00FF00": 2, "#FFFF6600": 3, "#FFCC4E00": 4, "#FFFF00FF": 5, "#FF990000": 6}
+    pairs_with: 0
+    label_key: manual_gt-gleason_pattern-semantic
+    segmentation_type: semantic
+reasons:
+  - "urls: only the record's technical.sample pair (WCB TMA core UB_H15_A2 and its annotated copy), as in the draft. Headers of four more files were read while writing the snippet (see its README); they are not bound, so they are not claimed"
+  - "raw with czi-mosaic-zen-shapes-krokicki-546 in place of the draft's czi-mosaic-imagej-roi: the same stitched mosaic (8 uncompressed Gray16 subblocks, 2 channels x 4 tiles of 1024 at a pitch of 1022), cyx 2x2046x2046 uint16, the record's shape, 518.92 nm per pixel from the file's Scaling. It is used so that the channels can be ordered by name"
+  - "channels [DRAQ5, Eosin Y]: this file stores Eosin Y (Ch1) then DRAQ5 (Ch2), and by the record the order differs between files of the dataset (A02_TMA_x20_0.6zmtile.czi stores DRAQ5 then Eosin Y). Naming them puts DRAQ5 at c 0 and Eosin Y at c 1 in every file, the order of the record's labels_stains. That the XML's second channel is the tiles' C index 1 was checked on the annotated copy: ZEN's stored 'Channel_2_Ch2.IntensityMean' of the five shapes (625 to 860) is the mean of C index 1 inside them (627 to 865), not of C index 0 (2057 to 2929)"
+  - "label: the annotated copy alone, with stroke_ids. The annotation is five Bezier elements ('Spline Contour' in ZEN's own measurement table) in the 'Annotation' layer of that file's metadata XML, all with stroke #FFFF6600; no pixel of the annotated file is read for the label, only its header, subblock directory (for the 2046x2046 grid) and XML"
+  - "stroke_ids is the colour table of the record's alignment_notes (the authors' Retrieve_masks.ipynb) with the record's class ids: #FF0000FF healthy 1, #FF00FF00 Gleason 3 2, #FFFF6600 Gleason 4 3, #FFCC4E00 cribriform 4, #FFFF00FF glomeruloid 5, #FF990000 Gleason 5 6. The whole table is given although this core uses one colour, so the same params serve the other annotated files; here the label holds id 3 (Gleason 4) on 316,349 of 4,186,116 pixels and 0 elsewhere. The notebook itself could not be read from here (Kaggle's notebook API needs a login), so the table rests on the record"
+  - "the points of a Bezier are joined by straight lines, not treated as Bezier control points as the issue supposed: the five shapes have 325, 343, 309, 257 and 252 points, which is not the 3n+1 of a poly-Bezier, the points lie 1.4 to 4.6 px apart (median per shape) along the outline, and ZEN's own stored Area of each shape equals the area of that polygon to within 0.023% (2 to 18 px2 of 9,137 to 152,863)"
+  - "coordinate frame: shape coordinates are pixels of the stitched mosaic, x right and y down from the canvas corner. Checked against ZEN's stored IntensityMean of Ch2 per shape: it lies between the mean over the snippet's fill and over that fill grown by one pixel for all five shapes (e.g. 624.72 between 627.31 and 622.17), while with x and y exchanged the means are 306 to 710 against 625 to 860"
+  - "label_key manual_gt-gleason_pattern-semantic, segmentation_type semantic, pairs_with 0: unchanged from the draft. The record pairs WCB_Sequential/<core>.czi with WCB_Sequential_Annotated/<core>_Seq_Annotated.czi; the annotated copy's own pixels were read once with the raw form and are equal to the raw file's, value for value, on the same 2046x2046 grid"
+  - "0 is 'not outlined': the pathologist outlined regions of a pattern, so tissue outside every outline and the glass around the core both read 0"

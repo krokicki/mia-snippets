@@ -1,0 +1,46 @@
+record: zenodo-15106534-mole-rat-oocyte-yolo
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: tiff-yolo-boxes-sibling-folder-krokicki-291
+    urls: ["https://zenodo.org/api/records/15106534/files/oocyte_detection_dataset.zip/content::oocyte_detection_dataset/datasetYOLO640_tiff/validation/images/*.tif"]
+    params: {}
+  - snippet: tiff-yolo-boxes-sibling-folder-krokicki-291
+    urls: ["https://zenodo.org/api/records/15106534/files/oocyte_detection_dataset.zip/content::oocyte_detection_dataset/datasetYOLO640_tiff/train/images/*.tif"]
+    params: {skip: [image_56]}
+labels:
+  - snippet: tiff-yolo-boxes-sibling-folder-krokicki-291
+    urls: ["https://zenodo.org/api/records/15106534/files/oocyte_detection_dataset.zip/content::oocyte_detection_dataset/datasetYOLO640_tiff/validation/labels/*.txt"]
+    params: {boxes: instance, classes: [oocyte, oocyte2, oocyte3]}
+    pairs_with: 0
+    label_key: unknown-oocyte-instance
+    segmentation_type: instance
+  - snippet: tiff-yolo-boxes-sibling-folder-krokicki-291
+    urls: ["https://zenodo.org/api/records/15106534/files/oocyte_detection_dataset.zip/content::oocyte_detection_dataset/datasetYOLO640_tiff/validation/labels/*.txt"]
+    params: {boxes: semantic, classes: [oocyte, oocyte2, oocyte3]}
+    pairs_with: 0
+    label_key: unknown-oocyte-semantic
+    segmentation_type: semantic
+  - snippet: tiff-yolo-boxes-sibling-folder-krokicki-291
+    urls: ["https://zenodo.org/api/records/15106534/files/oocyte_detection_dataset.zip/content::oocyte_detection_dataset/datasetYOLO640_tiff/train/labels/*.txt"]
+    params: {boxes: instance, classes: [oocyte, oocyte2, oocyte3]}
+    pairs_with: 1
+    label_key: unknown-oocyte-instance
+    segmentation_type: instance
+  - snippet: tiff-yolo-boxes-sibling-folder-krokicki-291
+    urls: ["https://zenodo.org/api/records/15106534/files/oocyte_detection_dataset.zip/content::oocyte_detection_dataset/datasetYOLO640_tiff/train/labels/*.txt"]
+    params: {boxes: semantic, classes: [oocyte, oocyte2, oocyte3]}
+    pairs_with: 1
+    label_key: unknown-oocyte-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-yolo-boxes-sibling-folder-krokicki-291 instead of the draft's tiff-yolo-boxes-stems: the tables lie in <split>/labels/<stem>.txt and their tiles in the sibling folder <split>/images/<stem>.tif, where tiff-yolo-boxes-stems looks for a table's TIFF beside it only; this snippet reads the last `labels` folder on a table's path as `images`"
+  - "raws: 640x640 RGB uint8 single-page uncompressed TIFF tiles (record arrays[0], axes yxs) as deflated zip members chosen by glob, one tile per z plane with the samples kept as c (zcyx, c = R, G, B). Every TIFF header of the zip was read while testing: all 265 are 640x640x3 uint8, photometric RGB, one strip, no resolution tags"
+  - "two raws, one per split folder (validation 90, train 175 TIFFs in the zip listing), so the record's splits stay separate; each is a stack of independent 2D tiles (record dimensionality 2D), so z is a file index and not a depth"
+  - "skip [image_56] on the train raw: train/images/image_56.tif has no table in train/labels (zip listing: 175 images, 174 tables; every other stem of both splits has both files). The tile shows a dozen or more oocytes, so it is an image that was not annotated, not one annotated as empty: it is left out instead of being bound with an all-background plane. The train raw has 174 planes, the planes of its 174 tables"
+  - "labels are YOLO box tables (record: 'class x_center y_center width height', normalised to the tile) in <split>/labels/<stem>.txt for the tile <split>/images/<stem>.tif. Each label pairs with the raw of its split by stem: the snippet orders images by their url without the extension and tables by the same key of their image, and checks at open that every table has its image"
+  - "classes [oocyte, oocyte2, oocyte3], not the record's single class: all 264 tables were read while testing and their 2628 rows use class ids 0 (2474 rows), 1 (127) and 2 (27), in both splits (the record looked at image_10.txt only). The zip's data.yaml says nc 3 and lists the names as `0: oocyte`, `0: oocyte2`, `0: oocyte3`: three names in id order whose keys were all written 0, taken here as ids 0, 1, 2. With classes [oocyte] the tables with ids 1 and 2 raise. What oocyte2 and oocyte3 stand for is not said in data.yaml or the notebook (NEEDS A HUMAN DECISION if the names matter)"
+  - "two labels per raw, as tiff-yolo-boxes-stems' example binds boxes: boxes instance (each box filled with its row number in its table, segmentation_type instance, label_key unknown-oocyte-instance as in the draft: each box marks one oocyte) and boxes semantic (each box filled with its class id + 1, so 1 oocyte, 2 oocyte2, 3 oocyte3; segmentation_type semantic, label_key unknown-oocyte-semantic). The draft left the semantic label out because it took the tables for single-class; with three class ids in use the instance label alone would drop the class. annotations.source is unknown, as in the draft"
+  - "the record's encoding is boxes-table: the planes are filled rectangles, not oocyte outlines, and a consumer must not take them for pixel-accurate masks. Where boxes overlap the smaller one is on top; in the 264 bound tables no box is hidden whole. 20 of the 90 validation tables have no row (all-background planes: tiles annotated as empty), none of the 174 train tables"
+  - "label dtype uint16 where the record says float32: the record describes the table's numbers, the snippet returns the rasterised ids"
+  - "voxel size unknown (record voxel_size_nm null; the TIFF headers carry no resolution tags)"

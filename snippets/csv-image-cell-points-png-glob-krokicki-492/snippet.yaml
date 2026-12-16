@@ -1,0 +1,11 @@
+name: csv-image-cell-points-png-glob-krokicki-492
+spec_version: 1
+summary: "A label only. The points that one ';'-separated table with a header gives for a whole set of PNG images (columns ImageName, LocationX, LocationY and a value column such as CellIdx or ProcessID, one row per cell; the BBBC031 ground truth as the SIMCEP simulator wrote it), marked on the images' grid with one image per z plane (zyx; yx for one image). The first url is the table (a plain URL or a zip member), the others are the PNG images it annotates (a glob over zip members or an HTTP directory, or the files one by one), in the order their raw reads them; of the images only the first one's PNG header is read, for the grid. A row belongs to the image whose file name starts with its ImageName (<ImageName>_CELLMASK.png). LocationX and LocationY are whole numbers counted from 1, so a point marks pixel (row LocationY - 1, column LocationX - 1) with the row's value in the column `value`; every other pixel is 0."
+formats: [csv, png]
+containers: [http, zip]
+params:
+  value: {type: str, required: false, doc: "needed (not marked required so that the snippet's own error can list the table's columns when it is missing): the name of the column whose value a point's pixel holds, a whole number from 1 in every row, e.g. CellIdx (the cell's number in its image, 1..40 in BBBC031: instance ids that restart in every plane) or ProcessID (the cell's class, 1..7). Missing or naming no such column, open fails and lists the columns that can be used with their ranges. The array is uint8 up to 255, uint16 up to 65535, else uint32; 0 is the background. Reason required in binding"}
+  radius: {type: int, required: false, doc: "pixels, 0 to 255; default 0: a point marks exactly its pixel. With radius r every pixel whose centre is within r pixels of a point's pixel is marked too (a disc 2r + 1 pixels across, cut at the image's edge), a pixel in reach of several points taking the nearest (the earlier row of two equally near). The table states a position and no size, so a disc is the binding's choice of mark, not the extent of a cell. Reason required in binding"}
+requires: [numpy]
+tested_on: [bbbc031-synthetic-24-well-plate-phenotypes]
+supersedes: null

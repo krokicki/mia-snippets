@@ -1,0 +1,49 @@
+record: zenodo-15120118-liver-spheroids-atp-viability
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d93420a515187754f864751df4b87a04e8dae3bd
+raw:
+  # raw 0: the crops of the 3040 x 3040 frames (echo_rebel, echo_revolve_v0)
+  - snippet: png-zip-csv-bbox-windows-krokicki-497
+    urls: ["https://zenodo.org/records/15120118/files/images_labeled_cropped_0.2.zip", "https://zenodo.org/records/15120118/files/data_labeled.csv"]
+    params: {files: crops, folder: images_labeled_cropped_0.2, fraction: 0.2, size: [1216, 1216], count: 1734}
+  # raw 1: the crops of the 2400 x 2400 frames (thorlabs)
+  - snippet: png-zip-csv-bbox-windows-krokicki-497
+    urls: ["https://zenodo.org/records/15120118/files/images_labeled_cropped_0.2.zip", "https://zenodo.org/records/15120118/files/data_labeled.csv"]
+    params: {files: crops, folder: images_labeled_cropped_0.2, fraction: 0.2, size: [960, 960], count: 380}
+  # raw 2: the crops of the 1992 x 1992 frames (cytation_v0)
+  - snippet: png-zip-csv-bbox-windows-krokicki-497
+    urls: ["https://zenodo.org/records/15120118/files/images_labeled_cropped_0.2.zip", "https://zenodo.org/records/15120118/files/data_labeled.csv"]
+    params: {files: crops, folder: images_labeled_cropped_0.2, fraction: 0.2, size: [796, 796], count: 245}
+labels:
+  - snippet: png-zip-csv-bbox-windows-krokicki-497
+    urls: ["https://zenodo.org/records/15120118/files/images_labeled_masks.zip", "https://zenodo.org/records/15120118/files/data_labeled.csv"]
+    params: {files: frames, folder: images_labeled_masks, fraction: 0.2, size: [1216, 1216], count: 1734}
+    pairs_with: 0
+    label_key: auto_pred-spheroid-semantic
+    segmentation_type: binary
+  - snippet: png-zip-csv-bbox-windows-krokicki-497
+    urls: ["https://zenodo.org/records/15120118/files/images_labeled_masks.zip", "https://zenodo.org/records/15120118/files/data_labeled.csv"]
+    params: {files: frames, folder: images_labeled_masks, fraction: 0.2, size: [960, 960], count: 380}
+    pairs_with: 1
+    label_key: auto_pred-spheroid-semantic
+    segmentation_type: binary
+  - snippet: png-zip-csv-bbox-windows-krokicki-497
+    urls: ["https://zenodo.org/records/15120118/files/images_labeled_masks.zip", "https://zenodo.org/records/15120118/files/data_labeled.csv"]
+    params: {files: frames, folder: images_labeled_masks, fraction: 0.2, size: [796, 796], count: 245}
+    pairs_with: 2
+    label_key: auto_pred-spheroid-semantic
+    segmentation_type: binary
+reasons:
+  - "png-zip-csv-bbox-windows-krokicki-497 for the raw and the labels, instead of the draft's png-zip-canvas-glob-krokicki-73: the masks are 1-bit PNGs of the whole frame (3040, 2400 or 1992 px square) and the deposit holds no image of the whole frame at that resolution, only crops around each spheroid (images_labeled_cropped_0.2.zip). This snippet reads the crops as stored and, as their label, the window of the full-frame mask of the same file name that the crop was cut from, computed from the row of data_labeled.csv (h, w, xmin, xmax, ymin, ymax). No catalog snippet reads that table"
+  - "urls: the zip of the PNGs first, then data_labeled.csv, for every array. The zips are not fetched whole: opening an array reads the table (557,915 bytes) and the zip's directory (the crops' 1.56 GB zip costs 422,109 bytes), and each plane read is one member, one request (a crop about 0.66 MB deflated and at most 1.0 MB, a mask 2 to 6 kB). No image header is read at open except the first crop's, for the dtype"
+  - "files crops for the raws, files frames for the labels: images_labeled_cropped_0.2/ holds the windows already cut (8-bit grey), images_labeled_masks/ the masks of the whole frames (1-bit grey, h x w of the table in all 2,359 files). folder is the one folder of each zip that holds the table's file names (the snippet lists the folders when it is left out)"
+  - "fraction 0.2: the crops are 0.4 x min(h, w) square (record alignment_notes, from the deposit's crop script, and the zip's name _cropped_0.2), so the half side is floor(0.2 x min(h, w)): 608, 480 and 398 px. The snippet checks every crop it reads against 2 x that; all 2,359 crops have exactly that size"
+  - "three raws and three labels, one per window size (size and count): 1216 x 1216 for the 1,734 frames of 3040 px (echo_rebel 1,022, echo_revolve_v0 712), 960 x 960 for the 380 of 2400 px (thorlabs), 796 x 796 for the 245 of 1992 px (cytation_v0). An array has one shape and nothing is padded onto a canvas or resampled; the snippet lists these sizes and counts itself when size is left out. count pins each array's planes, so a changed table is noticed"
+  - "the planes are the 2,359 rows of data_labeled.csv, in the order of their file names, for the raw and its label alike, so they pair plane for plane. The crops' zip holds 2,430 PNGs: the 71 that no row names (BOS_MS42/MS44 ..._brightfield.png, 1182 to 1198 px, no mask in images_labeled_masks.zip) are left out, as are 3 macOS resource forks under __MACOSX/"
+  - "window placement, which the record did not state (rounding, frame edge), measured on the deposit's files: rows floor(cy) - half to floor(cy) + half - 1 with cy = (ymin + ymax) / 2 x h, columns likewise from xmin, xmax and w, and 0 where the window leaves the frame. 246 of the 2,359 windows leave their frame, and there the stored crop has a border of zeros: its width is exactly what this rule gives in 245 of them (in the last the frame's own edge columns are black too, 153 zero columns for 145 outside). Rounding the centre to the nearest pixel instead agrees in 121 of the 246. So the crop is frame[top : top + side, left : left + side] with 0 outside, and the label is the mask at the same rows and columns"
+  - "checked on the pixels of all 2,359 pairs read through the snippet: every crop equals a separate decode of its zip member and every label the window cut separately from a separately decoded mask (pypng for every 25th file); the image is darker inside the label than outside in all 2,359 planes (mean grey 54 to 70 inside, 107 to 170 outside); the image's gradient along the label's outline is highest within 2 px of the label as read for all four microscopes, and 38 to 44% lower for a flipped or transposed label. The score peaks 1 to 2 px off the label as read (up, for all four microscopes), by 1 to 4%: that is how the deposit's masks lie on its frames (they are a network's output), and nothing is shifted to compensate"
+  - "a window that leaves the frame is 0 in the raw (the deposit's own padding, not data: up to 219 rows or columns, in 246 planes) and 0, background, in the label"
+  - "label_key auto_pred-spheroid-semantic and segmentation_type binary as in the draft: the record's notes say the masks come from a U-Net; one class, spheroid, as 1 (record classes), 16 to 27% of the pixels of a window. The snippet returns the stored 0/1 as uint8, where the record gives bool (smoke warns)"
+  - "not bound: images_labeled_256.zip (the frames scaled to 256 px; png-zip-staged-glob-mask-grid-krokicki-280 reads them with masks reduced onto 256 px, a human decides which form is wanted), the unlabelled and ChromaLive zips, and data_labeled.csv as a label of its own (ATP value per image, not a mask)"
+  - "voxel size: the snippet reports None; the record found no pixel size (four microscopes, none stated)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,12 @@
+name: csv-outline-lines-zip-glob-krokicki-464
+spec_version: 1
+summary: Closed outlines kept one per line (x1,y1,x2,y2,... in pixels, origin top-left, no header row, lines padded with empty fields) in CSV files that sit beside the images they annotate in a zip, each CSV filled on the pixel grid of the image of its stem (a JPEG or BMP, header only) as instance ids equal to the line number, one CSV per z plane in the order of the image names (zyx uint16, 0 background; a CSV with no line is an all-background plane).
+formats: [csv, other]
+containers: [zip, http]
+params:
+  glob: {type: str, required: true, doc: "fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`) that picks the CSVs, e.g. 'set/train images/*.csv'; every match is one z plane. A match that does not end in '.csv' raises, and a pattern that matches nothing raises with the folders that hold CSVs"}
+  image: {type: str, required: true, doc: "extension, without the dot, of the image beside each CSV whose grid its outlines are filled on and whose names order the planes: '<folder>/<stem>.csv' goes with '<folder>/<stem>.<image>', e.g. 'jpg' or 'bmp'. Give the extension of the images the paired raw reads. A CSV without such an image raises, the error listing the extensions that are beside the CSVs. The image is a JPEG or a BMP by its first bytes; only its header is read"}
+  pair_glob: {type: str, required: false, doc: "the member pattern of the raw this label pairs with, as the raw's binding gives it (its params.glob, or the part after '::' of its url). open_array then raises unless the members it matches in each zip are exactly the images of the CSVs, listing the members on one side only; without it only each CSV's own image is required. Reason required in binding"}
+requires: [numpy]
+tested_on: [figshare-29525111-ankara-nusec-mitosec-breast-he]
+supersedes: null

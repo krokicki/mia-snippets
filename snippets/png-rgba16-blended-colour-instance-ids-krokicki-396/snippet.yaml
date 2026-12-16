@@ -1,0 +1,11 @@
+name: png-rgba16-blended-colour-instance-ids-krokicki-396
+spec_version: 1
+summary: Instance masks drawn as smooth pictures - RGB or RGBA PNGs of 8 or 16 bit (alpha one value) in which every object is a filled shape of one flat colour on a background colour and the outlines are anti-aliased, so a rim of blended colours lies around each object - from plain urls, zip members or files chosen by glob, one file per plane as uint16 instance ids (yx for one file, zyx for several). An object is a set of pixels of one colour that touch by an edge and hold a 3x3 block of that colour; ids run from 1 in reading order, unique within a plane only, and the background colour is 0. A rim pixel joins the object it touches when its colour is nearer to the object's colour than to the background's (the object covers more than half of it), else it reads 0. No colour table is needed; `objects` checks the number found and its error lists the objects and their colours.
+formats: [png]
+containers: [http, zip]
+params:
+  background: {type: list, required: false, doc: "the colour [r, g, b] that lies between the objects, in the file's own samples (0..255 for an 8 bit file, 0..65535 for a 16 bit file); black [0, 0, 0] when absent. A file with no pixel of it raises at read and the error lists the file's most frequent colours with their pixel counts, the largest of which is the ground of a mask; reason required in binding"}
+  objects: {type: list, required: false, doc: "a check, not a choice: the number of objects each file holds, a list with one integer for each file of the array in its order ([21] for one file). A file that holds another number raises at read, and the error lists what the file holds: every object's id, colour, pixel count (flat and edge) and bounding box, and how many edge pixels joined an object. Bind with a list of zeros to get that list, then leave the param out or set it to the number found once it is the number the record or the dataset's own tables give; reason required in binding, with where the number comes from"}
+requires: [numpy, imagecodecs]
+tested_on: [mendeley-gtjrgwbntc-sinus-her2-singular-nuclei]
+supersedes: null

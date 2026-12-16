@@ -1,0 +1,62 @@
+record: zenodo-4024676-tsr-crc-tissue-patches
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 20b5359e65d08b4d5cf47dae13fd71b133faee85
+raw:
+# raw 0: TSR-CRC-TSR-evaluation-set/image/, 60 blocks, (60, 3, 1979, 1979) uint8
+- snippet: jpeg-zip-canvas-glob
+  urls:
+  - https://zenodo.org/records/4024676/files/TSR-CRC-TSR-evaluation-set.zip
+  params:
+    glob: TSR-CRC-TSR-evaluation-set/image/image-*.jpg
+    canvas: [1979, 1979]
+labels:
+# label 0: the pathologist's masks of raw 0, (60, 1979, 1979) uint8, 0/1
+- snippet: jpeg-zip-binary-masks-canvas-glob-krokicki-439
+  urls:
+  - https://zenodo.org/records/4024676/files/TSR-CRC-TSR-evaluation-set.zip
+  params:
+    glob: TSR-CRC-TSR-evaluation-set/mask/mask-*.jpg
+    images: TSR-CRC-TSR-evaluation-set/image/image-*.jpg
+    canvas: [1979, 1979]
+    count: 60
+  pairs_with: 0
+  label_key: manual_gt-tumor-semantic
+  segmentation_type: binary
+reasons:
+- 'Only TSR-CRC-TSR-evaluation-set.zip holds pixel labels (record layout: image/ and mask/, 60 pairs); the three
+  classification zips have no pixel labels and are not bound.'
+- 'raw: jpeg-zip-canvas-glob with glob TSR-CRC-TSR-evaluation-set/image/image-*.jpg and canvas [1979, 1979], unchanged
+  from the draft: colour JPEGs of differing height, zcyx (60, 3, 1979, 1979) uint8.'
+- 'labels: jpeg-zip-binary-masks-canvas-glob-krokicki-439 instead of the draft''s jpeg-zip-grey-canvas-glob-krokicki-91.
+  The masks are binary masks saved as lossy grey JPEGs (68 to 83 distinct greys per file, measured on all 60), and
+  that reader returns the stored greys: 69 and 71 ids on two planes. This snippet gives 1 where the stored grey is
+  128 or more and 0 elsewhere, the record''s threshold (''threshold at 128''). No pixel of any of the 60 masks lies
+  from 64 to 191, so the threshold splits two separate groups.'
+- 'canvas [1979, 1979] on both arrays: the snippet''s error without canvas states ''the 60 masks are 1978 to 1979
+  pixels high and 1979 to 1979 wide (height x width: 33 of 1978x1979, 27 of 1979x1979) ... canvas: [1979, 1979]''.
+  Both snippets place a file at row (1979 - h) // 2 and column (1979 - w) // 2 with 0 around it, so the 33 pairs of
+  1978 rows start at row 0 and their last canvas row is pad: 0 (black) in the raw and 0 in the label. The pad is
+  not annotated; nothing is cropped or resampled.'
+- 'images TSR-CRC-TSR-evaluation-set/image/image-*.jpg, the raw''s glob: open then checks that mask k and picture k
+  have the same number (the name between ''.../mask/mask-'' or ''.../image/image-'' and ''.jpg'') and, from the
+  frame headers, the same height and width, so plane k of the labels is the mask of plane k of the raw and lies on
+  it. Both hold for all 60 pairs (record alignment_notes: same number, same yx shape, from one probed pair). It
+  costs the start of every picture: 62.3 MB at each open, the whole zip, against 2.5 MB without.'
+- 'count 60: record layout lists 60 masks; a changed zip is then noticed at open instead of shifting z.'
+- 'label_key manual_gt-tumor-semantic, segmentation_type binary: record annotations by a pathologist, pixel-wise;
+  encoding binary. 1 is tumour and 0 is stroma. The record''s classes is null and the deposit does not say which
+  class is white. Looked at here on planes 0 and 45, the picture beside its mask: the white lies on the nests of
+  crowded dark purple tumour epithelium, the black on the pink fibrous and lymphocyte-rich tissue between them.
+  Measured on all 60 pairs: the picture is darker (mean of its samples lower by 0.7 to 44) and bluer (mean R - B
+  lower by 5.5 to 19) where the mask is white than where it is black, as haematoxylin-rich epithelium is against
+  eosin-rich stroma. The paper says the blocks hold tumour and stroma only, so 0 is stroma, apart from the pad row.'
+- 'voxel size: none. The snippets report None (a JPEG''s density is a print size) and the record''s voxel_size_nm is
+  null.'
+- 'tested from zenodo.org: harness smoke ok, raw (60, 3, 1979, 1979) and labels (60, 1979, 1979), 0 warnings, 62.3 MB.
+  Every one of the 60 planes read through the snippet equals a separate decoding of the downloaded zip, thresholded
+  at 128 and placed by the rule above, and holds 0 and 1 only; mask-100001.jpg (1978x1979, plane 0) was read after
+  mask-100002.jpg (1979x1979, plane 1). The share of 1 is 9% to 92% of a mask (median 55%). harness describe
+  --binding --planes 5 gives 1 id on each plane (z 6, 18, 30, 42, 54; 1 to 3 components; 29% to 98% of the central
+  1024x1024). harness crop --n 4 made 4 of 4 crops, none rejected.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet.'

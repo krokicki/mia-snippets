@@ -1,0 +1,26 @@
+record: figshare-25355719-jrc-mus-epididymis-1-nuclei-fib-sem
+record_commit: f93035c30cceeada87ae8ce65a9fac28ce7c0f02
+snippets_commit: d3181f0c6082d4693c0f869664757c27d793d323
+raw:
+  - snippet: ome-zarr2-http-grid-axes-krokicki-487
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-epididymis-1/jrc_mus-epididymis-1.zarr/recon-1/em/fibsem-uint8/s4/.zarray"]
+    params: {axes: zyx}
+labels:
+  - snippet: ome-zarr2-http-grid-axes-krokicki-487
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-epididymis-1/jrc_mus-epididymis-1.zarr/recon-1/labels/inference/segmentations/nuc/s0/.zarray"]
+    params:
+      axes: xyz
+      grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-epididymis-1/jrc_mus-epididymis-1.zarr/recon-1/em/fibsem-uint8/s4/.zarray"
+      grid_axes: zyx
+    pairs_with: 0
+    label_key: proofread-nucleus-semantic
+    segmentation_type: binary
+reasons:
+  - "ome-zarr2-http-grid-axes-krokicki-487: both arrays are levels of OME-Zarr v2 images (NGFF 0.4 multiscales, zstd chunks, dimension_separator '/') in an S3 bucket read over https, which has no directory index; their voxel size (64 nm) is in the groups' multiscales, not in the arrays' own .zattrs (there are none), and the label is stored x, y, z while its raw is stored z, y, x. This snippet takes the voxel size from the multiscales, renames the stored dimensions by params.axes and presents both arrays z, y, x, transposing the label as it reads it"
+  - "urls are level arrays with '/.zarray' appended: the snippet takes a level's directory or its .zarray, and the .zarray is an object that exists, so a whole-file fetch of a binding url gets a file with validators instead of the directory's 404"
+  - "raw is EM level s4, not s0: the label s0 has scale 64 nm and translation 30 nm on every stored dimension, which in the EM image is level s4 (s0 is 4 nm, translation 0; record technical.arrays alignment_notes, and both groups' .zattrs). The shapes agree up to order: EM s4 [110, 316, 324], label s0 [324, 316, 110]"
+  - "raw axes zyx: the EM group's multiscales name the stored dimensions x, y, z, but the record (technical.arrays[0].axes zyx and its alignment_notes) gives the Figshare extents x, y, z = 20.8 x 20.2 x 7.1 um; at 64 nm the stored dimensions span 7.04 x 20.2 x 20.7 um (110, 316, 324 voxels), so the first is z and the last is x"
+  - "label axes xyz: the label group's multiscales name the stored dimensions z, y, x, but shape [324, 316, 110] at 64 nm spans 20.7 x 20.2 x 7.04 um, which is x, y, z by the same extents (record technical.arrays[1].axes xyz, alignment_notes 'stored transposed relative to the EM')"
+  - "grid on the label = the raw level it pairs with, grid_axes zyx = the axes that level is bound with as the raw: the snippet then checks the placement instead of assuming it. Per axis after the renaming both levels have scale 64 nm and translation 30 nm, so the label's voxel 0 is the raw's voxel 0 and the label has the raw's shape [110, 316, 324] (z, y, x)"
+  - "label_key proofread-nucleus-semantic, as in the issue's draft binding: annotations.source proofread; class nucleus (record classes id 1 nucleus, .zattrs class_name nuc); encoding binary folds to semantic. No downloads.json labels list (downloaders is empty), so the key is composed by rule"
+  - "segmentation_type binary: record encoding binary; nuc/.zattrs says cellmap annotation_type semantic_segmentation (absent 0, present 1, unknown 255), and the whole level holds only 0 and 1; harness describe --binding --planes 3 on this binding measures on planes z = 18, 55, 91 a single id 1, fraction nonzero 0.051, 0.026, 0.046, with 13, 8, 13 connected components"

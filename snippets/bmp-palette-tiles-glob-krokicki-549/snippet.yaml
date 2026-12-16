@@ -1,0 +1,9 @@
+name: bmp-palette-tiles-glob-krokicki-549
+spec_version: 1
+summary: One uncompressed Windows BMP per file, 8 bits per pixel with a colour table or 24 bits per pixel, from zip members or an HTTP directory chosen by glob (or plain URLs), stacked along z. An 8-bit file is read by its colour table - every entry grey gives a grey plane (zyx, the table's greys, which are the stored bytes under the usual table of entry i = grey i), any coloured entry gives R, G, B planes (zcyx); a 24-bit file gives R, G, B planes (zcyx). Every file of an array must give the first file's plane. Reads only the stored rows a region needs.
+formats: [other]
+containers: [zip, http]
+params: {}
+requires: [numpy]
+tested_on: [zenodo-16683629-candida-antifungal-brightfield]
+supersedes: null

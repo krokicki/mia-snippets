@@ -1,0 +1,10 @@
+name: n5-http-transform-grid-krokicki-521
+spec_version: 1
+summary: "One dataset of an N5 container stored as plain objects under an HTTP(S) URL (the dataset's directory or its attributes.json; a bucket over https, no directory listing needed), optionally presented on the voxel grid of another N5 dataset (grid), placed by the scale and translate that the COSEM/CellMap `transform` attribute gives both (on the dataset, or for its path in the multiscales of the group above it), so a label that is an offset block of its raw pairs with it; outside its own extent it reads as 0. Read block object by block object, <dataset>/<x>/<y>/<z>: attributes.json gives dimensions, blockSize, dataType and compression (raw, gzip, bzip2, xz, zstd, blosc); dimensions x,y(,z) are presented as (z)yx; a block the server answers 404 for reads as 0. Voxel size from transform.scale, else pixelResolution times the downsampling factors. A url that names a group lists the datasets under it."
+formats: [n5]
+containers: [http, s3]
+params:
+  grid: {type: str, required: false, doc: "url of another N5 dataset (its directory or its attributes.json), normally the raw dataset this label pairs with. The array then has that dataset's shape: its voxel 0 sits at index (translate - grid translate) / scale, both from the `transform` attribute of the two datasets (same scale and a whole-voxel shift required; an error lists the scale and translate of every dataset of both multiscale groups), and every voxel outside its own extent reads as 0. For a label that is an offset block of its raw, or to have a same-shape label's placement checked; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-22802384-aic-desmosome-3-manual-organelles-fib-sem]
+supersedes: null

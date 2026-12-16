@@ -1,0 +1,21 @@
+record: figshare-26513119-jrc-hela-h89-1-nuclei-fib-sem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 70cf85be34f6e2a018031a38792990878160415e
+raw:
+  - snippet: ome-zarr2-http-grid-repeat-krokicki-374
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-h89-1/jrc_hela-h89-1.zarr/recon-1/em/fibsem-uint16/s2/.zarray"]
+    params: {}
+labels:
+  - snippet: ome-zarr2-http-grid-repeat-krokicki-374
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-h89-1/jrc_hela-h89-1.zarr/recon-1/labels/inference/segmentations/nuc/s0/.zarray"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-h89-1/jrc_hela-h89-1.zarr/recon-1/em/fibsem-uint16/s2/.zarray"}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "ome-zarr2-http-grid-repeat-krokicki-374 for both arrays: the record's arrays are levels of OME-Zarr v2 multiscale images (NGFF 0.4, zstd chunks, dimension_separator '/') on the janelia-cosem-datasets S3 bucket, read over https without a directory index, and no level of the label has the voxel grid of a level of the EM (label z 32 / y 64 / x 64 nm and coarser, EM isotropic), so the label only pairs with the raw when its voxels are repeated onto a finer EM level; without grid the snippet reads the EM level as it is stored"
+  - "urls are level arrays with '/.zarray' appended: the snippet takes a level's directory or its .zarray, and the .zarray is an object that exists, so a whole-file fetch of a binding url gets a file with validators instead of the directory's 404"
+  - "raw: em/fibsem-uint16 level s2 (zyx 1544x250x1562 uint16, scale 32 nm, translation 12 nm), not the draft's s3 (64 nm): s2 is the coarsest EM level whose voxels are no larger than the label's on any axis, so it shows every stored label voxel (z once, y and x twice); on s3 every second z plane of the label would have to be dropped, which the snippet refuses. The finer s1 (16 nm) and s0 (8 nm, the level the record describes) fit as well, with the label repeated 2x4x4 and 4x8x8, and add no label detail"
+  - "label: labels/inference/segmentations/nuc level s0 (zyx 1544x125x781 uint8, scale z 32 / y 64 / x 64 nm, translation 15 / 30 / 30 nm), the label's finest level"
+  - "grid on the label = the raw level it pairs with: the label opens as zyx 1544x250x1562, grid voxel (z, y, x) showing stored voxel (z, y // 2, x // 2). Read as voxel centres, the two multiscales put the label's first voxel 3 nm (z) and 2 nm (y, x) after the EM s2's (edges at -1 / -2 / -2 nm against -4 nm); the snippet rounds that to no shift, which leaves the label 0.094 (z) and 0.031 (y, x) of its own voxel from where its metadata puts it, the sub-voxel difference the issue reports. Its extent is the grid's exactly (1544, 2 x 125, 2 x 781)"
+  - "label_key manual_gt-nucleus-instance and segmentation_type instance, not the draft's manual_gt-nucleus-semantic / binary: the whole of s0 holds the values 0, 1 (z 396-865, 4,910,640 voxels) and 2 (z 0-200, 1,120,732 voxels), one id per nucleus, and nuc/.zattrs says cellmap annotation_type instance_segmentation (absent 0, unknown 255; no 255 is stored); the record's {0, 1} is one central crop, which meets only nucleus 1. 'manual' is the record's annotations.source as the draft has it; the label's path is labels/inference/segmentations, which the binding cannot settle"

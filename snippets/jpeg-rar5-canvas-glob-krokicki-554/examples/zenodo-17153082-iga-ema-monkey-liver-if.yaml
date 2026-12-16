@@ -1,0 +1,32 @@
+record: zenodo-17153082-iga-ema-monkey-liver-if
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 74cc559246efd997cd339ad9a8acfc3e237e3f6c
+raw:
+  # raw 0: grayzone, 50 images, 796 x 1178 to 986 x 1179 (height x width)
+  - snippet: jpeg-rar5-canvas-glob-krokicki-554
+    urls: ["https://zenodo.org/api/records/17153082/files/data.rar/content"]
+    params: {glob: "ema2_4classseperation_5CV/train/grayzone/*.jpg", canvas: [986, 1179], channels: [1]}
+  # raw 1: negative, 149 images, heights 975 to 986, widths 1169 to 1182
+  - snippet: jpeg-rar5-canvas-glob-krokicki-554
+    urls: ["https://zenodo.org/api/records/17153082/files/data.rar/content"]
+    params: {glob: "ema2_4classseperation_5CV/train/negative/*.jpg", canvas: [986, 1182], channels: [1]}
+  # raw 2: positive-strong, 85 images, heights 978 to 987, widths 1171 to 1182
+  - snippet: jpeg-rar5-canvas-glob-krokicki-554
+    urls: ["https://zenodo.org/api/records/17153082/files/data.rar/content"]
+    params: {glob: "ema2_4classseperation_5CV/train/positive-strong/*.jpg", canvas: [987, 1182], channels: [1]}
+  # raw 3: positive-weak, 84 images, heights 976 to 988, widths 1171 to 1181
+  - snippet: jpeg-rar5-canvas-glob-krokicki-554
+    urls: ["https://zenodo.org/api/records/17153082/files/data.rar/content"]
+    params: {glob: "ema2_4classseperation_5CV/train/positive-weak/*.jpg", canvas: [988, 1181], channels: [1]}
+labels: []
+reasons:
+  - "jpeg-rar5-canvas-glob-krokicki-554 instead of the draft's jpeg-rar5-csv-box-rows-krokicki-213: data.rar is a RAR 5 archive of JPEGs (record notes) whose images differ in size (record shape_varies true), and krokicki-213 wants every image of an array to have the first one's size: it failed at negative/n85.jpg (983 x 1174) after grayzone/x1.jpg (981 x 1171). The 368 images of the 4-class folder have 90 sizes, heights 796 to 988 and widths 1169 to 1182 (the frame header of every one was read), so they cannot be split into arrays of one size each. This snippet puts each image on a canvas"
+  - "urls: the archive's plain url (record download_url), the members named by params.glob as in the draft, not <url>::<glob>: that form is a zip member's address"
+  - "four raws, one per class folder of ema2_4classseperation_5CV/train, instead of the draft's one glob ema2_4classseperation_5CV/train/*/*.jpg: the record's only annotation is the class, which the parent folder name gives (record alignment_notes: 'Class = parent folder name'), and a binding has no per-image class label, so one raw per folder keeps the class with every crop (crop.json names the raw, the raw's glob names the folder). 50 + 149 + 85 + 84 = 368 members, each image once: the record says the 2- and 3-class folders are copies of the same images and only the 4-class folder has all 368, so the other two folders are not bound. Each raw is a z stack of independent images in member name order (as strings: x1.jpg, x10.jpg, x11.jpg, ...), not a volume (record dimensionality 2D)"
+  - "canvas per raw: the largest height and the largest width among the folder's members, from the snippet's own error for the folder's glob bound without canvas (every folder has 149 members at most, so every member's frame header is read and the statement is complete): grayzone [986, 1179], negative [986, 1182], positive-strong [987, 1182], positive-weak [988, 1181]. Each image sits unchanged at the top left corner of its plane with 0 below and to the right of it; nothing is cropped or resampled, and a member that did not fit would raise when read"
+  - "the planes are padded, by little: over the four raws 99.0% of the canvas pixels are image pixels. The fill is a strip of 0 to 12 rows at the bottom and 0 to 13 columns at the right of a plane, except on grayzone/x19.jpg, which is 796 x 1178 (the only image under 975 rows) and leaves 190 rows of 0 on its plane. The 0 is not data. A crop drawn at the bottom or right edge of a plane can hold a few rows or columns of it"
+  - "channels [1] (green), leaving out red and blue: the files are 8-bit RGB JPEGs (baseline, JFIF) of a FITC-type stain whose signal is in the green sample (record alignment_notes: sample means R 1.9, G 95.5, B 2.1; measured here on 16 images: R 1.3 to 3.2, G 49 to 177, B 1.2 to 3.7). The harness draws one c plane per crop, and the content filter passes the red and blue planes: harness crop --n 8 with all three samples as c made 8 crops of red planes with median 1 and p99 14 to 17, which is what JPEG chroma subsampling leaves of the green image, not a channel of the microscope. With channels [1] the same 8 boxes have medians of 92 to 216. The record's channels: 3 counts the JPEG's samples; a human should decide whether the red and blue samples are wanted as well (channels [0, 1, 2], or no channels param)"
+  - "dtype uint8, values 0 to 255 as the JPEG decodes (record dtype and value_range); axes zcyx with c of length 1"
+  - "no labels bound: the record's annotations are image-level classes given by the folder name; there are no masks, boxes or points to bind"
+  - "voxel size: none; the record's voxel_size_nm is null (the JPEGs carry only the JFIF default density of 96 dpi, no calibration) and the snippet reports None"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

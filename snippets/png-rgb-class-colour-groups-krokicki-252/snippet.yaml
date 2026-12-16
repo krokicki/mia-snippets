@@ -1,0 +1,11 @@
+name: png-rgb-class-colour-groups-krokicki-252
+spec_version: 1
+summary: One colour-coded mask PNG per file (8-bit RGB, flat colours) from plain URLs, zip members or files chosen by glob, stacked along z (zyx, yx for one file), read as uint8 class ids where several exact colours may be one class - `classes` lists the colours of each id in turn, for masks whose annotators painted the same class in a different red or green from file to file. A colour that no entry lists raises, the error giving every colour of that file with its pixel count; without `classes` the open raises with the colours of five files. `pair_urls` checks that the files pair by name with the raw array's.
+formats: [png]
+containers: [zip, http]
+params:
+  classes: {type: list, required: false, doc: "needed (the open raises without it, listing the colours of five files spread through the stack with their pixel counts): one entry per class id, id 0 first, each entry the list of the exact [r, g, b] colours (integers 0..255) painted for that id, e.g. [[[0, 0, 0]], [[255, 0, 0], [214, 24, 24]], [[0, 255, 9], [29, 168, 12]]] reads black as 0, both reds as 1 and both greens as 2. Entry 0 is the background or unannotated colour, which the harness treats as unlabelled. At most 255 entries, no colour twice. Every colour in the files must be listed: a pixel of any other colour raises at read, and the error lists that file's colours with their pixel counts and ids. Say in the binding's reasons where the grouping and the meaning of each id come from"}
+  pair_urls: {type: list, required: false, doc: "the urls of the array this one pairs with (a label's raw), as that array's binding lists them. open_array expands them as it expands its own urls and raises unless both name as many files and plane k's file has the same name on both sides, folders and extension left out (images/V0/0115.png and annotations/V0/0115.png pair); the error names the first plane that differs and the names found on one side only. No file of the paired array is read"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-18868353-dnai-dna-fiber-tiles]
+supersedes: null

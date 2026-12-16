@@ -1,0 +1,81 @@
+record: bbbc031-synthetic-24-well-plate-phenotypes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: fbb06400ebc8075f71f85f6db3f15e625804045f
+raw:
+- snippet: png-yolo-zip-glob
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_dataset.zip::BBBC031_v1_dataset/Images/*_CELLMASK.png
+  params: {}
+labels:
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_dataset.zip::BBBC031_v1_dataset/Masks/*_CELLMASK.tiff
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_dataset.zip::BBBC031_v1_dataset/Masks/*_NUCLMASK.tiff
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: csv-image-cell-points-png-glob-krokicki-492
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_DatasetGroundTruth.csv
+  - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_dataset.zip::BBBC031_v1_dataset/Images/*_CELLMASK.png
+  params:
+    value: CellIdx
+  pairs_with: 0
+  label_key: auto_pred-cell-points
+  segmentation_type: instance
+reasons:
+- >-
+  raw png-yolo-zip-glob with a zip member glob over BBBC031_v1_dataset/Images/*_CELLMASK.png, the draft's: the
+  record's raw array is 216 RGB PNGs of 950x950x3 uint8 (technical.arrays, shape_varies false) as zip members;
+  the snippet keeps the RGB samples as c and stacks one file per z plane (zcyx 216x3x950x950), so the whole set
+  is bound, not the one sampled image. The image PNGs themselves carry the _CELLMASK suffix (record
+  technical.notes).
+- >-
+  labels 0 and 1, tiff-zip-glob-rgb with member globs over BBBC031_v1_dataset/Masks/*_CELLMASK.tiff and
+  *_NUCLMASK.tiff, the draft's: single-page 950x950 uint8 packbits TIFFs (YX, no sample axis, so no samples
+  param), 216 of each kind, one file per z plane (zyx). Each mask has the same file stem as its image (record
+  alignment_notes), so the three globs sort to the same well/site order. label_key auto_pred-cell-semantic and
+  auto_pred-nucleus-semantic and segmentation_type binary as drafted (annotations.source automatic; the sampled
+  masks hold only 0 and 255).
+- >-
+  label 2, csv-image-cell-points-png-glob-krokicki-492 for the record's third array, which the draft left
+  unbound because no catalog snippet reads this table: BBBC031_v1_DatasetGroundTruth.csv is one ';'-separated
+  table for all 216 images (header ImageName;CellIdx;LocationX;LocationY;...;ProcessID;..., 8,640 rows, 40 per
+  image). Its urls are the table and then the raw's own image glob, so its planes are the raw's planes: a
+  glob's files sorted by name, which for names that all end _CELLMASK.png is the raw snippet's order by stem. A
+  row goes on the plane of the image whose file name starts with its ImageName (<ImageName>_CELLMASK.png, record
+  alignment_notes); the snippet refuses an image without rows or an ImageName without an image, and here all 216
+  pair. zyx uint8 216x950x950, 40 marked pixels in every plane.
+- >-
+  positions as the snippet reads them, pixel (row LocationY - 1, column LocationX - 1), taken from the files:
+  LocationX and LocationY are whole numbers from 1 to 950 on a 950-pixel grid (13 rows each at 950, which
+  counted from 0 would be outside the image), so they are counted from 1 and nothing is rounded. Read so, all
+  8,640 points lie inside the nucleus mask of their image (258 with x and y swapped). The masks do not decide
+  more than that: the rows that stay in the image when read from 0 are all in a nucleus too, and a nucleus's
+  centroid is on average 0.73 pixels right of and below the marked pixel (snippet README, "Checked on
+  BBBC031"). The marked pixel is the one the table names, within one pixel of the drawn centre.
+- >-
+  value CellIdx with segmentation_type instance: each marked pixel holds its cell's number in its image (1..40
+  in every image, restarting in every plane), so every nonzero id is one cell. label_key auto_pred-cell-points
+  by rule: annotations.source automatic -> auto_pred, the objects are cells, encoding points-table -> points.
+  The binding schema has no points type: a cell is ONE pixel, a position and not an outline (the outlines are
+  labels 0 and 1), and 0 means 'no cell location here'. No radius, so a point marks exactly its pixel, which
+  is all the table states.
+- >-
+  not bound, for a human to decide: the table's ProcessID (1..7, the simulated process a cell belongs to; the
+  record gives the classes no names, classes null). The same entry with value ProcessID and segmentation_type
+  semantic gives it as class ids on the same pixels and passes smoke (216x950x950 uint8); it would need a second
+  label_key, and the rule gives one for this table. The table's colour, shape and regression-plane columns are
+  fractions and are not pixels of a label.
+- >-
+  voxel size: none of the three snippets reports one (record voxel_size_nm null; the images are simulated).
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.

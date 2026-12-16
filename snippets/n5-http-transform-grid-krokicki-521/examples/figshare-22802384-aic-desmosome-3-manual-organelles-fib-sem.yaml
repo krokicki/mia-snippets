@@ -1,0 +1,21 @@
+record: figshare-22802384-aic-desmosome-3-manual-organelles-fib-sem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: fa68e88c5b379d6aeab14afdec6074cd261fb7c7
+raw:
+  - snippet: n5-http-transform-grid-krokicki-521
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/aic_desmosome-3/aic_desmosome-3.n5/em/fibsem-uint8/s0/attributes.json"]
+    params: {}
+labels:
+  - snippet: n5-http-transform-grid-krokicki-521
+    urls: ["https://janelia-cosem-datasets.s3.amazonaws.com/aic_desmosome-3/aic_desmosome-3.n5/labels/DSM-3_2-2_simple-seg/s0/attributes.json"]
+    params: {grid: "https://janelia-cosem-datasets.s3.amazonaws.com/aic_desmosome-3/aic_desmosome-3.n5/em/fibsem-uint8/s0/attributes.json"}
+    pairs_with: 0
+    label_key: unknown-organelle-semantic
+    segmentation_type: semantic
+reasons:
+  - "n5-http-transform-grid-krokicki-521 for both arrays: they are datasets of an N5 container kept as plain objects in an S3 bucket read over https (no directory index; blosc-zstd blocks), which the zip and tar.gz N5 readers of the issue's draft cannot open, and the label is an offset block of the raw that pairs with it only when it is placed on the raw's grid, which n5-http-krokicki-244 (no grid) cannot do"
+  - "urls are the datasets with '/s0/attributes.json' appended to the record's sample urls (the https form of its s3:// download_url), not the draft's group urls with a `dataset` param: this snippet takes a dataset's directory or its attributes.json, the group url raises with its datasets listed, and attributes.json is an object that exists, so a whole-file fetch of a binding url gets a file with validators instead of the directory's 404"
+  - "raw: em/fibsem-uint8/s0, the full-resolution level the record describes: zyx 12101x3233x3736 uint8, transform scale 4 nm and translate 0, the record's shape and imaging.voxel_size_nm; no params"
+  - "label: labels/DSM-3_2-2_simple-seg/s0, the record's label array (zyx 2017x1001x1868 uint8), the level with the raw's 4 nm scale; the record's other 19 label groups and lm/ are not described as arrays and are not bound"
+  - "grid on the label = the raw dataset it pairs with: the label's transform gives translate (z, y, x) 8068, 5656, 7472 nm at scale 4 nm against the raw's 0, so its voxel 0 is raw index (2017, 1414, 1868), a whole-voxel shift (the record's alignment: offset), and the block lies inside the raw (z 2017-4033, y 1414-2414, x 1868-3735). It then opens as 12101x3233x3736 and pairs shape for shape; outside the block it reads 0, not annotated there. Checked on crops: the outlines follow the plasma membranes and desmosome plaques of the EM"
+  - "label_key unknown-organelle-semantic and segmentation_type semantic, as in the issue's draft: annotations.source mixed -> unknown; the label holds the ids 0-5 and 7 (record value_range 0-7, encoding semantic-ids), several components per id on a plane, and neither the record nor the N5 attributes document the id -> class map, so the class is the generic organelle"

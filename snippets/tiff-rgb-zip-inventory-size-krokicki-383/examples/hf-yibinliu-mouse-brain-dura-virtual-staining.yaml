@@ -1,0 +1,76 @@
+record: hf-yibinliu-mouse-brain-dura-virtual-staining
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: d8e14193da87ff2b60596ddf56486a9a6deb22e4
+raw:
+  # raws 0 to 4: Bright_Field, R, G, B as c; one array per size
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Bright_Field/*.tif"]
+    params: {size: [875, 1400], count: 24}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Bright_Field/*.tif"]
+    params: {size: [891, 1188], count: 120}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Bright_Field/*.tif"]
+    params: {size: [891, 1426], count: 311}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Bright_Field/*.tif"]
+    params: {size: [1200, 1600], count: 564}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Bright_Field/*.tif"]
+    params: {size: [1200, 1920], count: 316}
+  # raws 5 to 9: DAPI, sample 2 (blue); one array per size
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/DAPI/*.tif"]
+    params: {size: [875, 1400], sample: 2, count: 24}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/DAPI/*.tif"]
+    params: {size: [891, 1188], sample: 2, count: 120}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/DAPI/*.tif"]
+    params: {size: [891, 1426], sample: 2, count: 311}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/DAPI/*.tif"]
+    params: {size: [1200, 1600], sample: 2, count: 564}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/DAPI/*.tif"]
+    params: {size: [1200, 1920], sample: 2, count: 316}
+  # raws 10 to 12: IBA1, sample 0 (red); one array per size
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/IBA1/*.tif"]
+    params: {size: [875, 1400], sample: 0, count: 24}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/IBA1/*.tif"]
+    params: {size: [891, 1188], sample: 0, count: 120}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/IBA1/*.tif"]
+    params: {size: [891, 1426], sample: 0, count: 311}
+  # raws 13 to 14: CD206, sample 1 (green); one array per size
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/CD206/*.tif"]
+    params: {size: [1200, 1600], sample: 1, count: 446}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/CD206/*.tif"]
+    params: {size: [1200, 1920], sample: 1, count: 255}
+  # raw 15: LYVE1, sample 0 (red)
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/LYVE1/*.tif"]
+    params: {size: [1200, 1600], sample: 0, count: 279}
+  # raws 16 to 17: Neutrophil, sample 0 (red); one array per size
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/Neutrophil/*.tif"]
+    params: {size: [1200, 1600], sample: 0, count: 184}
+  - snippet: tiff-rgb-zip-inventory-size-krokicki-383
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/Neutrophil/*.tif"]
+    params: {size: [1200, 1920], sample: 0, count: 237}
+labels: []
+reasons:
+  - "tiff-rgb-zip-inventory-size-krokicki-383 instead of the draft's image-tiles-glob-krokicki-9: that snippet needs files of one shape, and the 1,335 Bright_Field files have five sizes and 3 or 4 samples per pixel (its read of FOV039_00X_BF.tif, uint8 (3, 1200, 1920), failed against the first file's (4, 875, 1400)). This snippet makes one array of the files of one height and width and drops the 4th sample, so a 3-sample and a 4-sample file of one size share an array"
+  - "sizes from the deposit's table, not from the files: every TIFF member of the zip is deflated (not stored, as the issue's report had it) and keeps its IFD at the end of the file, so no size can be read without fetching a whole file. The snippet reads preprocessing_reports/raw_inventory.csv (inventory, left at its default), which lists path, height, width, stored_channels and dtype for all 4,526 TIFFs, and checks each file against its row when the file is read"
+  - "urls: member globs in the record's one zip (download_url), as in the draft. raw_data/*/Bright_Field/*.tif, raw_data/*/DAPI/*.tif and raw_data/*/IBA1/*.tif match the 1,335, 1,335 and 455 files of those folders. CD206, LYVE1 and Neutrophil are also names of folders above the channel folders (Dura/CD206/, Dura/LYVE1/, Dura/Neutrophil/) and `*` crosses `/`, so raw_data/*/CD206/*.tif would match 1,061 files, brightfield and DAPI among them; raw_data/*/Dura/*/CD206/*.tif, .../LYVE1/*.tif and .../Neutrophil/*.tif match the 701, 279 and 421 files that the table's channel column counts for them. The 195 LYVE1 files named *_Neutrophil.tif lie in LYVE1_CD206/LYVE1/ and are chosen by their folder"
+  - "size on every raw, one array per size: without size the snippet's error states them, for Bright_Field '[875, 1400] (24 files: 24 of 4 samples), [891, 1188] (120 files: 120 of 4 samples), [891, 1426] (311 files: 311 of 4 samples), [1200, 1600] (564 files: 564 of 3 samples), [1200, 1920] (316 files: 316 of 3 samples)'; DAPI has the same five, IBA1 the three brain sizes, CD206 [1200, 1600] (446) and [1200, 1920] (255), LYVE1 [1200, 1600] (279), Neutrophil [1200, 1600] (184) and [1200, 1920] (237). Every file is in one array: 1,335 + 1,335 + 455 + 701 + 279 + 421 = 4,526. No plane is padded, cropped or resampled"
+  - "raws 0 to 4, Bright_Field, no sample: R, G and B are the c axis (zcyx, c = 3, the record's channels: 3). The record's shape has 4 samples (RGBA); the 4th is alpha, 255 at every pixel of the 75 four-sample files read in the test, and the snippet drops it and raises on a file where it is not 255. z is the order of the member names within one size, a stack of independent fields (record dimensionality 2D), not depth"
+  - "raws 5 to 17, the fluorescence folders, bound as further raws with sample: the record calls them target and they are intensity pictures of one stain each, not label arrays, so there are no labels. sample is the deposit README's 'Target channel indices: DAPI=2 (blue), CD206=1 (green), IBA1/LYVE1/Neutrophil=0 (red)', which is also target_channel in preprocessing_reports/pairs.csv (2 for all 1,335 DAPI pairs, 1 for 701 CD206, 0 for 455 IBA1, 421 Neutrophil and 279 LYVE1). In the files read the mean of R, G, B is about 5, 3, 54 for DAPI, 67, 0.2, 14 for IBA1, 17, 69, 2 for CD206, 46, 5, 9 for LYVE1 and 27, 1, 6 for Neutrophil. The other two samples are not in these arrays; a human should decide whether the pseudocoloured pictures are wanted whole (no sample) or the fluorescence folders left out"
+  - "no pairing: a fluorescence file and the Bright_Field file of the same field are separate planes of separate arrays. Within one size the DAPI planes are in the order of the Bright_Field planes only where the file names sort alike; preprocessing_reports/pairs.csv lists the pairs, and the binding format has no place for them"
+  - "count on every raw: the number of files of its size, so that a glob that matches more than it seems to, or a changed zip, fails at open"
+  - "voxel size: none. The record's voxel_size_nm is null, the deposit says 'No physical pixel calibration is supplied', and the snippet reports None. Found in the test and not used: 72 of the 74 dura files read (1,200 rows) carry an OlympusSIS tag with a pixel size, 465.08 nm in 51, 232.54 nm in 20 and 930.16 nm in one, differing between the files of one array; the 73 brain files read have none. A human should decide whether those values are to be trusted"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

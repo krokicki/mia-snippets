@@ -1,0 +1,41 @@
+record: zenodo-14415968-multiorg-lung-organoids
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: the record's sample image (train, annotator A)
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/train/Normal/Plate_13/image_0/image_0.tiff"]
+    params: {}
+  # raw 1: one image of the test set (label set t0, annotator A)
+  - snippet: tiff-zip-member-krokicki-17
+    urls: ["https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/test/Normal/Plate_4/image_0/image_0.tiff"]
+    params: {}
+labels:
+  - snippet: box-corners-json-tiff-grid-krokicki-230
+    urls:
+      - "https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/train/Normal/Plate_13/image_0/image_0_Annotator_A.json"
+      - "https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/train/Normal/Plate_13/image_0/image_0.tiff"
+    params: {count: 151}
+    pairs_with: 0
+    label_key: unknown-organoid-instance
+    segmentation_type: instance
+  - snippet: box-corners-json-tiff-grid-krokicki-230
+    urls:
+      - "https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/test/Normal/Plate_4/image_0/image_0_t0_A.json"
+      - "https://zenodo.org/records/14415968/files/multiorg.zip::multiorg/test/Normal/Plate_4/image_0/image_0.tiff"
+    params: {count: 135}
+    pairs_with: 1
+    label_key: unknown-organoid-instance
+    segmentation_type: instance
+reasons:
+  - "raw 0, as in the draft: the record's sample image, one single-page uint16 yx OME-TIFF inside multiorg.zip, read by tiff-zip-member-krokicki-17 with no params (5720 x 6384, the record's shape; the member is deflated, so it is staged whole, 29.2 MB). Voxel size 1290 nm in y and x from the file's OME PhysicalSizeY/X 1.29 um, the record's value"
+  - "raw 1, added to the draft: test/Normal/Plate_4/image_0 (5720 x 6385, 42.1 MB), so that the binding also reads a file of the test set, whose box JSON is named image_N_t0_A.json instead of image_N_Annotator_A.json. Its JSON has the same form. The record gives no url for it; the member names are from the zip's directory (harness list)"
+  - "labels: box-corners-json-tiff-grid-krokicki-230 instead of the draft's roi-json-outlines-tiff-grid, which refuses the file. The JSON beside each TIFF is a dict of box id -> four corner points, and this snippet fills each box on the grid of the TIFF named as its second url (shape from the TIFF's header, the same member the raw stages, so it is fetched once). Each label's urls are the JSON and the TIFF of the same image_N/ directory (record alignment_notes)"
+  - "points are [row, col], not [x, y] (record alignment_notes; the zip's dataset-metadata.json calls a point's numbers 'minimum row value' and 'minimum column value'). Checked on the pixels of both images: the mean standard deviation of the raw inside the boxes is 353 as [row, col] against 115 as [col, row], 170 and 198 with rows or columns flipped and 83 at random places (raw 0), and 256 against 86, 100, 100 and 75 (raw 1); drawn over a 900 x 900 window of raw 0, each of the 24 boxes frames an organoid. The snippet has no param for the order: it reads [row, col] only and fails at open when a box leaves the grid. All boxes lie inside (rows 225..5295 and columns 693..5762 of 5720 x 6384; rows 258..5272 and columns 721..5803 of 5720 x 6385)"
+  - "instance ids: each box is filled with its key + 1 (the keys are the file's box ids, 0..150 and 0..134; 0 is background), uint16. Where boxes overlap the smaller one is on top (6 pairs overlap in raw 0, 1 in raw 1); every box keeps pixels. The boxes cover 1.19 % and 1.40 % of the image"
+  - "count 151 and 135: the boxes each file holds now (151 is the record's number), so that a changed file fails at open instead of giving other ids"
+  - "one annotator per image, so one label per raw and no label_key clash: the match report expected two JSONs per image (annotators A and B), but the zip's directory has 411 image directories with exactly one .tiff and one .json each (train: 196 _Annotator_A, 160 _Annotator_B; test: 22 _t0_A, 33 _t0_B). The suffix names the one annotator who labelled that image; the second rater's label sets of the paper are not in this archive (record notes: only the test0 label set). Which annotator made a label is in the file name only, not in the label_key"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type and no label-key kind. As in the catalog's other box bindings (svs-coco-boxes-i308, png-csv-boxes-table), the boxes are bound as instance: each is a filled rectangle around one organoid, not its outline, and a consumer must not take it for a pixel-accurate mask. Background 0 means 'no box': in the window looked at, many small objects have none (the dataset boxes organoids, not every cell or debris). There is one class, so a semantic form would be the same boxes filled with 1 and is not bound"
+  - "label_key unknown-organoid-instance is the draft's: annotations.source mixed -> unknown, class organoid from the record's classes. A human should confirm the source word"
+  - "the other 409 images bind the same way, one raw (tiff-zip-member-krokicki-17) and one label per image directory, each label with its own JSON and TIFF urls; their shapes differ, so they cannot share an array. Not bound here: the record gives urls for the sample only, and every image is a 29 to 46 MB fetch. For 75 of the 411 images the box JSON was read against its TIFF's header shape (snippet README): all open, none of their 11,425 boxes leaves its grid, and 3 boxes have no height or width and paint nothing. The other 336 JSONs were not read; one with a box over its image's edge would fail at open, naming the box"
+  - "the label dtype warning is expected: the record's label dtype is 'unknown' because boxes have none; the painted ids are uint16"

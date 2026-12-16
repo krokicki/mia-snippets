@@ -1,0 +1,56 @@
+record: figshare-22179311-dmid-esd-darkfield-erythrocyte-spirochaete
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: the 166 images that fit 526x710 (height x width)
+  - snippet: png-rar5-canvas-glob-krokicki-452
+    urls: ["https://ndownloader.figshare.com/files/40122634"]
+    params: {members: "DMID-ESD/original images/*.png", stems_in: "DMID-ESD/masks/*.png", canvas: [526, 710], skip_larger: true, count: 166}
+  # raw 1: the 100 images that fit 808x1046 and not 526x710
+  - snippet: png-rar5-canvas-glob-krokicki-452
+    urls: ["https://ndownloader.figshare.com/files/40122634"]
+    params: {members: "DMID-ESD/original images/*.png", stems_in: "DMID-ESD/masks/*.png", canvas: [808, 1046], skip_larger: true, skip_fitting: [526, 710], count: 100}
+  # raw 2: the 68 images that fit 1148x1280 and not 808x1046
+  - snippet: png-rar5-canvas-glob-krokicki-452
+    urls: ["https://ndownloader.figshare.com/files/40122634"]
+    params: {members: "DMID-ESD/original images/*.png", stems_in: "DMID-ESD/masks/*.png", canvas: [1148, 1280], skip_larger: true, skip_fitting: [808, 1046], count: 68}
+  # raw 3: the 32 images that do not fit 1148x1280 (the largest 1324 high, the widest 1805 wide)
+  - snippet: png-rar5-canvas-glob-krokicki-452
+    urls: ["https://ndownloader.figshare.com/files/40122634"]
+    params: {members: "DMID-ESD/original images/*.png", stems_in: "DMID-ESD/masks/*.png", canvas: [1324, 1805], skip_fitting: [1148, 1280], count: 32}
+labels:
+  - snippet: png-rar5-canvas-glob-krokicki-452
+    urls: ["https://ndownloader.figshare.com/files/40122634"]
+    params: {members: "DMID-ESD/masks/*.png", stems_in: "DMID-ESD/original images/*.png", canvas: [526, 710], skip_larger: true, count: 166, equal_samples: true}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-rar5-canvas-glob-krokicki-452
+    urls: ["https://ndownloader.figshare.com/files/40122634"]
+    params: {members: "DMID-ESD/masks/*.png", stems_in: "DMID-ESD/original images/*.png", canvas: [808, 1046], skip_larger: true, skip_fitting: [526, 710], count: 100, equal_samples: true}
+    pairs_with: 1
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-rar5-canvas-glob-krokicki-452
+    urls: ["https://ndownloader.figshare.com/files/40122634"]
+    params: {members: "DMID-ESD/masks/*.png", stems_in: "DMID-ESD/original images/*.png", canvas: [1148, 1280], skip_larger: true, skip_fitting: [808, 1046], count: 68, equal_samples: true}
+    pairs_with: 2
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-rar5-canvas-glob-krokicki-452
+    urls: ["https://ndownloader.figshare.com/files/40122634"]
+    params: {members: "DMID-ESD/masks/*.png", stems_in: "DMID-ESD/original images/*.png", canvas: [1324, 1805], skip_fitting: [1148, 1280], count: 32, equal_samples: true}
+    pairs_with: 3
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "png-rar5-canvas-glob-krokicki-452 instead of the draft's tiff-rar5-glob-krokicki-133: the record's only data URL is one RAR 5 archive (DMID-ESD.rar) whose images are PNG members, 365 of the 366 originals and all masks RAR-compressed, and krokicki-133 reads TIFF members only. The url is the archive's plain url; the members are chosen by params.members"
+  - "the archive holds more than the record's listing, which came from the RAR quick-open index (7559 files): walking its headers gives 12161 files, among them 366 masks (not 274) and a folder 'DMID-ESD/label files' of 366 Pascal VOC XMLs; the archive's readme.docx states 366 originals and 366 corresponding masks. Every original has a mask of its stem and of its height and width (the snippet checks both at open)"
+  - "members: the record's path_pattern of each array. stems_in: each array names the other's glob, so raw and label keep the stems both folders have (all 366 here) and plane k of both is the k-th stem; that holds too if a mask were missing, as the record's 274 of 366 said"
+  - "the planes are padded: the 366 originals have 305 sizes, 214x309 to 1324x1805 (the record's 1188x1805 is the one file it sampled, 061.png), and an array has one shape. Each image sits unchanged in the centre of a plane of params.canvas and the rest of the plane is 0, which is not data; nothing is cropped or resampled. Four size classes, each a raw and its label with the same canvas, skip_larger and skip_fitting, hold every image once: 166 fit [526, 710]; 100 more fit [808, 1046]; 68 more fit [1148, 1280]; the last 32 are on [1324, 1805]. That leaves 42% of all plane pixels as fill, against 78% with one canvas of [1324, 1805]"
+  - "count 166, 100, 68 and 32: the planes of each array as the archive is at record_commit, so that a changed archive fails at open instead of shifting z"
+  - "equal_samples true on the labels: the masks are 8-bit RGB PNGs whose three samples are equal in every pixel of all 366 (decoded whole), with the values 0, 1 and 2 (267 masks hold all three, 78 hold 0 and 1, 21 hold 0 and 2); the array is that one value per pixel, zyx, and a pixel whose samples differed would raise at read"
+  - "segmentation_type semantic, classes 0 background, 1 erythrocytes, 2 spirochaete: the values are class ids, not object numbers (touching cells share an id). Which id is which class comes from the VOC boxes of 'DMID-ESD/label files' on every sixth image: the most frequent nonzero mask value inside a box named erythrocytes is 1 in 1275 of 1276 boxes, inside a box named spirochaete 2 in 173 of 218 (the other 45 are thin spirochaetes whose box is mostly an erythrocyte beside them); the readme lists the objects in that order (1. Erythrocytes 2. Spirochaete)"
+  - "label_key unknown-cell-semantic: both classes are cells (red blood cells and bacteria), and neither the record nor the readme says how the masks were drawn"
+  - "raw axes zcyx, c = red, green, blue as stored (8-bit RGB, darkfield colour images; the record's axes yxs with samples as c); z is a stack of independent 2D images in stem order, not depth (record dimensionality 2D). Voxel size none: the record found none and a PNG holds none"
+  - "the sub-images (DMID-ESD/sub-images/{erythrocytes,spirochaete}/*.png) are cropped single-object patches with no mapping back to the originals (record alignment_notes) and the VOC XML boxes are a second annotation of the same objects that this snippet does not read; neither is bound"

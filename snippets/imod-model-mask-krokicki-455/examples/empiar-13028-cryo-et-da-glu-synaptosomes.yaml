@@ -1,0 +1,36 @@
+record: empiar-13028-cryo-et-da-glu-synaptosomes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3ab640bcc5dc661c3788c14f3d286b2ccab78fb3
+raw:
+  - snippet: mrc-http-3
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13028/data/EMPIAR/DA/0056_0/0056_0.mrc"]
+    params: {}
+labels:
+  - snippet: imod-model-mask-krokicki-455
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13028/data/EMPIAR/DA/0056_0/0056_0.mod"]
+    params: {objects: "DA.001", y_origin: top, draw: outline}
+    pairs_with: 0
+    label_key: manual_gt-plasma_membrane-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-455
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13028/data/EMPIAR/DA/0056_0/0056_0.mod"]
+    params: {objects: "DA.001_SV.*", y_origin: top}
+    pairs_with: 0
+    label_key: manual_gt-vesicle-semantic
+    segmentation_type: binary
+  - snippet: imod-model-mask-krokicki-455
+    urls: ["https://ftp.ebi.ac.uk/empiar/world_availability/13028/data/EMPIAR/DA/0056_0/0056_0.mod"]
+    params: {objects: "DA.001_SIDE.*", y_origin: top}
+    pairs_with: 0
+    label_key: manual_gt-side_structure-semantic
+    segmentation_type: binary
+reasons:
+  - "Scope: the record's technical.sample (DA/0056_0/0056_0.mrc + 0056_0.mod) is bound. Object numbers and names are per model and differ between the deposit's folders (vesicles are *_SV.NNN in some models and *.ves.NNN in others, see the snippet's README), so each other folder needs its own model's object list read before it is bound; none is guessed here. DA-PSD/0056_4.mod is not on its tomogram's grid as deposited (README) and must stay unbound"
+  - "raw: mrc-http-3, no params. 0056_0.mrc is mode 0 with the IMOD header stamp (label 'tif2mrc'), which the snippet opens as uint8: zyx 256x1024x1024, middle plane min 0, p1 84, p50 146, p99 200, max 255. mode0 is refused on a stamped file and is not set"
+  - "voxel size: the MRC header's cell equals its sampling (1.0 A per pixel, i.e. unset; mrc-http-3 reports it as 0.1 nm) and the record's voxel_size_nm is null (two microscopes, file mapping not stated). It is not the calibration"
+  - "labels: imod-model-mask-krokicki-455 on 0056_0.mod, model image 1024x1024x256 = the raw's grid, 34 closed objects, each with a mesh and a contour on every section of its z range, no flipped-y/z flag"
+  - "y_origin: top on every label: the raw is an MRC file read in stored row order by mrc-http-3, and IMOD's y counts from an MRC's first stored row, so row = y. This is what the rejected binding had wrong: imod-model-mask takes row = ny - y (right for a TIFF raw), which mirrored every label in y, so the lines lay beside the structures. Measured on 12 planes (z 66..165): raw darkness under the outlines, in sd of the plane, with top -1.89 (plasma membrane), -1.65 (vesicles), -1.87 (side structures); with bottom -0.07, -0.02, -0.02"
+  - "objects 'DA.001': the object of that name, number 1 (83 contours, sections 73-155): the record's class 'synaptosome plasma membrane (DA / GLU / POST)'. draw: outline because the contour traces a membrane, a thin structure; filled it would be the whole synaptosome interior. Key manual_gt-plasma_membrane-semantic (annotations manual, binary). Measured: nonzero 0.091% at z=76, 0.110% at z=128, empty at z=25, 179, 230"
+  - "objects 'DA.001_SV.*': the 30 objects 2-31, named DA.001_SV.001 .. DA.001_SV.030, sections 63-179: the record's class 'synaptic vesicle (SV.NNN, one object each)'. One url, one mask: the union of all vesicles, filled (default). Key manual_gt-vesicle-semantic; per-vesicle instance ids are not kept because the snippet builds no instance map. Measured: 3 components at z=76, 9 at z=128, 1 at z=179"
+  - "objects 'DA.001_SIDE.*': the 3 objects 32-34, named DA.001_SIDE.001 .. DA.001_SIDE.003 (sections 136-153, 99-121, 93-105): the record's 'other organelles / side structures', filled (default). Class slug side_structure from the record's and the model's own wording. Measured with the vesicles' outlines above; the five planes of harness describe (z=25, 76, 128, 179, 230) fall outside these sections"
+  - "between: mesh (default) on every label: every object here has a contour on each section of its z range, so the mesh adds only where its cut differs from the contour by a pixel; no section is left 'not drawn' inside an object"

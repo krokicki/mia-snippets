@@ -1,0 +1,126 @@
+record: figshare-22126238-gt-biosensor-nanoparticles-om-sem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: fa68e88c5b379d6aeab14afdec6074cd261fb7c7
+raw:
+- snippet: tiff-rgb-csv-indexed-points-krokicki-509
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/50 nm particles/SEM/*.tif
+  params:
+    count: 120
+- snippet: tiff-rgb-csv-indexed-points-krokicki-509
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/200 nm particles/SEM/*.tif
+  params:
+    count: 251
+- snippet: tiff-rgb-csv-indexed-points-krokicki-509
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/300 nm particles/SEM/*.tif
+  params:
+    count: 230
+- snippet: tiff-rgb-csv-indexed-points-krokicki-509
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Main DL model/100 nm particles/SEM/*.tif
+  - https://ndownloader.figshare.com/files/39596812::Data available/Main DL model/100 nm particles/Annotation/*.csv
+  params:
+    images_without_table: leave_out
+    count: 1596
+labels:
+- snippet: tiff-rgb-csv-indexed-points-krokicki-509
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/50 nm particles/SEM/*.tif
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/50 nm particles/Annotation/*.csv
+  params:
+    read: points
+    count: 120
+  pairs_with: 0
+  label_key: unknown-nanoparticle-points
+  segmentation_type: instance
+- snippet: tiff-rgb-csv-indexed-points-krokicki-509
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/200 nm particles/SEM/*.tif
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/200 nm particles/Annotation/*.csv
+  params:
+    read: points
+    pair_by: numbers
+    count: 251
+  pairs_with: 1
+  label_key: unknown-nanoparticle-points
+  segmentation_type: instance
+- snippet: tiff-rgb-csv-indexed-points-krokicki-509
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/300 nm particles/SEM/*.tif
+  - https://ndownloader.figshare.com/files/39596812::Data available/Transfer learning/300 nm particles/Annotation/*.csv
+  params:
+    read: points
+    pair_by: numbers
+    count: 230
+  pairs_with: 2
+  label_key: unknown-nanoparticle-points
+  segmentation_type: instance
+- snippet: tiff-rgb-csv-indexed-points-krokicki-509
+  urls:
+  - https://ndownloader.figshare.com/files/39596812::Data available/Main DL model/100 nm particles/SEM/*.tif
+  - https://ndownloader.figshare.com/files/39596812::Data available/Main DL model/100 nm particles/Annotation/*.csv
+  params:
+    read: points
+    images_without_table: leave_out
+    count: 1596
+  pairs_with: 3
+  label_key: unknown-nanoparticle-points
+  segmentation_type: instance
+reasons:
+- >-
+  tiff-rgb-csv-indexed-points-krokicki-509 for the four SEM raws instead of the draft's
+  tiff-json-class-points-glob-i311: an example binding names the snippet it tests throughout, and this snippet
+  reads the same members (single-page RGB uint8 TIFF, 1094x1536x3, uncompressed; record axes yxs) into the same
+  arrays, zcyx with the samples as c 0..2, one image per z plane. z is a stack of independent fields of view,
+  not depth (record dimensionality 2D). One raw per particle-size set, as in the draft
+- >-
+  the draft's fifth raw (the 50 nm OM JPEGs, jpeg-zip-glob) is left out of this example: this snippet reads no
+  JPEG, no label pairs with the OM crops (the points are in SEM pixels) and their size varies with the
+  magnification. jpeg-zip-glob read them in the draft (120 x 3 x 21 x 31) and can be bound beside these arrays
+- >-
+  one label per raw, read: points, from the Annotation CSV of each image: no header, lines index,x,y (the
+  running number from 1, then column and row in SEM pixels, whole or half numbers), and in 2,080 of the 2,197
+  files a last line GT,<n> that the record and the match report did not mention; n is the file's number of
+  points in every one of them. A label's urls are its raw's image glob plus the CSV glob, so its planes are the
+  raw's images in the raw's order, each on the grid its own TIFF header gives (record alignment same-grid,
+  encoding points-table). The draft's label (png-mask-csv-points-tiff-grid on one file pair) is replaced
+- >-
+  pair_by numbers on the 200 nm and 300 nm labels: there the SEM files are named 1_<n>.tif and the tables (and
+  OM crops) <size>_1_<nnn>.csv (1_17.tif, 200_1_017.csv), so the record's rule "same file stem" holds for the
+  50 nm and 100 nm sets only. The snippet pairs an image with the table whose stem's whole numbers end with the
+  image's, and refuses to open unless that is one to one (251 and 230 pairs; the 300 nm set has no 1, 6, 14 and
+  66 on either side). Checked on the pixels: drawn on 1_17.tif the 69 points of 200_1_017.csv sit on the centres
+  of the particles, and over all images the SEM grey value at the points is 114.3 (200 nm) and 99.3 (300 nm)
+  against 86.6 and 86.2 at the points of the table before
+- >-
+  images_without_table leave_out on the 100 nm raw and its label, both with the SEM and Annotation globs: 18 of
+  the 1,614 SEM images have no CSV (1_037, 1_038, 4_115, 5_001, 5_162, 5_223, 6_110, 7_044, 7_115, 7_132, 7_170,
+  7_171, 8_001, 8_002, 8_043, 8_123, 8_126, 8_209). They are not images without particles: Dataset indexing.xlsx
+  lists 17 of them as multi-layer with more than 3 particles (5-001 is not in it), and no CSV of the deposit has
+  zero points. So they are left out of raw and label alike, which keep the same 1,596 planes, instead of being
+  read as empty planes. The globs cross the subfolders 1-8, and SEM/*.tif leaves out the nine MATLAB scripts
+  in the SEM folders
+- >-
+  count on every array (120, 251, 230, 1596): the planes each must have, from the zip's complete central
+  directory (record listing_complete), so a changed listing fails at open instead of shifting z between a raw
+  and its label
+- >-
+  placement, checked on the files: a point marks pixel (floor(y), floor(x)). 70% of the lines hold half numbers
+  (880.5,453.5), the centre of a pixel in the frame where pixel (i, j) covers x in [j, j + 1), and the smallest
+  x and y in the deposit are 0, so the coordinates count from 0. All points lie inside their 1536 x 1094 image
+  and none in the information bar at the bottom (rows 1024-1093; largest y 1022.5), which the raw keeps as
+  stored. Drawn on 50_1_003.tif and 1/1_001.tif the points sit on the particles' centres
+- >-
+  segmentation_type instance: a pixel holds its point's running number in its file (ids restart in every
+  plane), one pixel per particle at its centre. The label is a points table, not a mask: 0 means no point
+  here, not background. radius is left at 0, since the tables give no size and the particles' nominal sizes
+  are about 15 to 110 pixels across depending on the magnification, which differs from image to image
+- >-
+  label_key unknown-nanoparticle-points, the draft's key, on all four labels: the record does not say how the
+  points were made (annotations.source unknown) and gives the encoding as points-table
+- >-
+  no voxel size bound: the snippet reports none. Each TIFF states its own pixel size in its FEI Helios tag
+  ([Scan] PixelWidth, 1.35 to 13.5 nm; the record found none), but every set mixes magnifications, so no
+  array has one voxel size; the snippet's README lists them per set

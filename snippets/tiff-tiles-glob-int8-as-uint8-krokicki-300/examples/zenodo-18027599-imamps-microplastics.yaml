@@ -1,0 +1,70 @@
+record: zenodo-18027599-imamps-microplastics
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+- snippet: tiff-tiles-glob-int8-as-uint8-krokicki-300
+  urls:
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP?.tif
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP??.tif
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP???.tif
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP1???.tif
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP20[0-3]?.tif
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP204[0-6].tif
+  params: {}
+- snippet: tiff-tiles-glob-int8-as-uint8-krokicki-300
+  urls:
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP204[7-9].tif
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP20[5-9]?.tif
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP2[1-9]??.tif
+  - https://zenodo.org/records/18027599/files/CLASE_0.zip::CLASE_0/N_MP3000.tif
+  params: {}
+- snippet: tiff-tiles-glob-int8-as-uint8-krokicki-300
+  urls:
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP?.tif
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP??.tif
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP???.tif
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP1???.tif
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP2[01]??.tif
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP22[01]?.tif
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP222[0-6].tif
+  params:
+    int8_as: uint8
+- snippet: tiff-tiles-glob-int8-as-uint8-krokicki-300
+  urls:
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP222[7-9].tif
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP22[3-9]?.tif
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP2[3-9]??.tif
+  - https://zenodo.org/records/18027599/files/CLASE_1.zip::CLASE_1/MP3000.tif
+  params: {}
+labels: []
+reasons:
+- 'tiff-tiles-glob-int8-as-uint8-krokicki-300: the images are single-page RGB TIFFs (1528x2040x3 or 760x1016x3,
+  uncompressed, in strips of one or two rows), each a deflated member of CLASE_0.zip or CLASE_1.zip, chosen by fnmatch globs
+  and stacked along z with the samples kept as c (zcyx): separate photographs, not a physical z stack. The images
+  are colour, so no sample is dropped.'
+- 'raw 2, int8_as: uint8. CLASE_1/MP1.tif and CLASE_1/MP2.tif are big-endian TIFFs whose SampleFormat tag says
+  signed (int8) among files that declare uint8, and the tag is a mislabel: their stored bytes read as uint8 are
+  the same kind of photograph as the others (MP1 29..254 with sample means 147.8, 152.4, 140.2 and MP2 45..230
+  with 156.0, 152.8, 154.3, against MP3''s 17..254 with 147.7, 150.1, 139.2: a pale filter membrane), while read
+  as declared the pale membrane wraps to negative values. The snippet''s error without the param measures it: the
+  middle 256 rows of MP1 as uint8 are 40..254 with a mean step between neighbours of 2.38 and no step over 127,
+  as int8 -128..127 with a mean step of 6.21 and 1.54% of the steps over 127 (MP2: 1.68 and none, against 2.65
+  and 0.39%). Same shape and same folder as the camera''s files. With the param the stored bytes are presented
+  unchanged as uint8, which is the record''s dtype.'
+- 'int8_as is set on raw 2 only, because only its files need it. The central directories of the two zips, read
+  while the snippet was written, give every member''s uncompressed size: 9,363,766 B for MP1.tif and MP2.tif
+  alone, 9,360,656 B for the other 4,270 large images and 2,318,888 B for the 1,728 small ones. Every member of
+  those two sizes that was opened declares uint8: the 17 the match probed (MP3..MP10, MP100, MP250, MP500, MP1000,
+  MP1664, MP2227, MP3000, N_MP1, N_MP2040), and MP2613, N_MP2047 and the planes that smoke, describe and the test
+  crops read here. A size is not a header, so the other arrays stay without the param: an int8 file among them
+  raises at read and names itself instead of being reinterpreted unseen.'
+- 'four arrays, one per class folder and image size, because the files of one array must have one shape:
+  DATA_ImaMPs.csv (Size column) gives 1016x760 for exactly N_MP2047..N_MP3000 (954 rows, Class_0) and
+  MP2227..MP3000 (774 rows, Class_1) and 2040x1528 for the other 4,272 rows, and the members'' sizes in the zips
+  agree (2,046 and 954 files in CLASE_0, 2,226 and 774 in CLASE_1, which are the arrays'' z sizes). Several globs
+  per array select each number range.'
+- the class folders stay separate arrays so the image-level class (CLASE_0 = no microplastics, CLASE_1 =
+  microplastics) remains readable from the array
+- 'no labels bound: the record''s annotations are image-level classification only (folder and DATA_ImaMPs.csv),
+  no masks, points or boxes; the binding format has no per-image class label'
+- 'voxel size: none; record voxel_size_nm is null and the TIFFs carry no resolution tags'

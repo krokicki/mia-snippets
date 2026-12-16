@@ -1,0 +1,11 @@
+name: png-zip-staged-glob-mask-grid-krokicki-280
+spec_version: 1
+summary: Greyscale PNG members of a zip that is staged whole with io.fetch(<zip url>) and read locally, chosen by params.glob and stacked along z in name order (zyx) - images of one size as stored, and with params.grid 1-bit masks of whatever size (the acquisition grids of several microscopes, 3040, 2400 or 1992 pixels square) each brought onto the grid of the scaled-down images they pair with (256 x 256), a grid pixel being 1 where the mask covers at least half of it. A 1-bit mask reads as 0/1.
+formats: [png]
+containers: [zip]
+params:
+  glob: {type: str, required: true, doc: "fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'images_labeled_masks/*.png'; every match is one z plane, sorted by name as strings. A pattern that matches nothing raises an error listing the zip's file names (numbers as #, with counts), which is how the pattern is chosen. Give a raw and the masks paired with it patterns that match the same file names in their two folders"}
+  grid: {type: list, required: false, doc: "[height, width] in pixels, e.g. [256, 256]: the y and x of the raw array the masks pair with. For 1-bit masks only, each of which covers the whole field of view of its image at a finer sampling: every matched file, whatever its size, is reduced onto this grid, a grid pixel being 1 where the mask covers at least half of the rectangle of mask pixels it stands for (a file of the grid's size is read as stored). Without it the matched files must share one size, and files of differing size raise an error listing each size and bit depth with its number of files; with it, a file that is not 1-bit, is smaller than the grid or has another aspect ratio raises the same list. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-15374443-liver-spheroid-brightfield-atp]
+supersedes: null

@@ -1,0 +1,28 @@
+record: zenodo-14947933-crcn-ne-micronucleus-lymphocytes
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  - snippet: tiff-yolo-boxes-image-urls-krokicki-445
+    urls: ["https://zenodo.org/api/records/14947933/files/Images.zip/content::Images/*.tif"]
+    params: {}
+labels:
+  - snippet: tiff-yolo-boxes-image-urls-krokicki-445
+    urls: ["https://zenodo.org/api/records/14947933/files/Labels.zip/content::Labels/*.txt"]
+    params:
+      boxes: semantic
+      classes: [BN, BNMN, MN]
+      images: ["https://zenodo.org/api/records/14947933/files/Images.zip/content::Images/*.tif"]
+    pairs_with: 0
+    label_key: unknown-micronucleus_assay_class-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-yolo-boxes-image-urls-krokicki-445 instead of the draft's tiff-yolo-boxes-stems: the tables are members Labels/<stem>.txt of Labels.zip and their images members Images/<stem>.tif of a second zip, Images.zip, where tiff-yolo-boxes-stems looks for a table's TIFF beside it in the same zip folder; this snippet takes the images of a table array by url (params.images)"
+  - "urls are the record's download_url (Images.zip) and its evidence url for Labels.zip, as member globs Images/*.tif and Labels/*.txt (record layout and the zip listings: 889 files each)"
+  - "raw: single-page RGB uint8 TIFFs, 1536x2048x3, uncompressed, in strips of 170 rows, Orientation 1 (record arrays[0], axes yxs; the headers of BN00, BN53, 'BN627 ', BNMN10 and six more members were read while testing, and the record says every member is 9,437,492 B), one file per z plane with the samples kept as c (zcyx, c = R, G, B). The images are independent 2D fields (record dimensionality 2D), so z is a file index in stem order and not a depth. The members are deflated, so each image read is staged whole (about 6 MB)"
+  - "images: the raw's own urls, so each table is painted on the grid of the raw plane it annotates. Pairing is by stem (record alignment_notes: Labels/<name>.txt with Images/<name>.tif), compared without surrounding whitespace: one image member is 'Images/BN627 .tif' with a space before the extension while its table is 'Labels/BN627.txt'. With that, the listings pair one to one, 889 stems each, and the snippet checks it at open; raw and label are both ordered by stem, so plane k of the label is the table of plane k of the raw. Read while testing: plane 320 (BN53) and then plane 420 (BN627), each raw plane equal to its member and each label plane equal to its table's box"
+  - "classes BN, BNMN, MN in class id order 0, 1, 2 (record classes, from the Zenodo description). All 889 tables were read while testing: 1,419 rows of five fields, class ids 0 (600 rows), 1 (347) and 2 (472), 1 to 6 rows per table and no table without rows, no box reaching past the image"
+  - "boxes semantic: the class ids are what the tables state; semantic id = class id + 1, so 1 BN (binucleated cell), 2 BNMN (binucleated cell with micronuclei), 3 MN (micronucleus). An MN box lies inside its cell's BNMN box and is painted on top of it (the smaller of two overlapping boxes is on top). No instance label is bound: row numbers would give one id sequence to cells and micronuclei alike, and the draft binds none"
+  - "label_key unknown-micronucleus_assay_class-semantic: provenance unknown from annotations.source unknown and kind semantic from boxes semantic, as in the draft. The class slug is micronucleus_assay_class and not the draft's cell, which the issue left to be settled: the ids are the three classes of the cytokinesis-block micronucleus assay, two kinds of binucleated cell and the micronucleus, which is not a cell (NEEDS A HUMAN DECISION if another slug is wanted)"
+  - "the record's encoding is boxes-table: the planes are filled rectangles, not outlines of cells or micronuclei, and a consumer must not take them for pixel-accurate masks"
+  - "label dtype uint16 where the record says float64: the record describes the table's numbers, the snippet returns the rasterised ids"
+  - "voxel size unknown (record voxel_size_nm null; the TIFF headers carry only a 300 dpi print resolution)"

@@ -1,0 +1,79 @@
+record: zenodo-20149533-pollen-12-species-overlap
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: c624b350b515cb0da1fd57b083907784d8c2a455
+raw:
+# raw 0: the pictures N.jpg of the 12 folders that have a mask N-mascara.jpg|png of the same size, 359 of 392,
+# (359, 3, 1040, 1388) uint8
+- snippet: jpeg-zip-suffix-mask-pairs-krokicki-432
+  urls:
+  - https://zenodo.org/api/records/20149533/files/Microscopic%20Pollen%20Species%20Image%20Database.zip/content
+  params:
+    read: image
+    images: POLLENdataset/*[/0-9][0-9].jpg
+    masks: POLLENdataset/*-mascara.*
+    mask_suffix: -mascara
+    size: [1040, 1388]
+    unpaired: leave_out
+    leave_out:
+    - POLLENdataset/prosopis glandulosa/22.jpg
+    - POLLENdataset/prosopis glandulosa/24.jpg
+labels:
+# label 0: the primary masks of raw 0's pictures, (359, 1040, 1388) uint8, 0/1
+- snippet: jpeg-zip-suffix-mask-pairs-krokicki-432
+  urls:
+  - https://zenodo.org/api/records/20149533/files/Microscopic%20Pollen%20Species%20Image%20Database.zip/content
+  params:      # the raw's, but for read
+    read: mask
+    images: POLLENdataset/*[/0-9][0-9].jpg
+    masks: POLLENdataset/*-mascara.*
+    mask_suffix: -mascara
+    size: [1040, 1388]
+    unpaired: leave_out
+    leave_out:
+    - POLLENdataset/prosopis glandulosa/22.jpg
+    - POLLENdataset/prosopis glandulosa/24.jpg
+  pairs_with: 0
+  label_key: manual_gt-pollen_grain-semantic
+  segmentation_type: binary
+reasons:
+- 'one snippet for both arrays instead of the draft''s jpeg-zip-glob twice: the planes are the pairs of a picture N.jpg
+  and its primary mask N-mascara.jpg or N-mascara.png in the same folder, so the raw and the labels hold the same
+  359 pairs in the same order (the pictures'' member names as strings: folder by folder, 1, 10, 11, ..., 2, 20). All 12
+  folders in one array, not alfalfa alone as in the draft'
+- 'read image / read mask: the raw is the JPEG pictures as stored, zcyx (359, 3, 1040, 1388) uint8, c = red, green,
+  blue (record: yxs 1040x1388x3 uint8); the labels are the masks as 0/1, zyx (359, 1040, 1388)'
+- 'images POLLENdataset/*[/0-9][0-9].jpg: the draft''s pattern over every folder. The character before a name''s last
+  digit must be `/` or a digit, which takes N.jpg (392) and leaves out N-mascara.jpg, the further masks N-mascara2..8.jpg
+  (381) and ''22-mascara (incomp).jpg''. Those are not bound: the record gives them classes null and calls their
+  meaning unclear'
+- 'masks POLLENdataset/*-mascara.* with mask_suffix -mascara: the primary masks, 373 .jpg and 16 .png (record
+  path_pattern *-mascara.{jpg,png}); ''N-mascara.<ext>'' is the mask of ''N.jpg'' beside it (record alignment_notes).
+  The snippet reads all three kinds of file found among them as 0/1: 316 JPEGs of one component, 57 JPEGs of three
+  components (alfalfa/7-mascara.jpg, the file jpeg-zip-glob failed on) and 16 PNGs of 1 bit. 1 where a JPEG''s
+  luminance is 128 or more, the record''s threshold (above 127): a JPEG mask holds up to 256 distinct greys, but at
+  most 0.14% of a file''s pixels lie between 64 and 191'
+- 'unpaired leave_out: 10 pictures have no primary mask (chenopodium murale 22; prosopis glandulosa 51, 52; sorghum
+  halepense 24, 25, 27, 29, 30, 31, 32) and 7 primary masks no picture (Schinus molle 22: 24, 25, 27, 29, 30, 31;
+  sorghum halepense 14). 382 pairs remain. The record''s list differs a little (it has sorghum 24-32 without a mask
+  and Schinus masks 24-31); these are the names the zip''s directory holds'
+- 'size [1040, 1388]: 361 of the 382 pairs have picture and mask at 1040x1388. The other 21, prosopis glandulosa 30
+  to 50, have a picture of 416x555 with a mask of 1040x1388 (the record says shape_varies false, from two pictures
+  sampled); a reader does not resample, so they are left out of both arrays'
+- 'leave_out prosopis glandulosa 22 and 24: their masks do not lie on a grain of their pictures. Measured on all 361
+  pairs through the snippet: the picture''s mean grey outside the mask less inside is 38 to 111 (median 84) for 359
+  pairs, 32 for prosopis 22 and -12 for prosopis 24, the two lowest; overlaid, the mask of 24 lies mostly on
+  background beside a grain and that of 22 is shifted by about half a grain. The 16 pairs next lowest in that measure
+  were looked at and lie on their grains. 359 planes remain'
+- 'label_key manual_gt-pollen_grain-semantic, segmentation_type binary: unchanged from the draft (annotations.source
+  manual, class ''pollen grain'', record classes id 255, encoding binary); the snippet gives the class as 1. The
+  further masks N-mascara2..8 are parts of the primary mask in 126 of the 136 pairs that have them (measured); in 4
+  pairs they cover more than 1% of the picture outside it (17% in olivo/1, the pair the record names), so there a
+  grain outside the label is not background'
+- 'voxel size: none. The snippet reports None (a JPEG''s density is a print size) and the record found no pixel size'
+- 'tested from zenodo.org: harness smoke ok, raw (359, 3, 1040, 1388) and labels (359, 1040, 1388), 62 MB (open reads
+  every paired file''s header, which is most of the zip); harness describe --planes 8 gives 1 id on each of the 8
+  planes (z 22, 67, 112, 157, 201, 246, 291, 336; 1 or 3 components, 10% to 32% of the central 1024x1024); every one
+  of the 361 planes of size read through the snippet holds 0 and 1 only (share of 1: 1.9% to 77%, median 13%, none
+  empty); harness crop --n 4 made 4 crops whose preview outlines the grain'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

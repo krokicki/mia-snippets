@@ -1,0 +1,13 @@
+name: ome-zarr3-split-zip-krokicki-377
+spec_version: 1
+summary: One resolution level of an OME-Zarr 0.5 image (NGFF multiscales on Zarr v3, zarr.json) whose store is packed in a split (spanned, multi-part) zip as zip -s writes it, <name>.z01, <name>.z02, … and last <name>.zip, over HTTP. The url is the last part; its (zip64) central directory is read by range, and each member from the part its directory entry names, running on into the next part where it crosses the cut. Chunks are whole members or inner chunks of sharding_indexed shards read by range; bytes, transpose, blosc, zstd, gzip and crc32c codecs. Axes are presented in the order c z y x whatever the stored order (an x y z store reads as zyx); voxel size from attributes.ome.multiscales. No part is fetched whole.
+formats: [ome-zarr]
+containers: [zip, http]
+params:
+  level: {type: int, required: false, doc: "0-based index into the image's multiscales datasets of the level to read; 0, the default, is the first listed, which is full resolution. An index the image does not have raises an error that lists every level's path and scale; reason required in binding"}
+  group: {type: str, required: false, doc: "the directory of the zip that is the image group (the one whose zarr.json has attributes.ome.multiscales), without a trailing slash; unset or '' when the group's zarr.json is at the zip's root. A directory that is no image group raises an error that lists the zip's directories that hold a zarr.json; reason required in binding"}
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the image has more than one timepoint (one binding entry per timepoint), not allowed when it has no t axis; a t axis of length 1 is dropped without it. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis. An index the image does not have raises an error that lists the channels by index with the names the image gives them (omero.channels[].label). Without it the c axis stays and crops are drawn across channels; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [s-biad1939-ebb-human-brain-hipct]
+supersedes: null

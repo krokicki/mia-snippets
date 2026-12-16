@@ -1,0 +1,116 @@
+record: hf-einarolafsson-toxoplasma-pv-segmentation-r7
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: bc7a20b8577a4486a758747d8c52dd2c80db28de
+raw:
+  # raw 0: the 240 fields of 2000x2000, no fill
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", size: [2000, 2000], count: 240}
+  # raw 1: the 136 fields of 1994x1994, no fill
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", size: [1994, 1994], count: 136}
+  # raw 2: the 77 fields of 1998x1998, no fill
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", size: [1998, 1998], count: 77}
+  # raw 3: the 76 fields of 1996x1996, no fill
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", size: [1996, 1996], count: 76}
+  # raw 4: the one field of 1771x1771, no fill
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", size: [1771, 1771], count: 1}
+  # raw 5: 37 figure panels of 205x220 to 350x350 on a 350x350 canvas (30% fill)
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", canvas: [350, 350], oversize: skip, count: 37}
+  # raw 6: 19 panels of 232x360 to 500x500 on a 512x512 canvas (33% fill)
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", canvas: [512, 512], larger_than: [350, 350], oversize: skip, count: 19}
+  # raw 7: 20 panels of 311x643 to 758x758 on a 760x760 canvas (37% fill)
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", canvas: [760, 760], larger_than: [512, 512], oversize: skip, count: 20}
+  # raw 8: 12 panels of 670x939 to 1024x1024 on a 1024x1024 canvas (7% fill)
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", canvas: [1024, 1024], larger_than: [760, 760], oversize: skip, count: 12}
+  # raw 9: 18 panels of 1008x1337 to 1200x1200 on a 1200x1489 canvas (19% fill)
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "images/{name}.tif", measure: "masks/{name}.tif", canvas: [1200, 1489], larger_than: [1024, 1024], oversize: skip, count: 18}
+labels:
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", size: [2000, 2000], count: 240}
+    pairs_with: 0
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", size: [1994, 1994], dtype: uint16, count: 136}
+    pairs_with: 1
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", size: [1998, 1998], count: 77}
+    pairs_with: 2
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", size: [1996, 1996], count: 76}
+    pairs_with: 3
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", size: [1771, 1771], count: 1}
+    pairs_with: 4
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", canvas: [350, 350], oversize: skip, count: 37}
+    pairs_with: 5
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", canvas: [512, 512], larger_than: [350, 350], oversize: skip, count: 19}
+    pairs_with: 6
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", canvas: [760, 760], larger_than: [512, 512], oversize: skip, count: 20}
+    pairs_with: 7
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", canvas: [1024, 1024], larger_than: [760, 760], oversize: skip, count: 12}
+    pairs_with: 8
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-measured-krokicki-465
+    urls: ["https://huggingface.co/datasets/einarolafsson/toxoplasma-pv-segmentation-dataset-r7/resolve/main/fields.csv"]
+    params: {column: stem, files: "masks/{name}.tif", canvas: [1200, 1489], larger_than: [1024, 1024], oversize: skip, count: 18}
+    pairs_with: 9
+    label_key: manual_gt-parasitophorous_vacuole-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-csv-manifest-measured-krokicki-465 rather than a glob snippet: the folders of this Hugging Face repo cannot be listed (harness list on resolve/main/images/ answers 404, on tree/main/images/ a size mismatch); fields.csv (header stem,origin,n_objects; 636 rows) has one row per image/mask pair and serves as the manifest. All 636 pairs are bound: the earlier manifest snippets left out the 6 stems that hold a '+' (not percent-encoded there) and the 114 'plate*' stems (their masks mix uint16 and int32)"
+  - "column stem; files 'images/{name}.tif' on raw and 'masks/{name}.tif' on labels, from the record's layout and sample urls. The rows are ordered by stem, and raw k and label k take the same size or canvas, larger_than, oversize and count, so plane z of a label is the mask of plane z of its raw (record alignment_notes: same stem)"
+  - "measure 'masks/{name}.tif' on every raw: the sizes are read from the masks' headers (636 files, 25.6 MB in all) instead of the images' (a header there costs the first MiB of each, 615 MB in all), and a raw and its label then select by the same measurements. Checked once outside the binding: the header of every one of the 636 images gives the height and width of its mask; an image that differed would raise when read"
+  - "the record says 1998x1998 with shape_varies false, but the files have 54 sizes. Opened without size or canvas, the snippet's error lists them: 2000x2000 (240), 1994x1994 (136), 1998x1998 (77), 1996x1996 (76), 1200x1200 (14), 1024x1024 (10), 300x300 (8), 350x350 (7), 600x600 (7), 560x560 (6), 500x500 (4) and 43 sizes of 1 to 3 files between 205x220 and 1771x1771"
+  - "size on raw/label 0 to 4: one array for each of the five sizes above 1489 (2000x2000, 1994x1994, 1998x1998, 1996x1996, 1771x1771), 530 of the 636 pairs. Their planes are the files, with no fill"
+  - "canvas, larger_than and oversize: skip on raw/label 5 to 9: the other 106 pairs (the 'lit__*' figure panels but one) have 49 sizes, too many for an array each, so nested canvases divide them: fitting 350x350 (37 files), then up to 512x512 (19), 760x760 (20), 1024x1024 (12) and 1200x1489 (18), each larger than the canvas before it. A file sits at the top left of its plane and the plane is 0 beyond it; that fill is not data, in the raw or in the label. Of all the planes' pixels it is 30%, 33%, 37%, 7% and 19% in the five arrays; the bounds were chosen at gaps in the sizes to keep it low. The largest canvas with oversize: skip leaves the five sizes above to arrays 0 to 4"
+  - "dtype uint16 on label 1: masks/plate2_G24_16.tif (1994x1994) is int32 while the other 135 masks of that array, and all masks elsewhere, are uint16 (the snippet's error without dtype: '... store 2 dtypes: uint16 (135 files), int32 (1 file)'). Its ids are converted unchanged; they fit uint16 (the largest id in any mask is 398)"
+  - "count on every array: the files of each size class as measured (240, 136, 77, 76, 1, 37, 19, 20, 12, 18; 636 in all), so a changed manifest or file is noticed instead of shifting z"
+  - "axes zyx (the snippet's own): each z plane is an independent field, z is the order of the stems; voxel size none (record voxel_size_nm null; the files' resolution tags are 1 with no unit)"
+  - "label_key manual_gt-parasitophorous_vacuole-instance, segmentation_type instance: annotations manual -> manual_gt; class from the record ('one id per parasitophorous vacuole'), no listed common class fits; encoding instance-ids (0 = background), and the sample mask's 11 ids match fields.csv n_objects 11"

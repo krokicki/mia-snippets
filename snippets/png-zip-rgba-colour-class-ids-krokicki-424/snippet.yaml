@@ -1,0 +1,10 @@
+name: png-zip-rgba-colour-class-ids-krokicki-424
+spec_version: 1
+summary: Colour-coded class masks saved as 8-bit RGB PNGs with or without an alpha sample (PNG colour types 6 and 2, mixed or not; each class painted in one flat colour), from zip members or an HTTP directory chosen by glob (or plain urls), one file per z plane as zyx uint8 class ids - a pixel's id is the position of its [r, g, b] in the binding's `colours` table. A fully opaque alpha sample is left out; a pixel that is not opaque raises, and so does a colour the table does not list, naming the colours and their pixel counts. Without `colours` the open raises with the first file's colours. Every file must have the first file's height and width.
+formats: [png]
+containers: [zip, http]
+params:
+  colours: {type: list, required: false, doc: "needed: the colour table, a list of [r, g, b] colours (integers 0..255, no alpha; at most 256, none twice). A pixel of colours[k] is read as class id k, so the first colour is id 0: put the background (or 'not annotated') colour there, since the harness takes 0 as unlabelled. Without it open_array raises with the colours of the first file and their pixel counts, to write the table from. Every colour of every file bound must be listed: a pixel of any other colour raises at read, naming each such colour with its pixel count, and appending them keeps the ids already given. Say in the binding's reasons where the colours, their order and the meaning of each id come from"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-18135376-fast-actin-structures]
+supersedes: null

@@ -1,0 +1,36 @@
+record: zenodo-15303477-ruthenium-red-hypocotyls-darkfield
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 3b55939280670dec376e0fc8559ed0825c9c8580
+raw:
+  # raw 0: Figure 2, the 21 non-stained images (1079x1917 to 3504x1572; none is taller than 3504 or wider than 2344)
+  - snippet: tiff-png-masks-zip-canvas-glob-krokicki-309
+    urls: ["https://zenodo.org/records/15303477/files/Figure%202%20and%20Figure%20S3.zip::Figure 2 and Figure S3/Figure 2/*--img.tif"]
+    params: {canvas: [3504, 2344], skip_larger: true, count: 21}
+  # raw 1: Figure 2, the 21 ruthenium red stained images (1784x9752 to 3527x9996, the widest 3216x11112)
+  - snippet: tiff-png-masks-zip-canvas-glob-krokicki-309
+    urls: ["https://zenodo.org/records/15303477/files/Figure%202%20and%20Figure%20S3.zip::Figure 2 and Figure S3/Figure 2/*--img.tif"]
+    params: {canvas: [3527, 11112], skip_fitting: [3504, 2344], count: 21}
+labels:
+  - snippet: tiff-png-masks-zip-canvas-glob-krokicki-309
+    urls: ["https://zenodo.org/records/15303477/files/Figure%202%20and%20Figure%20S3.zip::Figure 2 and Figure S3/Figure 2/*--msk.png"]
+    params: {canvas: [3504, 2344], skip_larger: true, count: 21, images: ["--msk.png", "--img.tif"]}
+    pairs_with: 0
+    label_key: unknown-hypocotyl-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-masks-zip-canvas-glob-krokicki-309
+    urls: ["https://zenodo.org/records/15303477/files/Figure%202%20and%20Figure%20S3.zip::Figure 2 and Figure S3/Figure 2/*--msk.png"]
+    params: {canvas: [3527, 11112], skip_fitting: [3504, 2344], count: 21, images: ["--msk.png", "--img.tif"]}
+    pairs_with: 1
+    label_key: unknown-hypocotyl-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-png-masks-zip-canvas-glob-krokicki-309 for raw and labels instead of the draft's image-npy-zip-member: that snippet reads one file per array and the images differ in height and width (record shape_varies true; 42 sizes among the 42 images bound here), so the set would be one entry per file. This snippet takes `<zip url>::<glob>` urls, reads the first IFD of every image at open without staging the deflated members, puts each image unchanged in the centre of a z plane of one canvas and reads its mask onto the same plane"
+  - "one zip of the record's six is bound, Figure 2 and Figure S3.zip: its 42 image/mask pairs under Figure 2/{First,Second,Third} repetition/ (the draft's pair and the wide image the issue names are among them). The other five zips bind the same way, one more `<zip url>::Figure*--img.tif` url each in the raws and `...--msk.png` in the labels (those patterns match the record's 326 images and their masks and no __MACOSX sidecar or Representative TIFF; every image has its mask, by the zips' directories). They are left out here because open costs one 1 MiB request per image in every job and Zenodo limits requests: measuring these 42 images took 872 seconds in the test (most requests answered 429 with a wait), so the 326 would take over an hour per job. A binding of all six should also leave out the 12 images of Figure 3 and 4 S6 S8.zip under 'Figure 4 and S8/RR quant_combined/' named Col-0_EBR--* and Col-0_mock--*, which are byte-identical (size and CRC) to those under 'Figure 3 and S6/EBR/RR quant_combined/'"
+  - "the planes are padded: each image's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is fill 0, which is not data (it continues the black darkfield background). Nothing is cropped or resampled. A human should decide whether crops of this kind are wanted"
+  - "two size classes instead of one canvas: the images of Figure 2 fall into two groups, 21 non-stained ones 1432 to 2344 pixels wide and 21 stained ones 9636 to 11112 wide (heights 1079 to 3527 in both), and one canvas of 3527x11112 would leave four fifths of every non-stained plane fill. Raw 0: canvas [3504, 2344] with skip_larger true, the smallest canvas that holds the 21 narrow images. Raw 1: canvas [3527, 11112], the smallest that holds all, with skip_fitting [3504, 2344], the 21 wide ones. No image is left out. The sizes are the snippet's own statement at an open without canvas"
+  - "urls anchored at 'Figure 2 and Figure S3/Figure 2/' and ending '--img.tif': the 8 TIFFs under 'Figure S3 Representative/' have no masks and other names, and the __MACOSX sidecars are not matched"
+  - "labels: the raw's urls with '--img.tif' replaced by '--msk.png' and images ['--msk.png', '--img.tif'], with the raw's canvas, skip_larger, skip_fitting and count, so both choose the same images and plane k of both is the k-th of them in member name order (record alignment_notes: <name>--img.tif pairs with <name>--msk.png in the same folder). '--img.png', the RGBA RootPainter output, is neither read nor matched"
+  - "segmentation_type binary and label_key unknown-hypocotyl-semantic as in the draft (record: encoding binary, class 255 = hypocotyl, annotations.source mixed -> unknown). The snippet returns the stored values, 0 and 255 in the two masks compared in full, and the harness writes value != 0 as the mask"
+  - "count 21 per array from the snippet's header scan, so a changed zip fails at open instead of shifting z. Each array is a stack of independent 2D images in name order, not a volume (record dimensionality 2D)"
+  - "voxel size: the snippet reports y and x 6290.02 nm for both arrays, from ImageJ's calibration in every TIFF (unit=micron, 0.158982 pixels per micron), which is the record's 6290 nm. It reports no z: z is the images' order"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

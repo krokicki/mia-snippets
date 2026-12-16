@@ -1,0 +1,11 @@
+name: png-zip-glob-colour-instance-ids-krokicki-341
+spec_version: 1
+summary: Colour-coded object masks with one colour per object and no colour table (8-bit RGB PNGs on one background colour, the colours belonging to the objects of one file and not to classes), from zip members or an HTTP directory chosen by glob (or plain urls), one file per z plane as zyx, read as uint16 ids - 0 on the background colour (black, or `background`), 1..n on the file's other colours in (r, g, b) order, numbered anew in every file. Pixels are labelled where the file paints them, so a file that draws each object's outline gives outline ids, not filled objects. A file with more colours than `max_ids` (255) raises as not being such a mask, and one without a background pixel raises with its colours. Every file must have the first file's height and width.
+formats: [png]
+containers: [zip, http]
+params:
+  background: {type: list, required: false, doc: "the colour that is no object, as [r, g, b] with integers 0..255 (the exact stored samples); its pixels are id 0. Absent: [0, 0, 0], black. Give it for masks on another background, e.g. [255, 255, 255]. A file without a pixel of this colour raises at read and lists the file's colours with their pixel counts, the most frequent first, from which the background is chosen. Reason required in binding"}
+  max_ids: {type: int, required: false, doc: "the most colours besides the background that one file may hold, 1..65535. Absent: 255. A file with more raises at read, saying how many it has and naming its most frequent colours: raise max_ids to that number when the file really holds that many objects, each in a colour of its own; do not when the count comes from in-between colours at object borders (anti-aliasing, JPEG) or the file is a picture and not a mask. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [figshare-13102964-simulated-b-cell-nuclei]
+supersedes: null

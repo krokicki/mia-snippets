@@ -1,0 +1,10 @@
+name: zarr2-zip-instance-masks-krokicki-363
+spec_version: 1
+summary: One plain Zarr v2 array (no NGFF metadata) whose store is a directory inside a zip; a region's chunk members that lie together in the zip (a whole FISBe label array) are read from the zip by range in one request, the others member by member; the binding names the axes (the store has none), and an axis of one mask per object (i, as in FISBe's gt_instances; nonzero is inside) is folded into instance ids, index + 1, the lowest index winning where masks overlap; null, blosc (any inner codec), zlib, gzip or zstd chunks; a chunk member the zip lacks reads as fill_value; no voxel size.
+formats: [zarr]
+containers: [zip]
+params:
+  axes: {type: str, required: false, doc: "one letter per stored dimension, in storage order: c, z, y, x, and i for an axis that counts objects, one mask each (nonzero is inside), which is folded into instance ids (index + 1, the lowest index where masks overlap) and is not an axis of the array read (czyx for a raw, izyx for masks of a volume). The store does not name its axes; opening without this param raises an error that gives the array's shape, chunks, dtype and attribute keys"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-10875063-fisbe-fly-neurons-mcfo]
+supersedes: null
