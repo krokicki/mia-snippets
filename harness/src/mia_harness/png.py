@@ -8,7 +8,7 @@ from .api import CROP
 
 NONFINITE_MAX = 0.05     # more non-finite pixels than this and the patch is rejected
 CONST_MAX = 0.95         # share of finite pixels one value may hold
-STD_MIN = 1e-6           # std must exceed this * (range + 1)
+STD_MIN = 1e-6           # std must exceed this share of the finite values' range, whatever their scale
 
 
 def stretch_raw(a: np.ndarray, p_lo: float = 0.1, p_hi: float = 99.9) -> tuple[np.ndarray, dict]:
@@ -98,10 +98,12 @@ def stats(a: np.ndarray) -> dict:
 
 
 def content_ok(a: np.ndarray) -> bool:
+    """Whether the patch holds an image: few non-finite values, a spread that is not a rounding error of its own
+    range (so a float volume whose values are all around 1e-6 passes like a uint8 one), and no one value filling it."""
     f = np.asarray(a, np.float64)
     fin = f[np.isfinite(f)]
     if fin.size < (1 - NONFINITE_MAX) * f.size or fin.size == 0:
         return False
-    if fin.std() <= STD_MIN * (fin.max() - fin.min() + 1):
+    if fin.std() <= STD_MIN * (fin.max() - fin.min()):
         return False
     return np.unique(fin, return_counts=True)[1].max() / fin.size <= CONST_MAX

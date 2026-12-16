@@ -110,3 +110,13 @@ def test_content_ok():
     assert not content_ok(z)                      # 96% zeros
     n = rng.random(1000).astype(np.float32); n[:100] = np.nan
     assert not content_ok(n)                      # 10% NaN
+
+
+def test_content_ok_judges_the_spread_against_the_values_own_range():
+    """A cryo-ET tomogram stored as float32 around 1e-6 varies as much, in its own range, as a uint8 image: the
+    spread test is a share of the range, never an absolute size. A uniform patch still fails."""
+    tiny = (rng.random((64, 64)) * 4e-6 - 2e-6).astype(np.float32)
+    assert content_ok(tiny)
+    assert content_ok((rng.random((64, 64)) * 255).astype(np.uint8))
+    assert not content_ok(np.full((64, 64), 1e-6, np.float32))
+    assert not content_ok(np.zeros((64, 64), np.float32))
