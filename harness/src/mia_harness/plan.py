@@ -397,5 +397,10 @@ def stage_plan(samples: dict[str, list[dict]], axes: str, shape: tuple[int, ...]
 
 
 def planned_bytes(plan: StagePlan, itemsize: int, channels: int) -> int:
-    """Bytes the planned chunks hold once written: every chunk times channels, patch squared and the item size."""
-    return sum(len(level.chunks) for level in plan.levels) * channels * plan.patch * plan.patch * itemsize
+    """Bytes of the source the planned chunks hold once written, uncompressed: per chunk the voxels its parts
+    cover, times channels and the item size. Voxels two samples share count for each of them, never beyond the
+    chunk; the fill value beside the parts is not counted."""
+    whole = plan.patch * plan.patch
+    voxels = sum(min(whole, sum((bottom - top) * (right - left) for top, bottom, left, right in parts))
+                 for level in plan.levels for parts in level.covered.values())
+    return voxels * channels * itemsize

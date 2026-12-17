@@ -264,6 +264,18 @@ def test_stage_plan_boxes_align_and_only_touched_chunks_are_planned():
     assert planned_bytes(plan, 2, 1) == 3 * 64 * 64 * 2
 
 
+def test_planned_bytes_count_what_samples_cover_and_never_more_than_the_chunk():
+    at = lambda y0, x0: {"plane": {"z": 0}, "centre_nm": [0, 0], "levels": [1], "patch": 64, "starts": {"1": [y0, x0]}}
+    # the box starts at (0, 0), so a sample at (10, 20) lies across four chunks and covers 64 x 64 of them
+    plan = stage_plan({"train": [at(0, 0), at(10, 20)]}, "zyx", (1, 600, 700), (1,), 64)
+    assert len(plan.levels[0].chunks) == 4
+    # chunk (0, 0) holds the first sample whole and 54 x 44 of the second: counted to the chunk and no further.
+    # The second sample's other three parts are 54 x 20, 10 x 44 and 10 x 20.
+    assert planned_bytes(plan, 2, 3) == (64 * 64 + 54 * 20 + 10 * 44 + 10 * 20) * 2 * 3
+    apart = stage_plan({"train": [at(0, 0), at(100, 200)]}, "zyx", (1, 600, 700), (1,), 64)
+    assert len(apart.levels[0].chunks) == 5 and planned_bytes(apart, 1, 1) == 2 * 64 * 64
+
+
 def test_unplanned_planes_between_planned_ones_have_no_chunks_and_overlaps_dedupe():
     s = lambda z, y0: {"plane": {"z": z}, "centre_nm": [0, 0], "levels": [1], "patch": 64, "starts": {"1": [y0, 0]}}
     plan = stage_plan({"train": [s(1, 0), s(4, 32), s(4, 40)]}, "zyx", (10, 600, 700), (1,), 64)

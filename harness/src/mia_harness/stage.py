@@ -190,7 +190,8 @@ def keeper(rule: PlanRule, raw: Array, labels: list[Array]) -> Callable[[dict], 
 
 
 def _planned(array: Array, samples: dict[str, list[dict]], rule: PlanRule) -> tuple[str, StagePlan, int]:
-    """An array's canonical axes, the plan of `samples` on it and the bytes that plan's chunks hold once written."""
+    """An array's canonical axes, the plan of `samples` on it and the bytes of the source that plan's chunks hold
+    once written (`planned_bytes`)."""
     axes = _canonical(array.axes)
     plan = stage_plan(samples, axes, _shape(array), rule.levels, rule.patch)
     return axes, plan, planned_bytes(plan, np.dtype(array.dtype).itemsize, _channels(array))
