@@ -16,7 +16,7 @@ from mia_harness.binding import binding_hash
 from mia_harness.check import check_stage
 from mia_harness.cache import DatasetCache
 from mia_harness.io import IO, BudgetExceeded
-from mia_harness.plan import LevelPlan, PlanInput, PlanRule, planned_bytes, select_samples, stage_plan
+from mia_harness.plan import LevelPlan, PlanInput, PlanRule
 from mia_harness.provenance import HARNESS_URI, VoxelAxis
 from mia_harness.pyramid import open_pyramid
 from test_provenance import convention_errors
@@ -122,27 +122,6 @@ def test_stage_writes_sparse_0_6_volume_with_provenance(tmp_path, io, server, mo
         "r", server.url("/raw0.npy"), server.url("/labels0.npy"), snippet["uri"]]      # the root's inputs are every group's
 
 
-def test_stage_refuses_a_plan_over_the_byte_cap(tmp_path, io, server):
-    b, r = write(tmp_path, (3, 600, 700))
-    source_bytes = served(server, b)
-    plan = plan_input((1, 2, 4), 64, {"train": 50})
-    samples = select_samples(plan.rule, "r", 0, "zyx", (3, 600, 700), {a: v.nm for a, v in VOXEL.items()},
-                             {"train": 50})[0]
-    first = planned_bytes(stage_plan({"": samples["train"][:1]}, "zyx", (3, 600, 700), (1, 2, 4), 64), 2, 1)
-    rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "out", stage_bytes=1000)
-    assert not rep["ok"] and rep["errors"][0] == f"plan exceeds stage cap: {first} > 1000 bytes after 1 crop of v0"
-    assert not (tmp_path / "out" / "v0.zarr" / "raw" / "s0").exists()
-    assert 0 < io.bytes_fetched <= source_bytes   # what opening the arrays read, never twice
-
-
-def test_stage_byte_cap_defaults_to_the_environment(tmp_path, io, server, monkeypatch):
-    b, r = write(tmp_path, (3, 600, 700))
-    served(server, b)
-    monkeypatch.setenv("MIA_HARNESS_STAGE_BYTES", "1000")
-    rep = stage(b, SNAP, r, io, plan=plan_input((1, 2, 4), 64, {"train": 4}), voxel=VOXEL, out=tmp_path / "out")
-    assert rep["errors"][0].startswith("plan exceeds stage cap: ") and "> 1000 bytes after 1 crop" in rep["errors"][0]
-
-
 def test_stage_pairs_a_channel_raw_with_a_label_without_channels(tmp_path, io, server):
     b, r = write(tmp_path, (2, 600, 700), (600, 700))
     d = yaml.safe_load(b.read_text())
@@ -224,7 +203,6 @@ def test_stage_cli(tmp_path, monkeypatch, server, capsys):
     served(server, b)
     monkeypatch.setenv("MIA_HARNESS_JOB_BYTES", str(1 << 24))   # the 4.2 MB source, fetched once
     monkeypatch.setenv("MIA_HARNESS_ALLOWED_HOSTS", "127.0.0.1")
-    monkeypatch.delenv("MIA_HARNESS_STAGE_BYTES", raising=False)
     plan = write_plan(tmp_path / "plan-rule.json", plan_input((1, 2), 64, {"train": 2, "val": 1, "test": 1}),
                       harness_commit="h" * 40, env_digest="e" * 64)
     unknown = tmp_path / "unknown.json"
@@ -455,37 +433,6 @@ def test_filters_keep_only_crops_on_content_and_labels(tmp_path, io, server):
     step, = zarr.open_group(out / "v0.zarr" / "raw", mode="r").attrs["provenance:steps"]
     assert step["parameters"]["plan"]["filters"] == list(BOTH)
     assert check_stage(out)["ok"]
-
-
-def test_a_filtered_plan_over_the_cap_stops_its_draws(tmp_path, io, server, monkeypatch):
-    """Stage jobs of 2026-12-14 read draws for up to four hours under `content` and `labelled`, then refused the
-    plan they had drawn as over the cap, which the first tenth of the crops they kept had passed already."""
-    b, r, _, _ = write_tissue(tmp_path)
-    served(server, b)
-    kept = []
-
-    def counting(rule, raw, labels):
-        keep = keeper(rule, raw, labels)
-        return lambda sample: keep(sample) or kept.append(sample)
-
-    monkeypatch.setattr(stage_module, "keeper", counting)
-    plan = filtered((1, 2, 4), 64, {"train": 12, "val": 4, "test": 4})
-
-    def planned(samples: list[dict]) -> int:   # the raw and its label, uint16 each
-        return 2 * planned_bytes(stage_plan({"": samples}, "zyx", SHAPE, (1, 2, 4), 64), 2, 1)
-
-    whole = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "whole")
-    assert whole["ok"] and len(kept) == 20
-    budget, first = planned(kept), planned(kept[:1])
-    kept.clear()
-    rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "over", stage_bytes=first - 1)
-    assert rep["errors"] == [f"plan exceeds stage cap: {first} > {first - 1} bytes after 1 crop of v0"]
-    assert len(kept) == 1 and "unstaged" not in rep and not list((tmp_path / "over").glob("v*"))
-    kept.clear()   # a plan the cap holds is drawn to its end, and one byte less refuses it as it was refused before
-    assert stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "fits", stage_bytes=budget)["ok"]
-    assert len(kept) == 20
-    rep = stage(b, SNAP, r, io, plan=plan, voxel=VOXEL, out=tmp_path / "tight", stage_bytes=budget - 1)
-    assert rep["errors"][0].startswith("plan exceeds stage cap: ") and not list((tmp_path / "tight").glob("v*.zarr"))
 
 
 def _short(rep: dict) -> dict[str, dict]:

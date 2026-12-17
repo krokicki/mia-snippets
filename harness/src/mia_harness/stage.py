@@ -17,7 +17,7 @@ from .binding import ArrayBinding, Binding, LabelBinding, binding_hash, load_bin
 from .filters import ordered
 from .io import IO, BudgetExceeded, HostNotAllowed, _split
 from .boxes import write_crop_boxes
-from .plan import (BYTE_CAP, DrawsEnded, LevelPlan, PlanInput, PlanRule, StagePlan, planned_bytes, room_per_split,
+from .plan import (BYTE_CAP, DrawsEnded, LevelPlan, PlanInput, PlanRule, StagePlan, room_per_split,
                    select_samples, share_out, stage_plan)
 from .provenance import (VOXEL_AXIS, Artifact, Geometry, Plan, Provenance, SourceFile, Verification,
                          convention_attributes, stage_step,
@@ -189,12 +189,10 @@ def keeper(rule: PlanRule, raw: Array, labels: list[Array]) -> Callable[[dict], 
     return keep
 
 
-def _planned(array: Array, samples: dict[str, list[dict]], rule: PlanRule) -> tuple[str, StagePlan, int]:
-    """An array's canonical axes, the plan of `samples` on it and the bytes of the source that plan's chunks hold
-    once written (`planned_bytes`)."""
+def _planned(array: Array, samples: dict[str, list[dict]], rule: PlanRule) -> tuple[str, StagePlan]:
+    """An array's canonical axes and the plan of `samples` on it."""
     axes = _canonical(array.axes)
-    plan = stage_plan(samples, axes, _shape(array), rule.levels, rule.patch)
-    return axes, plan, planned_bytes(plan, np.dtype(array.dtype).itemsize, _channels(array))
+    return axes, stage_plan(samples, axes, _shape(array), rule.levels, rule.patch)
 
 
 def _raw_planes(plan: StagePlan, axes: str, level: int, chunk: tuple[int, ...],
@@ -225,7 +223,7 @@ def _ahead(arrays: list[Array], rule: PlanRule) -> Callable[[dict], None]:
         kept.append(sample)
         for n, array in enumerate(arrays):
             kind = "raw" if n == 0 else "label"
-            axes, plan, _ = _planned(array, {"": [sample]}, rule)
+            axes, plan = _planned(array, {"": [sample]}, rule)
             touched = None
             if reads_whole_planes(array):
                 touched = frozenset().union(*(_raw_planes(plan, axes, i, chunk, kind)
@@ -250,38 +248,13 @@ def _ends_at_cap(read: Callable[[dict], T]) -> Callable[[dict], T]:
     return guarded
 
 
-def _within(fetch: Callable[[dict], None], arrays: list[Array], rule: PlanRule, used: int, cap: int,
-            volume: int) -> Callable[[dict], None]:
-    """`fetch`, after a count of the crops kept so far: BudgetExceeded once they, planned on `arrays` (a raw and its
-    labels), hold more than `cap` bytes with the `used` ones of the volumes before. A plan's chunks are counted
-    again as it grows, so a record over the cap stops there, before the crop's footprint is read, and not at its
-    last draw."""
-    kept: list[dict] = []
-
-    def fetch_within(sample: dict) -> None:
-        kept.append(sample)
-        # ponytail: counted when the crops kept have doubled, so a stop can come at twice the crops it needed
-        if len(kept) & (len(kept) - 1) == 0:
-            needed = used + sum(_planned(array, {"": kept}, rule)[2] for array in arrays)
-            if needed > cap:
-                raise BudgetExceeded(f"plan exceeds stage cap: {needed} > {cap} bytes after {len(kept)} "
-                                     f"crop{'s' if len(kept) > 1 else ''} of v{volume}")
-        fetch(sample)
-
-    return fetch_within
-
-
 def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule_input: PlanInput,
-                 voxel: dict[str, VoxelAxis], errors: list[str], counts: dict[str, int], used: int = 0,
-                 cap: int | None = None) -> _Volume | None:
+                 voxel: dict[str, VoxelAxis], errors: list[str], counts: dict[str, int]) -> _Volume | None:
     """Raw `i`'s samples (`counts` per split, its share of the record's) and its groups' plans, or None after an
     error line. Under filters each draw's boxes are read and tested (`keeper`); what writing a kept draw reads is
     read from every array (`_ahead`), so a volume whose draws the job's byte cap ends keeps what it had and its
     selection says `ended`. The selection is kept where the rule has filters, where a split kept fewer crops than
-    it owed and where the raw's crops were gathered. A raw none of whose draws was kept comes back without groups,
-    and with `cap` (the stage
-    cap, `used` bytes of it planned by the volumes before) the draws end with BudgetExceeded once what they kept is
-    over it (`_within`)."""
+    it owed and where the raw's crops were gathered. A raw none of whose draws was kept comes back without groups."""
     rule = rule_input.rule
     vox, missing = _voxel_size(raw, voxel)
     if missing:
@@ -298,8 +271,6 @@ def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule
     arrays = [raw] + [arr for _, arr in mine]
     keep = keeper(rule, raw, arrays[1:])
     fetch = _ends_at_cap(_ahead(arrays, rule))
-    if cap is not None:
-        fetch = _within(fetch, arrays, rule, used, cap, i)
     samples, selection = select_samples(rule, binding.record, i, axes, _shape(raw), {a: v.nm for a, v in vox.items()},
                                         counts, _ends_at_cap(keep) if keep else None, fetch)
     told = any(counts["staged"] < counts["wanted"] or "units" in counts for counts in selection.values())
@@ -309,7 +280,7 @@ def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule
         return _Volume(i, vox, samples, [], selection)
 
     def group(kind: Literal["raw", "label"], array: Array, b: ArrayBinding, path: str, name: str) -> _Group:
-        axes, plan, _ = _planned(array, samples, rule)   # same boxes for every group; a label's chunks lack c
+        axes, plan = _planned(array, samples, rule)   # same boxes for every group; a label's chunks lack c
         return _Group(kind, array, b, axes, plan, path, name)
 
     groups = [group("raw", raw, binding.raw[i], "raw", f"v{i}")]
@@ -455,18 +426,15 @@ def _nothing_passed(rule: PlanRule, unstaged: list[dict]) -> str:
 
 
 def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan: PlanInput,
-          voxel: dict[str, VoxelAxis], out: Path, seed: int = 0, stage_bytes: int | None = None) -> dict:
-    """Open the arrays, share the record's crops among its raws, plan each raw that drew one and refuse a plan over
-    `stage_bytes` before any voxel is written (as soon as the crops kept are over it); then write v<i>.zarr per
-    planned raw with its labels and v<i>-crops, its crop boxes for a viewer, check the geometry, write provenance
+          voxel: dict[str, VoxelAxis], out: Path, seed: int = 0) -> dict:
+    """Open the arrays, share the record's crops among its raws and plan each raw that drew one; then write
+    v<i>.zarr per planned raw with its labels and v<i>-crops, its crop boxes for a viewer, check the geometry, write provenance
     and stage.json. Nothing is fetched ahead of its draw: what writing a kept draw reads is read from every array
     then, so each read goes where its reader sends it, `io.open` by range into the job's blocks, `io.fetch` whole
     into the dataset cache, both within the job's byte cap, and the draws end at the cap with the crops kept
     (`selection.ended`); with no hosts every read is a cache hit, or the error names the file."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    if stage_bytes is None:
-        stage_bytes = int(os.environ.get("MIA_HARNESS_STAGE_BYTES", io.byte_cap))
     errors: list[str] = []
     unstaged: list[dict] = []    # the raws none of whose draws passed the rule's filters, with their selection
     volumes: list[VolumeSummary] = []
@@ -487,14 +455,8 @@ def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan
         shares = share_out(plan.rule, binding.record,
                            [room_per_split(plan.rule, binding.record, i, _canonical(raw.axes), _shape(raw))
                             for i, raw in enumerate(raws)])
-        drew: list[_Volume] = []
-        budget = 0
-        for i, raw in enumerate(raws):
-            if any(shares[i].values()) and (v := _plan_volume(i, raw, binding, labels, plan, voxel, errors, shares[i],
-                                                              budget, stage_bytes)) is not None:
-                drew.append(v)
-                budget += sum(planned_bytes(g.plan, np.dtype(g.array.dtype).itemsize, _channels(g.array))
-                              for g in v.groups)
+        drew = [v for i, raw in enumerate(raws) if any(shares[i].values())
+                and (v := _plan_volume(i, raw, binding, labels, plan, voxel, errors, shares[i])) is not None]
         planned = [v for v in drew if v.groups]
         # with its planes, those of every frame: registration shares the record's weight by planes, the unwritten
         # volumes' included
@@ -508,13 +470,10 @@ def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan
                               f"{io.byte_cap} bytes fetched)")
             else:
                 errors.append(_nothing_passed(plan.rule, unstaged) if unstaged else "no samples planned")
-        if budget > stage_bytes:
-            errors.insert(0, f"plan exceeds stage cap: {budget} > {stage_bytes} bytes")
-        else:
-            for volume in planned:
-                summary_, volume_checks = _write_volume(volume, out, binding, artifact, plan, io, rng, errors, started)
-                volumes.append(summary_)
-                checks += volume_checks
+        for volume in planned:
+            summary_, volume_checks = _write_volume(volume, out, binding, artifact, plan, io, rng, errors, started)
+            volumes.append(summary_)
+            checks += volume_checks
     except HostNotAllowed as e:
         errors.append(str(e))
         blocked = {"host_not_allowed": {"host": e.host, "chain": e.chain}}

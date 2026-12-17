@@ -4,7 +4,7 @@ import json
 import pytest
 
 from mia_harness import plan
-from mia_harness.plan import (PlanRule, footprint, level_start, load_plan, planned_bytes, room_per_split,
+from mia_harness.plan import (PlanRule, footprint, level_start, load_plan, room_per_split,
                               select_samples, share_out, split_ranges, stage_plan, start_index)
 from mia_harness.sample import overlap_frac
 
@@ -261,19 +261,6 @@ def test_stage_plan_boxes_align_and_only_touched_chunks_are_planned():
     l1 = plan.levels[0]
     # a chunk grid aligned to the box origin
     assert l1.origin == {"z": 2, "y": 100, "x": 200} and l1.chunks == {(0, 0, 0)}
-    assert planned_bytes(plan, 2, 1) == 3 * 64 * 64 * 2
-
-
-def test_planned_bytes_count_what_samples_cover_and_never_more_than_the_chunk():
-    at = lambda y0, x0: {"plane": {"z": 0}, "centre_nm": [0, 0], "levels": [1], "patch": 64, "starts": {"1": [y0, x0]}}
-    # the box starts at (0, 0), so a sample at (10, 20) lies across four chunks and covers 64 x 64 of them
-    plan = stage_plan({"train": [at(0, 0), at(10, 20)]}, "zyx", (1, 600, 700), (1,), 64)
-    assert len(plan.levels[0].chunks) == 4
-    # chunk (0, 0) holds the first sample whole and 54 x 44 of the second: counted to the chunk and no further.
-    # The second sample's other three parts are 54 x 20, 10 x 44 and 10 x 20.
-    assert planned_bytes(plan, 2, 3) == (64 * 64 + 54 * 20 + 10 * 44 + 10 * 20) * 2 * 3
-    apart = stage_plan({"train": [at(0, 0), at(100, 200)]}, "zyx", (1, 600, 700), (1,), 64)
-    assert len(apart.levels[0].chunks) == 5 and planned_bytes(apart, 1, 1) == 2 * 64 * 64
 
 
 def test_unplanned_planes_between_planned_ones_have_no_chunks_and_overlaps_dedupe():

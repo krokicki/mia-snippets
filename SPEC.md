@@ -306,8 +306,7 @@ harness preview DIR --out PREVIEW                                      # label o
 harness stage   <binding.yaml> --snippets <dir> --record <record.yaml> --plan plan-rule.json
                 --voxel-size voxel_size.json --out DIR [--seed N]      # one sparse OME-Zarr 0.6 image per raw: only
                                                                        # the plan's chunks, each holding what
-                                                                       # crops cover of it, refused over
-                                                                       # MIA_HARNESS_STAGE_BYTES; provenance under
+                                                                       # crops cover of it; provenance under
                                                                        # attributes.mia; geometry check of 8 planned
                                                                        # samples per group; intensity_sample from
                                                                        # what crops cover of 8 written level-0
