@@ -1,0 +1,53 @@
+record: idr0051-zebrafish-tailbud-lightsheet-tracking
+record_commit: 775fc651305cf1638aa5aea672eafe70533ece28
+snippets_commit: 83b95a3ec6820414fe57f189369f99750f28ed09
+raw:
+  - snippet: tiff-timepoint-volumes-tgmm-points-krokicki-593
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_2/Unprocessed%20Image%20Files/::*_t00[012]?_reg_preview.ome.tif
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_2/Unprocessed%20Image%20Files/::*_t0030_reg_preview.ome.tif
+    params: {count: 31}
+  - snippet: tiff-timepoint-volumes-tgmm-points-krokicki-593
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181109-ftp/Dataset_1/Unprocessed%20Image%20Files/::*_reg_preview.tiff
+    params: {count: 147}
+  - snippet: tiff-timepoint-volumes-tgmm-points-krokicki-593
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_3/Unprocessed%20Image%20Files/::*_20180712-150826_p00_c00_t*_preview.ome.tiff
+    params: {count: 24}
+  - snippet: tiff-timepoint-volumes-tgmm-points-krokicki-593
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_3/Unprocessed%20Image%20Files/::*_20180712-160900_p00_c00_t*_preview.ome.tiff
+    params: {count: 12}
+  - snippet: tiff-timepoint-volumes-tgmm-points-krokicki-593
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_3/Unprocessed%20Image%20Files/::*_20180712-163837_p00_c00_t*_preview.ome.tiff
+    params: {count: 79}
+labels:
+  - snippet: tiff-timepoint-volumes-tgmm-points-krokicki-593
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_2/Processed%20Tracking%20Data/::GMEMfinalResult_frame*.xml
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_2/Unprocessed%20Image%20Files/::*_t00[012]?_reg_preview.ome.tif
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_2/Unprocessed%20Image%20Files/::*_t0030_reg_preview.ome.tif
+    params: {count: 31}
+    pairs_with: 0
+    label_key: unknown-nucleus-points
+    segmentation_type: instance
+  - snippet: tiff-timepoint-volumes-tgmm-points-krokicki-593
+    urls:
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181025-ftp/Dataset_1/Processed%20Tracking%20Data/::GMEMfinalResult_frame*.xml
+      - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0051-fulton-tailbudlightsheet/20181109-ftp/Dataset_1/Unprocessed%20Image%20Files/::*_reg_preview.tiff
+    params: {count: 147}
+    pairs_with: 1
+    label_key: unknown-nucleus-points
+    segmentation_type: instance
+reasons:
+  - "One snippet for the raws and the labels: the record is 3D+t (imaging.dimensionality), one multi-page TIFF per time point (pages = z, record alignment_notes) and one TGMM XML per time point. tiff-timepoint-volumes-tgmm-points-krokicki-593 presents each series as one tzyx array; an array whose urls hold only stacks is the raw, one whose urls hold stacks and .xml documents is the label on those stacks' grid. It replaces the draft's stand-ins (tiff-series-glob, tgmm-xml-points-tiff-stack-krokicki-126), which read one plane a file and one time point a label."
+  - "Frame order: the number in the name, _t#### of each stack and frame#### of each document, which the snippet reads (not the sort) and checks to be a run without a gap or a duplicate. A label's documents and stacks must carry the same numbers, so frame i of a label is the document numbered as the stack that is frame i of its raw: each label is bound with its raw's own stack urls beside its documents. That frame i pairs with _t000i was measured on pixels (3x3x3 mean of the raw at a frame's nuclei, in sd above the stack's mean, read through this snippet): Dataset_2 t0000 at frame 0 +4.07 and at frame 30 +1.38, t0030 at frame 30 +4.08 and at frame 0 +1.46; Dataset_1 t0050 at frame 50 +7.92."
+  - "Dataset_2 bound over t0000-t0030 (31 frames), t0031 left out, in the raw and in the label: the folder holds 32 stacks t0000-t0031 but only GMEMfinalResult_frame0000..0030.xml. The snippet refuses a label whose stacks and documents differ in their numbers (bound with all 32 stacks it answers 'Stacks without a document: 31'), and a frame of zeros for t0031 would claim 'no tracked nucleus' where the deposit says nothing."
+  - "Dataset_1 bound over all of t0000-t0146 (147 frames) from the 20181109-ftp copy (record: it supersedes 20181025-ftp/Dataset_1), its documents from 20181025-ftp, the only copy. Changed from the draft, which stopped at t0050 because the one-frame reader refuses an empty document: frames 0-50 hold 148 down to 26 nuclei, and GMEMfinalResult_frame0051.xml to frame0146.xml are 621-byte documents without an element. Here the deposit does say something, a document that tracks no nucleus, and this snippet reads it as a frame of zeros (read after frame 50 in the tests). The series is presented whole; a rule that wants annotated frames filters on the label."
+  - "Dataset_3 unregistered TIFFs are four acquisition runs, each numbering t from 0000 (150527 1 file, 150826 24, 160900 12, 163837 79), so each multi-frame run is its own raw series selected by its run stamp, without label; a glob over all of them is refused by the snippet as 4 series. Run 150527 is a single stack and is left out. Dataset_3's 206 TGMM documents are on the grid of the registered KLB stacks (record alignment_notes), which no snippet reads, so they stay unbound."
+  - "count on every array (31, 147, 24, 12, 79; a label has its raw's): the number of frames the complete listing gives each series (record layout; harness list), so a listing that changes or a glob that matches more is an error at open, not a shifted t."
+  - "label_key unknown-nucleus-points: annotations.source is 'mixed' -> unknown; the points are H2B-GFP nucleus centroids (record) -> nucleus; points-table -> points. segmentation_type instance: one element = one nucleus within a frame. The painted number is the element's 1-based position in its own document (uint32), so the same number in two frames is NOT the same nucleus; the track is in id/lineage/parent of the documents, which are not painted. Background 0 means 'no tracked centroid here', not 'no nucleus': the documents hold the tracked nuclei of the progenitor zone only."
+  - "no radius on the labels (0, the default): a nucleus marks exactly the voxel of its centroid, as in the approved earlier round; m is read as row, column, page (measured on pixels in that round and again above), not the record's 'x y z'. Frames 0 and 30 of Dataset_2 and 0 and 50 of Dataset_1 read voxel for voxel as tgmm-xml-points-tiff-stack-krokicki-126 reads them."
+  - "the label dtype warning is expected: the record gives the documents' dtype as 'unknown'; the painted numbers are uint32. Voxel size: the TIFFs state none (72 dpi default, record notes), so the arrays report None; the record's 1 um is the paper's."
