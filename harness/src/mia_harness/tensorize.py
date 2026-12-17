@@ -17,8 +17,8 @@ def _level_index(p: Pyramid, factor: int) -> int:
 
 
 def read_stack(pyramid_dir: Path, descriptor: dict) -> Stack:
-    """The descriptor's patch at every requested level, about centre_nm, plus every label layer: (C, P, P) per
-    level for a plane crop, (C, D, P, P) for one with a size along z."""
+    """The descriptor's patch at every requested level, plus every label layer: (C, P, P) per level for a plane
+    crop, (C, [T,] [D,] P, P) for one with a size along t or z, the axes it is deep along."""
     pyramid_dir = Path(pyramid_dir)
     raw = open_pyramid(pyramid_dir / "raw")
     labels = {d.name: open_pyramid(d) for d in sorted((pyramid_dir / "labels").glob("*")) if (d / "zarr.json").is_file()}
@@ -37,6 +37,8 @@ def read_stack(pyramid_dir: Path, descriptor: dict) -> Stack:
         img = np.asarray(raw.read(i, region))
         if img.ndim == len(axes):   # no c axis, or one channel of it
             img = img[None]
+        elif "t" in axes:           # stored t before c: the channels first
+            img = np.moveaxis(img, 1, 0)
         found = {}
         for key, lp in labels.items():
             # located on its own, so a label chunk the stage never wrote raises NotStaged instead of reading fill
@@ -62,6 +64,7 @@ def tensorize(pyramid_dir: Path, descriptor: dict, snapshot: Path, name: str, pa
     stack = read_stack(pyramid_dir, descriptor)
     sample = mod.tensorize(stack, params)
     channels = recipe_channels(params.get("channels"), stack.levels[0].img.shape[0])
-    depth = stack.levels[0].img.shape[1] if "z" in stack.axes else 1
-    check_sample(sample, spec, L=len(stack.levels), C=channels, P=stack.patch, D=depth)
+    voxels = dict(zip(stack.axes, stack.levels[0].img.shape[1:]))   # the sample's size along each of its axes
+    check_sample(sample, spec, L=len(stack.levels), C=channels, P=stack.patch, D=voxels.get("z", 1),
+                 T=voxels.get("t", 1))
     return sample

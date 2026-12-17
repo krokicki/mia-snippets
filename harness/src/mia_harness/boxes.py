@@ -4,6 +4,8 @@ level, so a viewer shows where a sparse pyramid's chunks come from and why the r
 Written beside the volume as `v<i>-crops/` (`info`, one spatial cell holding every box, `by_id/<id>`), in the
 volume's OME coordinate space in nm. Neuroglancer puts the centre of voxel i at i·v, so raw pixels [s, s+P) are the
 box [(s−½)v, (s+P−½)v]; a plane crop is one voxel thick in z, a deep one spans the raw planes its level covers.
+The layer of a volume with frames has a first dimension t, counted in frames with no unit, and a box spans the
+frames its crop holds, so a viewer shows a box at its frames only.
 Properties: `level` (the pyramid factor), `split` and
 a `color` by level. Format: https://github.com/google/neuroglancer/blob/master/src/datasource/precomputed/annotations.md
 """
@@ -20,17 +22,25 @@ GREY = (180, 180, 180)
 def write_crop_boxes(out: Path, samples: dict[str, list[dict]], voxel_size_nm: dict[str, float]) -> int:
     """Write the layer at `out` from the stage plan's `samples` per split; returns the number of boxes."""
     drawn = [(split, sample) for split in SPLITS for sample in samples.get(split, [])]
-    axes = "zyx" if any("z" in sample["plane"] or "z" in sample.get("size", {}) for _, sample in drawn) else "yx"
+    has = {axis for _, sample in drawn for axis in (*sample["plane"], *sample.get("size", {}))}
+    axes = "".join(axis for axis in "tz" if axis in has) + "yx"
+    unit = {**voxel_size_nm, "t": 1.0}   # along t a box is in frames
     boxes = []   # (id, point_a, point_b, level, split)
     for split, sample in drawn:
         patch = sample["patch"]
         for factor in sample["levels"]:
             deep = sample.get("size", {})
-            start = dict(zip(["z"] * ("z" in deep) + ["y", "x"], sample["starts"][str(factor)]))
-            lo = {"z": sample["plane"].get("z", 0) - 0.5} | {a: start[a] * factor - 0.5 for a in start}
-            hi = {"z": lo["z"] + 1} | {a: (start[a] + (deep["z"] if a == "z" else patch)) * factor - 0.5 for a in start}
-            boxes.append((len(boxes) + 1, [lo[a] * voxel_size_nm[a] for a in axes],
-                          [hi[a] * voxel_size_nm[a] for a in axes], factor, SPLITS.index(split)))
+            start = dict(zip([a for a in "tzyx" if a in "yx" or a in deep], sample["starts"][str(factor)]))
+            lo, hi = {}, {}
+            for a in axes:
+                if a not in start:        # one frame, or one plane
+                    lo[a], hi[a] = sample["plane"].get(a, 0) - 0.5, sample["plane"].get(a, 0) + 0.5
+                elif a == "t":            # its frames, the same at every level
+                    lo[a], hi[a] = start[a] - 0.5, start[a] + deep[a] - 0.5
+                else:
+                    lo[a], hi[a] = start[a] * factor - 0.5, (start[a] + deep.get(a, patch)) * factor - 0.5
+            boxes.append((len(boxes) + 1, [lo[a] * unit[a] for a in axes],
+                          [hi[a] * unit[a] for a in axes], factor, SPLITS.index(split)))
     if not boxes:
         return 0
     levels = sorted({factor for *_, factor, _ in boxes})
@@ -46,7 +56,7 @@ def write_crop_boxes(out: Path, samples: dict[str, list[dict]], voxel_size_nm: d
     (out / "spatial0").mkdir(exist_ok=True)
     (out / "info").write_text(json.dumps({
         "@type": "neuroglancer_annotations_v1",
-        "dimensions": {a: [1e-9, "m"] for a in axes},
+        "dimensions": {a: [1, ""] if a == "t" else [1e-9, "m"] for a in axes},
         "lower_bound": lower, "upper_bound": upper,
         "annotation_type": "AXIS_ALIGNED_BOUNDING_BOX",
         "properties": [

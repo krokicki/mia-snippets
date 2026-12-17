@@ -28,7 +28,7 @@ class CropSpec:
 
 def _dims(v: Volume) -> tuple[dict, int, int]:
     d = dict(zip(v.axes, v.shape))
-    return {k: n for k, n in d.items() if k in "cz"}, d["y"], d["x"]
+    return {k: n for k, n in d.items() if k in "tcz"}, d["y"], d["x"]
 
 
 def _edge(size: int | dict, v: Volume) -> int:
@@ -54,8 +54,9 @@ def effective_n(n: int, cap: int) -> int:
 
 
 def candidates(volumes: list[Volume], seed: str, *, size: int | dict = 256, per_plane=4, per_file=8) -> Iterator[CropSpec]:
-    """Endless and deterministic per seed. Volume ~ positions, plane and (y, x) uniform; plane access yields
-    per_plane draws on one plane, file access per_file draws in one volume, chunk access redraws every time."""
+    """Endless and deterministic per seed. Volume ~ positions, plane and (y, x) uniform, a frame of a series
+    being drawn as a plane is; plane access yields per_plane draws on one plane, frame access per_file draws in
+    one frame, file access per_file draws in one volume, chunk access redraws every time."""
     rng = random.Random(seed)
     weights = [positions(v, size) for v in volumes]
     while True:
@@ -64,12 +65,13 @@ def candidates(volumes: list[Volume], seed: str, *, size: int | dict = 256, per_
         s = _edge(size, v)
         def plane(): return {k: rng.randrange(n) for k, n in planes.items()}
         fixed = plane() if v.access == "plane" else None
-        for _ in range({"plane": per_plane, "file": per_file}.get(v.access, 1)):
-            yield CropSpec(v.index, fixed or plane(), rng.randrange(Y - s + 1), rng.randrange(X - s + 1), s)
+        frame = {"t": rng.randrange(planes["t"])} if v.access == "frame" and "t" in planes else {}
+        for _ in range({"plane": per_plane, "frame": per_file, "file": per_file}.get(v.access, 1)):
+            yield CropSpec(v.index, fixed or plane() | frame, rng.randrange(Y - s + 1), rng.randrange(X - s + 1), s)
 
 
 def overlap_frac(a: dict, b: dict, size: int) -> float:
-    """Shared area / size^2; 0 unless same raw and plane (z and channel). a, b: dicts with raw, plane, y, x."""
+    """Shared area / size^2; 0 unless same raw and plane (frame, z and channel). a, b: dicts with raw, plane, y, x."""
     if a["raw"] != b["raw"] or a["plane"] != b["plane"]:
         return 0.0
     return max(0, size - abs(a["y"] - b["y"])) * max(0, size - abs(a["x"] - b["x"])) / size**2

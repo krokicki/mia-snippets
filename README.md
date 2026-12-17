@@ -18,8 +18,9 @@ snippets/<name>/
 ```
 
 `snippet.py` does one thing: given a `Source` (file URLs and params from a binding) it returns an `Array`, an
-object with `axes` (letters from `czyx`), `shape`, `dtype`, `voxel_size_nm`, `access` (`chunk`, `plane` or
-`file`: the cheapest unit this file can be read in) and `read(region)`. It must not read voxel data until
+object with `axes` (letters from `tczyx`; a time series is one array with a `t` axis), `shape`, `dtype`,
+`voxel_size_nm`, `access` (`chunk`, `plane`, `frame` or `file`: what a read of this source costs) and
+`read(region)`. It must not read voxel data until
 `read` is called. Everything else, sampling, filtering, stretching to PNG, overlays, provenance, is the
 harness's job, so every crop in the system goes through the same code.
 

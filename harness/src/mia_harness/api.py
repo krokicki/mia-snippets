@@ -8,7 +8,9 @@ from typing import BinaryIO, Literal, Protocol
 import numpy as np
 
 SPEC_VERSION = 1
-AXES = "czyx"
+# The letters a reader's array may have as axes. The worker reads the same file from a round's snapshot, so a
+# round knows whether its harness reads a time axis.
+AXES = (Path(__file__).parent / "AXES").read_text().strip()
 CROP = 256          # default crop edge in y and x; a raw smaller than it is cropped at its own extent (SPEC §6.2)
 
 
@@ -49,16 +51,19 @@ class Array(Protocol):
     shape: tuple[int, ...]
     dtype: np.dtype
     voxel_size_nm: dict[str, float] | None
-    access: Literal["chunk", "plane", "file"]
+    access: Literal["chunk", "plane", "frame", "file"]
 
-    def read(self, region: dict[str, int | slice]) -> np.ndarray: ...
+    def read(self, region: dict[str, int | slice]) -> np.ndarray: ...   # `t` is always an index: one frame a read
+
+
+ACCESS = ("chunk", "plane", "frame", "file")
 
 
 def check_array(a: Array) -> None:
-    """axes ⊆ czyx, unique, contain y and x, len(axes) == len(shape), access valid. Raises ValueError."""
+    """axes ⊆ tczyx, unique, contain y and x, len(axes) == len(shape), access valid. Raises ValueError."""
     if not (set(a.axes) <= set(AXES) and len(set(a.axes)) == len(a.axes) and {"y", "x"} <= set(a.axes)):
         raise ValueError(f"bad axes {a.axes!r}")
     if len(a.axes) != len(a.shape):
         raise ValueError(f"axes {a.axes!r} do not match shape {a.shape}")
-    if a.access not in ("chunk", "plane", "file"):
+    if a.access not in ACCESS:
         raise ValueError(f"bad access {a.access!r}")

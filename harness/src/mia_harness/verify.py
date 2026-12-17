@@ -94,7 +94,7 @@ def _check(d: Path, binding: Binding, shapes: dict | None, files: dict, size: in
     b = m["box"]
     if not (b["h"] == b["w"] == edge and 0 <= b["y"] <= sizes["y"] - edge and 0 <= b["x"] <= sizes["x"] - edge):
         err(f"box {b} is outside the source {sizes}")
-    for k in "zc":
+    for k in "tzc":
         v, n = m["plane"].get(k), sizes.get(k)
         if not (v is None and n is None or n is not None and isinstance(v, int) and 0 <= v < n):
             err(f"plane {k}={v} is outside the source {sizes}")

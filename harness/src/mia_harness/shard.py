@@ -12,14 +12,17 @@ import numpy as np
 import zarr
 from numcodecs import Zstd
 
-PER_SHARD = {"c": 1, "z": 64, "y": 4, "x": 4}   # chunks of a shard along each axis; a change restages every volume
+# chunks of a shard along each axis; a change restages every volume. Along t: `shard_shape`
+PER_SHARD = {"c": 1, "z": 64, "y": 4, "x": 4}
 EMPTY = 2**64 - 1                               # offset and length of a chunk the shard does not hold
 
 
 def shard_shape(axes: str, shape: tuple[int, ...], chunks: tuple[int, ...]) -> tuple[int, ...]:
     """The shard of an array, in voxels: PER_SHARD chunks along each axis, or as many as the array has where it
-    has fewer."""
-    return tuple(chunk * min(PER_SHARD[axis], -(-size // chunk)) for axis, size, chunk in zip(axes, shape, chunks))
+    has fewer. Along t it is one frame in an array with z and as many frames as planes along z in one without:
+    a shard holds 64 chunks along the axis before y, so a movie is laid out as a stack is."""
+    per = PER_SHARD | {"t": 1 if "z" in axes else PER_SHARD["z"]}
+    return tuple(chunk * min(per[axis], -(-size // chunk)) for axis, size, chunk in zip(axes, shape, chunks))
 
 
 def shard_file(directory: Path, shard: tuple[int, ...]) -> Path:

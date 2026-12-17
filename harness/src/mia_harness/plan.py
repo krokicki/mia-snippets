@@ -15,8 +15,9 @@ from pathlib import Path
 class PlanRule:
     """What to sample: patch size, pyramid levels, sample counts per split, the split, the channel recipe, the
     filters a sample must pass (`{"name", **parameters}` each, in name order; see `filters.py`), the crop's size
-    along the axes other than y and x (`{"z": 32}`; an axis it leaves out is one voxel) and the raws whose crops
-    are gathered on planes chosen at random (`gather`, their indices: the raws a read of costs its plane)."""
+    along the axes other than y and x (`{"t": 8, "z": 32}`; an axis it leaves out is one voxel) and the raws whose
+    crops are gathered on units chosen at random, by their indices: `gather` the raws a read of costs its plane,
+    `gather_frames` those a read of costs its frame."""
     seed: int
     patch: int
     levels: tuple[int, ...]
@@ -26,12 +27,15 @@ class PlanRule:
     filters: tuple[dict, ...] = ()
     size: dict[str, int] = field(default_factory=dict)
     gather: tuple[int, ...] = ()
+    gather_frames: tuple[int, ...] = ()
 
     def document(self) -> dict:
-        """The rule as the worker wrote it: `filters`, `size` and `gather` are there only when the rule has some."""
+        """The rule as the worker wrote it: `filters`, `size`, `gather` and `gather_frames` are there only when
+        the rule has some."""
         document = dataclasses.asdict(self)
         document["filters"], document["gather"] = list(self.filters), list(self.gather)
-        for key in ("filters", "size", "gather"):
+        document["gather_frames"] = list(self.gather_frames)
+        for key in ("filters", "size", "gather", "gather_frames"):
             if not document[key]:
                 del document[key]
         return document
@@ -54,12 +58,13 @@ class PlanInput:
 
 def load_plan(path: Path) -> PlanInput:
     """Read plan-rule.json: {"artifact_id", "levels_key", "harness_commit"?, "env_digest"?,
-    "rule": {seed, patch, levels, samples, split, channel_recipe, filters?, size?, gather?}}."""
+    "rule": {seed, patch, levels, samples, split, channel_recipe, filters?, size?, gather?, gather_frames?}}."""
     document = json.loads(Path(path).read_text())
     rule = dict(document["rule"])
     return PlanInput(rule=PlanRule(**{**rule, "levels": tuple(rule["levels"]),
                                       "filters": tuple(rule.get("filters", ())),
                                       "gather": tuple(rule.get("gather", ())),
+                                      "gather_frames": tuple(rule.get("gather_frames", ())),
                                       "size": {axis: int(n) for axis, n in rule.get("size", {}).items() if n > 1}}),
                      artifact_id=document["artifact_id"], levels_key=document["levels_key"],
                      harness_commit=document.get("harness_commit", ""), env_digest=document.get("env_digest", ""))
@@ -191,7 +196,7 @@ def share_out(rule: PlanRule, record: str, rooms: list[dict[str, int]]) -> list[
 # ponytail: a sparse volume costs thousands of draws, each a label read, and a volume with nothing passable costs
 # this many per split before it stops; scan the label coarsely once and draw from where it is annotated.
 GIVE_UP = 2000   # rejected draws in a row after which a split of a volume ends with what it has
-UNIT_GIVE_UP = 8  # rejected draws in a row, per footprint a plane holds, after which the next plane is drawn from
+UNIT_GIVE_UP = 8  # rejected draws in a row, per footprint a unit holds, after which the next unit is drawn from
 BYTE_CAP = "byte_cap"   # a selection's `ended`: the job's byte cap ended the volume's draws
 
 
@@ -214,8 +219,9 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
     voxel outside the coarsest one. Crops of a split may overlap, but a position drawn again is not listed twice,
     and one where a level has no start (`levels`) is not listed; a split whose range holds no footprint gets none.
 
-    A crop that is one voxel along z names its plane (`plane`) and has `centre_nm` and `starts` along y and x. A
-    deeper one names its `size` and has them along z, y and x.
+    A crop that is one voxel along t or z names its frame or its plane there (`plane`: `{"t": 17, "z": 3}`) and
+    has `starts` along the other axes. One with more names its `size` and has a start along that axis too. Along
+    t a crop has a start, the same at every level, and no centre: `centre_nm` holds the axes of space.
 
     Without `keep` a split takes `counts[split]` draws, so a small volume gives fewer crops than draws. With
     `keep` (a sample descriptor → the name of the filter that rejects it, or None) it draws until `counts[split]`
@@ -224,15 +230,17 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
     split and the ones after it keeping what they have. Either way the draws come in order from one Random, so a
     larger count extends a smaller count's list.
 
-    Of a raw the rule gathers (`rule.gather` names the volume, and it has a z axis) the crops of a split lie on
-    as few planes as hold them: a read of such a raw costs the plane it lies in. The starts along z come in one
-    order per volume, shuffled by the seed, the record and the volume, and a split goes through those inside its
-    range. Each gives as many crops as footprints fit side by side in it, placed at random along y and x, or
-    stops after `UNIT_GIVE_UP` rejected draws in a row per footprint; when all were gone through and crops are
-    owed, they are gone through again. So the splits of a volume and a larger count draw from the same planes.
+    Of a raw the rule gathers the crops of a split lie on as few units as hold them: a read of such a raw costs
+    the unit it lies in. A unit is one index along some axes: t and z, those the volume has, for a raw named by
+    `rule.gather` (a plane), t for one named by `rule.gather_frames` (a frame). The starts along those axes come
+    in one order per volume, shuffled by the seed, the record and the volume, and a split goes through those
+    inside its range. Each gives as many crops as footprints fit side by side in it, placed at random along the
+    other axes, or stops after `UNIT_GIVE_UP` rejected draws in a row per footprint; when all were gone through
+    and crops are owed, they are gone through again. So the splits of a volume and a larger count draw from the
+    same units, and a crop of several frames or planes lies on a run of them.
 
     Also the selection, per split: {"wanted", "staged", "draws", "rejected": {"repeat", "levels" or a filter's
-    name: count}}, "units" (the starts along z a gathered raw's crops lie on) and "ended" (the `DrawsEnded`'s
+    name: count}}, "units" (the units a gathered raw's crops start on) and "ended" (the `DrawsEnded`'s
     word) once the draws ended early."""
     space = [axis for axis in axes if axis != "c"]
     extents = {axis: shape[axes.index(axis)] for axis in space}
@@ -242,14 +250,18 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
     thin = [axis for axis in space if axis not in "yx" and sizes[axis] == 1]   # named by `plane`
     placed = [axis for axis in space if axis not in thin]                      # of `centre_nm` and `starts`
     deep = {axis: sizes[axis] for axis in placed if axis not in "yx"}
+    centred = [axis for axis in placed if axis != "t"]                         # of `centre_nm`: the axes of space
     out: dict[str, list[dict]] = {}
     selection: dict[str, dict] = {}
     stopped: str | None = None
-    gathered = volume in rule.gather and "z" in space
-    order: list[int] = []
-    if gathered and extents["z"] >= footprints["z"]:
-        step = coarsest if "z" in scaled else 1
-        order = list(range(0, extents["z"] - footprints["z"] + 1, step))
+    # the axes a unit of a gathered raw is one index along: a plane's, a frame's, or none
+    unit_axes = "tz" if volume in rule.gather else "t" if volume in rule.gather_frames else ""
+    along = [axis for axis in space if axis in unit_axes]
+    gathered = bool(along)
+    order: list[tuple[int, ...]] = []
+    if gathered and all(extents[axis] >= footprints[axis] for axis in along):
+        order = list(itertools.product(*(range(0, extents[axis] - footprints[axis] + 1,
+                                               coarsest if axis in scaled else 1) for axis in along)))
         random.Random(f"{rule.seed}:{record}:v{volume}:units").shuffle(order)
     for split, (low, high) in ranges.items():
         rng = random.Random(f"{rule.seed}:{record}:v{volume}:{split}")
@@ -257,22 +269,25 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
         steps = {axis: coarsest if axis in scaled else 1 for axis in space}
         bounds = {axis: (low, high) if axis == cut else (0, extents[axis]) for axis in space}
         choices = {axis: (bounds[axis][1] - footprints[axis] - bounds[axis][0]) // steps[axis] + 1 for axis in space}
-        # a gathered raw: the starts along z inside the split's range, and the footprints one holds side by side
-        units = [z for z in order if bounds["z"][0] <= z <= bounds["z"][1] - footprints["z"]] if gathered else []
+        # a gathered raw: the units inside the split's range, and the footprints one holds side by side
+        units = [unit for unit in order
+                 if all(bounds[axis][0] <= start <= bounds[axis][1] - footprints[axis]
+                        for axis, start in zip(along, unit))]
         wanted = counts.get(split, 0) if all(n > 0 for n in choices.values()) and (units or not gathered) else 0
         accepted: list[dict] = []
         drawn: set[tuple[int, ...]] = set()
         rejected: Counter[str] = Counter()
         draws = run = 0
         holds = 1
-        for axis in "yx":
-            holds *= max((bounds[axis][1] - bounds[axis][0]) // footprints[axis], 1)
+        for axis in space:
+            if axis not in along:
+                holds *= max((bounds[axis][1] - bounds[axis][0]) // footprints[axis], 1)
         unit, given, missed, used = 0, 0, 0, set()   # the unit drawn from, its crops and rejections in a row
         while stopped is None and len(accepted) < wanted and (draws < wanted if keep is None else run < GIVE_UP):
             draws += 1
             if gathered and (given >= holds or missed >= UNIT_GIVE_UP * holds):
                 unit, given, missed = (unit + 1) % len(units), 0, 0
-            first = {axis: units[unit] if gathered and axis == "z"
+            first = {axis: units[unit][along.index(axis)] if axis in along
                      else bounds[axis][0] + rng.randrange(choices[axis]) * steps[axis] for axis in space}
             at = tuple(first[axis] for axis in space)
             reason = "repeat" if at in drawn else None
@@ -285,7 +300,7 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
                     reason = "levels"
             if reason is None:
                 sample = {"plane": {axis: first[axis] for axis in thin}, **({"size": deep} if deep else {}),
-                          "centre_nm": [(first[axis] + footprints[axis] / 2) * voxel_size_nm[axis] for axis in placed],
+                          "centre_nm": [(first[axis] + footprints[axis] / 2) * voxel_size_nm[axis] for axis in centred],
                           "levels": list(rule.levels), "patch": rule.patch, "starts": starts}
                 try:
                     reason = keep(sample) if keep else None
@@ -299,7 +314,7 @@ def select_samples(rule: PlanRule, record: str, volume: int, axes: str, shape: t
                 run, missed = run + 1, missed + 1
                 continue
             run, given, missed = 0, given + 1, 0
-            used.add(first.get("z"))
+            used.add(tuple(first[axis] for axis in along))
             accepted.append(sample)
         out[split] = accepted
         selection[split] = {"wanted": wanted, "staged": len(accepted), "draws": draws, "rejected": dict(rejected),
@@ -330,7 +345,7 @@ class LevelPlan:
 class StagePlan:
     """The per-level plans in the order of the rule's levels; `patch` is the chunk edge on y and x. `scaled` names
     the axes a level scales (`scaled_axes`): along z a level of a deep rule holds one plane per `factor` raw ones,
-    a level of a plane rule every plane."""
+    a level of a plane rule every plane. Along t every level holds every frame of its box."""
     levels: tuple[LevelPlan, ...]
     patch: int
     scaled: str = "yx"
@@ -339,17 +354,19 @@ class StagePlan:
 def stage_plan(samples: dict[str, list[dict]], axes: str, shape: tuple[int, ...], levels: tuple[int, ...],
                patch: int) -> StagePlan:
     """Per level, the smallest box holding every sample (whole level blocks, origin on a sample start) and the
-    chunks, one plane of patch × patch each on a grid anchored at the box origin, that some sample touches, each
-    with the parts of it that samples cover."""
+    chunks, one plane of one frame of patch × patch each on a grid anchored at the box origin, that some sample
+    touches, each with the parts of it that samples cover. A level's box holds the same frames at every level:
+    its origin and extent are scaled by the factor along the axes a level scales, never along t."""
     drawn = [sample for split in samples.values() for sample in split]
     if not drawn:
         raise ValueError("no samples planned")
     deep = drawn[0].get("size", {})
     placed = [axis for axis in axes if axis in "yx" or axis in deep]      # the axes of a sample's `starts`
+    scaled = "".join(axis for axis in placed if axis != "t")               # those a level scales
     sizes = {axis: patch if axis in "yx" else deep.get(axis, 1) for axis in axes if axis != "c"}
     out = []
     for factor in levels:
-        steps = {axis: factor if axis in placed else 1 for axis in sizes}
+        steps = {axis: factor if axis in scaled else 1 for axis in sizes}
         # per sample and axis, its first index on the level's grid: a start, or its plane
         firsts = [{axis: sample["starts"][str(factor)][placed.index(axis)] if axis in placed else sample["plane"][axis]
                    for axis in sizes} for sample in drawn]
@@ -376,7 +393,7 @@ def stage_plan(samples: dict[str, list[dict]], axes: str, shape: tuple[int, ...]
         out.append(LevelPlan(factor=factor, origin=origin, extent=extent,
                              shape=tuple(level_shape[axis] for axis in axes),
                              covered={chunk: frozenset(parts) for chunk, parts in covered.items()}))
-    return StagePlan(levels=tuple(out), patch=patch, scaled="".join(placed))
+    return StagePlan(levels=tuple(out), patch=patch, scaled=scaled)
 
 
 def planned_bytes(plan: StagePlan, itemsize: int, channels: int) -> int:

@@ -11,19 +11,21 @@ Shape = tuple[str | int, ...]
 
 @dataclass(frozen=True)
 class LevelPatch:
-    """One level of a sample. A plane crop has the axes y, x; a crop with a size along z has z, y, x."""
+    """One level of a sample. A plane crop has the axes y, x; a crop with a size along t or z has those before
+    them (t, z, y, x). Along t everything is counted in frames."""
     factor: int
-    img: np.ndarray                        # (C, P, P), or (C, D, P, P), in the source dtype
-    labels: dict[str, np.ndarray]          # label key -> (P, P), or (D, P, P)
-    scale_nm: tuple[float, ...]            # per axis of the sample at this level
-    translation_nm: tuple[float, ...]      # per axis of the sample at this level
+    img: np.ndarray                        # (C, [T,] [D,] P, P), in the source dtype
+    labels: dict[str, np.ndarray]          # label key -> ([T,] [D,] P, P)
+    scale_nm: tuple[float, ...]            # per axis of the sample at this level; 1 along t
+    translation_nm: tuple[float, ...]      # per axis of the sample at this level; along t the level's first frame
     start_px: tuple[int, ...]              # the patch's first voxel at this level, per axis of the sample
 
 
 @dataclass(frozen=True)
 class Stack:
-    """A sample's levels. `axes` are the axes it is placed on ("yx" or "zyx"), the order of `centre_nm` and of
-    each level's scale, translation and start."""
+    """A sample's levels. `axes` are the axes it is placed on ("yx", "zyx", "tyx" or "tzyx"), the order of each
+    level's scale, translation and start. `centre_nm` holds those of space: along t a sample has a start and no
+    centre. The frame and the plane of a sample that is one voxel there are in `plane`."""
     levels: list[LevelPatch]
     patch: int
     plane: dict
@@ -43,10 +45,11 @@ Sample = dict[str, np.ndarray | dict]      # arrays plus one "meta" dict
 
 
 def bbox_of(level: LevelPatch, patch: int) -> np.ndarray:
-    """[[y0, x0], [y1, x1]] in nm, with z before y for a crop that has a size along it: the first voxel's position
-    and the last voxel's (MuViT's convention), in the source volume's coordinates."""
+    """[[y0, x0], [y1, x1]] in nm, with t and z before y for a crop that has a size along them: the first voxel's
+    position and the last voxel's (MuViT's convention), in the source volume's coordinates. Along t they are the
+    crop's first and last frame."""
     start = np.asarray(level.start_px, dtype=np.float64)
-    voxels = np.asarray((*level.img.shape[1:-2], patch, patch), dtype=np.float64)   # the depth along z, then the patch
+    voxels = np.asarray((*level.img.shape[1:-2], patch, patch), dtype=np.float64)   # frames and planes, then the patch
     scale, shift = np.asarray(level.scale_nm), np.asarray(level.translation_nm)
     return np.stack([start * scale + shift, (start + voxels - 1) * scale + shift]).astype(np.float32)
 

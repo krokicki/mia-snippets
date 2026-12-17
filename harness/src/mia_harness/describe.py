@@ -508,11 +508,16 @@ def _layout(array: Array) -> dict:
 
 
 def _planes(array: Array, count: int) -> list[dict]:
-    """`count` planes evenly spaced through z, each once; the one plane of an array without z."""
-    depth = dict(zip(array.axes, array.shape)).get("z")
-    if depth is None:
+    """`count` planes evenly spaced through z, each once; the one plane of an array without z. Of a series they
+    are planes of its middle frame, and of a series without z, `count` frames evenly spaced through t."""
+    sizes = dict(zip(array.axes, array.shape))
+    along = next((axis for axis in "zt" if axis in sizes), None)
+    if along is None:
         return [{}]
-    return [{"z": z} for z in sorted({int((k + 0.5) * depth / max(count, 1)) for k in range(max(count, 1))})]
+    frame = {"t": sizes["t"] // 2} if along == "z" and "t" in sizes else {}
+    depth = sizes[along]
+    return [frame | {along: at}
+            for at in sorted({int((k + 0.5) * depth / max(count, 1)) for k in range(max(count, 1))})]
 
 
 def _window(array: Array, plane: dict) -> np.ndarray:

@@ -43,7 +43,9 @@ range of z, with a step where a label level keeps one plane in several), so that
 once and not again for each plane; a reader whose box is not its planes is read a plane at a time. Of a `plane`-access
 array, where any box costs its plane, it asks once per plane: for the box that spans what its crops cover there when it
 writes a stage, and for the whole plane, when that is small enough to hold, where the next crop or a search for
-annotation may need the rest of it (the crop job, a filter's test of a plane crop). A host that the generic transport
+annotation may need the rest of it (the crop job, a filter's test of a plane crop). Of a time series it asks for one
+frame a read: `t` is an index in every region, never a range, so a reader whose frames are files never has to join
+files, and a crop of several frames is as many reads of what a crop of one frame reads once. A host that the generic transport
 cannot serve is a finding of the debugging round, decided by a person; `io` gets no new branch for one server.
 
 What transport promises is a closed list: the behaviours that the mock-server tests in `harness/tests/test_io.py`
@@ -115,13 +117,34 @@ def open_array(src: Source, io: IO) -> Array:
     """Open one array (raw or label) described by `src`. Must not read voxel data yet."""
 
 class Array(Protocol):                     # defined in harness/src/mia_harness/api.py
-    axes: str                              # e.g. "zyx", "czyx", "yx": letters from "czyx", one per dimension
+    axes: str                              # e.g. "zyx", "czyx", "yx", "tzyx": letters from "tczyx", one per dimension
     shape: tuple[int, ...]
     dtype: numpy.dtype
-    voxel_size_nm: dict[str, float] | None # per spatial axis, if the file says so, else None
-    access: Literal["chunk", "plane", "file"]   # cheapest read unit for THIS file; may differ per file
+    voxel_size_nm: dict[str, float] | None # per spatial axis, if the file says so, else None; time has no entry
+    access: Literal["chunk", "plane", "frame", "file"]   # what a read costs for THIS source; may differ per file
     def read(self, region: dict[str, int | slice]) -> numpy.ndarray   # e.g. {"c": 0, "z": 17, "y": slice(…), "x": slice(…)}
 ```
+
+- **The axes are letters from `tczyx`**, kept in `harness/src/mia_harness/AXES`, which a round reads from its
+  snapshot to know whether its harness reads time.
+- **A time series is one array with a `t` axis**, whatever its files are: one file that holds every frame, a file
+  per frame, an archive member per frame. Several files stacked along t are the reader's `urls`, as a file per
+  plane is. A reader of a record with time presents the whole series, never one time point of it, and never a
+  series as a stack whose planes are frames.
+- **A region names one frame.** `t` arrives as an index, with a box of planes, rows and columns within that
+  frame.
+- **The frames come in the order they were taken**, and frame i of a label is frame i of its raw. Names sorted
+  as text are not that order (`frame1`, `frame10`, `frame2`), and `urls` and a glob's matches come sorted by
+  name. The reader takes the order, and which label frame belongs to which raw frame, from what the source says
+  (an index in the file, a number in the name, the record's documents), and its README says from what. A reader
+  that can establish neither does not present the series. The harness sorts nothing and guesses nothing: it
+  refuses a label whose extent differs from its raw's along any axis but c, and equal lengths do not say that
+  the frames are the same ones.
+- **`access` says what a read of the source costs, and is the same in every job**: `chunk` what the box
+  touches, `plane` the plane the box lies in (a file per plane, a file per frame of a movie, a page that is
+  compressed whole), `frame` the frame it lies in, every plane of one time point (a volume file per time point
+  that is taken whole), `file` the file. A reader takes a file whole because the file cannot be read in part,
+  never because the cache holds it. On an array without t, `frame` reads as `file`.
 
 - **Type hints are required.** `open_array` is annotated exactly as above, and CI rejects it otherwise. Use
   hints throughout the snippet; `Source`, `IO`, `Array` and the exceptions below all come from `mia_harness.api`.
@@ -392,32 +415,45 @@ The harness checks every output against `describe()` (shape, dtype, no undescrib
 a mismatch. The first tensorizer is `muvit-2d`.
 
 A crop with a size along z has that axis in every array: `Stack.axes` is `zyx`, `img` is `(C, D, P, P)`, a label
-`(D, P, P)`, and `scale_nm`, `translation_nm` and `start_px` have one entry per axis. A tensorizer takes such a
-crop only when its `describe()` names the symbol `D`; the harness refuses the others before it reads anything.
-`muvit-nd` takes the axes of its buffer as the param `axes` and is `muvit-2d` on planes.
+`(D, P, P)`, and `scale_nm`, `translation_nm` and `start_px` have one entry per axis. A crop with a size along t
+has t before it: `tzyx`, `img (C, T, D, P, P)`. Along t everything is counted in frames: a scale of 1, the level's
+first frame as translation, and no entry in `Stack.centre_nm`, which holds the axes of space (along t a sample has
+a start, the same at every level, and no centre). A crop of one frame of a series has no t axis of its own; its
+frame is in `Stack.plane`, where a plane crop's plane is. A tensorizer takes a crop with a size only when its
+`describe()` names the symbol `D` or `T`; the harness refuses the others before it reads anything, and checks a
+sample's frames and depth by the name of the axis. `muvit-nd` takes the axes of its buffer as the param `axes` and
+is `muvit-2d` on planes.
 
 **Splits and levels (the stage plan).** A volume is cut once, along the axis that holds the most whole footprints
-of a crop (the box its coarsest level reads; ties go to z, then y, then x), into one range per split: runs of whole
+of a crop (the box its coarsest level reads; ties go to t, then z, then y, then x), into one range per split: runs of whole
 footprints shared by the fractions, in an order shuffled by the volume's seed. A volume with fewer footprints than
 splits along every axis goes whole to one split. A crop's coarsest level is placed about its centre and every finer
 level inside the source voxels the coarsest reads, as near the centre as that allows, so no level of a crop reads
 outside its split's range; a draw with no such place is drawn again (`rejected.levels`). `plan.split_ranges` and
 `plan.level_start` are the two places that decide this, and a registry that checks a staged volume repeats them.
+A level never scales time: a crop holds the same frames at every level, and a long series is cut along t.
 
-**Crops are placed at random, each by itself**, and may overlap. Where a read of a raw costs the plane it lies in,
-the rule names the raw (`gather`) and its crops are taken from as few planes as hold them: the starts along z come
-in one order per volume, drawn from the seed, the record and the volume; a split goes through those in its range,
-each giving as many crops as footprints fit side by side in it, at random places along y and x, and through them
-again while crops are owed. The rule says which raws are gathered, never the `access` an opened array reports: a
-reader may report another in the next job, and two jobs of one rule place their crops alike.
+**Crops are placed at random, each by itself**, and may overlap. Where a read of a raw costs a unit it lies in,
+the rule names the raw and its crops are taken from as few units as hold them. A unit is one index along some axes:
+t and z, those the array has, for a raw whose reads cost a plane (`gather`), t for one whose reads cost a frame
+(`gather_frames`). The starts along those axes come in one order per volume, drawn from the seed, the record and
+the volume; a split goes through those in its range, each giving as many crops as footprints fit side by side in
+it, at random places along the other axes, and through them again while crops are owed. A crop of several frames,
+or one deeper than a unit, lies on a run of units. The rule says which raws are gathered, never the `access` an
+opened array reports: a reader may report another in the next job, and two jobs of one rule place their crops
+alike.
 
-**Chunks and shards (the staged layout).** A chunk of a staged level is one plane of patch × patch voxels of one
-channel, and only the chunks a planned crop touches are written. A chunk holds the source in the parts of it that crops
+**Chunks and shards (the staged layout).** The staged arrays have the axes t, c, z, y, x, those the source has,
+in that order; the time axis is `{"name": "t", "type": "time"}` with no unit, a scale of 1 and, as translation, the
+first frame the level holds. A chunk of a staged level is one plane of patch × patch voxels of one
+channel of one frame, and only the chunks a planned crop touches are written. A chunk holds the source in the parts of it that crops
 cover and the fill value beside them: a stage reads from the source the box of each crop at each level and no more,
 except that an array read by whole planes is asked for the box that spans its crops on a plane. So a planned chunk is
 not the source everywhere, and only a planned sample's region is. Chunks are kept in Zarr v3 shards: a shard is one file
 that holds 64 planes by 4 × 4 chunks of one channel (for a patch of 256, a slab of 64 × 1,024 × 1,024 voxels along z, y,
-x), or as many chunks as the array has along an axis where it has fewer. The stage job adds each chunk to the end of its
+x), or as many chunks as the array has along an axis where it has fewer. Along t a shard holds one frame where the
+array has z and 64 frames where it has none: 64 chunks along the axis before y, so a movie is laid out as a stack
+is. The stage job adds each chunk to the end of its
 shard's file as the chunk is ready and writes the shard's index, with its checksum, when the array is written
 (`shard.py`); a shard none of whose chunks was planned has no file. The index is the one place that says whether a chunk
 was staged, and a staged array is a plain Zarr v3 array that any reader of the sharding codec opens. `PER_SHARD` is part

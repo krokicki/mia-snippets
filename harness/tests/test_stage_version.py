@@ -17,6 +17,8 @@ from mia_harness.stage import STAGE_VERSION, stage
 
 # (the staging version, the digest of what it writes): change both together, and only when the output changed
 STAGED = ("4", "b3ee7d6c7daf094fb08491804cc843ee49f43d2aa0011d1d6bf6e6a7cb30e3fa")
+# what the same version writes for a series, an array with a time axis: pinned beside it, changed with it
+SERIES = "973d9088daaf2516dd33b8211faeb918b167251e502dd12e555890129150d514"
 SHAPE = (5, 600, 700)
 # raw and label data types: the common unsigned ones, a float (its means are exact: quarters), a label type numpy
 # names apart from its width, and a raw with no labels
@@ -94,3 +96,37 @@ def test_what_stage_writes_is_what_the_staging_version_names(tmp_path, io, serve
         "what `harness stage` writes changed, or STAGE_VERSION did. If the output changed, every staged volume "
         "has to be staged again: give src/mia_harness/STAGE_VERSION a new value and record it here with the new "
         f"digest {digest}. If it should not have changed, the change is a defect.")
+
+
+def test_what_stage_writes_for_a_series_is_what_the_staging_version_names(tmp_path, io, server):  # noqa: F811
+    """A series is a binding of its own, so it needs no staging version; what is written for one is pinned all the
+    same: crops of one frame, crops of several frames, and a movie whose frames are gathered."""
+    found = []
+    cases = (("tzyx", (9, 8, 150, 140), {"z": 2}, {}), ("tzyx", (9, 8, 150, 140), {"t": 3, "z": 2}, {}),
+             ("tyx", (70, 150, 140), {}, {"gather": (0,)}), ("tzyx", (9, 8, 150, 140), {"z": 2}, {"gather_frames": (0,)}))
+    for number, (axes, shape, size, more) in enumerate(cases):
+        directory = tmp_path / f"case-{number}"
+        directory.mkdir()
+        count = int(np.prod(shape))
+        entries = {}
+        for name, values in (("raw", np.arange(count) % 251), ("label", np.arange(count) // 900 % 7)):
+            np.save(directory / f"{name}.npy", values.astype("uint16").reshape(shape))
+            server.files[f"/{number}-{name}.npy"] = (directory / f"{name}.npy").read_bytes()   # a url of its own
+            entries[name] = {"snippet": "npy-local", "urls": [server.url(f"/{number}-{name}.npy")],
+                             "params": {"axes": axes}}
+        binding, record = directory / "binding.yaml", directory / "record.yaml"
+        binding.write_text(yaml.safe_dump({
+            "record": "r", "record_commit": "0" * 40, "snippets_commit": "1" * 40, "raw": [entries["raw"]],
+            "labels": [{**entries["label"], "pairs_with": 0, "label_key": "gt", "segmentation_type": "instance"}],
+            "reasons": []}))
+        record.write_text(yaml.safe_dump({"technical": {"arrays": [{"role": "raw", "dtype": "uint16"},
+                                                                   {"role": "label", "dtype": "uint16"}]}}))
+        plan = plan_input((1, 2), 16, {"train": 6, "val": 2, "test": 2})
+        plan = dataclasses.replace(plan, rule=dataclasses.replace(plan.rule, size=size, **more))
+        report = stage(binding, SNAP, record, io, plan=plan, voxel=VOXEL, out=directory / "out")
+        assert report["ok"], report["errors"]
+        found.append(staged_digest(directory / "out"))
+    digest = hashlib.sha256(json.dumps(found, sort_keys=True).encode()).hexdigest()
+    assert digest == SERIES, (
+        "what `harness stage` writes for a series changed. If that is meant, every staged series has to be staged "
+        f"again: give src/mia_harness/STAGE_VERSION a new value and record the new digest {digest} here.")
