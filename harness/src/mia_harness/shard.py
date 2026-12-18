@@ -2,10 +2,13 @@
 grid, in any order, and ends with its index: per chunk the offset and the length of its bytes (all ones for a
 chunk it does not hold), then the CRC-32C of those. The writer adds each chunk to the end of its shard's file as
 the chunk is ready and writes the indexes once, when the array is written; the index is also the one place that
-says whether a chunk was staged."""
+says whether a chunk was staged. A shard's file stays open while chunks go into it: on a network filesystem an
+open and a close are each a round trip to the server, and a stage writes hundreds of thousands of chunks."""
 import struct
+from collections import OrderedDict
 from collections.abc import Iterable
 from pathlib import Path
+from typing import BinaryIO
 
 import google_crc32c
 import numpy as np
@@ -15,6 +18,11 @@ from numcodecs import Zstd
 # chunks of a shard along each axis; a change restages every volume. Along t: `shard_shape`
 PER_SHARD = {"c": 1, "z": 64, "y": 4, "x": 4}
 EMPTY = 2**64 - 1                               # offset and length of a chunk the shard does not hold
+# ponytail: the shard files one array's writer keeps open, the least recently written closed first; a stage
+# writes a few levels at once and a job has about a thousand descriptors. An order of chunks that goes round more
+# shards than this opens a file per chunk, as a writer that kept none open did: one cap shared by the levels, if
+# a stage job's writing time shows it
+OPEN = 64
 
 
 def shard_shape(axes: str, shape: tuple[int, ...], chunks: tuple[int, ...]) -> tuple[int, ...]:
@@ -32,7 +40,8 @@ def shard_file(directory: Path, shard: tuple[int, ...]) -> Path:
 
 class ShardWriter:
     """Writes the chunks of one array, created with shards and with the codecs bytes then zstd, into its shard
-    files under `directory`. Holds each shard's index and no chunk."""
+    files under `directory`. Holds each shard's index, at most OPEN shard files open, and no chunk beyond
+    what a file's buffer keeps until it is closed."""
 
     def __init__(self, directory: Path, array: zarr.Array):
         self.directory = directory
@@ -42,6 +51,20 @@ class ShardWriter:
         self.fill = array.fill_value
         self.codec = Zstd(level=0)
         self.indexes: dict[tuple[int, ...], np.ndarray] = {}
+        self.files: OrderedDict[tuple[int, ...], BinaryIO] = OrderedDict()   # the open shard files, oldest first
+
+    def _file(self, shard: tuple[int, ...]) -> BinaryIO:
+        """The file of `shard`, open for appending: the one already open, or opened in place of the one written
+        longest ago once OPEN are open."""
+        if shard in self.files:
+            self.files.move_to_end(shard)
+            return self.files[shard]
+        if len(self.files) >= OPEN:
+            self.files.popitem(last=False)[1].close()
+        file = shard_file(self.directory, shard)
+        file.parent.mkdir(parents=True, exist_ok=True)
+        handle = self.files[shard] = file.open("ab")
+        return handle
 
     def write(self, at: tuple[int, ...], block: np.ndarray) -> None:
         """Add the chunk at `at` of the chunk grid. `block` is the chunk's part inside the array: a chunk on the
@@ -54,20 +77,18 @@ class ShardWriter:
         whole = np.full(self.chunk, self.fill, dtype=self.dtype)
         whole[tuple(slice(0, n) for n in block.shape)] = block
         data = self.codec.encode(whole.tobytes())
-        file = shard_file(self.directory, shard)
-        file.parent.mkdir(parents=True, exist_ok=True)
-        # ponytail: one open per chunk, what a file per chunk cost; a set of files kept open, if the stage job's
-        # writing time shows it
-        with file.open("ab") as handle:
-            index[inner] = (handle.tell(), len(data))
-            handle.write(data)
+        handle = self._file(shard)
+        index[inner] = (handle.tell(), len(data))
+        handle.write(data)
 
     def close(self) -> None:
-        """End every shard with its index and the index's checksum. A shard is complete only then."""
+        """End every shard with its index and the index's checksum, and close its file. A shard is complete only
+        then."""
         for shard, index in self.indexes.items():
             table = index.tobytes()
-            with shard_file(self.directory, shard).open("ab") as handle:
-                handle.write(table + struct.pack("<I", google_crc32c.value(table)))
+            self._file(shard).write(table + struct.pack("<I", google_crc32c.value(table)))
+        while self.files:
+            self.files.popitem()[1].close()
         self.indexes = {}
 
 

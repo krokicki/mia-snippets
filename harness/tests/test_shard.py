@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 import zarr
 
+from mia_harness import shard
 from mia_harness.shard import ShardWriter, missing_chunks, shard_file, shard_shape
 
 CHUNK = (1, 64, 64)
@@ -62,6 +63,26 @@ def test_zarr_reads_an_appended_shard_value_for_value(tmp_path, dtype, shape):
     assert written_chunks(tmp_path / "a", read) == set(chunks)
 
 
+def test_shards_written_in_turn_are_the_same_with_few_files_open_as_with_all(tmp_path, monkeypatch):
+    """Chunks that go round more shards than the writer keeps open: a file is closed and opened again."""
+    shape = (130, 300, 520)   # three shards along z, two along x
+    chunks = sorted(itertools.product(*(range(-(-n // c)) for n, c in zip(shape, CHUNK))), key=lambda at: at[::-1])
+    for name, kept in (("few", 2), ("all", 64)):
+        monkeypatch.setattr(shard, "OPEN", kept)
+        writer = ShardWriter(tmp_path / name, sharded(tmp_path / name, shape, "uint16"))
+        for at in chunks[::2]:
+            writer.write(at, block_of(shape, at, "uint16")[1])
+            assert len(writer.files) <= kept
+        writer.close()
+        assert not writer.files
+    files = sorted(path.relative_to(tmp_path / "all") for path in (tmp_path / "all" / "c").rglob("*") if path.is_file())
+    assert len(files) == 18   # more shards than the two kept open
+    for file in files:
+        assert (tmp_path / "few" / file).read_bytes() == (tmp_path / "all" / file).read_bytes()
+    np.testing.assert_array_equal(zarr.open_array(tmp_path / "few", mode="r")[...],
+                                  zarr.open_array(tmp_path / "all", mode="r")[...])
+
+
 def test_an_unwritten_chunk_is_missing_while_its_neighbours_in_the_shard_are_written(tmp_path):
     array = sharded(tmp_path / "a", (4, 200, 200), "uint8")
     writer = ShardWriter(tmp_path / "a", array)
@@ -79,6 +100,7 @@ def test_a_second_write_of_a_chunk_is_refused(tmp_path):
     writer.write((1, 0, 0), block)
     with pytest.raises(ValueError, match=r"chunk \(1, 0, 0\) .* written twice"):
         writer.write((1, 0, 0), block)
+    writer.close()
 
 
 def test_a_shard_without_its_index_holds_no_chunk(tmp_path):
