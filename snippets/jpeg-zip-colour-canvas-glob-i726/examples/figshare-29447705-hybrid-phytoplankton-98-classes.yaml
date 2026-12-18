@@ -1,0 +1,149 @@
+record: figshare-29447705-hybrid-phytoplankton-98-classes
+record_commit: 7e5ba4568d1cfb452815f0a8c963b1a85f81a851
+snippets_commit: 37ab506fe4b2ef449bc4a34b8c2554db9f790389
+raw:
+  # raw 0: colour JPEGs 120 to 256 high and 74 to 256 wide: 144, 30% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [256, 256], skip_larger: true, count: 144, staged: true}
+  # raw 1: colour JPEGs 53 to 256 high and 257 to 510 wide: 193, 50% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [256, 512], skip_fitting: [[256, 256]], skip_larger: true, count: 193, staged: true}
+  # raw 2: colour JPEGs 56 to 256 high and 516 to 962 wide: 139, 53% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [256, 1024], skip_fitting: [[256, 512]], skip_larger: true, count: 139, staged: true}
+  # raw 3: colour JPEGs 77 to 256 high and 1036 to 1359 wide: 40, 57% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [256, 2048], skip_fitting: [[256, 1024]], skip_larger: true, count: 40, staged: true}
+  # raw 4: colour JPEGs 257 to 512 high and 73 to 256 wide: 268, 53% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [512, 256], skip_fitting: [[256, 256]], skip_larger: true, count: 268, staged: true}
+  # raw 5: colour JPEGs 257 to 511 high and 257 to 511 wide: 883, 44% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [512, 512], skip_fitting: [[256, 512], [512, 256]], skip_larger: true, count: 883, staged: true}
+  # raw 6: colour JPEGs 257 to 512 high and 513 to 1018 wide: 295, 45% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [512, 1024], skip_fitting: [[256, 1024], [512, 512]], skip_larger: true, count: 295, staged: true}
+  # raw 7: colour JPEGs 258 to 507 high and 1026 to 1369 wide: 54, 56% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [512, 2048], skip_fitting: [[256, 2048], [512, 1024]], skip_larger: true, count: 54, staged: true}
+  # raw 8: colour JPEGs 320 to 473 high and 2111 to 3319 wide: 4, 53% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [512, 4011], skip_fitting: [[256, 4011], [512, 2048]], skip_larger: true, count: 4, staged: true}
+  # raw 9: colour JPEGs 513 to 1023 high and 56 to 256 wide: 208, 50% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [1024, 256], skip_fitting: [[512, 256]], skip_larger: true, count: 208, staged: true}
+  # raw 10: colour JPEGs 513 to 1023 high and 257 to 512 wide: 376, 47% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [1024, 512], skip_fitting: [[512, 512], [1024, 256]], skip_larger: true, count: 376, staged: true}
+  # raw 11: colour JPEGs 513 to 1023 high and 513 to 1019 wide: 738, 50% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [1024, 1024], skip_fitting: [[512, 1024], [1024, 512]], skip_larger: true, count: 738, staged: true}
+  # raw 12: colour JPEGs 520 to 1023 high and 1028 to 1942 wide: 186, 48% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [1024, 2048], skip_fitting: [[512, 2048], [1024, 1024]], skip_larger: true, count: 186, staged: true}
+  # raw 13: colour JPEGs 565 to 565 high and 2277 to 2277 wide: 1, 69% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [1024, 4011], skip_fitting: [[512, 4011], [1024, 2048]], skip_larger: true, count: 1, staged: true}
+  # raw 14: colour JPEGs 1180 to 1533 high and 284 to 506 wide: 4, 45% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [2048, 512], skip_fitting: [[1024, 512], [2048, 256]], skip_larger: true, count: 4, staged: true}
+  # raw 15: colour JPEGs 1057 to 1862 high and 515 to 973 wide: 7, 48% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [2048, 1024], skip_fitting: [[1024, 1024], [2048, 512]], skip_larger: true, count: 7, staged: true}
+  # raw 16: colour JPEGs 1080 to 2027 high and 1058 to 1747 wide: 12, 50% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [2048, 2048], skip_fitting: [[1024, 2048], [2048, 1024]], skip_larger: true, count: 12, staged: true}
+  # raw 17: colour JPEGs 1150 to 2045 high and 2096 to 3350 wide: 5, 46% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [2048, 4011], skip_fitting: [[1024, 4011], [2048, 2048]], skip_larger: true, count: 5, staged: true}
+  # raw 18: colour JPEGs 2237 to 2237 high and 508 to 508 wide: 1, 39% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [3611, 512], skip_fitting: [[2048, 512], [3611, 256]], skip_larger: true, count: 1, staged: true}
+  # raw 19: colour JPEGs 2093 to 2911 high and 654 to 766 wide: 4, 54% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [3611, 1024], skip_fitting: [[2048, 1024], [3611, 512]], skip_larger: true, count: 4, staged: true}
+  # raw 20: colour JPEGs 2069 to 3527 high and 1162 to 1954 wide: 6, 56% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [3611, 2048], skip_fitting: [[2048, 2048], [3611, 1024]], skip_larger: true, count: 6, staged: true}
+  # raw 21: colour JPEGs 2116 to 3611 high and 2081 to 4011 wide: 9, 38% of the array is fill
+  - snippet: jpeg-zip-colour-canvas-glob-i726
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/*.jpg", canvas: [3611, 4011], skip_fitting: [[2048, 4011], [3611, 2048]], count: 9, staged: true}
+  # raw 22: grey IFCB PNGs on canvas 128x256: 7415
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/IFCB*.png", canvas: [128, 256], skip_larger: true, count: 7415}
+  # raw 23: grey IFCB PNGs on canvas 256x256: 122
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/IFCB*.png", canvas: [256, 256], skip_fitting: [128, 256], skip_larger: true, count: 122}
+  # raw 24: grey IFCB PNGs on canvas 256x512: 2574
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/IFCB*.png", canvas: [256, 512], skip_fitting: [256, 256], skip_larger: true, count: 2574}
+  # raw 25: grey IFCB PNGs on canvas 512x512: 171
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/IFCB*.png", canvas: [512, 512], skip_fitting: [256, 512], skip_larger: true, count: 171}
+  # raw 26: grey IFCB PNGs on canvas 512x1024: 696
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/IFCB*.png", canvas: [512, 1024], skip_fitting: [512, 512], skip_larger: true, count: 696}
+  # raw 27: grey IFCB PNGs on canvas 768x1323: 84
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/IFCB*.png", canvas: [768, 1323], skip_fitting: [512, 1024], count: 84}
+  # raw 28: RGB box PNGs on canvas 64x64: 1131
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/box_*.png", canvas: [64, 64], skip_larger: true, count: 1131}
+  # raw 29: RGB box PNGs on canvas 128x128: 8594
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/box_*.png", canvas: [128, 128], skip_fitting: [64, 64], skip_larger: true, count: 8594}
+  # raw 30: RGB box PNGs on canvas 256x256: 3285
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/box_*.png", canvas: [256, 256], skip_fitting: [128, 128], skip_larger: true, count: 3285}
+  # raw 31: RGB box PNGs on canvas 390x433: 46
+  - snippet: png-zip-canvas-glob-krokicki-73
+    urls: ["https://ndownloader.figshare.com/files/57200885"]
+    params: {glob: "fuyou_cls_1/*/box_*.png", canvas: [390, 433], skip_fitting: [256, 256], count: 46}
+labels: []
+reasons:
+  - "Only fuyou_cls_1.zip (https://ndownloader.figshare.com/files/57200885) is bound: the record names no URL for fuyou_cls_2..6, and files/57204212 is the morphological-description docx, not image data."
+  - "The zip's 27,695 pictures are bound in three groups by file name, because they differ in format: 3,577 fuyou_cls_1/*/*.jpg (colour JPEG, raws 0 to 21, jpeg-zip-colour-canvas-glob-i726), 11,062 fuyou_cls_1/*/IFCB*.png (8-bit grey PNG, zyx, raws 22 to 27) and 13,056 fuyou_cls_1/*/box_*.png (8-bit RGB PNG, zcyx, raws 28 to 31), the PNGs with png-zip-canvas-glob-krokicki-73 as in the draft, unchanged. Every .png is named IFCB* or box_* (11,062 + 13,056 = 24,118)."
+  - "jpeg-zip-colour-canvas-glob-i726 replaces the draft's last array (jpeg-png-zip-sizes-glob-i565 on canvas [3611, 4011]): the JPEGs have 3,248 different sizes, and this snippet's own error without canvas says 'the 3577 images are 53 to 3611 pixels high and 56 to 4011 wide ... The smallest canvas that holds them all is canvas: [3611, 4011], of which 98% would be fill', the layout whose crop job made 1 crop of 16 (rejected_content 159). All 3,577 are three-component baseline JPEGs (measured from every frame header), read as zcyx uint8 with R, G, B as c; the record writes them yxs."
+  - "Size classes by height and by width instead of one canvas: the JPEGs are 0.06 to 18 times as high as wide, so square classes still leave the long ones on planes that are mostly fill (303 pictures on [2048, 2048] would be 79% fill). The steps are 256, 512, 1024, 2048 and the largest picture (3611 high, 4011 wide), taken from the size classes the same error counts. A class is canvas [H, W] with skip_fitting [[H/2, W], [H, W/2]] (the next smaller step on each side; one size where H or W is 256): it holds the pictures higher than H/2 and wider than W/2 that fit [H, W], so a picture fills more than a quarter of its plane (in the classes 256 high or wide a picture may be smaller than half that side, but a 256 crop spans the side). The arrays are 30% to 69% fill, 48% over all."
+  - "The 22 classes that hold a picture (canvas, planes): [256, 256] 144; [256, 512] 193; [256, 1024] 139; [256, 2048] 40; [512, 256] 268; [512, 512] 883; [512, 1024] 295; [512, 2048] 54; [512, 4011] 4; [1024, 256] 208; [1024, 512] 376; [1024, 1024] 738; [1024, 2048] 186; [1024, 4011] 1; [2048, 512] 4; [2048, 1024] 7; [2048, 2048] 12; [2048, 4011] 5; [3611, 512] 1; [3611, 1024] 4; [3611, 2048] 6; [3611, 4011] 9; sum 3,577, every JPEG in exactly one array (the three classes [2048, 256], [3611, 256] and [256, 4011] hold none and are not bound). The counts were also made from a separate reading of the frame headers and agree."
+  - "skip_larger true on every JPEG class but [3611, 4011]: the larger pictures are held by other classes. [3611, 4011] holds fuyou_cls_1/ceratium trichoceros/1117_1.jpg (3611x4011), the largest, so nothing is larger and a picture that were would fail the open."
+  - "count pins each class to the number of planes it has now, so a changed zip is noticed instead of shifting z."
+  - "staged true on the JPEG arrays, and they come first: the first array takes the zip whole in one download (385,957,104 bytes, under the byte cap; nothing when the zip is in the raw cache), and every later array of the job, the PNG arrays included, reads that local file. Without it this snippet reads the JPEG part of the zip by range at open (88,161,520 bytes in a test) and the PNG arrays their part."
+  - "fill left at 0: the pictures' backgrounds differ from file to file (grey levels of about 110 to 225 at their borders), so no one value continues them. The fill is not data."
+  - "IFCB classes, from the draft (canvas, planes): [128,256] 7415; [256,256] minus those fitting [128,256] 122; [256,512] 2574; [512,512] 171; [512,1024] 696; [768,1323] 84; sum 11,062 = every IFCB PNG. png-zip-canvas-glob-krokicki-73's error without canvas said 'the 11062 images are 28 to 768 pixels high and 97 to 1323 wide', so [768, 1323] holds the largest."
+  - "box classes, from the draft (canvas, planes): [64,64] 1131; [128,128] 8594; [256,256] 3285; [390,433] 46; sum 13,056 = every box PNG ('the 13056 images are 28 to 390 pixels high and 28 to 433 wide (1131 fit 64x64, 9725 fit 128x128, 13010 fit 256x256, 13056 fit 512x512)'). On the PNG arrays skip_larger is true on every class but the largest of each glob and skip_fitting names the previous class's canvas."
+  - "What the classes mean for crops: harness crop draws an array in proportion to its crop positions, so the JPEG classes with the largest canvases get most crops ([1024, 1024], [1024, 2048] and [3611, 4011] have 36%, 21% and 9% of the positions, the JPEG arrays 95% together) and the PNG arrays, whose planes are at most 768x1323, 5%. Three harness crop --n 16 runs made 16 of 16 crops each (0 or 1 draw rejected for content, 2 to 6 for overlap), 44 of the 48 from JPEG arrays and 4 from the IFCB [512, 1024] array; three --n 4 runs made 4 of 4. A human should decide whether that weighting is wanted."
+  - "No labels: annotations are classification only (class = parent folder name); the zip holds no mask, box or point file."
+  - "No voxel size: record imaging.voxel_size_nm is null and PNG/JPEG headers carry none."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

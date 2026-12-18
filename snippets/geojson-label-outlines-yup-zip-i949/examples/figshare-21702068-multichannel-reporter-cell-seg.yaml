@@ -1,0 +1,232 @@
+record: figshare-21702068-multichannel-reporter-cell-seg
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A1/*/channel[0-3].tif
+  params:
+    key: CL1_A1/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A2/*/channel[0-3].tif
+  params:
+    key: CL1_A2/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL2/*/channel[0-3].tif
+  params:
+    key: CL2/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL3/*/channel[0-3].tif
+  params:
+    key: CL3/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL4/*/channel[0-3].tif
+  params:
+    key: CL4/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL5/*/channel[0-3].tif
+  params:
+    key: CL5/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+labels:
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A1/*/annotation.json
+  params:
+    label: nuclei
+    other_labels:
+    - cyto
+    key: CL1_A1/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A1/*/channel[0-3].tif
+    pair_key: CL1_A1/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A1/*/annotation.json
+  params:
+    label: cyto
+    other_labels:
+    - nuclei
+    key: CL1_A1/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A1/*/channel[0-3].tif
+    pair_key: CL1_A1/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A2/*/annotation.json
+  params:
+    label: nuclei
+    other_labels:
+    - cyto
+    key: CL1_A2/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A2/*/channel[0-3].tif
+    pair_key: CL1_A2/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 1
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A2/*/annotation.json
+  params:
+    label: cyto
+    other_labels:
+    - nuclei
+    key: CL1_A2/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL1_A2/*/channel[0-3].tif
+    pair_key: CL1_A2/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 1
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL2/*/annotation.json
+  params:
+    label: nuclei
+    other_labels:
+    - cyto
+    key: CL2/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL2/*/channel[0-3].tif
+    pair_key: CL2/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 2
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL2/*/annotation.json
+  params:
+    label: cyto
+    other_labels:
+    - nuclei
+    key: CL2/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL2/*/channel[0-3].tif
+    pair_key: CL2/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 2
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL3/*/annotation.json
+  params:
+    label: nuclei
+    other_labels:
+    - cyto
+    key: CL3/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL3/*/channel[0-3].tif
+    pair_key: CL3/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 3
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL3/*/annotation.json
+  params:
+    label: cyto
+    other_labels:
+    - nuclei
+    key: CL3/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL3/*/channel[0-3].tif
+    pair_key: CL3/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 3
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL4/*/annotation.json
+  params:
+    label: nuclei
+    other_labels:
+    - cyto
+    key: CL4/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL4/*/channel[0-3].tif
+    pair_key: CL4/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 4
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL4/*/annotation.json
+  params:
+    label: cyto
+    other_labels:
+    - nuclei
+    key: CL4/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL4/*/channel[0-3].tif
+    pair_key: CL4/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 4
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL5/*/annotation.json
+  params:
+    label: nuclei
+    other_labels:
+    - cyto
+    key: CL5/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL5/*/channel[0-3].tif
+    pair_key: CL5/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 5
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: geojson-label-outlines-yup-zip-i949
+  urls:
+  - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL5/*/annotation.json
+  params:
+    label: cyto
+    other_labels:
+    - nuclei
+    key: CL5/(?P<z>\d+)/annotation\.json$
+    pair_urls:
+    - https://ndownloader.figshare.com/files/38492507::Segmentation Dataset/CL5/*/channel[0-3].tif
+    pair_key: CL5/(?P<z>\d+)/channel(?P<c>\d)\.tif$
+  pairs_with: 5
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw: as in the issue''s draft, one array per set (CL1_A1, CL1_A2, CL2..CL5) because image size and channel count
+  differ between sets; smoke opens them as zcyx [50,3,512,512], [5,3,2048,2044], [22,4,1024,1024], [28,4,1024,1024],
+  [50,4,512,512], [50,3,512,512]. key: the sample folder''s number is the plane (z) and the digit of channel<N>.tif
+  the channel (c).'
+- 'labels: geojson-label-outlines-yup-zip-i949, two arrays per set (12 over the 6 raws), where the draft bound one
+  label of CL4 with a snippet that could not select by properties.label. Every annotation.json holds features labelled
+  ''nuclei'' and ''cyto'' (README.txt in the zip; all 205 files read: 11,692 nuclei, 12,661 cyto, no other label),
+  and a nucleus lies inside its cell''s outline, so each label is its own instance array: label nuclei with other_labels
+  [cyto] is manual_gt-nucleus-instance, label cyto with other_labels [nuclei] is manual_gt-cell-instance.'
+- 'key <set>/(?P<z>\d+)/annotation\.json$: the plane is the sample folder''s number, read as the raw''s key reads
+  it, so the label''s planes are ordered as the raw''s are. pair_urls and pair_key are the raw''s urls and key:
+  open_array checks that the folders with an annotation.json are the folders with channel images (the numbers have
+  gaps: CL1_A1 has no 10 and 15, CL2 no 04, CL4 no 06, CL5 no 07). An annotation.json cannot pair with channel<N>.tif
+  by stem; it pairs by folder.'
+- 'No shape param: each file''s bbox [0, 0, width-1, height-1] states its image''s frame, which the snippet takes
+  as the grid (512x512, 2048x2044, 1024x1024 by set) and checks on every file; the harness compares it with the
+  raw''s shape.'
+- 'The y axis of the files points up (the snippet''s reading, not a param): the outlines lie on the cells only when
+  row r is taken as y = height - r. Read as written, with y down, the masks do not correlate with the images (README
+  of the snippet, ''Frame''). The record''s alignment note (pixel units, same grid) holds; it does not mention the
+  direction of y.'
+- LineString features (all 1,110 of CL1_A2 and 3,862 in 20 files of CL4) are outlines left open by the annotation
+  tool and are filled as closed outlines, as the Polygon features are; the record's note saw Polygon features only
+  (CL4/50).
+- 'CL4/35/annotation.json is a FeatureCollection without features: that plane is zeros in both CL4 labels.'
+- 'smoke warns that the labels'' dtype uint32 is not the record''s unknown: the record gives no dtype for polygon
+  files, the labels are the rasters drawn from them. Voxel size: none stated by the files (the paper''s differ per
+  set), so the arrays report none.'

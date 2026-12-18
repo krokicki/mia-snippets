@@ -1,0 +1,265 @@
+record: zenodo-11475164-incucyte-nuclei-classification
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 80131a171ec78a6c6486a979cacc82d9c09edcf1
+raw:
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/green/test/*.tif
+    canvas:
+    - 100
+    - 100
+    channels:
+    - 0
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/green/train/*.tif
+    canvas:
+    - 100
+    - 100
+    channels:
+    - 0
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/green/val/*.tif
+    canvas:
+    - 100
+    - 100
+    channels:
+    - 0
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/phase/test/*.tif
+    canvas:
+    - 100
+    - 100
+    channels:
+    - 0
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/phase/train/*.tif
+    canvas:
+    - 100
+    - 100
+    channels:
+    - 0
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/phase/val/*.tif
+    canvas:
+    - 100
+    - 100
+    channels:
+    - 0
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/cell_cycle/splits/phase/test/*.tif
+    canvas:
+    - 100
+    - 100
+    channels:
+    - 0
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/cell_cycle/splits/phase/train/*.tif
+    canvas:
+    - 100
+    - 100
+    channels:
+    - 0
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/cell_cycle/splits/phase/val/*.tif
+    canvas:
+    - 100
+    - 100
+    channels:
+    - 0
+labels:
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/green/test/*.tif
+    canvas:
+    - 100
+    - 100
+    table: cell_nuclei_classification_dataset/autophagy/splits/green/dataset_df.csv
+    classes: &id001
+    - HighAutophagy
+    - LowAutophagy
+  pairs_with: 0
+  label_key: unknown-autophagy_class-semantic
+  segmentation_type: semantic
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/green/train/*.tif
+    canvas:
+    - 100
+    - 100
+    table: cell_nuclei_classification_dataset/autophagy/splits/green/dataset_df.csv
+    classes: *id001
+  pairs_with: 1
+  label_key: unknown-autophagy_class-semantic
+  segmentation_type: semantic
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/green/val/*.tif
+    canvas:
+    - 100
+    - 100
+    table: cell_nuclei_classification_dataset/autophagy/splits/green/dataset_df.csv
+    classes: *id001
+  pairs_with: 2
+  label_key: unknown-autophagy_class-semantic
+  segmentation_type: semantic
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/phase/test/*.tif
+    canvas:
+    - 100
+    - 100
+    table: cell_nuclei_classification_dataset/autophagy/splits/phase/dataset_df.csv
+    classes: &id002
+    - HighAutophagy
+    - LowAutophagy
+  pairs_with: 3
+  label_key: unknown-autophagy_class-semantic
+  segmentation_type: semantic
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/phase/train/*.tif
+    canvas:
+    - 100
+    - 100
+    table: cell_nuclei_classification_dataset/autophagy/splits/phase/dataset_df.csv
+    classes: *id002
+  pairs_with: 4
+  label_key: unknown-autophagy_class-semantic
+  segmentation_type: semantic
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/autophagy/splits/phase/val/*.tif
+    canvas:
+    - 100
+    - 100
+    table: cell_nuclei_classification_dataset/autophagy/splits/phase/dataset_df.csv
+    classes: *id002
+  pairs_with: 5
+  label_key: unknown-autophagy_class-semantic
+  segmentation_type: semantic
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/cell_cycle/splits/phase/test/*.tif
+    canvas:
+    - 100
+    - 100
+    table: cell_nuclei_classification_dataset/cell_cycle/splits/phase/dataset_df.csv
+    classes: &id003
+    - G1
+    - G2
+  pairs_with: 6
+  label_key: unknown-cell_cycle_phase-semantic
+  segmentation_type: semantic
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/cell_cycle/splits/phase/train/*.tif
+    canvas:
+    - 100
+    - 100
+    table: cell_nuclei_classification_dataset/cell_cycle/splits/phase/dataset_df.csv
+    classes: *id003
+  pairs_with: 7
+  label_key: unknown-cell_cycle_phase-semantic
+  segmentation_type: semantic
+- snippet: tiff-rar4-canvas-class-table-i928
+  urls:
+  - https://zenodo.org/api/records/11475164/files/cell_nuclei_classification_dataset.rar/content
+  params:
+    members: cell_nuclei_classification_dataset/cell_cycle/splits/phase/val/*.tif
+    canvas:
+    - 100
+    - 100
+    table: cell_nuclei_classification_dataset/cell_cycle/splits/phase/dataset_df.csv
+    classes: *id003
+  pairs_with: 8
+  label_key: unknown-cell_cycle_phase-semantic
+  segmentation_type: semantic
+reasons:
+- 'tiff-rar4-canvas-class-table-i928 for every array: the record''s one file is a RAR 4 archive (first bytes 52
+  61 72 21 1a 07 00), which the catalog''s RAR snippets refuse (they read RAR 5). The archive has no directory;
+  the snippet fetches it whole (703,710,812 B) and walks its 63,250 block headers: 63,228 .tif crops and 3 dataset_df.csv
+  tables in 12 folders. 57,815 crops and the tables are packed by RAR 3/4 method 3 (unpack version 29, LZ blocks
+  only: no PPMd block and no filter in this archive), 5,413 crops are stored; the snippet''s decoder unpacks every
+  one of the 63,231 members to the CRC-32 of its header'
+- urls are the archive's plain url and the crops are named by params.members, as in the draft; member names are
+  written with / (the archive stores \)
+- 'nine raws, one per folder of crops, where the draft bound autophagy/splits/green/test only: the folders the record''s
+  layout did not reach are listed by the snippet''s error for a missing `members` - autophagy/splits/green/{test,train,val}
+  (4,584 + 9,165 + 1,527 crops), autophagy/splits/phase/{test,train,val} (the same 15,276 crop names in the phase
+  channel) and cell_cycle/splits/phase/{test,train,val} (9,803 + 19,605 + 3,268). The folders are the dataset''s
+  own split, and a table''s `split` column says the same of every crop, so one array per folder keeps that split
+  separable'
+- 'members <folder>/*.tif: each crop is a single-page RGB uint8 TIFF (LZW with horizontal predictor, 4 strips),
+  read with tifffile. Labels take the members of their raw, so plane k of both is the same crop'
+- 'channels [0] on every raw (zcyx with c = 1), where the record states 3 channels: the three stored samples are
+  one grey picture saved as RGB (the green fluorescence channel and the phase contrast channel, each rendered grey),
+  not three stains. Measured on all 63,228 crops: in 61,755 the three samples are equal in every pixel, in the other
+  1,473 they differ by 1 grey level in 1 or 2 of the 10,000 pixels. Sample 0 therefore stands for the picture, and
+  the harness, which crops one c plane at a time, does not draw the same nucleus three times; without `channels`
+  the array is the record''s (100, 100, 3) as stored'
+- 'z is one crop per plane, in member name order with digit runs as numbers (crop_2 before crop_10): a stack of
+  independent 2D nucleus crops (record dimensionality 2D), not a volume'
+- 'canvas [100, 100] on every array: all 63,228 crops were unpacked and every one is 100 x 100 (the record sampled
+  one and left the others unverified), so the canvas equals the image and no plane has a border. Given so that open
+  unpacks one crop of each folder and not all of them (about 2 ms a crop, 2 minutes for the nine folders); a crop
+  larger than it would raise when read'
+- 'labels, where the draft bound none: each raw''s class planes from the dataset_df.csv of its set (params.table),
+  which the issue asks to present. The table has the columns crop_name (the file name without .tif), treatment,
+  class, class_group, split and one row per crop of the set''s three folders (15,276 rows for each autophagy channel,
+  32,676 for cell_cycle; every crop of every folder has exactly one row). Plane k is filled with the class id of
+  crop k: it is a class of the whole crop, not an outline of the nucleus, and the background around the nucleus
+  carries the id too'
+- 'classes [HighAutophagy, LowAutophagy] (ids 1, 2) for the autophagy sets and [G1, G2] (ids 1, 2) for cell_cycle:
+  the values of the column `class` as the snippet''s error for a missing `classes` lists them (7,638 rows each of
+  HighAutophagy and LowAutophagy; 16,338 each of G1 and G2), in alphabetical order; the record did not enumerate
+  them. name_column and class_column are the defaults crop_name and class. The column treatment (CTR / RAPA for
+  autophagy, CTR / TMZ for cell_cycle) is not bound'
+- 'label_key unknown-autophagy_class-semantic and unknown-cell_cycle_phase-semantic, segmentation_type semantic:
+  one id per class, the same id on many crops. `unknown` because the record does not say how the classes were assigned
+  (by hand, from the fluorescence reporter or from the treatment); the class slugs are the binding''s choice from
+  the folder names autophagy and cell_cycle and the class values'
+- 'voxel size: the snippet states none; the crops carry no resolution tags and the record has none'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet

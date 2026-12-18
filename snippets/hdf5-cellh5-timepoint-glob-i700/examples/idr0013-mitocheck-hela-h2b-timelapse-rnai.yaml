@@ -1,0 +1,26 @@
+record: idr0013-mitocheck-hela-h2b-timelapse-rnai
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 42383be9c2c0c689d0bfb639533293a6c1d4dfbf
+raw:
+  - snippet: hdf5-cellh5-timepoint-glob-i700
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0013-neumann-mitocheck/20150916-mitocheck-analysis/mitocheck/LT0070_41--ex2005_07_29--sp2005_06_14--tt17--c5/hdf5/::*.ch5"]
+    params: {t: 0}
+  - snippet: hdf5-cellh5-timepoint-glob-i700
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0013-neumann-mitocheck/20150916-mitocheck-analysis/mitocheck/LT0070_41--ex2005_07_29--sp2005_06_14--tt17--c5/hdf5/::*.ch5"]
+    params: {t: 46}
+  - snippet: hdf5-cellh5-timepoint-glob-i700
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0013-neumann-mitocheck/20150916-mitocheck-analysis/mitocheck/LT0070_41--ex2005_07_29--sp2005_06_14--tt17--c5/hdf5/::*.ch5"]
+    params: {t: 92}
+labels: []
+reasons:
+  - "snippet: hdf5-cellh5-timepoint-glob-i700 instead of the draft's hdf5-zip-member-krokicki-134, whose axes take czyx letters only and refuse the dataset's time axis ('ctzyx' does not fit), and which takes one url and the dataset's full HDF5 path, a path that holds the plate folder and the well number and so differs in each of the plate's files. The new snippet finds the image dataset of a CellH5 file itself (the one sample/*/plate/*/experiment/*/position/*/image/channel) and presents one frame of it"
+  - "raw is the per-well CellH5 files under the record's download_url folder (20150916-mitocheck-analysis/mitocheck/<plate folder>/hdf5/<well>_01.ch5), as in the draft, not the record's sample url: 20150616-mitocheck-cellh5/0070_41.ch5 holds no pixels (the snippet refuses it: none of the positions looked at holds an image/channel dataset, their image groups are empty). Each per-well file holds one image dataset, uint8 (1, 93, 1, 1024, 1344) stored (channel, time, z, y, x), matching the record's 1344 x 1024, T 93, C 1, Z 1, uint8 (gzip, chunks (1, 1, 1, 256, 336) in wells 00001 and 00002, the two looked at for it)"
+  - "urls: the glob hdf5/::*.ch5 over the plate folder LT0070_41--ex2005_07_29--sp2005_06_14--tt17--c5 (the plate of the record's sample, LT0070_41) instead of the draft's single well 00001: the folder's index lists 380 files and nothing else, <well>_01.ch5 for wells 00001 to 00384 without 00311, 00322, 00359 and 00370, and the snippet stacks them in name order, one well per z plane. The screen's other plates (512 folders under mitocheck/) bind the same way, one glob per plate folder"
+  - "axes zyx [380, 1024, 1344]: an Array has no time axis (the issue asked for tyx, or one timepoint by a param), so each entry is one frame of every movie: y and x are the dataset's last two dimensions (1024 rows, 1344 columns, the record's 1344 x 1024), the channel and z axes of one entry are dropped, and z is the 380 wells in name order, a stack of independent fields of view, not depth and not time"
+  - "t 0, 46 and 92: the first, the middle and the last of the 93 frames, one entry each over the same glob, so crops cover the time course of the recording: the cells divide during it and the fields fill up (in well 00001, 0.7% of the pixels are above 30 at frame 0 and 2.8% at frame 92). Other frames bind the same way, one more entry each"
+  - "every file agrees with the first: a 256 x 256 patch of each of the 380 planes at frame 92 was read through the snippet (1.23 GB, about 3.2 MB a file) and none was refused, so every file's image is uint8 (1, 93, 1, 1024, 1344) with all 93 frames flagged as written (its valid attribute), and frames 0 and 46 are in every file as well. The fields are sparse: 84 of those 380 central patches hold no value above 25 (background is about 16), so many random crops are background"
+  - "the snippet's reads are the file's values: for well 00001, every one of the 93 frames, whole and as a 256 x 256 patch, read through the snippet by range is identical to a plain h5py read of the file staged whole (36,927,792 bytes)"
+  - "no channel param: the files have one channel ('primary', H2B-GFP: the record's channels 1), which the snippet drops. No key param: each file holds one position"
+  - "voxel size: none from the files (the snippet reports voxel_size_nm null). CellH5's definition/image/channel has a voxel_size field, which is (0, 0, 0) in these files and has no stated unit; the record's voxel_size_nm is null as well"
+  - "no labels bound: the record's annotation is a well-level phenotype table (encoding other), not a pixel label array. The files' per-object tables of the CellCognition analysis (crack_contour, center, bounding_box, object_classification) are not read by this snippet"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

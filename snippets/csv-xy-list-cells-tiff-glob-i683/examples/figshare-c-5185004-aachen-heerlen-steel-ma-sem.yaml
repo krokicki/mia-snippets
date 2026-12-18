@@ -1,0 +1,75 @@
+record: figshare-c-5185004-aachen-heerlen-steel-ma-sem
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 8fdd1e4a71e9020059c1773e10339eef56b7825f
+raw:
+- snippet: tiff-grey-lut-zip-canvas-glob-i493
+  urls:
+  - https://ndownloader.figshare.com/files/26096489
+  params:
+    glob: TIFF/IMG_*.tif
+labels:
+- snippet: csv-xy-list-cells-tiff-glob-i683
+  urls:
+  - https://ndownloader.figshare.com/files/25214918
+  params:
+    images:
+    - https://ndownloader.figshare.com/files/26096489::TIFF/IMG_*.tif
+    image_column: image_url
+    column: polygon
+    draw: polygons
+  pairs_with: 0
+  label_key: manual_gt-martensite_austenite_island-instance
+  segmentation_type: instance
+- snippet: csv-xy-list-cells-tiff-glob-i683
+  urls:
+  - https://ndownloader.figshare.com/files/25214912
+  params:
+    images:
+    - https://ndownloader.figshare.com/files/26096489::TIFF/IMG_*.tif
+    image_column: image_url
+    column: doubleAgreement
+    draw: points
+    no_image: skip
+  pairs_with: 0
+  label_key: manual_gt-martensite_austenite_island-points
+  segmentation_type: instance
+reasons:
+- 'raw: unchanged from the issue''s draft. TIFF.zip (files/26096489) holds 1,705 single-page 768x1024
+  uint8 palette TIFFs under TIFF/ (record layout); tiff-grey-lut-zip-canvas-glob-i493 returns the
+  stored indices of palette files whose colormap is a grey ramp, which the record states (index i
+  -> grey i). glob TIFF/IMG_*.tif anchored at the folder, from the record''s path_pattern. Smoke:
+  [1705, 768, 1024] uint8.'
+- 'label 0: the expert polygon table (files/25214918, '';''-separated, header image_url;point;polygon,
+  8,909 rows, one per island) read by csv-xy-list-cells-tiff-glob-i683, which parses the cells as
+  text and fills each row''s polygon on the grid of its image.'
+- 'images: the members the raw reads, as the glob url <zip>::TIFF/IMG_*.tif, so the label has the
+  raw''s planes in the raw''s order (members sorted by name; the raw''s default key orders
+  IMG_00001..IMG_02572 the same way). The table''s rows name exactly these 1,705 images, so no_rows
+  and no_image stay at their default, error.'
+- 'image_column image_url: the column of file names (IMG_01457.png), joined to TIFF/IMG_01457.tif by
+  the name without folder and extension (record: PNG name, same stem as TIFF/IMG_*.tif).'
+- 'column polygon, draw polygons: the record says the polygon column is a list of (x, y) vertices in
+  pixels of the 1024x768 image, one row per island; the snippet lists it as 4 to 221 pairs per cell.
+  y counts down from the top row: checked on 7 planes, where the image is 7.7 to 32.8 grey levels
+  brighter inside the label than outside on every plane and -2.0 to 0.4 with the label flipped in y
+  (snippet README, Tested on).'
+- 'label_key manual_gt-martensite_austenite_island-instance, segmentation_type instance: annotations
+  by experts (manual_gt), the class of the record''s array, one polygon per island drawn as its
+  1-based number among its image''s rows. harness describe on 5 planes: 1 to 11 ids per plane, ids
+  1..n, one component each but for one id of two. 877 pairs of the 8,909 outlines overlap (165 with
+  IoU above 0.5: two agreed points on one island, each row outlining it); a pixel holds one id, the
+  smaller outline drawn over the larger (snippet README).'
+- 'label 1: the point table (files/25214912, header image_url;A;B;C;doubleAgreement;tripleAgreement,
+  one row per image, each cell a list of (x, y) clicks) with the same snippet and the same images.
+  column doubleAgreement, draw points: the points on which at least two experts agreed, the ones the
+  polygons were drawn for (on every plane they are the pixels of the polygon table''s point column;
+  8,909 points); A, B, C are single experts'' clicks and tripleAgreement a subset.'
+- 'no_image skip on label 1: the record says the table''s 1,768 rows include 63 images later dropped;
+  those 63 rows name images that are not in TIFF.zip (the snippet''s error without it lists them) and
+  their doubleAgreement cells are empty. Every image of the zip has a row.'
+- 'label_key manual_gt-martensite_austenite_island-points, segmentation_type instance: each point marks
+  one pixel with its 1-based number among its image''s points.'
+- 'smoke warns that both labels are uint16 where the record says unknown: the record''s dtype is that
+  of the CSV tables, the label is the raster of ids drawn from them.'
+- 'No voxel size: the record has voxel_size_nm null (not found in TIFF header, metadata CSV or paper)
+  and the tables state none.'

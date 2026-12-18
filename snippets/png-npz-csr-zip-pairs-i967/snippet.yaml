@@ -1,0 +1,10 @@
+name: png-npz-csr-zip-pairs-i967
+spec_version: 1
+summary: "PNG patches (8- or 16-bit, RGB as zcyx with c = R, G, B, grey as zyx) and the label maps kept for them as SciPy CSR sparse matrices in NumPy .npz files of the same file names - each matrix as the four arrays <matrix>_data, <matrix>_indices, <matrix>_indptr and <matrix>_shape (STHELAR: inst_map, type_map), read without pickle and rebuilt as a dense plane of the stored integer type with 0 where the matrix stores nothing. The urls name the files, as zip members, member globs, directory globs or plain urls: those ending .png are the patches, those ending .npz the label files. Without `matrix` the array is the patches, with it that matrix of the label files; one file is one z plane (zcyx or zyx; cyx or yx for one file), ordered by file name with digit runs as numbers. Where the urls name both kinds the array holds only the names both have (name without folders and extension), so a raw and a label given the same urls hold the same patches in the same order although one zip has more members than the other. Open reads the zips' directories and the first file's header; every file must have the first file's shape and dtype, and one that differs raises at read of its plane."
+formats: [png, other]
+containers: [zip, http]
+params:
+  matrix: {type: str, required: false, doc: "selects the label form: the name of the sparse matrix of the .npz files to rebuild, the part of its arrays' names before _data, _indices, _indptr and _shape, e.g. 'inst_map' (STHELAR: nucleus instance ids) or 'type_map' (cell type ids). The array is then the dense planes of that matrix (zyx, the dtype of its stored values) instead of the PNG patches. Not chosen freely: a name the first file does not have, or urls that name only .npz files with no matrix given, raise with the matrices the file offers (dtype, number of stored values, shape) and its other arrays. One array per matrix: two matrices of the same files are two labels entries; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [s-biad2146-sthelar-he-cell-types]
+supersedes: null

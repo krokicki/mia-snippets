@@ -1,0 +1,12 @@
+name: hdf5-patch-class-vector-i740
+spec_version: 1
+summary: "The per-patch class vector of an HDF5 file (a MATLAB v7.3 .mat included; zip member or plain URL) as a label on the grid of the file's patch stack: the file holds the patches as one rank 3 dataset, one patch per plane, and one number per patch in a second dataset; plane k of the label is filled with the class number of patch k, cast from the stored floats to an unsigned integer, zyx [patches, height, width] as hdf5-zip-member-krokicki-134 presents the stack. The binding names the numbers it expects (`values`) and a file that holds others is refused with the numbers it holds and the patches of each."
+formats: [hdf5, other]
+containers: [zip, http, s3]
+params:
+  key: {type: str, required: false, doc: "HDF5 path (a MATLAB variable's name) of the dataset with one number per patch, e.g. 'allTraining'. Needed: left out, or not a dataset of the file, the error lists the file's numeric datasets with dtype and stored shape; the vector is the one stored as [N, 1], [1, N] or [N], N being the number of patches"}
+  patches: {type: str, required: false, doc: "HDF5 path of the stack of patches the vector annotates, e.g. 'allData': the dataset the paired raw reads with hdf5-zip-member-krokicki-134 (its `key`). The label takes its shape, never its pixels. Needed: the same list is raised without it. It must be rank 3 with the patch as its first stored dimension, as long as the vector"}
+  values: {type: list, required: false, doc: "the class numbers the vector holds, each once, e.g. [1, 2, 3, 4, 5, 6, 7, 8, 9]. Needed, and it must be exactly the file's: the file names no class, so the binding states the numbers its class list (label_key, the record's classes) stands on. Left out, or different from the file's, the error lists every number the file holds with its count of patches, the numbers in the file that are not named and the named ones no patch has. 0, if the file holds it, is 'no class' to the harness. Reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [zenodo-6985022-spines-dendritic-feature-labels]
+supersedes: null

@@ -1,0 +1,35 @@
+record: zenodo-14547356-spruce-wood-hydrolysis-timelapse-cell-tracking
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 8fdd1e4a71e9020059c1773e10339eef56b7825f
+raw:
+- snippet: tiff-zip-member-background-i679
+  urls:
+  - https://zenodo.org/records/14547356/files/Spruce_time_lapses.zip::Spruce_time_lapses/Control_dataset/Control_dataset_1/Intensity_images/intensity_0.tif
+  params: {}
+labels:
+- snippet: tiff-zip-member-background-i679
+  urls:
+  - https://zenodo.org/records/14547356/files/Spruce_time_lapses.zip::Spruce_time_lapses/Control_dataset/Control_dataset_1/Segmentations/segmentation_0.tif
+  params: {background: 1}
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+reasons:
+- 'One of 150 pairs: each time point is its own zyx stack, <Hydrolysis|Control>_dataset/<...>_dataset_<1..3>/Intensity_images/intensity_<t>.tif
+  with Segmentations/segmentation_<t>.tif of the same folder and t (0..24), per readme.txt and the record''s alignment_notes.
+  The pair bound is the record''s technical.sample.urls (Control series 1, t = 0).'
+- 'tiff-zip-member-background-i679: each array is one deflated TIFF member of the 16,974,280,589-byte zip. The snippet
+  stages only the member (io.fetch of <zip>::<member>: 116,868,119 B deflated for the raw and 1,802,605 B for the
+  label), where tiff-zip-staged-stack-krokicki-40, the other snippet with `background`, stages the whole zip and did
+  not finish in 90 minutes.'
+- 'background: 1 on the label: the file stores its background as id 1 and holds no 0 (the record''s notes: "1 is the
+  most frequent value in the sample (background, not documented)"; read as stored, fraction_nonzero is 1.0 on every
+  plane, planes z = 28, 314 and 371 hold only id 1, and id 1 has 97 and 83 components at z = 142 and 200 where most
+  cell ids have one). The harness takes 0 for unlabelled, so 1 is returned as 0 and every cell id (2..83) as stored.'
+- 'No background on the raw: it is an intensity image.'
+- 'No axes override: both files are plain multi-page TIFFs of 400 pages (tifffile axes QYX), the pages are z (the
+  header''s spacing = 0.3 between them, readme.txt voxel size z 0.3 um), as the record''s axes zyx.'
+- 'label_key auto_pred-cell-instance: annotations.source automatic, every cell has a unique label (readme.txt), encoding
+  instance-ids.'
+- 'Voxel size is the files'' own: ImageDescription unit=micrometer, spacing=0.300000 and X/YResolution of 1.609 pixels
+  per micrometer give x/y 621.48 nm and z 300 nm, the record''s voxel_size_nm and readme.txt''s voxelSize.'

@@ -1,0 +1,48 @@
+record: idr0109-melanoma-phase-contrast-metastatic-efficiency
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 193e26ef8a720c416668e97bc9a1512835e1298e
+raw:
+  # raw 0: 140609_A375.nd2, position 1 of 10: zcyx (721, 1, 2160, 2560) uint16
+  - snippet: nd2-position-timelapse-roi-mask-table-i777
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210319-ftp/140609_A375.nd2"]
+    params: {position: 1}
+  # raw 1: the same file, position 6
+  - snippet: nd2-position-timelapse-roi-mask-table-i777
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210319-ftp/140609_A375.nd2"]
+    params: {position: 6}
+  # raw 2: 140604_MV3.nd2 (79.8 GB), position 10 of 10
+  - snippet: nd2-position-timelapse-roi-mask-table-i777
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210319-ftp/140604_MV3.nd2"]
+    params: {position: 10}
+labels:
+  # label 0-2: the ROI masks of raw 0-2, the raw's url and position plus read: masks, the table and the masks' folder: zyx uint8
+  - snippet: nd2-position-timelapse-roi-mask-table-i777
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210319-ftp/140609_A375.nd2"]
+    params: {read: masks, position: 1, table: "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210416-ftp/ImageFileTable_roiMask_15APR2021.txt", masks: "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210421/mask/"}
+    pairs_with: 0
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: nd2-position-timelapse-roi-mask-table-i777
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210319-ftp/140609_A375.nd2"]
+    params: {read: masks, position: 6, table: "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210416-ftp/ImageFileTable_roiMask_15APR2021.txt", masks: "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210421/mask/"}
+    pairs_with: 1
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: nd2-position-timelapse-roi-mask-table-i777
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210319-ftp/140604_MV3.nd2"]
+    params: {read: masks, position: 10, table: "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210416-ftp/ImageFileTable_roiMask_15APR2021.txt", masks: "https://ftp.ebi.ac.uk/pub/databases/IDR/idr0109-zaritsky-melanoma/20210421/mask/"}
+    pairs_with: 2
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+reasons:
+  - "NOT the whole dataset: three positions of two of the 54 ND2 files, bound to test the snippet. An array is one XY position of one file; the table has masks for 53 of the files (not 140605_A375.nd2) at 9 to 21 positions each, and every one is bound the same way, one raw and one label per (file, position). The snippet's errors list a file's positions and, for a label, the positions the table has masks for"
+  - "nd2-position-timelapse-roi-mask-table-i777 for every array: the draft's nd2-http reads a bare ImageDataSeq number, and which series and timepoint that is follows from the file's experiment loops, which this snippet reads. 140609_A375.nd2 states a time loop in periods (eType 8, 721 timepoints in its one valid period) around an XY position loop (eType 2, 10 valid points), 7210 frames, so timepoint t of position p (from 0) is ImageDataSeq t*10+p. Checked against the file's per-frame stage positions (CustomData X and Y repeat with period 10 and equal the loop's ten points) and acquisition times (ten frames within 25 s, then the next minute). All 54 files open the same way: a time loop (eType 1 or 8) outside an XY loop, 241 to 1441 timepoints of 9 to 21 positions, the product equal to uiSequenceCount"
+  - "axes: a raw is zcyx (721, 1, 2160, 2560) where the record says tyx: z counts the timepoints of one position (one a minute) and is not a depth; c is the file's one component"
+  - "position (1, 6 and 10): the XY loop's point from 1, which is the table's locationStr ('01' = 1). 1-based because 140604_MV3.nd2 has 10 positions and the table numbers its rows 01-10 (position 10 is bound for that reason), and checked on pixels: at the table's windows the frames of position locationStr hold the cells, the frames of the next position do not (mean |dx| inside the label 110 against 39 outside on timepoint 60 of position 1; 39 inside on position 2's frame)"
+  - "read: masks with table and masks on the labels, on the raw's url: the masks are 217x217 one-bit TIFFs, one per tracked cell and frame, and only ImageFileTable_roiMask_15APR2021.txt (1,681,749 rows, 576 MB, staged whole once) says where each lies: rawImageSourceFile, locationStr, ts, xs, ys, imageFilePathMask. masks is .../20210421/mask/, the unpacked tree of masks.tgz: the table's paths are data/mask/<metEff>/<cellType>/<expStr>/<cell>/MASK_....tif, looked up below the folder mask/"
+  - "the table's conventions were established on pixels, not assumed. The dataset's own ROI crop of a cell (20210408-ftp/ROI/png/..., the 217x217 raw window resampled to 256x256) is the frame ts-1 (0-based) at rows round(ys)-1-108 ... +217 and columns round(xs)-1-108 ... +217: correlation 0.9996-0.9997 there for six frames of one track (fractions of xs and ys on both sides of .5), 0.987 one pixel off in any direction, 0.957-0.985 one timepoint off. So ts and the coordinates are MATLAB's, from 1, halves rounded up (xs 2278.5 is x2279 in the mask's name), and frame is the row's number within its track (ts = the track's first ts + frame - 1 in every row of this file), which the snippet does not use"
+  - "a mask's cell pixels are the samples that are 0: the TIFFs are MINISWHITE and tifffile returns the stored bits, 1 for the 94% of a window around the cells. The label is 1 = cell, uint8; read through the snippet, timepoints 60 and 129 of position 1 equal an independent painting of the table's rows (5 and 7 masks), and the raw is more textured inside the label than outside"
+  - "segmentation_type binary and the key's 'semantic' (from the draft): a mask holds the foreground of its whole window, not only the tracked cell (two overlapping windows of one frame agree on all but a few dozen pixels of their overlap), so no instance ids can be given; the windows of a frame are united. Pixels outside every window are 0 because nothing annotates them, not because they are background: a frame has 0 to 7 windows here, and the timepoints before ts 60 and after 308 none"
+  - "label_key manual_gt-cell-semantic is the draft's (annotations.source manual), kept for a reviewer to confirm, as the match report asks: the record does not say how the masks were made. What the files show speaks for an algorithm: 1,681,749 masks, and overlapping windows of one frame that were segmented separately and differ by a few dozen pixels; then the key would be auto_pred-cell-semantic"
+  - "voxel size: a raw reports its file's ImageCalibrationLV, 325 nm in y and x for both files here (0.325 um, the record's most common value). 14 of the 54 files state 0.0325 um, which the record calls implausible, and one 0.331; the snippet reports what each file states and the record leaves voxel_size_nm null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,86 @@
+record: s-biad531-zebrafish-staging-timelapse-brightfield
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/training_data/::FishDev_WT_01_1_*.ome.tif"]
+    params: {}
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/training_data/::FishDev_WT_02_3_*.ome.tif"]
+    params: {}
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/test_data/FishDev_WT_01_1/::*.ome.tif"]
+    params: {exclude: [FishDev_WT_01_1_MMStack_A1-Site_0.ome.tif]}
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/test_data/FishDev_WT_02_3/::*.ome.tif"]
+    params: {exclude: [FishDev_WT_02_3_MMStack_A1-Site_0.ome.tif]}
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/test_data/FishDev_WT_25C_1/::*.ome.tif"]
+    params: {exclude: [FishDev_WT_25C_1_MMStack_A1-Site_0.ome.tif]}
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls:
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/test_data/FishDev_WT_01_1/FishDev_WT_01_1_MMStack_A1-Site_0.ome.tif"
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/test_data/FishDev_WT_02_3/FishDev_WT_02_3_MMStack_A1-Site_0.ome.tif"
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/test_data/FishDev_WT_25C_1/FishDev_WT_25C_1_MMStack_A1-Site_0.ome.tif"
+    params: {frames_differ: true}
+labels:
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/training_data/::FishDev_WT_01_1_*.ome.tif"]
+    params:
+      partner:
+        - ["/training_data/", "/outputs/2020.07.30_FishDev_WT_01_1/segs/"]
+        - [".ome.tif", ".ome_Probabilities.tiff_Binary.tiff"]
+    pairs_with: 0
+    label_key: auto_pred-embryo-semantic
+    segmentation_type: binary
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/training_data/::FishDev_WT_02_3_*.ome.tif"]
+    params:
+      partner:
+        - ["/training_data/", "/outputs/2020.07.30_FishDev_WT_02_3/segs/"]
+        - [".ome.tif", ".ome_Probabilities.tiff_Binary.tiff"]
+    pairs_with: 1
+    label_key: auto_pred-embryo-semantic
+    segmentation_type: binary
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/test_data/FishDev_WT_01_1/::*.ome.tif"]
+    params:
+      exclude: [FishDev_WT_01_1_MMStack_A1-Site_0.ome.tif]
+      partner:
+        - ["/test_data/FishDev_WT_01_1/", "/outputs/2020.07.30_FishDev_WT_01_1/segs/"]
+        - [".ome.tif", ".ome_Probabilities.tiff_Binary.tiff"]
+    pairs_with: 2
+    label_key: auto_pred-embryo-semantic
+    segmentation_type: binary
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/test_data/FishDev_WT_02_3/::*.ome.tif"]
+    params:
+      exclude: [FishDev_WT_02_3_MMStack_A1-Site_0.ome.tif]
+      partner:
+        - ["/test_data/FishDev_WT_02_3/", "/outputs/2020.07.30_FishDev_WT_02_3/segs/"]
+        - [".ome.tif", ".ome_Probabilities.tiff_Binary.tiff"]
+    pairs_with: 3
+    label_key: auto_pred-embryo-semantic
+    segmentation_type: binary
+  - snippet: tiff-timelapse-stacks-http-glob-i938
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/531/S-BIAD531/Files/Zebrafish_ML_Archive/test_data/FishDev_WT_25C_1/::*.ome.tif"]
+    params:
+      exclude: [FishDev_WT_25C_1_MMStack_A1-Site_0.ome.tif]
+      partner:
+        - ["/test_data/FishDev_WT_25C_1/", "/outputs/2020.08.04_FishDev_WT_25C_1/segs/"]
+        - [".ome.tif", ".ome_Probabilities.tiff_Binary.tiff"]
+    pairs_with: 4
+    label_key: auto_pred-embryo-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-timelapse-stacks-http-glob-i938 instead of the draft's tiff-pages-partner-glob-i507 with page 0: the draft read frame 0 of every stack, 1 frame of 192. Here every frame of every stack is a plane (z = file x frame, files in name order, frames in file order), read by range: a raw stack is a Micro-Manager MMStack whose frames are found by its index map, a mask an ImageJ stack read from its first IFD. Tested on the two files the issue names: training_data/FishDev_WT_01_1_MMStack_A2-Site_0.ome.tif opens as (192, 2054, 2456) uint8, frames 0 and 3 equal to tifffile's pages 0 and 3; its mask at frame 0 has 438,803 pixels of 255, the area of unhatched:1 in the results table, at frame 49 532,786, the table's area for slice 50, and frames 100 and 191 read as all 0 (the table lists objects on 59 of the well's 192 frames, not on these)"
+  - "coverage, as in the draft: 6 raw arrays. training_data FishDev_WT_01_1 (7 stacks, 1,344 planes) and FishDev_WT_02_3 (6 stacks, 1,152 planes); test_data FishDev_WT_01_1 (88 stacks, 16,896 planes), FishDev_WT_02_3 (89 stacks, 17,088 planes) and FishDev_WT_25C_1 (95 stacks, 23,940 planes), each without well A1; and the three A1 stacks as an unlabelled array (636 planes). All 288 raw stacks of the record are bound"
+  - "exclude <run>_MMStack_A1-Site_0.ome.tif in the three test_data arrays and their labels: no outputs/*/segs/ folder holds a mask of well A1 (95 files each, A2 to H12; the snippet's partner check names A1 as missing without the exclude). The A1 stacks are raw array 5, without labels"
+  - "frames_differ true on raw array 5 only: its three stacks have 192, 192 and 252 frames (the 25 C run is longer), so each file's header gives its own count; three headers are cheap. Not set on the other arrays, where only the first file's header is read at open and every file is taken to have its frame count (a file that differs raises when read): the header of every raw stack was read once with frames_differ while this binding was written, 13 of 192 frames in training_data, 89 of 192 in test_data/FishDev_WT_01_1, 90 of 192 in test_data/FishDev_WT_02_3, 96 of 252 in test_data/FishDev_WT_25C_1. The masks' headers were not all read: file_list.json gives all 95 masks of a segs folder one size, 968,595,895 B in the two 28.5 C runs (192 planes of 5,044,624 B and 27 kB of headers and IFDs) and 1,271,281,615 B in the 25 C run (252 planes), and the masks read (A2 and D7 of FishDev_WT_01_1, H9 of FishDev_WT_25C_1) have 192, 192 and 252 frames"
+  - "labels by partner, not by their own urls: each label array has its raw's urls (and exclude) and partner [[<the raw's folder>, /outputs/<date>_<run>/segs/], [.ome.tif, .ome_Probabilities.tiff_Binary.tiff]], the record's pairing <stem>.ome.tif <-> outputs/<date>_<run>/segs/<stem>.ome_Probabilities.tiff_Binary.tiff. Label plane k is then a frame of the mask of raw plane k's stack by construction, and the draft's lists of training masks to leave out of the test label globs are not needed (a segs folder holds the masks of its run's training and test stacks together). Checked on raw array 2 at plane 7690: raw ..._D7-Site_0.ome.tif frame 10, label ..._D7-Site_0.ome_Probabilities.tiff_Binary.tiff frame 10, 452,728 pixels of 255 under which the raw's mean is 14.9 against 42.9 outside (a dark embryo on a bright field)"
+  - "segmentation_type binary (from the draft): the masks are palette pages storing 0 and 255, returned as stored (the colormap, an inverting grey ramp, is not applied), 255 the embryo"
+  - "label_key auto_pred-embryo-semantic (from the draft): annotations.source automatic (ilastik output); class embryo from the record (one embryo per well) and the obj_probs results table, which names one object per frame hatched:<frame> or unhatched:<frame> with its area"
+  - "not bound (from the draft): pix_probs (uint16 3-channel probabilities, class names not stated) and obj_probs (float32 probabilities) are not label ids; *_results.txt are per-frame tables without pixels"
+  - "voxel size not set: the record says null and the snippet reports None. The stacks' X/YResolution is 4294967295 pixels per cm with ImageJ unit um, which Micro-Manager writes for a pixel size of 0 (no calibration at the microscope); the draft's reader turned it into 2.33e-07 nm. The masks have no unit"
+  - "z is time within a stack and a change of well between stacks, not depth: crops are planes. Frames are 15 min apart (record; Micro-Manager Interval_ms 900000)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,48 @@
+record: idr0095-ecoli-autoregulation-phase-fluorescence
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 42383be9c2c0c689d0bfb639533293a6c1d4dfbf
+raw:
+  # raw 0: 20200831-ftp/AO1TO1-Trial1, 8 files of 6 frames (0X 1X 2X 3X 4X 5X HG no): zcyx (48, 3, 2048, 2048) uint16
+  - snippet: nd2-frames-tiff-field-masks-glob-i699
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0095-ali-asymmetry/20200831-ftp/AO1TO1-Trial1/::*.nd2"]
+    params: {masks: "{name}/*-{field}-Mask.tif", planes: 48}
+  # raw 1: 20200831-ftp/AO1TOid-Trial2, 9 files (0X 1X 2X 3X 4X 5X HG105 TO no) of 9 frames, 5X of 6: zcyx (78, 3, 2048, 2048) uint16
+  - snippet: nd2-frames-tiff-field-masks-glob-i699
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0095-ali-asymmetry/20200831-ftp/AO1TOid-Trial2/::*.nd2"]
+    params: {masks: "{name}/*-{field}-Mask.tif", names: {HG105: HG}, planes: 78}
+  # raw 2: 20200831-ftp/DAStag_Trial2, 8 files of 6 frames (1X 2X 3X 4X 5X DAS DASnoO1V1 HS): zcyx (48, 3, 2048, 2048) uint16
+  - snippet: nd2-frames-tiff-field-masks-glob-i699
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0095-ali-asymmetry/20200831-ftp/DAStag_Trial2/::*.nd2"]
+    params: {masks: "{name}/*-{field}-Mask.tif", names: {DAS: B, DASnoO1V1: "no"}, planes: 48}
+labels:
+  # label 0-2: the masks of raw 0-2, the same url and params plus read: masks: zyx uint8
+  - snippet: nd2-frames-tiff-field-masks-glob-i699
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0095-ali-asymmetry/20200831-ftp/AO1TO1-Trial1/::*.nd2"]
+    params: {read: masks, masks: "{name}/*-{field}-Mask.tif", planes: 48}
+    pairs_with: 0
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+  - snippet: nd2-frames-tiff-field-masks-glob-i699
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0095-ali-asymmetry/20200831-ftp/AO1TOid-Trial2/::*.nd2"]
+    params: {read: masks, masks: "{name}/*-{field}-Mask.tif", names: {HG105: HG}, planes: 78}
+    pairs_with: 1
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+  - snippet: nd2-frames-tiff-field-masks-glob-i699
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/IDR/idr0095-ali-asymmetry/20200831-ftp/DAStag_Trial2/::*.nd2"]
+    params: {read: masks, masks: "{name}/*-{field}-Mask.tif", names: {DAS: B, DASnoO1V1: "no"}, planes: 48}
+    pairs_with: 2
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+reasons:
+  - "NOT the whole dataset: three of its trial folders, one for each way the masks are named, bound to test the snippet (174 of the 3,221 fields). The record's 3,221 fields are the *-Mask.tif files below 20200831-ftp/, which lists 412 ND2 files in 54 folders (two or three levels down); each of those folders is bound the same way, one raw and one label per folder. 20200804-ftp/ is an earlier upload of same-named files (record notes) and is left out; 20200907-ftp/ lists masks but no ND2 file, and 20201030-ftp/GlyT3/ 8 more ND2 files with 128 masks, a folder named like 20200831-ftp/Fig5A_O1/GlyT3/ (whether it replaces that one is not said by the listing)"
+  - "nd2-frames-tiff-field-masks-glob-i699 for every array, one raw per trial folder with the url <folder>/::*.nd2: a file holds 6 to 16 frames of 3 components (ImageAttributesLV: uiSequenceCount 6 in AO1TO1-Trial1 and DAStag_Trial2, 9 in AO1TOid-Trial2 except 6 in its 5X.nd2, uiComp 3, 16 bits, eCompression 2), and the draft's nd2-http reads one frame of one file per array. Every frame is one z plane, files in name order and a file's frames in file order, so a raw is zcyx where the record describes one file as (P, c, y, x): z counts fields across the folder's files and is not a depth. The record says a file's only loop is the position loop (P6 C3 Y2048 X2048), so frame k (from 0) is field k+1"
+  - "read: masks on the labels, with the raw's url: the masks of <name>.nd2 are one TIFF per field in the subfolder <name>/ (record alignment_notes: field k -> <name>/<name>-<kkk>-Mask.tif), which one glob over the folder's index does not reach, and which frame a mask belongs to follows from the frame counts of the ND2 files. The label array reads those counts from the same files and takes plane (file, frame k) from the mask numbered k+1"
+  - "masks '{name}/*-{field}-Mask.tif' and not the record's '{name}/{name}-{field}-Mask.tif': in AO1TO1-Trial1 the masks of HG.nd2 are HG/HG105-001-Mask.tif ... -006 (the strain's name, not the file's), which the snippet's error showed; '*' takes either prefix. Every mask folder read holds one prefix only, so no field has two masks (the snippet raises if one does)"
+  - "names {HG105: HG} in AO1TOid-Trial2 and {DAS: B, DASnoO1V1: no} in DAStag_Trial2: these ND2 files have no folder of their own name, and the folders HG/, B/ and no/ there have no ND2 file (in DAStag_Trial1 and _Trial3 the same samples are B.nd2 and no.nd2). The frame and mask counts agree (9 and 9, 6 and 6, 6 and 6), and the pairing was checked on pixels: the phase channel is darker inside the masks than outside for DAS with B/ (means 3515 against 4880 on field 1, 2905 against 4293 on field 6), DASnoO1V1 with no/ (3018 against 4341, 3021 against 4373) and HG105 with HG/ (3470 against 4668 on field 1, 2850 against 4146 on field 9), and not for the crossed pairs DAS with no/ (4883 against 4861) and DASnoO1V1 with B/ (4342 against 4326)"
+  - "unpaired is left at its default (raise): in these three folders every file's mask numbers are exactly 1..uiSequenceCount, so nothing is left out and a later mismatch is an error, not a silent shift. planes states the z length that was read (48, 78, 48: the sum of the files' frame counts, which the snippet's error lists per file when planes is wrong; 78 is 8 files of 9 frames and 5X.nd2 of 6), so a folder that gains or loses files or frames fails at open"
+  - "channels: c is the file's components in file order, Phase, YFP, Tx Red (mCherry), as the record says. Read through the snippet, field 1 of 0X.nd2 in AO1TO1-Trial1 has the per-channel ranges 2851-7552, 51-6300 and 107-6493, the record's nd2-package reading, and planes 0, 5, 38 and 47 of raw 0 are equal in every pixel to nd2-http's reading of frames 0 and 5 of 0X.nd2, 2 of HG.nd2 and 5 of no.nd2"
+  - "labels: single-page YX uint8 PackBits TIFFs, decoded by tifffile and returned as stored (equal to tifffile's reading of the whole file for the four planes above); one integer per cell, 0 background (record encoding instance-ids; 113 ids on field 1 of 0X, 48 on field 6), so segmentation_type instance. That the masks lie on the images, unflipped: phase is darker inside the mask than outside (3814 against 5206 on field 1 of 0X, 2739 against 4163 on field 6) and the difference is gone under the mask rotated by 180 degrees (5178, 4154) or transposed (5187, 4150)"
+  - "label_key auto_pred-cell-instance (from the draft): annotations.source automatic -> auto_pred; the masks are Schnitzcells cell masks of E. coli -> cell; instance ids -> instance"
+  - "voxel size: each raw reports what its first file's ImageCalibrationLV states (dCalibration 0.064468 um, bValid true) as 64.468 nm in y and x, the record's 64.47, and every file read must state the same. The label arrays report None: the masks are on the grid of their images"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

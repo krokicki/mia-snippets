@@ -1,0 +1,10 @@
+name: tiff-roi-pages-instance-ids-i931
+spec_version: 1
+summary: One multi-page TIFF of binary masks, one region of interest (ROI) per page (a tifffile shaped stack QYX, an ImageJ stack, plain pages; a zip member or a plain URL), merged into one yx plane of uint16 instance ids - id = 1-based page number, 0 where no page is set - on the grid the pages share. ROIs may overlap; a pixel set in several pages goes by `overlap` to the ROI covering the fewest pixels, the later page among equals (default), or to the first or the last page set there, and never raises as tiff-zip-member-channel's `channels onehot` does. The page count and the yx size are the file's, so they may differ from file to file. A page holding more than one non-zero value raises (not a binary mask). Every page is decoded once at the first read; deflated members are fetched whole.
+formats: [tiff]
+containers: [zip, http]
+params:
+  overlap: {type: str, required: false, doc: "which ROI gets a pixel that is set in several pages: 'smaller' (the default) the ROI that covers the fewest pixels in its whole page, the later page among ROIs of one size, so that a small ROI lying on a large one stays whole; 'first' the earliest page set there; 'last' the latest. Leave it out unless the dataset states an order of its ROIs (a z order, a priority); it changes nothing in a file without overlap; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-10020273-hippocampus-voltage-imaging-hpc2]
+supersedes: null

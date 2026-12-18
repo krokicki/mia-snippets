@@ -1,0 +1,106 @@
+record: hf-benjamincblake-needl-bench-snc-stomata
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 2d7be89b97826038e80e9adea1e5e87d2cef543e
+raw:
+- snippet: png-json-points-yolo-boxes-hf-folders-i1004
+  urls:
+  - https://huggingface.co/api/datasets/benjamincblake/Needl-Bench/revision/main?expand%5B%5D=siblings
+  params:
+    images: Needl-Bench/yolo/images/train/*.png
+    count: 2443
+- snippet: png-json-points-yolo-boxes-hf-folders-i1004
+  urls:
+  - https://huggingface.co/api/datasets/benjamincblake/Needl-Bench/revision/main?expand%5B%5D=siblings
+  params:
+    images: Needl-Bench/yolo/images/validation/*.png
+    count: 403
+- snippet: png-json-points-yolo-boxes-hf-folders-i1004
+  urls:
+  - https://huggingface.co/api/datasets/benjamincblake/Needl-Bench/revision/main?expand%5B%5D=siblings
+  params:
+    images: Needl-Bench/yolo/images/test/*.png
+    count: 404
+labels:
+- snippet: png-json-points-yolo-boxes-hf-folders-i1004
+  urls:
+  - https://huggingface.co/api/datasets/benjamincblake/Needl-Bench/revision/main?expand%5B%5D=siblings
+  params:
+    images: Needl-Bench/yolo/images/train/*.png
+    annotations: Needl-Bench/yolo/labels/train/*.txt
+    boxes: semantic
+    classes: [stomata, pseudothecia]
+    count: 2443
+  pairs_with: 0
+  label_key: unknown-stomata-semantic
+  segmentation_type: semantic
+- snippet: png-json-points-yolo-boxes-hf-folders-i1004
+  urls:
+  - https://huggingface.co/api/datasets/benjamincblake/Needl-Bench/revision/main?expand%5B%5D=siblings
+  params:
+    images: Needl-Bench/yolo/images/train/*.png
+    annotations: Needl-Bench/keypoint/train/out_annotations/*.json
+    classes: [stoma, pseudothecia]
+    count: 2443
+  pairs_with: 0
+  label_key: unknown-stomata-points
+  segmentation_type: semantic
+- snippet: png-json-points-yolo-boxes-hf-folders-i1004
+  urls:
+  - https://huggingface.co/api/datasets/benjamincblake/Needl-Bench/revision/main?expand%5B%5D=siblings
+  params:
+    images: Needl-Bench/yolo/images/validation/*.png
+    annotations: Needl-Bench/yolo/labels/validation/*.txt
+    boxes: semantic
+    classes: [stomata, pseudothecia]
+    count: 403
+  pairs_with: 1
+  label_key: unknown-stomata-semantic
+  segmentation_type: semantic
+- snippet: png-json-points-yolo-boxes-hf-folders-i1004
+  urls:
+  - https://huggingface.co/api/datasets/benjamincblake/Needl-Bench/revision/main?expand%5B%5D=siblings
+  params:
+    images: Needl-Bench/yolo/images/validation/*.png
+    annotations: Needl-Bench/keypoint/validation/out_annotations/*.json
+    classes: [stoma, pseudothecia]
+    count: 403
+  pairs_with: 1
+  label_key: unknown-stomata-points
+  segmentation_type: semantic
+- snippet: png-json-points-yolo-boxes-hf-folders-i1004
+  urls:
+  - https://huggingface.co/api/datasets/benjamincblake/Needl-Bench/revision/main?expand%5B%5D=siblings
+  params:
+    images: Needl-Bench/yolo/images/test/*.png
+    annotations: Needl-Bench/yolo/labels/test/*.txt
+    boxes: semantic
+    classes: [stomata, pseudothecia]
+    count: 404
+  pairs_with: 2
+  label_key: unknown-stomata-semantic
+  segmentation_type: semantic
+- snippet: png-json-points-yolo-boxes-hf-folders-i1004
+  urls:
+  - https://huggingface.co/api/datasets/benjamincblake/Needl-Bench/revision/main?expand%5B%5D=siblings
+  params:
+    images: Needl-Bench/yolo/images/test/*.png
+    annotations: Needl-Bench/keypoint/test/out_annotations/*.json
+    classes: [stoma, pseudothecia]
+    count: 404
+  pairs_with: 2
+  label_key: unknown-stomata-points
+  segmentation_type: semantic
+reasons:
+- "urls: huggingface.co serves no directory index (harness list of .../yolo/images/validation/ answered 404), so no glob url can name the 3,250 tiles and the draft bound the record's one sample tile by plain urls. Each array's url is instead the repository's file list from the Hub's API (api/datasets/benjamincblake/Needl-Bench/revision/main, with expand[]=siblings so that the answer is the file names alone: 13,009 paths, the record's n_files), which this snippet reads to choose its files; the tiles and annotation files are then read from the record's resolve/main urls. Both are on huggingface.co (LFS files redirect to us.aws.cdn.hf.co), the hosts the issue grants"
+- "snippet: png-json-points-yolo-boxes-hf-folders-i1004 for every array, instead of the draft's png-yolo-boxes-http-dirs-i793, which reads the tiles and box tables by plain urls only here and does not read the keypoint JSON (the record's third array)"
+- "images: one raw per split, Needl-Bench/yolo/images/<split>/*.png (the record's raw path_pattern; keypoint/<split>/out_images/ holds the same tiles under the same names and is left unbound). 512x512 RGB uint8 PNG, samples as c (zcyx; record axes yxs), one tile per z plane sorted by path. z is a stack of separate tiles, not depth (record dimensionality 2D). The splits are kept apart as the dataset publishes them; no stem is in two splits"
+- "count: 2443, 403 and 404, the tiles the globs match in the file list and the record's layout (train 2443, validation 403, test 404; 3,250 = n_items), on each raw and its labels, so a changed repository fails at open instead of shifting z"
+- "annotations (boxes label): Needl-Bench/yolo/labels/<split>/*.txt, the record's boxes-table array: one YOLO table per tile of the same stem, class cx cy w h normalized to the tile. The split.cache files beside the folders are not matched"
+- "boxes: semantic with classes [stomata, pseudothecia], as the draft: the record's label array gives class id 0 = stomata, 1 = pseudothecia, so each box is filled with class id + 1 (1 stomata, 2 pseudothecia). Checked on 760 tables: class 0 has 14,117 rows and class 1 2,039, exactly the numbers of stoma and pseudothecia points in the JSON files of the same tiles"
+- "annotations (points label): Needl-Bench/keypoint/<split>/out_annotations/*.json, the record's points-table array: one JSON per tile of the same stem, pixel [x, y] points per class on the 512 px grid (record alignment same-grid). In 760 files read, all points are whole numbers in 0..511"
+- "classes [stoma, pseudothecia] on the points label: the two class keys every file read has (record classes stoma = stomata, pseudothecia), in the order of the box classes, so 1 is a stoma and 2 a pseudothecium in both labels. The key 'Human Annotated' (true in 435 of 760 files, absent from the rest) holds no list and is not a class; the snippet does not read it"
+- "radius left at its default 0: each point marks the one pixel that holds it. The files give positions and no sizes, and the boxes label of the same raw already shows each object's extent"
+- "label_key unknown-stomata-semantic for the boxes, as the draft (annotations.source mixed -> unknown; the boxes mark stomata, open or occluded by pseudothecia -> stomata; class ids -> semantic), and unknown-stomata-points for the points of the same objects (the record's encoding points-table), so the two labels of a raw have different keys. NEEDS A HUMAN DECISION as in the catalog's other box and point bindings: boxes-table and points-table have no segmentation_type"
+- "segmentation_type: semantic on both labels: a pixel holds a class id (1 stomata, 2 pseudothecia), not an object id. The boxes are filled rectangles, not outlines (where two overlap the smaller is on top); the points are one pixel per object, so 0 there means no point, not background"
+- "no voxel size bound: the PNGs and annotation files carry none and the record's is unresolved (voxel_size_nm null)"
+- "The smoke warnings that the label dtype uint16 is not the record's 'float32' or 'unknown' are expected: the record describes the tables' rows and the JSON, the arrays are their boxes and points painted as ids"

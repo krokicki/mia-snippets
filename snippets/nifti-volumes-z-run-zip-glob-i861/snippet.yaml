@@ -1,0 +1,11 @@
+name: nifti-volumes-z-run-zip-glob-i861
+spec_version: 1
+summary: "A set of single-file NIfTI-1 volumes of one shape and dtype (.nii.gz or .nii), each file an independent 3D volume (e.g. 250x250x250 training patches), laid end to end along z into one run: zyx (N * nz, ny, nx). File k (url order, then name order) holds the planes k * nz to (k + 1) * nz - 1, so every plane of the array is one whole plane of one file: no plane joins two files and none is fill, which is what nifti-volumes-grid-glob-i649's y, x grid did under every crop wider than a file. Only a box deeper than one plane that crosses a multiple of nz joins two files. Each url is a file, a `<zip url>::<glob>` over a zip's members, a `<dir url>/::<glob>` over an HTTP directory index, or (with params.glob) a text file list such as a BioStudies .tsv, whose paths the glob chooses. Opening reads the listing and the first file's header only (a deflated zip member is staged whole for it); a read fetches the files whose planes it asks for, a gzip file whole. Header parsed by the snippet (no nibabel), scl_slope/scl_inter applied. One url that is one file is that volume alone."
+formats: [nifti]
+containers: [zip, http]
+params:
+  glob: {type: str, required: false, doc: "set it when the urls are text file lists, not files, zips or folders: each url is then a list that names one file a line, in its first tab-separated cell, as a path below the list's own folder (a BioStudies file list, <study>/Files/<name>.tsv), and glob is the fnmatch pattern over those paths (`*` also crosses `/`) that chooses the files, sorted by path, e.g. '*.nii.gz' or '*/sample1/*.nii.gz'. Not for the members of a zip: those are chosen by the glob in the url, <zip url>::<glob>. A pattern that matches nothing lists the list's folders with their file counts; reason required in binding"}
+  stored_values: {type: bool, required: false, doc: "true to return the stored numbers in the stored dtype, without each header's scl_slope and scl_inter (e.g. integer labels whose header scaling is known to be wrong, or a set where only some files carry a scaling); reason required in binding"}
+requires: [numpy]   # no nibabel (not on the allowlist): the header is parsed in snippet.py, gzip is stdlib
+tested_on: [zenodo-19020812-selma3d-vessels-unannotated]
+supersedes: nifti-volumes-grid-glob-i649

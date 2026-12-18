@@ -1,0 +1,70 @@
+record: zenodo-20391579-slice2-tribolium-nuclei-segmentation
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: xlsx-header-columns-points-tiff-stack-i933
+  urls:
+  - https://zenodo.org/records/20391579/files/Kraemer2026A-DS0015-Segmentation.zip::Kraemer2026A-DS0015-Segmentation/Kraemer2026A-DS0015TP0009DR(D1)CH0001PL(YD).TIF
+  params: {}
+- snippet: xlsx-header-columns-points-tiff-stack-i933
+  urls:
+  - https://zenodo.org/records/20391579/files/Kraemer2026A-DS0006-Segmentation.zip::Kraemer2026A-DS0006-Segmentation/Kraemer2026A-DS0006TP0036DR(D1)CH0001PL(ZS)-Helper.TIF
+  params: {}
+- snippet: xlsx-header-columns-points-tiff-stack-i933
+  urls:
+  - https://zenodo.org/records/20391579/files/Kraemer2026A-DS0016-Segmentation.zip::Kraemer2026A-DS0016-Segmentation/Kraemer2026A-DS0016TP0022DR(D1)CH0001PL(ZS)-Helper.TIF
+  params: {}
+labels:
+- snippet: xlsx-header-columns-points-tiff-stack-i933
+  urls:
+  - https://zenodo.org/records/20391579/files/Kraemer2026A-DS0015-Segmentation.zip::Kraemer2026A-DS0015-Segmentation/Kraemer2026A-DS0015TP0009-NucleiCoordinates.xlsx
+  - https://zenodo.org/records/20391579/files/Kraemer2026A-DS0015-Segmentation.zip::Kraemer2026A-DS0015-Segmentation/Kraemer2026A-DS0015TP0009DR(D1)CH0001PL(YD).TIF
+  params:
+    x_column: "X"
+    y_column: "Z"
+    z_column: "Y"
+    unit: voxel
+    id_column: Nucleus
+  pairs_with: 0
+  label_key: manual_gt-nucleus-points
+  segmentation_type: instance
+- snippet: xlsx-header-columns-points-tiff-stack-i933
+  urls:
+  - https://zenodo.org/records/20391579/files/Kraemer2026A-DS0006-Segmentation.zip::Kraemer2026A-DS0006-Segmentation/Kraemer2026A-DS0006TP0036-NucleiCoordinates.xlsx
+  - https://zenodo.org/records/20391579/files/Kraemer2026A-DS0006-Segmentation.zip::Kraemer2026A-DS0006-Segmentation/Kraemer2026A-DS0006TP0036DR(D1)CH0001PL(ZS)-Helper.TIF
+  params:
+    x_column: "X"
+    y_column: "Z"
+    z_column: "Y"
+    unit: voxel
+    id_column: Nucleus
+  pairs_with: 1
+  label_key: manual_gt-nucleus-points
+  segmentation_type: instance
+- snippet: xlsx-header-columns-points-tiff-stack-i933
+  urls:
+  - https://zenodo.org/records/20391579/files/Kraemer2026A-DS0016-Segmentation.zip::Kraemer2026A-DS0016-Segmentation/Kraemer2026A-DS0016TP0022-NucleiCoordinates.xlsx
+  - https://zenodo.org/records/20391579/files/Kraemer2026A-DS0016-Segmentation.zip::Kraemer2026A-DS0016-Segmentation/Kraemer2026A-DS0016TP0022DR(D1)CH0001PL(ZS)-Helper.TIF
+  params:
+    x_column: "X"
+    y_column: "Z"
+    z_column: "Y"
+    unit: voxel
+    id_column: Nucleus
+  pairs_with: 2
+  label_key: manual_gt-nucleus-points
+  segmentation_type: instance
+reasons:
+- "raw 0: the DS0015 stack (record arrays[0]) read by this snippet's stack form (one url, no params) in place of the draft's xlsx-um-points-tiff-stack-i770, whose smoke passed on the raw alone: an example binding names the snippet it tests throughout. The array is the same, zyx (1000, 600, 600) uint16 with plane z = page z, and equals tifffile's own read voxel for voxel. The member is deflated in the zip, so it is staged whole (access file); its pages are Adobe-deflate strips of 16 rows, of which a read decodes those under its rows."
+- "raw 1 and raw 2, added to the draft so that the binding holds images a crop can be made of: Kraemer2026A-DS0006TP0036DR(D1)CH0001PL(ZS)-Helper.TIF and Kraemer2026A-DS0016TP0022DR(D1)CH0001PL(ZS)-Helper.TIF, two of the deposit's three helper images, read by the stack form (one url, no params). Raw 0, like every ...PL(YD).TIF of the deposit, is masked to the nuclei: 0.7% of its voxels are nonzero and 0.4% of its 256 x 256 plane boxes hold more than 5% nonzero, so the harness's content filter (no one value over 95% of a crop) drops nearly every crop of it. At 6805d22 the crop job, on raw 0 alone, made 1 crop where 8 were needed; run here it made 2 of 8, with 78 of 80 candidates dropped for content. A helper is the same embryo at the table's time point, not masked: IYX (1000, 600, 600) uint8, Adobe-deflate strips of 16 rows, no calibration, 99.99% and 99.3% of the voxels nonzero (median 12 and 11, 99th percentile 81 and 79). Both arrays equal tifffile's own read voxel for voxel. The members are deflated in the zip and staged whole (183 MB and 197 MB), so the binding fetches 390 MB."
+- "voxel size of the raws: none of the three TIFFs states one (written by the Wolfram Language, no ImageJ metadata; resolution 72 per inch is a print size), so the arrays report none. The record gives x and y 645 nm and z null; the deposit calls the data isotropic."
+- "label 0: the workbook Kraemer2026A-DS0015TP0009-NucleiCoordinates.xlsx with the TIFF of the same DS/TP stem, whose header gives the grid. One worksheet (Objects), so sheet is not set; row 1 is the header Nucleus, X, Y, Z (shared strings) and rows 2 to 3610 are 3609 nuclei. The label is zyx (1000, 600, 600) uint16: 0 where there is no point and a nucleus's number at the voxel of its centre."
+- "labels 1 and 2: Kraemer2026A-DS0006TP0036-NucleiCoordinates.xlsx (794 rows) on raw 1 and Kraemer2026A-DS0016TP0022-NucleiCoordinates.xlsx (826 rows) on raw 2, each with the helper TIFF of its DS/TP stem, whose header gives the grid, and with label 0's params: the same sheet (Objects) and header (Nucleus, X, Y, Z). The deposit's description names no table for a helper image, so that the table is on the helper's grid is settled by the pixels. The helper is the unmasked image of the ...PL(YD).TIF of the same stem, on which the table was segmented: that stack's second sample correlates with it at 0.66 and 0.56 over all voxels (0.64 and 0.91 where it is not masked). At the voxels the label marks, the helper has mean 181 and 167 (stack mean 17 and 16) and is above the stack's 99th percentile at 98.6% and 99.8% of them, against mean 29 and 28 (5.3% and 6.3%) with X and Z exchanged and mean 112 to 153 moved 3 voxels either way along any axis; read as named, Y (up to 977.1 and 947.5) leaves a page of 600 rows. Every row is inside the grid and in a voxel of its own. Both labels equal an independent parse of their sheets."
+- "unit voxel (every label): settled on label 0 from the deposit, which the record left unchecked. The Arivis members of the same zip are SQLite files: the .sis header gives PixelSize 1 x 1 x 1 (Arivis had no calibration, so it measured in voxels), and the .objects table lists each Nucleus_#### with its bounding box in voxel indices; the workbook's X, Z, Y differ from the centroids of those objects' voxels by -0.007, -0.006 and +0.016 on average (std 0.13 to 0.17; the deposit says the table is the intensity-weighted centre of mass). Read as micrometres at the record's 645 nm, 2516 of the 3609 rows would leave the grid."
+- "x_column X, y_column Z, z_column Y (every label; label 0 here, labels 1 and 2 below): the workbook's Y runs through the pages and its Z down a page. Y spans 64.5 to 944.5, which only the 1000 pages hold (a page is 600 x 600), and the file is named PL(YD). X against Z is settled by the Arivis objects (table X = Arivis x, the column; table Z = Arivis y, the row; table Y = Arivis z, the plane) and by the pixels: the raw is nonzero at 99.94% of the 3609 marked voxels (mean 51209; 0.7% of the stack is nonzero), against 11.3% with X and Z exchanged and 3.5% of the 2337 rows that stay inside with Y and Z as named."
+- "placement, nearest voxel counted from 0 (a whole number is a voxel's centre), is the snippet's and not a param. Evidence: the Arivis object masks drawn at their stored indices lie on nonzero raw at 99.999% of their voxels and fall off evenly when moved a voxel either way along any axis (95% along x and y, 92% along z), so Arivis's indices are the TIFF's from 0; the table minus the masks' centroids (index = centre) averages 0 and not 0.5. Floor gives 99.86% nonzero and mean 50893, indices from 1 give 99.67% and 49401."
+- "id_column Nucleus: the id of a point is the number its name ends with (Nucleus_0001 -> 1 ... Nucleus_3609 -> 3609), which is also the Id of its Arivis object, and not the sheet's row number (2 to 3610). All 3609 are distinct and each lies in a voxel of its own. The same on labels 1 and 2: ids 1 to 794 and 1 to 826."
+- "label_key manual_gt-nucleus-points, as the draft: the deposit says the segmentation was done by hand in Arivis Pro and reviewed by a second researcher; the table lists the nuclei's centres, encoding points-table."
+- "segmentation_type instance, as the draft: one point per nucleus, each its own id; the binding schema has no points type. A label is ONE voxel per nucleus, its centre, not its extent (a nucleus is about 380 voxels); a consumer must not take it for a mask. Only segmented nuclei (blastoderm or serosa, per the deposit) are listed, so 0 means not listed, not background. On raw 1 and raw 2 the image shows every nucleus of the embryo and the table only the about 800 segmented at that time point (the serosa, per the deposit)."
+- "what is bound: the draft's DS0015 pair (the smallest zip and the record's sample: a blastoderm table on its masked stack) and two helper stacks with their tables. The third helper (DS0003TP0021, 178 MB) reads the same way (784 rows, the helper's mean 138 at the marked voxels against 17) and is left out to keep the fetch at 390 MB; four pairs of its rows lie in one voxel, where the lower id keeps it. The other zips hold the same layout; a binding for them pairs each -NucleiCoordinates.xlsx with a TIFF of the same DS####TP#### stem and the same params: the ...PL(YD).TIF it was segmented on (masked; some are RGB uint8, time-merged, which the stack form reads as czyx: checked on DS0001TP0028, where the same columns put all 1094 nuclei on signal) or, in DS0003, DS0006 and DS0016, the ...PL(ZS)-Helper.TIF."
+- "label dtype uint16 (ids at most 3609); the record's label shape [3610, 4] and dtype unknown are those of the table, which a label array on the stack's grid cannot have. Raw 1 and raw 2 are uint8 where the record says uint16: its dtype is the DS0015 stack's. Smoke reports these as warnings."

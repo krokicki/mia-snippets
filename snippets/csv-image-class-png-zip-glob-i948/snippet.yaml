@@ -1,0 +1,13 @@
+name: csv-image-class-png-zip-glob-i948
+spec_version: 1
+summary: "The per-image class column of a CSV table (comma separated, with a header; a plain URL or a zip member) as a label over the PNG members of a zip: the table has one row per image, a column with the image's file name and a column with its class as text, and plane k of the label is filled with the 1-based position in `classes` of the class of the image that is plane k - zyx uint8, the members chosen and ordered as jpeg-png-zip-rgb-glob presents them (the glob's matches sorted by name as strings), height and width from the first member's PNG header. The table and the members must be the same set of images - a member without a row, a row without a member, two rows for one image, and a class list that is not exactly the column's values are refused with what the files hold. Only the table, the zip's directory and one PNG header are read."
+formats: [csv, png]
+containers: [zip, http]
+params:
+  glob: {type: str, required: false, doc: "fnmatch pattern over the member names of the zip (`*` also crosses `/`), e.g. 'Train_Set/*.png': the `glob` the paired raw is bound with (jpeg-png-zip-rgb-glob). Every match is one z plane, sorted by name as strings. Needed: left out, or matching nothing, the error lists the zip's folders with their files by extension"}
+  image_column: {type: str, required: false, doc: "the table's column that holds each image's file name, e.g. 'image_id': a row belongs to the member whose name without folders equals its cell ('1.png'). Needed: left out, or not a column, the error lists the table's columns with their values (all of them with row counts for a column of few values, examples otherwise)"}
+  class_column: {type: str, required: false, doc: "the table's column that holds each image's class as text, e.g. 'majority'. Needed: the same list is raised without it, and the class column is one of those with few distinct values. Which of several such columns is the label (one annotator's call, a consensus) is the record's to say; reason required in binding"}
+  classes: {type: list, required: false, doc: "the values of class_column in class id order (id = position, from 1; at most 255), e.g. [AMF, NMF]. Needed, and it must be exactly the column's values, each once: left out, or different, the error lists every value the column holds with its rows, the values not named and the named ones no row has. The order is the binding's choice (the record's class order); reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-16044804-midog2025-atypical-mitosis]
+supersedes: null

@@ -1,0 +1,516 @@
+record: figshare-33406579-fg-hemaseg-blood-cells
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 5d1860cbbf780930b742deb89e0ec964986a8c2f
+raw:
+  # Platelet, images of [368, 368]: 3,531 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242186"]
+    params:
+      members: "Platelet/Original/*.png"
+      pair_members: "Platelet/Cell Mask/*.png"
+      size: [368, 368]
+      staged: true
+  # Platelet, images of [363, 360]: 2,103 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242186"]
+    params:
+      members: "Platelet/Original/*.png"
+      pair_members: "Platelet/Cell Mask/*.png"
+      size: [363, 360]
+      staged: true
+  # RBC, images of [80, 80]: 240,790 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Original/*.png"
+      pair_members: "RBC/Cell Mask/*.png"
+      size: [80, 80]
+      staged: true
+  # RBC, images of [363, 360]: 1,422 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Original/*.png"
+      pair_members: "RBC/Cell Mask/*.png"
+      size: [363, 360]
+      staged: true
+  # RBC, images of [368, 368]: 231 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Original/*.png"
+      pair_members: "RBC/Cell Mask/*.png"
+      size: [368, 368]
+      staged: true
+  # RBC, images of [360, 360]: 39 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Original/*.png"
+      pair_members: "RBC/Cell Mask/*.png"
+      size: [360, 360]
+      staged: true
+  # RBC, images of [360, 362]: 1 pair
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Original/*.png"
+      pair_members: "RBC/Cell Mask/*.png"
+      size: [360, 362]
+      staged: true
+  # WBC with all three files, images of [368, 368]: 27,454 (EO_863461, whose cell mask is [363, 360], left out)
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Original/*.png"
+      pair_members: ["WBC/Cell Mask/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      size: [368, 368]
+      mismatched: 1
+      staged: true
+  # WBC with all three files, images of [575, 575]: 13,299, every cell mask stored as [512, 512]
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Original/*.png"
+      pair_members: ["WBC/Cell Mask/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      size: [575, 575]
+      rescale: true
+      staged: true
+  # WBC with all three files, images of [363, 360]: 11,975
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Original/*.png"
+      pair_members: ["WBC/Cell Mask/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      size: [363, 360]
+      staged: true
+  # WBC with all three files, images of [360, 360]: 141
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Original/*.png"
+      pair_members: ["WBC/Cell Mask/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      size: [360, 360]
+      staged: true
+  # WBC with all three files, images of [369, 366]: 122
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Original/*.png"
+      pair_members: ["WBC/Cell Mask/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      size: [369, 366]
+      staged: true
+  # WBC, the 24 small Basophil images Baso_* (134 to 206 px, cell masks stored at 448 to 512 px) on a canvas of [192, 191]
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Original/Basophil/Baso_*.png"
+      pair_members: ["WBC/Cell Mask/Basophil/Baso_*.png", "WBC/Nucleus and Cytoplasm Mask/Basophil/Baso_*.png"]
+      size: "canvas"
+      rescale: true
+      staged: true
+  # WBC, the 24 small Neutrophil images neut_* (134 to 206 px, cell masks stored at 448 to 512 px) on a canvas of [206, 194]
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Original/Neutrophil/neut_*.png"
+      pair_members: ["WBC/Cell Mask/Neutrophil/neut_*.png", "WBC/Nucleus and Cytoplasm Mask/Neutrophil/neut_*.png"]
+      size: "canvas"
+      rescale: true
+      staged: true
+  # WBC images with a cell mask and no nucleus and cytoplasm mask: 1,246, all [368, 368]
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Original/*.png"
+      pair_members: "WBC/Cell Mask/*.png"
+      without_members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      staged: true
+labels:
+  # Platelet, images of [368, 368]: 3,531 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242186"]
+    params:
+      members: "Platelet/Cell Mask/*.png"
+      pair_members: "Platelet/Original/*.png"
+      levels: [0, 255]
+      size: [368, 368]
+      staged: true
+    pairs_with: 0
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  # Platelet, images of [363, 360]: 2,103 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242186"]
+    params:
+      members: "Platelet/Cell Mask/*.png"
+      pair_members: "Platelet/Original/*.png"
+      levels: [0, 255]
+      size: [363, 360]
+      staged: true
+    pairs_with: 1
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  # RBC, images of [80, 80]: 240,790 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Cell Mask/*.png"
+      pair_members: "RBC/Original/*.png"
+      levels: [0, 255]
+      size: [80, 80]
+      staged: true
+    pairs_with: 2
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  # RBC, images of [363, 360]: 1,422 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Cell Mask/*.png"
+      pair_members: "RBC/Original/*.png"
+      levels: [0, 255]
+      size: [363, 360]
+      staged: true
+    pairs_with: 3
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  # RBC, images of [368, 368]: 231 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Cell Mask/*.png"
+      pair_members: "RBC/Original/*.png"
+      levels: [0, 255]
+      size: [368, 368]
+      staged: true
+    pairs_with: 4
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  # RBC, images of [360, 360]: 39 pairs
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Cell Mask/*.png"
+      pair_members: "RBC/Original/*.png"
+      levels: [0, 255]
+      size: [360, 360]
+      staged: true
+    pairs_with: 5
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  # RBC, images of [360, 362]: 1 pair
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68242582"]
+    params:
+      members: "RBC/Cell Mask/*.png"
+      pair_members: "RBC/Original/*.png"
+      levels: [0, 255]
+      size: [360, 362]
+      staged: true
+    pairs_with: 6
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  # WBC with all three files, images of [368, 368]: 27,454 (EO_863461, whose cell mask is [363, 360], left out)
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Cell Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      levels: [0, 255]
+      size: [368, 368]
+      mismatched: 1
+      staged: true
+    pairs_with: 7
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 128
+      size: [368, 368]
+      mismatched: 1
+      staged: true
+    pairs_with: 7
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 255
+      size: [368, 368]
+      mismatched: 1
+      staged: true
+    pairs_with: 7
+    label_key: auto_pred-cytoplasm-semantic
+    segmentation_type: binary
+  # WBC with all three files, images of [575, 575]: 13,299, every cell mask stored as [512, 512]
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Cell Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      levels: [0, 255]
+      size: [575, 575]
+      rescale: true
+      staged: true
+    pairs_with: 8
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 128
+      size: [575, 575]
+      rescale: true
+      staged: true
+    pairs_with: 8
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 255
+      size: [575, 575]
+      rescale: true
+      staged: true
+    pairs_with: 8
+    label_key: auto_pred-cytoplasm-semantic
+    segmentation_type: binary
+  # WBC with all three files, images of [363, 360]: 11,975
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Cell Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      levels: [0, 255]
+      size: [363, 360]
+      staged: true
+    pairs_with: 9
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 128
+      size: [363, 360]
+      staged: true
+    pairs_with: 9
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 255
+      size: [363, 360]
+      staged: true
+    pairs_with: 9
+    label_key: auto_pred-cytoplasm-semantic
+    segmentation_type: binary
+  # WBC with all three files, images of [360, 360]: 141
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Cell Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      levels: [0, 255]
+      size: [360, 360]
+      staged: true
+    pairs_with: 10
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 128
+      size: [360, 360]
+      staged: true
+    pairs_with: 10
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 255
+      size: [360, 360]
+      staged: true
+    pairs_with: 10
+    label_key: auto_pred-cytoplasm-semantic
+    segmentation_type: binary
+  # WBC with all three files, images of [369, 366]: 122
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Cell Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Nucleus and Cytoplasm Mask/*.png"]
+      unpaired: 1246
+      levels: [0, 255]
+      size: [369, 366]
+      staged: true
+    pairs_with: 11
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 128
+      size: [369, 366]
+      staged: true
+    pairs_with: 11
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      pair_members: ["WBC/Original/*.png", "WBC/Cell Mask/*.png"]
+      levels: [0, 128, 255]
+      keep: 255
+      size: [369, 366]
+      staged: true
+    pairs_with: 11
+    label_key: auto_pred-cytoplasm-semantic
+    segmentation_type: binary
+  # WBC, the 24 small Basophil images Baso_* (134 to 206 px, cell masks stored at 448 to 512 px) on a canvas of [192, 191]
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Cell Mask/Basophil/Baso_*.png"
+      pair_members: ["WBC/Original/Basophil/Baso_*.png", "WBC/Nucleus and Cytoplasm Mask/Basophil/Baso_*.png"]
+      levels: [0, 255]
+      size: "canvas"
+      rescale: true
+      staged: true
+    pairs_with: 12
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/Basophil/Baso_*.png"
+      pair_members: ["WBC/Original/Basophil/Baso_*.png", "WBC/Cell Mask/Basophil/Baso_*.png"]
+      levels: [0, 128, 255]
+      keep: 128
+      size: "canvas"
+      rescale: true
+      staged: true
+    pairs_with: 12
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/Basophil/Baso_*.png"
+      pair_members: ["WBC/Original/Basophil/Baso_*.png", "WBC/Cell Mask/Basophil/Baso_*.png"]
+      levels: [0, 128, 255]
+      keep: 255
+      size: "canvas"
+      rescale: true
+      staged: true
+    pairs_with: 12
+    label_key: auto_pred-cytoplasm-semantic
+    segmentation_type: binary
+  # WBC, the 24 small Neutrophil images neut_* (134 to 206 px, cell masks stored at 448 to 512 px) on a canvas of [206, 194]
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Cell Mask/Neutrophil/neut_*.png"
+      pair_members: ["WBC/Original/Neutrophil/neut_*.png", "WBC/Nucleus and Cytoplasm Mask/Neutrophil/neut_*.png"]
+      levels: [0, 255]
+      size: "canvas"
+      rescale: true
+      staged: true
+    pairs_with: 13
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/Neutrophil/neut_*.png"
+      pair_members: ["WBC/Original/Neutrophil/neut_*.png", "WBC/Cell Mask/Neutrophil/neut_*.png"]
+      levels: [0, 128, 255]
+      keep: 128
+      size: "canvas"
+      rescale: true
+      staged: true
+    pairs_with: 13
+    label_key: auto_pred-nucleus-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Nucleus and Cytoplasm Mask/Neutrophil/neut_*.png"
+      pair_members: ["WBC/Original/Neutrophil/neut_*.png", "WBC/Cell Mask/Neutrophil/neut_*.png"]
+      levels: [0, 128, 255]
+      keep: 255
+      size: "canvas"
+      rescale: true
+      staged: true
+    pairs_with: 13
+    label_key: auto_pred-cytoplasm-semantic
+    segmentation_type: binary
+  # WBC images with a cell mask and no nucleus and cytoplasm mask: 1,246, all [368, 368]
+  - snippet: png-rar5-paired-masks-on-image-grid-i1092
+    urls: ["https://figshare.com/ndownloader/files/68248537"]
+    params:
+      members: "WBC/Cell Mask/*.png"
+      pair_members: "WBC/Original/*.png"
+      without_members: "WBC/Nucleus and Cytoplasm Mask/*.png"
+      levels: [0, 255]
+      staged: true
+    pairs_with: 14
+    label_key: auto_pred-cell-semantic
+    segmentation_type: binary
+reasons:
+  - "urls: record.yaml (technical.notes) names the three archive links ndownloader.figshare.com/files/68242186, 68242582, 68248537; they are bound as https://figshare.com/ndownloader/files/<the same file id>, figshare's address of the same file on the record's host (download_url is the article's page on figshare.com, and a binding's urls must be on the record's hosts). figshare.com answers that address with an empty 202 (a firewall challenge for browsers), so the snippet asks it and then reads the file id from ndownloader.figshare.com, which redirects to the storage: the job needs figshare.com, ndownloader.figshare.com and 44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com. The snippet's listing shows 68242186 is Platelet (11,268 files), 68242582 RBC (484,966 files), 68248537 WBC (161,630 files: 54,292 images, 54,292 cell masks, 53,046 nucleus and cytoplasm masks)"
+  - "png-rar5-paired-masks-on-image-grid-i1092: the archives are RAR 5 with compressed PNG members (record: RAR method 3); this snippet unpacks them itself, pairs the files of two or three folders by file name, and puts every plane on its image's pixel grid"
+  - "members / pair_members: raw <lineage>/Original/*.png, cell label <lineage>/Cell Mask/*.png, nucleus and cytoplasm labels 'WBC/Nucleus and Cytoplasm Mask/*.png' (record: masks pair with the raw file of the same name). Every array of one raw names the same folders, its own as members and the others in pair_members (a label its images first), so that all hold the same planes. z is the order of independent 2D single-cell images, not depth"
+  - "unpaired 1246 (WBC raws and cell labels that name both mask folders): 1,246 of the 54,292 WBC images have a cell mask and no nucleus and cytoplasm mask (Blast 3, Metamyelocyte 540, Myelocyte 703); the snippet's error names them. They are not dropped: the last raw takes them with without_members, with their cell masks alone"
+  - "without_members 'WBC/Nucleus and Cytoplasm Mask/*.png' (last raw and its label): the 1,246 WBC images without a nucleus and cytoplasm mask, all [368, 368], so no size is given; a label must have its raw's planes, so these images cannot sit in the raws that carry nucleus and cytoplasm labels"
+  - "size, one array per image size instead of a canvas: Platelet [368,368] (3,531) and [363,360] (2,103); RBC [80,80] (240,790), [363,360] (1,422), [368,368] (231), [360,360] (39), [360,362] (1); WBC [368,368], [575,575] (13,299), [363,360] (11,975), [360,360] (141), [369,366] (122), as the snippet's error lists them. A WBC canvas of [575,575] would be 44.9% fill. size is the image's height and width for the labels too"
+  - "size canvas (the Baso_* and neut_* arrays): 48 small WBC images, 24 'WBC/Original/Basophil/Baso_*.png' and 24 'WBC/Original/Neutrophil/neut_*.png', have 46 sizes from [134,155] to [206,194]; one array per size would be 46 arrays of one or two planes, so each glob is one array on a canvas ([192,191] and [206,194]), image at the top left, 0 beyond it"
+  - "not bound: 6 WBC images of one-off sizes with all three files, Basophil/1604319468_095 [277,254], Blast/1604468629_067 [368,376], ig/IG_168188 [360,359], ig/IG_60755 and ig/IG_786095 [361,360], ig/IG_771333 [360,361] (each would be a raw and three labels of one or two planes), and Eosinophil/EO_863461 (mismatched, below)"
+  - "rescale true ([575,575] arrays and the two canvas arrays): the cell masks of these images are stored on another grid, [512,512] for all 13,299 images of [575,575] and [512,512], [512,480], [480,512], [512,448] or [448,512] for the 48 small images; their nucleus and cytoplasm masks are on the image's grid. The deposit shows the cell mask is the image's whole frame resampled: rescaled to the image's grid it overlaps the nucleus and cytoplasm mask of the same image with a mean IoU of 0.960 over all 13,299 pairs (0.809 placed at the centre without scaling, 0.583 at the top left), and of 0.938 over the 48 small ones; scaling by 0.94 to 1.06 about the centre and shifting by up to 8 px on 150 pairs moves the best fit by no more than 1% and 1 px (the cell masks are about 2% larger in area than nucleus plus cytoplasm there). Pairs stored on one grid agree at IoU 0.998"
+  - "mismatched 1 ([368,368] WBC arrays that name three folders): 'WBC/Cell Mask/Eosinophil/EO_863461.png' is [363,360] for an image of [368,368]; rescaled, or placed at any corner or the centre, it overlaps the image's nucleus and cytoplasm mask at IoU 0.41 to 0.45, so it is not that image's mask on another grid and the pair is left out of the raw and its three labels"
+  - "staged true: the members fill the archives, so reading every PNG header by range costs every block of each archive (588 MB, 2.96 GB, 7.63 GB); taken whole it is one request per archive. Together 11,179,473,585 bytes: a job that opens this binding needs a byte cap above that or the archives in its cache (at a cap of 5 GB smoke stops with BudgetExceeded at the WBC archive; see the snippet's README for what was smoked within it)"
+  - "raw: 8-bit RGB PNGs read as zcyx uint8, c = R, G, B (smoke shapes [n, 3, h, w]); the record's dtype is unknown"
+  - "levels [0, 255] (cell labels): the cell masks are 8-bit grey PNGs (RBC 80x80: grey stored as RGB) of a binary mask with lossy noise at both ends, as the record's encoding binary says. Decoding all 54,292 WBC cell masks: values 0 to 9 (7,756,778,415 px) and 245 to 255 (1,228,752,931 px), nothing between; every mask has foreground. Platelet and RBC, as the match agent measured with png-rar5-paired-value-masks-i422: 0 to 10 and 246 to 255. The nearest level is the threshold at half scale (1 from 128)"
+  - "levels [0, 128, 255] with keep 128 / keep 255 (nucleus and cytoplasm labels): the record leaves the coding unknown. Decoding all 53,046 files: three runs of values, 0 to 11 (8,403,820,981 px), 118 to 137 (594,218,472 px) and 245 to 255 (718,694,509 px). On the pairs of one grid the cell mask's foreground is the two upper levels (IoU 0.998). In 300 of 300 sampled images the pixels of level 128 are darker than those of level 255, and level 128 borders the background at 1,907 pixels against 144,578 for level 255: 128 is the nucleus (dark, inside), 255 the cytoplasm around it. A human should confirm the two keys"
+  - "label_key auto_pred-cell-semantic, auto_pred-nucleus-semantic, auto_pred-cytoplasm-semantic, segmentation_type binary: annotations.source automatic; the masks are 'cell masks for every cell' (record description), one binary label per structure"
+  - "voxel size: none; the record states none (voxel_size_nm null)"

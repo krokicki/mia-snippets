@@ -1,0 +1,118 @@
+record: figshare-21540159-ebhi-seg-colorectal-he
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 2f8f62b80bd5a7e39e50f895f2f0b2a5e73a1b52
+raw:
+  # one array per stage folder: 224 x 224 8-bit RGB images, one per z plane (zcyx)
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Adenocarcinoma/image/*.png"
+      pair_members: "EBHI-SEG/Adenocarcinoma/label/*.png"
+      staged: true
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/High-grade IN/image/*.png"
+      pair_members: "EBHI-SEG/High-grade IN/label/*.png"
+      staged: true
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Low-grade IN/image/*.png"
+      pair_members: "EBHI-SEG/Low-grade IN/label/*.png"
+      unpaired: 2
+      staged: true
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Normal/image/*.png"
+      pair_members: "EBHI-SEG/Normal/label/*.png"
+      staged: true
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Polyp/image/*.png"
+      pair_members: "EBHI-SEG/Polyp/label/*.png"
+      staged: true
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Serrated adenoma/image/*.png"
+      pair_members: "EBHI-SEG/Serrated adenoma/label/*.png"
+      staged: true
+labels:
+  # the ground-truth image of each image: 8-bit grey with smoothed edges, 1 where the sample is at least 128
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Adenocarcinoma/label/*.png"
+      pair_members: "EBHI-SEG/Adenocarcinoma/image/*.png"
+      mask: true
+      staged: true
+    pairs_with: 0
+    label_key: manual_gt-adenocarcinoma-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/High-grade IN/label/*.png"
+      pair_members: "EBHI-SEG/High-grade IN/image/*.png"
+      mask: true
+      staged: true
+    pairs_with: 1
+    label_key: manual_gt-high_grade_intraepithelial_neoplasia-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Low-grade IN/label/*.png"
+      pair_members: "EBHI-SEG/Low-grade IN/image/*.png"
+      mask: true
+      staged: true
+    pairs_with: 2
+    label_key: manual_gt-low_grade_intraepithelial_neoplasia-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Normal/label/*.png"
+      pair_members: "EBHI-SEG/Normal/image/*.png"
+      mask: true
+      staged: true
+    pairs_with: 3
+    label_key: manual_gt-normal-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Polyp/label/*.png"
+      pair_members: "EBHI-SEG/Polyp/image/*.png"
+      mask: true
+      staged: true
+    pairs_with: 4
+    label_key: manual_gt-polyp-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-paired-threshold-masks-i981
+    urls: ["https://ndownloader.figshare.com/files/38179080"]
+    params:
+      members: "EBHI-SEG/Serrated adenoma/label/*.png"
+      pair_members: "EBHI-SEG/Serrated adenoma/image/*.png"
+      mask: true
+      staged: true
+    pairs_with: 5
+    label_key: manual_gt-serrated_adenoma-semantic
+    segmentation_type: binary
+reasons:
+  - "png-rar5-paired-threshold-masks-i981 instead of the draft's png-rar5-paired-value-masks-i422: the ground-truth PNGs are 8-bit grey masks with smoothed edges that hold all 256 values, which that snippet refuses to list as mask values (the match agent's report); this snippet reads the same archive the same way (members, pair_members, unpaired, RGB raw as zcyx) and presents such a mask as a binary mask by a threshold. The draft's placeholder values [] is gone: this snippet has no values param"
+  - "urls are the archive's plain url (EBHI-SEG.rar, RAR 5, not solid, 276,013,249 bytes) and the files are named by params.members, as in the draft. The archive's headers list 4,455 files: EBHI-SEG/readme.md and, for six stage folders, <stage>/image/*.png and <stage>/label/*.png - Adenocarcinoma 795/795, High-grade IN 186/186, Low-grade IN 639/637, Normal 76/76, Polyp 474/474, Serrated adenoma 58/58 (2,228 images, 2,226 labels; the folder names hold spaces, which the glob takes as they are). 4,348 members are stored and 107 RAR-compressed (101 Adenocarcinoma labels, 3 High-grade IN labels, 2 Low-grade IN labels and the readme), which the snippet unpacks and checks against the CRC-32 of their headers"
+  - "one raw and one label array per stage, as drafted, each given the other's glob as pair_members: a label pairs with the image of the same file name without folder and extension (label/GT2001837-1-400-001.png with image/GT2001837-1-400-001.png), and both arrays hold their planes in the order of those names. The snippet compares the PNG headers of every pair at open: all are 224 x 224. z is that order of independent 2D images (record dimensionality 2D), not depth"
+  - "Low-grade IN raw unpaired 2, as drafted: the images GT2012149-2-400-001.png and GTGT2012149-2-400-001.png have no label (639 images, 637 labels; the snippet names them when unpaired is left out), so the raw is the 637 images that have one. Every label of every stage has its image, so no label array states unpaired"
+  - "raw: 8-bit RGB PNGs (all 2,228 headers), read as zcyx uint8 with c = R, G, B, the stored samples; the record's axes yxs, shape 224 x 224 x 3, dtype uint8"
+  - "mask true on the labels: the ground-truth files are 8-bit grey PNGs, black with white shapes whose outlines are smoothed. Counted over all 2,226 files: 0 and 255 (in 204 Adenocarcinoma files the shapes are 253 or 251 instead of 255) fill the planes, and the values from 16 to 239 are 2.6% to 4.1% of a stage's pixels, at most 7.4% of one file, all along the outlines. The array is 1 where the stored sample is at least 128 and 0 elsewhere (uint8)"
+  - "threshold left at its default 0.5 (a sample of at least 128 of 255): the pixel nearer to white than to black, where the outline of a smoothed shape lies. Neither the archive's readme.md nor the record states another rule. Foreground is then 67.0% of the Adenocarcinoma pixels, 68.4% High-grade IN, 65.6% Low-grade IN, 60.9% Normal, 53.7% Polyp and 63.8% Serrated adenoma"
+  - "35 of the 795 Adenocarcinoma labels hold no 0 pixel and read as all foreground (33 of them are one value throughout, 255 in 19 files and 253 in 14): the whole 224 x 224 field is marked. They are read as the files have them; no label of any stage is empty"
+  - "staged true on all twelve arrays: the images and labels of the six stages fill the archive (263 of its 264 blocks of 1 MiB hold the PNG header of a member), so reading by range comes to the whole archive in hundreds of requests. Taken whole it is one request of 276,013,249 bytes, shared by the twelve arrays (harness smoke: 276,013,249 bytes, 7 s)"
+  - "label_key manual_gt-<stage>-semantic and segmentation_type binary, as drafted: annotations.source is manual per the match agent's draft; the class is the stage of the folder, with IN written out as intraepithelial neoplasia (the archive's readme.md names the six types: normal, polyp, low-grade intraepithelial neoplasia, high-grade intraepithelial neoplasia, serrated adenoma, adenocarcinoma); a thresholded mask is binary and folds to semantic. That the mask marks that stage's tissue rests on the folder names and the record's description: the readme does not say what the ground truth marks. In the previews of harness crop the outlines lie on the glands. A human should confirm the class names"
+  - "EBHI-SEG/readme.md is not bound: it describes the dataset (image size 224 x 224, the six types, the split the authors used) and holds no annotation"
+  - "voxel size: the snippet reports None; a PNG carries no calibration it reads and the record found none (400x, no pixel size)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,9 @@
+name: csv-split-boxes-png-planes-i907
+spec_version: 1
+summary: The boxes of a split's CSV table (a header with id, filename, xmin, ymin, xmax, ymax in any order; a plain URL or a zip member, deflated or stored), each filled on the z plane of the PNG file its `filename` names, as a zyx uint32 label of image stacks kept as one PNG per z plane. The urls are the table and then the raw array's image urls (a zip member glob, a directory glob or plain urls), whose files are the planes in the raw's order (urls in order, a glob's files sorted by name, as png-zip-grey-glob-krokicki-92 takes them) - a whole split's folder or the files of one stack. The table's rows of other image files are left out once their files are found beside the array's in the zip's directory; a row whose file is in neither place raises, and so does an array on which no row lies. A box is filled with id + 1 (the ids are track numbers that start at 0, which is background, and are counted anew in every stack); a row with a negative id (-1, a box without a track) gets a value of its own after the table's largest. xmin, ymin, xmax, ymax are edges in pixels (x across, y down, 0 the image's left and top edge, xmax up to the width), fractional or whole - a box holds every pixel its inside reaches into, columns floor(xmin) to ceil(xmax) - 1; a box over the image's edge keeps its part inside. The table states no image size, so the planes' height and width come from the IHDR of the first PNG. A plane without rows is background; where boxes overlap the smaller one is on top. No params.
+formats: [csv, png]
+containers: [zip, http]
+params: {}
+requires: [numpy]
+tested_on: [zenodo-17335417-s3d-dendritic-spines-two-photon]
+supersedes: null

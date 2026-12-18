@@ -1,0 +1,154 @@
+record: figshare-3184546-celegans-neuron-nuclei-detection-3d
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 7eb2576c4bbfc8b5acc0f8fb0ff29e0ec3e7e225
+raw:
+  # raw k: the mCherry channel of the aligned stack of image k, the grid the positions of labels[k] are indices into
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x1_worm1_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x1_worm2_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x1_worm3_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x27_worm1_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x27_worm2_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x27_worm3_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x3_worm1_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x3_worm2_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x3_worm3_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x9_worm1_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x9_worm2_aligned.tif"]
+    params: {channel: 1}
+  - snippet: tiff-zip-member-i566
+    urls: ["https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x9_worm3_aligned.tif"]
+    params: {channel: 1}
+labels:
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x1_worm1_edited_mod150622.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x1_worm1_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 0
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x1_worm2_edited_mod150622.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x1_worm2_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 1
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x1_worm3_edited.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x1_worm3_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 2
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x27_worm1_edited_mod150622.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x27_worm1_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 3
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x27_worm2_edited.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x27_worm2_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 4
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x27_worm3_edited.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x27_worm3_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 5
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x3_worm1_edited.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x3_worm1_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 6
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x3_worm2_edited.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x3_worm2_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 7
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x3_worm3_edited.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x3_worm3_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 8
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x9_worm1_edited_mod150622.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x9_worm1_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 9
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x9_worm2_edited.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x9_worm2_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 10
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: roiedit3d-mat5-points-tiff-grid-i738
+    urls:
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x9_worm3_edited.mat"
+      - "https://ndownloader.figshare.com/files/4977547::data/data1/140911_DiR_x9_worm3_aligned.tif"
+    params: {x: xc, y: yc, z: zc}
+    pairs_with: 11
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+reasons:
+  - "raw: <image>_aligned.tif instead of the draft's <image>.tif. The ground truth is not on the grid of the stack as acquired: readme_data1.txt says it is read together with <image>_aligned.tif, the authors' roiedit3d_12.m opens [imname, '_aligned.tif'], and the pixels agree. On the aligned stack's mCherry channel the mean at the marked voxels is 66 to 77 times the stack's mean in each of the 12 pairs (37.7 against 0.51 for x1_worm1, 75.6 against 1.09 for x1_worm3); at the same voxels of <image>.tif it is 2.0 and 3.8. The aligned stack is larger than the raw (152 x 265 x 518 against 152 x 256 x 512 for x1_worm1), each slice shifted by a sub-pixel amount, and turned round differently per image (x1_worm1: x and z reversed; x1_worm3: turned 180 degrees in the plane, z kept; measured by correlating slices, 0.98 and 0.99), and no file states the turn, so the points cannot be carried to the raw grid from the files. The record does not list the *_aligned.tif files as arrays (it calls them peak_detection outputs); they are the raw stacks after the tool's slice alignment, the image the annotators worked on"
+  - "channel 1: the aligned stack keeps the three channels of <image>.tif in the same order (ImageJ ZCYX, channels=3; on x1_worm1 a slice of each aligned channel correlates 0.99, 0.99 and 0.98 with the same channel of the raw once the turn is undone, and the mean at the marked voxels is 73 times the stack's mean in channel 1 against 3.5 times in channel 0 and 1.0 times in channel 2). readme_data1.txt: the mCherry (nuclear) image is Ch2, DiR is Ch1 and bright field Ch3; the labels are nucleus centres, so the raw is index 1. tiff-zip-member-i566 gives zyx, e.g. 152 x 265 x 518"
+  - "the raw dtype warning is expected: the aligned stacks are float32 (interpolated by the sub-pixel shift, zero where a shifted slice does not reach), the record gives uint16 for <image>.tif"
+  - "labels with roiedit3d-mat5-points-tiff-grid-i738, written for this issue, instead of the draft's mat5-variable-zip-glob-i302: the ground truth is the cell array data_edited (193 x 24 for x1_worm1: logicals, numbers and Java strings mixed) with its column names in the cell array columnNames, which no numeric-array reader takes. The new snippet parses the v5 MAT-file's cells and marks each row on the aligned stack's grid: zyx, uint32, 0 background and the row's number (from 1) at its voxel"
+  - "label urls: the image's .mat and its _aligned.tif (only the TIFF's header is used, for the shape; the raw entry stages the same member, so the label adds about 50 kB). The snippet refuses a TIFF whose name is not <imname>_aligned, imname being the image name stored in the .mat"
+  - "x: xc, y: yc, z: zc: the snippet's error without them lists the table's columns ('xc' (numbers 21.4689 to 512.581), 'yc' (numbers 56.9325 to 212.956), 'zc' (numbers 11.3141 to 146.266), then S_11 .. S_33, vol, ...). They are MATLAB indices into the aligned image, im(x, y, z), counted from 1 (peak_detection_12.m uses round() of them as indices): a row lies at floor(coordinate - 0.5), x along columns, y along rows, z along slices. Measured on x1_worm1 and x1_worm3: the intensity centroid around each row lies a median -1.0 voxel from the coordinate on every axis when voxels are counted from 0, and with x and y exchanged 114 and 122 rows leave the grid (the snippet then refuses)"
+  - "two name forms, both read: <image>_edited_mod150622.mat (x1_worm1, x1_worm2, x27_worm1, x9_worm1; 24 columns, saved June 2015) and <image>_edited.mat (the other eight; 21 columns, the same without pi_k_Ch1 .. pi_k_Ch3). Columns are found by name, so both give xc, yc, zc. All 12 tables were opened on their aligned stacks: 183 to 199 rows each, 2297 in all, none outside its grid and no two in one voxel"
+  - "no frame: every table has frame 1 only (still stacks); the param is for time lapses"
+  - "no radius: a nucleus is marked on exactly the voxel its centre falls in, which is what the record calls the label (nucleus centre positions). The table also holds the covariance of a fitted ellipsoid (S_11 .. S_33), which the snippet does not paint. A human who wants visible marks sets radius (a ball in voxels; nuclei are about 10 voxels across)"
+  - "label ids are the row numbers of data_edited from 1, not the tool's uniqueID (which has gaps: 1 to 224 for 193 rows)"
+  - "label_key proofread-nucleus-points, unchanged from the draft: annotations.source proofread, class nucleus, encoding points-table. segmentation_type instance: each row is one nucleus with its own id; the binding schema has no points type. Background 0 means 'no nucleus centred here': about one marked voxel per slice, so a sample must be taken where they are"
+  - "the label dtype warning is expected: the record gives the .mat files' dtype as unknown; the painted row numbers are uint32"
+  - "voxel size: the label reports the .mat's scaling (x, y 240 nm, z 252 nm); the aligned TIFF's tags say the same (4.166666 pixels per micron, spacing 0.252), as does the paper. The record's voxel_size_nm is null because Data1, Data2 and Data3 differ"
+  - "all 12 pairs of Data1 are bound, one raw and one label per image (the draft had one). Data2 (a 4-D time lapse whose aligned TIFF is not in the deposit; tracks, only frame 1 corrected) and Data3 (a 2-D time lapse) are left out, as in the draft"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

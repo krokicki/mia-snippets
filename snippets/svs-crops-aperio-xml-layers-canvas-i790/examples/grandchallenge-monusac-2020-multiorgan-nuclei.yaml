@@ -1,0 +1,82 @@
+record: grandchallenge-monusac-2020-multiorgan-nuclei
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: de55d3742c0c340405add57cfbf6251e9593757c
+raw:
+  # raw 0: the 26 crops that fit 256x256
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"]
+    params: {canvas: [250, 254], skip_larger: true}
+  # raw 1: the 68 crops that fit 512x512 and not 256x256
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"]
+    params: {canvas: [512, 512], skip_fitting: [256, 256], skip_larger: true}
+  # raw 2: the 81 crops that fit 1024x1024 and not 512x512
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"]
+    params: {canvas: [1024, 1024], skip_fitting: [512, 512], skip_larger: true}
+  # raw 3: the 34 crops that do not fit 1024x1024
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"]
+    params: {canvas: [1956, 2162], skip_fitting: [1024, 1024]}
+labels:
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.xml"]
+    params: {images: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"], canvas: [250, 254], skip_larger: true, negative: fill}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.xml"]
+    params: {images: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"], canvas: [512, 512], skip_fitting: [256, 256], skip_larger: true, negative: fill}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.xml"]
+    params: {images: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"], canvas: [1024, 1024], skip_fitting: [512, 512], skip_larger: true, negative: fill}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.xml"]
+    params: {images: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"], canvas: [1956, 2162], skip_fitting: [1024, 1024], negative: fill}
+    pairs_with: 3
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.xml"]
+    params: {images: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"], canvas: [250, 254], skip_larger: true, negative: fill, classes: [Epithelial, Lymphocyte, Macrophage, Neutrophil]}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: semantic
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.xml"]
+    params: {images: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"], canvas: [512, 512], skip_fitting: [256, 256], skip_larger: true, negative: fill, classes: [Epithelial, Lymphocyte, Macrophage, Neutrophil]}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: semantic
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.xml"]
+    params: {images: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"], canvas: [1024, 1024], skip_fitting: [512, 512], skip_larger: true, negative: fill, classes: [Epithelial, Lymphocyte, Macrophage, Neutrophil]}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: semantic
+  - snippet: svs-crops-aperio-xml-layers-canvas-i790
+    urls: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.xml"]
+    params: {images: ["https://drive.usercontent.google.com/download?id=1lxMZaAPSpEHLSxGA9KKMt_r-4S8dwLhq&export=download&confirm=t::MoNuSAC_images_and_annotations/*.svs"], canvas: [1956, 2162], skip_fitting: [1024, 1024], negative: fill, classes: [Epithelial, Lymphocyte, Macrophage, Neutrophil]}
+    pairs_with: 3
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: semantic
+reasons:
+  - "svs-crops-aperio-xml-layers-canvas-i790 for every array, instead of the draft's tiff-aperio-xml-regions-krokicki-57: that snippet wants images of one size and <Annotation> Ids that every file has. The training zip's 209 crops have 197 heights and widths (81x113 to 1956x1398 and 1422x2162), and their XML files hold 1 to 4 layers with Ids 1 to 7 (196 files with 4 layers; 412 of the 806 layers are empty). This snippet reads the regions of every layer a file has and places each crop on a canvas"
+  - "raw urls are the glob *.svs in place of the draft's *.tif: each crop is in the zip as <stem>.svs (Aperio, 4 pages, the first RGB uint8 JPEG 2000 33005; record: svs, yxs, 182x177x3 for the sample) and as <stem>.tif (RGBA, LZW). For all 209 crops the .tif equals the first page of the .svs byte for byte with red and blue exchanged and a constant alpha of 255; the .svs has the colours of H&E (pink stroma, purple nuclei), the .tif read as RGB shows blue stroma and brown nuclei. The raws are zcyx with c = red, green, blue of the first page; the thumbnail, label and macro pages are not read. z is the crops in name order, independent images (record dimensionality 2D)"
+  - "four raws by size instead of one canvas: one canvas [1956, 2162] for all 209 crops would be 11% image and 89% fill. The four arrays are the ones the snippet's error proposes when the glob is opened without canvas (the files by the squares they fit): canvas [250, 254] with skip_larger (26 crops that fit 256x256, 45% of the planes image), canvas [512, 512] with skip_fitting [256, 256] and skip_larger (68 crops, 50%), canvas [1024, 1024] with skip_fitting [512, 512] and skip_larger (81 crops, 42%), canvas [1956, 2162] with skip_fitting [1024, 1024] (34 crops, 39%). Each crop is in exactly one array (26 + 68 + 81 + 34 = 209), unchanged at the top left of its plane; the rest of a plane is 0 in the raw and in its labels, so a crop that crosses an image's edge shows fill"
+  - "label urls are the glob *.xml with params.images the raw's url as the raw lists it, and the raw's canvas, skip_larger and skip_fitting: the XML states no width or height, so each file is painted within the height and width of the .svs of its stem (<stem>.xml beside <stem>.svs; all 209 pair), and plane k of a label is the annotation of plane k of its raw"
+  - "labels 0 to 3, label_key manual_gt-nucleus-instance, segmentation_type instance (from the draft): hand-drawn nuclear boundaries, one Region per nucleus, filled with the region's 1-based position among the regions of all layers of its file (ids restart in every file, 0 background and fill), zyx uint16. All 209 planes were read: 31,411 regions, 2 to 772 a file, of which 31,407 keep pixels; the 4 that do not lie wholly outside their image. 66 regions have vertices up to 120 pixels beyond their image and are cut at its edge. Where outlines overlap (32,186 pixels, 0.2% of the 16,374,814 labelled) the smaller outline is on top"
+  - "labels 4 to 7, label_key manual_gt-nucleus-semantic, segmentation_type semantic, classes [Epithelial, Lymphocyte, Macrophage, Neutrophil]: the issue asks for the class of each layer as well. A layer names its cell type in its one <Attribute Name>, and these four are the names of all layers that hold regions, as the snippet's error lists them (Epithelial 14,539 regions in 96 files, Lymphocyte 15,654 in 146, Macrophage 587 in 58, Neutrophil 631 in 94). The order is the record's classes list, so the ids are 1 Epithelial, 2 Lymphocyte, 3 Macrophage, 4 Neutrophil, 0 background; zyx uint8, the class of the region that holds the pixel in the instance label. The label_key is this binding's choice after the instance key: the record names no key for the classes"
+  - "negative fill: 25 regions in 6 files are marked NegativeROA=1 (18 of them the neutrophils of TCGA-G7-A8LD-01Z-00-DX1_9). Each is a nucleus-sized outline (55 to 126 vertices, 150 to 841 pixels) in the layer of its cell type like the regions around it, so they are nuclei drawn with the negative pen and are painted as objects"
+  - "no voxel size: MicronsPerPixel is one value per patient folder and 11 values over the zip (0.19448 for 3 files, 0.2456 to 0.2527 for the others), so no array states one; the record's 246.8 nm is the sample crop's (TCGA-69-A59K-01Z-00-DX1_001, MicronsPerPixel 0.246800). 133 of the 209 .svs descriptions state no MPP"
+  - "label dtypes uint16 and uint8: harness smoke warns that they are not the record's 'unknown' (the record describes the label as polygons in XML; the arrays here are those polygons painted on their images' planes). The raws are uint8 as the record says"
+  - "only the training zip is bound (from the draft): it is the record's only file URL. The testing zip is a separate Google Drive file the record gives no URL for and was not inspected"
+  - "cost: open reads the first-page tags of every .svs (nothing else states a crop's size, and the members are deflated, so a header costs its member) and every .xml of its planes. harness smoke from an empty cache: 418 range requests to drive.usercontent.google.com, 278,935,898 bytes, 5 min 44 s (about 0.75 s a request, none refused); from the dataset cache it costs no bytes. harness crop --n 4 then made 4 crops with both labels, and the overlays lie around the nuclei"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,100 @@
+record: s-biad3674-chemotrack-dictyostelium-tracks
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 398a8c9f4e4ed4193e89904bf6d99d09c41cdeb6
+raw:
+- snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-0-Cmax-1mM/images/12_06_2026/Pos11.tif
+  params:
+    t: 0
+- snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-0-Cmax-1mM/images/12_06_2026/Pos11.tif
+  params:
+    t: 60
+- snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-0-Cmax-1mM/images/12_06_2026/Pos11.tif
+  params:
+    t: 119
+- snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-500-Cmax-1500nM/images/12_06_2026/Pos9.tif
+  params:
+    t: 0
+labels:
+- snippet: chemotrack-csv-track-points-tiff-movie-i1056
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-0-Cmax-1mM/tracks_csv/12_06_2026/Pos11.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-0-Cmax-1mM/images/12_06_2026/Pos11.tif
+  params:
+    t: 0
+    origin_x: 12
+    origin_y: 1
+  pairs_with: 0
+  label_key: auto_pred-cell-points
+  segmentation_type: instance
+- snippet: chemotrack-csv-track-points-tiff-movie-i1056
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-0-Cmax-1mM/tracks_csv/12_06_2026/Pos11.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-0-Cmax-1mM/images/12_06_2026/Pos11.tif
+  params:
+    t: 60
+    origin_x: 12
+    origin_y: 1
+  pairs_with: 1
+  label_key: auto_pred-cell-points
+  segmentation_type: instance
+- snippet: chemotrack-csv-track-points-tiff-movie-i1056
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-0-Cmax-1mM/tracks_csv/12_06_2026/Pos11.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-0-Cmax-1mM/images/12_06_2026/Pos11.tif
+  params:
+    t: 119
+    origin_x: 12
+    origin_y: 1
+  pairs_with: 2
+  label_key: auto_pred-cell-points
+  segmentation_type: instance
+- snippet: chemotrack-csv-track-points-tiff-movie-i1056
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-500-Cmax-1500nM/tracks_csv/12_06_2026/Pos9.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/674/S-BIAD3674/Files/ChemoTrack/Cmin-500-Cmax-1500nM/images/12_06_2026/Pos9.tif
+  params:
+    t: 0
+    origin_x: 0
+    origin_y: 2
+  pairs_with: 3
+  label_key: auto_pred-cell-points
+  segmentation_type: instance
+reasons:
+- 'raw: tiff-pages-staged-frame-i853, as the draft has it, one frame per entry. Raws 0-2 are pages 0, 60 and 119
+  (first, middle, last of 120) of the record''s sample movie Cmin-0-Cmax-1mM/images/12_06_2026/Pos11.tif (a tifffile
+  file without axes, 1600 x 1100, uint8, ZSTD); raw 3 is page 0 of Cmin-500-Cmax-1500nM/images/12_06_2026/Pos9.tif,
+  a movie of the other kind in the deposit: an ImageJ stack (frames=120, uncompressed) cropped to 1486 x 1072.'
+- 't: the pages are time points, one every 30 s (record alignment_notes); each label has its raw''s t. The table''s
+  t (min) is 0.5 at the first page: page = t / 0.5 - 1. Measured on the sample: the mean darkness of the cells under
+  the marks of a t is 3.03 on page t / 0.5 - 1, 2.39 on the page before and 1.82 on the page after.'
+- 'labels with chemotrack-csv-track-points-tiff-movie-i1056, written for this issue: each is tracks_csv/<date>/PosN.csv
+  and the movie of the same condition, date and PosN, which gives the label its raw''s grid. The draft''s track-tsv-points-tiff-stack-i831
+  reads tab-separated tables with z and one stack per frame.'
+- 'origin_x 12, origin_y 1 for Cmin-0-Cmax-1mM/12_06_2026/Pos11: the table''s x = 0, y = 0 is not the movie''s first
+  pixel and no file states where it lies. Measured by the snippet on the pixels (open without the origin): on pages
+  0, 24, 48, 71, 95, 119 (1696 marks) the mean darkness under the marks is 2.87 with the origin at x 12.0, y 0.8,
+  39.1 times as far above the median of all shifts within 100 pixels as the best place more than 25 pixels away.
+  Without the origin the marks lie 12 columns to the left of their cells, beside the cell bodies.'
+- 'origin_x 0, origin_y 2 for Cmin-500-Cmax-1500nM/12_06_2026/Pos9, measured the same way: 1377 marks, mean darkness
+  2.69 at x -0.1, y 2.0, 29.3 times. The origin differs from movie to movie (the deposited movies are crops of different
+  sizes), so each bound movie carries its own.'
+- 'px_per_um left at the snippet''s 1.1, not the record''s 0.45 um per pixel (2.22 pixels per um), which puts 200
+  of the 271 rows of page 0 outside the 1100 columns x 1600 rows: with the scale left free, the mean cell image
+  about the marks stays put across the field at 1.1002 (x) and 1.0000 (y) pixels per um on the sample. The deposited
+  pixel is therefore about 909 nm, twice the record''s 450 nm.'
+- 'values: a marked pixel holds the row''s TID (from 1; 0 is background), one pixel per cell; Nr and PID are not
+  painted. No row of the four bound frames lies outside its movie, so drop_outside is not set.'
+- tracks_json/<date>/PosN.json holds the same positions grouped per track and is not bound.
+- 'label_key auto_pred-cell-points: annotations.source automatic -> auto_pred; the rows are positions of tracked
+  Dictyostelium cells -> cell; a table of positions -> points. Unchanged from the draft.'
+- 'segmentation_type instance: each point carries its track id; the binding schema has no points type. Background
+  0 means ''no tracked position here''.'
+- 'the label dtype warning is expected: the record gives the table''s dtype as unknown; the painted ids are uint16.'

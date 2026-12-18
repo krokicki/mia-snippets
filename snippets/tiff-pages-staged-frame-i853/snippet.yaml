@@ -1,0 +1,10 @@
+name: tiff-pages-staged-frame-i853
+spec_version: 1
+summary: "One frame (t) of a multi-page TIFF movie from a plain URL or a zip member, staged whole with io.fetch (one request per 8 MiB instead of one per IFD) and read from the local copy. Every page of the file is one frame, in file order; the array is the page's own axes (yx; yxc for pages with samples) in the file's dtype, with no time axis, and the number of frames is the number of pages the file has. Only the rows a read covers are read of an uncompressed page. For a plain multi-page TIFF (no ImageJ, OME or shape description) that is a time series, on a host that limits requests (zenodo.org's 429); tiff-pages-staged-i383 presents the same pages as z planes. A file that says its pages are channels or z planes is refused."
+formats: [tiff]
+containers: [http, zip]
+params:
+  t: {type: int, required: false, doc: "0-based page of the file, the one frame to present; the array then has no time axis. Required when the file has more than one page: without it open raises and names the range (0..1499). May be left out (or 0) for a file of one page. A label or a paired file gets the same t as the raw it goes with; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-21960236-sdt4d-simulated-two-photon-denoising]
+supersedes: null

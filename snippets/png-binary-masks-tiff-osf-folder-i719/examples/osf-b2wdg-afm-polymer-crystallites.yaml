@@ -1,0 +1,29 @@
+record: osf-b2wdg-afm-polymer-crystallites
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: f6b7e076f81bb701fd0a87494e2cad1b6c805b83
+raw:
+  # the 491 AFM images of Images/, zyx (491, 512, 512) uint8, ordered by stem; the values are the files'
+  - snippet: png-binary-masks-tiff-osf-folder-i719
+    urls: ["https://osf.io/b2wdg/files/osfstorage"]
+    params: {glob: "Images/*.tiff", pair: ["Images/*.tiff", "Masks/*.png"], count: 491}
+labels:
+  # their 491 crystallite masks of Masks/, zyx (491, 512, 512) uint8 with the values 0 and 1, the same stems in the same order
+  - snippet: png-binary-masks-tiff-osf-folder-i719
+    urls: ["https://osf.io/b2wdg/files/osfstorage"]
+    params: {glob: "Masks/*.png", pair: ["Masks/*.png", "Images/*.tiff"], count: 491}
+    pairs_with: 0
+    label_key: unknown-crystallite-semantic
+    segmentation_type: binary
+reasons:
+  - "png-binary-masks-tiff-osf-folder-i719 for the labels instead of the draft's png-osf-folder-glob-i470, which failed on two counts. (1) The masks are not of one PNG kind: 441 are 8-bit grey (colour type 0) and 50 are 8-bit RGB (colour type 2: the 26 of FKF_001_50C_* and the 24 of FKQ_35_50C_*), and the older snippet raises on an RGB file. Every one of the 50 holds a grey, R = G = B on all 262,144 pixels, so each is read as the grey file with the same values would be; a file where the three differ would raise. (2) The masks are not 0/255: the older snippet returns the stored greys (up to 256 distinct values a file), this one a binary mask, 1 where the grey is at least half of full scale (128 of 255), else 0, uint8. Every plane was read while the snippet was written: all 491 are 512x512 with no chunk but IHDR, IDAT and IEND"
+  - "threshold left at its default 0.5 (record: 'threshold before training'; the dataset's Scripts/dataset.py asserts masks of 0/1 and states no cut). What the cut decides: of the 441 grey masks 46 (all of FKG_*) hold 0 and 255 only and 395 are drawn with smooth edges, 1.24% of the grey masks' pixels lying strictly between 0 and 255, spread evenly over that range (345,643 in 1..63, 347,432 in 64..127, 357,071 in 128..191, 388,914 in 192..254), which is what the edges of shapes rendered with anti-aliasing look like; half is the pixel that a shape covers at least half of. The 50 RGB masks went through a lossy step instead: their values lie in 0..44 and 212..255 with none between (2.98% of their pixels are not 0 or 255), so any threshold from 0.18 to 0.83 reads them the same"
+  - "raw on the same snippet instead of the draft's tiff-osf-folder-canvas-krokicki-109: that one pairs by name ending inside one folder, so the draft bound the raw without `pair`, ordered by path, and relied on the labels' order by stem being the same. Here both arrays carry `pair` and are ordered by stem, an image is kept only with its mask and a mask only with its image, and no canvas is needed: all 491 TIFFs are 512x512 (the snippet raises on a file of another size instead of padding). A TIFF is read as stored: one uncompressed grey page, uint8, MINISBLACK, every one of the 491 compared with its strip bytes"
+  - "url https://osf.io/b2wdg/files/osfstorage on both arrays: the record's download_url, the page of the project's storage, on the record's host (the draft's raw used the API listing on api.osf.io). The page itself lists nothing (the OSF web app); the snippet reads node b2wdg and provider osfstorage from it and asks the OSF API (api.osf.io) for the listing of that storage and of Images/ and Masks/. Models/ (13 files, 4.78 GB) and Scripts/ match neither glob and are not listed"
+  - "glob 'Images/*.tiff' on the raw and 'Masks/*.png' on the labels: the record's path patterns"
+  - "pair ['Images/*.tiff', 'Masks/*.png'] on the raw and ['Masks/*.png', 'Images/*.tiff'] on the labels: a mask has its image's stem in the other folder, under the other name ending (record: Masks/<stem>.png <-> Images/<stem>.tiff). Both arrays are ordered by stem, so plane z of the labels is the mask of plane z of the raw. All 491 stems have both files"
+  - "count 491 on both: the record's 491 pairs (n_items 491, layout: 491 .tiff and 491 .png); a changed folder then fails at open instead of shifting z"
+  - "one zyx array of 491 planes for each, where the record describes one yx file: the files are 491 separate AFM frames of one height and width (record: shape_varies false), and z is the file's place in the order of the stems, not a depth. The stems run in series (FKN_14_45C_0102A, FKN_14_45C_0109A, FKN_14_45C_0114A, ...), so neighbouring planes can show one sample, but nothing in the files says that they are a stack"
+  - "label_key unknown-crystallite-semantic, segmentation_type binary (from the draft): annotations.source unknown -> unknown; class crystallite (record classes: 255 crystallite, 0 background; read as 1 and 0); encoding binary -> semantic. No mask is empty and none is full: a plane's share of 1 is 0.03% to 95% (median 21%)"
+  - "pairing checked on the pixels of all 491 planes: the image is brighter inside its mask than outside on 487 planes (by 41.5 grey levels on average), and the correlation of an image with its own mask is 0.44 on average (above 0.2 on 393 planes) against 0.03 with the mask 245 planes further on (above 0.2 on none); the own mask correlates better than the far one on 477 planes"
+  - "voxel size: the arrays report None. The PNGs carry no pHYs chunk; of the TIFFs most carry no resolution tag and the rest XResolution = YResolution = 1 with ResolutionUnit none (written by tifffile.py), which states no size. The record found no pixel size either"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

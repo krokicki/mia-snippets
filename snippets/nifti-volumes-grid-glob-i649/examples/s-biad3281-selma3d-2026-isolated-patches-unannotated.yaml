@@ -1,0 +1,36 @@
+record: s-biad3281-selma3d-2026-isolated-patches-unannotated
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 34ac0e8240ff9731d7900594e77848e2ff6b7d49
+raw:
+  - snippet: nifti-volumes-grid-glob-i649
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/281/S-BIAD3281/Files/TH_neurons_patches.tsv"]
+    params: {glob: "*.nii.gz"}
+  - snippet: nifti-volumes-grid-glob-i649
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/281/S-BIAD3281/Files/GFAP_astrocytes_patches.tsv"]
+    params: {glob: "*.nii.gz"}
+  - snippet: nifti-volumes-grid-glob-i649
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/281/S-BIAD3281/Files/Collagen_Chondrocytes_patches.tsv"]
+    params: {glob: "*.nii.gz"}
+  - snippet: nifti-volumes-grid-glob-i649
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/281/S-BIAD3281/Files/Sox9_Chondrogenic_cells_patches.tsv"]
+    params: {glob: "*.nii.gz"}
+  - snippet: nifti-volumes-grid-glob-i649
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/281/S-BIAD3281/Files/c-Fos_brain_cells_patches.tsv"]
+    params: {glob: "*.nii.gz"}
+  - snippet: nifti-volumes-grid-glob-i649
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/281/S-BIAD3281/Files/Ab_plaques_patches.tsv"]
+    params: {glob: "*.nii.gz"}
+  - snippet: nifti-volumes-grid-glob-i649
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/281/S-BIAD3281/Files/cell_nucleus_patches.tsv"]
+    params: {glob: "*.nii.gz"}
+labels: []
+reasons:
+  - "nifti-volumes-grid-glob-i649 instead of the draft's nifti-http: the dataset is 17,470 separate patchvolume_<n>.nii.gz files (each zyx 300 x 300 x 300 uint16, gzip NIfTI-1), nifti-http reads one url per array, and the draft bound one file of them. All 17,470 are bound here"
+  - "seven raws, one per structure (TH_neurons 2,500 files, GFAP_astrocytes 2,400, Collagen_Chondrocytes 1,100, Sox9_Chondrogenic_cells 1,100, c-Fos_brain_cells 5,400 in 18 sample folders, Ab_plaques 1,470 in 4, cell_nucleus 3,500 in 4): the record says voxel size differs by subset and the stains differ, so the structures are separate arrays; the sample folders of one structure share one array"
+  - "each raw is a grid, not a stack: every file is an independent 3D patch, so the files are tiled side by side in y and x and z stays each file's own z (300 planes). Default columns, the smallest square: TH_neurons 50 x 50 tiles, zyx (300, 15000, 15000), no fill; GFAP_astrocytes 49 x 49, 1 tile of fill; Collagen_Chondrocytes and Sox9_Chondrogenic_cells 33 rows of 34, 22 of fill; c-Fos_brain_cells 73 rows of 74, 2 of fill; Ab_plaques 38 rows of 39, 12 of fill; cell_nucleus 59 rows of 60, 40 of fill. Fill tiles are 0 on every plane, at the end of the last row: voxels no file holds. File k of the list, sorted by path, is the tile at row k // columns, column k % columns"
+  - "a crop is drawn anywhere on a plane, not on the tile grid: with 300 x 300 tiles a 256 x 256 crop lies inside one patch only when it starts in the first 45 rows and columns of a tile (about 2% of uniform draws); the others show parts of two or four unrelated patches of one z plane with a seam between them. y and x mean nothing across tiles. A use that must not see seams binds single files, one per raw (the snippet then gives the file alone, zyx (300, 300, 300))"
+  - "urls are the study's own file lists (Files/<structure>_patches.tsv: one path a line below Files/, 17,470 in all, the record's n_items) with glob '*.nii.gz', not the issue's <dir url>/::patchvolume_*.nii.gz over the directory indexes: the indexes of ftp.ebi.ac.uk changed between requests while this was tested (c-Fos_brain_cells/sample8_selected/ listed 300 files, later 298; cell_nucleus/sample4/ listed 0, then 400; the lists say 300 and 400), and a missing name moves every later tile. A list is one fetch per structure instead of one index per folder (30 folders), and is the same in every job. glob '*.nii.gz' takes every path of a list: each list names one structure's patches and nothing else but its header row 'Files'"
+  - "no labels: record annotations.present is false (unannotated self-supervised training set)"
+  - "voxel size: the snippet reports None. The headers have pixdim 1.0 on every axis and xyzt_units 0 (unit not stated; first, middle and last file of 18 of the 30 folders read, none of them of cell_nucleus, whose first file opens with the same shape and dtype), and the record leaves voxel_size_nm null (it differs by subset, NIfTI headers not trusted)"
+  - "values are the stored uint16 (scl_slope 1, scl_inter 0 in the headers read), in the files' own voxel order: the header's dim (x, y, z) read as zyx; qform/sform are not applied"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

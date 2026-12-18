@@ -1,0 +1,134 @@
+record: nlm-thick-smear-p-falciparum-parasites-wbc
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 20df43711d40a249908501141bacacc818462ecd
+raw:
+- snippet: jpeg-nlm-circle-point-txt-zip-glob-i1042
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/Thick_Smears_150/ThickBloodSmears_150.zip
+  params:
+    glob: TF*/*.jpg
+    read: image
+    annotations: GT_updated
+    unannotated: drop
+labels:
+- snippet: jpeg-nlm-circle-point-txt-zip-glob-i1042
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/Thick_Smears_150/ThickBloodSmears_150.zip
+  params:
+    glob: TF*/*.jpg
+    read: instance
+    annotations: GT_updated
+    unannotated: drop
+    classes: [Parasite]
+    skip: [White_Blood_Cell]
+    count_over: 3
+  pairs_with: 0
+  label_key: manual_gt-parasite-points
+  segmentation_type: instance
+- snippet: jpeg-nlm-circle-point-txt-zip-glob-i1042
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/Thick_Smears_150/ThickBloodSmears_150.zip
+  params:
+    glob: TF*/*.jpg
+    read: instance
+    annotations: GT_updated
+    unannotated: drop
+    classes: [White_Blood_Cell]
+    skip: [Parasite]
+    radius: 12
+    count_over: 3
+  pairs_with: 0
+  label_key: manual_gt-white_blood_cell-points
+  segmentation_type: instance
+reasons:
+- >-
+  raw with jpeg-nlm-circle-point-txt-zip-glob-i1042 (read image) instead of the draft's jpeg-zip-glob: 53 of
+  the 1,883 JPEGs matching TF*/*.jpg have no annotation file, and jpeg-zip-glob has no way to leave them out,
+  so its 1,883 planes would not be the label's. Read through this snippet with the labels' urls, glob,
+  annotations and unannotated, the raw is zcyx [1830, 3, 3024, 4032] uint8, the annotated images in member-name
+  order, z a stack of independent photos (record dimensionality 2D). 40 planes spread over the set equal
+  jpeg-zip-glob's planes of the same images. Checked on every file while testing, not only the first: the frame
+  headers of all 1,883 JPEGs give 4032 wide, 3024 high, 8 bit, three components
+- >-
+  glob TF*/*.jpg, the draft's (record technical.arrays[0] path_pattern): anchored at TF so that nothing under
+  GT_updated/ matches, ending in .jpg so that the 21 Thumbs.db are left out
+- >-
+  read image on the raw and instance on the labels: each object line is one annotated object, so a pixel holds
+  the object's 1-based line number in its annotation file (8 to 366 lines per image, restarting in every
+  plane). The ids of the files are text such as 0-1, 0-10, 0-2, in no line order in 1,773 of the 1,830 files
+  and repeated in two, so they are not used
+- >-
+  annotations GT_updated: the annotation of TF100_CS39/20170829_205107.jpg is
+  GT_updated/TF100_CS39/20170829_205107.txt (record alignment_notes, the ReadMe in the zip). The snippet's error
+  without the param names it as the only folder that holds <image path>.txt files, for 1,830 of the 1,883
+  images; no annotation file is without its image
+- >-
+  unannotated drop: the ReadMe says that annotation stopped once 200 white blood cells were counted for a
+  patient and that an image without an annotation file was not annotated. The 53 such images (1 to 3 in each of
+  37 patient folders; 30 of them come after the last annotated image of their folder, 23 lie between annotated
+  ones) therefore hold parasites and white blood cells that nobody marked. As all-zero planes ('empty') they
+  would say that they hold none, so they are left out of the raw and of both labels
+- >-
+  one label per class, the draft's: classes [Parasite] with skip [White_Blood_Cell], and the other way round.
+  These are the record's two classes and the only class names in the files, read on all 1,830 while testing:
+  84,509 Parasite lines, every one a Circle of 2 points, and 35,449 White_Blood_Cell lines, every one a Point.
+  The other class is in skip because the snippet raises at read for a class in neither list, so no line is
+  dropped unseen
+- >-
+  what is drawn for a parasite: each Circle line (the centre and one point on the circumference) as the filled
+  disc of its own radius, the distance between the two points (1.5 to 95.6 pixels, median 20.8), and not as a
+  centre point. The radius is what the annotator drew around the parasite and differs from one to the next, so
+  the disc carries what the file says; it holds the parasite with a margin and is not its outline. The discs
+  hold 7 to 28,691 pixels (median 1,359); where two overlap the smaller is on top
+- >-
+  radius 12 on the white blood cell label: a Point line states no size, and a single pixel cannot be seen in a
+  256-pixel crop, so each point is drawn as a disc 25 pixels across (441 pixels) around the pixel it lies in.
+  That is a marker that stays inside the nucleus it was placed on (roughly 80 to 100 pixels across in the
+  images looked at). The discs are not cell masks and a consumer must not take them for outlines. No two points
+  of an image lie in the same pixel
+- >-
+  count_over 3: line 1 counts the object lines exactly in 1,810 files and 1 to 3 more than the file holds in 20
+  (18 by one, one by two, one by three: e.g. GT_updated/TF26_15_33/20170714_170133.txt says 134 and holds 131).
+  The folder is named GT_updated, the object ids of those files have gaps, and every file ends in a complete
+  line, so lines were removed after line 1 was written; the snippet raises for a larger difference and for a
+  file with more lines than it counts
+- >-
+  lines written twice: GT_updated/TF26_15_33/20170714_172342.txt repeats 25 of its 135 lines word for word (13
+  parasites, 12 white blood cells). The snippet draws such an object once, under the first line's number, so
+  119,933 objects are drawn for the 119,958 lines. GT_updated/TF30_W13B1/20170724_144325.txt has the id 1-83 on
+  two circles at different places, which are two objects
+- >-
+  placement checked on the data: coordinates are used as written, x the column and y the row of the JPEG as
+  stored (as libjpeg decodes it, EXIF orientation not applied). All 1,883 photos carry EXIF orientation 6, which
+  a viewer applies and the annotation files do not (the ReadMe says to read the images ignoring the flag). Line
+  1 is n,4032,3024 in all 1,830 files; the ReadMe calls the two numbers height and width, but they are the
+  stored width and height in the order the other NLM sets write them, and the coordinates settle it: x runs
+  584..3877, past the 3024 of the upright view, and y 35..2998. The snippet requires line 1 to be the stored
+  width and height and checks each image's frame header on every plane it reads. Overlays of
+  TF100_CS39/20170829_205107, TF26_15_33/20170714_172342 and TF91_15_9A/20170820_191035 show each circle around
+  a parasite and each point on the nucleus of a white blood cell. Purple stain (mean of red and blue minus
+  green) on 40 planes spread over the set, as placed against mirrored in x, mirrored in y, turned 180 degrees,
+  moved 150 pixels, and the field of view: 42.3 against 27.3, 26.9, 25.3, 29.9 and 27.7 under the parasite
+  discs (39 planes have parasites; as placed is the highest on 35, the other four have 1 to 5 parasites each),
+  85.2 against 27.1, 28.4, 24.7, 25.3 and 27.3 under the white blood cell markers (the highest on 39 of 40; the
+  other is TF91_15_9A/20170820_191035, a heavily stained field whose nuclei are nearly black, where the overlay
+  shows the points on the nuclei). So there is no flip, transpose or offset
+- >-
+  the drawing checked on the data: all 1,830 planes of both labels were read whole and compared with an
+  independently written drawing of the same files (runs of columns per row from a square root). They agree in
+  every pixel but 662, each a pixel whose centre lies on a circumference to within rounding, of 140,691,724
+  labelled pixels. Each of the 119,933 objects has pixels in its plane. 780 region reads (offsets, steps,
+  reversed slices, single rows and columns, negative indices, two planes at once) equal the same cuts of their
+  plane
+- >-
+  label_key manual_gt-parasite-points and manual_gt-white_blood_cell-points, segmentation_type instance, the
+  draft's (annotations.source manual -> manual_gt; class from the record's classes; record encoding
+  points-table -> points). A reviewer who reads the annotators' parasite discs as extents rather than as markers
+  may prefer another key for that label; the pixels are the same
+- >-
+  voxel size: the snippet reports None (neither the JPEGs nor the annotation files state one); the record found
+  none either (smartphone photos through the eyepiece of a 100x microscope)
+- >-
+  expected from smoke: the warnings label dtype uint16 against the record's 'unknown', which is what the record
+  gives for an annotation table. The raw has 1,830 planes where the record counts 1,883 items: the 53 images
+  without annotation are not read

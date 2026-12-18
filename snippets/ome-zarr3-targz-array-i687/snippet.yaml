@@ -1,0 +1,10 @@
+name: ome-zarr3-targz-array-i687
+spec_version: 1
+summary: One level array of an OME-Zarr 0.5 image (Zarr v3, zarr.json, chunk members c/<z>/<y>/<x>) whose store is the members of a gzip-compressed tar (.zarr.tar.gz) at one URL, named by params.array (e.g. Femur_01_80kV_ome.zarr/HR/0); the archive is staged whole and inflated once per process to index its members and to find the zarr.json documents wherever they lie, then each chunk (bytes with blosc, zstd, gzip or none, or a sharding_indexed shard) is read by resuming a kept inflater state, with no second pass; axes and voxel size from the group above the array (attributes.ome.multiscales).
+formats: [ome-zarr, zarr]
+containers: [http, s3]
+params:
+  array: {type: str, required: false, doc: "the array's directory in the archive, as its members name it: the directory whose zarr.json says node_type array, e.g. Femur_01_80kV_ome.zarr/HR/0 (store, image group, level; level 0 is full resolution). May be left out when the archive holds one array; with several, or a name that is not an array of the archive, open raises and lists every array with its shape and data_type"}
+requires: [numpy, imagecodecs]
+tested_on: [hf-vodasure-microct-paired-sr]
+supersedes: null

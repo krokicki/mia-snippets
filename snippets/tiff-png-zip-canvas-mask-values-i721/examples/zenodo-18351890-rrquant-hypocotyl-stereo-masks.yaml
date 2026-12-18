@@ -1,0 +1,75 @@
+record: zenodo-18351890-rrquant-hypocotyl-stereo-masks
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: b578f3a3c1d743e8fe07e1571190ecabf774f8ab
+raw:
+- snippet: tiff-png-zip-canvas-mask-values-i721
+  urls:
+  - https://zenodo.org/records/18351890/files/FigS1_data.zip?download=1
+  params:
+    glob: DATA_FigS1/Rep*/*--img.tif
+    key: (.+)--(?:img|msk)\.\w+
+    canvas:
+    - 3664
+    - 11556
+labels:
+- snippet: tiff-png-zip-canvas-mask-values-i721
+  urls:
+  - https://zenodo.org/records/18351890/files/FigS1_data.zip?download=1
+  params:
+    glob: DATA_FigS1/Rep*/*--msk.png
+    key: (.+)--(?:img|msk)\.\w+
+    canvas:
+    - 3664
+    - 11556
+    values:
+    - 0
+    - 77
+    - 255
+    keep:
+    - 255
+    pictures: DATA_FigS1/Rep*/*--img.tif
+  pairs_with: 0
+  label_key: unknown-hypocotyl-semantic
+  segmentation_type: binary
+reasons:
+- 'Bound the arrays the record describes (technical.arrays): DATA_FigS1/Rep*/*--img.tif
+  (RGB uint8 TIFF, yxs) and DATA_FigS1/Rep*/*--msk.png (grey uint8 PNG) in FigS1_data.zip;
+  the zip holds 54 img.tif and 54 msk.png members under Rep1..Rep3.'
+- glob anchored at 'DATA_FigS1/Rep*/' with the '--img.tif' / '--msk.png' suffix, so
+  the unsplit plate scans in the same folders (e.g. Rep2/arp2_15m.tif, Rep3/WT_1min.tif),
+  the '--img.png' copies (RGBA) and the .lif files are left out.
+- 'One snippet for both arrays, tiff-png-zip-canvas-mask-values-i721: the record says
+  shape_varies (54 pictures of 2064..3664 x 1692..11556), and the snippet places a
+  picture and its mask identically in the centre of a canvas, so they pair plane for
+  plane and pixel for pixel. The raw is zcyx uint8 (RGB kept as c).'
+- 'key ''(.+)--(?:img|msk)\.\w+'' on both arrays: the record''s pairing rule is same
+  stem, --img.tif <-> --msk.png; the key keeps the stem (which includes rep_N, so
+  it is unique across Rep1..Rep3) and drops the suffix and extension.'
+- 'canvas [3664, 11556] on both arrays: the largest height and the largest width among
+  the 54 pictures, measured by this snippet opened without canvas (harness smoke reported
+  shape [54, 3, 3664, 11556]); given to spare a header read per file at every open.'
+- 'values [0, 77, 255] and keep [255] on the label: the record says 255 = hypocotyl
+  foreground and 0 = background, from one sampled pair. Opened with values [], the
+  snippet lists 255 in all 54 masks, 0 in 51 and 77 in 3 (Rep1/col-0_01min--NonStained--rep_1,
+  Rep1/qua2_15min--Stained--rep_1, Rep2/col-0_30min--Stained--rep_2), which hold no
+  0: there 77 fills what is 0 elsewhere (94-96% of the picture) and 255 follows the
+  hypocotyls as in the other files. Read as stored, a binary label (nonzero = foreground)
+  made those three planes foreground over the whole picture. keep [255] makes the
+  array 255 on the hypocotyls and 0 elsewhere in every file.'
+- 'pictures ''DATA_FigS1/Rep*/*--img.tif'' on the label: a crop reviewer suspected
+  a per-file offset between picture and mask on the canvas. The headers of all 54
+  pairs give each mask the height and width of its picture, so both are centred alike;
+  with this param the snippet checks that whenever it reads a mask, and that every
+  mask has a picture of its key at open. Where a mask lies beside a stem (e.g. the
+  rightmost seedling of Rep1/col-0_15min--Stained--rep_1) the neighbouring seedlings
+  of the same file are outlined tightly: that is the source''s segmentation of that
+  seedling, not a shift of the file.'
+- 'label_key unknown-hypocotyl-semantic: annotations.source is ''mixed'' -> unknown;
+  the record says 255 = hypocotyl foreground; encoding binary -> semantic. segmentation_type
+  binary (values 0/255 after keep).'
+- 'Not bound: FigS2-3_data.zip (89 img/msk pairs from four imaging systems, M205CFA,
+  MZ16, S9i, Scanner, with other pixel sizes per the record notes: 9, 11, 21 um/px)
+  and Figure5_data.zip split_Img (24 pairs; the record states no pixel size for it);
+  the record''s single voxel size of 6290 nm is stated for the M205CFA tile scans,
+  and its arrays describe FigS1 only. rootpainter_compiled_datasets.rar is not listed
+  member-wise in the record.'

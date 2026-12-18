@@ -1,0 +1,67 @@
+record: zenodo-17456927-kidneyai-glomeruli-pas
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 50ff3e901e36e4b0349002f76f55c7906ff54298
+raw:
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/api/records/17456927/files/KidneyAI-Dataset.zip/content
+  params:
+    glob: glomeruli/glomeruli-patches/slide_*/*.png
+    count: 3928
+labels:
+- snippet: pickle-patch-class-list-zip-i1155
+  urls:
+  - https://zenodo.org/api/records/17456927/files/KidneyAI-Dataset.zip/content::glomeruli/expert1.pickle
+  params:
+    images: glomeruli/glomeruli-patches/slide_*/*.png
+    classes: [Normal, Mild, Moderate, Severe, Excluded]
+  pairs_with: 0
+  label_key: manual_gt-glomerulus_expert1-semantic
+  segmentation_type: semantic
+- snippet: pickle-patch-class-list-zip-i1155
+  urls:
+  - https://zenodo.org/api/records/17456927/files/KidneyAI-Dataset.zip/content::glomeruli/expert2.pickle
+  params:
+    images: glomeruli/glomeruli-patches/slide_*/*.png
+    classes: [Normal, Mild, Moderate, Severe, Excluded]
+  pairs_with: 0
+  label_key: manual_gt-glomerulus_expert2-semantic
+  segmentation_type: semantic
+- snippet: pickle-patch-class-list-zip-i1155
+  urls:
+  - https://zenodo.org/api/records/17456927/files/KidneyAI-Dataset.zip/content::glomeruli/expert3.pickle
+  params:
+    images: glomeruli/glomeruli-patches/slide_*/*.png
+    classes: [Normal, Mild, Moderate, Severe, Excluded]
+  pairs_with: 0
+  label_key: manual_gt-glomerulus_expert3-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: 3,928 RGB PNG patches (512x512x3 uint8, record technical.arrays) under glomeruli/glomeruli-patches/slide_NN/
+  in the record''s one zip; jpeg-png-zip-rgb-glob reads them one per z plane with R,G,B as c; glob anchored at the
+  patch folder (record path_pattern); count 3928 from the record''s complete zip listing (data.n_items); smoke shape
+  [3928, 3, 512, 512]'
+- 'labels: the record''s label array is three pickles, glomeruli/expert1.pickle, expert2.pickle and expert3.pickle,
+  one per pathologist. Each is a list of 3,928 dicts {slide, index, image, label}, one per patch: image is the
+  patch''s member name without the pickle''s folder glomeruli/, label one of the five strings Normal, Mild, Moderate,
+  Severe, Excluded (read by walking the pickle''s opcodes, nothing unpickled). pickle-patch-class-list-zip-i1155
+  fills plane k with the class of the k-th patch: zyx [3928, 512, 512] uint8, one array per expert file, each
+  paired with raw 0'
+- 'images glomeruli/glomeruli-patches/slide_*/*.png: the raw''s glob, so label plane k is the member raw plane k
+  decodes (both snippets sort the glob''s matches by member name). The snippet refuses unless the glob''s 3,928
+  matches and the pickle''s 3,928 entries name exactly the same members; they do, in all three files'
+- 'classes [Normal, Mild, Moderate, Severe, Excluded], ids 1-5 by position: the values the files hold, as the
+  snippet''s error listed them with classes left out. expert1: Normal x554, Mild x990, Moderate x1148, Severe x570,
+  Excluded x666; expert2: Normal x1428, Mild x1111, Moderate x656, Severe x188, Excluded x545; expert3: Normal x68,
+  Mild x923, Moderate x1345, Severe x676, Excluded x916. The files hold names, no numbers: the record numbers the
+  grades Normal 0, Mild 1, Moderate 2, Severe 3 and gives Excluded no id (from the Zenodo description). 0 is "no
+  class" to the harness, so each grade is the record''s id plus 1 (Normal 1, Mild 2, Moderate 3, Severe 4), in the
+  record''s order of severity, and Excluded, an expert''s statement about the patch like the other four, is 5 and not
+  background. One list for the three arrays, so an id means the same grade in each'
+- 'label_key manual_gt-glomerulus_expert<N>-semantic and segmentation_type semantic: the grades are a pathologist''s
+  scores (manual), the object is the glomerulus the patch is cut around, and one class id over the whole patch is a
+  semantic id (it marks no outline: the patch is the unit that was scored). The three experts'' arrays have the same
+  provenance, class and kind, and the harness refuses one label_key twice for a raw, so the expert number is part of
+  the class, as manual_gt-synapse_expert1-points and -expert2- are in imagej-points-csv-tiff-stack-i322. The experts
+  disagree often: all three give the same value on 716 of 3,928 patches'
+- 'voxel size: none; the pickles and the PNG headers state none (record: not found)'

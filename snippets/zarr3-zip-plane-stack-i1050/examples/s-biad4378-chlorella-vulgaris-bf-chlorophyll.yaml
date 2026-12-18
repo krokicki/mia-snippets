@@ -1,0 +1,61 @@
+record: s-biad4378-chlorella-vulgaris-bf-chlorophyll
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 072f0e04bfd9149c4d336c7e77524a1663981ec4
+raw:
+- snippet: zarr3-zip-plane-stack-i1050
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/378/S-BIAD4378/Files/zarrs/experiment_batches_20260112_161051_665_features.zarr.zip::experiment_batches_20260112_161051_665_features.zarr/raw_intensities/CY5/zarr.json
+  params: {}
+- snippet: zarr3-zip-plane-stack-i1050
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/378/S-BIAD4378/Files/zarrs/experiment_batches_20260112_161051_665_features.zarr.zip::experiment_batches_20260112_161051_665_features.zarr/raw_intensities/BF/zarr.json
+  params: {}
+labels:
+- snippet: zarr3-zip-plane-stack-i1050
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/378/S-BIAD4378/Files/zarrs/experiment_batches_20260112_161051_665_features.zarr.zip::experiment_batches_20260112_161051_665_features.zarr/segmentation/label_image/BF/zarr.json
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+- snippet: zarr3-zip-plane-stack-i1050
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/378/S-BIAD4378/Files/zarrs/experiment_batches_20260112_161051_665_features.zarr.zip::experiment_batches_20260112_161051_665_features.zarr/segmentation/label_image/CY5/zarr.json
+  params: {}
+  pairs_with: 1
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+reasons:
+- 'snippet zarr3-zip-plane-stack-i1050 for every array: plain Zarr v3 arrays (no dimension_names, no multiscales)
+  of shape (9, 96, 1024, 1024) inside a zip, which ome-zarr3-zip-i330 (the draft) refuses for want of axes named
+  t, c, z, y, x. The archive is the record''s technical.sample (experiment_batches_20260112_161051_665, the
+  smallest); urls are the arrays'' zarr.json members, as in the draft'
+- 'index left out: both leading axes (field of view, 9; well, 96; per the record) are kept and presented as z,
+  864 independent 1024 x 1024 planes per array, z = field of view * 96 + well, so one entry gives the sampler
+  every plane and a label plane z lies on the raw plane z. z is a count of pictures, not depth: index [f, null]
+  binds one field of view (96 planes) and index [f, w] one plane'
+- 'the pairs are crossed by name, and the draft''s pair (raw_intensities/BF with label_image/BF) is not bound: in
+  this archive raw_intensities/CY5 holds the brightfield picture (grey background, dark cells; p1/p50/p99 of
+  plane (4, 50) 6594/14674/19848) and raw_intensities/BF the chlorophyll fluorescence (dark background, bright
+  chloroplasts; 515/2111/26240). processed_intensities/BF correlates 0.93 to 0.99 with raw_intensities/CY5 and
+  processed_intensities/CY5 0.94 to 0.97 with raw_intensities/BF on the three planes compared ((0, 0), (4, 50),
+  (8, 95)), so it is the two raw_intensities names that are exchanged. label_image/BF outlines the whole round
+  cells of the brightfield picture, label_image/CY5 the fluorescent area of each cell: the mask label_image/CY5 > 0
+  correlates 0.79 to 0.85 with raw_intensities/BF (label_image/BF: 0.35 to 0.56), and overlays show each on its
+  picture. So raw 0 = raw_intensities/CY5 (brightfield) with label_image/BF, raw 1 = raw_intensities/BF
+  (fluorescence) with label_image/CY5'
+- 'this holds per archive and is to be checked for each one bound: on plane (4, 50) the five other 2026 archives
+  are exchanged the same way, and experiment_batches_20251209_091846_235 is not (there raw_intensities/BF is the
+  brightfield picture and pairs with label_image/BF)'
+- 'label_key auto_pred-cell-instance and segmentation_type instance, as the draft derived them (annotations.source
+  automatic, classes cell, encoding instance-ids: Cellpose labels segmented independently per channel). The
+  fluorescence label outlines the chlorophyll signal of each cell, smaller than the cell the brightfield label
+  outlines; the record names both cell. The arrays are int64 and are presented as stored'
+- 'mask_image is not bound: it has the label_key of label_image, and a raw takes a label_key once. On the planes
+  compared it covers every pixel of label_image and 4 to 7 percent more, with about a tenth more ids (831 against
+  749 on brightfield plane (4, 50)) numbered differently, so label_image looks like mask_image after a filter;
+  the difference is not documented (record)'
+- 'label chunks that were never written read as 0: wells 36 and 41 have no label_image chunk in any field of view
+  of this archive (18 planes per array), and their raw planes are blank wells (raw_intensities/BF p1 to p99 90 to
+  116 on field of view 4), so an empty label is what the file means'
+- 'voxel size: none reported, the arrays state none; the record gives 216 nm in x and y from the study text'

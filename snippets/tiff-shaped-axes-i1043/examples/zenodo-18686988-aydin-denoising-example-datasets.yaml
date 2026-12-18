@@ -1,0 +1,140 @@
+record: zenodo-18686988-aydin-denoising-example-datasets
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 20df43711d40a249908501141bacacc818462ecd
+raw:
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zyx
+  urls:
+  - https://zenodo.org/records/18686988/files/C2-DrosophilaEggChamber-small.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zyx
+  urls:
+  - https://zenodo.org/records/18686988/files/fixed_pattern_noise.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zyx
+  urls:
+  - https://zenodo.org/records/18686988/files/Myers_Tribolium_nGFP_0.1_0.2_0.5_20_13_late.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zyx
+  urls:
+  - https://zenodo.org/records/18686988/files/SPC0_TM0132_CM0_CM1_CHN00_CHN01.fusedStack.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zyx
+  urls:
+  - https://zenodo.org/records/18686988/files/Leonetti_OC-FOV_ANKRD11_ENSG00000167522_CID001385_FID00033338_stack.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zyx
+  urls:
+  - https://zenodo.org/records/18686988/files/Leonetti_OC-FOV_ARHGAP21_ENSG00000107863_CID000556_FID00030711_stack.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zcyx
+  urls:
+  - https://zenodo.org/records/18686988/files/Royer_confocal_dragonfly_hcr_drerio_30somite_crop.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zcyx
+  urls:
+  - https://zenodo.org/records/18686988/files/Leonetti_p1H8_2_SNCA_PyProcessed_IJClean.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zcyx
+  urls:
+  - https://zenodo.org/records/18686988/files/Leonetti_p4B3_1_TM7SF2_PyProcessed_IJClean.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zcyx
+  urls:
+  - https://zenodo.org/records/18686988/files/Leonetti_p1H10_2_SPTSSA_PyProcessed_IJClean.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: zcyx
+  urls:
+  - https://zenodo.org/records/18686988/files/Flybrain_3ch_mediumSize.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tzyx
+    t: 0
+  urls:
+  - https://zenodo.org/records/18686988/files/Hyman_HeLa.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tzyx
+    t: 19
+  urls:
+  - https://zenodo.org/records/18686988/files/Hyman_HeLa.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tzyx
+    t: 38
+  urls:
+  - https://zenodo.org/records/18686988/files/Hyman_HeLa.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tzyx
+    t: 0
+  urls:
+  - https://zenodo.org/records/18686988/files/Maitre_mouse%20blastocyst_fracking_180124_e3_crop.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tzyx
+    t: 5
+  urls:
+  - https://zenodo.org/records/18686988/files/Maitre_mouse%20blastocyst_fracking_180124_e3_crop.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tzyx
+    t: 9
+  urls:
+  - https://zenodo.org/records/18686988/files/Maitre_mouse%20blastocyst_fracking_180124_e3_crop.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tyx
+    t: 0
+  urls:
+  - https://zenodo.org/records/18686988/files/Cognet_1-100fps.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tyx
+    t: 0
+  urls:
+  - https://zenodo.org/records/18686988/files/Cognet_1-200fps.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tyx
+    t: 0
+  urls:
+  - https://zenodo.org/records/18686988/files/Cognet_1-400fps.tif
+- snippet: tiff-shaped-axes-i1043
+  params:
+    axes: tyx
+    t: 0
+  urls:
+  - https://zenodo.org/records/18686988/files/Cognet_r03-s01-100mW-20ms-175%2050xplpeg-173.tif
+labels: []
+reasons:
+- 'File names: the record gives wildcards and the URL form https://zenodo.org/records/18686988/files/<name>; exact
+  names from the record''s evidence URL https://zenodo.org/api/records/18686988 (32 files); a space in a name is
+  written %20 as the API''s own links do.'
+- Every file is a tifffile shaped TIFF whose description states a shape and no axes (tifffile Q), so each raw sets
+  axes from the record's arrays[].axes; the snippet checks them against the stated shape and page 0.
+- 'Raws 0-5: axes zyx, record arrays[0]; descriptions {"shape": [164, 128, 128]}, [73, 400, 340], [48, 773, 665],
+  [108, 1352, 532], [106, 600, 600], [106, 600, 600], grey uint16 pages.'
+- 'Raws 6-10: axes zcyx, record arrays[1]. Royer ([75, 3, 444, 331]) and Flybrain ([294, 3, 768, 768]) hold the
+  3 channels as the separate sample planes of a page (page 0 (3, 444, 331) and (3, 768, 768) SYX); the three Leonetti_p*
+  files ([46, 2, 1024, 1024], 35 and 36 planes) hold one channel per grey page.'
+- 'Raws 11-16: axes tzyx, record arrays[2] (Hyman [39, 47, 320, 320] uint16, Maitre [10, 15, 729, 729] uint8). An
+  Array has no time axis, so t picks the first, middle and last time point of each: 0, 19, 38 of Hyman''s 39 and
+  0, 5, 9 of Maitre''s 10. Smoke warns that Maitre is uint8 where the record''s array says uint16; the record''s
+  alignment_notes say uint8 too.'
+- 'Raws 17-20: axes tyx, record arrays[3] ([8000, 320, 320] three times, [20000, 80, 80]); t 0, the first frame
+  of each movie, which is read from the block the open reads. Any frame past the first eighth of a file would stage
+  it whole (191 to 854 MB) for 320x320 pixels.'
+- 'No labels: the record has none (raw only, no clean targets). Not bound: 12 PNG, 1 JPEG, mandrill.tif and newyork_noisy.tif,
+  natural and synthetic test images that the record does not list as arrays.'

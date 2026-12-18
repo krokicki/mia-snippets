@@ -1,0 +1,10 @@
+name: czi-zstack-tiff-mask-zgrid-i864
+spec_version: 1
+summary: One Zeiss CZI z-stack at a plain URL (one scene, no mosaic, one uncompressed grey subblock per channel and z), read by byte range with its own ZISRAW parser as czyx, or one channel as zyx; or, given two urls, the multi-page integer TIFF that segments such a stack and the CZI itself, the mask on the CZI's z planes (zyx). The mask has the stack's y and x and one page per plane, or the page count of the stack resampled along z to its xy pixel size (38 planes of 500 nm, 55 pages of 346 nm), checked against the CZI's scaling; raw plane z takes the page that holds its centre, whole and never interpolated.
+formats: [czi, tiff]
+containers: [http, s3]
+params:
+  channel: {type: int, required: false, doc: "stack form only (one CZI url): 0-based index of the one channel to return, in the CZI's channel order; the array is then zyx. Default: all channels, czyx. An index the file does not have raises an error that lists its channels by name and wavelengths; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad962-arabidopsis-root-cell-masks]
+supersedes: null

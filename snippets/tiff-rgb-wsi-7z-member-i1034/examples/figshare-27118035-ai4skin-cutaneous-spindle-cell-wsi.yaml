@@ -1,0 +1,29 @@
+record: figshare-27118035-ai4skin-cutaneous-spindle-cell-wsi
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 02a4092ca0959f3c9301d5554833596255638be8
+raw:
+- snippet: tiff-rgb-wsi-7z-member-i1034
+  urls:
+  - https://ndownloader.figshare.com/files/49574349
+  params:
+    members: WSI/0_lm/AI4SKIN_HCUV_102_A.tif
+- snippet: tiff-rgb-wsi-7z-member-i1034
+  urls:
+  - https://ndownloader.figshare.com/files/49574349
+  params:
+    members: WSI/2_df/AI4SKIN_HUSC_366_A.tif
+labels: []
+reasons:
+- 'urls: WSI.7z (362,831,482,444 bytes) is the one file that holds the slides (record data.download_url); it is
+  read by range, never whole, and the slides are named with `members`, not as <url>::<member>.'
+- 'members: one slide per raw, since the 641 slides differ in height and width (record shape_varies). The two
+  bound are one of each hospital, named by the snippet''s own listing of the archive:
+  WSI/0_lm/AI4SKIN_HCUV_102_A.tif (128,763,146 bytes, cyx 3 x 79760 x 24448) and
+  WSI/2_df/AI4SKIN_HUSC_366_A.tif (341,367,856 bytes). Both are the first member of their 7z folder (folders 0
+  and 47), which makes them the cheapest to reach; any other member is read the same way at a higher cost in
+  bytes (snippet README, Cost). Further slides are further raws of the same form.'
+- 'voxel size is what each slide''s resolution tags state, 40000 pixels per centimetre = 250 nm, for the HCUV
+  slide as for the HUSC ones. The record''s notes give 0.227 um for HCUV from the paper''s Methods; the file
+  does not say that, and the snippet reports the file.'
+- 'no label array: the record''s annotations are slide-level diagnoses only (class folders and the GT column of
+  AI4SKIN_database_v2.xlsx), no regions or masks.'

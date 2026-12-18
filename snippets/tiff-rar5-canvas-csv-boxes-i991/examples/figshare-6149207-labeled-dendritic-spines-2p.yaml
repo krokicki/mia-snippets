@@ -1,0 +1,67 @@
+record: figshare-6149207-labeled-dendritic-spines-2p
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: b213157946d265167a7d6429d07d17ab3a53e666
+raw:
+# raw 0: the 1,836 images, (1836, 244, 212) uint8
+- snippet: tiff-rar5-canvas-csv-boxes-i991
+  urls:
+  - https://ndownloader.figshare.com/files/11106755
+  params:
+    members: Labeled_Spines_Tavita/spine*/spine_image*.tif
+    info: Labeled_Spines_Tavita/spine*/spine_info*.txt
+    canvas: [244, 212]
+labels:
+# label 0: the spine boxes of raw 0 as instance ids, (1836, 244, 212) uint16
+- snippet: tiff-rar5-canvas-csv-boxes-i991
+  urls:
+  - https://ndownloader.figshare.com/files/11106755
+  params:
+    members: Labeled_Spines_Tavita/spine*/spine_image*.tif
+    tables: Labeled_Spines_Tavita/spine*/spine_bounding_boxes*.csv
+    info: Labeled_Spines_Tavita/spine*/spine_info*.txt
+    canvas: [244, 212]
+  pairs_with: 0
+  label_key: manual_gt-dendritic_spine-instance
+  segmentation_type: instance
+reasons:
+- 'tiff-rar5-canvas-csv-boxes-i991 for raw and labels instead of the draft''s tiff-rar5-glob-krokicki-133 and
+  tiff-yolo-boxes-rar5-krokicki-149: the 1,836 TIFFs have 30 sizes, which 133 refuses as one stack, and a table
+  here (spine_bounding_boxes000001.csv) does not have its image''s stem (spine_image000001) and holds x,y,width,height
+  rows in pixels, not YOLO fractions, so 149 neither pairs nor reads it. One snippet for both arrays, so that the
+  images and their boxes share one placement on the canvas'
+- 'urls: the archive''s plain url (the record''s data.download_url), with the member patterns in params: a
+  <url>::<member> url addresses a zip member, and this is a RAR 5 archive'
+- 'members Labeled_Spines_Tavita/spine*/spine_image*.tif: the record''s raw path_pattern, all 1,836 folders (the
+  record''s n_items) and not the draft''s six. The planes are independent 2D images in member name order (record
+  dimensionality 2D), not a volume'
+- 'canvas [244, 212] on both arrays: the largest height and the largest width of the 1,836 images, as the snippet
+  measures them when canvas is left out (30 sizes, 128x128 to 244x166 and 156x212; 205 are 128x128). Each image
+  sits unchanged in the centre of its plane with 0 around it and its boxes are placed the same way; the fill is
+  not data, and it is 60% of the array. One array on a canvas instead of 30 raw and 30 label arrays, one per
+  size. A human should decide whether crops that hold canvas beside the image are wanted'
+- 'tables Labeled_Spines_Tavita/spine*/spine_bounding_boxes*.csv: the record''s label path_pattern. Each table
+  belongs to the image with the same trailing number (the snippet''s default key), 1,836 to 1,836. The tables
+  have no header, 0 to 7 rows x,y,width,height each (43 are empty files: planes of zeros), 6,928 boxes, every
+  one 40.96 x 40.96 pixels'
+- 'box coordinates are the snippet''s fixed reading, MATLAB pixel coordinates (x the column, y the row, the first
+  pixel 1, x,y the corner with the smallest coordinates), checked on the data: every x,y is 20.48 less than a
+  spine centre listed in the image''s spine_info text file, and the mean image around the 6,629 centres away
+  from an edge peaks one pixel wide at row y - 1, column x - 1 counted from 0 (flat with x and y exchanged).
+  Boxes are cut at the image''s edge (1,014 of them); where two overlap (on 1,465 planes) the later row is on top'
+- 'ids: a box is filled with its 1-based row number in its table, so an id is one spine of one image; uint16.
+  label_key manual_gt-dendritic_spine-instance and segmentation_type instance as in the draft: manual
+  annotation, one box per spine'
+- 'info Labeled_Spines_Tavita/spine*/spine_info*.txt on both arrays: every one of the 1,836 text files states
+  15.36 px per um, so the arrays state 65.104 nm for y and x. The record''s 67 nm is the paper''s approximate
+  value and its notes point to these files for the per-image scale; the TIFF resolution tags say 72 per inch'
+- 'the record''s second label array (spine_info*.txt, points-table) is not bound as a label: its spine centres
+  are exactly the centres of the boxes, row for row, so it holds no further annotation; the files are read for
+  the scale'
+- 'tested from ndownloader.figshare.com (redirects to the r2.cloudflarestorage.com host): harness smoke ok, raw
+  [1836, 244, 212] uint8, labels [1836, 244, 212] uint16, 22,149,550 bytes (the whole archive, once: its quick
+  open record leaves out the headers of the CSV and text files, so it is walked). Read through the snippet
+  besides: all 1,836 planes of both arrays equal a reference built with tifffile and numpy alone (image centred;
+  a pixel in a box when its centre is, later rows over earlier). harness crop --n 4 wrote 4 crops whose overlay
+  boxes lie on spine heads'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

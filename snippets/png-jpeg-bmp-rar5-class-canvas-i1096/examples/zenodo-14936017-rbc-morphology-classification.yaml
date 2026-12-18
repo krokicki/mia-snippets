@@ -1,0 +1,85 @@
+record: zenodo-14936017-rbc-morphology-classification
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 28226eb10e1ad34a48e4c6db6f4814580106068d
+raw:
+  # raw 0: RBC/train, the files named .png and .jpg that fit on [160, 160], zcyx (18708, 3, 160, 160) uint8
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/train/*g", canvas: [160, 160]}
+  # raw 1: RBC/train, the files named .JPG, .JPG~, .jpg~ and .bmp, zcyx (1247, 3, 195, 195) uint8
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/train/*[!g]"}
+  # raw 2: RBC/val, the files named .png and .jpg that fit on [160, 160], zcyx (2980, 3, 160, 160) uint8
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/val/*g", canvas: [160, 160]}
+  # raw 3: RBC/val, the files named .JPG, .JPG~, .jpg~ and .bmp, zcyx (179, 3, 193, 193) uint8
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/val/*[!g]"}
+  # raw 4: RBC/test, the files named .png and .jpg that fit on [160, 160], zcyx (5924, 3, 160, 160) uint8
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/test/*g", canvas: [160, 160]}
+  # raw 5: RBC/test, the files named .JPG, .JPG~, .jpg~ and .bmp, zcyx (317, 3, 203, 203) uint8
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/test/*[!g]"}
+labels:
+  # the class of raw 0: the id of each file's folder over the file's own height x width, 0 beyond
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/train/*g", canvas: [160, 160], classes: {Acanthocyte: 1, "Burr cell": 2, Hypochromia: 3, Ovalocyte: 4, Schistocyte: 5, Spherocyte: 6, Stomatocyte: 7, "Target Cell": 8, "cigar cell": 9, normal: 10, teardrop: 11}}
+    pairs_with: 0
+    label_key: unknown-erythrocyte-semantic
+    segmentation_type: semantic
+  # the class of raw 1: the id of each file's folder over the file's own height x width, 0 beyond
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/train/*[!g]", classes: {Acanthocyte: 1, "Burr cell": 2, Hypochromia: 3, Ovalocyte: 4, Schistocyte: 5, Spherocyte: 6, Stomatocyte: 7, "Target Cell": 8, "cigar cell": 9, normal: 10, teardrop: 11}}
+    pairs_with: 1
+    label_key: unknown-erythrocyte-semantic
+    segmentation_type: semantic
+  # the class of raw 2: the id of each file's folder over the file's own height x width, 0 beyond
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/val/*g", canvas: [160, 160], classes: {Acanthocyte: 1, "Burr cell": 2, Hypochromia: 3, Ovalocyte: 4, Schistocyte: 5, Spherocyte: 6, Stomatocyte: 7, "Target Cell": 8, "cigar cell": 9, normal: 10, teardrop: 11}}
+    pairs_with: 2
+    label_key: unknown-erythrocyte-semantic
+    segmentation_type: semantic
+  # the class of raw 3: the id of each file's folder over the file's own height x width, 0 beyond
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/val/*[!g]", classes: {Acanthocyte: 1, "Burr cell": 2, Hypochromia: 3, Ovalocyte: 4, Schistocyte: 5, Spherocyte: 6, Stomatocyte: 7, "Target Cell": 8, "cigar cell": 9, normal: 10, teardrop: 11}}
+    pairs_with: 3
+    label_key: unknown-erythrocyte-semantic
+    segmentation_type: semantic
+  # the class of raw 4: the id of each file's folder over the file's own height x width, 0 beyond
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/test/*g", canvas: [160, 160], classes: {Acanthocyte: 1, "Burr cell": 2, Hypochromia: 3, Ovalocyte: 4, Schistocyte: 5, Spherocyte: 6, Stomatocyte: 7, "Target Cell": 8, "cigar cell": 9, normal: 10, teardrop: 11}}
+    pairs_with: 4
+    label_key: unknown-erythrocyte-semantic
+    segmentation_type: semantic
+  # the class of raw 5: the id of each file's folder over the file's own height x width, 0 beyond
+  - snippet: png-jpeg-bmp-rar5-class-canvas-i1096
+    urls: ["https://zenodo.org/api/records/14936017/files/RBC.rar/content"]
+    params: {members: "RBC/test/*[!g]", classes: {Acanthocyte: 1, "Burr cell": 2, Hypochromia: 3, Ovalocyte: 4, Schistocyte: 5, Spherocyte: 6, Stomatocyte: 7, "Target Cell": 8, "cigar cell": 9, normal: 10, teardrop: 11}}
+    pairs_with: 5
+    label_key: unknown-erythrocyte-semantic
+    segmentation_type: semantic
+reasons:
+  - "png-jpeg-bmp-rar5-class-canvas-i1096 for raws and labels: the deposit is one RAR 5 archive of 29,363 single-cell crops in RBC/{train,val,test}/<class>/ (33 folders), and the only annotation is the name of each crop's folder. The draft's snippets read 3 of the 72 folder/ending groups, one kind and one size at a time, and make no label. This snippet takes one glob across the class folders of a split, tells the files apart by their first bytes, puts them on a canvas and paints each file's folder as a class id"
+  - "urls: the archive's plain url (the record's download_url); the files are chosen by params.members. The archive is 93,690,243 bytes and its 29,363 members are a few kB each, so their headers lie in nearly every block of it (the match agent's smoke with png-rar5-glob-i525 fetched 82 MB walking them, in about 10 minutes); the snippet fetches it whole once (it does so up to 256 MiB, here 12 requests) and every array reads the staged file"
+  - "what the files are, from the header of every member read while the snippet was written: 21,768 PNGs (7,216 grey of 8 bits, 14,532 RGB of 8 bits, 20 RGB with alpha; 7,852 members stored, the rest compressed), 7,589 JPEGs, all 8-bit colour (named .jpg 5,852, .JPG 1,712, .jpg~ 24, .JPG~ 1), and 6 BMPs of 24 bits. Every plane of all six raws was decoded and its label compared with the folder's id (29,355 planes)"
+  - "every raw is zcyx uint8 with c = R, G, B, where the record describes the PNGs as grey yx: the grey originals (7,216) lie in the same folders as their RGB copies named *_blurred, *_flipped and *_rotated and as colour JPEGs, and an array has one kind, so a grey file gives its one sample as R, G and B (13,880 of the 14,532 RGB PNGs have R = G = B at every pixel too). z is a file's place in the names sorted with digit runs as numbers, not a depth"
+  - "members, two globs per split, by the last letter of the name: 'RBC/<split>/*g' is the files named .png and .jpg (train 18,712, val 2,981, test 5,927), crops of 17 to 146 pixels with a median of about 52; 'RBC/<split>/*[!g]' is the files named .JPG, .JPG~, .jpg~ and .bmp (train 1,247, val 179, test 317), crops of 47 to 203 pixels with a median of about 130. One array per split would put the small crops on the canvas of the large ones: a crop of 52 x 53 on [224, 224] is 5% of its plane, at the limit below which the harness's content test rejects a crop as one value"
+  - "canvas [160, 160] on the '*g' arrays: it holds every crop of these files (the largest is 146 high or wide) and leaves out 8 files that are not single-cell crops: RBC/train/normal/1942.jpg and RBC/test/normal/1249.jpg (480 x 640, whole fields) and RBC/train/normal/ERB_99360.jpg, ERB_411381.jpg, ERB_587926.jpg, RBC/val/normal/ERB_979011.jpg, RBC/test/normal/ERB_292483.jpg and ERB_933002.jpg (363 x 360). Without canvas a plane would be [480, 640] in train and test and [363, 360] in val, and a crop of 52 x 53 a corner of it. The sizes are from the snippet's error for canvas: sizes (for 'RBC/test/*': 'half are at most 52 high and 53 wide; 90% are at most 66 high and 69 wide; 99% are at most 149 high and 155 wide'). On these canvases 79 of the 29,355 pictures, crops under about 36 x 36, cover less than 5% of their plane"
+  - "no canvas on the '*[!g]' arrays: they hold every matched file on the largest height and width among them, [195, 195] in train, [193, 193] in val and [203, 203] in test"
+  - "the alpha sample of the 20 RGB with alpha PNGs is left out and R, G, B are returned as stored: 18 are opaque throughout; RBC/train/Burr cell/0709.png has alpha 0 on 69 of its 88 x 115 pixels and RBC/val/Burr cell/0710.png on 112 of its 91 x 116, stored there as black or as the smear's background colour"
+  - "classes, the same mapping on all six labels: the class of a crop is the name of its folder (the record: 'class label is the parent folder name'), with ids 1 to 11 in the order the record lists the folders (sorted, capitals first): Acanthocyte, Burr cell, Hypochromia, Ovalocyte, Schistocyte, Spherocyte, Stomatocyte, Target Cell, cigar cell, normal, teardrop. The names are kept as the folders write them"
+  - "label_key unknown-erythrocyte-semantic, segmentation_type semantic: the record does not say who assigned the classes, hence unknown; the label is one class per crop, painted as that id over the crop's own height x width (read from its header) and 0 on the rest of the canvas, where there is no picture. It is the class of the whole crop, not an outline of the cell: the corners of a crop around a round cell carry the id too"
+  - "one raw per split and glob, train, val and test apart: the folders are the authors' splits. The copies named *_blurred, *_flipped and *_rotated are augmentations of the originals beside them and are read as the files they are"
+  - "voxel size: the arrays report None. The record found none (PNG headers without dpi; the sources state 1000x and resized fields)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

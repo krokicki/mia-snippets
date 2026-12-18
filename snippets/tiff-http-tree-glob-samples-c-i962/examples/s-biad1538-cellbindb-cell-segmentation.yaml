@@ -1,0 +1,79 @@
+record: s-biad1538-cellbindb-cell-segmentation
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 9c2754e37c94aa2ebfb8a7c60ee91cb0babdd6a8
+raw:
+  # raw 0: the 203 DAPI patches, zyx (203, 256, 256)
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/DAPI/*/*-img.tif", count: 203}
+  # raw 1: the 60 mIF patches, zyx (60, 256, 256)
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/mIF/*/*-img.tif", count: 60}
+  # raw 2: the 276 ssDNA patches, zyx (276, 256, 256)
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/ssDNA/*/*-img.tif", count: 276}
+  # raw 3: the 305 HE patches, zcyx (305, 3, 512, 512) uint8, the three colour samples as c
+  - snippet: tiff-http-tree-glob-samples-c-i962
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/HE/*/*-img.tif", count: 305}
+labels:
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/DAPI/*/*-instancemask.tif", count: 203}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/DAPI/*/*-mask.tif", count: 203}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: binary
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/mIF/*/*-instancemask.tif", count: 60}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/mIF/*/*-mask.tif", count: 60}
+    pairs_with: 1
+    label_key: unknown-cell-semantic
+    segmentation_type: binary
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/ssDNA/*/*-instancemask.tif", count: 276}
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/ssDNA/*/*-mask.tif", count: 276}
+    pairs_with: 2
+    label_key: unknown-cell-semantic
+    segmentation_type: binary
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/HE/*/*-instancemask.tif", count: 305}
+    pairs_with: 3
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-http-tree-glob-i514
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/538/S-BIAD1538/Files/CellBinDB_Archive.tsv"]
+    params: {glob: "CellBinDB/HE/*/*-mask.tif", count: 305}
+    pairs_with: 3
+    label_key: unknown-cell-semantic
+    segmentation_type: binary
+reasons:
+  - "urls: the files lie one folder per patch, two levels below the record's download_url, and a glob url reaches one folder. The deposit's own file list Files/CellBinDB_Archive.tsv (named in the record's layout tree, on the record's host, beside the download_url folder) names every file by path in its first column, so both snippets read it in one fetch of 402,509 B instead of a listing per patch folder (843 of them)"
+  - "one raw array per stain folder: the TSV's size column gives w256_h256 for every DAPI, mIF and ssDNA row (1617 rows = 539 patches x 3) and w512_h512 for every HE row (915 = 305 x 3); H&E is RGB uint8 (record), the others grey"
+  - "raw 3 (H&E) is read by tiff-http-tree-glob-samples-c-i962, the other raws and every label by tiff-http-tree-glob-i514: the H&E images are single-page RGB (YXS, 3 samples, one uncompressed strip), and i514 has no c axis, it returns one sample and would drop two of the three colours. i962 keeps them as c: zcyx (305, 3, 512, 512), c 0 red, 1 green, 2 blue, values unchanged. It takes no size param: the 305 files are of two byte sizes (786,831 B x 295 and 786,780 B x 10 by the JSON list's sizes; of the one file of each size looked at, the smaller has no resolution tags, so its one strip starts at byte 348 instead of 399) and of one shape, so they are one array"
+  - "raw 3 pairs with labels 6 and 7 plane for plane: i962 orders its files as i514 does, by the names on the way to each (stain folder, patch folder, file name), all three arrays are chosen from the same list, and every patch folder holds one -img.tif, one -instancemask.tif and one -mask.tif (checked on the TSV while the snippet was written: the same 305 folder names under each of the three globs, and each file's name starts with its folder's). Plane k of each is therefore patch folder k"
+  - "glob per folder level: stain / patch folder / file. '*-mask.tif' does not match '-instancemask.tif', so the two label kinds are separate arrays. Raw and labels of a stain take the same patch folders in the same folder-name order, one file per z plane; z counts independent 2D patches, not depth"
+  - "count 203 (DAPI), 60 (mIF), 305 (HE): record layout and TSV agree. count 276 for ssDNA, not the record's 275 FTP folders: a walk of Files/CellBinDB/ssDNA/ with glob '*/*-img.tif' and count 275 failed with 'matches 276 files', so the server holds all 276 patches the TSV names. A changed list then fails at open instead of shifting z"
+  - "label_key: annotations.source mixed -> unknown; class cell from the record ('instance and semantic cell masks'); -instancemask.tif is instance-ids -> instance; -mask.tif is binary (values {0,255}) -> key kind semantic, segmentation_type binary"
+  - "voxel size: record voxel_size_nm is null and the snippets report None. The two H&E files looked at (one of each byte size) are ImageJ TIFFs without a unit; one carries resolution 1 with no unit and the other no resolution tags, neither a calibration"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

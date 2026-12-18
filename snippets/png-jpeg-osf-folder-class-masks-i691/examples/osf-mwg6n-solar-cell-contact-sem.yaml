@@ -1,0 +1,65 @@
+record: osf-mwg6n-solar-cell-contact-sem
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 42383be9c2c0c689d0bfb639533293a6c1d4dfbf
+raw:
+  # the 71 SEM pictures of Images/ that are 768x1024 (49 PNG, 22 JPEG), zyx (71, 768, 1024) uint8, ordered by stem
+  - snippet: png-jpeg-osf-folder-class-masks-i691
+    urls: ["https://osf.io/mwg6n/files/osfstorage"]
+    params: {read: image, images: "Images/*", masks: "Masks/*.png", size: [768, 1024], count: 71}
+  # the 6 that are 1536x2048 (Images/FGCU.3767.C10BB21.*.png, palette PNGs), zyx (6, 1536, 2048) uint8
+  - snippet: png-jpeg-osf-folder-class-masks-i691
+    urls: ["https://osf.io/mwg6n/files/osfstorage"]
+    params: {read: image, images: "Images/*", masks: "Masks/*.png", size: [1536, 2048], count: 6}
+labels:
+  # the masks of the 71 pictures, 768x1024 RGB PNGs, as class ids: zyx (71, 768, 1024) uint8
+  - snippet: png-jpeg-osf-folder-class-masks-i691
+    urls: ["https://osf.io/mwg6n/files/osfstorage"]
+    params:
+      read: mask
+      images: "Images/*"
+      masks: "Masks/*.png"
+      size: [768, 1024]
+      count: 71
+      colours:
+        - [0, 0, 0]          # id 0, unlabeled
+        - [128, 64, 128]     # id 1, silver
+        - [18, 201, 189]     # id 2, glass
+        - [0, 102, 0]        # id 3, silicon
+        - [130, 76, 0]       # id 4, void
+        - [201, 18, 36]      # id 5, interfacial void
+    pairs_with: 0
+    label_key: unknown-contact_material-semantic
+    segmentation_type: semantic
+  # the masks of the 6 large pictures, stored at 768x1024 and read on the pictures' 1536x2048 grid (each mask pixel 2x2)
+  - snippet: png-jpeg-osf-folder-class-masks-i691
+    urls: ["https://osf.io/mwg6n/files/osfstorage"]
+    params:
+      read: mask
+      images: "Images/*"
+      masks: "Masks/*.png"
+      size: [1536, 2048]
+      count: 6
+      colours:
+        - [0, 0, 0]          # id 0, unlabeled
+        - [128, 64, 128]     # id 1, silver
+        - [18, 201, 189]     # id 2, glass
+        - [0, 102, 0]        # id 3, silicon
+        - [130, 76, 0]       # id 4, void
+        - [201, 18, 36]      # id 5, interfacial void
+    pairs_with: 1
+    label_key: unknown-contact_material-semantic
+    segmentation_type: semantic
+reasons:
+  - "png-jpeg-osf-folder-class-masks-i691 for raw and labels, on the url https://osf.io/mwg6n/files/osfstorage: the record's download_url, the page of the project's storage, on the record's host. The files lie in OSF folders that no glob url can stand for (the page lists nothing, and harness list reads neither it nor the API's JSON listing), so the snippet reads node mwg6n and provider osfstorage from the url and asks the OSF API (api.osf.io) for the listing of the storage and of Images/ and Masks/. The binding holds all 77 pairs where the record's sample holds one"
+  - "images 'Images/*' and masks 'Masks/*.png' on all four arrays: the record's folders (technical.layout). Images/ holds 55 .png and 22 .jpg, which one pattern takes together, since a mask pairs with its picture by stem whatever the picture's ending (record alignment_notes: Masks/<stem>.png pairs with Images/<stem>.png or Images/<stem>.jpg, all 77 stems match). Planes are ordered by stem, so plane z of a label array is the mask of plane z of its raw. Models/ (unet.pth) and Scripts/ match neither pattern and are not listed"
+  - "read image on the raws: every picture is grey, but not every file is a grey file. Of the 55 PNGs 37 are grey (colour type 0) and 18 are palette files whose palettes hold greys only (214 to 256 entries, not in order of value); 21 JPEGs have one component and SLTE.C36BB21.w5.2.jpg three, equal in every pixel. The snippet reads each as one uint8 grey sample (a palette pixel as its palette entry's value) and would raise on a pixel of colour; all 77 were read and compared with an independent decoding"
+  - "size [768, 1024] and [1536, 2048], one raw and one label array for each: the record says shape_varies, and the pictures are of these two sizes (71 and 6; the six are Images/FGCU.3767.C10BB21.*.png), read from every picture's header by the snippet, whose error without size lists them. One array per size instead of a canvas, so that no plane is padded"
+  - "the six 1536x2048 pictures have masks of 768x1024 (every mask of the dataset is 768x1024). Their label array is on the pictures' grid, (6, 1536, 2048): the snippet repeats each mask pixel 2 x 2 (picture pixel (y, x) takes mask pixel (y // 2, x // 2)), no id is interpolated. Height and width are both exactly twice the mask's, and overlays of FGCU.3767.C10BB21.c1.1 and .w1.1 show the mask's classes on the layers of the whole picture (the microscope's data bar at the bottom unlabelled), so the mask is the whole picture at half its resolution and not a crop. A human should look at these six pairs: the class borders there are steps of 2 pixels"
+  - "count 71 and 6: the pairs of each size (77 in all, the record's n_items); a changed folder then fails at open instead of shifting z"
+  - "colours: the six colours of the record's classes, which are the only colours in the 77 masks (all were read: 60,555,264 pixels, no other colour, no smoothed borders). Their order is that of the authors' Scripts/get_evaluation_metrics.py (get_mask_labels), which the record's alignment_notes cite: unlabeled [0,0,0] = 0, silver [128,64,128] = 1, glass [18,201,189] = 2, silicon [0,102,0] = 3, void [130,76,0] = 4, interfacial void [201,18,36] = 5. The draft listed them in the order of the record's classes (silicon 1, silver 2, voids 3, interfacial voids 4, glass 5); the record gives the classes by colour without numbers, and the authors' script is the one place that numbers them, so its ids are used. Id 0 is the unlabelled colour"
+  - "check on the record's sample: Images/SLTE.C17BB11.w1.1.jpg is plane 20 of raw 0 (768x1024, values 0..255), and its mask reads as 353,743 px of id 0, 109,239 of 1, 53,397 of 2, 244,254 of 3, 9,290 of 4 and 16,509 of 5: the counts the match agent reported for [0,0,0], [128,64,128], [18,201,189], [0,102,0], [130,76,0] and [201,18,36]"
+  - "label_key unknown-contact_material-semantic (from the draft): the annotation source is not stated (record notes) -> unknown; five colour-coded classes -> semantic. The class slug 'contact_material' is the match agent's placeholder for silver, glass, silicon, void and interfacial void, and is not fixed by the record"
+  - "segmentation_type semantic: an id is a class, each with several separate regions in a picture (the voids)"
+  - "one zyx array per size where the record describes yx files: the files are separate SEM pictures, and z is a pair's place in the order of the stems, not a depth. PNG and JPEG pictures are in one array: the record lists them as two arrays by file format, but they are pictures of one kind on one grid, and the JPEGs' values are what libjpeg decodes"
+  - "voxel size: the arrays report None, as the files state none (the pHYs chunk of the 37 grey PNGs is 1:1 without a unit); the record found none either. The two pictures looked at carry a scale bar in the microscope's data bar at the bottom, which is pixels of the picture and is not read"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

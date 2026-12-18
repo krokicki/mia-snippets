@@ -1,0 +1,67 @@
+record: zenodo-10016027-anorak-lung-adenocarcinoma-growth-patterns
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 1e65efd7b2142627d8e46deb8a776cda3b3f521e
+raw:
+# raw 0: the 731 H&E tiles, (731, 3, 2000, 2000) uint8, c being R, G, B, each tile in the centre of its plane
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/records/10016027/files/trainset.zip
+  params:
+    glob: trainset/image/*
+    canvas: [2000, 2000]
+    staged: true
+labels:
+# label 0: their growth pattern masks, (731, 2000, 2000) uint8, class ids 0 to 6, each mask where its tile is
+- snippet: mat5-class-mask-zip-canvas-glob-i1177
+  urls:
+  - https://zenodo.org/records/10016027/files/trainset.zip
+  params:
+    key: mask
+    glob: trainset/mask/*.mat
+    pictures: trainset/image/*
+    canvas: [2000, 2000]
+    max_id: 6
+    staged: true
+  pairs_with: 0
+  label_key: manual_gt-growth_pattern-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: jpeg-png-zip-sizes-glob-i565 over trainset/image/* (589 .png and 142 .jpg, told apart by first bytes),
+  as in the draft; smoke opens it as zcyx [731, 3, 2000, 2000]'
+- 'canvas [2000, 2000] on the raw: the 731 tiles have 608 different [height, width] sizes ([2000, 2000] has 119,
+  no other size more than 2), far too many to bind one array per size; [2000, 2000] is the canvas that holds them
+  all (the largest height and the largest width are both 2000), of which 53% is fill'
+- 'staged true on the raw: zenodo.org answered most range requests with 429, so reading 731 headers by range did
+  not finish in 10 minutes (the draft''s finding); the 1.79 GB zip fits the byte cap and is taken whole'
+- 'labels: mat5-class-mask-zip-canvas-glob-i1177, written for these masks. Each trainset/mask/<stem>.mat is a
+  MATLAB v5 MAT-file (compressed) with the one variable ''mask'', class double, of its tile''s height and width.
+  mat5-variable-zip-glob-i302 returns it as float64, which a label may not be, and needs one shape in every
+  file; this snippet returns uint8 after checking every value and places the masks on a canvas'
+- 'label url and glob trainset/mask/*.mat: the url is the zip itself, the same url as the raw''s, so that the zip
+  is one download for both arrays (a member glob url would be one request per mask on a host that limits
+  requests); the glob picks the 731 members of trainset/mask/, all .mat, sorted by member name'
+- 'key mask: the only variable in each of the 731 files (''mask'' (double [rows, columns])), as the snippet lists
+  when key is left out'
+- 'canvas [2000, 2000] on the label: the raw''s canvas. The snippet puts a mask of h x w at row (2000 - h) // 2,
+  column (2000 - w) // 2, the rule by which jpeg-png-zip-sizes-glob-i565 places the tile, so each mask lies on
+  its tile. Around it the plane is 0, which is also class 0 (others, including non-tissue): the fill cannot be
+  told from mask value 0 by its value, and the raw is 0 (black) there too'
+- 'pictures trainset/image/*: the raw''s glob. With it the snippet checked at open that the 731 pictures and the
+  731 masks, each sorted by member name, have the same file stems in the same order (trainNNN_<slide>, the
+  record''s alignment_notes), so plane k of the label is the mask of plane k of the raw; and it checks at each
+  read that the mask has the height and width its tile''s PNG or JPEG header states. All 731 do (every mask was
+  read once for this binding)'
+- 'max_id 6: the Zenodo page''s table gives labels 0 to 6: 0 others, including non-tissue; 1 cribriform;
+  2 micropapillary; 3 solid; 4 papillary; 5 acinar; 6 lepidic. All 731 masks hold whole numbers from 0 to 6 and
+  nothing else (stored in the files as uint8 under class double); a file with another value would raise instead
+  of giving a class the dataset does not define. The table is on the Zenodo page, not in the record'
+- 'staged true on the label: the same zip as the raw, which is staged, so it is fetched once for both; by range
+  each mask read would be two requests (the mask and its tile''s header) to a host that answers most with 429'
+- 'pairs_with 0 and segmentation_type semantic: one class id per pixel, six growth patterns and class 0; 94 of
+  the 731 masks are 0 everywhere (tiles without a growth pattern), which are planes like the others'
+- 'label_key manual_gt-growth_pattern-semantic, as in the draft: annotations.source manual -> manual_gt; the
+  masks mark lung adenocarcinoma growth patterns -> growth_pattern; class ids -> semantic'
+- 'voxel size: none; the record leaves voxel_size_nm null because the released tiles'' pixel size is not stated,
+  and neither the pictures nor the MAT-files state one'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

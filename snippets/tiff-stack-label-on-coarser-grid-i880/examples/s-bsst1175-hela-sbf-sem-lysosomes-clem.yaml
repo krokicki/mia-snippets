@@ -1,0 +1,43 @@
+record: s-bsst1175-hela-sbf-sem-lysosomes-clem
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 8b97ac45cb75723491c2f46b4d10058858e0437b
+raw:
+- snippet: tiff-stack-label-on-coarser-grid-i880
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BSST/175/S-BSST1175/Files/EM04534_04_dU_14nm_Affine_COMPOSITE.tif
+  params:
+    channel: 2
+labels:
+- snippet: tiff-stack-label-on-coarser-grid-i880
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BSST/175/S-BSST1175/Files/Labels-lyso1-4_7nm.tif
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BSST/175/S-BSST1175/Files/EM04534_04_dU_14nm_Affine_COMPOSITE.tif
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-lysosome-instance
+  segmentation_type: instance
+reasons:
+- 'snippet tiff-stack-label-on-coarser-grid-i880: the label (ImageJ ZYX 133x9845x10717 uint8, 7.0148 nm pixels) is
+  2x finer in y and x than the finest raw of the deposit (ImageJ ZCYX 133x5x4923x5359, 14.0296 nm pixels), and
+  tiff-zip-member-box-i733, which reads both files, presents each on its own grid (smoke: label [133, 9845, 10717]
+  does not match raw [133, 4923, 5359]). This snippet reads the raw as it is and the label on the raw''s grid.'
+- 'raw: the 14 nm composite is the finest raw in the deposit; the 7 nm SBF-SEM stack is on EMPIAR-11666, not among
+  the record''s URLs. The 28 nm composite is the same picture at half the resolution and is not bound.'
+- 'channel 2: the SBF-SEM channel the lysosomes were segmented in. The snippet''s channel list (its error without
+  channel) says of the five: 0 lookup table #00FF00, 1 #0000FF, 3 #00FFFF, 4 #FF00FF, each with display range 0 to
+  255 (the four warped Airyscan channels of the record), and 2 a grey lookup table, display range 155 to 240, first
+  plane labelled "4:  z=0.15000000000000002 micron (21.3832 px) [layer]". The match agent measured at z 66: c2 min
+  78, p50 180, p99 196 (a filled EM picture), c0, c3, c4 p50 0, 9, 2 and c1 p50 75. At z 40 the two label ids lie on
+  two dark, membrane-bound bodies of channel 2 (README).'
+- 'label urls are the label TIFF and then the raw TIFF again: the harness needs a label on its raw''s grid. Of the
+  second file the snippet reads the header only (shape and ImageJ pixel size). By the two files'' own pixel sizes
+  (XResolution 142.555316 and 71.277658 pixels per micron) a raw pixel is 2.0000 label pixels wide, and 4923 =
+  ceil(9845 / 2), 5359 = ceil(10717 / 2), 133 planes of 50 nm in both. Raw pixel (y, x) takes label pixel (2y, 2x):
+  one stored id, never an interpolation.'
+- 'common origin: assumed by the snippet, not stated by the files (ImageJ TIFFs carry no origin here) and not
+  checked by the record. Measured at z 40 through this snippet (README): the mean of channel 2 inside each id
+  against a 4-pixel ring around it is lowest within one raw pixel of no shift for both ids (id 1: -9.0 at no shift,
+  -9.5 one column on, -6.5 to -7.1 four pixels away; id 2: -13.3 at no shift, -13.6 one row on, -4.8 to -11.0 four
+  pixels away), and the two ids do not agree on a direction, so no whole-pixel offset is bound.'
+- 'label_key manual_gt-lysosome-instance: annotations.source manual; the record describes a manual 3D segmentation
+  of 4 lysosomes; encoding instance-ids (ImageJ display max 4; ids 1 and 2 on plane 40), segmentation_type instance.'

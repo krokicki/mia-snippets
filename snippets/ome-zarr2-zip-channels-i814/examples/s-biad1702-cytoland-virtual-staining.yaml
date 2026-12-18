@@ -1,0 +1,50 @@
+record: s-biad1702-cytoland-virtual-staining
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+- snippet: ome-zarr2-zip-channels-i814
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/702/S-BIAD1702/Files/virtual_staining/VSCyto2D/test/no_pertubation_Phase1e-3-9x3x3_binned.ome.zarr.zip::no_pertubation_Phase1e-3-9x3x3_binned.zarr/*/*/*/0/.zarray
+  params:
+    channel: [Phase_Density, Nuclei_Density, Membrane_Density]
+labels:
+- snippet: ome-zarr2-zip-channels-i814
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/702/S-BIAD1702/Files/virtual_staining/VSCyto2D/test/no_pertubation_Phase1e-3-9x3x3_binned.ome.zarr.zip::no_pertubation_Phase1e-3-9x3x3_binned.zarr/*/*/*/0/.zarray
+  params:
+    channel: Nuclei-Labels
+    ids: true
+  pairs_with: 0
+  label_key: proofread-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'ome-zarr2-zip-channels-i814: the deposit is OME-Zarr v2 (NGFF 0.4) HCS plates, each zipped as <name>.zarr with
+  every member stored, and each field of view is ONE tczyx array (<row>/<column>/<fov>/0) whose channels are the
+  label-free image, the fluorescence images and the labels. ome-zarr2-http-timepoint opens the array through the
+  zip but selects no channel, so its raw would include the label channel and a label could not be bound; the other
+  zip readers refuse a t axis or five dimensions.'
+- 'urls: one glob over the .zarray members of the 12 fields of view of the smallest zip (53.7 MB;
+  no_pertubation_Phase1e-3-9x3x3_binned, well 0/0, FOVs 49 ... 1027), the same glob on the raw and on the label.
+  Each FOV is 1x4x1x682x682 float32 with one z plane, so the snippet presents the 12 as the planes of one array: z
+  is the FOV, in the order the glob expands to (by member name: 1027, 142, 225, 309, 409, 489, 49, 575, 673, 760,
+  849, 933). Raw and label take the same glob, so plane k is the same FOV in both.'
+- 'raw params.channel [Phase_Density, Nuclei_Density, Membrane_Density], by the names in each FOV''s omero.channels
+  (indices 0, 1, 2): the record''s raw role is the label-free channel and its target role the fluorescence channels
+  of the same array, registered to it; all three are images, so they are the raw''s c axis (czyx 3 x 12 x 682 x 682
+  float32). Channel 3, Nuclei-Labels, is the label and is left out of the raw.'
+- 'label params.channel Nuclei-Labels (index 3; record technical.arrays label: "Nuclei-Labels (c=3) in the binned
+  zip"), one channel, so it is presented without c (zyx 12 x 682 x 682) and is read at the raw''s z, y, x whichever
+  raw channel a crop is drawn from.'
+- 'label params.ids true: the channel is stored as float32 holding whole-number instance ids (record: "integer-valued
+  instance IDs stored as float", 0..28 in FOV 49), and a label array must be of an integer type; the snippet presents
+  it as int32, value for value, and a read raises if it meets a value that is not a whole number.'
+- 'no params.t: every FOV of this zip has a time axis of one entry (shape 1x4x1x682x682), so timepoint 0 is the only
+  one; the zips with t = 3 and t = 48 need an explicit t, the same on raw and label.'
+- 'label_key proofread-nucleus-instance, segmentation_type instance: annotations.source is proofread, the record''s
+  label array has encoding instance-ids with classes nucleus and cell, and Nuclei-Labels marks nuclei. The a549/bj5a
+  test zips would add proofread-cell-instance for their cell_segmentation channel.'
+- 'voxel size: none. The multiscales of these FOVs give only identity transformations (no scale), so the snippet
+  reports voxel_size_nm None rather than read identity as 1 micrometer; the record''s imaging.voxel_size_nm is null
+  (it differs per zip).'
+- 'Only the smallest zip is bound here; the same reader serves the other 11 zips of the deposit (one FOV per binding
+  entry where a FOV has more than one z plane).'

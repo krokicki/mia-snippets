@@ -1,0 +1,76 @@
+record: zenodo-14551288-leukocyte-death-intravital-2p
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 354a5b8d44911912ae5a98ebccbc2ab7159fef77
+raw:
+- snippet: imaris-ims-channel-krokicki-169
+  urls:
+  - https://zenodo.org/records/14551288/files/Neu18.h5
+  params:
+    channel: 0
+    timepoint: 0
+- snippet: imaris-ims-channel-krokicki-169
+  urls:
+  - https://zenodo.org/records/14551288/files/Neu18.h5
+  params:
+    channel: 0
+    timepoint: 26
+labels:
+- snippet: imaris-ims-spot-tracks-i916
+  urls:
+  - https://zenodo.org/records/14551288/files/Neu18.h5
+  params:
+    spots: 0
+    timepoint: 0
+  pairs_with: 0
+  label_key: manual_gt-dying_cell-points
+  segmentation_type: instance
+- snippet: imaris-ims-spot-tracks-i916
+  urls:
+  - https://zenodo.org/records/14551288/files/Neu18.h5
+  params:
+    spots: 0
+    timepoint: 26
+  pairs_with: 1
+  label_key: manual_gt-dying_cell-points
+  segmentation_type: instance
+reasons:
+- "raw: imaris-ims-channel-krokicki-169 as in the draft, which the match found to read the movies. Neu18.h5 (158 MB,
+  the smallest movie) is an Imaris 5.5 HDF5 file: 3 channels, time points 0..39, Data uint16 stored 8 x 384 x 384,
+  cut to ImageSizeZ/Y/X 8, 300, 361; voxel size z 3000, y 2140, x 2140 nm from DataSetInfo/Image (ExtMax 772.54,
+  642, 24 um), which the record leaves null because it differs per movie."
+- "labels: imaris-ims-spot-tracks-i916, written for this issue, reads the death-event centroids from the movie
+  itself: the Spots objects of its Surpass scene (Scene8/Content/Points<K>), the place (a) of the issue. The CSV
+  export (b) is the same data: Annotations_CSV/Cell deaths/Neu18_ch1/Position.csv is Points0 row for row (19
+  positions, Time = time index + 1, TrackID, ID)."
+- "spots 0: the snippet's error lists six Spots objects: 0 'apo ch1' (19 spots in 2 tracks, at time points 0..11,
+  26..32), 1 'running ch1', 2 'arrested ch1', 3 'deformed ch1', 4 'background ch1', 5 'blebs ch1'. 'apo ch1' is the
+  dying cells: it is the object the dataset exports as Cell deaths/Neu18_ch1, and its two tracks are the two death
+  events Phase annotation.csv lists for Neu18. The other five objects are other cells the annotators marked and are
+  not bound."
+- "timepoint 0 and 26: one array is one time point (an Array has no time axis), and a label exists only where the
+  object has spots. 0 is the draft's time point and the first of track 1000000000; 26 is the first of track
+  1000000012, so both tracks are in the binding. Each label is paired with the raw of the same time point. The
+  object's other 17 time points (1..11, 27..32) bind the same way."
+- "channel 0: the object is named 'apo ch1' and the export folder Neu18_ch1; ch<k> counts channels from 1, so ch1
+  is Channel 0 of the file. Measured: the export's Intensity Center Ch=1, Ch=2, Ch=3 are the values of Channel 0,
+  1, 2 at the spots' voxels (57 of 57 equal), and the 19 spots hold 5708 to 15656 in Channel 0, 9 to 25 times its
+  mean at time point 0 (626), against 1.2 to 2.7 and 1.1 to 1.8 times the means of Channel 1 and 2. The draft set
+  channel 0 as the first of three; here it is the channel the tracked cells are seen in. imaging.channels is null
+  and the file names no channel ('(name not specified)')."
+- "the mapping, voxel = floor((position - ExtMin) / voxel size) at the time index as the T of 'TimePoint T', is
+  checked by those 57 equal values: rounding to the nearest voxel instead gives 2 of 19, the CSV's Time taken as T
+  0 of 19, y mirrored 0 of 19. The record notes positions are in um and need the movie's voxel size; the snippet
+  takes it from DataSetInfo/Image."
+- "values: a marked voxel holds 1 + (TrackID - 1000000000), one value per track at all of its time points: 1 at
+  time point 0 (z 4, y 225, x 70) and 13 at time point 26 (z 0, y 98, x 164). Every other voxel is 0, which means
+  no annotated centre here."
+- "label_key manual_gt-dying_cell-points: the record says the cell deaths were tracked by hand; each spot is the
+  centre the annotator set for the dying cell, one voxel, so points. The spots' Radius (the size of the sphere
+  Imaris draws) and the Surfaces object 'apo ch1' (a mesh of the same cells) are not read."
+- "segmentation_type instance: each track is one cell with its own id; the binding schema has no points type."
+- "one movie of 34 and one object are bound, as in the draft: each other movie is to be bound from the list the
+  snippet's error gives for it (its objects' names and time points are its own; ch<k> of its export folder is
+  Channel k - 1). Phase annotation.csv (frame ranges per death event, no positions) is not an array and is not
+  bound."
+- "the dtype warnings are expected: the record gives every dtype as unknown (its probe could not read the movie
+  headers); the raw is uint16 and the label's ids are uint16."

@@ -1,0 +1,12 @@
+name: mat5-mcos-ctimelapse-png-zip-i716
+spec_version: 1
+summary: Cell outlines of a Swain-lab cTimelapse (github.com/pswain/segmentation-software) - one MATLAB class object (timelapseTraps) saved in a v5 MAT-file, whose properties sit in the file's MCOS subsystem element, decoded here with numpy and zlib - filled as instance ids (trap * 10000 + cellLabel, 0 background) on the yx grid of the PNG frames the object names, one z plane per time point (zyx). Each cell's sparse per-trap outline is filled and placed at its trap's location, and turned back by the object's image_rotation onto the stored frame. With `image`, the same planes are the PNG frames of that channel as stored, found in the zip by the file names the object states, so raw and labels share one choice of time points. `timepoints` keeps the time points that carry outlines; an optional second url, the deposit's curation object, says which (time point, trap) pairs were curated. Reads the zip itself by range, unwrapping the 32-bit member offsets of a zip over 4 GiB written without zip64 records.
+formats: [other, png]
+containers: [zip, http]
+params:
+  image: {type: str, required: false, doc: "absent (default): the planes are the filled outlines, as instance ids. A channel name of the cTimelapse (channelNames, e.g. 'Brightfield_002' or 'c1'): the planes are that channel's PNG frames as stored, read from the zip the MAT-file is a member of. An unknown name raises with the channels and their files"}
+  timepoints: {type: any, required: false, doc: "'all' (default): one plane per time point of the cTimelapse, empty where nothing is outlined. 'outlined': only the time points that carry outlines (those the curation object marks; without one, those with cells in a trap). A list of time points from 1: those, in that order. Give the raw and the label entry the same value. Any other value raises with the time points that carry outlines; reason required in binding"}
+  position: {type: int, required: false, doc: "with a curation object as second url: which of its positions the cTimelapse is, from 1, in the order of the experiment's position folders. Required then; a wrong value raises with each position's (time points, traps), and a position whose matrix does not fit the cTimelapse is refused"}
+requires: [numpy, imagecodecs]
+tested_on: [edinburgh-datashare-2827-disco-yeast-segmentation]
+supersedes: null

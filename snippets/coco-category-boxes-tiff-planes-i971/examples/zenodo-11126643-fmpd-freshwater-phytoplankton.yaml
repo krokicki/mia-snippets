@@ -1,0 +1,38 @@
+record: zenodo-11126643-fmpd-freshwater-phytoplankton
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: f4c75e5c1aff884eac65447649c468a186f03cf6
+raw:
+  # the 293 RGB TIFFs, zcyx (293, 3, 1540, 2080) uint8, planes in member-name order
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls:
+      - "https://zenodo.org/records/11126643/files/FMPD.zip::dataset/dataset/SNAP-*.tif"
+    params:
+      size: [1540, 2080]
+labels:
+  # the 1,439 phytoplankton annotations of annotations.json on the same planes, zyx (293, 1540, 2080) uint16
+  - snippet: coco-category-boxes-tiff-planes-i971
+    urls:
+      - "https://zenodo.org/records/11126643/files/FMPD.zip::dataset/annotations.json"
+      - "https://zenodo.org/records/11126643/files/FMPD.zip::dataset/dataset/SNAP-*.tif"
+    params:
+      boxes: instance
+      categories: [Other-phytoplankton, Woronichinia, Spiroides, Dinobryon]
+      rotated: rectangle
+    pairs_with: 0
+    label_key: manual_gt-phytoplankton-instance
+    segmentation_type: instance
+reasons:
+  - "raw (unchanged from the draft, which passes smoke alone): the 293 single-page RGB TIFFs are members of FMPD.zip, bound as one glob; tiff-rgb-zip-sizes-glob-i412 reads RGB TIFFs from a zip as zcyx uint8, (293, 3, 1540, 2080), planes in member-name order"
+  - "size [1540, 2080]: record.yaml technical.arrays says shape 1540x2080x3 uint8, shape_varies false; readme.txt says every image is 2080x1540 pixels, and annotations.json states width 2080, height 1540 for all 293 images[] entries. The two TIFFs read here (SNAP-003217-0030.tif, SNAP-011924-0030.tif) are 1540x2080x3 uint8 RGB, uncompressed, one page"
+  - "label with coco-category-boxes-tiff-planes-i971 instead of the draft's png-json-boxes-numbers-i92, which orders planes by the last run of digits of the file name; that number repeats here (SNAP-003217-0030, SNAP-011924-0030, SNAP-070250-0030, SNAP-111629-0030), which is the draft's smoke error. This snippet takes the planes from the raw's url and finds each plane's images[] entry by its file_name"
+  - "label urls: annotations.json, then the raw's url unchanged (the draft had the JSON alone). The snippet expands the glob as the raw's snippet does (io.expand: member names sorted as strings), so plane k of the label is plane k of the raw: plane 0 is SNAP-003217-0030.tif (images[].id 1), plane 1 SNAP-005459-0015.tif (id 2), plane 8 SNAP-011924-0030.tif (id 9), plane 111 SNAP-111629-0030.tif (id 112). The 293 member names are the 293 file_names of images[], each once. No TIFF is read for the label: the grid is the 1540x2080 that images[] state"
+  - "the draft's bbox xywh is not a param here: the snippet reads `bbox` as COCO's [x, y, width, height] only (readme.txt: annotations 'in the format typically used by the coco dataset'). All 3,162 bboxes are whole numbers and lie inside their 2080x1540 image read so, and for the 2,573 upright annotations the `segmentation` ring's corners are the first and last pixel of the bbox (x .. x+width-1, y .. y+height-1)"
+  - "boxes instance (from the draft): each annotation encloses one specimen (readme.txt), so each is one object id: its 1-based number among its image's phytoplankton annotations, in annotations[] order; ids restart in every plane (1 to 26 an image). All 1,439 ids keep pixels; where two overlap the smaller one is on top"
+  - "categories [Other-phytoplankton, Woronichinia, Spiroides, Dinobryon] (the draft's `classes`): annotations.json has the categories 1 Other-phytoplankton (794 boxes), 2 Non-phytoplankton (1,723), 3 Woronichinia (233), 4 Spiroides (58), 5 Dinobryon (354). Non-phytoplankton is left out because readme.txt defines it as particles, debris, zooplankton or any other object that could be mistaken for phytoplankton. 1,439 annotations are read; the 8 images without a phytoplankton annotation are background planes. A species alone is the same binding with one name in categories"
+  - "rotated rectangle, which the draft did not have: 589 of the 3,162 annotations (435 of the 1,439 read here; 219 of the 293 images have one) were drawn as rectangles turned against the image's axes. Their `segmentation` is that rectangle's four corners, their `area` its area, and their `bbox` the upright box around it, of which the rectangle fills 43% (12% to 99%). The snippet raises on them until the binding chooses. Drawn on SNAP-003217-0030.tif, annotation 3 (Other-phytoplankton, a long diatom lying at an angle; bbox [398, 333, 1279, 755]) is framed tightly by the turned rectangle, and its bbox is nearly three times as large. NEEDS A HUMAN DECISION: 'rectangle' is chosen because it is what the annotator drew and it marks fewer pixels that are not the specimen (5.5% of all pixels are labelled, 7.8% with 'bbox'); `rotated: bbox` paints the upright boxes, which is what an object detector is trained on (the dataset's papers) and what the issue asked for"
+  - "label_key manual_gt-phytoplankton-instance and segmentation_type instance, from the draft: annotations.source manual -> manual_gt; class phytoplankton from the record title and the readme; one id per annotation -> instance. NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table. The planes are filled rectangles around specimens, not outlines, and a consumer must not take them for pixel-accurate masks"
+  - "label dtype uint16: harness smoke warns that it is not the record's 'unknown' (the record describes the labels as a table of boxes). The raw is uint8 as the record says"
+  - "voxel size: the snippets report None (COCO states none; a TIFF's resolution tags are a print size); the record's 330 nm is not in the files"
+  - "tested: every plane of the label (and of five other param combinations: bbox, semantic, all categories, one category) read through the snippet equals a separate per-pixel rasterisation of annotations.json. harness smoke passed, and harness crop --n 4 (seed 1) against zenodo.org made 4 crops of 4: in the crop of plane 22 (SNAP-052731-0016.tif) at x 1529 the label begins at column 1535 with id 11, the left edge of annotation 206 (Dinobryon, bbox [1535, 412, 508, 424]), the image's 11th phytoplankton annotation, over a Dinobryon colony"
+  - "not bound: the JSONs of splits/ (train/test and 5-fold lists of the same images and annotations; readme.txt: annotations.json contains all of them) and readme.txt"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

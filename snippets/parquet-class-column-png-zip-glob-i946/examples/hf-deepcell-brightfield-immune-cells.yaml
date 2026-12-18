@@ -1,0 +1,39 @@
+record: hf-deepcell-brightfield-immune-cells
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://huggingface.co/datasets/Deepcell/brightfield-immune-cells/resolve/main/images_bf_ic.zip::250514_bio_dataset_images_task2/*.png
+  params: {}
+labels:
+- snippet: parquet-class-column-png-zip-glob-i946
+  urls:
+  - https://huggingface.co/datasets/Deepcell/brightfield-immune-cells/resolve/main/embeddings_bf_ic.parquet
+  - https://huggingface.co/datasets/Deepcell/brightfield-immune-cells/resolve/main/images_bf_ic.zip::250514_bio_dataset_images_task2/*.png
+  params:
+    class_column: expected_class
+    key_column: cell_id
+    classes: [CD4 T Cells, NK Cells, Monocytes]
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: 12,000 grey PNG members of images_bf_ic.zip (record technical.arrays[0]), one per cell, stacked as zyx
+  by png-zip-grey-glob-krokicki-92 with no params, as in the draft; shape [12000, 256, 256] uint8.'
+- 'label: parquet-class-column-png-zip-glob-i946 instead of the draft''s placeholder parquet-png-column-krokicki-132,
+  which reads a column of PNG files and this table has none. The label''s urls are the table and the raw''s zip
+  glob: the new snippet takes the planes from the glob in the raw''s order and the class of each from the table.'
+- 'class_column expected_class: the column the record names as the per-image class (technical.arrays[1].alignment_notes).
+  The snippet lists the table''s columns when it is left out: cell_id, run_id, expected_class (strings) and
+  __index_level_0__ (int64).'
+- 'key_column cell_id: the column the record says joins a row to its PNG. Its values are the members'' file names
+  without the extension (1727213554383_912349010008_26_00 for 250514_bio_dataset_images_task2/1727213554383_912349010008_26_00.png);
+  the snippet finds that form itself, and all 12,000 members have a row, each a different one.'
+- 'classes [CD4 T Cells, NK Cells, Monocytes] -> ids 1, 2, 3: the order in which the record names the classes (T
+  cells, NK cells, monocytes), written as the table writes them. They are all three values the column has (4,000
+  rows each), as the snippet''s error lists them when classes is left out.'
+- 'label_key unknown-cell-semantic, segmentation_type semantic: annotations.source ''unknown'' -> unknown; the label
+  is the cell type of the one cell in each image -> class cell; a per-image class is a classification, painted over
+  the whole plane and keyed -semantic as in star-particle-class-mrc-stack-krokicki-119 and hdf5-patch-class-vector-i740.'
+- 'smoke warns "label 0: dtype uint8 is not the record''s [''unknown'']": the record gives the table no dtype.'

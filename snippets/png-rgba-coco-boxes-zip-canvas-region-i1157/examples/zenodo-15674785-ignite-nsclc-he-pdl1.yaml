@@ -1,0 +1,331 @@
+record: zenodo-15674785-ignite-nsclc-he-pdl1
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: a8a1f3d181d54a9488f933e7d20f126429a6cc74
+raw:
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/nuclei/nuclei_annotations.json
+  params:
+    glob: images/pdl1/nuclei/*.png
+    region: annotated
+    canvas:
+    - 713
+    - 690
+    oversize: skip
+    count: 110
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/nuclei/nuclei_annotations.json
+  params:
+    glob: images/pdl1/nuclei/*.png
+    region: annotated
+    larger_than:
+    - 713
+    - 690
+    canvas:
+    - 1340
+    - 1566
+    oversize: skip
+    count: 17
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/nuclei/nuclei_annotations.json
+  params:
+    glob: images/pdl1/nuclei/*.png
+    region: annotated
+    larger_than:
+    - 1340
+    - 1566
+    canvas:
+    - 4241
+    - 3808
+    count: 8
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    canvas:
+    - 654
+    - 691
+    oversize: skip
+    count: 118
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    larger_than:
+    - 654
+    - 691
+    canvas:
+    - 1372
+    - 1375
+    oversize: skip
+    count: 83
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    larger_than:
+    - 1372
+    - 1375
+    canvas:
+    - 2516
+    - 2320
+    oversize: skip
+    count: 60
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    larger_than:
+    - 2516
+    - 2320
+    canvas:
+    - 3311
+    - 3474
+    oversize: skip
+    count: 68
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    larger_than:
+    - 3311
+    - 3474
+    canvas:
+    - 4994
+    - 7295
+    count: 15
+labels:
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/nuclei/nuclei_annotations.json
+  params:
+    glob: images/pdl1/nuclei/*.png
+    region: annotated
+    canvas:
+    - 713
+    - 690
+    oversize: skip
+    count: 110
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/nuclei/nuclei_annotations.json
+  params:
+    glob: images/pdl1/nuclei/*.png
+    region: annotated
+    larger_than:
+    - 713
+    - 690
+    canvas:
+    - 1340
+    - 1566
+    oversize: skip
+    count: 17
+    boxes: instance
+  pairs_with: 1
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/nuclei/nuclei_annotations.json
+  params:
+    glob: images/pdl1/nuclei/*.png
+    region: annotated
+    larger_than:
+    - 1340
+    - 1566
+    canvas:
+    - 4241
+    - 3808
+    count: 8
+    boxes: instance
+  pairs_with: 2
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    canvas:
+    - 654
+    - 691
+    oversize: skip
+    count: 118
+    boxes: semantic
+  pairs_with: 3
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    larger_than:
+    - 654
+    - 691
+    canvas:
+    - 1372
+    - 1375
+    oversize: skip
+    count: 83
+    boxes: semantic
+  pairs_with: 4
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    larger_than:
+    - 1372
+    - 1375
+    canvas:
+    - 2516
+    - 2320
+    oversize: skip
+    count: 60
+    boxes: semantic
+  pairs_with: 5
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    larger_than:
+    - 2516
+    - 2320
+    canvas:
+    - 3311
+    - 3474
+    oversize: skip
+    count: 68
+    boxes: semantic
+  pairs_with: 6
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: png-rgba-coco-boxes-zip-canvas-region-i1157
+  urls:
+  - https://zenodo.org/records/15674785/files/images.zip
+  - https://zenodo.org/records/15674785/files/annotations.zip::annotations/pdl1/pdl1/pdl1_annotations.json
+  params:
+    glob: images/pdl1/pdl1/*.png
+    region: annotated
+    larger_than:
+    - 3311
+    - 3474
+    canvas:
+    - 4994
+    - 7295
+    count: 15
+    boxes: semantic
+  pairs_with: 7
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- 'snippet png-rgba-coco-boxes-zip-canvas-region-i1157 for the PD-L1 IHC arrays, which no snippet read (issue 1157): 8-bit
+  RGBA PNGs of 104 (nuclei) and 246 (pdl1) different sizes in images.zip, with their MS COCO boxes in a member of another
+  zip, annotations.zip. png-coco-boxes-zip-canvas-glob-i411 refuses RGBA, png-rgba-coco-boxes-zip-i768 has no canvas and
+  png-coco-folder-boxes-zip-canvas-i429 looks for the COCO file in the images'' zip. This example holds only what this snippet
+  reads: the H&E pair of the issue''s draft (tiff-png-zip-canvas-mask-values-i721, glob images/he/*_with_context.png, canvas
+  [4864, 5632], values 0..16) passed smoke in the match round and stays as drafted'
+- 'urls: images.zip (the record''s download_url) as a plain url, then the COCO file as a member of annotations.zip: annotations/pdl1/nuclei/nuclei_annotations.json
+  for raws 0-2 and labels 0-2, annotations/pdl1/pdl1/pdl1_annotations.json for raws 3-7 and labels 3-7. Their images[] list
+  exactly the 135 and 344 PNGs of images/pdl1/nuclei/ and images/pdl1/pdl1/, by file name, with height and width, so open
+  reads no PNG but the start of each array''s first'
+- 'glob images/pdl1/nuclei/*.png and images/pdl1/pdl1/*.png: the two folders of the PD-L1 part (135 and 344 PNGs in the
+  zip''s listing; the record''s path_pattern). Planes are sorted by member name, and the boxes take the glob of their images'
+- 'region annotated on every array: 32 of the 135 nuclei images (all 1024x1024) and 99 of the 344 pdl1 images (all 512x512)
+  have an annotated_xyxy [x0, y0, x1, y1] smaller than the image, e.g. patient127_nuclei_roi1.png [243, 235, 780, 788]:
+  9% to 29% of a nuclei image and 36% to 78% of a pdl1 image, the rest being context without annotations (the Zenodo page,
+  on data_overview.csv''s shape column: ''for ROIs released with non-annotated context borders, this shape refers only to
+  the annotated part of the image''). Checked: that csv''s shape equals (y1 - y0, x1 - x0) for all 479 images, so the end
+  is exclusive, and every box of the two files has pixels inside its image''s rectangle (all but 8 have their centre in
+  it). With region image the context would be background in the labels, cells without a box; with annotated a plane holds
+  the annotated rectangle and the boxes cut to it (488 nuclei and 897 pdl1 boxes are cut by a rectangle''s or an image''s
+  edge). The other 103 and 245 images state the whole image and are read whole'
+- 'nuclei in three size classes, raws 0-2: canvas [713, 690] with oversize skip (110 pictures), larger_than [713, 690] with
+  canvas [1340, 1566] and oversize skip (17), larger_than [1340, 1566] with canvas [4241, 3808] (8); 110 + 17 + 8 = 135,
+  the files of the folder. The pictures are 306x297 to 4241x3808 (height x width) and the next larger than each of the first
+  two canvases are 685x808 and 2899x2768; on one canvas [4241, 3808] (the draft''s) half of them would cover under 2% of
+  their plane, in these classes they cover 54%, 49% and 62%. The canvases are the smallest that hold each class, from the
+  snippet''s error without canvas and the sizes in images[]'
+- 'pdl1 in five size classes, raws 3-7: canvas [654, 691] with oversize skip (118: the 99 annotated rectangles, up to 435
+  high and 480 wide, and 19 images up to 654 high and 691 wide), then larger_than the class before with canvas [1372, 1375]
+  (83), [2516, 2320] (60), [3311, 3474] (68), each with oversize skip, and larger_than [3311, 3474] with canvas [4994, 7295]
+  (15); 118 + 83 + 60 + 68 + 15 = 344. They cover 41%, 60%, 38%, 81% and 45% of their planes; one canvas [4994, 7295], which
+  the draft had not measured, would hold most pictures on a few percent of it. count on every array pins these numbers,
+  so a changed zip or COCO file is noticed'
+- 'raw arrays are zcyx uint8 with c = R, G, B (record: axes yxs, 4 samples, uint8): the fourth sample is alpha, which is
+  no channel. In the four files decoded for the test (patient10_nuclei_roi1, patient127_nuclei_roi1, patient127_pdl1_roi1,
+  patient100_pdl1_roi1) every alpha is 255, so the planes hold the stored R, G, B; a pixel of alpha 0 would be 0'
+- 'labels 0-2 boxes instance, label_key manual_gt-nucleus-instance, segmentation_type instance: nuclei_annotations.json
+  has one category (1 nucleus) and 83,498 boxes, bbox [x, y, width, height] in fractional image pixels, 82,771 of them 16x16
+  and the rest smaller (the record: clipped at edges); each is filled with its 1-based number among its image''s annotations
+  (up to 7,890 an image, so uint16) over the pixels whose centre it contains. Two images have no box. NEEDS A HUMAN DECISION
+  (the issue leaves it open): the planes are filled 16x16 squares about nucleus centres, not nucleus outlines; they overlap
+  where nuclei are dense (the later box on top; 7 of the 83,498 are wholly hidden), covering 12% to 26% of a picture on
+  average, so a consumer must not take them for pixel-accurate instance masks'
+- 'labels 3-7 boxes semantic, label_key manual_gt-cell-semantic, segmentation_type semantic: pdl1_annotations.json has 845,509
+  boxes of three categories, filled with their category_id: 1 pd-l1 negative tumor cell (250,609), 2 pd-l1 positive tumor
+  cell (76,853), 3 non-tumor cell (518,047), the record''s classes pdl1:1-3; 841,225 are 16x16, up to 29,322 an image. The
+  same human decision applies: squares about cells, the later box on top where two overlap'
+- labels are uint16 (instance numbers pass 255), for which harness smoke warns that it is not the record's uint8 or unknown;
+  the record describes the boxes as a table
+- voxel size 500 nm in x and y is the record's (0.5 um/pixel; data_overview.csv's area_mm2 over its shape gives 0.485 um);
+  the PNGs' pHYs is a print density and the snippet reports none
+- 'tested on the host: harness smoke of the 16 arrays passes with an empty cache in 4 min 25 s, 19,857,234 bytes fetched
+  (the two zip directories, the two COCO files, the start of the first PNG of each of the 8 raw arrays and one plane; most
+  of the time is Zenodo''s request limit), its only warnings the uint16 of the labels. As the issue asks, images/pdl1/nuclei/patient10_nuclei_roi1.png,
+  the file i411 refused, was read (plane 0 of raw 0: 536x516 at rows 88..623 and columns 87..602 of its plane, 10 boxes),
+  and patient127_nuclei_roi1.png (plane 12 of raw 0: the 553x537 rectangle [243, 235, 780, 788] of a 1024x1024 image, 274
+  boxes), patient127_pdl1_roi1.png (plane 18 of raw 3: 319x423 of 512x512, 224 boxes) and patient100_pdl1_roi1.png (plane
+  0 of raw 7: 4994x5446, 4,357 boxes); each plane equals the file decoded apart from the snippet, cut to its rectangle and
+  centred. All 479 planes of boxes equal a separate rasterisation of the two COCO files (83,498 + 845,509 boxes)'
+- harness crop --n 4 made 4 crops of 4 in 90 seconds (9,669,125 bytes, all on plane 5 of raw 6, two placed on an annotation;
+  none rejected) and the overlay shows the squares on the stained nuclei. One crop lies mostly on the 0 beside a picture,
+  which a canvas brings with it. harness verify's only finding is 'crop.json has no licence', which the issue's record block
+  does not carry
+- 'not bound: nuclei_test_set_all_readers.json and pdl1_test_set_all_readers.json, the boxes of four and six readers on
+  the 32 and 98 test images, with categories per reader (ids 1 to 4 and 1 to 18). One plane cannot hold several readers''
+  overlapping boxes, the canonical test boxes are in the files bound, and this snippet would refuse those files as they
+  are: a glob over a folder matches images they do not list. The plain H&E ROI files stay unbound as in the draft'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written
+  by the worker names a commit that contains the snippet

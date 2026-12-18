@@ -1,0 +1,86 @@
+labels:
+- label_key: auto_pred-nucleus-instance
+  pairs_with: 0
+  params:
+    grid: https://zenodo.org/records/6560759/files/out_c00_dr10_image.tif
+  segmentation_type: instance
+  snippet: tiff-imagej-stack-z-grid-i1013
+  urls:
+  - https://zenodo.org/records/6560759/files/out_c00_dr10_label.tif
+- label_key: auto_pred-nucleus-instance
+  pairs_with: 1
+  params:
+    grid: https://zenodo.org/records/6560759/files/out_c00_dr90_image.tif
+  segmentation_type: instance
+  snippet: tiff-imagej-stack-z-grid-i1013
+  urls:
+  - https://zenodo.org/records/6560759/files/out_c00_dr90_label.tif
+- label_key: auto_pred-nucleus-instance
+  pairs_with: 2
+  params:
+    grid: https://zenodo.org/records/6560759/files/out_c90_dr10_image.tif
+  segmentation_type: instance
+  snippet: tiff-imagej-stack-z-grid-i1013
+  urls:
+  - https://zenodo.org/records/6560759/files/out_c90_dr10_label.tif
+- label_key: auto_pred-nucleus-instance
+  pairs_with: 3
+  params:
+    grid: https://zenodo.org/records/6560759/files/out_c90_dr90_image.tif
+  segmentation_type: instance
+  snippet: tiff-imagej-stack-z-grid-i1013
+  urls:
+  - https://zenodo.org/records/6560759/files/out_c90_dr90_label.tif
+raw:
+- params: {}
+  snippet: tiff-zip-member-dtype-i351
+  urls:
+  - https://zenodo.org/records/6560759/files/out_c00_dr10_image.tif
+- params: {}
+  snippet: tiff-zip-member-dtype-i351
+  urls:
+  - https://zenodo.org/records/6560759/files/out_c00_dr90_image.tif
+- params: {}
+  snippet: tiff-zip-member-dtype-i351
+  urls:
+  - https://zenodo.org/records/6560759/files/out_c90_dr10_image.tif
+- params: {}
+  snippet: tiff-zip-member-dtype-i351
+  urls:
+  - https://zenodo.org/records/6560759/files/out_c90_dr90_image.tif
+reasons:
+- 'tiff-zip-member-dtype-i351 for the four raws, as drafted: plain Zenodo URLs, uncompressed big-endian
+  ImageJ stacks, one grey uint16 page per z plane; no dtype param (the files are uint16); smoke opens
+  each as zyx [100, 258, 258] with 123.806 x 123.806 x 200 nm from the ImageJ header, matching the
+  record'
+- 'tiff-imagej-stack-z-grid-i1013 for the four labels instead of the draft''s tiff-zip-member-dtype-i351:
+  each label is stored on another z grid than its image (ImageJ slices=161, spacing=0.123806 um against
+  slices=100, spacing=0.2 um; 258 x 258 pixels of 0.123806 um in both), so the draft failed smoke
+  with ''label 0 zyx [161, 258, 258] does not match raw 0 zyx [100, 258, 258] outside c''. With it
+  smoke opens each label as zyx [100, 258, 258], 200 nm in z'
+- 'grid = the url of the label''s own image (out_X_image.tif for out_X_label.tif): the snippet takes
+  the 100 planes and the 0.2 um from that file''s ImageJ header and checks that both stacks are 258
+  x 258 and end at the same depth (last planes at 160 x 0.123806 = 19.809 um and 99 x 0.2 = 19.800
+  um below the first, 9 nm apart; tolerance half a raw plane, 100 nm); plane k of the array is stored
+  plane floor(k * 0.2 / 0.123806 + 1/2), the nearest in depth, ids unchanged, never interpolated'
+- 'z anchoring, first plane on first plane, plane k at k x spacing: taken from the deposit, where
+  each TIFF carries the header of the ICS file it was converted from (ImageJ Info) and both give
+  ''parameter origin = 0.000000'' on z with ''parameter scale'' 0.200000 (image) and 0.123806 (label).
+  The two stacks then also end 9 nm apart. Other readings (first faces at one depth, volumes centred,
+  extents stretched onto each other) choose a stored plane at most one away (124 nm) on 4 to 31 of
+  the 100 planes; the study''s Cytopacq configs on github.com were not reachable from the job and
+  were not read'
+- 'that the label is not flipped or shifted in z is measured on out_c00_dr10, not stated by the files:
+  for the five nuclei the image plane brightest over a nucleus'' footprint lies -0.27 to +0.55 um
+  (mean +0.05 um) from the centre depth of its stored label, against 3 to 11 um if the label were
+  flipped; all five ids are on the 100 planes, each with 61.9% of its voxels (100/161 planes)'
+- pairing by file name stem out_X_label.tif -> out_X_image.tif, per the record's alignment_notes
+- 'label_key auto_pred-nucleus-instance: annotations.source automatic -> auto_pred; class nucleus
+  from the record (simulated nuclei with ground truth labels); kind instance because the match agent''s
+  harness describe --binding on out_c00_dr10_label.tif found ids 1-5 with exactly one 4-connected
+  component per id on every non-empty plane; the file holds exactly the values 0 and 1..5, 185301
+  to 259348 voxels per id'
+- segmentation_type instance for the same measurement; record annotations.types is instance-segmentation
+record: zenodo-6560759-lmrg-simulated-nuclei-widefield
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c27b5ef25a4686a12b24cf8e7b4c8a563827d8c5

@@ -1,0 +1,52 @@
+record: drp-328-estaillades-hexadecane-brine-microct
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: dc11dc2f0c7e80f15f6314250a6cc7675610bb7d
+raw:
+- snippet: tiff-zip-member-inflate-planes-i922
+  urls:
+  - https://web.corral.tacc.utexas.edu/digitalporousmedia/archive/DRP-328/DRP-328_archive.zip::DRP-328/Estaillades
+    carbonate/0fw_subvolume/0fw_subvolume_FILTERED.tif
+  params:
+    z_last: 99
+labels:
+- snippet: tiff-zip-member-inflate-planes-i922
+  urls:
+  - https://web.corral.tacc.utexas.edu/digitalporousmedia/archive/DRP-328/DRP-328_archive.zip::DRP-328/Estaillades
+    carbonate/0fw_subvolume/0fw_subvolume_SEGMENTED.tif
+  params:
+    z_last: 99
+    class_id: 1
+  pairs_with: 0
+  label_key: unknown-brine-semantic
+  segmentation_type: binary
+- snippet: tiff-zip-member-inflate-planes-i922
+  urls:
+  - https://web.corral.tacc.utexas.edu/digitalporousmedia/archive/DRP-328/DRP-328_archive.zip::DRP-328/Estaillades
+    carbonate/0fw_subvolume/0fw_subvolume_SEGMENTED.tif
+  params:
+    z_last: 99
+    class_id: 2
+  pairs_with: 0
+  label_key: unknown-hexadecane-semantic
+  segmentation_type: binary
+reasons:
+- 'Only the 0fw experiment is bound, and of it the first 100 planes (z_last 99, z_first left at 0): every zip
+  member is deflated and the host sends about 18-19 MB a minute, so the raw member (2,230,043,796 bytes stored,
+  about 2.2 MB a plane) cannot be staged whole inside a job. tiff-zip-member-inflate-planes-i922 inflates it from
+  the zip only as far as the planes asked for: planes 0-99 cost at most about 225 MB, some 12 minutes. The run
+  starts at plane 0 because every plane before z_first is inflated on the way to it. The other fw experiments,
+  the dry and the wet scan are left out for the same reason.'
+- 'Raw: 0fw_subvolume_FILTERED.tif is the record''s sample raw (technical.sample.urls), uint16, 1000x1000 pages
+  of one LZW strip each, each page''s IFD after its strip (read from the file: first IFD at byte 2,434,540, the
+  next two 2,434,798 and 2,434,362 bytes on), zyx per record.technical.arrays.'
+- 'Labels: 0fw_subvolume_SEGMENTED.tif is a semantic class-id map (record: encoding semantic-ids, values {0,1,2}
+  measured on this file) with the same page layout; class_id returns the binary mask of one id, one label array
+  per pore-space phase, under the same z_last as the raw so that each lies on the raw''s grid.'
+- 'class_id 1 = brine, class_id 2 = hexadecane: record.technical.arrays classes (0 rock grain, 1 brine, 2
+  hexadecane) and the deposit''s DRP-328_metadata.json: ''For the segmented image, the rock grain = 0, brine = 1,
+  and hexadecane = 2.'' Id 0 (rock grain) is the background and is not bound.'
+- 'label_key unknown-<class>-semantic: annotations.source is unknown (the metadata names no segmentation method)
+  -> provenance ''unknown''; class slugs brine and hexadecane from the record''s classes; a binary mask folds to
+  ''semantic'' in the key while segmentation_type stays binary.'
+- 'pairs_with 0: the SEGMENTED volume has the same BoundingBox and 1000x1000 pages as the FILTERED volume of the
+  same experiment (record alignment: same-grid).'

@@ -1,0 +1,12 @@
+name: nifti-volumes-grid-glob-i649
+spec_version: 1
+summary: "A set of single-file NIfTI-1 volumes of one shape and dtype (.nii.gz or .nii), each file an independent 3D volume (e.g. 300x300x300 training patches), tiled side by side in y and x into one grid: zyx (nz, rows * ny, columns * nx), yx for 2D files. z is each file's own z, never joined across files. Each url is a file, a `<dir url>/::<glob>` over an HTTP directory index, or (with params.glob) a text file list such as a BioStudies .tsv, whose paths the glob chooses, so one array takes several folders; file k (url order, then name order) is the tile at row k // columns, column k % columns, and tiles after the last file are 0. Opening reads the lists or indexes and the first file's header only; a read fetches the files whose tiles its box touches, a gzip file whole. Header parsed by the snippet (no nibabel), scl_slope/scl_inter applied. One url that is one file is that volume alone."
+formats: [nifti]
+containers: [http]
+params:
+  glob: {type: str, required: false, doc: "set it when the urls are text file lists, not files or folders: each url is then a list that names one file a line, in its first tab-separated cell, as a path below the list's own folder (a BioStudies file list, <study>/Files/<name>.tsv), and glob is the fnmatch pattern over those paths (`*` also crosses `/`) that chooses the tiles, sorted by path, e.g. '*.nii.gz' or '*/sample1/*.nii.gz'. One fetch per list, whatever the number of folders, and no directory index is read. A pattern that matches nothing lists the list's folders with their file counts; reason required in binding"}
+  columns: {type: int, required: false, doc: "tiles per grid row, 1 or more; file k sits at row k // columns, column k % columns. Default: the smallest square that holds all files, ceil(sqrt(N)) (50 for 2,500 files). A value of N or more gives one row of N tiles and no fill; reason required in binding"}
+  stored_values: {type: bool, required: false, doc: "true to return the stored numbers in the stored dtype, without each header's scl_slope and scl_inter (e.g. integer labels whose header scaling is known to be wrong, or a set where only some files carry a scaling); reason required in binding"}
+requires: [numpy]   # no nibabel (not on the allowlist): the header is parsed in snippet.py, gzip is stdlib
+tested_on: [s-biad3281-selma3d-2026-isolated-patches-unannotated]
+supersedes: null

@@ -1,0 +1,31 @@
+record: zenodo-215600-axonal-boutons-two-photon
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+- snippet: tiff-stack-projection-png-masks-zip-i811
+  urls:
+  - "https://zenodo.org/records/215600/files/Data.zip::Data/* data/Image*.tif"
+  params:
+    projection: mean
+    key: 'Image(\d+)(?:-labels)?\.\w+'
+labels:
+- snippet: tiff-stack-projection-png-masks-zip-i811
+  urls:
+  - "https://zenodo.org/records/215600/files/Data.zip::Data/* data labels/Image*-labels.png"
+  params:
+    key: 'Image(\d+)(?:-labels)?\.\w+'
+    partner:
+    - "https://zenodo.org/records/215600/files/Data.zip::Data/* data/Image*.tif"
+  pairs_with: 0
+  label_key: manual_gt-synapse-semantic
+  segmentation_type: binary
+reasons:
+- "tiff-stack-projection-png-masks-zip-i811 for both arrays: each raw file is a 3D stack (10 to 73 pages of 512 x 512 uint16) and its label ONE 2D 512 x 512 PNG of filled boxes, so they share no grid until the stack is reduced to a plane. The snippet reads each stack as its projection over z and each PNG as stored, one file per z plane: raw zyx 100 x 512 x 512 float32, label zyx 100 x 512 x 512 uint8. The draft's pair (tiff-pages-staged-i383 + png-image) failed with 'label 0 yx [512, 512] does not match raw 0 zyx [25, 512, 512]', and tiff-png-zip-canvas-mask-values-i721 refuses a TIFF of more than one page"
+- "urls: one glob per array over Data.zip. 'Data/* data/Image*.tif' matches the 20 stacks of 'Data/Test data/' and the 80 of 'Data/Training data/' (and no label: they are .png); 'Data/* data labels/Image*-labels.png' the 20 + 80 masks. The zip holds exactly these 200 files (record technical.layout; the snippet's listing agrees). The draft bound Image1 only; this is the full set its third reason describes"
+- "projection mean: the record's alignment_notes say the paper applies its method to mean intensity projections, so the boxes are taken to annotate the mean projection. NOT confirmed in the paper (doi 10.1371/journal.pone.0183309), which could not be opened from the job that wrote this binding, and the Zenodo page says only that 'the labels are in form of ground-truth binary images of the same size, in which the corresponding synapses have been labelled as boxes': a reviewer should confirm it. What was measured: on the mean projection the masks as stored lie on bright structure in all 100 images (mean under the mask 1.5 to 9.9 times the mean outside, median 4.1), the stored orientation beats the 7 flips and transpositions in 97 images, and an image's own mask beats its neighbour's in 99 of 99. A box marks an x/y position and lies on the same pixels of a max projection; 'max' is a change of this param, not of the snippet"
+- "key 'Image(\\d+)(?:-labels)?\\.\\w+' on both arrays: the number N of ImageN.tif and ImageN-labels.png is what a stack and its mask share (record alignment_notes; draft: 'paired by the number N'). N is 1..20 in 'Test data' and 21..100 in 'Training data', each once, so the key is unique across the two folders and plane z is image N = z + 1 in both arrays: planes 0-19 are the test set, 20-99 the training set. Digit runs compare as numbers (Image9 before Image10), which the zip's name order does not give"
+- "partner on the label (the raw's urls): open fails unless the masks and the stacks have the same keys, so a missing or extra file cannot shift the masks against the stacks; without it only the count of files (the shape check) ties them"
+- "raw dtype float32, not the record's uint16 (a smoke warning): the mean of a stack's pages is not rounded (25 pages give fractions of a grey level; projection maxima are 84 to 2293 over the 100 images)"
+- "voxel size: the snippet reports y = x = 147.027 nm, from the Prairie View OME-XML that 56 of the 100 stacks keep in their ImageJ slice labels (PhysicalSizeX/Y 0.147027 um; the other 44 state none, none states another), matching the record's 147. The array's z counts files and has no size: the record's z of 1000 nm is the step inside a stack (the files state 1, 2 or 3 um) and does not describe this axis"
+- "label_key manual_gt-synapse-semantic and segmentation_type binary, from the draft: annotations.source manual -> manual_gt; the boxes mark synaptic boutons -> synapse; encoding binary -> semantic. All 100 masks are grey uint8 holding exactly {0, 255}, read as stored"
+- "snippets_commit is the commit before this snippet's own (a binding cannot name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

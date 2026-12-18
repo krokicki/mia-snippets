@@ -1,0 +1,60 @@
+record: zenodo-17335417-s3d-dendritic-spines-two-photon
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 9d4d5088ee48c0c91d27852176a158328ccaaef6
+raw:
+  # raw 0: the 551 layer PNGs of the valid split (22 volumes), zyx (551, 512, 512) uint8
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls:
+      - "https://zenodo.org/api/records/17335417/files/S3D.zip/content::S3D/valid/*.png"
+    params: {}
+  # raw 1: the 331 layer PNGs of the test split (16 volumes), zyx (331, 512, 512) uint8
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls:
+      - "https://zenodo.org/api/records/17335417/files/S3D.zip/content::S3D/test/*.png"
+    params: {}
+  # raw 2: the 2676 layer PNGs of the train split (121 volumes), zyx (2676, 512, 512) uint8
+  - snippet: png-zip-grey-glob-krokicki-92
+    urls:
+      - "https://zenodo.org/api/records/17335417/files/S3D.zip/content::S3D/train/*.png"
+    params: {}
+labels:
+  # label 0: the 1136 boxes of valid.csv on the planes of their PNGs, zyx (551, 512, 512) uint32
+  - snippet: csv-split-boxes-png-planes-i907
+    urls:
+      - "https://zenodo.org/api/records/17335417/files/S3D.zip/content::S3D/annotations/valid.csv"
+      - "https://zenodo.org/api/records/17335417/files/S3D.zip/content::S3D/valid/*.png"
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-dendritic_spine-instance
+    segmentation_type: instance
+  # label 1: the 883 boxes of test.csv, zyx (331, 512, 512) uint32
+  - snippet: csv-split-boxes-png-planes-i907
+    urls:
+      - "https://zenodo.org/api/records/17335417/files/S3D.zip/content::S3D/annotations/test.csv"
+      - "https://zenodo.org/api/records/17335417/files/S3D.zip/content::S3D/test/*.png"
+    params: {}
+    pairs_with: 1
+    label_key: manual_gt-dendritic_spine-instance
+    segmentation_type: instance
+  # label 2: the 10585 boxes of train.csv, zyx (2676, 512, 512) uint32
+  - snippet: csv-split-boxes-png-planes-i907
+    urls:
+      - "https://zenodo.org/api/records/17335417/files/S3D.zip/content::S3D/annotations/train.csv"
+      - "https://zenodo.org/api/records/17335417/files/S3D.zip/content::S3D/train/*.png"
+    params: {}
+    pairs_with: 2
+    label_key: manual_gt-dendritic_spine-instance
+    segmentation_type: instance
+reasons:
+  - "raw 0 (unchanged from the draft, which passes smoke alone): png-zip-grey-glob-krokicki-92 over S3D/valid/*.png, because the PNGs are a mix of grey and grey stored as RGB with three identical samples (record technical.arrays[0].alignment_notes; of 12 files decoded here 4 are grey and 8 RGB with identical samples), which that snippet reads as one grey plane per file, zyx (551, 512, 512) uint8"
+  - "raw 1 and raw 2: the test and train folders in the same way, (331, 512, 512) and (2676, 512, 512). The draft bound valid alone; the report names the tables of the three splits, S3D/annotations/{train,valid,test}.csv, each for the PNGs of S3D/<split>/. The three raws are all 3,558 PNGs of the zip"
+  - "an array is a split's folder, as in the draft: its planes are the folder's PNGs sorted by member name, so the layers of one volume s3d_fov<NNN>_tp<T> follow each other in layer order (three digits throughout, no gaps inside a volume in the zip's listing) and the volumes follow each other; z is not continuous from one volume to the next. One volume is bound instead by its own glob in the raw and after the table (S3D/valid/s3d_fov112_tp2_layer*.png, 21 planes): the snippet then leaves out the table's rows of the split's other volumes"
+  - "labels with csv-split-boxes-png-planes-i907 instead of the draft's png-zip-csv-path-boxes-krokicki-124, which reads headerless tables (its error is in the issue). The tables have a header whose order differs (train.csv and valid.csv id,filename,xmin,ymin,xmax,ymax; test.csv filename,xmin,ymin,xmax,ymax,id), so the snippet finds the columns by name. csv-filename-boxes-plane-files-i891, merged after the commit the match ran on, reads valid.csv and test.csv on these urls but refuses train.csv (row 10580 has the id -1), raises on a table that holds more stacks than the urls, and takes the corners as pixels and not as edges"
+  - "label urls: the split's table, then the raw's url unchanged; the draft had the zip as the url and glob, tables and boxes as params, which this snippet does not have. Of the images the snippet reads the names (the zip's directory, expanded and sorted as the raw's snippet does) and the IHDR of the first PNG, which gives the 512 x 512 grid that the table does not state"
+  - "no params (the draft had boxes: instance): the fill is always id + 1. id is the spine's track number through the layers of its volume (record technical.arrays[1].alignment_notes: a spine identity shared by the boxes of the same spine across layers), it starts at 0, which is background in a label, and it is counted anew in every volume. So value v on a plane is the spine with id v - 1 of that plane's volume, one value through the layers the spine is boxed on (1 to 18 layers, in the tables 2,453 spines), and the same value in two volumes of a split is two spines. Values are 1..55 in valid, 1..99 in test and 1..320 in train"
+  - "train.csv row 10580 has the id -1 (s3d_fov091_tp1_layer005.png, a box of 13 x 14 pixels on a spine): a box without a track. The snippet gives it a value of its own, 321, the first after the table's largest (id 319 is value 320); it is the only such row in the three tables"
+  - "box edges: xmin, ymin, xmax, ymax are edges in pixels, x across (columns) and y down (rows), not pixel indices: over the three tables they run from 0 (twice a little under, -1.06 and -0.92) to exactly 512.0 (24 times) and never beyond, on planes of 512 x 512, three in five of them whole numbers and the others fractions. A box is every pixel its inside reaches into, columns floor(xmin)..ceil(xmax)-1 and rows floor(ymin)..ceil(ymax)-1, cut at the image's edge. Checked on the pixels of 8 planes with boxes (37 boxes): the raw's mean inside the boxes is 14 to 118, against 8 to 40 with x and y exchanged and 8 to 21 over the whole plane, and drawn on the planes the boxes frame the spines beside the dendrite"
+  - "planes without rows are background: 266 of the 551 valid planes, 152 of 331 in test and 918 of 2676 in train carry no box, among them every plane of the volumes that the tables have no row for (5 of 22 in valid, 2 of 16 in test, 18 of 121 in train). The tables do not say whether such a volume was looked at and holds no spine; the report takes PNGs that no row names as all-background planes, and so does this binding"
+  - "label_key manual_gt-dendritic_spine-instance and segmentation_type instance (from the draft): manual annotations of dendritic spines, one id per spine. The labels are filled boxes, not outlines: two boxes overlap in places (the smaller one is on top), and the dendrites are background"
+  - "voxel size: the snippets report None (the tables state none and a PNG's pHYs is not a pixel size); the record's 107.5 x 107.5 x 500 nm is from the paper"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

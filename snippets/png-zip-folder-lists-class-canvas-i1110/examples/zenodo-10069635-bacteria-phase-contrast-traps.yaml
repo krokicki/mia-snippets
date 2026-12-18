@@ -1,0 +1,75 @@
+record: zenodo-10069635-bacteria-phase-contrast-traps
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+# raw 0: the phase-contrast frames of the 3,396 trap folders that one selection list names, one frame per z plane
+# at the top left of a 1500 x 54 canvas: zyx (106811, 1500, 54) uint16. z is the name order of the files (trap
+# folder, then frame number), i.e. the time-lapses of the traps one after the other, not depth
+- snippet: png-zip-folder-lists-class-canvas-i1110
+  urls:
+  - https://zenodo.org/records/10069635/files/replication_package_revision_2.zip::replication_package_revision_2/data/img/selections/selected_traps_*/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 1221
+    conflicting: 1
+    count: 106811
+labels:
+# label 0: the species of each trap, from the list that names it, over the height x width of each frame and 0
+# beyond: 1 = Enterococcus faecalis (488), 2 = Escherichia coli (CY3), 3 = Klebsiella pneumoniae (cy5),
+# 4 = Pseudomonas aeruginosa (txr); 5 = empty trap is on no plane (see reasons)
+- snippet: png-zip-folder-lists-class-canvas-i1110
+  urls:
+  - https://zenodo.org/records/10069635/files/replication_package_revision_2.zip::replication_package_revision_2/data/img/selections/selected_traps_*/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 1221
+    conflicting: 1
+    count: 106811
+    classes: {single_species_loc_488: 1, single_species_loc_CY3: 2, single_species_loc_cy5: 3, single_species_loc_txr: 4, single_species_loc_empty: 5}
+  pairs_with: 0
+  label_key: unknown-bacterial_species-semantic
+  segmentation_type: semantic
+reasons:
+- 'png-zip-folder-lists-class-canvas-i1110 for raw and label: the record''s label array is 35 text lists in the zip
+  (data/img/selections/selected_traps_EXP-<exp> AST FISH <date>/single_species_loc_{488,CY3,cy5,txr,empty}), each
+  with one trap folder path per line, relative to replication_package_revision_2/data/img/; the list a trap is in
+  is its class. The snippet reads the lists, takes the frames of the listed folders as planes and gives the
+  list''s id on the same planes, so raw and label share one set of files. The draft''s raw (png-zip-canvas-glob-i323)
+  takes its planes from a glob and centres each frame, which the label could not follow plane by plane once a
+  trap is left out'
+- 'urls: one glob url over the 35 lists (the record''s label path_pattern, anchored at
+  replication_package_revision_2/data/img/selections/); the same on raw and label. root is left at its default:
+  the listed paths lie under one prefix of the zip, replication_package_revision_2/data/img/, which the snippet
+  finds'
+- 'frames phase-[0-9][0-9].png: the record''s raw array (phase-00.png ... of each trap folder, 30 to 35 per
+  trap); it leaves out the five fluor-*.png of each folder (role other; fluor-phaseFast.png is a phase image
+  taken at the end-point, not a frame of the time-lapse)'
+- 'canvas [1500, 54]: the frames differ in size (record: shape_varies true, sampled 1483x52) and an array has one
+  shape. The record states the bound (alignment_notes: ''crops are 50-54 px wide and 1400-1500 px high (paper)''),
+  and the snippet''s answer to this binding without canvas agrees with it: ''canvas [1493, 54] holds the first
+  frame of 48 of the 3396 folders (every 71th in plane order): heights 1410 to 1493, widths 50 to 54''. It is not
+  measured over all 106,811 frames: a header per frame is a request per frame, and the host answered about five
+  requests a minute while this was written. A frame larger than the canvas raises with its size when its plane is
+  read; frames sit at the top left of their planes, so a larger canvas would move no pixel'
+- 'absent 1221: the lists name 4,618 different folders and the zip holds frames for 3,397 of them. The 1,221
+  others are all named by single_species_loc_empty lists and by no other: the deposit holds no folder for the
+  traps selected as empty. They have no plane'
+- 'conflicting 1: Cropped-png-EXP-20-BV6127 AST FISH 201117/Pos121/trap-01_id-1635-01 (32 frames) is named by
+  single_species_loc_488 and by single_species_loc_empty of the same experiment. The lists do not say which holds,
+  so the trap is left out of raw and label alike; it is the only folder with frames that an empty list names'
+- 'count 106811: the 106,843 phase frames of the 3,397 trap folders (the draft''s raw, and every trap folder is in
+  a list) less the 32 of the conflicting trap; by list: 488 21,400, CY3 23,989, cy5 40,213, txr 21,209. A
+  changed zip or list then fails at open instead of shifting z'
+- 'classes: the id of a list''s file name, in the order of the record''s classes (488 = Enterococcus faecalis,
+  CY3 = Escherichia coli, cy5 = Klebsiella pneumoniae, txr = Pseudomonas aeruginosa, empty = empty trap). The
+  snippet asks an id for every list among the urls, so single_species_loc_empty has 5, but no plane carries it:
+  the empty traps have no frames in the zip (absent) and the one that has is conflicting. 0 is the plane beyond a
+  frame'
+- 'label_key unknown-bacterial_species-semantic, segmentation_type semantic: the label is one class id per trap,
+  spread over the frame (the record: encoding other; a class per trap, not an outline of the cells), so ids are
+  classes, not instances; source unknown because the record gives none for the lists (the species were derived
+  from the end-point FISH images and the traps selected into the lists; whether by hand or by rule is not said);
+  the class slug names what the ids are, the species of the bacteria in the trap'
+- 'voxel size: the PNGs carry none that the snippet reads; the record gives 30.303 nm in x and y from the paper'

@@ -1,0 +1,62 @@
+record: s-biad2844-mouse-brain-ventricle-lightsheet
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 386f1f6d1ad01a549d9dd17b2e90b78e6f3a91ca
+raw:
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/844/S-BIAD2844/Files/P8%20Brains/Hydro/Hydro%203.zip::*/max/planes/zproj_max_c*_z*.tif
+  params:
+    key: zproj_max_c(?P<c>\d+)_z(?P<z>\d+)\.tif$
+labels:
+- snippet: arivis-objects-masks-tiff-plane-files-i890
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/844/S-BIAD2844/Files/P8%20Brains/Hydro/Hydro%203.zip::Hydro 3/Arivis file/P8hydro3.objects
+  params:
+    objects:
+    - 3rd
+    - 4th
+    - Latright
+    - Latleft
+    absent:
+    - 3rd
+    - 4th
+    images:
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/844/S-BIAD2844/Files/P8%20Brains/Hydro/Hydro%203.zip::*/max/planes/zproj_max_c*_z*.tif
+    key: zproj_max_c(?P<c>\d+)_z(?P<z>\d+)\.tif$
+  pairs_with: 0
+  label_key: manual_gt-ventricle-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: unchanged from the draft. key reads c and z from <brain>/max/planes/zproj_max_c0{0,1}_z00NN.tif, one single-page
+  uint16 yx TIFF per plane and channel, so the array is zcyx (64, 2, 2541, 2143). Channel 00 = Lycopersicon esculentum
+  lectin (vasculature), channel 01 = TO-PRO-3 (nuclei), per the record''s alignment_notes (study docx).'
+- Only Hydro 3.zip (the record's sample, 340.9 MB) is bound; the record says shape varies between brains.
+- 'label with arivis-objects-masks-tiff-plane-files-i890, written for this issue: the manual annotation exists only
+  as the arivis Vision4D objects file Hydro 3/Arivis file/P8hydro3.objects (SQLite, 770,048 bytes), which no other
+  snippet reads. It stores each drawn outline filled, as runs of pixels per row of one plane (Geometries.Type_Id
+  7), 94 segments in two groups the annotator named: Latright (46 segments on planes 6..51, 2,046,767 pixels) and
+  Latleft (48 segments on planes 5..46, 578,306 pixels). The decoded pixel count of each of the 94 segments equals
+  Vision4D''s own VoxelCount in P8hydro3-features.xlsx.'
+- 'label images and key: the urls and the key of raw 0, copied, so the label''s planes are raw 0''s planes in its
+  order (z key as a number); the objects file states no image size. The label is zyx (64, 2541, 2143) uint8 and
+  pairs_with 0.'
+- 'label, plane and pixel mapping (the snippet''s fixed reading): a segment''s Bounds_Z1 counts planes from 0 and
+  is the z index; x and y are pixel columns and rows from 0. P8hydro3-features.xlsx gives ''First, Plane'' 7 and
+  ''Z1, Bounding Box (Pixel)'' 6 for the segment whose Bounds_Z1 is 6 (Vision4D numbers planes from 1), and pixel
+  bounds equal to Bounds_X/Y. The document''s header in P8hydro3.metadata says 64 planes of 2143 x 2541 pixels,
+  2 channels, 16 bit, imported from file: the 128 TIFFs. Looked at on channel 1: the masks of planes 6, 21 and 44
+  lie on the dark ventricle lumen of TIFF planes 6, 21 and 44; the mask of plane 19 laid on TIFF plane 44 (a reversed
+  order) does not. Channel 1 is faint here (values 100..132), so a shift of one plane could not be told apart by
+  intensity; that rests on the feature table.'
+- 'label objects [3rd, 4th, Latright, Latleft] with absent [3rd, 4th]: ids 1 = 3rd ventricle, 2 = 4th ventricle,
+  3 = right lateral, 4 = left lateral. The 12 ventricle files looked at across the dataset (P8 control and hydro,
+  adult conventional and GF) name their groups exactly 3rd, 4th, Latright and Latleft (their tags are misspelt in
+  places, so names are used), so this one list gives every brain the same ids. This brain''s file has no 3rd and
+  no 4th group, hence absent: its label holds 3 and 4 only, and its 3rd and 4th ventricles are not annotated (they
+  read as background).'
+- 'label: ''Region #001'' of the file (a region on plane 31 with no stored geometry; the feature table gives it
+  the pixel count of its 1072 x 1083 bounding box) is not a ventricle and is not drawn.'
+- 'label_key manual_gt-ventricle-semantic: the record says the ventricles were outlined by hand; the class comes
+  from the file''s group names, all of them ventricles. segmentation_type semantic: a pixel holds the id of its
+  ventricle, and the segments of one ventricle are not told apart.'
+- 'the label dtype warning is expected: the record gives the label''s dtype as unknown; the painted ids are uint8.'

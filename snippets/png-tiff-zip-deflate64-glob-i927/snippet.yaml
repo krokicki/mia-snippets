@@ -1,0 +1,10 @@
+name: png-tiff-zip-deflate64-glob-i927
+spec_version: 1
+summary: "Images of one height and width (8- or 16-bit grey, or RGB read as c), chosen by glob from the members of a zip whose members are stored, Deflate (method 8) or Deflate64 (method 9, which zipfile and io's member reading refuse and the snippet inflates itself), one image per z plane sorted by member name -> zyx (grey) or zcyx (RGB), access plane. A member is a PNG or a one-page TIFF by its first bytes, whatever its name ends in (the zip it was written for holds tifffile TIFFs named .png among its PNGs). The zip is read by range: its directory at open, a member's bytes when its plane is read, each checked against the directory's size and CRC-32. A missing glob match lists what the zip holds; palette, alpha and 1/2/4-bit images, a member that is neither format and a file of another size raise, stating what the file is."
+formats: [png, tiff]
+containers: [zip, http]
+params:
+  glob: {type: str, required: true, doc: "fnmatchcase pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'ID*.png'; every match is one z plane, sorted by name as strings (ID0.png, ID1.png, ID10.png, ID100.png, ...). It must leave out members that are not images; a zip with no match raises with the number of its files by ending and its first names"}
+requires: [numpy, imagecodecs, tifffile]
+tested_on: [zenodo-11656716-infection-inspection-ecoli-cipro]
+supersedes: null

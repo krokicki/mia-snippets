@@ -1,0 +1,11 @@
+name: tiff-rgb-wsi-7z-member-i1034
+spec_version: 1
+summary: The full-resolution image (first IFD) of one whole-slide TIFF that is a member of a large solid 7z archive (one file, or volumes .7z.001, .7z.002, ...), as cyx (colour samples as c) or yx - JPEG tiles or strips, RGB or YCbCr. Nothing is fetched whole, neither the archive nor the member - the archive is read by range, and the bytes a read needs (the TIFF header, its first IFD, the tiles under a region) are unpacked from the 64 MiB blocks 7-Zip cuts an LZMA2 folder into, each found in the packed bytes by guessing and told by what the TIFF says lies in it (a member's first bytes, the IFD, the first and last bytes of its JPEG tiles). One slide per array (slides differ in shape) - `members` names it, or is a glob with `index`. Voxel size from the resolution tags.
+formats: [tiff]
+containers: [http]
+params:
+  members: {type: str, required: false, doc: "needed (not marked required so that the snippet's own error can list what the archive holds when it is missing): the full name of one member of the 7z archive, e.g. 'WSI/0_lm/AI4SKIN_HCUV_102_A.tif', or a glob over the names (fnmatch syntax, case-sensitive, * also crosses /) with `index`. The urls are the plain urls of the archive (of every volume of it), never <url>::<member>"}
+  index: {type: int, required: false, doc: "only where `members` is a glob that matches several members: the 0-based place, in name order, of the one slide this array is; the error of a glob without it lists the matches with their places. Bind one raw per slide; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [figshare-27118035-ai4skin-cutaneous-spindle-cell-wsi]
+supersedes: null

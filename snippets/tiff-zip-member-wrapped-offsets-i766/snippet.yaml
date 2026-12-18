@@ -1,0 +1,10 @@
+name: tiff-zip-member-wrapped-offsets-i766
+spec_version: 1
+summary: One TIFF stack (multi-page or single page; plain, ImageJ or OME) that is a member of a zip, `<zip url>::<member>`, where the zip may be longer than 4 GiB and written without zip64 records (macOS Archive Utility), so that the offsets in its directory have wrapped at 2^32 and `io.open`/`io.fetch` of the member fail (416, no local file header) or reach only the members in the zip's last 4 GiB. The snippet reads the zip's central directory itself, by range, restores a member's offset by the multiple of 2^32 at which the local file header carries the member's name, and reads the member there - a stored one by range, a deflated one inflated in place through inflater states kept every few MiB (length and CRC checked), never staged and never held whole in memory. Ordinary and zip64 zips read the same way. A plain multi-page TIFF's pages are z (zyx); the file's dtype is kept. A member the zip does not hold, or a url without one, fails with the zip's TIFF files listed folder by folder.
+formats: [tiff, ome-tiff]
+containers: [zip, http]
+params:
+  axes: {type: str, required: false, doc: "override when the TIFF's own axes are wrong: one czyx letter per axis of tifffile's series[0] after its size-1 axes (other than y/x) are dropped. Without it a plain multi-page TIFF (tifffile IYX) is zyx; `cyx` when its pages are channels. A wrong number of letters fails at open with the file's axes and shape; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [bbbc046-filodata3d-synthetic-filopodia]
+supersedes: null

@@ -1,0 +1,120 @@
+record: figshare-17125025-emds-6-microorganisms
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: f4c75e5c1aff884eac65447649c468a186f03cf6
+raw:
+  # raw 0: 469 images no larger than 338 x 507
+  - snippet: png-rar5-suffix-paired-threshold-masks-i968
+    urls: ["https://ndownloader.figshare.com/files/31660352"]
+    params:
+      members: "EMDS-6/EMDS5-Original/*/*.png"
+      pair_members: "EMDS-6/EMDS5-Ground Truth/*/*-GTM.png"
+      pair_suffix: "-GTM"
+      size: canvas
+      fits: [338, 507]
+      staged: true
+  # raw 1: 269 larger images no larger than 512 x 768
+  - snippet: png-rar5-suffix-paired-threshold-masks-i968
+    urls: ["https://ndownloader.figshare.com/files/31660352"]
+    params:
+      members: "EMDS-6/EMDS5-Original/*/*.png"
+      pair_members: "EMDS-6/EMDS5-Ground Truth/*/*-GTM.png"
+      pair_suffix: "-GTM"
+      size: canvas
+      fits: [512, 768]
+      skip_fitting: [338, 507]
+      staged: true
+  # raw 2: 76 larger images no larger than 1024 x 1280
+  - snippet: png-rar5-suffix-paired-threshold-masks-i968
+    urls: ["https://ndownloader.figshare.com/files/31660352"]
+    params:
+      members: "EMDS-6/EMDS5-Original/*/*.png"
+      pair_members: "EMDS-6/EMDS5-Ground Truth/*/*-GTM.png"
+      pair_suffix: "-GTM"
+      size: canvas
+      fits: [1024, 1280]
+      skip_fitting: [512, 768]
+      staged: true
+  # raw 3: the 26 largest images, on [2592, 2766]
+  - snippet: png-rar5-suffix-paired-threshold-masks-i968
+    urls: ["https://ndownloader.figshare.com/files/31660352"]
+    params:
+      members: "EMDS-6/EMDS5-Original/*/*.png"
+      pair_members: "EMDS-6/EMDS5-Ground Truth/*/*-GTM.png"
+      pair_suffix: "-GTM"
+      size: canvas
+      skip_fitting: [1024, 1280]
+      staged: true
+labels:
+  - snippet: png-rar5-suffix-paired-threshold-masks-i968
+    urls: ["https://ndownloader.figshare.com/files/31660352"]
+    params:
+      members: "EMDS-6/EMDS5-Ground Truth/*/*-GTM.png"
+      pair_members: "EMDS-6/EMDS5-Original/*/*.png"
+      suffix: "-GTM"
+      size: canvas
+      fits: [338, 507]
+      threshold: 128
+      rgb: mean
+      staged: true
+    pairs_with: 0
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-suffix-paired-threshold-masks-i968
+    urls: ["https://ndownloader.figshare.com/files/31660352"]
+    params:
+      members: "EMDS-6/EMDS5-Ground Truth/*/*-GTM.png"
+      pair_members: "EMDS-6/EMDS5-Original/*/*.png"
+      suffix: "-GTM"
+      size: canvas
+      fits: [512, 768]
+      skip_fitting: [338, 507]
+      threshold: 128
+      rgb: mean
+      staged: true
+    pairs_with: 1
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-suffix-paired-threshold-masks-i968
+    urls: ["https://ndownloader.figshare.com/files/31660352"]
+    params:
+      members: "EMDS-6/EMDS5-Ground Truth/*/*-GTM.png"
+      pair_members: "EMDS-6/EMDS5-Original/*/*.png"
+      suffix: "-GTM"
+      size: canvas
+      fits: [1024, 1280]
+      skip_fitting: [512, 768]
+      threshold: 128
+      rgb: mean
+      staged: true
+    pairs_with: 2
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: binary
+  - snippet: png-rar5-suffix-paired-threshold-masks-i968
+    urls: ["https://ndownloader.figshare.com/files/31660352"]
+    params:
+      members: "EMDS-6/EMDS5-Ground Truth/*/*-GTM.png"
+      pair_members: "EMDS-6/EMDS5-Original/*/*.png"
+      suffix: "-GTM"
+      size: canvas
+      skip_fitting: [1024, 1280]
+      threshold: 128
+      rgb: mean
+      staged: true
+    pairs_with: 3
+    label_key: manual_gt-microorganism-semantic
+    segmentation_type: binary
+reasons:
+  - "png-rar5-suffix-paired-threshold-masks-i968 instead of the draft's png-rar5-paired-value-masks-i422: the record's only data URL is one RAR 5 archive (not solid; 805 PNG members stored, 875 compressed with method 3), and its 840 masks are PNGs of three kinds in one folder tree, 424 8-bit RGB, 415 8-bit grey and 1 8-bit grey with alpha, which i422 and png-rar5-glob-i525 refuse as not one array. This snippet reads them as one binary mask, pairs the files by name less a suffix, and unpacks RAR compression with the same RAR 5 reader, checking each member against the CRC-32 of its header"
+  - "urls are the archive's plain url and the files are named by params.members, as in the draft: RAR members are not addressable as <url>::<member>"
+  - "members as drafted, from the record's path patterns: raw EMDS-6/EMDS5-Original/*/*.png, labels EMDS-6/EMDS5-Ground Truth/*/*-GTM.png"
+  - "pair_members with pair_suffix '-GTM' on the raws and suffix '-GTM' on the labels (the draft had no pairing, since i422 pairs identical names only): mask EMDS5-gNN-MM-GTM.png belongs to image EMDS5-gNN-MM.png. Open checks it: all 840 images have a mask and all 840 masks an image (no unpaired), and every mask has its image's height and width (840 PNG header pairs compared). The planes of a raw and of its label are in the order of the names EMDS5-gNN-MM, digit runs as numbers. z is that order of independent 2D images (record dimensionality 2D), not depth"
+  - "size canvas in four arrays by size (fits / skip_fitting) instead of the draft's one canvas: the 840 images have 486 sizes, heights 61 to 2592 and widths 76 to 2766, so one array per size is not practical, and one canvas of [2592, 2766] for all would be 96.5% fill (a random crop box would touch an image about 3 times in 100). Raw 0: the 469 images no larger than [338, 507] (the most frequent size, 196 files), 34.2% fill; raw 1: the 269 others no larger than [512, 768], 41.4% fill; raw 2: the 76 others no larger than [1024, 1280], 61.0% fill; raw 3: the 26 largest on [2592, 2766], 68.2% fill. Every image is in exactly one array (469 + 269 + 76 + 26 = 840) and each label has its raw's fits and skip_fitting, so it holds the same members on the same planes"
+  - "the planes are padded: each file is unchanged at the top left of its plane (file pixel (y, x) is plane pixel (y, x)) and the rest of the plane is 0 in the image and 0, background, in the label. The fill is not data and cannot be told from data by its value (many of these images have a black background). 215 of the 840 images are smaller than 256 pixels in height or width, so a 256 crop of them shows fill at the right or bottom whatever the canvas. Nothing is cropped or resampled. A human should decide whether that is acceptable"
+  - "staged true as drafted: 875 of the 1680 PNG members are compressed, and the PNG header of a compressed member costs its packed bytes, so opening by range would read most of the 206,388,415 byte archive in hundreds of requests; taken whole it is one request, shared by the eight arrays"
+  - "raw: all 840 images are 8-bit RGB PNGs (every header read), read as zcyx uint8 with c = R, G, B, the stored samples; the record's axes yxs, dtype uint8"
+  - "threshold 128 (the draft's values [] was i422's query form): the masks are black and white with smoothed edges, as the record says. With threshold 0 the snippet decoded all 840: 81.86% of the pixels are 0, 16.91% are 255 and 1.22% lie between, in 796 files (1 to 63: 1,610,428 px; 64 to 127: 231,010; 128 to 191: 232,385; 192 to 254: 528,731). 128 reads each pixel as the nearer of black and white; the array is 255 for microorganism and 0 for background, the record's classes"
+  - "the one grey-with-alpha mask (EMDS5-g10-20-GTM.png): its alpha is 255, opaque, at every pixel (the snippet's report; a file where it is not would raise at read), so the mask is its grey sample"
+  - "rgb mean: in 414 of the 424 RGB masks the three samples of every pixel are equal (grey stored as RGB). 10 hold pixels whose samples differ, 247,980 px in all: EMDS5-g11-21, -22, -25, -27, -29, -37, g13-22, g13-27, g18-02 and g18-19 (-GTM.png). In the eight of groups 11 and 13 the object was painted white over the image itself, whose dark, slightly coloured background was left in place of black (seen by eye in three of them; e.g. [8, 11, 20]); in the two of group 18 the samples differ by at most 7. 600 pixels in those eight files have samples on both sides of 128 (edge pixels of the white region; they raise at read without rgb), and mean reads them by the mean of the three samples; for every other pixel all readings agree. In those eight files a bright spot of the image's background would read as foreground: a human should look at their masks"
+  - "label_key manual_gt-microorganism-semantic, segmentation_type binary, as drafted: annotations.source manual, record classes 0 background / 255 microorganism, encoding binary; one label key for the four arrays, which are one annotation split by image size"
+  - "voxel size: the snippet reports None; the record found no pixel size (some files carry pHYs, a print density, which is not read)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

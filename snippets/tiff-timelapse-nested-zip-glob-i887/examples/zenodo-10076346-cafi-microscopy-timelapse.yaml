@@ -1,0 +1,63 @@
+record: zenodo-10076346-cafi-microscopy-timelapse
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: caf7820f1792715f6ada81ef688b6756b5bdef39
+raw:
+- snippet: tiff-timelapse-nested-zip-glob-i887
+  urls:
+  - https://zenodo.org/api/records/10076346/files/CAFI_DATA_2.0.zip/content::6_Car-T_Data.zip
+  params:
+    member: train_data/180_2_4_Cell2_carT_Process_512.tif
+    t: 24
+    ignore_voxel_size: true
+- snippet: tiff-timelapse-nested-zip-glob-i887
+  urls:
+  - https://zenodo.org/api/records/10076346/files/CAFI_DATA_2.0.zip/content::3_D.Discoideum_Data.zip
+  params:
+    member: 512_Test_data/*.tif
+- snippet: tiff-timelapse-nested-zip-glob-i887
+  urls:
+  - https://zenodo.org/api/records/10076346/files/CAFI_DATA_2.0.zip/content::2_Flu_lyso_Data.zip
+  params:
+    member: T_dim/*.tif
+- snippet: tiff-timelapse-nested-zip-glob-i887
+  urls:
+  - https://zenodo.org/api/records/10076346/files/CAFI_DATA_2.0.zip/content::4_Synth_Data.zip
+  params:
+    member: Synth_test/225_original_60_density.tif
+    ignore_voxel_size: true
+labels: []
+reasons:
+- 'tiff-timelapse-nested-zip-glob-i887 for every raw: the TIFFs are members of deflated zips nested in
+  CAFI_DATA_2.0.zip and have a time axis (tifffile TZYX / TYX), which tiff-nested-zip-member-krokicki-241 refuses
+  and tiff-zip-member-timepoint cannot reach (it takes no nested zip). Each url is the inner zip and
+  params.member the TIFFs in it.'
+- 'raw 0, 6_Car-T: one file, member by name, t 24: the file is an ImageJ hyperstack of frames=49 slices=150
+  (tzyx (49, 150, 512, 512), the record''s first array), and t keeps one time point so that the array is a true z
+  stack, zyx (150, 512, 512), and a crop with depth stays inside one volume. 24 is the middle of the 49 time
+  points (the snippet''s error for a t outside the file says 0 to 48). train_data/ has three more files of the
+  same size, two of them (180_4, 90_2_4) with slices=49 frames=150 in the header; the record describes the folder
+  as augmented training data, so one file is bound.'
+- 'raw 0, ignore_voxel_size: the header states unit=micron with a resolution of 1 pixel per unit, i.e. 1000 nm,
+  which is ImageJ''s unset default: the paper gives 103 nm per pixel for the lattice light-sheet sets before they
+  were resized to 512 x 512 (record technical.notes).'
+- 'raw 1, 3_D.Discoideum: member is a glob over the test folder, 512_Test_data/*.tif, 10 ImageJ time series of
+  57 frames (tyx): one array per file is not practical (the zip holds 580 TIFFs). No t: every frame is a plane of
+  the array, zyx (570, 512, 512), files in name order. 512_Train_data/ is left out: its 570 files mix uint8 and
+  uint16 (the snippet''s error for *.tif names both kinds), which do not make one array. The files state two
+  pixel sizes (174.6 and 349.2 nm), so the array reports none and nothing is ignored.'
+- 'raw 2, 2_Flu_lyso: member T_dim/*.tif, the folder of time-lapses (the zip also has Z_dim/ with z stacks and
+  Test_data/): 390 files, zyx (17790, 512, 512); no t, every frame a plane. 376 of the files are ImageJ time
+  series (9 to 62 frames), 13 call their 379 to 1737 planes slices and one is 9 frames of 5 slices; the array is
+  each file''s planes in stored order either way. The files state different pixel sizes (67 to 250 nm), so the
+  array reports none and nothing is ignored.'
+- 'raw 3, 4_Synth: one file by name, Synth_test/225_original_60_density.tif, an OME-TIFF (Bio-Formats, LZW) of
+  SizeT 225: its 225 frames are the planes, zyx (225, 512, 512). ignore_voxel_size: the OME header''s 1 um per
+  pixel belongs to simulated particles (ICY generator), not to a specimen.'
+- 'where no t is set the z axis of the array is time, frame after frame and file after file: a crop of one plane
+  is one frame of one file, and depth along z there is depth in time, not in the specimen.'
+- 'inner zips 1_BF_SHSY5Y (3.3 GB), 5_ (2.5 GB), 7_ (1.7 GB) and 8_ (3.0 GB) are not bound here: with the four
+  above (3.3 GB in all) they would pass the 5 GB byte cap of one job; they are read the same way (5_, 7_ and 8_
+  are tzyx hyperstacks like 6_).'
+- 'no labels: record annotations.present is false.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

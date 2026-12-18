@@ -1,0 +1,12 @@
+name: hdf5-targz-member-i799
+spec_version: 1
+summary: "One HDF5 dataset, named by its key (volumes/image, volumes/segmentation), of an .h5 file that is a named member of a gzip-compressed tar at a plain URL (basil.tar.gz holding basil/basil_vol001.h5), as zyx (yx for two dimensions), for a member of any size. Never fetched whole: the gzip stream is inflated by range reads only as far as h5py's reads reach, and the inflater's state is kept every 8 MiB of inflated bytes, so a later read starts from the state before its bytes instead of the archive's first byte. h5py reads the member through that stream (contiguous or chunked, HDF5's own filters). Voxel size from the dataset's `resolution` attribute (nm, one number per dimension in stored order). A member or a key that is missing or not in the file fails with the list of what the archive or the file holds."
+formats: [hdf5]
+containers: [http, s3]
+params:
+  member: {type: str, required: false, doc: "the member to read: its full name in the tar (./basil/basil_vol001.h5 and basil/basil_vol001.h5 are one name) or an fnmatch pattern for it (*_vol001.h5; * crosses /), the first regular member in archive order that fits. Default: the first regular member ending in .h5, .hdf5 or .hdf. A member costs every compressed byte of the archive before it. An archive without such a member fails with the names and sizes of the files it holds (the first 60)"}
+  key: {type: str, required: false, doc: "the dataset's path in the HDF5 file, e.g. volumes/image or volumes/segmentation (a leading / is allowed). May be left out only for a file with one dataset of numbers of two dimensions or more. Left out where there are several, or not a dataset of the file, open fails with every dataset of the file: its path, dtype and shape (the first 60)"}
+  axes: {type: str, required: false, doc: "the dataset's axes in stored order, letters from czyx with y and x and none twice, one per dimension (czyx for a channel-first stack). Default: zyx for three dimensions, yx for two; a dataset of four dimensions needs it, and open says so with the shape. Set it for three dimensions only on evidence that the order is not z, y, x. Reason required in binding"}
+requires: [numpy, h5py]   # tar and gzip are read with the standard library (tarfile, zlib)
+tested_on: [micronsgt-zenodo-5760218-em-neuron-segmentation]
+supersedes: null

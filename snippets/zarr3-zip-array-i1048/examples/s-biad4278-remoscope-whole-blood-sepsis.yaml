@@ -1,0 +1,61 @@
+record: s-biad4278-remoscope-whole-blood-sepsis
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 1b1d9b4cd58156e7d64e466c01d4fd352298eafe
+raw:
+- snippet: zarr2-zip-array-points-csv-i755
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/278/S-BIAD4278/Files/remoscope_ICU_healthy/data/0004/0004_images.zarr.zip::.zarray
+  params:
+    axes: yxz
+labels:
+- snippet: zarr3-zip-array-i1048
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/278/S-BIAD4278/Files/remoscope_ICU_healthy/data/0004/0004_masks.zarr.zip::zarr.json
+  params:
+    axes: yxz
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw (the draft''s, unchanged but for the experiment): <NNNN>_images.zarr.zip is a plain Zarr v2 array at the
+  zip''s root (.zarray and one member 0.0.<k> per frame), no NGFF group, so zarr2-zip-array-points-csv-i755 in its
+  one-url array form, addressed as <zip>::.zarray; axes yxz because the store names no axes and the record''s layout
+  and the BioStudies file description say "H x W x N images, uint8", which the stored shape 772 x 1032 x 20000 fits.
+  N (independent 2D frames) is bound as z because the harness has no other axis for it.'
+- 'label snippet zarr3-zip-array-i1048: <NNNN>_masks.zarr.zip is one plain Zarr v3 array that is the zip''s root
+  (zarr.json with node_type array, and shard members c/0/0/<k>), with no group above it. ome-zarr3-zip-i330 needs
+  the axes of an OME group or dimension_names and has no axes param; zarr3-array-http-i714 has one but reads HTTP
+  directories, not zip members (both errors are in issue 1048). The url is the zarr.json member: it opens the same
+  array as the bare zip url, and harness fetch then stages 1.3 kB, not the 1 GB zip.'
+- 'label axes yxz: zarr.json has no dimension_names (the snippet''s error without the param: shape [772, 1032, 20000]
+  uint16, chunks [772, 1032, 1] in shards of [772, 1032, 256], dimension_names None). The stored order is the raw''s,
+  H x W x N per the record, and one inner chunk is one 772 x 1032 frame. The snippet presents its arrays in the order
+  c z y x, so the label is zyx (20000, 772, 1032) beside the raw''s yxz (772, 1032, 20000): the same size on each of
+  z, y and x. Looked at, not only compared: in the crops of harness crop (frames 5779 and 18115) the outlines of
+  harness preview lie on the cells of the raw frame, so y, x and the frame number are the raw''s.'
+- 'experiment 0004 instead of the draft''s 0001: the masks zips are damaged as ftp.ebi.ac.uk serves them, 0001 badly. Between
+  bytes 629 MB and 700 MB of 0001_masks.zarr.zip, runs of 48912 zero bytes repeat every 196608 bytes; they overwrite
+  the zip headers of c/0/0/55 and c/0/0/57 and the shard indexes of c/0/0/54 and c/0/0/56 (crc32c mismatch), and
+  the zip CRC-32 of c/0/0/54, 56 and 58 fails, so frames 13824 to 15103 cannot be read there (in c/0/0/58 the 139
+  frames no zero run touches still read; each of the 117 it touches raises). The same check (every member''s zip
+  header and every shard index''s crc32c) fails in 0002 (c/0/0/74, 75), 0003 (c/0/0/70, 71) and 0005 (c/0/0/65 to
+  67) and passes in 0004, 0006 to 0010, 0050, 0100 and 0136; the other 123 were not checked. That check
+  does not cover the chunk bytes: read whole, 4 of the 79 shards of 0004_masks.zarr.zip fail the zip CRC-32
+  (c/0/0/46, 54, 55, 56) and 418 of its 20000 frames fail to decode (12 in frames 11776 to 12031, 406 in frames
+  13824 to 14591), so 0004 is damaged too, only less: all of its shards open and 19582 frames read (harness smoke
+  and harness crop --n 4 passed on it; a crop drawn on one of the 418 would fail with the error that names it).
+  The snippet raises on such a shard or frame and
+  names it; it never reads it as empty. Which experiments to bind is therefore a question for each file, and the
+  damaged ones are a finding for the archive, not something a binding can repair.'
+- 'the masks restart their ids in every frame (1..n, increasing integers per frame, as the study says), so an id
+  names a cell within one frame only; as instance ids on a plane that is what segmentation_type instance needs. In
+  0004 every one of the 20000 frames has a shard index entry; in 0001 the frames from 18777 on were never written, in
+  the raw (18777 members 0.0.<k>) and in the masks alike, and read as fill 0 in both.'
+- 'label_key unknown-cell-instance (the draft''s): annotations.source is mixed -> unknown (the masks themselves are
+  automatic; zarr.json''s attributes name a fine-tuned Cellpose-SAM model, cpsam_20260104_210910); the masks mark
+  blood cells -> cell; encoding instance-ids -> instance.'
+- 'pairing <NNNN>_masks.zarr.zip with <NNNN>_images.zarr.zip in the same folder, per the record''s alignment_notes;
+  same stored shape.'
+- 'one experiment of 136 is bound as the example; the others bind the same way, one raw and one label entry each,
+  where their zips are intact. No voxel size: neither store states one and the record found none.'
+- 'class_labels_by_experiment.csv (per-experiment classification) is not bound: it is not a pixel label.'

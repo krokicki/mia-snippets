@@ -1,0 +1,37 @@
+record: zenodo-13329153-spheroid-cells-bbox-brightfield
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+  # raw 0: the 1,615 crops pixel_images/<OMERO image id>.tiff, zyx (1615, 146, 136) uint8
+  - snippet: tiff-single-plane-glob-i540
+    urls:
+      - "https://zenodo.org/records/13329153/files/yolo_omero_dataset.zip::pixel_images/*.tiff"
+    params:
+      count: 1615
+labels:
+  # label 0: the 1,951 Rectangle ROIs of transfer.xml as class ids, zyx (1615, 146, 136) uint32
+  - snippet: omero-transfer-xml-roi-boxes-i943
+    urls:
+      - "https://zenodo.org/records/13329153/files/yolo_omero_dataset.zip::transfer.xml"
+      - "https://zenodo.org/records/13329153/files/yolo_omero_dataset.zip::pixel_images/*.tiff"
+    params:
+      boxes: semantic
+      classes: [cell, spheroid, compacted, dead]
+      outside_boxes: 4
+    pairs_with: 0
+    label_key: unknown-cell_spheroid-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (unchanged from the draft, which passes smoke alone): tiff-single-plane-glob-i540 over the member glob yolo_omero_dataset.zip::pixel_images/*.tiff, one grey single-plane OME-TIFF crop per z plane, zyx (1615, 146, 136) uint8"
+  - "count 1615: the record's complete zip listing has 1,615 TIFF crops (technical.notes); smoke opened with that count"
+  - "label with omero-transfer-xml-roi-boxes-i943 instead of the draft's jpeg-xml-boxes-numbers, which reads one VOC-like <annotation> file per image and fails on the root element <OME> (its error is in the issue). The boxes of every image are in one document, transfer.xml, as ROIs that the <Image> elements refer to by <ROIRef>"
+  - "label urls: transfer.xml, then the raw's url unchanged; the draft had transfer.xml alone and an image_ext param, which this snippet does not have. Of the images the snippet reads the names only (the zip's directory, expanded and sorted as the raw's snippet does); the grid 146 x 136 is the SizeY x SizeX that transfer.xml states for all 1,615 images"
+  - "plane order: the raw's files sorted by member name. The names are the OMERO image ids 7123 to 8738 (7208 is absent), four digits throughout, so name order is id order. A plane's image is the <Image> whose <CLITransferServerPath><Path> annotation is the plane's file (pixel_images/7912.tiff for Image:7912); the snippet pairs the 1,615 files with the 1,615 images one to one and raises otherwise. The order of the <Image> elements in the document (7912, 8669, 8203, ...) is not the plane order"
+  - "boxes semantic and classes [cell, spheroid, compacted, dead] (from the draft): a box is filled with the 1-based position of its Rectangle's Text, cell 1, spheroid 2, compacted 3, dead 4. The Text values and their counts are the document's (the snippet's error without params lists 'cell' (1688), 'spheroid' (182), 'compacted' (75), 'dead' (6)); the id order is the listing order of the record's technical.arrays[1].classes, the file gives none"
+  - "outside_boxes 4: four rectangles lie wholly outside their 146 x 136 image and are left out (the snippet's error without the param lists them): Image:7877 lsid:9458 cell X -30.5 Y 639.4 Width 179.5 Height 10.4; Image:8214 lsid:9885 spheroid X -26.3 Y 204.0 Width 95.9 Height 51.9; Image:8549 lsid:10268 cell X 149.4 Y 48.0 Width 0.25 Height 0.28; Image:8717 lsid:10480 cell X -17.0 Y 487.7 Width 156.6 Height 11.8. Two are wide flat boxes far below the image, one is a click-sized box right of it; 7877, 8549 and 8717 keep their other boxes, and 8214, whose only box this is, is a background plane"
+  - "boxes over the edge: 17 further rectangles reach past their image by up to 16 pixels (objects at the border of the crop: 16 spheroids and one dead) and keep their part inside. X, Y, Width, Height are fractional edges in pixels, x across and y down; a box holds every pixel its inside reaches into. Drawn on 9 crops with boxes, the boxes frame the spheroid, the cells and the dead object, the cut ones at the crop's border"
+  - "Image:8055 has one box of 0.25 x 0.28 pixels (lsid:9667 at X 129.85 Y 37.31, Text cell), a click and not a drawn box, like the stray lsid:10268; it lies inside the image and is one labelled pixel. It is kept because the document states it"
+  - "planes without boxes are background: 669 of the 1,615 images have no <ROIRef>, and Image:8214 has only its stray box, so 945 planes carry a label. The document does not say whether an image without ROI was looked at"
+  - "label_key unknown-cell_spheroid-semantic and segmentation_type semantic (from the draft): annotations.source unknown; the class slug cell_spheroid is the draft's composition of the four box classes and needs a reviewer. The labels are filled boxes, not outlines: the boxes of neighbouring cells overlap, and a pixel holds the class of the smallest box over it. boxes instance (one value per ROI, the number of its lsid, 8553 to 10505) reads the same urls and was checked as well, for a label_key unknown-cell_spheroid-instance"
+  - "voxel size unknown (record voxel_size_nm null; transfer.xml states no PhysicalSize)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

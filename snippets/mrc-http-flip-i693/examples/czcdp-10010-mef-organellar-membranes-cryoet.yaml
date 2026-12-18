@@ -1,0 +1,70 @@
+record: czcdp-10010-mef-organellar-membranes-cryoet
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 42383be9c2c0c689d0bfb639533293a6c1d4dfbf
+raw:
+- snippet: mrc-http-flip-i693
+  urls:
+  - https://files.cryoetdataportal.cziscience.com/10010/TF5/Reconstructions/VoxelSpacing13.400/Tomograms/100/TF5.mrc
+  params: {}
+labels:
+- snippet: mrc-http-flip-i693
+  urls:
+  - https://files.cryoetdataportal.cziscience.com/10010/TF5/Reconstructions/VoxelSpacing13.400/Annotations/100/mitochondrial_outer_membrane-1.0_segmentationmask.mrc
+  params:
+    flip: y
+  pairs_with: 0
+  label_key: proofread-mitochondrial_outer_membrane-semantic
+  segmentation_type: binary
+- snippet: mrc-http-flip-i693
+  urls:
+  - https://files.cryoetdataportal.cziscience.com/10010/TF5/Reconstructions/VoxelSpacing13.400/Annotations/101/mitochondrial_inner_membrane-1.0_segmentationmask.mrc
+  params:
+    flip: y
+  pairs_with: 0
+  label_key: proofread-mitochondrial_inner_membrane-semantic
+  segmentation_type: binary
+- snippet: mrc-http-flip-i693
+  urls:
+  - https://files.cryoetdataportal.cziscience.com/10010/TF5/Reconstructions/VoxelSpacing13.400/Annotations/102/endoplasmic_reticulum_membrane-1.0_segmentationmask.mrc
+  params:
+    flip: y
+  pairs_with: 0
+  label_key: proofread-endoplasmic_reticulum_membrane-semantic
+  segmentation_type: binary
+reasons:
+- >-
+  Snippet mrc-http-flip-i693 (supersedes mrc-http-label-values-i406) reads one MRC volume per URL over range
+  requests. The raw has no params and is read as stored (float32). Without flip the snippet reads a file as
+  mrc-http-label-values-i406 does, so the raw is unchanged from the rejected binding.
+- >-
+  flip y on all three masks: the portal stores the masks of this dataset with their rows in the opposite order
+  to the tomogram's, although the four headers state the same grid (960 x 928 x 120, cell 12864 x 12435.2 x
+  1608 A, origin 0, mapc/mapr/maps 1 2 3). Read as stored, every label lay at the mirror row of its membrane
+  (y -> 927 - y), which is what the crop judge saw: membranes without labels and arcs of the same curvature
+  drawn where the raw shows none. Measured on the whole TF5 volume: the raw's local contrast (5 px mean minus
+  41 px mean, in standard deviations; a membrane is dark) under the union of the three masks is -0.06 as
+  stored, -2.01 with y reversed, and between -0.31 and +0.02 for the six other mirrorings of z, y and x; with y
+  reversed, no shift of up to 3 planes or 4 pixels does better than no shift. Each mask alone: outer -0.03
+  stored, -2.10 flipped; inner -0.12, -1.94; ER +0.01, -2.04. Run UF5 (28.4 A) measures the same: outer +0.02
+  stored, -1.72 flipped; inner -0.03, -1.50. The flip is put on the labels so that the raw stays as the portal
+  stores its tomogram.
+- >-
+  Only run TF5 is bound: the record's only data file URLs are the four TF5 URLs in technical.sample.urls; the
+  other 31 runs appear only as a path_pattern with a per-run VoxelSpacing folder and the host has no directory
+  index, so their URLs cannot be taken from the record or a listing.
+- >-
+  The MRC files are bound rather than the OME-Zarr copies because the record gives file URLs only for the MRC
+  files. The OME-Zarr copies hold the same voxels in the same order (chunk 0/0/1/1 of TF5.zarr and of the outer
+  membrane mask's zarr equal the MRC rows as stored), so they would need the same flip.
+- >-
+  segmentation_type binary for all three labels: record technical.arrays encoding binary, classes id 1 only,
+  header min/max 0/1; int8 as stored, no mask_values.
+- >-
+  label_key = <provenance>-<class>-<kind>: provenance proofread from annotations.source; kind semantic because
+  encoding is binary; class slugs mitochondrial_outer_membrane, mitochondrial_inner_membrane and
+  endoplasmic_reticulum_membrane from each array's classes[].name and the file names. The generic slug
+  mitochondria was not used: the masks mark single membranes, not the organelle, and it would give the outer
+  and inner membrane masks the same key.
+- >-
+  All three labels pair with raw 0: record alignment same-grid, same shape 120x928x960 zyx as the TF5
+  tomogram.

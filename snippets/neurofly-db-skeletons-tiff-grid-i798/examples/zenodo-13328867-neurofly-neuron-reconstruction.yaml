@@ -1,0 +1,144 @@
+record: zenodo-13328867-neurofly-neuron-reconstruction
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 627b81f16a28d9d30f9e48abcbb210755db5f507
+raw:
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/fmost_labeled.zip::fmost_labeled/skels/img_5.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/mouse_labeled.zip::mouse_lzh_labeled/skels/img_1.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/rm009_labeled.zip::rm009_labeled/skels/img_1.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/z002_labeled.zip::z002_labeled/skels/img_1.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_axons_1.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_axons_2.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_arbor_1.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_noisy_1.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_noisy_2.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/fmost_test.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/z002_dendrites.tif
+    params: {}
+labels:
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/fmost_labeled.zip::fmost_labeled/skels/mask_5.tif
+    params: {}
+    pairs_with: 0
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/mouse_labeled.zip::mouse_lzh_labeled/skels/mask_1.tif
+    params: {}
+    pairs_with: 1
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/rm009_labeled.zip::rm009_labeled/skels/mask_1.tif
+    params: {}
+    pairs_with: 2
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/13328867/files/z002_labeled.zip::z002_labeled/skels/mask_1.tif
+    params: {}
+    pairs_with: 3
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: neurofly-db-skeletons-tiff-grid-i798
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_axons_1.db
+      - https://zenodo.org/records/13328867/files/RM009_axons_1.tif
+    params: {}
+    pairs_with: 4
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: neurofly-db-skeletons-tiff-grid-i798
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_axons_2.db
+      - https://zenodo.org/records/13328867/files/RM009_axons_2.tif
+    params: {}
+    pairs_with: 5
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: neurofly-db-skeletons-tiff-grid-i798
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_arbor_1.db
+      - https://zenodo.org/records/13328867/files/RM009_arbor_1.tif
+    params: {}
+    pairs_with: 6
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: neurofly-db-skeletons-tiff-grid-i798
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_noisy_1.db
+      - https://zenodo.org/records/13328867/files/RM009_noisy_1.tif
+    params: {}
+    pairs_with: 7
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: neurofly-db-skeletons-tiff-grid-i798
+    urls:
+      - https://zenodo.org/records/13328867/files/RM009_noisy_2.db
+      - https://zenodo.org/records/13328867/files/RM009_noisy_2.tif
+    params: {}
+    pairs_with: 8
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: neurofly-db-skeletons-tiff-grid-i798
+    urls:
+      - https://zenodo.org/records/13328867/files/fmost_test.db
+      - https://zenodo.org/records/13328867/files/fmost_test.tif
+    params: {}
+    pairs_with: 9
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: neurofly-db-skeletons-tiff-grid-i798
+    urls:
+      - https://zenodo.org/records/13328867/files/z002_dendrites.db
+      - https://zenodo.org/records/13328867/files/z002_dendrites.tif
+    params: {}
+    pairs_with: 10
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+reasons:
+  - "not the full dataset: one img_N/mask_N pair per *_labeled.zip (4 of 163 pairs, unchanged from the draft) and all seven standalone volumes, each with the database of its stem. The remaining pairs follow the same pattern, <zip>::<folder>/skels/img_N.tif with mask_N.tif of the same N: mouse_lzh_labeled N=1..80, rm009_labeled N=1..30, z002_labeled N=1..30, fmost_labeled N=1..15,25,26,27,29,31,34,38,41 (fmost has img_1..41 but only these 23 masks)"
+  - "blocks, unchanged from the draft: tiff-zip-member-i566 with no params. Each block is a plain multi-page TIFF (tifffile shaped series QYX, description {\"shape\": [128, 128, 128]}), which the snippet presents as zyx; the record gives zyx 128x128x128, uint16 raw and uint8 mask. pairs_with by the same N in the same skels/ folder (record alignment_notes)"
+  - "standalone volumes, raw: tiff-zip-member-i566 with no params. Each is a plain uncompressed multi-page TIFF (tifffile shaped series QYX), presented as zyx with the shape (pages, rows, columns): 1000x1000x300 (RM009_axons_1, RM009_axons_2), 800x600x300 (RM009_arbor_1), 320^3 (RM009_noisy_1, RM009_noisy_2, fmost_test), 800x800x600 (z002_dendrites). The record states no axis order for them and neither does any file, so z is the page axis as stored, not a statement about the microscope; the voxels are 1 um on every axis (record), so no scale depends on the names"
+  - "standalone volumes, labels: neurofly-db-skeletons-tiff-grid-i798 with urls [<stem>.db, <stem>.tif]. The .db is NeuroFly's SQLite morphology graph (tables nodes, edges, segs), which no other snippet reads (orbit-db-polygon-labels: 'no such table: RAW_DATA_FILE'). It draws every node and the straight line of every edge, one voxel thin, on the grid of the TIFF, which is read for its grid only"
+  - "node coordinates are [page, row, column] of the TIFF as stored, counted from 0, no offset: fixed in the snippet, measured on all seven volumes. Mean of the image at the nodes against the volume's mean: RM009_axons_1 11391 / 399, RM009_axons_2 10134 / 424, RM009_arbor_1 7044 / 614, RM009_noisy_1 3336 / 643, RM009_noisy_2 3627 / 667, fmost_test 330 / 179, z002_dendrites 928 / 166; every other assignment of the three numbers to the axes that fits the grid, and each axis mirrored, is at the volume's mean (at most 632, 609, 698, 737, 744, 181, 194). No node of the seven files is outside its grid"
+  - "no params on the .db labels: ids one (default) makes every skeleton voxel 1, a binary label of the same kind as the blocks' mask_N.tif (values 0/1, thin 26-connected lines), so both share label_key proofread-neurite-semantic and segmentation_type binary. ids component would number the graph's trees (73, 101, 91, 13, 17, 127, 83 in the seven files) for an instance label; the record gives the .db no classes or instances, so it is not set"
+  - "label_key proofread-neurite-semantic, unchanged from the draft: annotations.source proofread (the graphs' nodes and edges name the creators seger, astar and tester and carry a checked flag); record classes 1 = neurite skeleton -> neurite; values 0/1 -> semantic. The label is a centre line one voxel wide, not the neurite's volume: 0.007% to 0.06% of a volume is labelled, and on one plane it is the few voxels where neurites cross it"
+  - "bg/ blocks (role other, no masks) and the z002 skels/img_N.json point lists are left out: the masks carry the same skeletons on the grid. The .db segs table is not read: it is the segmenter's output before proofreading"
+  - "z002.zarr.zip (plain Zarr v2 group at the zip root, arrays 1um_foreground etc., no multiscales, record axes null) and its graph z002.db are not bound: ome-zarr2-zip-i303 refuses the array, and this snippet takes its grid from a TIFF. z002.db has the same tables (300830 nodes, coordinates up to [7198, 7661, 11993] in the 13800x10000x14000 array)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

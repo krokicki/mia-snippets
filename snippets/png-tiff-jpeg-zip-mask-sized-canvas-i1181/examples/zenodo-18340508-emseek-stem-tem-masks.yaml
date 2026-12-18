@@ -1,0 +1,635 @@
+labels:
+- label_key: manual_gt-atom_column-semantic
+  pairs_with: 0
+  params:
+    count: 13356
+    glob: EM_data/atom_columns/*/image/*.png
+    masks:
+    - /image/
+    - /label/
+    rgb: mean
+    threshold: 1
+  segmentation_type: binary
+  snippet: png-zip-threshold-masks-glob-i440
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-single_atom-semantic
+  pairs_with: 1
+  params:
+    canvas:
+    - 512
+    - 512
+    count: 21
+    glob: EM_data/single_atom_catalysts/Pt@NC/image/*.png
+    masks:
+    - /image/
+    - /label/
+    skip_larger: true
+  segmentation_type: binary
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-single_atom-semantic
+  pairs_with: 2
+  params:
+    canvas:
+    - 1024
+    - 1024
+    count: 3
+    glob: EM_data/single_atom_catalysts/Pt@NC/image/*.png
+    masks:
+    - /image/
+    - /label/
+    skip_fitting:
+    - 512
+    - 512
+    skip_larger: true
+  segmentation_type: binary
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-single_atom-semantic
+  pairs_with: 3
+  params:
+    canvas:
+    - 2048
+    - 2048
+    count: 1
+    glob: EM_data/single_atom_catalysts/Pt@NC/image/*.png
+    masks:
+    - /image/
+    - /label/
+    skip_fitting:
+    - 1024
+    - 1024
+  segmentation_type: binary
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-atomic_defect-semantic
+  pairs_with: 4
+  params:
+    background:
+    - 0
+    - 0
+    - 0
+    canvas:
+    - 1024
+    - 1024
+    colours:
+    - - 0
+      - 0
+      - 255
+    - - 0
+      - 255
+      - 0
+    glob: EM_data/atomic_defects/WSe2/image/*.png
+    masks: ../label/{stem}.png
+  segmentation_type: semantic
+  snippet: png-colour-class-masks-zip-canvas-i439
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-metal_alloy_defect-semantic
+  pairs_with: 5
+  params:
+    canvas:
+    - 1024
+    - 1024
+    count: 174
+    glob: EM_data/metal_alloy_defects/FeCrAl/image/*.png
+    masks:
+    - /image/
+    - /label/
+    skip_larger: true
+  segmentation_type: semantic
+  snippet: png-zip-canvas-glob-krokicki-73
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-metal_alloy_defect-semantic
+  pairs_with: 6
+  params:
+    canvas:
+    - 2048
+    - 2048
+    count: 8
+    glob: EM_data/metal_alloy_defects/FeCrAl/image/*.png
+    masks:
+    - /image/
+    - /label/
+    skip_fitting:
+    - 1024
+    - 1024
+  segmentation_type: semantic
+  snippet: png-zip-canvas-glob-krokicki-73
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 7
+  params:
+    canvas:
+    - 668
+    - 1002
+    count: 8
+    glob: EM_data/nanoparticles/Fe3O4/image/*.png
+    masks:
+    - /image/
+    - /label/
+  segmentation_type: binary
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 8
+  params:
+    canvas:
+    - 668
+    - 1002
+    count: 9
+    glob: EM_data/nanoparticles/Fe3O4@SiO2/image/*.png
+    masks:
+    - /image/
+    - /label/
+  segmentation_type: binary
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 9
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/Au@C/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 2048
+    - 2048
+    count: 20
+    skip_larger: true
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 10
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/Au@C/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 4096
+    - 4096
+    count: 308
+    skip_fitting:
+    - 2048
+    - 2048
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 11
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/Au@Ge/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 2048
+    - 2048
+    count: 93
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 12
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/Au@SiN/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 1920
+    - 1792
+    count: 15
+    skip_larger: true
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 13
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/Au@SiN/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 4096
+    - 4096
+    count: 68
+    skip_fitting:
+    - 1920
+    - 1792
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 14
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/Au@zeolite/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 1024
+    - 1024
+    count: 121
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 15
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/CdSe@C/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 4096
+    - 4096
+    count: 11
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 16
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/Pd@C/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 2048
+    - 2048
+    count: 96
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 17
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/PtSn@Al2O3/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 1024
+    - 1024
+    count: 6
+    skip_larger: true
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- label_key: manual_gt-nanoparticle-semantic
+  pairs_with: 18
+  params:
+    array: masks
+    glob: EM_data/nanoparticles/PtSn@Al2O3/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 2048
+    - 2048
+    count: 66
+    skip_fitting:
+    - 1024
+    - 1024
+  segmentation_type: binary
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+raw:
+- params:
+    count: 13356
+    glob: EM_data/atom_columns/*/image/*.png
+  snippet: png-zip-threshold-masks-glob-i440
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    canvas:
+    - 512
+    - 512
+    count: 21
+    glob: EM_data/single_atom_catalysts/Pt@NC/image/*.png
+    skip_larger: true
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    canvas:
+    - 1024
+    - 1024
+    count: 3
+    glob: EM_data/single_atom_catalysts/Pt@NC/image/*.png
+    skip_fitting:
+    - 512
+    - 512
+    skip_larger: true
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    canvas:
+    - 2048
+    - 2048
+    count: 1
+    glob: EM_data/single_atom_catalysts/Pt@NC/image/*.png
+    skip_fitting:
+    - 1024
+    - 1024
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    count: 107
+    glob: EM_data/atomic_defects/WSe2/image/*.png
+  snippet: png-zip-threshold-masks-glob-i440
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    canvas:
+    - 1024
+    - 1024
+    count: 174
+    glob: EM_data/metal_alloy_defects/FeCrAl/image/*.png
+    skip_larger: true
+  snippet: png-zip-canvas-glob-krokicki-73
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    canvas:
+    - 2048
+    - 2048
+    count: 8
+    glob: EM_data/metal_alloy_defects/FeCrAl/image/*.png
+    skip_fitting:
+    - 1024
+    - 1024
+  snippet: png-zip-canvas-glob-krokicki-73
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    canvas:
+    - 668
+    - 1002
+    count: 8
+    glob: EM_data/nanoparticles/Fe3O4/image/*.png
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    canvas:
+    - 668
+    - 1002
+    count: 9
+    glob: EM_data/nanoparticles/Fe3O4@SiO2/image/*.png
+  snippet: png-zip-canvas-mixed-masks-krokicki-324
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/Au@C/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 2048
+    - 2048
+    count: 20
+    skip_larger: true
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/Au@C/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 4096
+    - 4096
+    count: 308
+    skip_fitting:
+    - 2048
+    - 2048
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/Au@Ge/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 2048
+    - 2048
+    count: 93
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/Au@SiN/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 1920
+    - 1792
+    count: 15
+    skip_larger: true
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/Au@SiN/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 4096
+    - 4096
+    count: 68
+    skip_fitting:
+    - 1920
+    - 1792
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/Au@zeolite/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 1024
+    - 1024
+    count: 121
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/CdSe@C/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 4096
+    - 4096
+    count: 11
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/Pd@C/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 2048
+    - 2048
+    count: 96
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/PtSn@Al2O3/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 1024
+    - 1024
+    count: 6
+    skip_larger: true
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+- params:
+    array: pictures
+    glob: EM_data/nanoparticles/PtSn@Al2O3/image/[0-9]*.png
+    masks:
+    - /image/
+    - /label/
+    canvas:
+    - 2048
+    - 2048
+    count: 66
+    skip_fitting:
+    - 1024
+    - 1024
+  snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://zenodo.org/records/18340509/files/EM_data.zip
+reasons:
+- one array per task folder and size class, as the debugging agent's briefing (advice.md) lists them; record technical.arrays
+  gives one label array per task because the encodings differ. All arrays read the one zip https://zenodo.org/records/18340509/files/EM_data.zip
+  (record data.download_url without its ?download=1 query, the form of technical.inspected_urls), members chosen
+  by params.glob over image/; globs are anchored at image/ so the macOS sidecar FeCrAl/label/._2.png and the FeCrAl
+  label without an image are never touched
+- 'every array is a stack of independent 2D micrographs in member name order, not a volume (record dimensionality
+  2D); no voxel size: record voxel_size_nm null, pixel size not stated anywhere checked'
+- 'atom_columns (raw 0, label 0): png-zip-threshold-masks-glob-i440, glob over all 8 material folders since the
+  record says all atom-column frames are 256x256; count 13356 = the record''s atom_columns triplets, so a changed
+  zip fails at open. masks [''/image/'', ''/label/'']: record pairing image/<n>.png <-> label/<n>.png. threshold
+  1 with rgb mean: the record says the mask is binary stored as RGB, black background plus one colour that differs
+  by material ((255,0,0) SrTiO3, (0,255,255) graphene), so the three samples fall on both sides of any threshold
+  and every non-black pixel must be foreground. Smoke: [13356,256,256] both. Open reads only the first file; a material
+  whose files differ would show only when its plane is read'
+- 'single_atom_catalysts/Pt@NC (raws 1-3, labels 1-3): png-zip-canvas-mixed-masks-krokicki-324 because sizes vary
+  (record: 512..2048 px) and masks are binary stored as RGB black/white; threshold left at the snippet''s 128. Three
+  size classes so planes are not mostly fill: canvas [512,512] skip_larger (21 images), canvas [1024,1024] skip_fitting
+  [512,512] skip_larger (3), canvas [2048,2048] skip_fitting [1024,1024] (1); 21+3+1 = the record''s 25 triplets,
+  each image in exactly one array; counts pin the planes. Class ''single_atom'' from the folder name and the record''s
+  class ''foreground (Pt single atoms)'''
+- 'atomic_defects/WSe2 (raw 4, label 4): raw by png-zip-threshold-masks-glob-i440 (all 1024x1024 per record, count
+  107 = record triplets); label by png-colour-class-masks-zip-canvas-i439 with masks ''../label/{stem}.png'', background
+  [0,0,0], colours [[0,0,255],[0,255,0]] read as ids 1 and 2, canvas [1024,1024] = the record''s shape. Colours
+  from the record (3 colours in 2 samples: (0,0,0), (0,0,255), (0,255,0)); the debugging agent''s describe on 6
+  planes found exactly ids 1 and 2 on every plane, fraction_nonzero about 0.004, 74-84 median components per id,
+  no unlisted colour. The two classes are not named anywhere (README: ''background plus two defect-related classes'';
+  WSe2 has no prompt.txt), so the label is semantic with unnamed classes 1 = blue, 2 = green; the order of the two
+  colours is this binding''s choice. Class slug ''atomic_defect'' from the task folder name'
+- 'metal_alloy_defects/FeCrAl (raws 5-6, labels 5-6): png-zip-canvas-glob-krokicki-73, which returns the masks''
+  stored values unchanged. Two size classes: canvas [1024,1024] skip_larger (174) and canvas [2048,2048] skip_fitting
+  [1024,1024] (8); 174+8 = the record''s 182 triplets. Record encoding semantic-ids, grey levels 0/85/170/255; the
+  debugging agent''s describe measured 3 ids, id_min 85, id_max 255 on all 12 planes, each id in many components,
+  so class ids, values kept as stored (85, 170, 255 over 0 background). Class names are not in the deposit (README
+  only ''grayscale labels''; FeCrAl/prompt.txt maps no value to a class), so classes are unnamed; slug ''metal_alloy_defect''
+  from the task folder name'
+- 'nanoparticles/Fe3O4 (raw 7, label 7) and nanoparticles/Fe3O4@SiO2 (raw 8, label 8): png-zip-canvas-mixed-masks-krokicki-324,
+  canvas [668,1002]: the record samples Fe3O4 at 668x1002 and the open error of png-zip-canvas-stem-paired-masks-i947
+  without canvas said ''the 9 pictures of the array are 668 to 668 high and 1002 to 1002 wide'' for Fe3O4@SiO2;
+  counts 8 and 9 pin the planes; masks binary 0/255 grey (record), threshold left at 128. Both smoke: [8,668,1002]
+  and [9,668,1002]'
+- 'label keys: provenance manual_gt from annotations.source manual; kind semantic for binary and semantic-ids encodings;
+  segmentation_type binary for the one-class masks, semantic for WSe2 and FeCrAl'
+- 'bbox/*.txt (YOLO boxes) are not bound: the README says they mark the centroids / defect centres of the same objects
+  the masks carry'
+- 'the other seven nanoparticle folders (raws 9-18, labels 9-18; 804 pairs: Au@C 328, Au@zeolite 121, Pd@C 96, Au@Ge
+  93, Au@SiN 83, PtSn@Al2O3 72, CdSe@C 11): png-tiff-jpeg-zip-mask-sized-canvas-i1181, because their image/<n>.png
+  are not all PNG by content (Au@Ge and Pd@C TIFF of both byte orders, Au@zeolite RGB TIFF, Au@SiN and CdSe@C three-component
+  JPEG, PtSn@Al2O3 RGB PNG; all 804 pictures were decoded outside the snippet: each is 8 bit and of its mask''s
+  height and width, and R, G and B are equal on every pixel of every colour file, so each is read as its one grey
+  value) and their label/<n>.png are grey PNG or, in Au@Ge and Pd@C, grey, RGB, RGB-with-alpha and grey-with-alpha
+  TIFF; the PNG-only snippets of raws 1-3 and 7-8 refuse them (issue ''tried''). It opens from the zip directory
+  and the masks'' headers, one or two requests a folder, where reading every picture''s header did not finish on
+  Zenodo''s rate limit'
+- 'array: ''pictures'' for each raw and ''masks'' for its label, all other params equal, so plane k of both is one
+  pair. glob EM_data/nanoparticles/<folder>/image/[0-9]*.png: one array per material folder, as raws 7 and 8; [0-9]*
+  leaves out the macOS sidecar Au@C/image/._1.png, which is the folder''s one image file without a label (the zip
+  directory holds a label for each of the 328 numbered Au@C images). masks [''/image/'', ''/label/'']: record pairing
+  image/<n>.png <-> label/<n>.png. Planes are in number order (1.png, 2.png, ..., 10.png), which differs from the
+  string order of raws 7 and 8'
+- 'canvas and size classes, from the snippet''s open error without canvas (sizes by the masks'' headers), so that
+  no plane is mostly fill and every pair is in exactly one array; counts pin the planes and sum to each folder''s
+  pairs. Au@C: canvas [2048,2048] skip_larger (20) and canvas [4096,4096] skip_fitting [2048,2048] (308). Au@Ge:
+  [2048,2048] (93, one size). Au@SiN: canvas [1920,1792] skip_larger (15 of 1920x1792, height x width) and canvas
+  [4096,4096] skip_fitting [1920,1792] (68). Au@zeolite: [1024,1024] (121). CdSe@C: [4096,4096] (11). Pd@C: [2048,2048]
+  (96). PtSn@Al2O3: canvas [1024,1024] skip_larger (6) and canvas [2048,2048] skip_fitting [1024,1024] (66). Every
+  plane is filled by its picture: no array has fill'
+- 'threshold left at the snippet''s 128 for labels 9-18: all 804 masks were decoded and hold 0 and 255 only, except
+  15 Au@SiN masks (the 1920x1792 ones) with 16 to 19 values, all in 0..9 or 246..255, which 128 reads as the nearer
+  of black and white; the arrays hold 0 (background) and 255 (nanoparticle). Label key manual_gt-nanoparticle-semantic
+  and segmentation_type binary as for labels 7 and 8 (record: nanoparticle labels are binary masks)'
+- 'no voxel size for raws 9-18 either: the snippet gives none, as the files of a folder do not share one statement
+  (43 of the 93 Au@Ge pictures and 63 of the 96 Pd@C pictures are ImageJ TIFFs that state 12,134 pixels per micron,
+  i.e. 0.0824 nm a pixel; the other TIFFs of those folders state 72 per inch or nothing, and the PNG and JPEG pictures
+  of the other folders state none)'
+record: zenodo-18340508-emseek-stem-tem-masks
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: 1e65efd7b2142627d8e46deb8a776cda3b3f521e

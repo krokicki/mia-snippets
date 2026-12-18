@@ -1,0 +1,35 @@
+record: bbbc010-celegans-live-dead
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 42383be9c2c0c689d0bfb639533293a6c1d4dfbf
+raw:
+  # the 100 wells, two single-page TIFFs each: zcyx (100, 2, 520, 696) uint16, z = well, c = w1, w2
+  - snippet: tiff-zip-channel-files-krokicki-104
+    urls: ["https://data.broadinstitute.org/bbbc/BBBC010/BBBC010_v2_images.zip::*_w[12]_*.tif"]
+    params: {key: '_(?P<z>[A-E][0-9][0-9])_w(?P<c>[12])_'}
+labels:
+  # the well's foreground mask: zyx (100, 520, 696), 0 background, 1 worm
+  - snippet: png-rgba-colour-class-ids-i541
+    urls: ["https://data.broadinstitute.org/bbbc/BBBC010/BBBC010_v1_foreground.zip::BBBC010_v1_foreground/*_binary.png"]
+    params: {colours: [[0, 0, 0], [255, 255, 255]]}
+    pairs_with: 0
+    label_key: unknown-worm-semantic
+    segmentation_type: binary
+  # the per-worm masks of each well merged to instance ids: zyx (100, 520, 696) uint16
+  - snippet: png-zip-keyed-instance-masks-i695
+    urls: ["https://data.broadinstitute.org/bbbc/BBBC010/BBBC010_v1_foreground_eachworm.zip::BBBC010_v1_foreground_eachworm/*_ground_truth.png"]
+    params:
+      key: '/(?P<z>[A-E][0-9][0-9])_(?P<k>[0-9]+)_ground_truth\.png$'
+      pair_urls: ["https://data.broadinstitute.org/bbbc/BBBC010/BBBC010_v2_images.zip::*_w[12]_*.tif"]
+      pair_key: '_(?P<z>[A-E][0-9][0-9])_w(?P<c>[12])_'
+    pairs_with: 0
+    label_key: unknown-worm-instance
+    segmentation_type: instance
+reasons:
+  - "raw (from the draft, unchanged): tiff-zip-channel-files-krokicki-104 with key _(?P<z>[A-E][0-9][0-9])_w(?P<c>[12])_: the 200 single-page TIFFs <plate>_<well>_w{1,2}_<uuid>.tif become zcyx (100, 2, 520, 696) uint16, one z plane per well in well order (A01..A24, B01..B24, C01..C24, D01..D24, E01..E04), c 0 = w1, c 1 = w2. The record gives yx 520x696 uint16 and two single-channel TIFFs per well, and does not say which of w1 and w2 is brightfield and which GFP, so both are kept and neither is named. z counts wells, it is not depth. The snippet leaves out the __MACOSX sidecars the glob matches"
+  - "foreground label (from the draft, unchanged): png-rgba-colour-class-ids-i541 with colours [[0,0,0],[255,255,255]]: the masks are RGBA PNGs with the values 0 and 255 (record), black is id 0 (background) and white id 1 (worm). The glob expands sorted by name, <well>_binary.png, the same 100 wells in the raw's key order, so plane z of label and raw is one well"
+  - "per-worm label, snippet: png-zip-keyed-instance-masks-i695 replaces the draft's png-instance-masks-zip, which refuses the names (A01_01_ground_truth.png is not <image>_<k>.<ext>: the object number is followed by _ground_truth). The 1,407 members BBBC010_v1_foreground_eachworm/<well>_<NN>_ground_truth.png are one 520x696 8-bit grey PNG per worm with the values 0 and 255 (record; all 1,407 read), 11 to 15 per well for all 100 wells. The snippet merges the masks of a well into one plane of ids and stacks the wells: zyx (100, 520, 696), where the record's yx 520x696 describes one mask file. The glob *_ground_truth.png does not match the zip's .svn copies (...png.svn-base)"
+  - "per-worm label, key /(?P<z>[A-E][0-9][0-9])_(?P<k>[0-9]+)_ground_truth\\.png$: z is the well (record: <well>_<NN>, the well ID links masks and images) and k the worm's number NN, taken from the form of name the snippet lists when key is left out. The id of a worm is its file's number, so ids are 1 to 16 with gaps in the 14 wells whose numbering lacks one (A09 has no 05, D18 no 01); ids are unique within a well's plane only"
+  - "per-worm label, pairing (pair_urls, pair_key): the masks and the images are in two zips and share only the well in their names, so the label gives the raw's urls and key and the snippet checks at open that both have the same 100 well keys; both snippets order planes by that key, digits as numbers, so plane z is one well in raw and label. Checked on the pixels as well: the union of the worm masks of a plane overlaps the foreground mask of the same plane with an IoU of 0.82 to 0.91 and that of the next plane with at most 0.11, and on plane 58 (C11) the 14 ids lie on the 14 worms seen in raw c 1"
+  - "per-worm label, overlap left at the default (highest): where worms cross, the pixel gets the higher worm number. The record and the file names say nothing about which worm lies on top, so no rule is better founded; the default keeps every crossing labelled. Measured on all wells: 16,103 of 1,396,553 worm pixels (1.2%) are in more than one mask, in 92 wells, at most 4.5% of a well's worm pixels and at most three masks on a pixel, and every worm keeps pixels, so each plane has exactly the ids of its files"
+  - "smoke warns 'label 1: dtype uint16 is not the record's [uint8]': the record describes the single 0/255 mask files, the snippet returns instance ids and always uses uint16"
+  - "label_key (from the draft): annotations.source unknown -> unknown; class worm from the record (foreground masks and per-worm masks of C. elegans; no listed class name fits); the well's binary mask -> semantic with segmentation_type binary, the merged per-worm masks -> instance"

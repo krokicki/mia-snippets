@@ -1,0 +1,73 @@
+record: bbbc042-rat-astrocytes-brightfield
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: tiff-rgb-zip-sizes-glob-i412
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC042/images.zip::images/*.tif
+  params:
+    size:
+    - 708
+    - 990
+labels:
+- snippet: tiff-kitti-boxes-zip-pair-i941
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC042/positions.zip::positions/*.txt
+  params:
+    boxes: instance
+    order:
+    - x_min
+    - y_min
+    - x_max
+    - y_max
+    images:
+    - https://data.broadinstitute.org/bbbc/BBBC042/images.zip::images/*.tif
+    shape:
+    - 708
+    - 990
+    count: 1117
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw: images.zip holds 1117 single-page 8-bit RGB TIFFs under images/ (the draft''s raw, kept: tiff-rgb-zip-sizes-glob-i412,
+  zcyx [1117, 3, 708, 990]); the glob is anchored at images/, which leaves out the 1117 __MACOSX/images/._<n>.tif
+  sidecars of the zip'
+- 'size [708, 990]: record arrays[0].shape 708x990x3. While testing, the TIFF header of every one of the 1117 members
+  was read from the zip downloaded whole: all are one page, RGB uint8, 708x990, uncompressed, 2,103,480 bytes each'
+- 'labels: positions.zip::positions/<n>.txt, one headerless table per image (1117), every row 15 fields separated
+  by blanks, ''Cell f 0 0 a b c d 0 0 0 0 0 0 0'' (the KITTI object layout: name, truncated, occluded, alpha, left
+  top right bottom, seven numbers of a 3D box). All 1117 tables were read while testing: 14,989 rows, 1 to 34 a table,
+  no empty table, the name always Cell, the four corners whole numbers, every other field 0 except the second (1
+  in 623 rows, each a box at an edge of the image). No snippet read them (issue 941): jpeg-corner-boxes-txt-zip-glob-i502
+  reads JPEG images and 5-field rows, tiff-yolo-boxes-zip-pair-i536 YOLO rows. The glob is anchored at positions/;
+  the snippet also passes over __MACOSX/ and ._* files'
+- 'images: the raw''s own url, so the label''s planes are the raw''s images in the raw''s order (each url in list order,
+  a glob''s files sorted by name: 1, 10, 100, 1000, 1001, ...; tiff-rgb-zip-sizes-glob-i412 arranges its planes the
+  same way) and plane k is the table with the file name stem of image k. The listings pair one to one, 1117 with
+  1117, or open would raise. Checked while testing: the stems of the label''s planes equal those of the raw''s urls,
+  and raw planes 522 and 0 read through the raw''s snippet are images/462.tif and images/1.tif'
+- 'shape [708, 990]: every image has this shape (all 1117 headers read, see size), so a table is painted without
+  fetching its image (1.7 MB each, deflated); the raw''s size param refuses an image of another size when it reads
+  it. Without shape the snippet reads each plane''s grid from its image''s header, and gives the same planes (462
+  and 1 compared)'
+- 'order [x_min, y_min, x_max, y_max]: the tables do not name their columns and the record does not document them.
+  The snippet''s error without order lists this one order as the only one of the 24 in which every row of the first
+  table (positions/1.txt) lies on its 708x990 image: fields 5 and 7 reach 920 and 985, past the 708 rows, so they
+  are x, and field 7 is above field 5 and field 8 above field 6 in all 14,989 rows. It is KITTI''s left top right
+  bottom. Drawn over images/462.tif the boxes lie around the astrocytes, and the rows with flag 1 are the boxes the
+  frame cuts'
+- 'corners are pixel indices, both included: over all tables field 7 ends at 989 and field 8 at 707, the last column
+  and row of a 990x708 image (never 990 or 708), and the minima start at 0; so a box x 900..975, y 293..361 is 76
+  columns by 69 rows. No box reaches past its image'
+- 'boxes instance, label_key manual_gt-cell-instance, segmentation_type instance: the draft''s reading of the record
+  (boxes drawn by hand around astrocytes, annotations.source manual; class cell, the tables'' own name Cell). Each
+  box is filled with its 1-based row number in its table, so ids restart in every plane. The labels are filled rectangles,
+  not cell outlines (record encoding boxes-table); whether they may stand as an instance label is a human''s decision.
+  Boxes of neighbouring cells overlap (0.24 % of all pixels lie under more than one box): the smaller box is on
+  top, and none of the 14,989 boxes is hidden by others. 11.4 % of the pixels are labelled'
+- 'count 1117: the tables the glob names in the zip''s listing, the record''s n_items; a changed listing fails at
+  open instead of shifting z'
+- 'dtype: the labels are uint16 planes painted from the tables; the record''s dtype unknown is that of a text table
+  (smoke warns of it)'
+- 'voxel size: none; record voxel_size_nm null, and a box table has none'

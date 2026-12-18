@@ -1,0 +1,31 @@
+record: osf-xmury-omnipose-bact-phase
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: f8c1eeaeaba3531e9e7481eb6f299cb0441f3247
+raw:
+  # the 397 images of datasets/bact_phase/test_sorted/ and train_sorted/, zyx (397, 2038, 2048) uint16: z 0..147 are
+  # test_sorted/, 148..396 train_sorted/
+  - snippet: tiff-osf-folder-canvas-mixed-dtypes-i1069
+    urls: ["https://osf.io/xmury/files/osfstorage"]
+    params: {glob: "datasets/bact_phase/*.tif", pair: [".tif", "_masks.tif"], canvas: [2038, 2048], count: 397}
+labels:
+  # their 397 instance masks, zyx (397, 2038, 2048) uint16, the same stems in the same order; the files are
+  # uint16 (162), int8 (167) and int16 (68)
+  - snippet: tiff-osf-folder-canvas-mixed-dtypes-i1069
+    urls: ["https://osf.io/xmury/files/osfstorage"]
+    params: {glob: "datasets/bact_phase/*_masks.tif", pair: ["_masks.tif", ".tif"], canvas: [2038, 2048], count: 397, dtype: uint16}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-osf-folder-canvas-mixed-dtypes-i1069 for raw and labels: single-page grey TIFFs of differing sizes in an OSF project's folders, which only the OSF API's JSON listing enumerates; the record's download_url (https://osf.io/xmury/) is the project page and its sample urls are one pair only. tiff-osf-folder-canvas-krokicki-109 reads the same listing but refuses the masks: they are of three sample types and it takes the first file's for all (its error on z=198 and z=330: 'dtype int16 differs from the first file's uint16', 'dtype int8 differs ...')"
+  - "urls https://osf.io/xmury/files/osfstorage, the page of the project's storage, instead of the draft's https://api.osf.io/v2/nodes/xmury/files/osfstorage/62f56c035775130690f25481/ (the API listing of the datasets/ folder): a binding's urls are on the record's hosts, which are osf.io alone (data.download_url https://osf.io/xmury/ and the sample urls https://osf.io/download/...), and the test crops refused the draft's ('host api.osf.io is not one of the record's hosts [osf.io]'). The page lists nothing itself (the OSF web app's shell); the snippet reads the project (xmury) and the storage (osfstorage) from it and asks the API, which the job may reach, for the listing of that storage: datasets/, apps/, models/, 'Wiki images/' and license.txt"
+  - "glob 'datasets/bact_phase/*.tif' on the raw and 'datasets/bact_phase/*_masks.tif' on the labels: paths are below the storage's root, as in the record's layout (datasets/bact_phase/); both stay inside datasets/bact_phase/ (datasets/bact_fluor/ is not this record's, and neither it nor apps/, models/ and 'Wiki images/' is listed: their paths do not begin as the glob does); `*` crosses `/`, so test_sorted/ and train_sorted/ and all their group folders are taken together"
+  - "pair ['.tif', '_masks.tif'] on the raw and ['_masks.tif', '.tif'] on the labels: an image is kept only with <stem>_masks.tif beside it, which also drops the masks themselves and the stray test_sorted/hpylori/Hpylori_ensemble_17_flows.tif from the raw glob (neither has a <name>_masks.tif partner); both arrays are ordered by stem, so label plane z is the mask of raw plane z (the stems of the two arrays were compared: the same 397 in the same order). A plane is read only when its image and mask have one height and width; all 397 pairs do (every plane of both arrays was read while the snippet was written)"
+  - "canvas [2038, 2048] on both: the record says shape_varies; the 397 files of each array are 62 to 2038 pixels high and 58 to 2048 wide, in 165 different sizes; the tallest is datasets/bact_phase/test_sorted/cex/cex_xy1c1.tif (2038x2038), the widest datasets/bact_phase/test_sorted/streptomyces/streptomyces_XY7_1.tif (2004x2048). Each file sits unchanged in the centre of its plane with 0 around it, the mask at the same place as its image"
+  - "count 397 on both: the record's 397 image/mask pairs; a changed folder then fails at open instead of shifting z"
+  - "dtype uint16 on the labels: the mask files are of three sample types, uint16 (162 files: all of test_sorted/ and train_sorted/A22/; the first is z=0, datasets/bact_phase/test_sorted/5I_crop/5I_crop_ensemble_1_masks.tif), int8 (167, the first z=174, datasets/bact_phase/train_sorted/PAO1_staph/PAO1andStaphXY4_tile4_masks.tif) and int16 (68, the first z=148, datasets/bact_phase/train_sorted/5I_crop/5I_crop_ensemble_0_masks.tif; the record's sample mask is one of them, hence its dtype int16). They hold instance ids, which are not negative: every one of the 397 masks was decoded while the snippet was written, the int8 files hold 0..127, the int16 files 0..763 and the uint16 files 0..1412, so uint16, the type of the first file and of every test mask, holds each file's values unchanged. The int8 and int16 files are checked when read, and one with a negative value would raise, naming it, instead of being presented. The record's int16 would hold these values as well; an unsigned type is chosen because ids are counts from 0, and smoke's warning 'dtype uint16 is not the record's [int16]' follows from it"
+  - "no dtype on the raw: all 397 images are uint16 (every header was read), so the array has the first file's type and a file of another type would raise when read"
+  - "axes zyx with z = one file per plane (the snippet's layout); the record's arrays are 2D yx images, z is a file index (0..147 test_sorted/, 148..396 train_sorted/, each ordered by group folder and name)"
+  - "label_key manual_gt-cell-instance, segmentation_type instance (from the draft): annotations.source manual; the record describes cell masks with a unique integer per bacterial cell, 0 background; encoding instance-ids. 0 around a file on the canvas is background too"
+  - "voxel size: none; the record's voxel_size_nm is null and the snippet reports None"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

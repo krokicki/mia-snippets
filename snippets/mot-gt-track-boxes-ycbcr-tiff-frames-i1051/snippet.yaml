@@ -1,0 +1,9 @@
+name: mot-gt-track-boxes-ycbcr-tiff-frames-i1051
+spec_version: 1
+summary: "One sequence of a MOT (Multiple Object Tracking) folder in a zip (or at plain URLs): its track table <sequence>/gt/gt.txt and its frames <sequence>/img1/<frame number>.tif(f). The urls decide what is read. The table and the frames: the label, zyx - gt.txt has no header and one box per line, <frame>,<id>,<bb_left>,<bb_top>,<bb_width>,<bb_height>,<conf>,<x>,<y>,<z> (cells separated by a comma, with or without a space), the frame being the number in a frame file's name (00001.tif is frame 1), the box in fractional pixels of that frame (edges from 0 at the top left) and the id the track's, the same cell through the frames; every line's box is filled with its id on the z plane of its frame (uint16, uint32 past 65535), an instance label whose ids follow a cell through z. The planes are the frame files in the urls' order, as a reader of the frames stacks them, and their height and width come from the TIFF header of the first frame (any TIFF). Where boxes overlap a pixel takes the box whose centre is nearest. The frames alone: the raw, zyx uint8, for the one layout tifffile does not decode - single-page 8-bit YCbCr TIFFs with subsampled chroma in PackBits (or uncompressed) strips, as ffmpeg writes them, whose chroma is neutral everywhere (grey pictures stored as colour): each frame is its luma samples as stored, and a frame with any colour raises. No params."
+formats: [csv, tiff]
+containers: [zip, http]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [mendeley-cgwcpz34mr-livecelltrack]
+supersedes: null

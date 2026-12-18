@@ -1,0 +1,61 @@
+record: figshare-24968940-rat-pulmonary-vessels-he-masks
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+# raw 0: the 609 pictures, (609, 3, 1920, 2560) uint8, each in the centre of its plane
+- snippet: tiff-png-zip-canvas-mask-values-i721
+  urls:
+  - https://ndownloader.figshare.com/files/45585957
+  params:
+    glob: images/*.png
+    canvas: [1920, 2560]
+labels:
+# label 0: the vessel masks of raw 0, (609, 1920, 2560) uint8, 0/1
+- snippet: png-zip-grey-rgb-binary-masks-canvas-i1117
+  urls:
+  - https://ndownloader.figshare.com/files/45580221
+  params:
+    glob: masks/*.png
+    images: images/*.png
+    images_urls: [https://ndownloader.figshare.com/files/45585957]
+    canvas: [1920, 2560]
+  pairs_with: 0
+  label_key: manual_gt-blood_vessel-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: unchanged from the draft. tiff-png-zip-canvas-mask-values-i721 on images.zip (files/45585957, record
+  technical.layout), glob ''images/*.png'': harness list shows all 609 members under images/. It reads the RGB
+  PNGs as zcyx uint8, each in the centre of its plane, ordered by base name with digit runs as numbers (no key).
+  canvas [1920, 2560]: the pictures are 377 to 1920 pixels high and 635 to 2560 wide (record shape_varies), and
+  smoke gives raw [609, 3, 1920, 2560]; pixels outside a picture are 0 fill'
+- 'label snippet png-zip-grey-rgb-binary-masks-canvas-i1117 instead of the draft''s
+  tiff-png-zip-canvas-mask-values-i721: masks.zip (files/45580221) holds 277 masks as 8 bit grey PNGs and 332 as 8
+  bit RGB PNGs (R = G = B on every pixel of all 332) in the one folder masks/, and an array of the draft''s reader
+  holds files of one kind, so it raised on 14 of 24 planes. This snippet reads both kinds into one zyx uint8
+  array, a grey file after an RGB one and the other way round'
+- 'glob ''masks/*.png'': harness list shows all 609 members of masks.zip under masks/'
+- 'images ''images/*.png'' and images_urls [files/45585957]: the raw''s glob and the raw''s url, since the
+  pictures lie in another zip than the masks. The snippet takes the order of the planes from the pictures, as the
+  raw''s reader orders them, and puts at plane k the mask with the base name of picture k; open fails unless every
+  mask has a picture and every picture a mask, which holds for all 609 (record alignment_notes: all 609 names
+  match), the 320 names that are not ASCII included. At read each mask is checked against the height and width in
+  its picture''s PNG header; all 609 agree'
+- 'canvas [1920, 2560]: the raw''s canvas, and what this snippet''s open states without the param (''the 609
+  masks are 377 to 1920 pixels high and 635 to 2560 wide ... canvas: [1920, 2560]''). A mask lies where the raw''s
+  reader puts its picture, at row (1920 - h) // 2 and column (2560 - w) // 2; smoke gives label [609, 1920, 2560]'
+- 'no values param (the draft''s values [0, 255]): the record measured exactly {0, 255} on one mask, and every
+  mask holds both, but 19 of the 609 also hold greys between them along soft outlines, 18 to 872 pixels a file
+  (at most 0.12% of a file), which the draft''s reader refuses and a binary label would count as foreground from 1
+  up. The snippet reads 1 where the stored grey is 128 or more and 0 elsewhere, and refuses a file with more than
+  1% of such greys'
+- 'segmentation_type binary: record arrays encoding binary; the array holds 0 and 1'
+- 'label_key manual_gt-blood_vessel-semantic, as in the draft: annotations.source manual -> manual_gt; the record
+  describes binary masks of expert-outlined pulmonary artery branch vessels, so blood_vessel; binary -> semantic.
+  Which structure the mask marks (whole vessel or lumen) the record does not state; in the one test crop
+  of this binding that holds a label, the mask''s outline follows the vessel wall'
+- 'voxel size not set: record voxel_size_nm is null (0.34 and 0.68 um/px sub-sets cannot be told apart), and
+  neither reader states one'
+- 'Not bound: blended.zip and Images with outline.zip are overlays of the same pictures, and BASE_20240410.xlsx
+  is a table of measurements; the record''s arrays describe images.zip and masks.zip only'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); the
+  raw''s reader is in it'

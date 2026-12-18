@@ -1,0 +1,37 @@
+record: czii-10445-cryoet-public-test
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 8fdd1e4a71e9020059c1773e10339eef56b7825f
+raw:
+  - snippet: ome-zarr2-http-i381
+    urls:
+      - https://cryoet-data-portal-public.s3.amazonaws.com/10445/TS_100_3/Reconstructions/VoxelSpacing10.012/Tomograms/102/TS_100_3.zarr/0/.zarray
+    params: {}
+labels:
+  - snippet: ome-zarr2-http-i381
+    urls:
+      - https://cryoet-data-portal-public.s3.amazonaws.com/10445/TS_100_3/Reconstructions/VoxelSpacing4.990/Annotations/100/membrane-1.0_segmentationmask.zarr/1/.zarray
+    params: {}
+    pairs_with: 0
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: ndjson-points-scaled-mrc-volume-i680
+    urls:
+      - https://cryoet-data-portal-public.s3.amazonaws.com/10445/TS_100_3/Reconstructions/VoxelSpacing4.990/Annotations/101/ferritin_complex-1.0_point.ndjson
+      - https://cryoet-data-portal-public.s3.amazonaws.com/10445/TS_100_3/Reconstructions/VoxelSpacing10.012/Tomograms/102/TS_100_3.mrc
+    params: {scale: 0.4984019}
+    pairs_with: 0
+    label_key: unknown-ferritin_complex-points
+    segmentation_type: instance
+reasons:
+  - "only run TS_100_3 is bound: the record names data URLs for that run alone, and harness list on the bucket's directories answers 404 (S3 over https has no directory index), so the other runs cannot be enumerated. Unchanged from the draft"
+  - "raw: level 0 of the tomogram OME-Zarr with ome-zarr2-http-i381, default params: zyx 184x630x630 float32, 1.0012 nm, matching the record's array and voxel size. The url is the level's .zarray object, not its directory as in the draft: ome-zarr2-http-i381 takes both and its README prefers the object, which has validators (the directory answers 404), so crop.json records them and harness verify does not report 'crop.json has no source validators' as it did with the directory url. The same for label 0"
+  - "label 0: the membrane mask at level 1 of its multiscale (184x630x630 int8), not level 0 (368x1260x1260): level 1 has the raw's shape, and the record says the mask grid is 2x the tomogram grid per axis. The mask states 0.998 nm at level 1 against the raw's 1.0012 nm; it lies on the raw's grid all the same: its 43,991 voxels at level 1, moved by a factor about the origin, lie on the darkest part of the tomogram at factor 1.000 to 1.003 and less so at 0.9968 (= 9.98 / 10.012, what the stated spacings would give; figures in the snippet's README). Unchanged from the draft"
+  - "label 0 segmentation_type binary: one id (1), record encoding binary. Unchanged from the draft"
+  - "label_key provenance is unknown because annotations.source is mixed; classes membrane and ferritin_complex from the file names and the record's classes; kinds semantic (binary) and points (points-table). Unchanged from the draft"
+  - "label 1 with ndjson-points-scaled-mrc-volume-i680: the run's ferritin_complex-1.0_point.ndjson (Annotations/101, ground_truth_status true), then the MRC copy of the raw's tomogram (Tomograms/102/TS_100_3.mrc, beside the zarr of raw 0). The draft's ndjson-points-mrc-volume-krokicki-35 has no scale and found 38 of the 40 points outside the volume. The snippet reads the MRC's 1024-byte header for the grid, so the label is zyx 184x630x630 like the raw, with the header's 1.0012 nm, and checks that every scaled point lies on it"
+  - "label 1 scale 0.4984019 (= 4.99 / 10.012), not the 0.5 of the two grids (1260 / 630): the file's locations are positions in Angstrom divided by 4.99, the voxel spacing of the directory it is under (every location times 4.99 is a number of four decimals, e.g. line 1: 408.5004, 5116.6962, 1656.9476), and a tomogram voxel is 10.012 A. Measured on this run: a blob score of the tomogram at the 40 points is lowest (darkest, protein) at scale 0.498 in x and in y; at 0.4984019 33 of the 40 marks lie on a blob (score < -2, 2.7 % of the volume), at 0.5 23, and 0.5 needs a shift of -1.5 voxels in x and y to do as well (figures in the snippet's README)"
+  - "label 1 values: each point holds its 1-based number in the file, 1 to 40 (40 lines, no blank ones, so the number is the line number; the annotation metadata gives object_count 40). The file has no ids of its own. 40 voxels of the volume are labelled, on 29 of its 184 planes; background means 'no ferritin centre here'"
+  - "label 1 no radius: each point marks its one voxel, which is all the file states (a position, no size). A human who wants a visible mark can set radius (a ball in voxels; an apoferritin shell is about 12 nm, 12 voxels, across)"
+  - "label 1 segmentation_type instance: each particle holds its own value and the binding schema has no points type"
+  - "the label dtype warning is expected: the record gives the ndjson's dtype as float64 (its coordinates); the painted ids are uint16"
+  - "the five other classes (Annotations/102-106) are not bound: the record names no URL for them and the host has no directory index. Annotations/107 and later (Kaggle solution predictions, ground_truth_status false) are left out as the record says"

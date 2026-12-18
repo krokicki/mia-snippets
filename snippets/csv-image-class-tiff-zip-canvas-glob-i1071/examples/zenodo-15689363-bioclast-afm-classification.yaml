@@ -1,0 +1,63 @@
+record: zenodo-15689363-bioclast-afm-classification
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 0e88ede543247afe40859ab991997a6885d485af
+raw:
+# raw 0: the 229 AFM images, one per z plane in the centre of a 1020 x 1020 canvas, zyx (229, 1020, 1020) uint16
+- snippet: tiff-grey-lut-zip-canvas-glob-i493
+  urls:
+  - https://zenodo.org/api/records/15689363/files/images.zip/content
+  params:
+    glob: images/*.tif
+labels:
+# label 0: the class of each image on the pixels the image occupies, 0 on the fill, zyx (229, 1020, 1020) uint8
+# 1 = Echinoderm, 2 = Bryozoan, 3 = Red algae, 4 = Mollusk, 5 = Foraminifera
+- snippet: csv-image-class-tiff-zip-canvas-glob-i1071
+  urls:
+  - https://zenodo.org/api/records/15689363/files/images.zip/content
+  - https://zenodo.org/api/records/15689363/files/split0.csv/content
+  params:
+    glob: images/*.tif
+    image_column: nombre_foto
+    class_column: clase
+    classes:
+    - Echinoderm
+    - Bryozoan
+    - Red algae
+    - Mollusk
+    - Foraminifera
+  pairs_with: 0
+  label_key: unknown-bioclast_class-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw (unchanged from the draft, which passes smoke): record.yaml says images.zip holds 229 single-page uint16 grey
+  TIFFs of differing size (about 508 px or about 1015-1020 px square) under images/, so the canvas glob snippet for
+  grey TIFFs of differing height and width in a zip is used, one image per z plane; smoke shape [229, 1020, 1020]'
+- 'glob images/*.tif is anchored at the images/ folder the record''s layout names; the zip holds 229 files, all
+  images/*.tif (the label snippet''s error without a glob lists them so)'
+- 'label snippet csv-image-class-tiff-zip-canvas-glob-i1071 where the draft binds no label: the record''s only
+  annotation is one class per image, a text column of the split tables, and no earlier snippet presents a class
+  table on the canvas planes of TIFF members of a zip. Its urls are the raw''s zip and one split table, its glob the
+  raw''s, and neither array has a key or a canvas, so its planes are the raw''s planes: the same 229 members in the
+  same order (the base name without its extension, digit runs comparing as numbers), on the canvas both snippets
+  measure from the 229 headers, [1020, 1020]. Plane k holds the class id of image k on the h x w rectangle the image
+  occupies, rows (1020 - h) // 2 to + h and columns (1020 - w) // 2 to + w, and 0 on the fill around it'
+- 'table split0.csv: split0.csv to split4.csv hold the same 229 rows with the same nombre_foto and clase (checked on
+  all five; they differ only in the column set, the train/valid assignment of five folds, which is not read), so any
+  of them gives the same label and the first is bound'
+- 'image_column nombre_foto: the column whose cell is the member''s file name, extension included (Echinoderm047.tif,
+  Mollusk (28).tif, Red algae032.tif; 229 distinct values for 229 rows). The snippet checked that the 229 members
+  and the 229 rows name the same images, each once'
+- 'class_column clase: the record says clase = class (technical.arrays[1].alignment_notes); the only other column of
+  few values is set (train 183, valid 46), the fold assignment'
+- 'classes [Echinoderm, Bryozoan, Red algae, Mollusk, Foraminifera]: every value the column holds, as the snippet''s
+  error listed them when classes was left out: ''Bryozoan'' (x48), ''Echinoderm'' (x50), ''Foraminifera'' (x41),
+  ''Mollusk'' (x44), ''Red algae'' (x46), 229 rows in all. The order is the record''s class list, so the label holds
+  1 = Echinoderm, 2 = Bryozoan, 3 = Red algae, 4 = Mollusk, 5 = Foraminifera, and 0 only on the fill'
+- 'label_key unknown-bioclast_class-semantic, segmentation_type semantic: the record states no annotations.source
+  -> unknown; the five values are taxa of bioclasts (skeletal carbonate grains), one per image -> bioclast_class; a
+  class id per image -> semantic. The label says which class an image is, not where a grain is in it: every pixel
+  of an image has the image''s id'
+- 'voxel size: both snippets report None, and the record''s voxel_size_nm is null (the TIFFs carry no resolution
+  tag)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

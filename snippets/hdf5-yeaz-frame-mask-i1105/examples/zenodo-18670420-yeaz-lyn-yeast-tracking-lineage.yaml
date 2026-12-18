@@ -1,0 +1,45 @@
+record: zenodo-18670420-yeaz-lyn-yeast-tracking-lineage
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+- snippet: tiff-zip-member-timepoint
+  urls:
+  - https://zenodo.org/records/18670420/files/YeaZ-LYN-Track-and-Trace-Data.zip::Data_budding_yeast/SJR1/colony001_microscopy.tif
+  params:
+    t: 0
+- snippet: tiff-zip-member-timepoint
+  urls:
+  - https://zenodo.org/records/18670420/files/YeaZ-LYN-Track-and-Trace-Data.zip::Data_budding_yeast/SJR1/colony001_microscopy.tif
+  params:
+    t: 100
+labels:
+- snippet: hdf5-yeaz-frame-mask-i1105
+  urls:
+  - https://zenodo.org/records/18670420/files/YeaZ-LYN-Track-and-Trace-Data.zip::Data_budding_yeast/SJR1/colony001_segmentation.h5
+  params:
+    key: FOV0/T0
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: hdf5-yeaz-frame-mask-i1105
+  urls:
+  - https://zenodo.org/records/18670420/files/YeaZ-LYN-Track-and-Trace-Data.zip::Data_budding_yeast/SJR1/colony001_segmentation.h5
+  params:
+    key: FOV0/T100
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 't: colony001_microscopy.tif is a 181-frame TYX stack (record technical.arrays; 650 x 650 per frame) and an
+  Array has no time axis, so one frame per raw entry; t 0 and t 100 are two example frames, the first stored
+  uint16 in the mask file and the second float64'
+- 'key FOV0/T<t>: colony001_segmentation.h5 holds one field of view with one 2-D mask per frame; the snippet''s
+  key error lists them: FOV0: 181 frames, each [650, 650]: T0..T7 uint16, T8..T180 float64. 181 frames are the
+  181 pages of the raw stack, counted from 0 in both, so each label takes the T of the raw frame it pairs
+  with: FOV0/T0 with t 0, FOV0/T100 with t 100'
+- 'snippet hdf5-yeaz-frame-mask-i1105 on both labels: it presents every frame as uint32 whatever it is stored
+  as, so the uint16 frame T0 and the float64 frame T100 are labels of one type; the float64 values are whole
+  numbers (0 to 82 over the file) and each read checks that'
+- 'label_key unknown-cell-instance: annotations.source is mixed -> unknown; the masks mark yeast cells ->
+  cell; record encoding instance-ids (each cell its own number, kept from frame to frame) -> instance'
+- 'voxel size: neither the mask file (no attributes) nor the record states one; voxel_size_nm None'

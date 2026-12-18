@@ -1,0 +1,10 @@
+name: ndjson-points-ome-zarr2-volume-i681
+spec_version: 1
+summary: "A label only. The points of one CryoET Data Portal points file (*_point.ndjson or *_orientedpoint.ndjson: one JSON object per line, {\"type\": \"point\", \"location\": {x, y, z}}, in voxels of a tomogram) marked on the grid of one level of that tomogram's OME-Zarr v2 image, as a zyx instance label (uint16) of the level's shape: 0 background and each point's 1-based number in the file at the voxel its location lies in (plane = floor(location.z), row = floor(location.y), column = floor(location.x) on the full resolution level; on a coarser level the location is first multiplied by the ratio of the two levels' scales), or in a ball of `radius` voxels around it. Two urls in either order, the points file and the level array (<store>.zarr/0 or <store>.zarr/0/.zarray); of the tomogram only that .zarray (shape) and the group's .zattrs (multiscales: axes, voxel size) are read, never a chunk, and no directory listing is needed. The rotation matrices of oriented points are not read."
+formats: [json, ome-zarr]
+containers: [http, s3]
+params:
+  radius: {type: int, required: false, doc: "voxels, >= 0; default 0: a point marks exactly its voxel. With radius r every voxel within r voxels of a point's voxel is marked too (a ball 2r + 1 voxels across, cut at the volume's faces), a voxel in reach of several points taking the nearest (the lower id of two equally near). The file states a position but no size, so a ball is the binding's choice of mark, not the extent of what was annotated; in voxels of the bound level, so it is round only where the voxels are cubic. Reason required in binding"}
+requires: [numpy]
+tested_on: [czcdp-10310-cryoet-phantom-particles]
+supersedes: null

@@ -1,0 +1,22 @@
+record: enseg-enteric-neurons-rat
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: fd19e4349013d367e4a9487789aeaf6117996990
+raw:
+  - snippet: labelme-json-embedded-image-i1054
+    urls: ["https://huggingface.co/datasets/gustavozf/enseg/resolve/main/enseg-dataset.zip::*/*.json"]
+    params: {samples: g}
+labels:
+  - snippet: labelme-json-polygons-rectangles-i545
+    urls: ["https://huggingface.co/datasets/gustavozf/enseg/resolve/main/enseg-dataset.zip::*/*.json"]
+    params: {ids: instance}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+reasons:
+  - "url is record data.download_url with a zip member glob (the draft's label url, now for the raw as well); harness list of the zip gives 187 <animal>/<n>.json members in 2C, 4C, 5C, 22TW, 23TW, 28TW plus README.md and LICENSE, and no image files. Every member is deflated, so each file read is fetched whole (41 to 104 kB of the zip, a JSON of 73 to 204 kB)"
+  - "raw labelme-json-embedded-image-i1054 instead of the draft's jpeg-zip-glob: the image exists only as base64 in each LabelMe JSON's imageData (record alignment_notes), which jpeg-zip-glob refuses (the member is JSON, not a JPEG) and no other catalog snippet decodes. All 187 files were read while testing: each embeds a JPEG (first bytes ff d8 ff, although the archive README says PNG) of 3 components, 8 bits, 1036 x 1384, which is the file's imageHeight x imageWidth and the record's array (yxs 1036x1384x3 uint8), and every plane read equals the JPEG decoded straight from the zip. For 2C/27.json the samples range R 0..24, G 0..242, B 0..23, the record's values"
+  - "samples g, so the raw is zyx (187, 1036, 1384) and not the draft's wish of czyx (3, 187, 1036, 1384), which the snippet gives without the param: the pictures are of one green fluorescent stain saved as RGB JPEGs. Over the 187 files the green sample has a mean of 58.7 of 255 and reaches 180 to 255 in every file; red and blue have means of 1.6 and 0.9, and in 186 files fewer than 0.1% of the pixels pass 40 in either: what JPEG's chroma coding leaves beside a bright green, and a few specks. The one exception, 28TW/1.json, has a magenta line along its bottom edge (0.9% of its pixels), an acquisition artefact and no stain. Bound as three channels, crops are drawn from those empty samples as from the green one (tested: harness crop --n 4 gave four crops of the blue sample, stretched from 0..7 up to 0..15). The record's channels: 3 counts the JPEG's samples; it names no stain for red or blue (labels_stains is empty)"
+  - "labels labelme-json-polygons-rectangles-i545, ids instance (the draft's): record says one polygon per neuron, encoding polygons, single label enc; on the glob the array opens and reads as zyx (187, 1036, 1384) uint16, the raw's grid"
+  - "planes pair because raw and label are the same files in the same order: both snippets expand the same glob url and sort its files by stem (url without extension, then extension; the code is the same), and the 187 urls of the two opened arrays were compared and are equal, 22TW/1.json first and 5C/9.json last. Each file's polygons are in pixel coordinates of the image the same file embeds (record alignment_notes), and the snippet checks that image's size against the file's imageHeight x imageWidth. On seven planes spread over the set the green sample's mean inside the polygons is 75 to 138 against 45 to 87 outside them, and the outlines of the preview crops lie on the bright cell bodies"
+  - "label_key manual_gt-cell-instance (the draft's): annotations.source manual -> manual_gt; class enteric neuron cell -> cell; instance ids -> instance"
+  - "voxel size unknown: record voxel_size_nm null; a LabelMe file states none and the JPEGs carry no EXIF data"

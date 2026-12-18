@@ -1,0 +1,56 @@
+record: air-ug-plasmodium-phonecamera-boxes
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+- snippet: jpeg-xml-boxes-overhang-i816
+  urls:
+  - https://air.ug/downloads/plasmodium-phonecamera.zip::plasmodium-phonecamera/plasmodium-phone-*.jpg
+  params:
+    count: 1182
+labels:
+- snippet: jpeg-xml-boxes-overhang-i816
+  urls:
+  - https://air.ug/downloads/plasmodium-phonecamera.zip::plasmodium-phonecamera/plasmodium-phone-*.xml
+  params:
+    count: 1182
+    boxes: instance
+    classes:
+    - plasmodium
+    overhang: 20
+  pairs_with: 0
+  label_key: manual_gt-plasmodium-instance
+  segmentation_type: instance
+reasons:
+- 'jpeg-xml-boxes-overhang-i816 instead of the draft''s jpeg-xml-boxes-numbers: the XMLs are VOC-like with no <size>,
+  the class in <label> and float corners, which both read, but 408 of the 7628 boxes reach past their 750x750 JPEG
+  (the first file''s object 5 is x 227.0439..267.0439, y 720.4983..760.4983) and jpeg-xml-boxes-numbers raises on
+  such a box. This snippet cuts it to the image and has the binding declare how far the boxes reach. The VOC
+  snippets that need <size> fail on these files'
+- 'overhang 20: the snippet reads all 1182 XMLs at open and measured it. 408 boxes in 306 files reach past the
+  image by 1 to 20 px (corners moved outwards to pixel boundaries; 7 boxes by 20 px, e.g. plasmodium-phone-0234.xml
+  object 6, pixel edges x 730..770). 7145 of the 7628 boxes are 40x40 px squares about a clicked point, so one
+  near the border overhangs by up to half of that.
+  They are cut to the image; open raises on any other number, so a changed zip is noticed'
+- 'no empty_boxes (0): no box of the 7628 is without area or wholly outside its image; the smallest is 1.27 px
+  wide. The snippet checks this at open and raises on another number'
+- 'count 1182 on raw and label: the record''s zip listing has 1182 JPEGs and 1182 XMLs (listing_complete true), so
+  a changed listing fails at open instead of shifting z'
+- 'no numbers/skip: all 1182 JPEG headers were read while testing and every one is 750x750x3, 8-bit baseline,
+  without Exif (the record sampled 0001 and 0002, shape_varies null). The snippet still holds every file it reads
+  against the first one''s shape and raises on another'
+- 'RGB samples kept as c 0..2 (R, G, B; zcyx, uint8, record axes yxs): brightfield colour of a Field-stained
+  thick smear'
+- 'label urls plasmodium-phone-*.xml pair plane for plane with plasmodium-phone-*.jpg: one XML per JPEG of the
+  same stem (record alignment_notes), both globs sorted by stem, and the snippet checks at open that every XML has
+  the JPEG of its name in the zip; with count 1182 on both the two arrays hold the same stems'
+- 'classes [plasmodium]: the record''s only class, and the <label> string of all 7628 objects (the snippet reads
+  every file at open and raises on a string that is not listed). The record''s text gives 7245 boxes; the files
+  hold 7628 objects, 5 of them exact repeats of a box in the same file'
+- 'boxes instance, segmentation_type instance: the record''s encoding is boxes-table, one box per parasite; each
+  box filled with its object number in its file, as the catalog''s other box bindings do. With one class a
+  semantic copy would add nothing. The planes are filled rectangles, not parasite outlines: 298 pairs of boxes
+  overlap, the smaller painted box on top, and of two repeated boxes only the later one is seen. 234 XMLs have no
+  <object> and are all-background planes; the files do not say whether those smears were found free of parasites
+  or not annotated'
+- 'label_key manual_gt-plasmodium-instance: annotations.source manual, class plasmodium, kind instance'
+- 'no voxel size: record voxel_size_nm null; none in the JPEG headers (JFIF density is a print size) or the XML'

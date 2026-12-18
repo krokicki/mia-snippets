@@ -1,0 +1,88 @@
+record: recherche-data-gouv-rq2gei-gfrp-pp-multimodal
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 0e88ede543247afe40859ab991997a6885d485af
+raw:
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_0/0deg_Bundles_Stack/CR0_L1M2.tif", page: 0, samples: grey}
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_0/0deg_Bundles_Stack/CR0_L1M2.tif", page: 2, samples: rg}
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_30/0deg_Bundles_Stack/CR30_L3M2.tif", page: 0, samples: grey}
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_30/0deg_Bundles_Stack/CR30_L3M2.tif", page: 2, samples: rg}
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_41/Bundles_Stack/CR41_L5M3.tif", page: 0, samples: grey}
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_41/Bundles_Stack/CR41_L5M3.tif", page: 2, samples: rg}
+labels:
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_0/0deg_Binary_Masks_Quantitative/CR0_L1M2/SEM_GF_Mask.tif"}
+    pairs_with: 0
+    label_key: auto_pred-glass_fibre-semantic
+    segmentation_type: binary
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_0/0deg_Binary_Masks_Quantitative/CR0_L1M2/SEM_Bundle_Mask.tif"}
+    pairs_with: 0
+    label_key: auto_pred-bundle-semantic
+    segmentation_type: binary
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_0/0deg_Binary_Masks_Quantitative/CR0_L1M2/FLM_Void_NoGF.tif"}
+    pairs_with: 1
+    label_key: auto_pred-void-semantic
+    segmentation_type: binary
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_30/0deg_Binary_Masks_Quantitative/CR30_L3M2/SEM_GF_Mask.tif"}
+    pairs_with: 2
+    label_key: auto_pred-glass_fibre-semantic
+    segmentation_type: binary
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_30/0deg_Binary_Masks_Quantitative/CR30_L3M2/SEM_Bundle_Mask.tif"}
+    pairs_with: 2
+    label_key: auto_pred-bundle-semantic
+    segmentation_type: binary
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_30/0deg_Binary_Masks_Quantitative/CR30_L3M2/FLM_Void_NoGF.tif"}
+    pairs_with: 3
+    label_key: auto_pred-void-semantic
+    segmentation_type: binary
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_41/Binary_Masks/CR41_L5M3/SEM_GF_Mask.tif"}
+    pairs_with: 4
+    label_key: auto_pred-glass_fibre-semantic
+    segmentation_type: binary
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_41/Binary_Masks/CR41_L5M3/SEM_Bundle_Mask.tif"}
+    pairs_with: 4
+    label_key: auto_pred-bundle-semantic
+    segmentation_type: binary
+  - snippet: tiff-page-rar5-member-i1072
+    urls: ["https://entrepot.recherche.data.gouv.fr/api/access/datafile/665512"]
+    params: {member: "Multi_Modal_Microscopy_DataSet_paper/Bundles_0_degree_SEM_FLM/CR_41/Binary_Masks/CR41_L5M3/FLM_Void_NoGF.tif"}
+    pairs_with: 5
+    label_key: auto_pred-void-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-page-rar5-member-i1072 for every array: the dataset is one RAR 5 archive (1,609,027,509 bytes, 267 members, not solid, method 3) and each bundle's stack is an ImageJ TIFF of four RGB pages that are four pictures of one field, not z planes: tiff-stack-rar5-member-i707 and tiff-stack-rar5-member-krokicki-199 read grey stacks only and refuse the RGB pages, tiff-rar5-glob-krokicki-133 reads members of one page and fetches the archive whole. This snippet reads one page of a member by range requests, and the single-page masks with the same reader"
+  - "urls are the archive's plain url and the member is named by params.member (full names, no glob needed): <url>::<member> is a zip member's address, which the harness expands through a zip directory"
+  - "three bundles of 48, one per compaction ratio (CR0_L1M2 of CR_0, CR30_L3M2 of CR_30, CR41_L5M3 of CR_41; 1476 x 3180, 1319 x 3359 and 1340 x 3152): the record says shapes vary per bundle, so each bundle is its own raws, not a stack across members. The other 45 read the same way (all 48 stacks and their 144 masks were read whole through the snippet and compared with tifffile); a further bundle is two further raws and three labels. CR0_L1M2, not CR0_L1M1: that one bundle has SEM_GF_Green_Large.tif in place of SEM_GF_Mask.tif"
+  - "two raws per bundle, pages 0 and 2 of its stack: the record's notes (paper Fig. 3) give the pages as SEM, 5-level SEM classification, registered FM, 5-level FM classification, and the pixels agree (page 0 has R = G = B throughout, pages 1 and 3 hold a few flat colours, page 2 is a green fluorescence image). The two modalities are separate arrays, not channels of one: SEM is one grey plane and FM a colour image. Pages 1 and 3 are colour-coded class maps and are not bound: the snippet returns their RGB samples, not class ids"
+  - "page 0 with samples grey (raws 0, 2, 4, yx): the record says the SEM page is grey stored as RGB; the snippet returns sample 0 and checks at every read that the three samples are identical, which they are in all 48 bundles"
+  - "page 2 with samples rg (raws 1, 3, 5, cyx with c = red, green): the FM page is a colour camera image whose blue sample holds no picture: its mean is 0.4 to 1.2 of 255 in each of the 48 bundles (0 to 14 in CR0_L1M2) against 18 to 114 for green and 3 to 72 for red, and a crop of it is noise. Leaving samples out gives all three as c"
+  - "labels are the three single-page uint8 masks (0 and 255) in the bundle's folder under *Binary_Masks*/, paired by bundle id as the record says; each is on its stack's grid (checked for all 48 bundles). SEM_GF_Mask and SEM_Bundle_Mask pair with the SEM raw they were made from, FLM_Void_NoGF with the FM raw (the record: FM concentration level >= 2, without glass fibre); the pages are registered, so each mask also fits the other raw"
+  - "segmentation_type binary and label_key auto_pred-<class>-semantic with the record's classes glass fibre, bundle and void: the record's encoding is binary with 255 as the class, and the record's annotations.source is automatic, as the issue's draft binding has it for the glass fibre: ImageJ's Info of SEM_GF_Mask names the SEM classification page it was made from (4____z3.0.tif) and the record defines the void mask by FM classification levels. How the bundle outline was made the files do not say; it has the same key form"
+  - "voxel size: none. The TIFFs carry no calibration (ImageJ description without unit, no resolution tags) and the record's voxel_size_nm is null; only scale-bar images are shipped"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

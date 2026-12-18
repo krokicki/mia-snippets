@@ -1,0 +1,86 @@
+record: edmond-3-ajbv1s-evican-cell-nucleus-coco
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 94e8cf51c60ed6c84207e348b103a2bc9c47b6ea
+raw:
+# raw 0: the 926 validation pictures that have masks, (926, 2160, 2160) uint8, each in the centre of its plane
+- snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+  urls:
+  - https://edmond.mpg.de/api/access/datafile/102911
+  params:
+    glob: '[0-9]*_[!B]*.jpg'
+    samples: grey
+    canvas: [2160, 2160]
+labels:
+# label 0: the cell masks of raw 0, (926, 2160, 2160) uint8, 0/1
+- snippet: jpeg-zip-binary-masks-canvas-i688
+  urls:
+  - https://edmond.mpg.de/api/access/datafile/102908
+  params:
+    glob: Cells/*.jpg
+    images: '[0-9]*_[!B]*.jpg'
+    images_urls: [https://edmond.mpg.de/api/access/datafile/102911]
+    canvas: [2160, 2160]
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+# label 1: the nucleus masks of raw 0, (926, 2160, 2160) uint8, 0/1
+- snippet: jpeg-zip-binary-masks-canvas-i688
+  urls:
+  - https://edmond.mpg.de/api/access/datafile/102908
+  params:
+    glob: Nuclei/*.jpg
+    images: '[0-9]*_[!B]*.jpg'
+    images_urls: [https://edmond.mpg.de/api/access/datafile/102911]
+    canvas: [2160, 2160]
+  pairs_with: 0
+  label_key: manual_gt-nucleus-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: unchanged from the draft. Validation image zip (datafile 102911, EVICAN_val2019.zip, the record''s sample
+  URL), 1,176 JPEGs at its top level; glob ''[0-9]*_[!B]*.jpg'' takes the 926 <n>_<CellLine>.jpg pictures and leaves
+  out the 250 <n>_Background.jpg ones, which have no mask (no cell line name starts with B). samples grey: the JPEGs
+  have three components although the record states 1 channel (technical.notes: grayscale data stored as 3-channel
+  JPEG); the reader raises on a file whose samples differ. canvas [2160, 2160]: the smallest canvas that holds the
+  926 pictures, as that reader''s open states it'
+- 'labels: jpeg-zip-binary-masks-canvas-i688 instead of the draft''s jpeg-zip-binary-masks-glob-krokicki-416, which
+  takes the first mask''s size for all and raised on Cells/204_Caco-2.jpg (2048x2048) and Cells/830_MCC.jpg
+  (1024x1360). The masks differ in size as their pictures do. Measured from the frame header of every file: 568 are
+  2160x2160, 206 2048x2048, 70 1038x1376, 45 1024x1360 and 37 386x512, the same in Cells/ and Nuclei/'
+- 'label urls and glob: validation mask zip (datafile 102908, EVICAN_val_masks.zip), folders Cells/ and Nuclei/ with
+  926 grey JPEGs each under the pictures'' names; one array per folder, as the record''s path_pattern
+  {Cells,Nuclei}/<n>_<CellLine>.jpg has it. Binary masks stored as lossy JPEG (record), thresholded at 128 by the
+  snippet: the 1,852 files store 0 to 26 and 230 to 255 and no pixel between 64 and 191, so the threshold splits two
+  well separated groups'
+- 'images ''[0-9]*_[!B]*.jpg'' and images_urls [datafile 102911]: the raw''s glob and the raw''s url, since the
+  pictures lie in another zip than the masks. Open checks that mask k and picture k, each list sorted by member
+  name, are the same name once ''Cells/'' (or ''Nuclei/'') and ''.jpg'' are taken off, and that each mask has its
+  picture''s height and width; both hold for all 926 planes of both arrays. With images ''*.jpg'' open fails and
+  names the 250 Background pictures as pictures without a mask'
+- 'canvas [2160, 2160]: the raw''s canvas, and what this snippet''s open states without the param (''the 926 masks
+  are 386 to 2160 pixels high and 512 to 2160 wide ... the smallest canvas that holds them all is canvas: [2160,
+  2160]''). A mask lies at row (2160 - h) // 2 and column (2160 - w) // 2 of its plane with 0 around it, where the
+  raw reader puts its picture: on plane 115 (204_Caco-2, 2048x2048) both lie in rows and columns 56 to 2103, on
+  plane 810 (830_MCC, 1024x1360) in rows 568 to 1591 and columns 400 to 1759. 358 of the 926 planes have such a
+  border of fill, 37 of them (386x512) are 96% fill; a human should decide whether size classes are wanted for the
+  raw, which this label reader does not have'
+- 'label keys: annotations.source manual -> manual_gt; class cell / nucleus from the folder names Cells/ and
+  Nuclei/; encoding binary -> semantic. segmentation_type binary: 1 is the mask, instance identity is only in the
+  COCO polygon files, which are not bound (the record gives no URL for them)'
+- 'the masks are sparse: within a mask the share of 1 is 1.1% in the median for the cells (at most 25%) and 0.2%
+  for the nuclei, and no mask is empty. Only some cells of a picture are outlined and the pictures show many more,
+  so 0 is not background truth. Nuclei are also drawn for cells that have no cell mask (on plane 810, 319 of the
+  2,288 nucleus pixels lie on a cell mask), so the two label arrays are not nested'
+- 'voxel size: none. Both snippets report None (a JPEG''s density is a print size) and the record has
+  voxel_size_nm null'
+- 'only the validation set is bound: the record''s sample URLs are the validation zips, and it gives no URL for
+  the train image zip (2.16 GB) and the train mask zip, whose members it did not list. It lists no mask zip for the
+  eval zip (98 small crops)'
+- 'tested from edmond.mpg.de (redirecting to edmond-objstor-prod.s3.gwdg.de): harness smoke ok, 0 warnings, raw and
+  both labels (926, 2160, 2160), 547 MB fetched (the picture zip''s 540 MB, read once by the raw''s open and
+  shared, and the masks); every one of the 1,852 label planes read through the snippet equals a separate decoding
+  of the downloaded mask zip, Cells/204_Caco-2.jpg and Cells/830_MCC.jpg read after Cells/100_ACHN.jpg (2160x2160);
+  harness describe --binding --planes 12 no longer raises and gives one id on ten planes (none on z 270 and 347,
+  whose masks lie outside the central 1024x1024); harness crop --n 4 made 4 of 4 crops with each of three seeds,
+  whose previews outline cells and nuclei'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

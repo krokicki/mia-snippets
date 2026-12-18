@@ -1,0 +1,29 @@
+record: opara-108-limestone-particles-xray-ct
+record_commit: 7e5ba4568d1cfb452815f0a8c963b1a85f81a851
+snippets_commit: 8976ef685467c01958ae7bd3f9089bedbf83339e
+raw:
+  - snippet: tiff-zip-staged-run-flip-i745
+    urls:
+      - "https://opara.zih.tu-dresden.de/server/api/core/bitstreams/112076e1-8641-46ee-8893-eef2a45f3021/content::TIFF/*.tiff"
+    params:
+      first: 20
+      last: 970
+      count: 951
+labels:
+  - snippet: tiff-zip-staged-run-flip-i745
+    urls:
+      - "https://opara.zih.tu-dresden.de/server/api/core/bitstreams/cb2d3827-563e-499d-9e8b-8c8f18db2a33/content::Split20/*.tif"
+    params:
+      count: 951
+    pairs_with: 0
+    label_key: unknown-particle-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-zip-staged-run-flip-i745 for raw and labels: the OPARA server sends no Content-Length, so a zip member cannot be read by range (harness list / describe of a member raise NeedsFetch); the snippet stages each zip whole with io.fetch(<zip url>) (Limestone_raw.zip 1,397,627,399 bytes, Limestone_segmented.zip 21,852,696 bytes, once) and reads the members from the local file. tiff-zip-staged-glob-krokicki-53 does the same and failed on the shapes (label zyx [951, 1009, 988] against raw [993, 1009, 988]): it cannot keep a run of the members"
+  - "urls: raw = Limestone_raw.zip TIFF/*.tiff (993 single-page uint16 slices 1009 x 988, TIFF/00001.tiff ... TIFF/00993.tiff, every number present), labels = Limestone_segmented.zip Split20/*.tif (951 slices, Split20/Split200000.tif ... Split20/Split200950.tif), per record technical.layout and arrays. The globs leave each zip's Thumbs.db out. z is the order of the number in the file name"
+  - "raw first 20, last 970: MEASURED, stated nowhere in the deposit (no readme; the names share no key). Label plane k (Split20<k as 4 digits>.tif) is raw file number k + 20 (TIFF/<k+20 as 5 digits>.tiff). For the label planes k = 0, 60, 250, 475, 700, 890, 950 the Pearson correlation of the raw grey value with the mask label > 0 was taken against every one of the 993 raw slices and for the four mirrorings of the mask (as stored, y, x, yx): the best raw slice is file number k + 20 at all seven planes (correlation 0.826, 0.858, 0.844, 0.863, 0.852, 0.840, 0.833), the neighbouring slices score 0.002 to 0.011 less on either side, the best slice rises by one per label plane (so z is not reversed), and no other mirroring reaches 0.28 on any raw slice. At k = 60, 475, 890 no shift of the mask by up to 3 pixels in y or x scores better than none, and the raw's mean under the label is about 45,500 against 15,600 to 16,000 in the wax (raw > 0) outside it. So the raw array is the 951 slices the labels cover: z 0 = TIFF/00020.tiff = Split200000.tif, z 950 = TIFF/00970.tiff = Split200950.tif. The 19 raw slices before and the 23 after have no labels and are left out, so that an unlabelled plane is not read as background. Table in the snippet's README, 'What was measured'"
+  - "count 951 on both arrays: the run 20..970 of the raw and the whole label glob must each be 951 members (record: 951 label slices); a member missing in between, or a changed zip, then fails at open instead of shifting z"
+  - "no flip on either array: MEASURED with the offset (reason above). As stored (row 0 of the pixel data first, which is what the snippet returns) the labels lie on the particles; mirrored in y, x or both they do not (correlation 0.10 to 0.25 at the matching slice against 0.83 to 0.86). The raw slices carry the TIFF Orientation tag 4 (row 0 at the bottom) and the label slices none; the snippet does not apply the tag, and applying it to the raw alone would mirror the raw's rows against its labels. The record's alignment_notes ask whether the labels are flipped against tag-aware raw reads: against a tag-aware read they are, against the stored rows they are not, and both arrays are bound as stored"
+  - "label_key unknown-particle-instance (from the draft): record annotations.source is mixed -> unknown; the mask marks the limestone particles, each with its own grey value (record alignment_notes, OPARA TechnicalInfo); encoding instance-ids -> segmentation_type instance. Labels are uint16 as stored, 0 = background; 103, 129 and 94 ids on the planes z = 60, 475, 890, 13 to 16 % of the plane labelled"
+  - "no voxel size from the files: the raw TIFFs have no resolution tags and the label TIFFs only ImageJ's min / max, so the snippet reports none; the record's 1996.9 nm comes from the reconstruction screenshot"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

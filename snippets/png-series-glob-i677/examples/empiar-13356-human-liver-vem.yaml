@@ -1,0 +1,122 @@
+record: empiar-13356-human-liver-vem
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 8fdd1e4a71e9020059c1773e10339eef56b7825f
+raw:
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_raw_images/::*.tif
+  params:
+    count: 597
+labels:
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_bileduct_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-bile_duct-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_cellboundary_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-cell_boundary-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_cholangiocyte_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-cholangiocyte-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_endothelial_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-endothelial_cell-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_er_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-er-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_hepatocyte_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-hepatocyte-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_mito_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-mitochondria-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_nucleus_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_portalvein_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-portal_vein-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i677
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_sinusoid_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-sinusoid-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: humanliver_raw_images/ holds one single-page grey uint16 TIFF per z plane (humanliver_raw_000.tif ..
+  _596.tif, 20000x20000, LZW strips); tiff-series-glob-checked-i584 reads such a series and retries transit
+  failures, which ftp.ebi.ac.uk needs (intermittent 502 Bad Gateway through the proxy).'
+- 'count 597 on the raw: the number of files in the raw listing and record.data.n_items, so a changed listing is
+  noticed instead of shifting z.'
+- 'labels: the ten humanliver_<class>_mask/ folders hold one 8-bit grey PNG per z plane
+  (humanliver_<class>_mask_000.png .. _596.png, 20000x20000, not interlaced); the record says ''TIFF mask stacks''
+  but the files are PNG, so they are bound by what the files are. Classes come from the folder names and
+  record.description.'
+- 'snippet png-series-glob-i677 for the labels, not image-tiles-glob-i403: both present these files as zyx uint8
+  with the stored values (0/255) and access plane, but image-tiles-glob-i403 gives up on the first transit failure
+  of ftp.ebi.ac.uk (an earlier crop job: ''ProxyError: 502 Bad Gateway''; harness describe --planes 12: ''label 1:
+  RemoteProtocolError: Server disconnected without sending a response.''). png-series-glob-i677 tries the
+  directory index and each file 8 times over three minutes and names the url in an error that stays.'
+- 'count 597 on every label: each mask folder''s listing holds 597 files (every label opens with count 597 in
+  harness smoke), the raw''s count; the labels pair
+  with the raw plane for plane by position, files in number order (mask _000 with raw _000), so a folder that
+  lists another number of files fails at open instead of shifting its planes against the raw.'
+- 'label_key: annotations.source is ''unknown'' -> provenance unknown; binary masks -> kind semantic; class slugs
+  from the record''s class list.'
+- 'segmentation_type binary: the stored values are 0 and 255. harness describe --binding (--planes 12, z 24, 74,
+  ..., 572) through this snippet found content in cell_boundary (10 planes, up to 0.55 nonzero), er (2), hepatocyte
+  (2) and mitochondria (3), one id (255) wherever a plane is not empty, and fraction_nonzero 0.0 on all 12 planes of bile_duct,
+  cholangiocyte, endothelial_cell, nucleus, portal_vein and sinusoid. For those six, binary rests on the record
+  and the identical file layout, not on a measurement; whether any of their planes carries annotation is still
+  open.'
+- 'known host fault, no param for it: ftp.ebi.ac.uk keeps two copies of humanliver_mito_mask_074.png (z 74 of
+  mitochondria) behind the one url. About one answer in four states a size of 4096 bytes (ETag "1000-...") and
+  sends 4096 bytes, the others 841842 (ETag "cd872-..."), with the same Last-Modified. A job whose size request
+  meets the short copy cannot read that plane (png-series-glob-i677 raises ShortFile with the url, 4096 bytes and
+  the IDAT chunk that does not fit, where image-tiles-glob-i403 raised a PngError); the next job reads it whole.'

@@ -1,0 +1,105 @@
+record: figshare-32906627-polymer-nanocomposite-sem-masks
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a4372d76e9691eba1db421ff57671cb190ce9293
+raw:
+# raw 0: the 100 SEM images that have a mask, (100, 513, 512) uint16
+- snippet: png-zip-canvas-regex-paired-threshold-masks-i1032
+  urls:
+  - https://ndownloader.figshare.com/files/66334235
+  params:
+    array: images
+    glob: SEM_MASK/SEM/*.png
+    masks: ['SEM_MASK/SEM/([^_(]+)(.*)', 'SEM_MASK/MASK/\1M\2']
+    unpaired_images: 6
+    canvas: [513, 512]
+    bits: 16
+    colour_marks:
+    - SEM_MASK/SEM/CB4SF0_16(20).png
+    - SEM_MASK/SEM/CB4SF1.5_16(20).png
+    - SEM_MASK/SEM/CB4SF3_16(20).png
+    - SEM_MASK/SEM/CB4SF4.5_16(20).png
+labels:
+# label 0: their masks, (100, 513, 512) uint8, 1 on the nanoparticles
+- snippet: png-zip-canvas-regex-paired-threshold-masks-i1032
+  urls:
+  - https://ndownloader.figshare.com/files/66334235
+  params:
+    array: masks
+    glob: SEM_MASK/SEM/*.png
+    masks: ['SEM_MASK/SEM/([^_(]+)(.*)', 'SEM_MASK/MASK/\1M\2']
+    unpaired_images: 6
+    canvas: [513, 512]
+    bits: 16
+    colour_marks:
+    - SEM_MASK/SEM/CB4SF0_16(20).png
+    - SEM_MASK/SEM/CB4SF1.5_16(20).png
+    - SEM_MASK/SEM/CB4SF3_16(20).png
+    - SEM_MASK/SEM/CB4SF4.5_16(20).png
+  pairs_with: 0
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+reasons:
+- 'png-zip-canvas-regex-paired-threshold-masks-i1032 for raw and label: one zip, SEM_MASK/SEM/ with 106 grey SEM
+  images and SEM_MASK/MASK/ with 100 masks, each folder a mix of PNG layouts and of 8 and 16 bits, heights of 511
+  to 513, and a mask named by a rule no [old, new] replacement makes. The snippets tried (png-zip-grey-glob-krokicki-92,
+  png-antialiased-masks-i430, png-zip-canvas-mixed-masks-krokicki-324) take one bit depth or one colour type per
+  array; this one reads each file by its own header'
+- 'urls: the zip alone (the record''s download_url, SEM_MASK.zip); the files inside it are chosen by params.glob
+  and params.masks, the same on the raw and on the label, so plane k of each is the same image. The order is the
+  images'' member names as strings (plane 0 is SEM_MASK/SEM/CB4SF0(60).png)'
+- 'array images / masks: the raw is the SEM images, the label their masks'
+- 'glob SEM_MASK/SEM/*.png: the 106 SEM images, the record''s raw path_pattern'
+- 'masks [SEM_MASK/SEM/([^_(]+)(.*), SEM_MASK/MASK/\1M\2]: the record''s rule, mask = image name with M before
+  the first _ or ( in the other folder (SEM/CB4SF0(60).png -> MASK/CB4SF0M(60).png, SEM/Z4_4(40).png ->
+  MASK/Z4M_4(40).png, SEM/CB4SF1.5_3(60).png -> MASK/CB4SF1.5M_3(60).png). It names an existing mask for 100
+  images and every file of MASK/ is named by it once (unpaired_masks stays 0)'
+- 'unpaired_images 6: the snippet finds 6 images whose mask is not in the zip, the ones the issue names:
+  CB4SF3_1(60), CB4SF3_12(60), CB4SF3_13(60), Z(40), Z(80), Z_2(40) (no CB4SF3M_1(60).png, ZM(40).png, ... in MASK/,
+  and no file of MASK/ is left over that could be theirs). They are left out of both arrays: a plane of zeros
+  would label their particles as background'
+- 'canvas [513, 512]: the snippet measured the 100 images as 511 to 513 high and 512 wide: 97 are 512x512,
+  Z4(40) and Z6_2(40) are 513x512 and Z4_4(40) is 511x512 (the record''s shape_varies). Each image sits unchanged
+  in the centre of its plane, its mask at the same place: a 512-row image on rows 0 to 511 with row 512 filled,
+  the 511-row one on rows 1 to 511 with rows 0 and 512 filled. The fill is 0 and is not data. Every mask has its
+  image''s height and width, which the snippet checks at each read'
+- 'bits 16: the 100 images are 76 8-bit files (51 RGB with alpha, 24 grey, 1 RGB) and 24 16-bit files (14 grey,
+  10 grey with alpha), which is the record''s dtype uint16 with 8-bit files among them. They are one array, with
+  the 8-bit samples given times 257: a PNG sample is a share of its full scale, and v x 257 is the same share of
+  65535 exactly (255 -> 65535), so nothing is rounded and the 16-bit files are as stored. The two groups are on
+  one scale then: as shares of full scale the 8-bit files have a median p50 of 0.453 and p99 of 0.792, the
+  16-bit files 0.442 and 0.798 (all 100 planes read), where stored values side by side would have put the
+  8-bit images at under 0.4% of the 16-bit ones. The 16-bit files hold 39,000 to 57,000 different values each, so
+  they are not 8-bit data that could be taken down'
+- 'colour_marks, four images: CB4SF0_16(20), CB4SF1.5_16(20), CB4SF3_16(20) and CB4SF4.5_16(20) are 8-bit RGB with
+  alpha files whose three samples differ at 112 to 192 pixels, all within rows 16 to 54 and columns 25 to 53.
+  Looked at: each carries a white panel letter (a, b, c, d) drawn in its top left corner with colour-fringed
+  (subpixel-rendered) edges; the rest of each picture is grey, R = G = B. The snippet raises on them unless named,
+  and gives the fringe pixels as the rounded mean of the three samples. The letter is part of the published
+  picture and stays in the raw (about 30 x 40 pixels of 512 x 512); the masks are 0 there. A reviewer who wants
+  these four panels out names them in leave_out instead, on both arrays'
+- 'grey from RGB, all other files: the other 48 RGB or RGB with alpha images of the array and all 54 such masks
+  have three equal samples at every pixel (all decoded), and are read as one; the snippet checks it at each read'
+- 'alpha: every alpha sample of the 61 images and 76 masks that have one is full scale (255 or 65535; all
+  decoded), so it says nothing and is dropped; the snippet checks it at each read'
+- 'threshold 0.5 (the default, not set): the 100 masks are 51 8-bit RGB with alpha, 24 8-bit grey, 22 16-bit
+  grey with alpha and 3 16-bit RGB with alpha. Their samples are 0 and full scale with values in between at up
+  to 10% of a mask''s pixels (soft edges; the record measured 0.7 to 1.9% on its two samples and says to
+  threshold), so a pixel is 1 from half of its file''s full scale: 128 of 255, 32768 of 65535. The label is then
+  0 and 1 only, uint8 as the record says, whatever the file''s layout. Thresholded, the masks cover 1.6% to 12.2%
+  of their plane (median 4.3%), none is empty, and the masked pixels are brighter than the rest in all 100 planes
+  (median 0.62 against 0.43 of full scale): the particles'
+- 'segmentation_type binary: record encoding binary, classes background and nanoparticle; one mask per image'
+- 'label_key manual_gt-nanoparticle-semantic as in the draft: the record''s title says expert masks, the class
+  of the marked pixels is nanoparticle, and binary folds to semantic'
+- 'voxel size: none. The snippet reports None: the PNGs'' pHYs chunks are print resolutions (73 or 96 dpi) and
+  the record found no pixel size in the EXIF blocks or the figshare description. The file names carry a
+  magnification-like number in brackets (20, 40, 60, 80), which is not a pixel size'
+- 'tested from ndownloader.figshare.com (redirects to the r2.cloudflarestorage.com host): harness smoke ok, raw
+  [100, 513, 512] uint16, label [100, 513, 512] uint8, no warnings; harness describe --planes 12 ok, whose raw
+  plane is plane 50, SEM/CB4SF3_16(60).png, the 8-bit file the draft failed on (p50 33410 after x 257). Read
+  through the snippet besides: all 100 planes of both arrays, each compared with the image and the mask decoded
+  by another PNG decoder (pypng) and placed and thresholded independently, among them plane 0 (CB4SF0(60), 16-bit
+  grey, with CB4SF0M(60), 16-bit grey with alpha), plane 50 and plane 4 (CB4SF0_14(60) with CB4SF0M_14(60), 8-bit
+  RGB with alpha, the mask the draft failed on)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

@@ -1,0 +1,11 @@
+name: tiff-zip-member-background-i679
+spec_version: 1
+summary: One TIFF stack (multi-page or single; plain, ImageJ or OME) from a zip member or a plain URL, fetching only that member - a stored member or plain file by range, a deflated member staged whole with io.fetch of the member, never the zip. `background` returns the id a label file gives its background as 0 and changes no other id. The array has the TIFF's own axes (pages are z) and the voxel size the file states - OME PhysicalSize, or the `unit` and `spacing` lines of the first ImageDescription with X/YResolution in pixels per that unit, as ImageJ writes them and as tissueviewer does without ImageJ's first line. A member the zip does not have raises with the TIFFs of its folder.
+formats: [tiff, ome-tiff]
+containers: [zip, http]
+params:
+  background: {type: int, required: false, doc: "the id an integer label file gives its background (e.g. 1 where the cells are 2 and up, and the file holds no 0): every voxel that holds it is returned as 0, which is what the harness takes for unlabelled. No other value is changed, and a 0 the file holds stays 0. Without it the file's values are returned as stored. Raises, naming the file's dtype and its range, when the file is not of an integer type or the id is one its dtype cannot hold. For labels only; reason required in binding"}
+  axes: {type: str, required: false, doc: "override when the TIFF's own axes are wrong or do not map to czyx: one czyx letter per axis of tifffile's series[0] after size-1 axes (other than y/x) are dropped (pages that are channels: cyx). The error of a file whose axes do not map, or of a wrong number of letters, names the file's axes and shape; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-14547356-spruce-wood-hydrolysis-timelapse-cell-tracking]
+supersedes: null

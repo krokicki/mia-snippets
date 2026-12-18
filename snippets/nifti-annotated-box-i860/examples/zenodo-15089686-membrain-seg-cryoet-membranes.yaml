@@ -1,0 +1,65 @@
+record: zenodo-15089686-membrain-seg-cryoet-membranes
+record_commit: c21cccdf27d493377edd26ee0267e6786df1ed7f
+snippets_commit: b060625368204958c7cbebd39afe1e30763ac097
+raw:
+  - snippet: nifti-annotated-box-i860
+    urls: ["https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/imagesVal/spinach_tomo38_patch000_split0_0000.nii.gz"]
+    params:
+      ignore_value: 2
+      label_url: "https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/labelsVal/spinach_tomo38_patch000_split0.nii.gz"
+      voxel_size_nm: [1.0, 1.0, 1.0]
+  - snippet: nifti-annotated-box-i860
+    urls: ["https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/imagesTr/cts_patch000_split0_0000.nii.gz"]
+    params:
+      ignore_value: 2
+      label_url: "https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/labelsTr/cts_patch000_split0.nii.gz"
+      voxel_size_nm: [1.0, 1.0, 1.0]
+  - snippet: nifti-annotated-box-i860
+    urls: ["https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/imagesTr/atty_YTC009_3_lam11_ts2_corrected_patch0_split0_0000.nii.gz"]
+    params:
+      ignore_value: 2
+      label_url: "https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/labelsTr/atty_YTC009_3_lam11_ts2_corrected_patch0_split0.nii.gz"
+      voxel_size_nm: [1.0, 1.0, 1.0]
+  - snippet: nifti-annotated-box-i860
+    urls: ["https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/imagesTr/chlamy_165_patch10_split0_0000.nii.gz"]
+    params:
+      ignore_value: 2
+      label_url: "https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/labelsTr/chlamy_165_patch10_split0.nii.gz"
+      voxel_size_nm: [1.0, 1.0, 1.0]
+labels:
+  - snippet: nifti-annotated-box-i860
+    urls: ["https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/labelsVal/spinach_tomo38_patch000_split0.nii.gz"]
+    params: {ignore_value: 2, dtype: uint8, voxel_size_nm: [1.0, 1.0, 1.0]}
+    pairs_with: 0
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: nifti-annotated-box-i860
+    urls: ["https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/labelsTr/cts_patch000_split0.nii.gz"]
+    params: {ignore_value: 2, dtype: uint8, voxel_size_nm: [1.0, 1.0, 1.0]}
+    pairs_with: 1
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: nifti-annotated-box-i860
+    urls: ["https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/labelsTr/atty_YTC009_3_lam11_ts2_corrected_patch0_split0.nii.gz"]
+    params: {ignore_value: 2, dtype: uint8, voxel_size_nm: [1.0, 1.0, 1.0]}
+    pairs_with: 2
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: nifti-annotated-box-i860
+    urls: ["https://zenodo.org/records/15089686/files/MemBrain_seg_training_data.zip::MemBrain_seg_training_data/labelsTr/chlamy_165_patch10_split0.nii.gz"]
+    params: {ignore_value: 2, dtype: uint8, voxel_size_nm: [1.0, 1.0, 1.0]}
+    pairs_with: 3
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+reasons:
+  - "nifti-annotated-box-i860 for every array: the files are single-file NIfTI-1 .nii.gz members of one zip (deflated there, so each is fetched whole), float64, dim n x n x n, read as zyx. The label files hold 0, 1 (membrane) and 2, and 2 is not a class: it marks voxels with no annotation (the issue's finding, re-measured here). No other nifti snippet can drop a value or trim a volume of a zip member; nifti-whole-values-i648 would write 2 as a second class over 48 to 50 % of every file"
+  - "ignore_value 2 on all eight arrays: without the param the snippet's error lists each label file's values and says 'only 2 lies on the faces of the volume' (cts_patch000_split0: 0 on 3619855 voxels, 1 on 32409, 2 on 3425624 of 7077888). Read whole and compared with numpy on the four bound label files, every voxel outside the measured box is 2 and each face of the box holds a voxel that is not 2. That 2 means 'not annotated' rather than a class is not in dataset_description.txt (record technical.notes: the meaning of 0/1/2 is not documented); it rests on the geometry: a value that fills a frame of a tenth of the edge on all six faces of every patch, in 96 of 96 label files measured, is not a structure of the sample"
+  - "the arrays are the annotated box of each file, measured by the snippet on the label file: spinach_tomo38_patch000_split0 225^3 -> [22, 203) on each axis, 181^3; cts_patch000_split0 192^3 -> [19, 173), 154^3; atty_YTC009_3_lam11_ts2_corrected_patch0_split0 253^3 -> [25, 228), 203^3; chlamy_165_patch10_split0 117^3 -> [12, 105), 93^3. The record's shape (225^3) is the stored one of its sample; smoke reports the trimmed shapes"
+  - "label_url on each raw: the label file of that image, so the image is cut by the box measured on its own label and has its label array's shape. Pairing from dataset_description.txt via the record's alignment_notes: labels{Tr,Val}/<name>.nii.gz pairs with images{Tr,Val}/<name>_0000.nii.gz (nnU-Net convention); the two files of each pair have the same dim, which the snippet checks"
+  - "value 2 left inside the box reads as 0 (background), as the issue asks. Its share of the box, measured by the snippet: 2.5 % (spinach_tomo38_patch000), 0 (cts_patch000), 4.9 % (atty lam11), 2.4 % (chlamy_165_patch10); over the 96 label files measured it is 0 in 46, median 0.4 %, mean 2.3 %, maximum 14.6 % (labelsTr/chlamy_17_patch0_split0), above 5 % in 19. Those voxels cannot be told from annotated background in the crops"
+  - "dtype uint8 and segmentation_type binary for the labels: with 2 trimmed or read as 0 the label files hold only 0 and 1 (all four read whole: values [0, 1]; membrane share of the box 5.0 %, 0.9 %, 5.9 %, 3.6 %), which uint8 holds; without the param a float64 file is presented as int32. Every value is checked at open to be a whole number. smoke warns that uint8 is not the record's float64, which is the stored type"
+  - "voxel_size_nm [1, 1, 1] on all arrays, against the header: every header has pixdim 1.0 with xyzt_units 2 (mm), i.e. 1 mm, the default of a file written without calibration. The record's imaging.voxel_size_nm is 1 nm on each axis, from the Zenodo description (tomograms rescaled to 10 Angstrom); 225 voxels of 1 mm would be a 22 cm cryo-ET patch"
+  - "raw 0 is imagesVal/spinach_tomo38_patch000_split0, not the record's sample and the draft's first pair, spinach_tomo38_patch030_split0: that label file holds only 0 (5929741 voxels) and 2 (5460884), no membrane voxel, so its array is all 0. It opens through this snippet as 181^3 like its siblings; it was left out so that the test crops show labels. 17 of the 96 label files measured hold no 1 (8 chlamy, 8 cts, this one); whether those are negative examples is not documented, and a production binding has to decide whether to keep them"
+  - "the other three pairs are the issue's test files: cts_patch000_split0 (192^3, no value 2 inside the box), atty_YTC009_3_lam11_ts2_corrected_patch0_split0 (253^3, value-2 regions inside the box) and chlamy_165_patch10_split0 (117^3, the smallest size). The remaining 241 pairs bind the same way, each raw with its own label_url; 96 of the 245 label files were opened through the snippet (all 9 of labelsVal; of labelsTr all atty, chlamy and cts, 4 deepict, 1 each of polnet, rory, spinach), all with ignore_value 2 and without error. The virly and hdcr files were not reached (Zenodo's rate limit)"
+  - "label_key unknown-membrane-semantic, kept from the draft: annotations.source unknown, class membrane from the record's title and description, encoding semantic-ids"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

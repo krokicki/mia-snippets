@@ -1,0 +1,57 @@
+record: bbbc038-dsb2018-nuclei
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+# raw 0: the 670 training pictures, (670, 3, 1040, 1388) uint8
+- snippet: png-zip-canvas-picture-folder-masks-i939
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC038/stage1_train.zip
+  params:
+    glob: '*/images/*.png'
+    canvas: [1040, 1388]
+labels:
+# label 0: the nucleus masks of raw 0 as instance ids, (670, 1040, 1388) uint16
+- snippet: png-zip-canvas-picture-folder-masks-i939
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC038/stage1_train.zip
+  params:
+    glob: '*/images/*.png'
+    masks: ../masks/*.png
+    canvas: [1040, 1388]
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'raw: the 670 training pictures of stage1_train.zip, one per z plane in member name order, read from the zip by
+  range. glob */images/*.png: the record''s layout is <image id>/images/<image id>.png, and the zip''s directory
+  holds 670 folders images/ with one PNG each and 670 folders masks/ with 29,461; the glob takes the pictures and
+  not the masks'
+- 'png-zip-canvas-picture-folder-masks-i939 for raw and labels, so that both share one placement on the canvas.
+  The label read of the draft failed because png-zip-canvas-instance-masks-krokicki-56 wants each mask to be the
+  canvas, and png-zip-canvas-folder-masks-i484 finds a picture''s masks by its name in the mask''s file name; here
+  a mask is named by a hash of its own and belongs to its picture by its folder'
+- 'canvas [1040, 1388] on both arrays: the largest height and the largest width of the 670 pictures, as the
+  snippet measures them from the headers when canvas is left out (256 to 1040 high, 256 to 1388 wide, 9 sizes;
+  c901794d... is 1040x1388). Each picture sits unchanged in the centre of its plane with 0 around it and its masks
+  are put the same way; the fill is not data, and it is 89% of the array (334 pictures are 256x256)'
+- 'masks ../masks/*.png: from a picture''s folder <image id>/images/ one folder up, then masks/, every PNG in it.
+  The zip''s directory gives 29,461 masks on 670 pictures, 1 to 375 each, no picture without, and no other file
+  in a masks folder, so unclaimed is not given'
+- 'ids: a picture''s masks are numbered 1, 2, ... in file name order, so an id is one nucleus of one picture;
+  uint16, which is why smoke warns that the labels are not the record''s uint8 (the record describes the 0/255
+  mask files)'
+- 'alpha: every picture is 8-bit RGBA with alpha 255 everywhere (checked on all 670), so the snippet drops it and
+  the raw is R, G, B; 562 of the pictures hold R = G = B'
+- 'label_key manual_gt-nucleus-instance and segmentation_type instance as in the draft: manual annotation, the
+  masks mark nuclei, one binary mask per nucleus merged into instance ids'
+- 'voxel size: none. The snippet reports None and the record has none'
+- 'not bound: stage1_test.zip and stage2_test_final.zip (pictures only; their labels are run-length rows in the
+  solution CSVs, which this snippet does not read)'
+- 'tested from data.broadinstitute.org: harness smoke ok, raw [670, 3, 1040, 1388], labels [670, 1040, 1388],
+  7,425,974 bytes (the zip''s directory and one block of 1 MiB).
+  Read through the snippet besides, from a copy of the zip taken through io: all 670 planes of both arrays equal
+  a reference built with zipfile and imagecodecs alone (picture centred, masks painted in name order), 29,461 ids
+  in all; all masks hold 0 and 255 and have their picture''s size, no two masks of a picture overlap and none is
+  empty. harness crop --n 4 wrote 4 crops whose overlay outlines lie on the nuclei'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

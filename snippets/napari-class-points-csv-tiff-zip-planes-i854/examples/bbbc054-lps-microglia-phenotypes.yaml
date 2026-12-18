@@ -1,0 +1,50 @@
+record: bbbc054-lps-microglia-phenotypes
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC054/Replicate_1.zip::Replicate 1/IMG_20x_*.tif
+  params:
+    key: IMG_20x_(\d+)\.tif$
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC054/Replicate_2.zip::Replicate 2/IMG_20x_*.tif
+  params:
+    key: IMG_20x_(\d+)\.tif$
+- snippet: tiff-zip-staged-glob-krokicki-53
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC054/Replicate_3.zip::Replicate 3/IMG_20x_*.tif
+  params:
+    key: IMG_20x_(\d+)\.tif$
+labels:
+- snippet: napari-class-points-csv-tiff-zip-planes-i854
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC054/Replicate1annotation.csv
+  params:
+    images:
+    - https://data.broadinstitute.org/bbbc/BBBC054/Replicate_1.zip::Replicate 1/IMG_20x_*.tif
+    key: IMG_20x_(\d+)\.tif$
+    class_column: label
+    classes:
+    - round
+    - ramified
+    - amoeboid
+    outside: clip
+    margin: 6
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: semantic
+reasons:
+- "raw: unchanged from the draft. key IMG_20x_(\\d+)\\.tif$ orders the planes by file number (IMG_20x_0 .. IMG_20x_59, .. 65 in replicate 3), not by name as text; one array per replicate zip, (60, 1080, 1280), (60, 1080, 1280) and (66, 1080, 1280) uint16."
+- "raw: replicates 2 and 3 have no annotation (record notes), so only raw 0 has a label."
+- "label with napari-class-points-csv-tiff-zip-planes-i854, written for this issue: Replicate1annotation.csv is a napari points table (index, axis-0, axis-1, axis-2, label) whose axis-0 is a plane number written as a float ('0.0' .. '59.0'), which the draft's tiff-points-table-image-id-i419 and csv-points-zip-image-key-i753 take for a file name or a text key and refuse."
+- "label images and key: the urls and the key of raw 0, copied, so the label's planes are raw 0's planes in its order (by file number); the label is zyx (60, 1080, 1280) uint8 and pairs_with 0."
+- "label, axis-0 is the file number n of IMG_20x_<n>.tif (the snippet's join), not the position in name order as text: measured on all 60 pictures through both snippets, the mean local contrast (standard deviation in a 9 x 9 window, z-scored per picture) under the marks of label plane k is 0.71 on raw plane k (at least 0.39) against 0.02 on the other planes (at most 0.30), plane k is the best of the 60 for every k, and the picture at position k of the name order as text reads 0.04. The deposit does not document the mapping; the pixels do."
+- "label, axis-1 is y (row) and axis-2 is x (column), napari's order and the snippet's fixed reading: axis-1 runs -3.65 .. 1080.26 and axis-2 -5.65 .. 1284.05 on pictures 1080 high and 1280 wide, and with the two exchanged the points that still fall inside read 0.05 on the same measure. The BBBC054 page calls axis-1 x; the file disagrees. A point marks the pixel floor(coordinate + 0.5), napari's pixel-centre convention."
+- "label class_column label and classes [round, ramified, amoeboid]: the values the file's label column holds (round 43,813 rows, ramified 11,143, amoeboid 3,230), in the order of the record's technical.arrays classes, so the ids are round 1, ramified 2, amoeboid 3. The page's class name 'stratified' is not in the file."
+- "label outside clip with margin 6: 51 of the 58,186 points round to a pixel outside the 1080 x 1280 picture (31 by 1 pixel, 10 by 2, 6 by 3, 1 by 4, 1 by 5, 2 by 6), farther than the 1-pixel clip of the existing readers. They are cells cut by the picture's edge, clicked just off it: the 9 x 9 standard deviation at the nearest edge pixel has a median of 5092 grey levels, against 4221 under the points inside and 2169 at random edge pixels, and 44 of the 51 are above that last median. Clipping keeps each on its cell's edge pixel; margin 6 is the farthest any lies, so a table on another grid would still be refused."
+- "label: 58,121 pixels are marked for 58,186 rows (round 43,768, ramified 11,131, amoeboid 3,222): 65 pixels hold two rows of one class, 62 of them the same coordinates entered twice. No pixel holds two classes. Every plane has marks (474 to 1,367)."
+- "label_key manual_gt-cell-points: annotations.source manual, the points mark cells, encoding points-table. Unchanged from the draft."
+- "segmentation_type semantic: a marked pixel holds its point's class id, not an id of its own. A point is one pixel (the table states a position and no extent), and background means 'no point here'."
+- "the label dtype warning is expected: the record gives the table's dtype as unknown; the painted class ids are uint8."

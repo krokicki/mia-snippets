@@ -1,0 +1,19 @@
+record: figshare-24444937-diptera-wing-interference-patterns
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 94d59dcf55ed219e3a1aa68ae9afa7731fe33d7a
+raw:
+  # raw 0: the 23 colour JPEGs of the two smallest family zips, 477 to 758 high and 1150 to 1486 wide, zcyx
+  # [23, 3, 758, 1486] uint8; 32% of the array is fill. Planes 0 to 3 are Muscidae (Haematobia, class 120),
+  # 4 to 22 Tabanidae (Atylotus class 91: 5, Chrysops class 92: 13, Tabanus class 97: 1)
+  - snippet: jpeg-nested-zips-colour-canvas-glob-i1109
+    urls:
+      - "https://ndownloader.figshare.com/files/43007683::Dataset Cplt/Muscidae.zip"
+      - "https://ndownloader.figshare.com/files/43007683::Dataset Cplt/Tabanidae.zip"
+    params: {glob: "*.zip::*.zip::*.jpg", canvas: [758, 1486], count: 23}
+labels: []
+reasons:
+  - "urls: each names a family zip, the deepest zip io can address ('Dataset Cplt.zip' > 'Dataset Cplt/<Family>.zip'); the family zips are deflated members, so each is fetched whole (Muscidae 6,685,467 bytes, Tabanidae 11,651,958). These two are the smallest of the six, as the issue asks for the test; the other four (Calliphoridae, Ceratopogonidae, Culicidae, Psychodidae) are bound the same way, or all six with the url '...::Dataset Cplt/*.zip'"
+  - "glob '*.zip::*.zip::*.jpg': the JPEGs lie two zip levels below a family zip, '<Family>/<Genus>.zip' > '<Genus>/<class>.zip' > '<class>/<picture number>.jpg' (record technical.layout). The depth is part of the pattern: Muscidae/Haematobia.zip also holds its class 120 unzipped beside 120.zip ('Haematobia/120/3186.jpg' ..., the same four files byte for byte), which a pattern of two zip levels does not match, so no picture is read twice. The macOS sidecars at every level are left out by the snippet"
+  - "canvas [758, 1486]: the smallest that holds all 23 images, from the snippet's error without canvas (477 to 758 pixels high, 1150 to 1486 wide; the record's shape_varies). 32% of the array is fill, so one canvas and no size classes; each image sits unchanged in the centre of its plane with 0 around it"
+  - "count 23: the images the glob matches in the two zips (4 + 19), so a changed zip fails at open instead of shifting z"
+  - "no labels: the record's annotations are image-level classes in IdentifiantDiptera2.xlsx (types: classification), no mask, outline or point array. The class is also the innermost zip's name (120, 91, 92, 97), which the binding format has no place for"

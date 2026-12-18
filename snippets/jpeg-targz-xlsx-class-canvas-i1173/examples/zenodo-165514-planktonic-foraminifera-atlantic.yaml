@@ -1,0 +1,72 @@
+record: zenodo-165514-planktonic-foraminifera-atlantic
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 9908cf78a9013f3f675df97d52cb7c9d4802365a
+raw:
+  # the extended-depth-of-field pictures of the first 20 slides whose Object Type is not withheld and that fit the
+  # canvas without their caption: zcyx (12178, 3, 1024, 1024) uint8
+  - snippet: jpeg-targz-xlsx-class-canvas-i1173
+    urls:
+      - https://zenodo.org/api/records/165514/files/edf_images.tar.gz/content
+      - https://zenodo.org/api/records/165514/files/metadata_tables.tar.gz/content
+    params:
+      members: edf_images/*_edf.jpg
+      count: 15562
+      canvas: [1024, 1024]
+      skip_larger: true
+      caption_rows: 160
+      table: metadata_tables/Table3.xlsx
+      id_column: Object ID
+      class_column: Object Type
+      image_name: "{id}_edf.jpg"
+      leave_out: [withheld]
+labels:
+  # the Object Type of each picture: its id over the picture's own height x width, 0 beyond; zyx (12178, 1024, 1024) uint8
+  - snippet: jpeg-targz-xlsx-class-canvas-i1173
+    urls:
+      - https://zenodo.org/api/records/165514/files/edf_images.tar.gz/content
+      - https://zenodo.org/api/records/165514/files/metadata_tables.tar.gz/content
+    params:
+      members: edf_images/*_edf.jpg
+      count: 15562
+      canvas: [1024, 1024]
+      skip_larger: true
+      caption_rows: 160
+      table: metadata_tables/Table3.xlsx
+      id_column: Object ID
+      class_column: Object Type
+      image_name: "{id}_edf.jpg"
+      leave_out: [withheld]
+      classes:
+        complete: 1
+        planktonic_fragment: 2
+        unknown: 3
+        damaged: 4
+        mollusk: 5
+        rock: 6
+        agglutinated: 7
+        clipped: 8
+        touching: 9
+        benthic: 10
+        radiolarian: 11
+        ostracod: 12
+        spicule: 13
+        tooth: 14
+        echinoid_spine: 15
+        diatom: 16
+    pairs_with: 0
+    label_key: manual_gt-object_type-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-targz-xlsx-class-canvas-i1173 for the raw and the label: the pictures are colour JPEGs of differing size inside a tar.gz (image-targz-glob needs one size; png-targz-canvas-glob-krokicki-200 is PNG and grey), and the only annotation is a class per picture in an .xlsx table inside another tar.gz, which no other snippet reads. jpeg-targz-colour-canvas-glob-i1077, merged after the match, reads such pictures but has no table, so it can neither paint the class nor leave the withheld pictures out"
+  - "urls composed from the record's Zenodo accession 165514 and the file names edf_images.tar.gz and metadata_tables.tar.gz of technical.layout (the record lists only the landing page https://zenodo.org/records/165514; its notes say the files are direct Zenodo API links). The images' archive first, the table's archive second, on both arrays"
+  - "members edf_images/*_edf.jpg is the record's path_pattern; the snippet's folder list for the archive's start shows edf_images/ with .jpg files only"
+  - "count 15562: the archive is 8.43 GB and a tar.gz is read from its start, so the whole of it does not fit the job's 5 GB byte cap. Its members are in name order, slide by slide, and the table's rows in the same order; 15,562 is the number of rows of the first 20 of the 155 slides (YPM catalog numbers IP.307625 to IP.307648), so the scan ends with a slide's last object, edf_images/IP.307648_obj00448_edf.jpg (the snippet's error for a missing canvas names it). harness smoke fetched 1,175,887,779 bytes for both arrays together, in 12 min 51 s from zenodo.org (1.5 MB/s; a first try with count 29304, the first 38 slides, fetched 2,182,520,739 bytes in 19.5 minutes). The scan is made again by every job that has no cache of the archive, which is why the count is not larger. The bound part is therefore the first eighth of the pictures, slide by slide, not a sample across the Atlantic sites: a human who wants more of them raises count (about 75 KB a picture, so some 60,000 under a 5 GB cap, an estimate) or the job's cap"
+  - "caption_rows 160: every picture is a photograph with a caption block printed under it (a scale bar and five lines of text on white: object number, pixels, microns per pixel, catalog number, processing code and directory). In 500 pictures evenly spaced through the first 4,500, decoded while the snippet was written, the block is exactly 160 rows high (the bottom run of rows that are more than half white), under a black frame of 10 pixels. Without the param a crop would often hold text, and the class id would cover it. One of the pictures bound, edf_images/IP.307643_obj00940_edf.jpg, is 160x640: exactly the caption (91% of its pixels white) with no photograph over it. The snippet leaves out a picture that is exactly caption_rows high and raises on a lower one; none is lower"
+  - "canvas [1024, 1024] with skip_larger true: the pictures differ in size (the record: shape_varies), and an array has one shape. Without their captions the 12,492 pictures of the 15,562 that are not withheld (and not the caption alone) are 103 to 2505 pixels high (median 399) and 639 to 2947 wide (median 641), the snippet's statement for a missing canvas: 11,624 fit 768x768, 12,178 fit 1024x1024, 12,452 fit 1536x1536. [1024, 1024] holds 12,178 whole; the 314 larger ones (2.5%, the largest objects) are left out and are in no array. The canvas that held them all, [2505, 2947], would be 96% zeros. No picture is narrower than 639 pixels, because the caption is that wide, so no canvas of the crop size (256) holds a picture whole: a crop is a 256x256 window of a plane, placed on the picture by the harness where it aims at the label"
+  - "leave_out [withheld] on both arrays: Object Type is 'withheld' for 24,846 of the table's 124,230 rows (the record: test objects; as many rows have Certainty 'withheld'), 3,069 of the 15,562 scanned here. They have no class, so they are no planes of the raw or the label, and every plane has a class. Kept in (no leave_out, classes with withheld: 0) they would be planes with an empty label"
+  - "classes: the 16 Object Type names of the table other than withheld, which are the 16 class names of the record, with ids 1 to 16 in the record's order (the order of their frequency in the table: complete 56,075, planktonic_fragment 13,052, unknown 9,258, damaged 5,774, mollusk 3,607, rock 3,489, agglutinated 2,689, clipped 2,225, touching 1,911, benthic 667, radiolarian 430, ostracod 61, spicule 40, tooth 38, echinoid_spine 36, diatom 32). The record gives the names without ids, so the ids are this binding's choice. 'unknown' is a class of the table (an object the classifier could not name), kept as id 3, not 0. Among the 12,178 planes 14 of the 16 occur: complete 7,840, planktonic_fragment 1,522, damaged 1,015, unknown 865, clipped 307, rock 228, mollusk 158, touching 120, benthic 58, tooth 25, agglutinated 19, radiolarian 11, ostracod 7, spicule 3; no diatom is among the first 20 slides, and their 2 echinoid_spine pictures are not among the planes (larger than the canvas, or the caption alone)"
+  - "table metadata_tables/Table3.xlsx, id_column 'Object ID', class_column 'Object Type', image_name '{id}_edf.jpg': the record's pairing rule (Object ID such as IP.307625_obj00001 is the EDF file stem without _edf). The sheet's header is its row 3, below a title row, which the snippet finds by the two names. Every one of the 15,562 pictures has a row (the snippet raises otherwise). The Certainty column (very, somewhat, not) is not read"
+  - "label_key manual_gt-object_type-semantic, segmentation_type semantic: one of 16 object categories per picture, painted as its id over the picture's own height x width without the caption, 0 on the rest of the canvas. The record has no annotations.source and fixes no class slug; 'manual_gt' because the table gives each class with a classifier's certainty (very, somewhat, not), which is a person's judgement, and 'object_type' after the column. A human should confirm both. The id covers the black background around the object too: it is a class of the picture, not an outline"
+  - "channels: zcyx with c = R, G, B, uint8, as the record says (3 channels, true colour)"
+  - "voxel size: the arrays report None, as the record does: no file states one (JFIF density 1x1 without unit). The caption printed in every picture looked at reads '1.00 microns per pixel' and its 100 micron scale bar is 100 pixels long, which the record's search did not see because it is in the pixels. A human may want to enter 1000 nm for y and x on that evidence"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

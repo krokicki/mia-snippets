@@ -1,0 +1,56 @@
+record: figshare-22193590-drosophila-heart-ocm
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 90640fb132b21a4976adf09b65ee28737e4db341
+raw:
+- snippet: tiff-multipage-zip-glob-lazy-i1142
+  urls:
+  - https://ndownloader.figshare.com/files/42146727
+  params:
+    member: '*/*_full_img.tiff'
+- snippet: tiff-multipage-zip-glob-lazy-i1142
+  urls:
+  - https://ndownloader.figshare.com/files/42146727
+  params:
+    member: '*/*_resize_img.tiff'
+labels:
+- snippet: tiff-multipage-zip-glob-lazy-i1142
+  urls:
+  - https://ndownloader.figshare.com/files/42146727
+  params:
+    member: '*/*_full_mask.tiff'
+  pairs_with: 0
+  label_key: unknown-heart-semantic
+  segmentation_type: binary
+- snippet: tiff-multipage-zip-glob-lazy-i1142
+  urls:
+  - https://ndownloader.figshare.com/files/42146727
+  params:
+    member: '*/*_resize_mask.tiff'
+  pairs_with: 1
+  label_key: unknown-heart-semantic
+  segmentation_type: binary
+reasons:
+- 'snippet tiff-multipage-zip-glob-lazy-i1142: the record''s one data URL is a plain zip of 41.4 GB with 213
+  sample folders of deflated multi-page TIFF videos (record technical.layout). tiff-timelapse-nested-zip-glob-i887
+  reads the files correctly but inflates every chosen member at open (a glob over the samples is the whole zip,
+  about 5 hours); this snippet opens a glob for the zip directory and the first block of one file, takes each
+  file''s frame count from its uncompressed size in the directory and inflates only the members a read touches.'
+- 'url is the zip and params.member the glob: member globs ''*/*_full_img.tiff'', ''*/*_resize_img.tiff'',
+  ''*/*_full_mask.tiff'', ''*/*_resize_mask.tiff'' are the record''s technical.arrays path_patterns. Full
+  (600 x 128) and resized (128 x 128) videos have different page sizes, so they are two raw arrays, each with its
+  own mask.'
+- 'z is time: every file is a tyx video, one frame per page (record axes tyx), and the array is the frames of the
+  files end to end in name order, zyx (608000, 600, 128) and (608000, 128, 128): 122 files of 2000 frames and 91 of
+  4000. A crop of one plane is one video frame; depth along z is depth in time, not in the specimen, and the last
+  frame of a sample is followed by the first of the next.'
+- 'pairing: record alignment_notes pair <ID>_full_img.tiff with <ID>_full_mask.tiff and <ID>_resize_img.tiff with
+  <ID>_resize_mask.tiff by stem in the same folder, one mask frame per video frame; the globs sort both by the
+  same folder and stem prefix, and in the zip directory every sample''s image and mask have the same frame count
+  (all 213, both sizes), so frame k of a raw is frame k of its label.'
+- 'label_key unknown-heart-semantic: annotations.source is mixed -> unknown; class heart from the record''s
+  classes (0 background, 255 heart); encoding binary -> semantic. segmentation_type binary from encoding: binary.
+  The masks are returned as stored, uint8 0 and 255.'
+- 'voxel size: none in the binding and none from the snippet; the TIFFs carry no calibration (record
+  technical.notes).'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

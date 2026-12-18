@@ -1,0 +1,28 @@
+record: zenodo-15007339-t-cruzi-smartphone-microscopy
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 05e358c60ad1642933cae2b284506f3680568fd3
+raw:
+  # raw 0: the 726 smear photographs, zcyx (726, 3, 3096, 4128) uint8
+  - snippet: jpeg-zip-glob
+    urls:
+      - https://zenodo.org/records/15007339/files/images.zip
+    params: {glob: "images/*.jpg"}
+labels:
+  # label 0: the parasite boxes of bboxes.csv, each on the plane of its image, zyx (726, 3096, 4128) uint16
+  - snippet: csv-assetfile-boxes-jpeg-planes-i955
+    urls:
+      - https://zenodo.org/records/15007339/files/bboxes.csv
+      - https://zenodo.org/records/15007339/files/images.zip
+    params: {glob: "images/*.jpg"}
+    pairs_with: 0
+    label_key: manual_gt-trypanosoma-instance
+    segmentation_type: instance
+reasons:
+  - "raw (unchanged from the draft, which passes smoke alone): jpeg-zip-glob with glob images/*.jpg: record layout, 726 RGB JPEGs (3096 x 4128, shape_varies false) in images/ of images.zip, one z plane each in member-name order, the RGB samples as c. The glob is anchored at images/, so it leaves out the zip's macOS sidecars (__MACOSX/images/._*.jpg)"
+  - "label with csv-assetfile-boxes-jpeg-planes-i955 instead of the draft's csv-filename-boxes-plane-files-i891, which wants a 'filename' column and a TIFF or PNG grid (its error is in the issue): bboxes.csv has the header assetFile,xmin,ymin,xmax,ymax,label_str and 931 rows, one per manually drawn parasite box (record technical.arrays[1]); the snippet fills each row's box on the plane of the image its assetFile names"
+  - "label urls: the table, then the raw's url (images.zip) unchanged, and glob images/*.jpg copied from the raw, not the draft's member glob url images.zip::images/*.jpg: the snippet lists and sorts the zip's members exactly as jpeg-zip-glob does, so plane z of the label is plane z of the raw, and a fetch of the binding takes the zip once instead of the zip and its 726 members again"
+  - "assetFile is the whole file name of a member, .jpg and uuid included (adaptaSpot_2021-04-12_14-58-11_867-6fcfdc5d-c887-4da1-a5cd-a379fa7406e7.jpg is images/adaptaSpot_2021-04-12_14-58-11_867-6fcfdc5d-c887-4da1-a5cd-a379fa7406e7.jpg): the cell in the issue's smoke error was cut to 32 characters by that snippet's message, not by the table. All 931 rows name one of the 726 members; 524 images have rows and the other 202 are planes of background (record alignment_notes: the rest are negatives)"
+  - "label values: each box is filled with its number among the boxes of its image, from 1 in table order (1 to 13 at most); the numbers restart on every plane. 9 of the 931 rows repeat an earlier row of their image with the same four edges and are that box again, so 922 boxes are drawn. The table has the one class Tripanosoma (record classes), so no label param"
+  - "box edges: xmin, ymin, xmax, ymax are columns (x) and rows (y) of the 3096 x 4128 image as the JPEG decoder gives it (xmax reaches 3478 and ymax 2873, inside 4128 and 3096), a box being columns xmin .. xmax - 1 and rows ymin .. ymax - 1. The plane size is read from the first image's frame header, since the table states none"
+  - "label_key manual_gt-trypanosoma-instance and segmentation_type instance (from the draft): annotations.source manual -> manual_gt; the boxes mark Trypanosoma cruzi parasites (record class Tripanosoma) -> trypanosoma; one box per parasite filled with its number -> instance. The labels are filled boxes, not outlines of the parasites"
+  - "voxel size: none; the record's voxel_size_nm is null and neither a JPEG nor the table states a pixel size"

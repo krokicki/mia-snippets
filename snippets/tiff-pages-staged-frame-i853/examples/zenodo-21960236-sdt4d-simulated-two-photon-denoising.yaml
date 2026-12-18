@@ -1,0 +1,56 @@
+labels: []
+raw:
+- params:
+    t: 0
+  snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://zenodo.org/records/21960236/files/noisy_depth270um_scale0.80_1500frames_preprocessed_2Q_-2.13dB_sigma040_a500.00_b1600.tif
+- params:
+    t: 750
+  snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://zenodo.org/records/21960236/files/noisy_depth270um_scale0.80_1500frames_preprocessed_2Q_-2.13dB_sigma040_a500.00_b1600.tif
+- params:
+    t: 1499
+  snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://zenodo.org/records/21960236/files/noisy_depth270um_scale0.80_1500frames_preprocessed_2Q_-2.13dB_sigma040_a500.00_b1600.tif
+- params:
+    t: 0
+  snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://zenodo.org/records/21912409/files/clean_depth270um_scale0.80_1500frames_preprocessed.tif
+- params:
+    t: 750
+  snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://zenodo.org/records/21912409/files/clean_depth270um_scale0.80_1500frames_preprocessed.tif
+- params:
+    t: 1499
+  snippet: tiff-pages-staged-frame-i853
+  urls:
+  - https://zenodo.org/records/21912409/files/clean_depth270um_scale0.80_1500frames_preprocessed.tif
+reasons:
+- 'snippet tiff-pages-staged-frame-i853: the files are plain multi-page TIFF movies
+  (record technical.arrays: axes tyx, shape [1500, 490, 490], int16, uncompressed),
+  720,507,008 bytes each with one IFD per page and no ImageJ, OME or shape description,
+  so a range reader walks 1500 IFDs through the whole file, and zenodo.org answered
+  most of those 1 MiB range requests 429 (tiff-zip-member-timepoint did not open a
+  file in 40 minutes). This snippet stages each file whole with io.fetch (8 MiB pieces)
+  and counts its pages on disk. An Array has no time axis, so each bound array is
+  one frame (yx) of a file.'
+- 'pages are frames, not z planes (tiff-pages-staged-i383 would present them as zyx):
+  the files themselves do not say; the record''s technical.arrays gives axes tyx and
+  the file names say 1500frames, each file being one imaging depth of a 3D+t recording.'
+- 't: 0, 750 and 1499 are the first, middle and last of the 1500 frames (pages) of
+  a file; the same frames are bound for the noisy and the clean file so the pairs
+  stay matched by frame (raw i and raw i + 3 are the same depth and frame).'
+- 'urls: only the two files record.yaml names exactly (technical.sample.urls, depth
+  270 um) are bound; the other 80 file names carry per-file dB values the record does
+  not list, and harness list answers 404 for the Zenodo record pages as directories.'
+- 'the clean (noise-free) file is bound under raw, not labels: it is an int16 intensity
+  restoration target (record role: target, annotations.types: restoration-pairs),
+  not a segmentation, so no label_key or segmentation_type applies.'
+record: zenodo-21960236-sdt4d-simulated-two-photon-denoising
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: a40934188e6d9d7ab9124e078a7d2765c0e0ef3f

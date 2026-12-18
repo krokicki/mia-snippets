@@ -1,0 +1,81 @@
+record: figshare-8341088-celegans-neuron-id-dataset
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: de55d3742c0c340405add57cfbf6251e9593757c
+raw:
+  # raw k: the stack as acquired of image k (zcyx, 4 channels), the grid labels[k] is marked on
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 181126_4023_agar_007.tif}
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 181126_4023_agar_009.tif}
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 181126_4023_agar_011.tif}
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 181219_4023_agar_010.tif}
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 190104_4023_005.tif}
+  - snippet: tiff-7z-member-krokicki-123
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 190108_4023_005.tif}
+labels:
+  # flagAlign, flagRotateX
+  - snippet: roiedit3d-mat5-points-7z-member-i789
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 181126_4023_agar_007_MODK_edited.mat}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  # flagAlign
+  - snippet: roiedit3d-mat5-points-7z-member-i789
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 181126_4023_agar_009_MODK_edited.mat}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  # flagAlign, flagRotateY
+  - snippet: roiedit3d-mat5-points-7z-member-i789
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 181126_4023_agar_011_MODK_edited.mat}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  # flagAlign, rotation 320 degrees
+  - snippet: roiedit3d-mat5-points-7z-member-i789
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 181219_4023_agar_010_MODK_edited.mat}
+    pairs_with: 3
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  # flagAlign, flagRotateX, flagRotateY
+  - snippet: roiedit3d-mat5-points-7z-member-i789
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 190104_4023_005_MODK_edited.mat}
+    pairs_with: 4
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  # flagAlign, flagRotateX, rotation 330 degrees
+  - snippet: roiedit3d-mat5-points-7z-member-i789
+    urls: ["https://ndownloader.figshare.com/files/20690427"]
+    params: {members: 190108_4023_005_MODK_edited.mat}
+    pairs_with: 5
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. The record's sample url is the 7z archive Dataset S2 (JN3039), and tiff-7z-member-krokicki-123 reads one TIFF member of it, named by params.members from its member listing: zcyx, 4 channels, uint16, e.g. [175, 4, 256, 512]. These are the stacks as acquired (<imname>.tif); Dataset S2 has no aligned stacks"
+  - "labels with roiedit3d-mat5-points-7z-member-i789, written for this issue, instead of the draft's mat5-variable-zip-glob-i302: the tables are MATLAB v5 MAT-files inside the 7z archive (not a zip, not a plain url), and the ground truth is the cell array data_edited (199 x 43 for 181126_4023_agar_007: logicals, numbers and Java strings mixed) with its column names in columnNames, which no numeric-array reader takes. The new snippet unpacks the member from the staged archive, parses the cells and marks each row on the grid of the TIFF member the file names (imname + imext): zyx, uint32, 0 background and the row's number (from 1) at its voxel"
+  - "label urls: the same plain archive url as the raw, so the label adds no bytes (the archive, 739920260 bytes, is staged once); only the MAT-file (about 70 kB) and the TIFF's header are unpacked. No key param: the draft's key: data_edited is not a param of the new snippet, which reads data_edited and columnNames by name"
+  - "members: the MAT-file of each image, from the snippet's own listing (its error without members lists the archive's 15 .mat members). image is left out: each file names its TIFF (imname '181126_4023_agar_007', imext '.tif'), a member of the archive"
+  - "grid is left at its default, acquired. The columns xc, yc, zc are positions on the stack as RoiEdit3D showed it, counted from 1, and the tool turned the stack before showing it: the file says how (flagAlign with the per-slice shifts cum2, flagRotateX, flagRotateY, rotation). The snippet undoes these so that a row lies on the stack as acquired. Measured on all 15 pairs of Dataset S2 against channel 1 (the pan-neuronal nuclear marker, detopt.channel_use 2): with the steps undone the mean at the marked voxels is 40 to 70 times the stack's mean and the brightest voxel near a row lies a median 0 or 1 voxels from it on every axis (13 files with flagAlign); taking the positions as they stand gives 5.7 times for 181219_4023_agar_016 (flagAlign), 3.9 for 181126_4023_agar_007 (flagAlign, flagRotateX) and 2.9 for 181219_4023_agar_010 (flagAlign, rotation). The README has the table of all 15"
+  - "six pairs are bound, one per combination of steps in the archive: 007 (flagAlign, flagRotateX; the draft's pair), 009 (flagAlign), 011 (flagAlign, flagRotateY), 181219_4023_agar_010 (flagAlign, rotation 5.585 rad = 320 degrees), 190104_4023_005 (flagAlign, flagRotateX, flagRotateY), 190108_4023_005 (flagAlign, flagRotateX, rotation 330 degrees). The other seven pairs with flagAlign read the same way (all 15 were opened; see the README's table)"
+  - "left out: 181219_4023_agar_006 and 181219_4023_agar_018 (the two *_MODK191002_edited_x_a.mat). They have no flag set, and their rows lie on the nuclei (40 and 46 times the stack's mean) but drift from them by up to 5 pixels in x with z, by shifts that are not the file's cum2: the stacks drift between slices and these two tables say nothing that undoes it. They open, but are not bound as ground truth"
+  - "no radius: a nucleus is marked on exactly the voxel its centre falls in, which is what the record calls the label (a points table). A human who wants visible marks sets radius (a ball in voxels; nuclei are about 10 voxels across)"
+  - "label ids are the row numbers of data_edited from 1, not the tool's uniqueID (which has gaps: 5 to 299 for 199 rows). 190108_4023_005 and the others bound keep every row; a row outside the grid would be left out (none in these six)"
+  - "label_key manual_gt-nucleus-points and segmentation_type instance, unchanged from the draft: each row is one nucleus with its own id; the binding schema has no points type. Background 0 means 'no nucleus centred here': about one marked voxel per slice, so a sample must be taken where they are"
+  - "the dtype warnings are expected: the record's raw dtype float32 and shape [139, 4, 277, 526] describe Dataset S1's *_aligned.tif, not Dataset S2's uint16 stacks as acquired; the record gives the .mat files' dtype as unknown, and the painted row numbers are uint32"
+  - "voxel size: raw and label both report the TIFF's ImageJ calibration (x 240.3, y 239.8, z 251.8 nm; the record says 240, 240, 252). The MAT-files' own scaling says z 0.2 or 0.18 micrometres for the four 181126 files, which contradicts their TIFFs; it is used only where the tool used it, for the rotation, and both rotated files bound say 0.252"
+  - "Dataset S1 (62.9 GB, the record's download_url) is not bound: it is over the job's byte cap, so nothing in it was read. Its TIFFs are *_aligned.tif, not the stacks as acquired; the snippet's grid: displayed is meant for them and is untested there"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

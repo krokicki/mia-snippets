@@ -1,0 +1,121 @@
+record: s-biad4303-placenta-synchrotron-microct-villous-tree
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 8fdd1e4a71e9020059c1773e10339eef56b7825f
+raw:
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/CROP/DAPHNE-72_167918-CROP.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/CROP/DAPHNE-61_167971-CROP.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/CROP/DAPHNE-99_180532-CROP.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/CROP/DAPHNE-122_185121-CROP.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/CROP/DAPHNE-84_169102-CROP.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/CROP/DAPHNE-72_167916-CROP.tif
+labels:
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  pairs_with: 0
+  label_key: unknown-villi-semantic
+  segmentation_type: binary
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-72_167918-CROP_VILLI.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  pairs_with: 0
+  label_key: unknown-blood_vessel-semantic
+  segmentation_type: binary
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VASCULATURE_SEGMENTATION/DAPHNE-72_167918-CROP_VASCULATURE.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  pairs_with: 1
+  label_key: unknown-villi-semantic
+  segmentation_type: binary
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-61_167971-CROP_VILLI.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  pairs_with: 1
+  label_key: unknown-blood_vessel-semantic
+  segmentation_type: binary
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VASCULATURE_SEGMENTATION/DAPHNE-61_167971-CROP_VASCULATURE.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  pairs_with: 2
+  label_key: unknown-villi-semantic
+  segmentation_type: binary
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-99_180532-CROP_VILLI.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  pairs_with: 2
+  label_key: unknown-blood_vessel-semantic
+  segmentation_type: binary
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VASCULATURE_SEGMENTATION/DAPHNE-99_180532-CROP_VASCULATURE.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  pairs_with: 3
+  label_key: unknown-villi-semantic
+  segmentation_type: binary
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-122_185121-CROP_VILLI.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  pairs_with: 4
+  label_key: unknown-villi-semantic
+  segmentation_type: binary
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-84_169102-CROP_VILLI.tif
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  pairs_with: 5
+  label_key: unknown-villi-semantic
+  segmentation_type: binary
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/303/S-BIAD4303/Files/VILLI_SEGMENTATION/DAPHNE-72_167916-CROP_VILLI.tif
+reasons:
+- 'Six volumes of 79: the volume the draft binding passed smoke with (DAPHNE-72_167918, with its villi and vasculature
+  masks), then the five the debugging agent''s probe failed on with the earlier snippets, in its order (DAPHNE-61_167971,
+  DAPHNE-99_180532, DAPHNE-122_185121, DAPHNE-84_169102, DAPHNE-72_167916), with their five villi masks and the
+  vasculature masks of the first two. The full binding has the same snippet, no params, the same keys and the same
+  pairing for all 79 crops, 79 villi masks and 20 vasculature masks.'
+- 'one snippet, tiff-shaped-pages-i676, for raws and labels, no params: every file is a plain multi-page TIFF written
+  by tifffile with a shaped description ({"shape": [z, y, x]}, e.g. [600, 860, 2020]), one page per z plane. The
+  snippet takes z from that description, y, x and dtype from page 0, so opening an array costs its first IFD; it
+  reads the uncompressed crops (classic TIFF or BigTIFF, 4-50 GB) by range, the rows asked for, and stages a deflate
+  mask (classic TIFF, an IFD per page between the compressed pages, 37-338 MB) whole on its first read; every request
+  that fails in transit is tried 8 times over three minutes (ftp.ebi.ac.uk answered 502 and cut connections about
+  once per GB).'
+- 'raw: one entry per CROP/<stem>-CROP.tif, because crop shapes vary (600x860x2020, 2010x1610x2010 and 1800x580x1500
+  among these six).'
+- 'axes zyx: the pages are the z planes (tifffile''s own series axes are QYX); the record''s arrays give zyx from
+  the BioStudies attributes Image Size (PIX)_Z/Y/X = 600/860/2020, which match the stated shape. The snippet has
+  no axis param.'
+- 'pairing by file stem: VILLI_SEGMENTATION/<stem>-CROP_VILLI.tif and VASCULATURE_SEGMENTATION/<stem>-CROP_VASCULATURE.tif
+  with CROP/<stem>-CROP.tif (record alignment_notes: same-grid; the source_image attribute names the crop); each
+  mask has its crop''s shape.'
+- VILLI_SEGMENTATION/158025-RAW_VILLI.tif is left out (mask of a full reconstruction, no crop of that stem); RAW/*.h5
+  unbound (masks align with the CROPs only, RAW axis order not stated).
+- 'label_key unknown-villi-semantic: annotations.source mixed -> unknown; class villi from the record''s classes
+  (id 1 villi); encoding binary -> semantic; segmentation_type binary (value_range 0..1).'
+- 'label_key unknown-blood_vessel-semantic: source mixed -> unknown; record class vasculature (binary vessel masks)
+  -> listed slug blood_vessel; binary -> semantic; segmentation_type binary.'
+- 'label dtype as stored: the record says int64 and the masks are int64 or uint32 (smoke warns for a uint32 one);
+  both are integers and the snippet gives each in its file''s own dtype, values unchanged.'

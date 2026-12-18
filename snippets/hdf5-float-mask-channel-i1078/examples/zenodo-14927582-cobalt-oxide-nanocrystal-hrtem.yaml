@@ -1,0 +1,65 @@
+record: zenodo-14927582-cobalt-oxide-nanocrystal-hrtem
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 41a30827e9d78f6a5bc754e73dacc29bbf89258f
+raw:
+- snippet: hdf5-float-mask-channel-i1078
+  urls:
+  - https://zenodo.org/records/14927582/files/training_images.h5
+  params:
+    key: images
+- snippet: hdf5-float-mask-channel-i1078
+  urls:
+  - https://zenodo.org/api/records/14927582/files/TEM_images.zip/content::Co0_2_TEM_images.h5
+  params:
+    key: images
+labels:
+- snippet: hdf5-float-mask-channel-i1078
+  urls:
+  - https://zenodo.org/records/14927582/files/training_labels.h5
+  params:
+    key: labels
+    axes: zyxc
+    channel: 1
+    ids: true
+  pairs_with: 0
+  label_key: unknown-particle-semantic
+  segmentation_type: binary
+- snippet: hdf5-float-mask-channel-i1078
+  urls:
+  - https://zenodo.org/api/records/14927582/files/Segmented_images.zip/content::Co0_2_segmented_images.h5
+  params:
+    key: labels
+    ids: true
+  pairs_with: 1
+  label_key: unknown-particle-semantic
+  segmentation_type: binary
+reasons:
+- 'raw 0: key images, the one dataset of training_images.h5 (float64, stored [256, 512, 512], listed by the
+  snippet''s key error); default axes zyx, the first dimension counting the 512 x 512 training patches; no ids and
+  no channel, so the patches are returned as stored'
+- 'raw 1: key images, the one dataset of Co0_2_TEM_images.h5 (float64, stored [5, 4096, 4096]), a deflated zip
+  member of 645 MB that is fetched whole; z counts the five micrographs of this synthesis condition. The other nine
+  conditions (Co0_4, Co0_5, Co0_7, Co0_8, DW0_43, DW0_6, DW0_7, DW0_85, DW1_0) pair with their
+  <condition>_segmented_images.h5 the same way by file name; they are not bound here because each is a member
+  of about that size and one already shows the pairing'
+- 'label 0, axes zyxc: /labels of training_labels.h5 is stored [256, 512, 512, 2] beside images [256, 512, 512],
+  so the trailing dimension of 2 is the one that counts channels, one per class'
+- 'label 0, channel 1: the file names neither channel. The snippet''s channel error counts, on planes 0, 64, 128,
+  191 and 255: channel 0 values 0, 1 with 61.1 % of its pixels not 0; channel 1 values 0, 1 with 38.9 %; on those
+  planes the two add up to 1 at every pixel. Channel 1 is the particle class: on each of the five planes the image
+  is darker where channel 1 is 1 (mean -0.40 to -0.64 of the standardised image) than where channel 0 is 1 (+0.11
+  to +0.64), as nanocrystals are against their support film in bright-field TEM, and on planes 64 and 255 the
+  white regions of channel 1 are the dark cuboids with lattice fringes. Channel 0 is its complement, the
+  background, and is not bound: it holds nothing that channel 1 does not'
+- 'ids true on both labels: both /labels datasets are float64 and hold 0.0 and 1.0 only (label 0 on the five planes
+  above; label 1 on every pixel of its five planes, 37.8 to 43.5 % of them 1), so the snippet presents them as
+  int32 0/1; a label must be of an integer type'
+- 'label 1: key labels, the one dataset of Co0_2_segmented_images.h5 (float64, stored [5, 4096, 4096]), the shape
+  of Co0_2_TEM_images.h5 /images. 1 is the particle class and the mask lies on the micrograph as stored: on each
+  of the five planes the image is 0.73 to 0.82 darker under 1 than under 0, and that difference is under 0.03
+  with the mask flipped in y, flipped in x, transposed or taken from the next plane'
+- 'label_key: annotations.source is mixed (the training labels are annotations, the segmented images a network''s
+  prediction), so provenance is unknown; class particle from annotations.format ''Binary particle/background
+  masks''; binary folds to semantic'
+- 'voxel size: the files carry none (no attributes at all; voxel_size_nm None). The record gives 0.033-0.086 nm
+  per pixel, differing between images'

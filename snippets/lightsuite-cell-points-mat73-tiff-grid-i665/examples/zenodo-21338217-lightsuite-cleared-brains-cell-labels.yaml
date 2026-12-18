@@ -1,0 +1,31 @@
+record: zenodo-21338217-lightsuite-cleared-brains-cell-labels
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 176605b989879c4a3e659e62c9053bbf8a8d351d
+raw:
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/21338217/files/brains_TRAP2_tdTomato.zip::brains_TRAP2_tdTomato/YX001/sample_register_20um.tif
+    params: {}
+labels:
+  - snippet: lightsuite-cell-points-mat73-tiff-grid-i665
+    urls:
+      - https://zenodo.org/records/21338217/files/brains_TRAP2_tdTomato.zip::brains_TRAP2_tdTomato/YX001/cell_locations_sample.mat
+      - https://zenodo.org/records/21338217/files/brains_TRAP2_tdTomato.zip::brains_TRAP2_tdTomato/YX001/cell_labels.mat
+      - https://zenodo.org/records/21338217/files/brains_TRAP2_tdTomato.zip::brains_TRAP2_tdTomato/YX001/sample_register_20um.tif
+    params: {voxel_um: 20, igood: 1}
+    pairs_with: 0
+    label_key: unknown-cell-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. tiff-zip-member-i566 reads the deflated zip member whole; smoke gives zyx 359 x 739 x 616 uint16, as the record says."
+  - "label with lightsuite-cell-points-mat73-tiff-grid-i665, written for this issue: the draft's hdf5-zip-member-krokicki-134 reads cell_locations as a 449566 x 6 float array, which is a table of positions and not a voxel array. The new snippet marks each row on the raw's grid: zyx 359 x 739 x 616, uint32, 0 background and the row's number in the table (from 1) at its voxel."
+  - "urls: the three files of the folder YX001. cell_locations_sample.mat is the points table, sample_register_20um.tif the file the raw entry reads (only its header is used, for the shape; the raw stages the same member, so the label adds no bytes), cell_labels.mat the classifier's call per row. The snippet tells them apart by what they hold."
+  - "voxel_um 20: the TIFF has no resolution tags; the record gives voxel_size_nm 20000 on z, y, x and the README says the stack was downsampled to 20 um isotropic. The points file states its own voxel (pixel_size_um 1.44, 1.44, 5), which the snippet reads, so a row lies at floor((coordinate - 0.5) * pixel_size_um / 20), x along columns, y along rows, z along pages (README: rows = y, columns = x, pages = z). The snippet's open error without voxel_um says that every row lies inside the grid only above 19.991 (z 19.990, y 19.991, x 19.989): at 20 the rows fill the grid to its last voxel on every axis and none of the 449566 falls outside."
+  - "placement measured on the pixels of YX001: the mean raw at the rows' voxels is 4191 (the stack's mean is 1142) against 3387 to 3530 one voxel away along any axis, 2070 with x and y exchanged (35794 rows then leave the grid) and 2233 to 2374 with an axis counted from its far end. Coordinates count from 1 as MATLAB counts (the record does not say): the brighter of a voxel's two neighbours changes sides where the row's position inside its voxel passes 0.48 (y), 0.50 (x), 0.54 (z), against 0.55, 0.57, 0.79 if they counted from 0."
+  - "igood 1: only the 243695 rows the CNN called a soma are marked (cell_labels.mat, igood; README: true when the CNN classified the candidate as a soma). cell_locations holds all 449566 candidates of the detector, and the 205871 rejected ones are not cells: the mean raw at their voxels is 3225 against 5006 at the cells'. samples.csv gives the same two counts for YX001. A marked voxel still holds the row's number in the whole table."
+  - "several rows in one voxel: the voxel holds the lowest row number. Of the 243695 cells 279 share a voxel with a lower row and are not painted (243416 voxels marked); no voxel holds more than two."
+  - "no radius: the table's diameter_um is 8.7 to 29.7 um, about one 20 um voxel, so a cell is one voxel on this grid."
+  - "label_key unknown-cell-points, unchanged from the draft: annotations.source is mixed -> unknown; the rows are tdTomato+ cell detections -> cell; encoding points-table -> points."
+  - "segmentation_type instance: each row is one cell with its own id; the binding schema has no points type. Background 0 means 'no detection centred here': the label is single voxels (about 740 on a median plane), so a sample must be taken where they are. The detections are automatic (SBR detector, CNN classifier), not manual."
+  - "the label dtype warning is expected: the record gives float32 for the table's coordinates and bool for igood; the painted row numbers are uint32."
+  - "the other 33 brains (DK025 .. YX054) have the same three files per folder and can be bound the same way, one raw and one label entry per folder with voxel_um 20 and igood 1; this binding is the one that was tested. Their tables were opened through the snippet on grids of the sizes samples.csv gives (no row outside any grid, counts equal to samples.csv in all 34); their TIFFs were not read."

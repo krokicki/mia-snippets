@@ -1,0 +1,10 @@
+name: nrrd-zip-member-i717
+spec_version: 1
+summary: "One 3D NRRD volume (data attached, raw or gzip encoding, integers of 8 to 64 bits, float or double, either endian) from a zip member or a plain URL, as zyx on the stored index grid (sizes `nx ny nz` are shape nz, ny, nx), with the voxel size its header states when it names a unit. The header is parsed by the snippet. A stored member or a plain URL with raw encoding is read by range requests, the rows asked for; a deflated member is fetched whole when the array is opened and read from the staged file; a gzip encoding is inflated once. One member per array, named in full and exactly (spaces and case included). `components` presents a label volume painted with a few labels that are used again and again, so that touching objects differ (ITK-SNAP's six default labels), as one instance id per connected component of one stored value."
+formats: [other]
+containers: [zip, http]
+params:
+  components: {type: bool, required: false, doc: "true: the array is not the stored values but an instance id per connected component of one stored nonzero value (voxels joined through their faces in z, y and x, over the whole volume), numbered 1..n in the order of each component's first voxel (z, then y, then x), uint32; 0 stays 0. For a label volume whose few ids each cover many separate objects because the annotator used the labels as colours that keep touching objects apart: `harness describe --binding` without the param then reports a handful of ids with many components each (here 6 ids, a median of 29 components per id on one plane), and the components are of one object's size. Never for class ids (semantic labels), which it would cut into pieces, nor for ids that already name one object each. The whole volume is read and held at the first read (access file). Refused on a float or double file. false or absent: the stored values. Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-7671626-zebrafish-embryo-nuclei-nisnet3d]
+supersedes: null

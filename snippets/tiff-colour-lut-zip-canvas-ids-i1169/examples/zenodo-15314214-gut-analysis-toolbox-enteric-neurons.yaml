@@ -1,0 +1,89 @@
+record: zenodo-15314214-gut-analysis-toolbox-enteric-neurons
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 9fc811ab6c2e6d2d2c6ef936679af8820c8edddc
+raw:
+  # Hu neurons, train: 84 images, 261x261 to 1024x1024 and 882x1100: 69 uint16 grey, 8 uint8 grey, 7 uint8 palette
+  - snippet: tiff-colour-lut-zip-canvas-ids-i1169
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_neuron_Hu_train_test.zip"]
+    params: {glob: "train/images/*.tif"}
+  # Hu neurons, test: 25 images, 341x341 to 1181x1576, all uint16 grey
+  - snippet: tiff-colour-lut-zip-canvas-ids-i1169
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_neuron_Hu_train_test.zip"]
+    params: {glob: "test/images/*.tif"}
+  # neuronal subtypes, train: 56 images, 381x381 to 607x607: 49 uint16 grey, 7 uint8 palette
+  - snippet: tiff-colour-lut-zip-canvas-ids-i1169
+    urls: ["https://zenodo.org/records/15314214/files/2D_neuronal_subtype_train_test_data.zip"]
+    params: {glob: "train/images/*.tif"}
+  # neuronal subtypes, test: 15 images, 400x400 to 882x1100: 11 uint16 grey, 4 uint8 palette
+  - snippet: tiff-colour-lut-zip-canvas-ids-i1169
+    urls: ["https://zenodo.org/records/15314214/files/2D_neuronal_subtype_train_test_data.zip"]
+    params: {glob: "test/images/*.tif"}
+  # ganglia: 8-bit RGB pictures, which this snippet does not read; bound as in the draft
+  - snippet: tiff-png-zip-canvas-mask-values-i721
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_ganglia_v3_training.zip"]
+    params: {glob: "2D_enteric_ganglia_v3_model/data/Train/Image/*.tif", canvas: [2396, 2764]}
+  - snippet: tiff-png-zip-canvas-mask-values-i721
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_ganglia_v3_training.zip"]
+    params: {glob: "2D_enteric_ganglia_v3_model/data/Test/Image/*.tif", canvas: [1024, 1024]}
+  - snippet: tiff-png-zip-canvas-mask-values-i721
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_ganglia_v3_training.zip"]
+    params: {glob: "2D_enteric_ganglia_v3_model/eval_data/Image/*.tif", canvas: [2048, 2048]}
+labels:
+  - snippet: tiff-colour-lut-zip-canvas-ids-i1169
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_neuron_Hu_train_test.zip"]
+    params: {glob: "train/masks/*.tif", pictures: "train/images/*.tif", ids: true}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-colour-lut-zip-canvas-ids-i1169
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_neuron_Hu_train_test.zip"]
+    params: {glob: "test/masks/*.tif", pictures: "test/images/*.tif", ids: true}
+    pairs_with: 1
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-colour-lut-zip-canvas-ids-i1169
+    urls: ["https://zenodo.org/records/15314214/files/2D_neuronal_subtype_train_test_data.zip"]
+    params: {glob: "train/masks/*.tif", pictures: "train/images/*.tif", ids: true}
+    pairs_with: 2
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-colour-lut-zip-canvas-ids-i1169
+    urls: ["https://zenodo.org/records/15314214/files/2D_neuronal_subtype_train_test_data.zip"]
+    params: {glob: "test/masks/*.tif", pictures: "test/images/*.tif", ids: true}
+    pairs_with: 3
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  # ganglia Train masks: 73 uint8 grey and 3 uint8 palette files, which the draft's snippet refuses
+  - snippet: tiff-colour-lut-zip-canvas-ids-i1169
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_ganglia_v3_training.zip"]
+    params: {glob: "2D_enteric_ganglia_v3_model/data/Train/Mask/*.tif", pictures: "2D_enteric_ganglia_v3_model/data/Train/Image/*.tif", ids: true}
+    pairs_with: 4
+    label_key: manual_gt-ganglion-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-zip-canvas-mask-values-i721
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_ganglia_v3_training.zip"]
+    params: {glob: "2D_enteric_ganglia_v3_model/data/Test/Mask/*.tif", pictures: "2D_enteric_ganglia_v3_model/data/Test/Image/*.tif", values: [0, 255], canvas: [1024, 1024]}
+    pairs_with: 5
+    label_key: manual_gt-ganglion-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-zip-canvas-mask-values-i721
+    urls: ["https://zenodo.org/records/15314214/files/2D_enteric_ganglia_v3_training.zip"]
+    params: {glob: "2D_enteric_ganglia_v3_model/eval_data/Mask/*.tif", pictures: "2D_enteric_ganglia_v3_model/eval_data/Image/*.tif", values: [0, 255], canvas: [2048, 2048]}
+    pairs_with: 6
+    label_key: manual_gt-ganglion-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-colour-lut-zip-canvas-ids-i1169 for the Hu and subtype arrays, instead of the draft's tiff-grey-lut-zip-canvas-glob-i493, which refuses their palette files: the images differ in height and width and are not of one kind. Read from the zips, every member (218 and 142 single-page big-endian ImageJ 1.53f TIFFs, uncompressed, in deflated members): Hu train/images 69 uint16 grey, 8 uint8 grey, 7 uint8 PALETTE; Hu test/images 25 uint16 grey; subtype train/images 49 uint16 grey, 7 uint8 PALETTE; subtype test/images 11 uint16 grey, 4 uint8 PALETTE; Hu train/masks 71 uint16 grey, 13 uint8 PALETTE; Hu test/masks 23 uint16 grey, 2 uint8 PALETTE; subtype masks 56 and 15 uint16 grey. The snippet reads the three kinds into one array, one image per z plane, and returns a palette file's stored indices: it applies no colormap"
+  - "raws, no ids: the 18 palette images are read because their colormaps are display LUTs over intensities, which the snippet checks for every file at open (no channel falls as the index rises, one rises). Five colormaps occur, each 256 entries of 16 bits: green ramp (0, 256 i, 0) in 9 files (Hu train/images/Human_confocal.tif, subtype test/images/_Calb_confocal.tif); red ramp (256 i, 0, 0) in 6; magenta ramp (256 i, 0, 256 i) in 1 (subtype train/images/mouse_Chat_confocal_1.tif); blue ramp in 1 (mouse_Chat_confocal_2.tif); a green ramp that starts one index late, entries 0 and 1 both black, in 1 (Hu train/images/Mouse_widefield.tif). ImageJ saves an 8-bit image shown in a LUT this way, and 16-bit files of the same sets carry the same LUTs as a ColorMap beside MINISBLACK. Applied, such a LUT would turn an intensity image into a colour picture of itself"
+  - "ids: true on the Hu and subtype labels (record: encoding instance-ids, one ID per neuron): the 15 palette masks of the Hu zip carry label LUTs of many colours - glasbey_on_dark in train/masks/Human_confocal.tif (ImageJ Properties CurrentLUT), and one other LUT, first entries (0,0,0), (24576,57344,32768), (24576,57344,65280), in the 14 others (train Mouse_confocal_18, _20, _26 to _35; test confocal_10, _11) - and their stored indices are the ids: 0 on 85 to 95% of the pixels and the values 1..N with N from 49 to 252, without a gap in 14 of the 15 files (Mouse_confocal_33 lacks one), as the uint16 masks beside them (max 357 and 374 in test widefield_1 and _3, so the set needs 16 bits). The glasbey LUT also sits beside 145 of the 165 uint16 masks as a ColorMap. The array is uint16, an 8-bit mask's ids unchanged"
+  - "mask values are returned as stored, which is not always 1..N: Hu train/masks/Mouse_confocal_25.tif holds 145 ids spread over 0..65535 (0, 453, 907, ... 65294, 65535: a mask rescaled to 16 bits), and six other uint16 masks have gaps (e.g. Mouse_widefield.tif: 122 ids up to 398). Distinct values are distinct neurons either way, so nothing is renumbered"
+  - "one array per split (train, test) of the Hu and subtype zips, where the draft bound a zip as one array: a plane is a canvas of the largest height and width of its array, so the 1181x1576 widefield test images of the Hu zip would make every train plane mostly fill (71.7% fill for the Hu zip as one array against 62.0% train and 53.8% test; subtype 72.4% against 29.8% and 68.8%), and the record's train/test split stays apart. Measured canvases: Hu train 1024x1100, Hu test 1181x1576, subtype train 607x607, subtype test 882x1100"
+  - "the planes are padded: each file's pixels are unchanged in the centre of its plane, at row (height - h) // 2 and column (width - w) // 2, and the rest of the plane is 0. The fill is not data and cannot be told from data by its value (0 is the masks' background, and palette images hold 0 too). A crop shows an image, or part of one with black around it; a box with no image is dropped by the harness's content filter. A human should decide whether crops of this kind are wanted"
+  - "pictures on every label of this snippet: open checks that the masks and the images of a split have the same base names and that each mask has its image's height and width, so a raw and its label are placed alike (record pairing rule: <split>/images/<name>.tif with <split>/masks/<name>.tif; .../Image/<name>.tif with .../Mask/<name>.tif). It holds for all 180 Hu and subtype pairs and the 76 ganglia Train pairs. Default key (the base name without its extension, digit runs comparing as numbers), the same in both snippets, so planes pair in order"
+  - "8 and 16 bits in one array, values unchanged: an 8-bit image keeps its values 0..255 beside 16-bit images of up to 4095, 16383 or 65535. Nothing is rescaled (a snippet does not normalise); a crop is of one image"
+  - "ganglia raws stay with the draft's tiff-png-zip-canvas-mask-values-i721: 8-bit RGB TIFFs (76 Train, 15 Test, 20 eval_data), which this snippet does not read. One array per folder as in the draft, since base names repeat across folders. canvas is given for these arrays as that snippet measured it from every header (harness smoke without canvas reported shapes [76, 3, 2396, 2764], [15, 3, 1024, 1024] and [20, 3, 2048, 2048]), to spare each job a range read per file in the 766 MB zip: the draft's match could not open Train and eval_data in 20 minutes"
+  - "ganglia Train label with this snippet and ids: true, not the draft's tiff-png-zip-canvas-mask-values-i721, which refuses the folder: of the 76 Train masks 3 are uint8 PALETTE files under glasbey_on_dark (CalB_ganglia_26.tif, CalRet_ganglia_21.tif, CalRet_ganglia_26.tif) whose stored indices are 0 and 255 like the values of the 73 uint8 grey masks. Read through the snippet, all 76 planes hold the values 0 and 255 only (one mask, all 0, has no ganglion); the record says 255 = ganglion, so segmentation_type binary. The array is uint8 (76, 2396, 2764), the grid of raw 4"
+  - "ganglia Test and eval_data labels as in the draft (tiff-png-zip-canvas-mask-values-i721, values [0, 255], pictures): all their masks are uint8 grey. values [0, 255] is now measured for eval_data too: a decode of every mask of the zip finds 0 and 255 in each of the 15 Test and 20 eval_data masks and no other value"
+  - "label_key manual_gt-cell-instance (Hu, subtype): annotations.source manual; masks mark one id per enteric neuron cell body (record: 'one ID per neuron'; subtype masks are StarDist neuron-subtype labels), class cell; encoding instance-ids. label_key manual_gt-ganglion-semantic, segmentation_type binary: record classes 255 = ganglion; encoding binary"
+  - "no voxel size: the snippet states None and the record's voxel_size_nm is null. The images state their own pixel sizes (ImageJ XResolution, unit micron) and they differ within each array: about 0.568 um per pixel (mouse and rat), 0.900 um (human) and 0.692 um (one widefield image); the masks state none"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

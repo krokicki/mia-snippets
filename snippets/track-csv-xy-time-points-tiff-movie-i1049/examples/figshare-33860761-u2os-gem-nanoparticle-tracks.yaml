@@ -1,0 +1,59 @@
+record: figshare-33860761-u2os-gem-nanoparticle-tracks
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 072f0e04bfd9149c4d336c7e77524a1663981ec4
+raw:
+  - snippet: tiff-zip-member-timepoint
+    urls: [https://ndownloader.figshare.com/files/68739061]
+    params: {t: 0}
+  - snippet: tiff-zip-member-timepoint
+    urls: [https://ndownloader.figshare.com/files/68739061]
+    params: {t: 133}
+  - snippet: tiff-zip-member-timepoint
+    urls: [https://ndownloader.figshare.com/files/68739061]
+    params: {t: 266}
+  - snippet: tiff-zip-member-timepoint
+    urls: [https://ndownloader.figshare.com/files/68739061]
+    params: {t: 399}
+labels:
+  - snippet: track-csv-xy-time-points-tiff-movie-i1049
+    urls:
+      - https://ndownloader.figshare.com/files/68735191
+      - https://ndownloader.figshare.com/files/68739061
+    params: {t: 0, pixel_size: 0.0586}
+    pairs_with: 0
+    label_key: unknown-gem_nanoparticle-points
+    segmentation_type: instance
+  - snippet: track-csv-xy-time-points-tiff-movie-i1049
+    urls:
+      - https://ndownloader.figshare.com/files/68735191
+      - https://ndownloader.figshare.com/files/68739061
+    params: {t: 133, pixel_size: 0.0586}
+    pairs_with: 1
+    label_key: unknown-gem_nanoparticle-points
+    segmentation_type: instance
+  - snippet: track-csv-xy-time-points-tiff-movie-i1049
+    urls:
+      - https://ndownloader.figshare.com/files/68735191
+      - https://ndownloader.figshare.com/files/68739061
+    params: {t: 266, pixel_size: 0.0586}
+    pairs_with: 2
+    label_key: unknown-gem_nanoparticle-points
+    segmentation_type: instance
+  - snippet: track-csv-xy-time-points-tiff-movie-i1049
+    urls:
+      - https://ndownloader.figshare.com/files/68735191
+      - https://ndownloader.figshare.com/files/68739061
+    params: {t: 399, pixel_size: 0.0586}
+    pairs_with: 3
+    label_key: unknown-gem_nanoparticle-points
+    segmentation_type: instance
+reasons:
+  - "raw: tiff-zip-member-timepoint, as in the draft: the movie is an ImageJ hyperstack, tifffile TYX (400, 512, 512) uint8, and that snippet presents one frame as yx with the stored values (palette indices; the colour map is an inverted grey ramp, so the particles, bright in the stored values, are shown dark by ImageJ)."
+  - "labels: track-csv-xy-time-points-tiff-movie-i1049, written for this issue. The draft's tiff-movie-frame-track-table-i739 tells its files apart by their names, which figshare's links do not carry, and reads a TrackMate table of one row per track in pixels; this table has one row per particle per time (x, y, TrackID, frame) in neither pixels nor frame indices."
+  - "t 0, 133, 266 and 399: an Array has no time axis, so each entry is one frame. Frames 5.9 ms apart are nearly the same image, so the movie is bound at four frames spread over its 400 (2.3 s), where the table has 40, 76, 88 and 30 rows; a 512 x 512 frame holds four crops that do not overlap. Each label has its raw's t."
+  - "pixel_size 0.0586: the table's unit is stated nowhere (record, the dataset's README.md, the files). It is not the header's micron (0.1465 per pixel): read so, the marks lie on nothing (raw at the marks 87.9 against a movie mean of 85.8, and the positions fill only columns and rows 4..195 of 512). Measured on this movie, the centres of the bright spots under 6,000 of the 31,361 rows are at column -0.48 + 17.064 x and row -0.48 + 17.064 y, which is x / 0.0586 - 0.5: a pixel is 0.0586 of the table's unit, 0.4 of the header's 0.1465, with a pixel's centre at its index + 0.5, so a row marks pixel floor(x / 0.0586). The raw at the marks is then 112.3. The same on two other movies of the dataset with their tables (README)."
+  - "first_frame left out: the table's 400 distinct times (0.304 to 2.648, 5 to 6 ms apart) span 400 frames, as many as the movie has, so the first is frame 0. Measured: the raw at the marks is 112.3 on the frame so assigned and 98.0 one frame later."
+  - "urls: the record names one movie (files/68739061) and its table (files/68735191, record technical.sample: cell 08 movie and its Position_Filtered.csv); the other 129 movies have no URL in the record, and api.figshare.com, which lists them, is not a host of the reader's job. The label's urls are the table and the movie its raw reads."
+  - "label_key unknown-gem_nanoparticle-points, unchanged from the draft: annotations.source is unknown, the tracked objects are GEM nanoparticles, the table holds a point per particle per frame. segmentation_type instance: a marked pixel holds its track's TrackID as it is (1000000081..1000862015, uint32); the same id marks the same particle on other frames."
+  - "a particle marks one pixel: the table gives a position and no extent (a spot is about 4 pixels across at half height). Background means no row of the filtered table here at this frame, not no particle."
+  - "the label dtype warning is expected: the record gives the table's dtype (float64, its columns); the painted ids are uint32."

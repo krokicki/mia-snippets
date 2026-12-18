@@ -1,0 +1,27 @@
+record: figshare-31033825-girvanella-boundstone-tiles
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+  # raw 0: the 27,345 tiles of images.zip, zcyx (27345, 3, 104, 104) uint8, one tile per z plane in member-name order
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://ndownloader.figshare.com/files/60892339"]
+    params: {glob: "images/dataset_*/*/*.png", count: 27345}
+labels:
+  # the class of each tile of raw 0: zyx (27345, 104, 104) uint8, plane k filled with the id of tile k's class folder
+  - snippet: jpeg-png-zip-folder-class-glob-i945
+    urls: ["https://ndownloader.figshare.com/files/60892339"]
+    params: {glob: "images/dataset_*/*/*.png", count: 27345, classes: {'0': 1, '1': 2, '2': 3, '3': 4, '4': 5, '5': 6, '6': 7, '7': 8, '8': 9, '9': 10}}
+    pairs_with: 0
+    label_key: unknown-carbonate_microfacies-semantic
+    segmentation_type: semantic
+reasons:
+  - "glob images/dataset_*/*/*.png is the record's path_pattern for the raw tiles, anchored at images/ so the __MACOSX sidecars are not matched: images.zip (589,243,859 B) holds 54,765 entries, of which 27,345 are tiles images/dataset_<train|val|test>/<0-9>/<slab>_<nnnnn>.png and 27,345 are __MACOSX/images/.../._<the same name>.png AppleDouble files of 255 B in a folder of the same name (plus 4 .DS_Store files, 37 more __MACOSX sidecars of the folders and the .DS_Store files, and 34 folder entries); the glob matches the 27,345 tiles and nothing else. The label takes the raw's url and glob"
+  - "raw: jpeg-png-zip-rgb-glob as in the draft, zcyx (27345, 3, 104, 104) uint8 where the record describes yxs files of [104, 104, 3]: each tile is one z plane, R, G, B as c; z is a tile's place among the member names sorted as strings, not a depth (record dimensionality 2D). Every one of the 27,345 tiles was read from the downloaded zip: all are 8-bit RGB PNGs (colour type 2, not interlaced) of 104x104, deflated members of 303 to 26,993 B, so one array holds them all (the record: shape_varies false; its note that README.md states 114 x 114 px does not match the files)"
+  - "label: jpeg-png-zip-folder-class-glob-i945 instead of the draft's jpeg-png-s3-list-class-canvas-i791, which reads an S3 ListObjectsV2 listing and refuses a zip. One class 0-9 per tile, stated twice by the deposit: by the name of the tile's folder inside images.zip, and by the label column of labels/dataset_labels.csv in labels.zip (files/60892333; filepath,label,subset). The snippet takes it from the folder name, which needs the raw's zip only; the CSV was compared while the snippet was written: its 27,345 rows name exactly the 27,345 tiles (filepath relative to images/), and in every row label is the tile's class folder and subset its dataset_<split> folder, so the table adds nothing the folders do not say"
+  - "classes {'0': 1, ..., '9': 10}: the folder's name plus 1, as in the draft, because the deposit's class 0 is a real class and 0 is 'no class' to the harness. The names of classes 0-9 are in the paper, not in the files, so the ids carry no name here. Planes per id over the whole array (and tiles per label in the CSV): 1: 2,171, 2: 6,900, 3: 129, 4: 811, 5: 1,309, 6: 65, 7: 810, 8: 157, 9: 1,402, 10: 13,591. The draft's canvas [104, 104] is dropped: the snippet reads each tile's height and width from its PNG header, and its glob is the raw's (the draft's '*.png' was a pattern over the names in one S3 folder)"
+  - "count 27345 on the raw and the label: the number of tiles in the zip's listing, the record's n_items and the CSV's row count, so a changed zip fails at open instead of shifting z"
+  - "the label is one class of the whole tile, painted over all of its 104x104 pixels; it outlines nothing inside a tile. All 27,345 label planes were read through the snippet (from the downloaded zip behind a range server) and each is 1 + the CSV's label of the file at that place in the raw's order; the order of the files was compared with jpeg-png-zip-rgb-glob's own, and 402 raw planes with a separate decode of the same member"
+  - "label_key: annotations.source mixed -> unknown; class carbonate microfacies from the record description; class ids -> semantic"
+  - "voxel size: both arrays report None (the PNGs carry no pixel size); the record's 10000 nm (0.01 mm) is from the paper"
+  - "the three splits (dataset_train, dataset_val, dataset_test) are in one raw, as in the draft: they are the authors' folders and a tile's split is the second part of its name; a binding that wants them apart binds one raw and label per split with glob images/dataset_train/*/*.png and so on (19,680, 2,192 and 5,473 tiles)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

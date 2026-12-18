@@ -1,0 +1,21 @@
+record: zenodo-17257606-ecoli-droplets-antibiotic-morphology
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+  - snippet: zarr2-zip-crop-stack-i1127
+    urls:
+      - https://zenodo.org/api/records/17257606/files/Antibiotics.zip/content::Ampicillin/20220614-MIC-e.coli-amp-LB-2/day1/BF_TRITC_aligned.crops.zarr/.zarray
+    params: {}
+  - snippet: zarr2-zip-crop-stack-i1127
+    urls:
+      - https://zenodo.org/api/records/17257606/files/Antibiotics.zip/content::Ampicillin/20220614-MIC-e.coli-amp-LB-1/day?/BF_TRITC_aligned.crops.zarr/.zarray
+    params: {}
+labels: []
+reasons:
+  - "raw[0]: the draft's zarr2-zip-array-points-csv-i755 names each dimension one of c, z, y, x, once, so it refuses the five dimensions (500, 6, 2, 300, 300) of BF_TRITC_aligned.crops.zarr. zarr2-zip-crop-stack-i1127, written for this issue, reads such an array as a stack of pictures: zcyx (3000, 2, 300, 300) uint16, plane z = droplet * 6 + chip. This is the array the issue names as the test file, bound by its .zarray member."
+  - "axes left at the snippet's default for five dimensions, iicyx: the store names no axes (no .zattrs), and the record gives the dimensions as droplet (500), chip (6), channel (BF, TRITC), y, x. Looked at on droplets 496 to 499: every picture along the first two dimensions is a different well, channel 0 is a brightfield picture (1758 to 37170) and channel 1 the same field in fluorescence (403 to 1449), which are the record's BF and TRITC statistics; the pictures along the second dimension are six wells, not one well at six depths."
+  - "index left out: every droplet of every chip is a plane, so crops are drawn over all 3000 pictures of an array and both channels. z counts pictures, not depth; the record is 2D."
+  - "raw[1]: a glob, to bind several arrays as one stack: the day1 and day2 arrays of Ampicillin/20220614-MIC-e.coli-amp-LB-1, zcyx (6000, 2, 300, 300), day1 first. The whole dataset binds the same way as one entry, <zip url>::*/BF_TRITC_aligned.crops.zarr/.zarray: 56 arrays, all (500, 6, 2, 300, 300) uint16 (every .zarray was read), 168000 planes. It is not bound here whole so that the test opens with 3 requests and not 56; raw[0] is kept apart from the glob so that the test file is the first array smoke reads."
+  - "cost: the zip deflates every chunk member (about 82 MB of blosc to about 66 MB), so a chunk cannot be read by range and is staged whole the first time a plane of it is read; a chunk holds the pictures of 62 or 50 droplets (372, 300 or 186 planes of two channels). smoke fetched 65.8 MB, harness crop --n 4 207.9 MB (three chunks)."
+  - "voxel size: the store states none and the record found none (voxel_size_nm null), so the arrays report none."
+  - "no labels, as in the draft: the only annotation is database.db (SQLite), morphology classes per droplet with no pixel mask, and the record says the mapping from its rows (datasets.path, chips.stack_index, droplets.droplet_id) to a crop is inferred from the schema, not documented. BF_TRITC_aligned.zarr (the chip overview, level 3 only, with a mask channel) and the table.csv files are not bound either."

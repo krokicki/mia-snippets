@@ -1,0 +1,63 @@
+record: zenodo-18962705-exofilt-yeast-exocyst-tracks
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 7eb2576c4bbfc8b5acc0f8fb0ff29e0ec3e7e225
+raw:
+  - snippet: tiff-movie-frame-track-table-i739
+    urls:
+      - https://zenodo.org/records/18962705/files/RD1.zip?download=1::RD1/OGY1200_0_MMStack_Pos0.ome.tif
+    params: {t: 100, half: left}
+  - snippet: tiff-movie-frame-track-table-i739
+    urls:
+      - https://zenodo.org/records/18962705/files/RD1.zip?download=1::RD1/OGY1200_0_MMStack_Pos0.ome.tif
+    params: {t: 200, half: left}
+  - snippet: tiff-movie-frame-track-table-i739
+    urls:
+      - https://zenodo.org/records/18962705/files/RD1.zip?download=1::RD1/OGY1200_0_MMStack_Pos0.ome.tif
+    params: {t: 300, half: left}
+  - snippet: tiff-movie-frame-track-table-i739
+    urls:
+      - https://zenodo.org/records/18962705/files/RD1.zip?download=1::RD1/OGY1200_0_MMStack_Pos0.ome.tif
+    params: {t: 500, half: left}
+labels:
+  - snippet: tiff-movie-frame-track-table-i739
+    urls:
+      - https://zenodo.org/records/18962705/files/Annotations_FD1.csv?download=1
+      - https://zenodo.org/records/18962705/files/RD1.zip?download=1::RD1/OGY1200_0_MMStack_Pos0.ome.tif
+    params: {t: 100, half: left, class_column: Ann1, classes: [bona fide, ambiguous]}
+    pairs_with: 0
+    label_key: manual_gt-exocytic_event-points
+    segmentation_type: semantic
+  - snippet: tiff-movie-frame-track-table-i739
+    urls:
+      - https://zenodo.org/records/18962705/files/Annotations_FD1.csv?download=1
+      - https://zenodo.org/records/18962705/files/RD1.zip?download=1::RD1/OGY1200_0_MMStack_Pos0.ome.tif
+    params: {t: 200, half: left, class_column: Ann1, classes: [bona fide, ambiguous]}
+    pairs_with: 1
+    label_key: manual_gt-exocytic_event-points
+    segmentation_type: semantic
+  - snippet: tiff-movie-frame-track-table-i739
+    urls:
+      - https://zenodo.org/records/18962705/files/Annotations_FD1.csv?download=1
+      - https://zenodo.org/records/18962705/files/RD1.zip?download=1::RD1/OGY1200_0_MMStack_Pos0.ome.tif
+    params: {t: 300, half: left, class_column: Ann1, classes: [bona fide, ambiguous]}
+    pairs_with: 2
+    label_key: manual_gt-exocytic_event-points
+    segmentation_type: semantic
+  - snippet: tiff-movie-frame-track-table-i739
+    urls:
+      - https://zenodo.org/records/18962705/files/Annotations_FD1.csv?download=1
+      - https://zenodo.org/records/18962705/files/RD1.zip?download=1::RD1/OGY1200_0_MMStack_Pos0.ome.tif
+    params: {t: 500, half: left, class_column: Ann1, classes: [bona fide, ambiguous]}
+    pairs_with: 3
+    label_key: manual_gt-exocytic_event-points
+    segmentation_type: semantic
+reasons:
+  - "raw and labels with tiff-movie-frame-track-table-i739, written for this issue: the draft's raw (tiff-zip-member-timepoint) reads a frame but no table, and its label snippet (tiff-points-table-image-id-i419) wants one-page images and marks a point on every plane, where a track exists only on the frames TRACK_START..TRACK_STOP."
+  - "t: the movie is tifffile TYX (615, 700, 1023) and an Array has no time axis, so each entry is one frame; the same movie is bound at t 100, 200, 300 and 500 (11.5 s between the first three at 115 ms a frame), where the table has 25, 32, 32 and 20 tracks of this movie alive (4, 3, 2 and 2 of them bona fide by Ann1). Four frames, since a 700 x 511 half holds two crops that do not overlap. The draft's t 0 has no track: the movie's tracks cover frames 11..603. Each label has its raw's t."
+  - "TRACK_START and TRACK_STOP are frames, not seconds: every value of both tables is a whole number between 11 and 604 (the movies have 615 frames, 70.7 s), TRACK_DURATION equals TRACK_STOP - TRACK_START, and on the pixels the spot at a track's position brightens at TRACK_START (18.2 above the local median one frame before, 20.1 at it, 23 from three frames on; 236 tracks) and fades after TRACK_STOP."
+  - "half left: each frame holds the two channels of an image splitter side by side (channel name 488-561_Dual, a dark gap at columns 508..514), and the tracks were made on one of them. Every position of both tables has x between 10.1 and 501.4, inside the left 511 columns, and measured on this movie the mean image of each track's frames, averaged over the 237 tracks in a window around (round y, round x), peaks at the mark itself (39.6 above the window's median, intensity centroid +0.11 rows and -0.01 columns from the position). At x + 512 the same window peaks 2 rows down and 3 columns left: the other channel, not registered to the first, and it has no tracks. So the raw is the left half, 700 x 511, and x is its column unshifted."
+  - "class_column Ann1, classes [bona fide, ambiguous]: FD1 has five annotators' columns (Ann1..Ann5, bona fide on 91, 84, 40, 34 and 71 of 1594 tracks); Ann1 is the annotator who also labelled FD2 (its MANUAL_ID column), per the Zenodo description, so both tables can be bound with one annotator's classes. bona fide is 1, ambiguous 2, the order of the record's classes."
+  - "rows of this movie: FILE_ID 0 and EXPERIMENT OGY1200, as the file name OGY1200_0_MMStack_Pos0.ome.tif starts with OGY1200_0_ (237 of the 1594 rows)."
+  - "label_key manual_gt-exocytic_event-points, unchanged from the draft: annotations.source manual -> manual_gt; the class is an exocytic event; a table of track positions -> points. segmentation_type semantic: a marked pixel holds a class id, not an object's id."
+  - "a track marks one pixel, its mean position over its frames (TrackMate's TRACK_X/Y_LOCATION); the table states no extent. Background means no track of the filtered table here, not no punctum."
+  - "the label dtype warning is expected: the record gives the tables' dtype as unknown; the painted class ids are uint8."

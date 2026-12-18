@@ -1,0 +1,9 @@
+name: tiff-flex-fields-glob-i1103
+spec_version: 1
+summary: "A set of Evotec / PerkinElmer Opera Flex files (.flex: a TIFF of one well, its pages the images of the well's fields and channels, named only in the Flex XML of TIFF tag 65200), chosen by `<dir url>/::<glob>` over an HTTP directory index or by plain URLs. Every field of every file is one plane with its channels: zcyx, z = files x fields in the order of the urls and, within a file, of the field numbers; zyx for files of one channel. Which page is which field and channel is read from each file's XML (`<Image BufferNo>` with `Sublayout`, `ExposureNo`, `CameraRef`), never taken from the page order; the pixel size is the XML's ImageResolutionX/Y. Each file is checked against the first when it is read (fields, channels, yx shape, dtype, pixel size); uncompressed strips are read by range, only the rows a region covers. No params. A file whose XML is not one page per field and channel raises with the fields and channels it names."
+formats: [tiff]
+containers: [http]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [idr0007-sumo-chain-mutant-yeast-gfp-localization]
+supersedes: null

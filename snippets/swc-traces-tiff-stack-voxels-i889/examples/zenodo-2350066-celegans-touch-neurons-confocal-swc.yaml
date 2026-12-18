@@ -1,0 +1,91 @@
+record: zenodo-2350066-celegans-touch-neurons-confocal-swc
+record_commit: 4c83257359204438617d3c9e4e863f717c8e32d6
+snippets_commit: 386f1f6d1ad01a549d9dd17b2e90b78e6f3a91ca
+raw:
+  - snippet: tiff-zip-member-box-i733
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/ALM/images/DAF2_D8_S3_ALM01_gs0-7.tif
+    params: {}
+  - snippet: tiff-zip-member-box-i733
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/ALM/images/DAF2_D1_S1_ALM01_gs0-7.tif
+    params: {}
+  - snippet: tiff-zip-member-box-i733
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/PLM/images/DAF2_D1_S1_PLM01_gs0-7.tif
+    params: {}
+  - snippet: tiff-zip-member-box-i733
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/ALM/images/DAF2_D1_S3_ALM07_gs0-7.tif
+    params: {}
+  - snippet: tiff-zip-member-box-i733
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/PLM/images/SK4005_D1_S2_PLM06_gs0-7.tif
+    params: {}
+labels:
+  - snippet: swc-traces-tiff-stack-voxels-i889
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/ALM/images/DAF2_D8_S3_ALM01_gs0-7.tif
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/ALM/trees/DAF2_D8_S3_ALM01_gs0-7.swc
+    params:
+      edges: true
+      voxel: round
+      mirror: y
+    pairs_with: 0
+    label_key: unknown-neurite-instance
+    segmentation_type: instance
+  - snippet: swc-traces-tiff-stack-voxels-i889
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/ALM/images/DAF2_D1_S1_ALM01_gs0-7.tif
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/ALM/trees/DAF2_D1_S1_ALM01_gs0-7.swc
+    params:
+      edges: true
+      voxel: round
+      mirror: y
+    pairs_with: 1
+    label_key: unknown-neurite-instance
+    segmentation_type: instance
+  - snippet: swc-traces-tiff-stack-voxels-i889
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/PLM/images/DAF2_D1_S1_PLM01_gs0-7.tif
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/PLM/trees/DAF2_D1_S1_PLM01_gs0-7.swc
+    params:
+      edges: true
+      voxel: round
+      mirror: y
+    pairs_with: 2
+    label_key: unknown-neurite-instance
+    segmentation_type: instance
+  - snippet: swc-traces-tiff-stack-voxels-i889
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/ALM/images/DAF2_D1_S3_ALM07_gs0-7.tif
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/ALM/trees/DAF2_D1_S3_ALM07_gs0-7.swc
+    params:
+      edges: true
+      voxel: round
+      mirror: y
+    pairs_with: 3
+    label_key: unknown-neurite-instance
+    segmentation_type: instance
+  - snippet: swc-traces-tiff-stack-voxels-i889
+    urls:
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/PLM/images/SK4005_D1_S2_PLM06_gs0-7.tif
+      - https://zenodo.org/api/records/2350066/files/NeuronMorphologyQuantificationData.zip/content::NeuronMorphologyQuantificationData/PLM/trees/SK4005_D1_S2_PLM06_gs0-7.swc
+    params:
+      edges: true
+      voxel: round
+      mirror: y
+    pairs_with: 4
+    label_key: unknown-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "a sample of 5 of the 483 stacks of NeuronMorphologyQuantificationData.zip that have a tree (258 ALM, 225 PLM; 10 PLM stacks have none: DAF2_D1_S2_PLM01, DAF2_D1_S2_PLM19, DAF2_D1_S3_PLM17, DAF2_D8_S2_PLM11, DAF2_D8_S3_PLM24, SK4005_D1_S1_PLM04, SK4005_D1_S1_PLM10, SK4005_D1_S1_PLM15, SK4005_D1_S2_PLM03, SK4005_D8_S2_PLM07). The first three are the draft's: the record's sample pair and the two stacks the issue measured, ALM/DAF2_D1_S1_ALM01 and, read after it, PLM/DAF2_D1_S1_PLM01. Two are added, ALM/DAF2_D1_S3_ALM07 and PLM/SK4005_D1_S2_PLM06, for the reason given last. Every stack has its own shape (303 shapes over the 483), so each pair is its own raw and label entry; the full binding is one raw and one label like these per <group>/images/<stem>.tif that has <group>/trees/<stem>.swc"
+  - "raw: unchanged from the draft. tiff-zip-member-box-i733 with no params: plain multi-page TIFF, one page per z plane, uint8, read as zyx and as stored (the files carry no Orientation tag). Voxel size 223 x 223 x 300 nm is the record's (paper Methods); the TIFFs state none"
+  - "label with swc-traces-tiff-stack-voxels-i889 in place of the draft's swc-traces-tiff-stack-voxels-i725, which has no mirror. urls are the stack (read for its grid only) and its SWC member of the same stem"
+  - "mirror y: in these traces x is the column and z the page, and y counts rows from the bottom of the TIFF as stored (row = rows - 1 - y). Measured on all 483 pairs, each label read with this snippet and compared with its stack: under the nodes as the files give them the raw is 0.99 on average and 0 at 97.7% of the node voxels (708,123 of 724,975); under the nodes mirrored in y it is 171.6 and 0 at 4 voxels. No file is an exception: the unmirrored nodes reach at most 14% of the mirrored brightness in any one file. Mirroring x or z instead, or as well, leaves the raw dark (the three draft stacks: 0.00 to 0.64 for x, z and xy; yz 0.6 to 36). On the stacks the issue measured: DAF2_D1_S1_ALM01 0.42 as given and 129.7 mirrored, DAF2_D1_S1_PLM01 0.13 and 166.9, DAF2_D8_S3_ALM01 0.07 and 67.6 (nodes, voxel round)"
+  - "voxel round: the issue left floor or round open. Whole numbers are voxel centres here. With y mirrored the raw under the nodes is 171.6 with round and 157.0 with floor over the deposit, and round is the brighter in every one of the 483 files (by 1.8% at least); with the edges drawn 166.6 against 152.1. With the raw interpolated and the nodes shifted in steps of 0.25 voxel (on each axis, only the nodes with decimals on it: 218,245 on x, 501,010 on y, 269,294 on z), the mean peaks with the centre of voxel 0 at 0.0 on all three axes and falls off evenly on both sides (x 165.1 / 169.2 / 164.9, y 163.2 / 168.1 / 163.3, z 164.2 / 166.2 / 164.2 at -0.25 / 0 / 0.25; at 0.5, where floor puts the centre, 154.8, 152.2 and 161.4). 94% of the nodes have a decimal on some axis, so the choice moves most of them"
+  - "no node of the 483 files is outside its grid under round (x, y, z from 0 to the last index: 108 files have a node on the last column, 55 on the last row), so nothing is refused; the snippet refuses a node outside the grid and never clips it"
+  - "edges true: the SWC states each node's parent and the neurite is one connected line (one tree per file); nodes are about 1.1 voxels apart, often diagonal, so nodes alone leave gaps. No max_edge: the longest edge of the deposit is 2.23 voxels"
+  - "label_key unknown-neurite-instance, segmentation_type instance, pairs_with: unchanged from the draft. annotations.source is mixed -> unknown; the traces mark the neurite of a touch receptor neuron as a line one voxel wide (radius is not drawn); one id per SWC file, one neuron per stack -> instance. 166 of the 225 PLM trees give some nodes a type other than 0 (1: 3,059 nodes, 2: 285, 3: 207, 5: 4; the manual PLM-PVM annotations) and 178 start with a `# Generated by NeuTu` comment; types are not read, every node of a file holds the file's id"
+  - "smoke warns 'label N: dtype uint16 is not the record's [unknown]' for each label: expected, the painted ids are uint16 and the record gives the SWC's dtype as unknown"
+  - "the draft's open question, whether enough crops pass the content filter once the labels are aligned: few do, and for a reason no label can change. The authors removed the background, so the raw is 0 on all but 0.8% of a stack's voxels (median), and the content filter refuses a 256 x 256 box of which one value fills more than 95%. Counted on every plane of all 483 stacks at a stride of 8: 2.1% of the boxes pass, and 4.3% of those that hold a label voxel; 98 stacks have no box that passes and 242 none that also holds a label voxel. Of the draft's three stacks DAF2_D8_S3_ALM01 has none (0 of 86,427 boxes), DAF2_D1_S1_ALM01 52 of 443,220 and DAF2_D1_S1_PLM01 1.0% (3.0% of the labelled ones), so a crop test on them alone makes a crop now and then (1 of 4 asked, 39 draws refused for content, none for holding no label). The two added stacks are of the six in the deposit where a flat background of the value 9 is left on part of the frame, so that neither 0 nor 9 fills a box and boxes pass: it is on 60% of the voxels of ALM/DAF2_D1_S3_ALM07 (every box passes) and on 23% of PLM/SK4005_D1_S2_PLM06 (42% of its boxes pass, 70% of the labelled ones). They are bound so that the crop test has crops to show (4 of 4 asked, 15 draws refused for content); a crop placed at random there may show nothing but the flat field and its edge. Their traces fit like the others (raw under the label 182.2 and 81.7 mirrored, 7.3 and 2.7 as given)"

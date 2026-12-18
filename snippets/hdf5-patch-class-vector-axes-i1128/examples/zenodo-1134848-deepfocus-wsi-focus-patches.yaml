@@ -1,0 +1,48 @@
+record: zenodo-1134848-deepfocus-wsi-focus-patches
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/records/1134848/files/outoffocus2017_patches5Classification.h5
+  params:
+    key: X
+    axes: zyxc
+labels:
+- snippet: hdf5-patch-class-vector-axes-i1128
+  urls:
+  - https://zenodo.org/records/1134848/files/outoffocus2017_patches5Classification.h5
+  params:
+    key: Y
+    patches: X
+    axes: zyxc
+    classes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  pairs_with: 0
+  label_key: auto_pred-focus_quality-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw key X: the file holds two datasets, X (float32, stored [204000, 64, 64, 3]) and Y (float32 [204000]), as
+  the snippets'' errors list them; X is the stack of 64x64 RGB tiles the record describes'
+- 'raw axes zyxc: the dataset is rank 4, so hdf5-zip-member-krokicki-134 needs an order. The last stored dimension
+  is 3, the record''s imaging.channels 3 (RGB), so it is c; the first is 204000, the record''s n_items (one tile
+  per plane), presented as z as the patch snippets do; the two dimensions of 64 are taken as y then x in stored
+  order. The file and the docs do not state y before x (the record leaves axes null); the tiles are square, so
+  the other order would be each tile transposed. Smoke shape [3, 204000, 64, 64]'
+- 'label snippet hdf5-patch-class-vector-axes-i1128 with key Y and patches X: Y is one float32 class number per
+  tile, not a mask. hdf5-patch-class-vector-i740 refuses a rank 4 stack and would return the stored 0 as "no
+  class"; this snippet fills plane k of a zyx [204000, 64, 64] uint8 array, the raw''s grid without its channel,
+  with the class of tile k'
+- 'label axes zyxc: the raw''s axes, copied; z (the tile) is stored dimension 0, which is as long as Y (204000)'
+- 'classes [0..10]: what Y holds, as the snippet''s error listed it when classes was left out: 0 (x36000),
+  1 (x12000), 2 (x12000), 3 (x12000), 4 (x12000), 5 (x36000), 6 (x36000), 7 (x12000), 8 (x12000), 9 (x12000),
+  10 (x12000), 204000 tiles in all. The label id is the 1-based position in this list, so the file''s number n
+  is id n + 1 (stored 0 is id 1, stored 10 is id 11): 0 is a class of 36,000 tiles and would otherwise be "no
+  class" to the harness'
+- 'what the numbers mean is NOT documented: the file and the Zenodo record name no class, and the record on
+  mia-buffers leaves classes null (the paper names 8 focus offsets, an in-focus plane and a binary label, which
+  does not account for 11 numbers). Measured on 2,400 tiles (snippet README): the three numbers with 36,000
+  tiles, 0, 5 and 6, are the sharpest, every other number is blurrier, which fits them being in focus, but which
+  offset each number stands for is not known; the ids are the file''s numbers plus one'
+- 'label_key auto_pred-focus_quality-semantic: annotations.source automatic (the labels derive from the focus
+  offset a slide was scanned at); the record calls them focus labels of focus-quality tiles; one class id per
+  tile is semantic ids (no value is background: every pixel of every plane is 1-11)'

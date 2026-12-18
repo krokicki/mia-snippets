@@ -1,0 +1,140 @@
+record: zenodo-16411413-grep-epithelial-cells-he
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: f3e56ecaf12e140fa2478593a38a851ffdb0a4fb
+raw:
+  # raw 0-3: pancreas, QuPath tiles (ImageJ TIFF, 1000x1000)
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Pancreas.zip"]
+    params: &pancreas_train
+      array: tiles
+      images: "Pancreas/Train/images/*.tif"
+      tables: "../centroids/{stem}.mat"
+      tables_of: {"Pancreas/Train/images/grep_pdac_image50.tif": "Pancreas/Train/centroids/B2016.15511_G_HE.mrxs_r1_x_46514_y_41347.mat"}
+      canvas: [1000, 1000]
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Pancreas.zip"]
+    params: &pancreas_val {array: tiles, images: "Pancreas/Val/images/*.tif", tables: "../centroids/{stem}.mat", canvas: [1000, 1000]}
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Pancreas.zip"]
+    params: &pancreas_test {array: tiles, images: "Pancreas/Test/images/*.tif", tables: "../centroids/{stem}.mat", canvas: [1000, 1000]}
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Pancreas.zip"]
+    params: &pancreatitis {array: tiles, images: "Pancreas/Test/0_pancreatitis/images/*.tif", tables: "../centroids/{stem}.mat", canvas: [1000, 1000]}
+  # raw 4-6: endometrium, QuPath tiles (ImageJ TIFF, 1000x1000)
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Endometrium.zip"]
+    params: &endo_train {array: tiles, images: "Endometrium/Train/images/*.tif", tables: "../centroids/{stem}.mat", canvas: [1000, 1000]}
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Endometrium.zip"]
+    params: &endo_val {array: tiles, images: "Endometrium/Val/images/*.tif", tables: "../centroids/{stem}.mat", canvas: [1000, 1000]}
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Endometrium.zip"]
+    params: &endo_test {array: tiles, images: "Endometrium/Test/images/*.tif", tables: "../centroids/{stem}.mat", canvas: [1000, 1000]}
+  # raw 7: colorectal TCGA, QuPath tiles (ImageJ TIFF, 14 of 1000x1000 and 5 of 1000x2000)
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: &tcga {array: tiles, images: "CRC/TCGA_test/images/*.tif", tables: "../centroids/{stem}.mat", canvas: [1000, 2000]}
+  # raw 8-11: colorectal tiles taken from Lizard (PNG): its PanNuke part, and the CRAG, GlaS and DigestPath parts
+  # of the 148 training tiles (each once, from the three Test<k> folders)
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: &pannuke {array: tiles, images: "CRC/Lizard_pannuke_subset_test/images/*.png", tables: "../centroids/{stem}.mat", canvas: [512, 512]}
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: &crag {array: tiles, images: "CRC/Lizard_subset_train/Test*/images/crag_*.png", tables: "../centroids/{stem}.mat", canvas: [1516, 1514]}
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: &glas {array: tiles, images: "CRC/Lizard_subset_train/Test*/images/glas_*.png", tables: "../centroids/{stem}.mat", canvas: [522, 775]}
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: &dpath {array: tiles, images: "CRC/Lizard_subset_train/Test*/images/dpath_*.png", tables: "../centroids/{stem}.mat", canvas: [2117, 2042]}
+labels:
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Pancreas.zip"]
+    params: {<<: *pancreas_train, array: points, classes: [0, 1, 2], coordinates: corner}
+    pairs_with: 0
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Pancreas.zip"]
+    params: {<<: *pancreas_val, array: points, classes: [0, 1, 2], coordinates: corner}
+    pairs_with: 1
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Pancreas.zip"]
+    params: {<<: *pancreas_test, array: points, classes: [0, 1, 2], coordinates: corner, outside: drop}
+    pairs_with: 2
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Pancreas.zip"]
+    params: {<<: *pancreatitis, array: points, classes: [0, 1, 2, 3], coordinates: corner, outside: drop}
+    pairs_with: 3
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Endometrium.zip"]
+    params: {<<: *endo_train, array: points, classes: [0, 1, 2], coordinates: corner}
+    pairs_with: 4
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Endometrium.zip"]
+    params: {<<: *endo_val, array: points, classes: [0, 1, 2], coordinates: corner, outside: drop}
+    pairs_with: 5
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/Endometrium.zip"]
+    params: {<<: *endo_test, array: points, classes: [0, 1, 2], coordinates: corner, outside: drop}
+    pairs_with: 6
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: {<<: *tcga, array: points, classes: [0, 1, 2], coordinates: corner, outside: drop}
+    pairs_with: 7
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: {<<: *pannuke, array: points, classes: [0, 1, 2], coordinates: centre}
+    pairs_with: 8
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: {<<: *crag, array: points, classes: [0, 1, 2], coordinates: centre}
+    pairs_with: 9
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: {<<: *glas, array: points, classes: [0, 1, 2], coordinates: centre}
+    pairs_with: 10
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+  - snippet: tiff-png-zip-canvas-mat5-class-centroids-i987
+    urls: ["https://zenodo.org/records/16411413/files/CRC.zip"]
+    params: {<<: *dpath, array: points, classes: [0, 1, 2], coordinates: centre}
+    pairs_with: 11
+    label_key: unknown-nucleus-points
+    segmentation_type: semantic
+reasons:
+  - "tiff-png-zip-canvas-mat5-class-centroids-i987 for every array, written for this issue, instead of the draft's png-bmp-zip-mat5-control-points-krokicki-245, which reads no TIFF and paints row numbers, dropping inst_type. The urls are the zips; the patterns go in params (the draft's form)."
+  - "one raw per folder of tiles, 12 in all, where the draft bound Pancreas/Val only: Pancreas Train 21, Val 12, Test 17, Test/0_pancreatitis 6; Endometrium Train 15, Val 20, Test 50; CRC/TCGA_test 19; CRC/Lizard_pannuke_subset_test 17; and the 148 tiles of CRC/Lizard_subset_train as crag_* 59, glas_* 46, dpath_* 43. Every tile of the record is bound once."
+  - "images 'CRC/Lizard_subset_train/Test*/images/<prefix>_*.png': the Partition<k> folders are not bound. Each of the 148 tiles and tables lies in two Partition folders and one Test folder with the same CRC-32 (three cross-validation folds), so the three Test folders hold each tile exactly once. Split by name prefix because the sizes differ by source: crag 1516 x 1500..1514, glas 442..522 x 581..775, dpath 635..2117 x 760..2042 (height x width); one array would be mostly canvas fill."
+  - "tables '../centroids/{stem}.mat' in the raws as in the labels: the table of <set>/images/<stem>.<ext> is <set>/centroids/<stem>.mat, and a raw holds the tiles that have a table, so raw and label pair plane for plane."
+  - "tables_of for Pancreas/Train/images/grep_pdac_image50.tif (raw 0, label 0): its table is Pancreas/Train/centroids/B2016.15511_G_HE.mrxs_r1_x_46514_y_41347.mat, the one tile without a table and the one table without a tile of that folder. Settled on the files: the tile's ImageJ Info names the slide B2016.15511_G_HE.mrxs, and the 1,297 points of the .mat are the points of the tile's own ImageJ overlay (328 'Other', 969 'healthy ep cell') to within 0.0014 pixels, with inst_type 2 and 0 as in every other pancreas tile. No unpaired_images or unpaired_tables is needed anywhere."
+  - "canvas: [1000, 1000] for the pancreas and endometrium tiles (all 141 are 1000 x 1000, so no fill); [1000, 2000] for CRC/TCGA_test (14 tiles of 1000 x 1000, centred with 500 columns of 0 on either side, and 5 of 1000 x 2000); [512, 512] for the PanNuke part (10 of 500 x 500, 6 of 512 x 512, 1 of 337 x 512); [1516, 1514], [522, 775] and [2117, 2042] for crag, glas and dpath: the largest height and width of each array, as the snippet measured them."
+  - "classes [0, 1, 2] (label ids 1, 2, 3 = inst_type + 1): the deposit's description gives inst_type 0 normal epithelium, 1 malignant epithelium, 2 other; 0 cannot stay 0, which is 'no point here'. So id 1 normal epithelium, 2 malignant epithelium, 3 other. The crag, glas and dpath tables hold only 0 and 1 (no 'other' nuclei are marked there); the list is the same so that the ids agree across arrays."
+  - "classes [0, 1, 2, 3] for Pancreas/Test/0_pancreatitis (label 3): its tables hold inst_type 2 (2,556 points) and 3 (3,986), and no 0 or 1. The deposit's description does not define 3. The tiles' own ImageJ overlays name those 3,986 points 'healthy ep cell', the name the points of inst_type 0 have in the other pancreas folders. The binding keeps the file's value (label id 4: epithelium of the pancreatitis tiles) rather than merge it with id 1; a human who reads it as normal epithelium sets classes [3, 1, 2] for this label."
+  - "coordinates corner for the grep_* tiles (labels 0-7; pancreas, endometrium, TCGA): the tiles are QuPath exports to ImageJ TIFF and each .mat holds points of its tile's ImageJ overlay (compared for all 160 tiles: 256,240 of the 258,586 .mat rows equal an overlay point as float32, and the overlay's tumor, healthy/normal and other points are the rows of inst_type 1, 0, 2), so x, y are QuPath/ImageJ positions, a whole number at a pixel's top left corner. They reach x = 999.66 on a 1000 wide tile, which is past the last pixel centre."
+  - "coordinates centre for the Lizard tiles (labels 8-11): over the 162,488 points of the 148 training tables x spans exactly 0 to width - 1 and y exactly 0 to height - 1 (both bounds reached, never passed), with fractions like 24/55: means of the pixel indices of a mask, a whole number at a pixel's centre, counted from 0."
+  - "x is column 1 and y column 2 (the deposit's description; the snippet's fixed reading): on the 5 TCGA tiles of 1000 x 2000 and the 522 x 775 glas tiles, column 1 reaches the width and column 2 the height."
+  - "outside drop for labels 2, 3, 5, 6, 7: 15 points lie outside their tile and are left out, as the snippet counted with canvas left out: Pancreas/Test 7 of 19,927 (one at x -7152, y -38716), 0_pancreatitis 3 of 6,542, Endometrium/Val 1 of 37,007, Endometrium/Test 2 of 92,754, CRC/TCGA_test 2 of 39,359 (x -6539). They are overlay points beyond the exported tile. The other seven labels have none and keep the default, which raises."
+  - "label_key unknown-nucleus-points as in the draft: annotations.source unknown, the tables are nucleus centroids, encoding points-table. segmentation_type semantic, not the draft's instance: a marked pixel holds its point's class, not an id of its own. A point is one pixel; 0 means 'no point here', not 'no nucleus'."
+  - "voxel size: the snippet reports what the first tile of each array states in its ImageJ header: 486.19 nm for pancreas and endometrium (the endometrium tiles state 485.07, 485.59 or 486.19 nm from tile to tile), 505.40 nm for TCGA (its tiles state 465.0 to 505.4 nm), None for the PNG tiles. The record has 500 nm from the deposit's description ('20X, 0.5 micrometer/pixel'), so smoke's voxel size warning is expected."
+  - "the label dtype warnings are expected: the record gives the tables' dtype as unknown; the painted class ids are uint8."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

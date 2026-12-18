@@ -1,0 +1,10 @@
+name: mrc-priism-timepoints-zip-member-i812
+spec_version: 1
+summary: "One time point of a time-lapse MRC file of the Priism/IVE dialect (the header DeltaVision and structured-illumination microscopes write: int16 -16224 at byte 96, no 'MAP ') from a zip member or a plain URL. The file's sections are z positions x time points (int16 at byte 180) x wavelengths (int16 at 196), in the order of the image-sequence word (int16 at 182: 0 ZTW, 1 WZT, 2 ZWT; with one wavelength all three are z fastest, section = z + nz * t). `timepoint` chooses the time point, returned as zyx (sections / time points, ny, nx), or czyx with the wavelengths as c where there are several. Bytes 40-51 are the pixel spacing in micrometres per pixel, not a cell in Angstrom, so voxel_size_nm is 1000 times them (0.06117647 -> 61.17647 nm, 0.135 -> 135 nm), z included. A header whose int16 words are exchanged in pairs (the stamp at byte 98: the BioTISR reconstructions SIM_gt.mrc) is read as well. Pixel types 0 (uint8), 1, 2, 6. A stored member or a plain URL is read by range requests, rows of one section a read; a deflated member is fetched whole when the array is opened and read from the staged file. A file without the stamp (MRC2014) is refused, and so is a raw SIM stack with several sections per z position (illumination phases). The url may be a glob that matches exactly one file."
+formats: [mrc]
+containers: [zip, http, s3]
+params:
+  timepoint: {type: int, required: false, doc: "which time point of the file to return, counted from 0 in stored order: its z positions as zyx (sections / time points, ny, nx). Needed for a file of more than one time point, which has no default: left out, or outside the file, it is refused with the time points the file has ('timepoint can be 0 to 9'), so the choices come from that error. A file of one time point takes 0 or nothing. To have several time points of one file, bind the file once per time point. Reason required in binding"}
+requires: [numpy]   # no mrcfile: it refuses a header without 'MAP ', and the header is parsed in snippet.py
+tested_on: [zenodo-13843183-biotisr-3d-mitochondria-wf]
+supersedes: null

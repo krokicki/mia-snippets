@@ -1,0 +1,42 @@
+record: zenodo-6985022-spines-dendritic-feature-labels
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 7eb2576c4bbfc8b5acc0f8fb0ff29e0ec3e7e225
+raw:
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/6985022/files/SpineDetectionLabeledData.zip/content::SpineDetectionLabeledData/spineDetectionDataset_25June2022.mat
+  params:
+    key: allData
+labels:
+- snippet: hdf5-patch-class-vector-i740
+  urls:
+  - https://zenodo.org/api/records/6985022/files/SpineDetectionLabeledData.zip/content::SpineDetectionLabeledData/spineDetectionDataset_25June2022.mat
+  params:
+    key: allTraining
+    patches: allData
+    values: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  pairs_with: 0
+  label_key: manual_gt-dendritic_feature-semantic
+  segmentation_type: semantic
+reasons:
+- 'the .mat is MATLAB 7.3 (HDF5), not v5 as the record says (its first bytes: "MATLAB 7.3 MAT-file, Platform:
+  MACI64, Created on: Sat Jun 25 11:23:04 2022 HDF5 schema 1.00"), so the raw is read by hdf5-zip-member-krokicki-134'
+- 'raw key allData: the file holds two datasets, allData (uint16, stored [21777, 97, 97]) and allTraining (float64,
+  stored [21777, 1]); allData is the stack of 97x97 patches the record describes, one patch per z plane (that
+  snippet''s MATLAB default axes zxy), smoke shape [21777, 97, 97]'
+- 'label snippet hdf5-patch-class-vector-i740 with key allTraining and patches allData: allTraining is one float64
+  number per patch, its class, not a mask (hdf5-zip-member-krokicki-134 read it as float64 yx [1, 21777]); this
+  snippet fills plane k of a zyx [21777, 97, 97] uint8 array, the shape of allData, with the number of patch k'
+- 'values [1..9]: what allTraining holds, as the snippet''s error listed it when values was left out: 1 (x8928),
+  2 (x268), 3 (x1158), 4 (x2076), 5 (x2234), 6 (x102), 7 (x1023), 8 (x184), 9 (x5804), 21777 patches in all. The
+  file names no class. The record''s names for ids 1-9 (spine head ... noise) are from the paper, which says
+  26,705 patches where the file holds 21,777, so that the file''s number n is the record''s class n is NOT
+  confirmed by the file; the snippet README says what was measured'
+- 'label_key manual_gt-dendritic_feature-semantic: annotations.source manual; the record calls the 9 classes
+  ''dendritic features''; one class number per patch is semantic ids (no value is background: every pixel of every
+  plane is 1-9)'
+- 'the draft''s three unlabelled time-series raws (2.zip::2/neuron1_bas1.lsm.tiff, 3.zip::3/Neuron1/time point 0.tif,
+  4.zip::4/Time1.lsm, read by tiff-zip-member-i566 with no params) are left out of this example: crops are drawn in
+  proportion to a raw''s crop positions, 21,777 for the patches against 71 million for those three stacks, so no test
+  crop would show the label (with them, all 4 crops of harness crop --n 4 --seed 1 fell on 3.zip, labels []). Smoke
+  passed with them as well, shapes [31,1024,1024], [60,1024,1024], [29,1024,1024]; they need nothing of this snippet'

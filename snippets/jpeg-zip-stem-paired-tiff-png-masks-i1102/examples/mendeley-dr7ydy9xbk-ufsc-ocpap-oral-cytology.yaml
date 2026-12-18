@@ -1,0 +1,56 @@
+record: mendeley-dr7ydy9xbk-ufsc-ocpap-oral-cytology
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 6c5f367eef28ad6583d68d12d2b15d9a08b8d7b1
+raw:
+# raw 0: the 6803 pictures of train/, val/ and test/, (6803, 3, 1200, 1600) uint8, ordered by stem
+- snippet: jpeg-zip-stem-paired-tiff-png-masks-i1102
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/d1e616b5-6c15-451f-a4e6-8573a3d42976
+  params:
+    glob: '*/*.jpg'
+labels:
+# label 0: the binary nucleus mask of each picture of raw 0, (6803, 1200, 1600) uint8, 0/1
+- snippet: jpeg-zip-stem-paired-tiff-png-masks-i1102
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/0f148a96-c4ad-4c07-8d3f-01e7ebc239cf
+  params:
+    glob: '*'
+    pictures: '*/*.jpg'
+    pictures_urls:
+    - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/d1e616b5-6c15-451f-a4e6-8573a3d42976
+    values:
+    - 0
+    - 1
+  pairs_with: 0
+  label_key: manual_gt-nucleus-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: images.zip (record sample url d1e616b5...), 6803 JPEG members in train/ (4766), val/ (998) and test/ (1039).
+  glob ''*/*.jpg'' takes all three split folders, as the draft did; jpeg-zip-stem-paired-tiff-png-masks-i1102 instead
+  of the draft''s jpeg-zip-glob so that the planes are ordered by stem (the base name without folder and extension)
+  and not by member name, which is the order the masks, which lie flat in their zip, can be given. No two pictures
+  have one stem. Every picture is a baseline JPEG of 1200x1600 with three components (the frame header of all 6803
+  was read once from the downloaded zip), so the array needs no canvas: (6803, 3, 1200, 1600)'
+- 'label urls and glob: binary_masks.zip (record sample url 0f148a96...), 8913 flat members <stem>.tiff (5336) or
+  <stem>.png (3577); glob ''*'' offers them all and the reader keeps the 6803 whose stem is a picture''s (3234 TIFF
+  and 3569 PNG), in the pictures'' order. The 2110 masks without a picture (2102 TIFF, 8 PNG) are left out; all of
+  them are empty (every pixel 0). The draft''s tiff-png-zip-canvas-mask-values-i721 read all 8913 and failed against
+  the 6803 pictures'
+- 'pictures ''*/*.jpg'' and pictures_urls [images.zip]: the raw''s glob and the raw''s url, since the pictures lie
+  in another zip than the masks. Every one of the 6803 pictures has a mask; a picture without one would raise at
+  open'
+- 'values [0, 1]: record technical.arrays binary mask value_range 0-1, classes 0 background, 1 nucleus. Checked on
+  every mask: of the 6803 kept, 6770 store 0 and 1 and 33 (PNG) store 0 only, pictures without a marked nucleus. A
+  mask holding another value raises when it is read'
+- 'no canvas: every mask is 1200x1600, grey 8 bit (PNG colour type 0, or an uncompressed one-page TIFF), the
+  pictures'' size, so a mask lies on its picture pixel for pixel; a file of another size raises when it is read'
+- 'label_key manual_gt-nucleus-semantic: annotations.source manual, class nucleus, encoding binary.
+  segmentation_type binary: 1 is nucleus, 0 background'
+- 'voxel size: the reader reports None (a JPEG''s density is a print size and the masks carry no resolution); the
+  record states 111 nm in x and y'
+- 'multiclass_masks.zip (ec7bc712...) is not bound although the same reader reads it (same member names, the same
+  6803 kept): the record lists seven class names without ids, and the files store the eight values 0 to 7 (the TIFF
+  masks 0 to 6, the PNG masks 0 to 7), so which value means which nucleus type must be settled from the deposit''s
+  COCO category list first. The COCO JSON zips are not bound: the record gives no URL for them'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

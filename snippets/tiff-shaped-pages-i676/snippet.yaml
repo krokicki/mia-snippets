@@ -1,0 +1,9 @@
+name: tiff-shaped-pages-i676
+spec_version: 1
+summary: One plain multi-page TIFF at an http URL, written by tifffile with a shaped description (shape [z, y, x]), every page one z plane, as zyx in the file's own dtype (float32 crops; int64 and uint32 masks). Open costs the first IFD and the description - z is the stated shape's, y, x and dtype are page 0's - and no IFD is walked and nothing staged then. Pages stored raw (an uncompressed crop of 4-50 GB, classic or BigTIFF) are read by range, only the rows asked for, never staged. Pages stored compressed (deflate masks whose IFDs lie between the pages) are staged whole with io.fetch on the first read and read from the local copy by strip. The page count is then checked against the stated z. Every request that fails in transit (dropped or cut connections, proxy or gateway errors, timeouts, 5xx) is tried 8 times over three minutes, range reads and staging alike, and an error that stays names the url. For many large stacks on a host that drops requests, where walking IFDs or staging every file at open costs hours.
+formats: [tiff]
+containers: [http]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad4303-placenta-synchrotron-microct-villous-tree]
+supersedes: null

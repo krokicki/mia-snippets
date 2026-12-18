@@ -1,0 +1,45 @@
+record: zenodo-13843183-biotisr-3d-mitochondria-wf
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+- snippet: mrc-priism-timepoints-zip-member-i812
+  urls:
+  - https://zenodo.org/records/13843183/files/BioTISR_Mitochondria_3D.zip::BioTISR_TOMM20_3D/Cell_035/SIM_gt.mrc
+  params: {timepoint: 0}
+- snippet: mrc-priism-timepoints-zip-member-i812
+  urls:
+  - https://zenodo.org/records/13843183/files/BioTISR_Mitochondria_3D.zip::BioTISR_TOMM20_3D/Cell_035/RawSIMData_level_01.mrc
+  params: {timepoint: 0}
+- snippet: mrc-priism-timepoints-zip-member-i812
+  urls:
+  - https://zenodo.org/records/13843183/files/BioTISR_Mitochondria_3D.zip::BioTISR_TOMM20_3D/Cell_035/RawSIMData_level_02.mrc
+  params: {timepoint: 0}
+labels: []
+reasons:
+- 'mrc-priism-timepoints-zip-member-i812 for all three files: their headers are the Priism/IVE dialect of MRC
+  (int16 -16224 at byte 96, no MAP), whose bytes 40-51 are the pixel spacing in micrometres per pixel, and they
+  name 10 time points and 1 wavelength, which share each file''s 80 sections with 8 z positions. The MRC2014
+  readers take the spacing for a cell in Angstrom (0.0061 nm) and return the 80 sections as one z stack;
+  mrc-priism-sim-phases-zip-member-i645 refuses a file of several time points. This snippet reports
+  x = y = 61.17647 nm, z = 135 nm for the two raw stacks (the record: 61.2 nm) and x = y = 30.58824 nm, z = 135 nm
+  for SIM_gt.mrc.'
+- 'timepoint 0 on each file: the file has 10 time points and an array holds one, so the snippet has no default
+  (left out, it answers "timepoint can be 0 to 9"). The first is chosen because the sample bleaches: the mean of
+  RawSIMData_level_02.mrc falls from 1939 in its first section to 1007 in its last. Each array is zyx, 8 z
+  positions: (8, 1024, 1024) float32 for SIM_gt.mrc and (8, 512, 512) uint16 for the raw stacks. Another time
+  point of a file is the same binding entry with another timepoint.'
+- 'The order of the sections, z fastest (section = z + 8 t), is what the header gives for one wavelength under
+  any image sequence (the word is 0, ZTW) and was measured on all three files: neighbouring sections correlate
+  at 0.992 to 0.999 inside a run of 8 and at 0.971 to 0.978 across every 8th boundary in the raw stacks (0.81 to
+  0.95 and 0.60 to 0.63 in SIM_gt.mrc), and the section means step down at every 8th section as the sample
+  bleaches from one time point to the next.'
+- 'SIM_gt.mrc has the int16 words of its header exchanged in pairs (the stamp -16224 is at byte 98, the 10 time
+  points at byte 182); the snippet reads that variant. Its floats and int32 words are in place.'
+- 'No labels: the record''s annotations are restoration pairs; SIM_gt.mrc is a float32 3D-SIM reconstruction
+  (role target, 1024 x 1024 at 30.6 nm against the raw 512 x 512 at 61.2 nm), listed as a raw image array on its
+  own grid, first, as in the draft. Smoke warns that its dtype float32 is not the uint16 of the record''s raw
+  role, which is right: it is the record''s target array.'
+- Cell_035 (the record's sample, the smallest cell) only; the zip lists the same three
+  members for Cell_001..Cell_060.
+- Zip members are deflated (46 MB stored for the two 41.9 MB raw members together, 311 MB for the 335.5 MB
+  SIM_gt.mrc), so each is staged whole (access file).

@@ -1,0 +1,40 @@
+record: edinburgh-datashare-2827-disco-yeast-segmentation
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: ede44edc43a7dd07866857a1c4449b0b44f2cfb1
+raw:
+  - snippet: mat5-mcos-ctimelapse-png-zip-i716
+    urls: ["https://datashare.ed.ac.uk/server/api/core/bitstreams/270c5433-2c6a-4ebb-b878-0aaaef33c797/content::SegmentationPaperDeposit/PhaseContrast/analysis_files/curated_area/pos1cTimelapse.mat"]
+    params: {image: c1, timepoints: outlined}
+  - snippet: mat5-mcos-ctimelapse-png-zip-i716
+    urls:
+      - "https://datashare.ed.ac.uk/server/api/core/bitstreams/270c5433-2c6a-4ebb-b878-0aaaef33c797/content::SegmentationPaperDeposit/BF1_2016_04_25/analysis_files/curated_area/str515_GFP_006cTimelapse.mat"
+      - "https://datashare.ed.ac.uk/server/api/core/bitstreams/270c5433-2c6a-4ebb-b878-0aaaef33c797/content::SegmentationPaperDeposit/BF1_2016_04_25/analysis_files/BF1_2016_04_25_AreaCurationObject.mat"
+    params: {image: Brightfield_002, timepoints: outlined, position: 1}
+labels:
+  - snippet: mat5-mcos-ctimelapse-png-zip-i716
+    urls: ["https://datashare.ed.ac.uk/server/api/core/bitstreams/270c5433-2c6a-4ebb-b878-0aaaef33c797/content::SegmentationPaperDeposit/PhaseContrast/analysis_files/curated_area/pos1cTimelapse.mat"]
+    params: {timepoints: outlined}
+    pairs_with: 0
+    label_key: proofread-cell-instance
+    segmentation_type: instance
+  - snippet: mat5-mcos-ctimelapse-png-zip-i716
+    urls:
+      - "https://datashare.ed.ac.uk/server/api/core/bitstreams/270c5433-2c6a-4ebb-b878-0aaaef33c797/content::SegmentationPaperDeposit/BF1_2016_04_25/analysis_files/curated_area/str515_GFP_006cTimelapse.mat"
+      - "https://datashare.ed.ac.uk/server/api/core/bitstreams/270c5433-2c6a-4ebb-b878-0aaaef33c797/content::SegmentationPaperDeposit/BF1_2016_04_25/analysis_files/BF1_2016_04_25_AreaCurationObject.mat"
+    params: {timepoints: outlined, position: 1}
+    pairs_with: 1
+    label_key: proofread-cell-instance
+    segmentation_type: instance
+reasons:
+  - "labels: mat5-mcos-ctimelapse-png-zip-i716 instead of the draft's mat5-variable-zip-glob-i302: the curated ground truth is a MATLAB class object (cTimelapse, class timelapseTraps) whose properties sit in the MAT-file's MCOS subsystem element, which no existing snippet decodes. The new snippet fills each cell's per-trap outline at its trap's location as instance ids (trap * 10000 + cellLabel). No key param: the property names are the snippet's own"
+  - "raw: the same snippet with image, instead of the draft's png-zip-grey-glob-krokicki-92, for two reasons. (1) The zip is over 4 GiB without zip64 records and its member offsets wrap; the harness's zip reader finds only the members of the last 4 GiB, so every BF1 member fails there with 'bad local header' (io.fetch of BF1_2016_04_25/analysis_files/curated_area/str515_GFP_006cTimelapse.mat), and the snippet reads the zip itself with unwrapped, checked offsets. (2) The frames are chosen by the file names the cTimelapse states for each time point, so raw and labels share one choice of time points"
+  - "timepoints: outlined on every entry: coverage is partial. PhaseContrast: 20 of the 321 time points hold cells (1, 18, 35, 52, 68, 85, 102, 119, 136, 153, 169, 186, 203, 220, 237, 254, 270, 287, 304, 321), the others a blank template; BF1 position 006: 15 of 133 (49, 55, ..., 133) are marked curated. With the default (all) most planes would be raw frames with empty labels over visible cells"
+  - "raw 0, image c1: the one channel of the phase-contrast cTimelapse (files xy31c1_000000.png .. xy31c1_000320.png, PhaseContrast/raw_data/pos1/); smoke: 20 x 256 x 512 uint16, the record's 256x512"
+  - "raw 1, image Brightfield_002: the first channel of the BF1 cTimelapse (channelNames{1}, the one its trap detection used), the middle of the three bright-field focal planes; the outlines hold for Brightfield_001 and _003 of the same time point as well. Files ..._str515_GFP_006_tp<NNNNNN>_Brightfield_002.png in BF1_2016_04_25/raw_data/str515_GFP_006/; smoke: 15 x 512 x 512 uint16, the record's 512x512"
+  - "label 1, second url and position 1: in BF1 every time point of the cTimelapse holds outlines (the segmentation the curators started from), and BF1_2016_04_25_AreaCurationObject.mat (curatedtimepointTraps) says which (time point, trap) pairs were curated; str515_GFP_006 is the first of the five positions (dirs of curated_area/cExperiment.mat: str515_GFP_006 .. str515_GFP_010), and its matrix (133 time points x 11 traps) fits the cTimelapse. The raw entry carries the same urls and position so that outlined means the same time points"
+  - "orientation: the phase-contrast object has image_rotation 90 (the software works on the frame turned to 512x256); the snippet turns the labels back onto the stored 256x512 frame. Measured by the image gradient along the label boundaries: 5.7 and 5.0 (frames 0 and 84) in this orientation, 2.4 to 3.9 in the other three that fit; BF1 (image_rotation 0) 2.9 against under 1.0 rotated. Overlays of both sets were looked at"
+  - "label_key proofread-cell-instance, segmentation_type instance (from the draft): curated cell outlines, one id per cell; ids keep a cell's tracking label through time"
+  - "only BF1 position 006 of the bright-field sets is bound here, as the tested example. BF1 positions 007-010 and the five BF2 curated_area positions bind the same way (their cTimelapse, the set's AreaCurationObject, position 2..5 or 1..5); BF3 and BF4 have curated tracks only (curated_tracking), no matrix of curated outlines. In a bright-field frame only the cells of the traps the software tracked (11 here) are outlined; cells in the other traps are unlabelled"
+  - "smoke warns that the labels' dtype uint32 is not the record's 'unknown': the record did not decode the objects"
+  - "voxel size: none from the files (record: voxel_size_nm null); the object's pixelSize is the class default, see the snippet's README"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

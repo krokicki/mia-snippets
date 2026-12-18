@@ -1,0 +1,41 @@
+record: github-naviiidz-mina-micro-nanoplastics-sem
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 193e26ef8a720c416668e97bc9a1512835e1298e
+raw:
+- snippet: png-palette-glob
+  urls:
+  - https://drive.usercontent.google.com/download?id=1e5h9PnAHqEF31rLCWWg5znI11aIHTpMh&export=download
+  params:
+    values: grey
+labels:
+- snippet: coco-file-name-polygons-i780
+  urls:
+  - https://drive.usercontent.google.com/download?id=12xXkKyN0SgPvQ13rjgLRl2C8Py-WjQy9&export=download
+  params:
+    file_names:
+    - PE/PE 1000-1.png
+  pairs_with: 0
+  label_key: manual_gt-pe-instance
+  segmentation_type: instance
+reasons:
+- 'raw: the one image the record names by URL (technical.sample.urls[0], Full_Images/COCO Format/PE/PE 1000-1.png),
+  read by png-palette-glob: its IHDR says 1280x960, 8 bit, colour type 3 (palette), and its PLTE holds 256 colours;
+  shape [960, 1280] as the record states'
+- 'values grey: every palette colour is a grey (R = G = B), shifted by one against the indices (colour k is grey
+  max(k - 1, 0): index 0 and 1 are both 0, index 98 is 97, index 255 is 254), so the grey level of the colour, which
+  is what a viewer shows, and not the stored index is the image value'
+- 'label: the record''s PE_COCO.json (technical.sample.urls[1]; "Exported from Darwin", 25 images, 614 polygon
+  annotations, one category PE with id 4258593460), read by coco-file-name-polygons-i780 because the image''s url
+  (download?id=...) does not carry its file name, which coco-url-polygons-krokicki-30 needs, and because the
+  category id does not fit uint16, which tiff-coco-polygons and svs-coco-polygons need'
+- 'params.file_names [PE/PE 1000-1.png]: the `file_name` of the `images` entry of the raw''s one image; the record''s
+  sample description names technical.sample.urls[0] as Full_Images/COCO Format/PE/PE 1000-1.png, and the COCO file
+  names its images <polymer>/<png name>. The entry states height 960, width 1280, the PNG''s grid, and has 8
+  annotations, whose outlines lie on the 8 bright particles of the image in an overlay'
+- 'segmentation_type instance: each annotation is one particle (iscrowd 0), filled with its number within the
+  image (1..8 here); the snippet has no other kind of id'
+- 'label_key manual_gt-pe-instance: as the match drafted it from the record (manual annotation, class PE, the
+  file''s single category, instance ids)'
+- 'coverage: only this one image and COCO file have URLs in the record; the Drive folder download_url cannot be
+  listed by the harness, so the other 104 images are not bound. The other 24 images of PE_COCO.json become planes
+  by adding their urls to the raw and their file names, in the same order, to params.file_names'

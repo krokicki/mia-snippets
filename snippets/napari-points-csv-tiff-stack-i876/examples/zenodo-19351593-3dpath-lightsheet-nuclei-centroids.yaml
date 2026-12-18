@@ -1,0 +1,151 @@
+record: zenodo-19351593-3dpath-lightsheet-nuclei-centroids
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 21a135b68cb29c0d149fc4fb221aa7845b1f0d0e
+raw:
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/Bladder-01.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/Bladder-02.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/Bladder-03.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/Bladder-04.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/Bladder-05.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/Bladder-06.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/Bladder-07.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/Bladder-08.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/LymphNode-01.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/LymphNode-02.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/LymphNode-03.tif]
+    params: {axes: zyx}
+  - snippet: tiff-zip-member-box-i733
+    urls: [https://zenodo.org/records/19351593/files/LymphNode-04.tif]
+    params: {axes: zyx}
+labels:
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/Bladder-01.csv
+      - https://zenodo.org/records/19351593/files/Bladder-01.tif
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/Bladder-02.csv
+      - https://zenodo.org/records/19351593/files/Bladder-02.tif
+    params: {outside: drop}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/Bladder-03.csv
+      - https://zenodo.org/records/19351593/files/Bladder-03.tif
+    params: {outside: drop}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/Bladder-04.csv
+      - https://zenodo.org/records/19351593/files/Bladder-04.tif
+    params: {outside: drop}
+    pairs_with: 3
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/Bladder-05.csv
+      - https://zenodo.org/records/19351593/files/Bladder-05.tif
+    params: {}
+    pairs_with: 4
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/Bladder-06.csv
+      - https://zenodo.org/records/19351593/files/Bladder-06.tif
+    params: {}
+    pairs_with: 5
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/Bladder-07.csv
+      - https://zenodo.org/records/19351593/files/Bladder-07.tif
+    params: {}
+    pairs_with: 6
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/Bladder-08.csv
+      - https://zenodo.org/records/19351593/files/Bladder-08.tif
+    params: {outside: drop}
+    pairs_with: 7
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/LymphNode-01.csv
+      - https://zenodo.org/records/19351593/files/LymphNode-01.tif
+    params: {}
+    pairs_with: 8
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/LymphNode-02.csv
+      - https://zenodo.org/records/19351593/files/LymphNode-02.tif
+    params: {outside: drop}
+    pairs_with: 9
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/LymphNode-03.csv
+      - https://zenodo.org/records/19351593/files/LymphNode-03.tif
+    params: {outside: drop}
+    pairs_with: 10
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+  - snippet: napari-points-csv-tiff-stack-i876
+    urls:
+      - https://zenodo.org/records/19351593/files/LymphNode-04.csv
+      - https://zenodo.org/records/19351593/files/LymphNode-04.tif
+    params: {outside: drop}
+    pairs_with: 11
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. axes zyx on every file: Bladder-01..06 are ImageJ stacks of 65 slices (tifffile ZYX) and Bladder-07, -08 and LymphNode-01..04 of 65 frames (tifffile TYX), all 65 pages of 196 x 196 uint16; the record's alignment_notes and the D2.3 PDF describe all 12 as 196 x 196 x 65-voxel volumes, so the page axis is z. On a file that is already ZYX the override changes nothing."
+  - "raw snippet tiff-zip-member-box-i733: the plain-URL stack readers without an axes param refuse the TYX files; no box params are set, the whole volume is read."
+  - "one raw entry per file: the 12 TIFFs are independent volumes (8 bladder, 4 lymph node)."
+  - "labels with napari-points-csv-tiff-stack-i876, written for this issue: the draft's imagej-points-csv-tiff-stack-i322 wants ImageJ's X, Y, Slice columns and refuses a TYX stack, and the catalog's napari-table readers take their grid from a Zarr array in a zip. Each label entry is <name>.csv and the <name>.tif its raw entry reads (the record's alignment_notes: <name>.csv pairs with <name>.tif), so the label has that raw's grid, zyx 65 x 196 x 196, from the TIFF's header: the snippet counts the pages as z for ZYX and TYX alike and needs no axes param."
+  - "placement: axis-0, axis-1, axis-2 are z, y, x in voxels of the TIFF (record alignment_notes); they are napari data coordinates, a whole number being a voxel's centre, so a point marks the voxel floor(coordinate + 0.5). axis-0 is a whole number in all 10,207 rows (the plane the annotator was on); axis-1 and axis-2 never are. Measured on the pixels of all 12 pairs: the brightness centroid of a 9 x 9 window around a mark lies on average -0.07 (y) and +0.05 (x) voxels from the table's coordinate (9,621 points, standard error 0.005), which fits voxel centres on whole numbers and not on halves (that would give -0.5)."
+  - "pairing and axis order, measured: each table's marks are brightest on the stack of its own name (the mean percentile of the raw's 5 x 5 box mean at the marks, among random voxels of the stack, is 0.77 to 0.95 for 11 of the 12 pairs and 0.45 to 0.56 on every other stack); with y and x exchanged, z reversed or an axis mirrored the marks read as background. Bladder-05 is the weak one (0.57 on its own stack, a volume with little contrast between nuclei and background); its score still falls off on every axis when the points are shifted (z by 4 planes: 0.37 to 0.39; y or x by 8 pixels: 0.40 to 0.42)."
+  - "outside: drop on 7 of the 12 labels, because their tables hold points whose voxel is outside the 65 x 196 x 196 grid, which the snippet refuses by default with the count and the rows: Bladder-02 1 of 750 (axis-2 235.8), Bladder-03 5 of 850 (axis-1 down to -3.6, axis-2 -2.4), Bladder-04 3 of 566 (axis-1 -0.71 and 195.61, axis-2 -0.59), Bladder-08 9 of 980, LymphNode-02 2 of 1426 (axis-2 308.8 and 323.2, the two the record notes), LymphNode-03 1 of 1338 (axis-1 -0.95), LymphNode-04 7 of 1092. 28 of 10,207 points in all: clicks beside the image in napari, most within a voxel or two of its edge. They are left unmarked and every other point keeps its row number; the other five tables (Bladder-01, -05, -06, -07, LymphNode-01) have none and are bound without the param, so a point outside would be refused there."
+  - "label values: a marked voxel holds the point's 1-based row number, which in all 12 tables is the napari index column + 1 (index runs 0, 1, 2, ... without a gap; the column is not read). uint16. No two points of a table round to one voxel."
+  - "no radius, no radius_z: the table states a nucleus centroid and no size, and the record's encoding is points-table. A point is one voxel, so background means 'no annotated centroid here', not 'no nucleus', and a sample must be taken where the points are."
+  - "label_key manual_gt-nucleus-points: annotations.source manual, class 'nucleus centroid', encoding points-table; one CSV per volume. Unchanged from the draft."
+  - "segmentation_type instance: every point has an id of its own; the binding schema has no points type."
+  - "the label dtype warning is expected: the record gives the table's dtype (float64 coordinates); the painted row numbers are uint16."
+  - "voxel size is not taken from this binding: only Bladder-01.tif states the record's 650 x 650 x 2000 nm in its header (ImageJ unit um, 1.538461 pixels per um, spacing 2.0). Bladder-02..06 state no unit, and Bladder-07, -08 and LymphNode-01..04 state unit micron with 1 pixel per unit and no spacing, which both readers report as y, x 1000 nm although the D2.3 PDF gives 128 x 128 x 130 um for 196 x 196 x 65 voxels (653 x 653 x 2000 nm). A stage of this dataset should take the voxel size from the record, not from those six headers."

@@ -1,0 +1,235 @@
+record: hf-einarolafsson-live-cell-segmentation-transmitted-light
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: fab649d07afca8aee865226e996a5822724a44b6
+raw:
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/ctc_dic_hela/{name}.tif", shape_column: image_shape, where: {source: ctc_dic_hela}, canvas: [512, 512], count: 18}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/livecell_phase/{name}.tif", shape_column: image_shape, where: {source: livecell_phase}, canvas: [520, 704], count: 5239}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/ctc_phc_u373/{name}.tif", shape_column: image_shape, where: {source: ctc_phc_u373}, canvas: [520, 696], count: 34}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/ctc_phc_psc/{name}.tif", shape_column: image_shape, where: {source: ctc_phc_psc}, canvas: [576, 720], count: 4}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/ctc_bf_hsc_brightfield/{name}.tif", shape_column: image_shape, where: {source: ctc_bf_hsc_brightfield}, canvas: [1010, 1010], count: 57}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/ctc_bf_musc_brightfield/{name}.tif", shape_column: image_shape, where: {source: ctc_bf_musc_brightfield}, canvas: [1036, 1070], count: 100}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/bbbc009_dic/{name}.tif", shape_column: image_shape, where: {source: bbbc009_dic}, canvas: [600, 800], count: 5}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/bbbc030_dic/{name}.tif", shape_column: image_shape, where: {source: bbbc030_dic}, canvas: [1032, 1376], count: 60}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/revvity_brightfield/{name}.tif", shape_column: image_shape, where: {source: revvity_brightfield}, canvas: [1080, 1080], count: 110}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/qpi_phase_adherent/{name}.tif", shape_column: image_shape, where: {source: qpi_phase_adherent}, canvas: [600, 600], count: 527}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/yeast_microstructures_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeast_microstructures_brightfield}, canvas: [256, 256], count: 493}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/deepsea_phase/{name}.tif", shape_column: image_shape, where: {source: deepsea_phase, image_shape: "(1040, 1392, 3)"}, canvas: [1040, 1392], count: 502}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/yeaz_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeaz_brightfield}, canvas: [479, 701], oversize: skip, count: 156}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/yeaz_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeaz_brightfield}, canvas: [698, 864], larger_than: [479, 701], oversize: skip, count: 90}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/yeaz_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeaz_brightfield}, canvas: [901, 891], larger_than: [698, 864], oversize: skip, count: 36}
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/yeaz_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeaz_brightfield}, canvas: [1311, 1463], larger_than: [901, 891], count: 24}
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "images/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, within: [350, 480], count: 126}
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "images/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, larger_than: [350, 480], within: [502, 637], count: 76}
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "images/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, larger_than: [502, 637], within: [620, 720], count: 159}
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "images/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, larger_than: [620, 720], within: [800, 864], count: 28}
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "images/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, larger_than: [800, 864], within: [1050, 1070], count: 9}
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "images/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: [2000, 1988], count: 1}
+  - snippet: tiff-csv-manifest-canvas-quoted-i1006
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/deepsea_phase/{name}.tif", shape_column: image_shape, where: {source: deepsea_phase, image_shape: "(904, 1224, 3)"}, canvas: [904, 1224], count: 2010}
+  - snippet: tiff-csv-manifest-canvas-quoted-i1006
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "images/deepsea_phase/{name}.tif", shape_column: image_shape, where: {source: deepsea_phase, image_shape: "(1024, 1344, 3)"}, canvas: [1024, 1344], count: 1143}
+labels:
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/ctc_dic_hela/{name}.tif", shape_column: image_shape, where: {source: ctc_dic_hela}, canvas: [512, 512], count: 18}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/livecell_phase/{name}.tif", shape_column: image_shape, where: {source: livecell_phase}, canvas: [520, 704], count: 5239}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/ctc_phc_u373/{name}.tif", shape_column: image_shape, where: {source: ctc_phc_u373}, canvas: [520, 696], count: 34}
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/ctc_phc_psc/{name}.tif", shape_column: image_shape, where: {source: ctc_phc_psc}, canvas: [576, 720], count: 4}
+    pairs_with: 3
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/ctc_bf_hsc_brightfield/{name}.tif", shape_column: image_shape, where: {source: ctc_bf_hsc_brightfield}, canvas: [1010, 1010], count: 57}
+    pairs_with: 4
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/ctc_bf_musc_brightfield/{name}.tif", shape_column: image_shape, where: {source: ctc_bf_musc_brightfield}, canvas: [1036, 1070], count: 100}
+    pairs_with: 5
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/bbbc009_dic/{name}.tif", shape_column: image_shape, where: {source: bbbc009_dic}, canvas: [600, 800], count: 5}
+    pairs_with: 6
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/bbbc030_dic/{name}.tif", shape_column: image_shape, where: {source: bbbc030_dic}, canvas: [1032, 1376], count: 60}
+    pairs_with: 7
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/revvity_brightfield/{name}.tif", shape_column: image_shape, where: {source: revvity_brightfield}, canvas: [1080, 1080], count: 110}
+    pairs_with: 8
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/qpi_phase_adherent/{name}.tif", shape_column: image_shape, where: {source: qpi_phase_adherent}, canvas: [600, 600], count: 527}
+    pairs_with: 9
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/yeast_microstructures_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeast_microstructures_brightfield}, canvas: [256, 256], count: 493}
+    pairs_with: 10
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/deepsea_phase/{name}.tif", shape_column: image_shape, where: {source: deepsea_phase, image_shape: "(1040, 1392, 3)"}, canvas: [1040, 1392], count: 502}
+    pairs_with: 11
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/yeaz_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeaz_brightfield}, canvas: [479, 701], oversize: skip, count: 156}
+    pairs_with: 12
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/yeaz_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeaz_brightfield}, canvas: [698, 864], larger_than: [479, 701], oversize: skip, count: 90}
+    pairs_with: 13
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/yeaz_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeaz_brightfield}, canvas: [901, 891], larger_than: [698, 864], oversize: skip, count: 36}
+    pairs_with: 14
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-i291
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/yeaz_brightfield/{name}.tif", shape_column: image_shape, where: {source: yeaz_brightfield}, canvas: [1311, 1463], larger_than: [901, 891], count: 24}
+    pairs_with: 15
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "masks/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, within: [350, 480], count: 126}
+    pairs_with: 16
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "masks/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, larger_than: [350, 480], within: [502, 637], count: 76}
+    pairs_with: 17
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "masks/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, larger_than: [502, 637], within: [620, 720], count: 159}
+    pairs_with: 18
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "masks/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, larger_than: [620, 720], within: [800, 864], count: 28}
+    pairs_with: 19
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "masks/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: canvas, larger_than: [800, 864], within: [1050, 1070], count: 9}
+    pairs_with: 20
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-sizes-i515
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/splits.csv"]
+    params: {column: name, files: "masks/yeaz_phase/{name}.tif", sizes: "masks/yeaz_phase/{name}.tif", where: {source: yeaz_phase}, size: [2000, 1988], count: 1}
+    pairs_with: 21
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-quoted-i1006
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/deepsea_phase/{name}.tif", shape_column: image_shape, where: {source: deepsea_phase, image_shape: "(904, 1224, 3)"}, canvas: [904, 1224], count: 2010}
+    pairs_with: 22
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-csv-manifest-canvas-quoted-i1006
+    urls: ["https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv"]
+    params: {column: name, files: "masks/deepsea_phase/{name}.tif", shape_column: image_shape, where: {source: deepsea_phase, image_shape: "(1024, 1344, 3)"}, canvas: [1024, 1344], count: 1143}
+    pairs_with: 23
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "raw and labels 0-21 are the issue's draft binding unchanged (tiff-csv-manifest-canvas-i291 over manifest.csv for 12 sources and the 502 DeepSea pairs of 1040x1392, tiff-csv-manifest-sizes-i515 over splits.csv for yeaz_phase): 7,854 pairs that the draft already read. The draft's text was cut off after raw 16; raw 17-21 are written from labels 17-21, with files 'images/yeaz_phase/{name}.tif' and the labels' other params (sizes stays the masks' path), as raw 16 is to label 16. Their params are the match agent's choices and are not explained again here"
+  - "raw and labels 22 and 23, tiff-csv-manifest-canvas-quoted-i1006: the 3,153 DeepSea pairs that no snippet read. All 2,010 names of the 904x1224 files hold spaces ('deepsea_phase__test-A3_03_1_1_Phase Contrast_001') and 59 of the 1,143 names of the 1024x1344 files hold parentheses ('deepsea_phase__test-Ash20141014-ESCs-2i-2nd-0001_Position(14)0000(1)'); tiff-csv-manifest-canvas-i291 refuses such names and tiff-csv-manifest-sizes-i515, which encodes them, reads grey files only, while these images are RGB. This snippet percent-encodes the name into the url (%20, %28, %29) and reads YXS files with the samples as c"
+  - "urls (22, 23): the manifest, https://huggingface.co/datasets/einarolafsson/live-cell-segmentation-dataset/resolve/main/manifest.csv (13,305 rows; columns name, source, modality, stem, has_mask, image_shape, dtype, channels, n_objects, ...), because the folders of a HuggingFace dataset repo cannot be listed. manifest.csv and not splits.csv because only it has the shape column; all 3,655 deepsea_phase rows of manifest.csv are in splits.csv too (the two rows that manifest.csv lists without a published file are yeaz_phase rows, which these arrays do not select)"
+  - "column name, files 'images/deepsea_phase/{name}.tif' on raw and 'masks/deepsea_phase/{name}.tif' on labels (22, 23): the record's layout (images/<source>/<source>__<stem>.tif, the mask under masks/ with the same file name); the name column is the file name without .tif"
+  - "where (22, 23): source deepsea_phase and image_shape '(904, 1224, 3)' (raw 22) or '(1024, 1344, 3)' (raw 23), the two sizes of DeepSea files that the draft leaves out (its raw 11 holds the third, '(1040, 1392, 3)'). One array per size, so every plane is its file and nothing is added. No table column separates the 59 names with parentheses from the 1,084 plain names of 1024x1344, so raw 23 holds all 1,143"
+  - "shape_column image_shape and canvas [904, 1224] / [1024, 1344] (22, 23): the canvas is the one shape of the array's rows (the snippet would take it from the shape column when left out; it is given so that a manifest whose shapes change fails at open). With the shape column every file read is checked against its row: the masks, YX, against the height and width of their image's '(h, w, 3)'"
+  - "count 2010 and 1143 (22, 23): the rows the where selects, as the snippet opened them; with the draft's 7,854 they make 11,007, every row of splits.csv once. Open fails if the manifest changes these numbers, instead of shifting z"
+  - "axes czyx with c of 3 for raw 22 and 23 although the record says one channel: the files are stored as RGB (photometric RGB, three samples) and the snippet gives the stored samples as c without reducing them, as the draft's raw 11 does for the other DeepSea files. In all 137 images read in the test the three samples are equal (a grey picture stored as RGB), so any one channel is the image"
+  - "pairing (22, 23): masks/deepsea_phase/<name>.tif labels images/deepsea_phase/<name>.tif by file name; raw and label take the same column, where, shape_column, canvas and count, so plane k of both is the k-th name in string order. Checked on the data: the three pairs the issue names (an ordinary name, one with spaces, one with parentheses) were read through the snippet and equal tifffile decodes of the same files fetched apart, pixel for pixel. All 3,153 masks were read through the snippet: every name resolves, every mask is uint16 with the height and width of its manifest row, and its distinct ids are 1..N without gaps with N the manifest's n_objects (1 to 50; no mask is empty). 137 images were read (all 59 with parentheses, 51 with spaces, 27 others): RGB uint8 of their row's height and width, the three samples equal in each. The outlines of the masks lie on the cells of their images in the test crops"
+  - "label_key unknown-cell-instance and segmentation_type instance (22, 23), as the draft's other labels: the record's encoding is instance-ids (background 0, cells 1..N per file) with no annotation source or class named, the objects being cells"
+  - "voxel size: none; the record's voxel_size_nm is null, manifest.csv's um_per_px is empty for every deepsea_phase row, and the TIFF resolution tags are the writer's default 1"
+  - "the file urls are made by the snippet and are not binding urls: `harness fetch` and the stage's prefetch stage the manifest only, and the images and masks are read when they are asked for (README, Known limits)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

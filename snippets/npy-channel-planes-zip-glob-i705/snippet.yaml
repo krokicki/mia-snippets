@@ -1,0 +1,12 @@
+name: npy-channel-planes-zip-glob-i705
+spec_version: 1
+summary: One channel of 3-D NumPy .npy files (channel, y, x), members of a zip chosen by glob, stacked as zyx - one file per z plane in sorted name order, `channel` the index along each file's first axis. For per-class id masks saved one file per image. The files' dtypes may differ (int32 beside float64) - the array has one integer dtype and every plane is brought to it unchanged, a float plane that holds a value that is not a whole number raising. Read without pickle. The url is the zip, read by range - its directory and the first file's header at open, a file when its plane is read.
+formats: [other]
+containers: [zip]
+params:
+  glob: {type: str, required: false, doc: "always needed: fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`), e.g. 'masks/*.npy'; every match is one z plane, sorted by name as strings. A pattern without wildcards names one file. Anchor it at the folder. A pattern that matches nothing, or no pattern, raises with what the zip holds, as `<folder>/*.<extension>` patterns and their counts"}
+  channel: {type: int, required: false, doc: "always needed: index along each file's first axis (from 0) of the (y, x) plane the array takes from every file. Without it, or out of range, open raises with the first file's shape and the indices it offers (`0, 1, ..., 6` for a (7, 256, 256) file). Which channel is which class is not in an .npy file - it comes from the dataset's documentation; reason required in binding"}
+  dtype: {type: str, required: false, doc: "the array's integer dtype - one of int8, int16, int32, int64, uint8, uint16, uint32, uint64. Default - the first file's dtype when that is integer or bool, int32 when it is float. Needed only when read raises because a later file holds a value the default cannot hold (the error names the file, its values and this param); reason required in binding"}
+requires: [numpy]
+tested_on: [dataverseno-pujou2-refined-pannuke-monusac-cells]
+supersedes: null

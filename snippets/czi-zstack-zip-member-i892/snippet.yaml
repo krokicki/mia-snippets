@@ -1,0 +1,10 @@
+name: czi-zstack-zip-member-i892
+spec_version: 1
+summary: One Zeiss CZI confocal z-stack (one scene, no mosaic, one uncompressed grey subblock per channel and z) that is a member of a zip, `<zip url>::<member>.czi`, read with its own ZISRAW parser as czyx, or one channel as zyx, with the voxel size of the file's own Scaling. A deflated member is staged whole through io.fetch (the CZI's directory is at its end, behind the pixels); a stored member or a plain URL is read by byte range.
+formats: [czi]
+containers: [zip, http, s3]
+params:
+  channel: {type: int, required: false, doc: "0-based index of the one channel to return, in the CZI's channel order (the subblocks' C index, the order of Metadata/Information/Image/Dimensions/Channels); the array is then zyx. Default: all channels, czyx. An index the file does not have raises an error that lists its channels by name, fluorophore and wavelengths; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-5348591-male-neuropeptide-reporters-neuropal]
+supersedes: null

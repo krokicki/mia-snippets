@@ -1,0 +1,9 @@
+name: csv-filename-boxes-plane-files-i891
+spec_version: 1
+summary: The boxes of one stack's CSV table (header id,filename,xmin,ymin,xmax,ymax; a plain URL or a zip member, deflated or stored), each filled on the z plane of the image file its `filename` names, as a zyx uint32 label of a stack kept as one image file per z plane. The urls are the table and then the raw array's image urls (a zip member glob, a directory glob or plain urls), whose files are the planes in the raw's order (urls in order, a glob's files sorted by name, as tiff-single-plane-glob-i540 takes them). A box is filled with id + 1 (the ids are track numbers that start at 0, which is background), or with the row's number from 1 in a table without an id column (filename,xmin,ymin,xmax,ymax,...); the four numbers are two opposite corners in either order (rows with ymin > ymax occur), x across and y down in pixels, fractions floored, both corner pixels included. The table states no image size, so the plane's height and width come from the header of the first image file, a TIFF or a PNG told apart by its first bytes (the files it was written for are TIFFs named .png). A plane without rows is background; where boxes overlap the smaller one is on top. No params.
+formats: [csv, tiff, png]
+containers: [zip, http]
+params: {}
+requires: [numpy, tifffile]
+tested_on: [zenodo-17990626-s2dt-dendritic-spines]
+supersedes: null

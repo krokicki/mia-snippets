@@ -1,0 +1,122 @@
+record: zenodo-5549971-deepfoci-cell-lines-irif
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: e167a3f4194f0a7cbdae173d81c20253d9bb1225
+raw:
+- snippet: tiff-samples-z-fov-folders-json-points-i873
+  urls:
+  - https://zenodo.org/records/5549971/files/cell_lines_U87.zip::U87-MG/*/data_*.tif
+  params:
+    channels: [data_gH2AX.tif, data_53BP1.tif, data_DAPI.tif]
+- snippet: tiff-samples-z-fov-folders-json-points-i873
+  urls:
+  - https://zenodo.org/records/5549971/files/cell_lines_NHDF.zip::NHDF/*/data_*.tif
+  params:
+    channels: [data_gH2AX.tif, data_53BP1.tif, data_DAPI.tif]
+labels:
+- snippet: tiff-samples-z-fov-folders-json-points-i873
+  urls:
+  - https://zenodo.org/records/5549971/files/cell_lines_U87.zip::U87-MG/*/labels.json
+  params:
+    images:
+    - https://zenodo.org/records/5549971/files/cell_lines_U87.zip::U87-MG/*/data_*.tif
+    keys: [points_gH2AX]
+    order: column-row
+    first_index: 2
+  pairs_with: 0
+  label_key: manual_gt-gh2ax_focus-points
+  segmentation_type: semantic
+- snippet: tiff-samples-z-fov-folders-json-points-i873
+  urls:
+  - https://zenodo.org/records/5549971/files/cell_lines_U87.zip::U87-MG/*/labels.json
+  params:
+    images:
+    - https://zenodo.org/records/5549971/files/cell_lines_U87.zip::U87-MG/*/data_*.tif
+    keys: [points_53BP1]
+    order: column-row
+    first_index: 2
+  pairs_with: 0
+  label_key: manual_gt-53bp1_focus-points
+  segmentation_type: semantic
+- snippet: tiff-samples-z-fov-folders-json-points-i873
+  urls:
+  - https://zenodo.org/records/5549971/files/cell_lines_NHDF.zip::NHDF/*/labels.json
+  params:
+    images:
+    - https://zenodo.org/records/5549971/files/cell_lines_NHDF.zip::NHDF/*/data_*.tif
+    keys: [points_gH2AX]
+    order: column-row
+    first_index: 2
+  pairs_with: 1
+  label_key: manual_gt-gh2ax_focus-points
+  segmentation_type: semantic
+- snippet: tiff-samples-z-fov-folders-json-points-i873
+  urls:
+  - https://zenodo.org/records/5549971/files/cell_lines_NHDF.zip::NHDF/*/labels.json
+  params:
+    images:
+    - https://zenodo.org/records/5549971/files/cell_lines_NHDF.zip::NHDF/*/data_*.tif
+    keys: [points_53BP1]
+    order: column-row
+    first_index: 2
+  pairs_with: 1
+  label_key: manual_gt-53bp1_focus-points
+  segmentation_type: semantic
+reasons:
+- >-
+  tiff-samples-z-fov-folders-json-points-i873 for the raws instead of the draft's tiff-zip-member-timepoint, which
+  reads one file as one array (2037 arrays for this record): each raw here is one zip, every field-of-view folder
+  of it, by one glob. harness list shows 348 folders in cell_lines_U87.zip and 331 in cell_lines_NHDF.zip, each
+  with data_gH2AX.tif, data_53BP1.tif, data_DAPI.tif and labels.json and nothing else
+- >-
+  axes: each TIFF is one page of 1010 x 1362 pixels with 50 samples per pixel (YXS, uint16, LZW, written by
+  MATLAB), and the 50 samples are the record's 50 optical sections (record axes yxz), so the snippet presents
+  them as z. The three files of a folder are c, and the folders follow each other along z, 50 planes each, in
+  name order: czyx (3, 17400, 1010, 1362) for U87 and (3, 16550, 1010, 1362) for NHDF. Plane Z is plane Z % 50
+  of folder Z // 50, so every plane is one whole plane of one field of view; z is real inside a folder's 50
+  planes, and planes 50k - 1 and 50k are of different fields of view
+- >-
+  channels [data_gH2AX.tif, data_53BP1.tif, data_DAPI.tif]: c 0 = gH2AX, c 1 = 53BP1, c 2 = DAPI, the order of
+  the record's labels_stains and of its arrays
+- >-
+  two raws, one per zip (cell line): a glob url is over one zip's members, and the two cell lines are separate
+  sets (U-87 glioblastoma, NHDF fibroblasts). The headers read so far (12 files in 8 folders of both zips) all
+  give uint16 1010 x 1362 x 50 in 64 strips of 16 rows; the snippet checks every file against the first when it
+  reads it and raises on one that differs
+- >-
+  labels: one per raw and key, from the labels.json of each folder. The draft's
+  tiff-json-labels-points-zip-glob-i437 pairs a JSON file with an image by file name and reads 2D pairs; here
+  labels.json belongs to the three TIFFs of its own folder and holds [a, b, plane] triples, so this snippet's
+  label form is used, with images = the urls of the raw it pairs with. Its planes are that raw's folders in the
+  same order (348 and 331 pairs, checked at open)
+- >-
+  keys [points_gH2AX] and [points_53BP1] as two labels and not as two ids of one: in the 116 files read (57 U87,
+  59 NHDF, a spread over all 20 dose folders) every file has exactly these two keys (no colocalized key), and 660
+  voxels hold a point of both, where one label would keep only one of them
+- >-
+  order column-row: a point is [column, row, plane]. Over the 116 files the first value reaches 1362 (the
+  width) and the second 1011; as row-column 1 to 10 points of a key fall outside in the 4 fields of view looked
+  at. On the pixels of those 4 (U87 1 Gy 30 min 0001 and 8 Gy 8 h 0011, NHDF 2 Gy 8 h 0006 and 0.5 Gy 30 min
+  0003), the mean of the point's own channel at the points is 130 to 228 as column-row against 97 to 109 as
+  row-column, which is the volume's mean (94 to 103)
+- >-
+  first_index 2: the files number the first row, column and plane 2. Over the 116 files (67,314 points) the
+  values run 3..1362, 2..1011 and 2..51 for a 1362 x 1010 x 50 grid: with 2 no point is outside, with 1 (MATLAB's
+  count) 287 are and with 0 354. The pixels agree in all 4 fields of view: the mean at the points is highest with
+  2 (e.g. 228 against 201 with 1 and 200 with 3; 156 against 141 with 1 and 122 with 0 for gH2AX of the record's
+  sample) and the
+  brightest voxel of the 3x3x3-smoothed channel around a point is most often exactly at value - 2 on each axis
+  (in z for 162 to 280 points of a file, against 15 to 81 at value - 1). Neither the record nor the deposit
+  states it; it is measured
+- >-
+  segmentation_type semantic, not the draft's instance: a marked voxel holds the id of its key in params.keys (1),
+  not an object id. The label is a points table: one voxel per focus, so 0 means no point here, not background
+- >-
+  label_key manual_gt-gh2ax_focus-points (the draft's) and manual_gt-53bp1_focus-points: the record's classes
+  gH2AX focus and 53BP1 focus, encoding points-table. Both labels pair with the whole three-channel raw; the foci
+  of a key were annotated on that key's channel (c 0 for gH2AX, c 1 for 53BP1)
+- >-
+  no voxel size bound: the TIFFs carry no calibration (no resolution tags), so the snippet reports none; the
+  record's 64.66 x 64.62 x 300 nm is from the paper's Methods
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet

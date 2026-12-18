@@ -1,0 +1,10 @@
+name: labelme-json-embedded-image-i1054
+spec_version: 1
+summary: The images that LabelMe JSON annotation files embed as base64 in `imageData` (a JPEG or a PNG, told by its first bytes, not by imagePath), one file per z plane, from zip members or an HTTP directory chosen by glob (or plain URLs) and sorted by stem as labelme-json-polygons-rectangles-i545 sorts them, so plane i pairs with that snippet's label plane i. A colour image's samples (RGB) are the c axis (czyx), all of them or the ones `samples` names; a grey image is zyx. The embedded image's size is checked against imageHeight x imageWidth.
+formats: [jpeg, png, json, other]
+containers: [zip, http]
+params:
+  samples: {type: str, required: false, doc: "which samples of a colour image to expose, as distinct letters of 'rgb' in the order they become the c axis, e.g. 'g' when one stain was saved as green and red and blue are empty; one letter gives planes with no c axis. Default: all three as c (R, G, B). Not allowed where the embedded images are grey, which the error then says. From what the record says the samples hold; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [enseg-enteric-neurons-rat]
+supersedes: null

@@ -1,0 +1,10 @@
+name: tiff-zip-member-threshold-i982
+spec_version: 1
+summary: One floating point TIFF (single page or multi-page, e.g. a float32 probability map between 0 and 1 that a segmentation network wrote) from a plain URL or a zip member, presented as a binary mask - uint8, 1 where the stored value is at least `threshold` and 0 elsewhere - with the file's own axes less its size-1 ones, so a tifffile stack of shape [1, Z, Y, X] is zyx with a page per z plane. Every value a read takes from the file is checked to lie in 0..1, and NaN, an infinity or a value outside raises; nothing is scaled or clipped. Of an uncompressed page only the bytes of the rows a read covers are read by range, of a compressed page in strips the strips that hold them; a deflated zip member is fetched whole. One file per array. Not for integer TIFFs or masks already stored as whole numbers (tiff-zip-member-dtype-i351).
+formats: [tiff]
+containers: [http, zip]
+params:
+  threshold: {type: float, required: false, doc: "needed (not marked required so that the snippet's own error can say what the file holds when it is missing): a number t with 0 < t < 1. The array is 1 where the stored value is >= t and 0 elsewhere, compared exactly (both as float64). It is the cutoff the dataset's authors state for this map, in the paper or README (e.g. 0.6 for a nucleus map, 0.4 for a cell boundary map of one study), never a default: a binding that has no stated cutoff has no mask to bind. Each read checks that the values it takes lie in 0..1 and raises on NaN, an infinity or a value outside, counting them and naming the lowest and highest; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad886-zebrafish-neuromast-nuclei-membranes]
+supersedes: null

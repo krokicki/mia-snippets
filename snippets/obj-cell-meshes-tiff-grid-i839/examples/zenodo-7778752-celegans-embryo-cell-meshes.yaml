@@ -1,0 +1,30 @@
+record: zenodo-7778752-celegans-embryo-cell-meshes
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 016df12c54a311f4e065e4aba40e31ff0d712aed
+raw:
+  - snippet: tiff-zip-member-dtype-i351
+    urls:
+      - https://zenodo.org/records/7778752/files/flowshape.zip::images/7cell01_01.tif
+    params: {}
+labels:
+  - snippet: obj-cell-meshes-tiff-grid-i839
+    urls:
+      - https://zenodo.org/records/7778752/files/flowshape.zip::data/wildtype/7cell01_*_01.obj
+      - https://zenodo.org/records/7778752/files/flowshape.zip::images/7cell01_01.tif
+      - https://zenodo.org/records/7778752/files/flowshape.zip::images/resolution.csv
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. images/7cell01_01.tif is an ImageJ hyperstack, zyx 27x441x276 uint16, one zip member, no params"
+  - "label with obj-cell-meshes-tiff-grid-i839 (the draft's obj-surface-mrc-grid-krokicki-140 reads one OBJ in voxel indices on an MRC grid and refused the TIFF). urls: the glob data/wildtype/7cell01_*_01.obj, which the snippet expands to the 7 meshes of that timestep (ABal, ABar, ABpl, ABpr, E, MS, P2; 2186 to 2396 triangles each, every one a closed surface); the TIFF of raw 0, read for its sizes only; and images/resolution.csv"
+  - "voxel size from the deposit's own table, not a param: the TIFF has no calibration (ImageJ metadata without unit or spacing, no resolution tags), and the row testcase 7cell01_01 of images/resolution.csv gives scaling_ZYX 1.1;0.1294751;0.1294751 micron per pixel, so 1100 x 129.4751 x 129.4751 nm. The table's values differ per embryo (z 0.33 to 1.1 micron), which is why the label names the table and not a number"
+  - "the draft's fill param is gone: this snippet declares none; every file is the closed outline of one cell and is always filled"
+  - "ids: one per file, the files sorted by name: 1 ABal, 2 ABar, 3 ABpl, 4 ABpr, 5 E, 6 MS, 7 P2. Ids are per label: another timestep has other cells (timestep 03 has C and P3 in place of P2)"
+  - "the mapping is measured, which the record left open (alignment unknown, unit not stated): `v x y z` is micrometres from the corner of the first voxel, x the column, y the row, z the page, nothing mirrored. Mean of the membrane image on the label's in-plane outlines minus its mean more than 4 pixels inside the cells: 62.5 grey levels as mapped; 16.4 with z mirrored, 0.9 with x mirrored, at most 0.2 for every other of the 48 orders and mirrorings (16 of them leave the grid and are refused). The same on 7cell02_01 (55.7, next 7.8), wt02_11 (16.7, next 9.3) and dshmig01_06 (67.0, next 8.3)"
+  - "origin: one page down / up scores 37.1 / 51.3 and half a page 51.7 / 61.0 against 62.5, three pixels back in y / x 43.7 / 49.1. The membrane is brightest 1 to 3 pixels (0.13 to 0.39 micron) further along +x and +y and a quarter page along +z than the meshes lie (68.7 at +3 pixels in y), in every embryo measured; that is under the width of the membrane signal, differs between embryos and is not applied"
+  - "pairing of mesh timestep with TIFF, which the record doubted (resolution.csv gives 7cell01_01 the testlabel_original 7cell0102): measured, <embryo>_*_<t>.obj belongs to <embryo>_<t>.tif. Meshes of timestep 01 score 62.5 on 7cell01_01.tif, 34.9 on _02 and -0.8 on _03; those of 02 score 23.2, 59.9, 5.9; those of 03 score 5.9, 13.4, 52.5. wt02 meshes of 11 on wt02_10/11/12.tif: 10.5, 16.7, 10.5; dshmig01 meshes of 06 on dshmig01_05/06/07.tif: 33.6, 67.0, 21.1. The snippet refuses meshes of one timestep with the TIFF of another of the same embryo"
+  - "left-out cells: data/cell_filters.csv has no row for 7cell01, and wt06 (left out by the authors for its cell names) is not bound. The table's tc_label is the testlabel_original of resolution.csv (7cell0604 is 7cell06_03.tif); a frame with a row there holds a mesh the authors found faulty or an outlier in volume"
+  - "label_key auto_pred-cell-instance, segmentation_type instance: unchanged from the draft (annotations.source automatic, SDT-PICS meshes; one closed mesh and one id per cell). The label dtype warning is expected: the record gives the OBJ's dtype as float64 (its vertex table); the filled ids are uint16"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

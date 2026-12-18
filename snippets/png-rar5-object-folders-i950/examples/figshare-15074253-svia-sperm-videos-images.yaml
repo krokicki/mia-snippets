@@ -1,0 +1,34 @@
+record: figshare-15074253-svia-sperm-videos-images
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 05e358c60ad1642933cae2b284506f3680568fd3
+raw:
+  # video S_0001: 45 frames, 8-bit RGB, 528 x 698, one per z plane
+  - snippet: png-rar5-glob-i525
+    urls: ["https://ndownloader.figshare.com/files/28986378"]
+    params:
+      members: "Data Set/Frames from original videos/S_0001/*.png"
+labels:
+  # Subset-B of S_0001: 1,476 object files in 45 frame folders, merged into one plane of track ids per frame
+  - snippet: png-rar5-object-folders-i950
+    urls: ["https://ndownloader.figshare.com/files/28986378"]
+    params:
+      members: "Data Set/Subset-B/S_0001/*/*.png"
+      frames: "Data Set/Frames from original videos/S_0001/*.png"
+      background_max: 11
+      object_min: 234
+    pairs_with: 0
+    label_key: manual_gt-sperm-instance
+    segmentation_type: instance
+reasons:
+  - "raw as drafted: the record's only data URL is one RAR 5 archive whose frames are RAR-compressed PNGs; png-rar5-glob-i525 unpacks them, and 'Data Set/Frames from original videos/S_0001/*.png' is the 45 frames of video S_0001 in the order of their names, [45, 3, 528, 698] (zcyx, c = R, G, B) uint8, the record's 528 x 698 x 3 uint8. z is the frame number of the video (record dimensionality 2D+t), not depth"
+  - "label snippet png-rar5-object-folders-i950 instead of the draft's png-rar5-paired-value-masks-i422: Subset-B holds one mask PNG per sperm in one folder per frame ('Data Set/Subset-B/S_0001/S_0001_FFFF/S_0001_FFFF_NNNN.png'), and the drafted snippet makes each object file a plane of its own and pairs by equal file names, which these files do not have (the match agent's report). This snippet merges the files of a folder into one plane of ids"
+  - "members 'Data Set/Subset-B/S_0001/*/*.png' instead of the draft's one folder '.../S_0001_0001/*.png': the label has to pair plane for plane with the 45 frames of raw 0, so it takes the 45 frame folders of S_0001 (1,476 object files, 30 to 39 per folder; the snippet's error for a missing members lists them as 'Data Set/Subset-B/S_0001/*/*.png' (45 folders, 1476 files))"
+  - "frames is raw 0's members glob: the planes are then the frames in the order png-rar5-glob-i525 gives them, and the folder S_0001_FFFF is the plane of the frame S_0001_FFFF.png. No unlabelled: every one of the 45 frames has its folder and every folder its frame (the snippet raises otherwise and names them); the same holds for the 9 other videos of Subset-B, checked from the archive's headers"
+  - "the id of a pixel is the NNNN of the file that marks it (the last number of the file name), 1 to 46 in S_0001, uint16. NNNN is the track number: the same number is the same sperm from frame to frame (the centroid of an id moves 2.3 px between consecutive frames in the median and 17.4 px at most, over 1,421 steps), so the ids are the same objects along z. A pixel that two files of one folder mark gets the higher id: 261 pixels in the 45 planes of S_0001 (0.07 % of its 367,208 marked pixels), where two sperm cross"
+  - "background_max 11 and object_min 234 instead of the draft's values [0, 1, 2, 4, 6, 255] and keep [255]: the files are 8-bit RGB masks of 0 and 255, but not exactly. The snippet's survey of the 1,476 files (the two params left out) lists 0: 543,601,967 px; 1: 1,630 px in 472 files; 2: 117 px; 4: 16 px; 6: 4 px; 9: 1 px; 11: 1 px; 234: 5 px in 3 files; 236, 237, 241: 1 px each; 255: 367,202 px in 1,476 files; nothing from 12 to 233. Two pixels have unequal samples ([1, 2, 1] and [2, 2, 1]). The draft measured one folder (S_0001_0001), which holds only 1, 2, 4 and 6 besides 0 and 255. Every pixel off 0 and 255 touches its file's object (it lies at the object's edge)"
+  - "so a pixel is background where every sample is at most 11 (the strays 1 to 11 do not count as object, as the match agent asks) and object where every sample is at least 234 (the 8 pixels of 234 to 241 are object pixels a little under white); a pixel between the two would raise at read. A human should confirm that reading of the 8 near-white pixels; object_min 255 with background_max 241 makes them background instead"
+  - "label_key manual_gt-sperm-instance, segmentation_type instance, as drafted: one file per sperm, ids per object"
+  - "one video is bound, as drafted. The 9 other videos of Subset-B (S_0003, S_0005 to S_0012; 451 frame folders in all) bind the same way, each as a raw and a label with its own two globs; the snippet's README lists their stored values (0 and 255 alone in S_0005 to S_0012) and what S_0003 needs decided first (a duplicated file and three files with grey regions)"
+  - "both arrays read the archive by range (no staged): the listing of its 159,192 members is shared by the two arrays in one job, and the label's 1,476 object files are 470,572 packed bytes in all"
+  - "voxel size: the snippets report None; the PNGs carry no calibration and the record found none"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

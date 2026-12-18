@@ -1,0 +1,201 @@
+record: huggingface-gangcaolab-fish-spots-ufish
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 41a30827e9d78f6a5bc754e73dacc29bbf89258f
+raw:
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id001
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/2d/meta.csv
+  params:
+    read: image
+    where: &id002
+      source: ExSeq
+    count: 480
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id003
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/2d/meta.csv
+  params:
+    read: image
+    where: &id004
+      source: MERFISH
+    count: 550
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id005
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/2d/meta.csv
+  params:
+    read: image
+    where: &id006
+      source: seqFISH
+    count: 451
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id007
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/2d/meta.csv
+  params:
+    read: image
+    where: &id008
+      source: RCA
+    count: 1052
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id009
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/2d/meta.csv
+  params:
+    read: image
+    where: &id010
+      source: deepblink
+    count: 633
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id011
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/2d/meta.csv
+  params:
+    read: image
+    where: &id012
+      source: deepspot
+    count: 500
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id013
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/2d/meta.csv
+  params:
+    read: image
+    where: &id014
+      source: simfish
+    count: 500
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id015
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/noise/meta.csv
+  params:
+    read: image
+    count: 300
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id016
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/3d/meta_test.csv
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/3d/meta_valid.csv
+  params:
+    read: image
+    where: &id017
+      image_path: image/simfish_43.tif
+    count: 1
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: &id018
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/3d/csv/rsfish_1.csv
+  - https://huggingface.co/datasets/GangCaoLab/FISH_spots/resolve/main/3d/image/rsfish_1.tif
+  params:
+    read: image
+labels:
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id001
+  params:
+    read: points
+    where: *id002
+    count: 480
+  pairs_with: 0
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id003
+  params:
+    read: points
+    where: *id004
+    count: 550
+  pairs_with: 1
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id005
+  params:
+    read: points
+    where: *id006
+    count: 451
+  pairs_with: 2
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id007
+  params:
+    read: points
+    where: *id008
+    count: 1052
+  pairs_with: 3
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id009
+  params:
+    read: points
+    where: *id010
+    count: 633
+  pairs_with: 4
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id011
+  params:
+    read: points
+    where: *id012
+    count: 500
+  pairs_with: 5
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id013
+  params:
+    read: points
+    where: *id014
+    count: 500
+  pairs_with: 6
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id015
+  params:
+    read: points
+    count: 300
+  pairs_with: 7
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id016
+  params:
+    read: points
+    where: *id017
+    count: 1
+  pairs_with: 8
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: tiff-axis-points-csv-path-manifest-i1080
+  urls: *id018
+  params:
+    read: points
+  pairs_with: 9
+  label_key: unknown-spot-points
+  segmentation_type: instance
+reasons:
+- HuggingFace folders have no directory index (harness list .../2d/image/ -> 404), so the files are named by the
+  manifests 2d/meta.csv (4166 rows) and noise/meta.csv (300 rows), header image_path,coordinate_path,simulated,source,num_spots.
+  Both path cells are paths below the manifest's folder with a slash ('image/RCA_1108.tif', 'csv/RCA_1108.csv'),
+  which this snippet takes and the earlier manifest snippets refuse.
+- 'read image for each raw and read points for its label, with the same urls, where and count: both then hold the
+  same manifest rows in the same z planes (row order of the manifest).'
+- 'where {source: ...}, one raw per source of 2d/meta.csv: the manifest''s pictures do not share a dtype, and an
+  array has one. In the 7 to 9 files opened per source ExSeq, MERFISH and seqFISH are uint16 and RCA, deepblink,
+  deepspot and simfish are uint8 (all 512x512); the record''s uint16 comes from its one ExSeq sample, hence smoke''s
+  dtype warnings for raws 3 to 6. The sources are also separate public datasets with their own pixel sizes (record
+  notes). No dtype param: the samples stay as stored.'
+- 'count 480, 550, 451, 1052, 633, 500, 500 (the rows of each source, 4166 together) and 300 for noise/meta.csv:
+  taken from the opened shapes and pinned, so a changed manifest fails the open instead of shifting z.'
+- 'noise/meta.csv alone for the noise subset: noise/meta_test.csv repeats 150 of its rows, and a picture named twice
+  is refused.'
+- '3D: two of the 101 stacks are shown, each an array of its own (stacks differ in size and are not joined along
+  z). simfish_43 (50 pages 128x128 uint16) is selected from the manifests 3d/meta_test.csv and 3d/meta_valid.csv
+  (42 + 18 rows, all simfish) with where {image_path: image/simfish_43.tif}, count 1. rsfish_1 (32 pages 256x256
+  uint16) is in no manifest, so its TIFF and table are bound by url.'
+- '3D tables (axis-0, axis-1, axis-2) are read as page, row, column: the record only suggests it, and the files
+  bear it out. axis-0 runs 0 to 49 on the 50 pages of simfish_43 and 6.0 to 26.0 on the 32 of rsfish_1; the mean
+  sample at the marked voxels is 8957 against a stack mean of 2086 for simfish_43 (2143 with row and column exchanged)
+  and 210.8 against 201.2 for rsfish_1 (201.9 exchanged).'
+- 'outside left at its default (refuse) and radius at 0: in the 36 tables read through the snippet no spot rounds to a pixel outside
+  its picture (coordinates run -0.31 to 511.25 on 512 rows), so nothing is dropped unseen, and a spot marks its
+  one pixel. Spots that share a pixel (duplicated rows of the simulated tables, 3 pairs in rsfish_1) keep the earliest
+  row''s number, the snippet''s stated rule.'
+- 'label_key unknown-spot-points: annotations.source is ''mixed'' -> unknown; the tables mark FISH spots (record
+  title) -> spot; encoding points-table -> points.'
+- 'segmentation_type instance: a spot''s pixel holds its 1-based row number in its own table, one id per spot (uint32;
+  the record''s float64 is the table''s coordinates, hence smoke''s label dtype warnings).'

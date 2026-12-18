@@ -1,0 +1,183 @@
+record: figshare-27073186-txl-pbc-blood-cell-detection
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [575, 575]
+    count: 500
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [363, 360]
+    count: 486
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [480, 640]
+    count: 160
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [256, 256]
+    count: 100
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [369, 366]
+    count: 14
+labels:
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [575, 575]
+    count: 500
+    boxes: instance
+    classes:
+    - white_blood_cell
+    - red_blood_cell
+    - platelet
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [363, 360]
+    count: 486
+    boxes: instance
+    classes:
+    - white_blood_cell
+    - red_blood_cell
+    - platelet
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [480, 640]
+    count: 160
+    boxes: instance
+    classes:
+    - white_blood_cell
+    - red_blood_cell
+    - platelet
+  pairs_with: 2
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [256, 256]
+    count: 100
+    boxes: instance
+    classes:
+    - white_blood_cell
+    - red_blood_cell
+    - platelet
+  pairs_with: 3
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-png-rgba-yolo-boxes-zip-shape-i1129
+  urls:
+  - https://ndownloader.figshare.com/files/55458752
+  params:
+    images: TXL-PBC/images/*/*.png
+    tables: TXL-PBC/labels/*/*.txt
+    shape: [369, 366]
+    count: 14
+    boxes: instance
+    classes:
+    - white_blood_cell
+    - red_blood_cell
+    - platelet
+  pairs_with: 4
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'jpeg-png-rgba-yolo-boxes-zip-shape-i1129 instead of the draft''s jpeg-yolo-boxes-2: the 1,260 members named
+  .png are 1,160 JPEG streams and 100 RGBA PNGs (8-bit, colour type 6) in five shapes, and jpeg-yolo-boxes-2 wants
+  one shape per array and its binding to name the files of each, which hash names cannot do. This snippet reads
+  each image as what its first bytes say, returns RGBA as RGB, and keeps the images of one shape per array'
+- 'url: the zip itself (the record''s data.download_url), with the folders in params.images
+  (TXL-PBC/images/*/*.png, 1,260 members under images/{train,val,test}/: 882 + 252 + 126) and params.tables
+  (TXL-PBC/labels/*/*.txt, 1,260 members), not the draft''s `<zip>::<glob>` urls: the snippet reads the header of
+  every image at open to learn its shape, and the zip is opened once and read in a few long reads where member
+  urls would be 2,520 requests. An image and its table pair by file name stem; each of the 1,260 stems has one
+  image and one table, in the same split folder. The same images and tables are given to every array'
+- 'shape, one raw and one label per shape: the images have five stored shapes, read from all 1,260 headers (open
+  without params.shape lists them): [575, 575] 500 JPEG, [363, 360] 486 JPEG, [480, 640] 160 JPEG, [256, 256] 100
+  RGBA PNG, [369, 366] 14 JPEG (Y x X). The issue names four; the 14 of 369x366 are a fifth. An array has one
+  shape, and a canvas of [575, 640] would leave a 256x256 picture on 18% of its plane with black beyond, which
+  the photographs do not have; per shape nothing is padded. Plane k of a raw and of its label (pairs_with) is the
+  same image: the images of that shape sorted by member name (test, train, val, then hash)'
+- 'count 500, 486, 160, 100, 14 (sum 1,260 = record n_items): the images of each shape, from the complete zip
+  listing (record layout.listing_complete) and the headers; open fails on another number'
+- 'the 100 RGBA PNGs (raw 3, e.g. TXL-PBC/images/train/b9ad8bf9c23955ab9c9e6f37c9da4f42.png at z 60 and
+  .../train/df0ef817836f577191b46989beab576c.png at z 77): their alpha is 255 at every pixel of all 100, so the
+  planes are the files'' R, G, B unchanged, c = R, G, B like the JPEG planes'
+- 'no overhang param (default 0), where the issue asks for boxes 1 px past the edge to be clipped: read over all
+  18,143 boxes, no box leaves its image. The tables are written with 6 decimals, and 71,123 of the 72,572 box
+  edges lie within that rounding (0.75e-6 of the image size, at most 0.0005 px) of a whole pixel: the boxes were
+  drawn in whole pixels. labels/val/e8edb51990c158e1989cce98330c8273.txt box 4 is `0.091304 0.517391 0.182609
+  0.252174` on 575x575: x -0.0003..105.0002, which is the box 0..105 and not -1..106. The snippet takes an edge
+  within the table''s rounding of a pixel boundary to be on it, so this box is x 0..105, y 225..370. A reader
+  without that rule sees 867 edges of 860 boxes in 605 tables 1 px past the image, and paints 28,723 edges
+  inside the images one pixel too far out. Clipping by overhang 1 would give the same pixels at the image border
+  only'
+- classes [white_blood_cell, red_blood_cell, platelet] in class id order 0, 1, 2 from the record's
+  arrays[label].classes; the zip's data.yaml says nc 3, names ['WBC', 'RBC', 'Platelets']. The tables hold 1,298
+  rows of id 0, 16,302 of id 1 and 543 of id 2, no other id.
+- 'boxes instance, label_key unknown-cell-instance, segmentation_type instance: as in the draft (annotations.source
+  mixed -> unknown; the boxes mark blood cells -> cell); one id per table row, ids restart in every plane. They
+  are filled rectangles around cells, not outlines, and they overlap: where two do the smaller is on top, so a
+  large box can be cut in two (on 174 measured planes 2,775 of 2,797 ids have one connected component, the rest
+  two). NEEDS A HUMAN DECISION as for other box bindings: whether filled boxes may be called instance labels'
+- '49 of the 18,143 boxes have no pixel, in 7 tables: 47 are the earlier of two identical rows (the later row is
+  painted over it, e.g. all 13 rows of labels/test/1299047edeb15e2581d9680aaa667d5d.txt come twice), 2 are
+  covered altogether by other boxes. Nothing is lost of the picture: the same rectangle carries the later id'
+- 'tested on all files: all 1,260 image planes read through the snippet equal a separate decode of the member
+  expected at that z (the 100 PNGs by a decoder written for the test, without libpng), and all 1,260 label planes
+  equal a rasterisation in exact rational arithmetic. Among them the files the issue names:
+  images/test/00552f60c43350a0bf516cfbc13db058.png (raw 0, z 0), images/train/9337f342b8295fb2a2048b773a1bdc35.png
+  and its table of 17 boxes (raw and label 1, z 257), images/train/04ac2bddecd4555eb3714d75b1e5e760.png (raw 2,
+  z 19), images/train/b9ad8bf9c23955ab9c9e6f37c9da4f42.png (raw 3, z 60) and
+  labels/val/e8edb51990c158e1989cce98330c8273.txt (label 0, z 492). Overlays of one plane per shape show the boxes
+  on the cells'
+- 'voxel size unset: record voxel_size_nm is null, and JPEG, PNG and YOLO tables carry none'
+- 'label dtype uint16 where the record says float32: the record''s dtype is that of the table''s text values;
+  the array is the boxes painted as ids'
+- 'not bound: BCCD_selection.xlsx, metadata_file.xlsx, data.yaml, annotation_protocol.pdf (documents, not
+  pixels). The record notes that README.md''s "academic and non-commercial use" differs from the CC BY 4.0 of the
+  Figshare metadata; that is for a human to settle and no reader''s matter'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

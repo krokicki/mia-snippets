@@ -1,0 +1,26 @@
+record: s-biad1623-remoscope-pf-blood-cells
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 92c122ec9cee3893a461b558f6f7f8cf80a73021
+raw:
+- snippet: png-yolo-boxes-http-dirs-i793
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/623/S-BIAD1623/Files/clinical_pf/subsets_used_for_labelling/tororo_1/2023-02-13-013937_/images/::*.png
+  params: {count: 200}
+labels:
+- snippet: png-yolo-boxes-http-dirs-i793
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/623/S-BIAD1623/Files/clinical_pf/subsets_used_for_labelling/tororo_1/2023-02-13-013937_/images/::*.png
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/623/S-BIAD1623/Files/clinical_pf/subsets_used_for_labelling/tororo_1/2023-02-13-013937_/labels/::*.txt
+  params: {boxes: instance, count: 200}
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- "png-yolo-boxes-http-dirs-i793 for the raw and the label, instead of the draft's jpeg-yolo-boxes-optional-tables-i564, which read the PNG frames but not the box tables: it requires params.classes (class names) for every label, and it refuses a box that reaches further past the image than params.overhang, a number that can only be found one refused box at a time where each table is a request of its own. This snippet paints boxes instance without class names and clips a box to its image however far it reaches (its centre must lie on the image)"
+- "raw: the 200 PNG frames of run tororo_1/2023-02-13-013937_ (the record's sample run), as the draft; 772x1032 uint8 grey, one frame per z plane in file name order (zyx; record axes yx). z is a stack of separate photographs of flowing blood, not a volume (record dimensionality 2D). Voxel size None (record voxel_size_nm null; the PNGs carry no calibration that was read)"
+- "count 200 on the raw and the label: the number of images the glob matches in the directory index (the record's layout says 200 images and 200 labels), so a changed listing fails at open instead of shifting z"
+- "labels: urls are the raw's image glob plus labels/::*.txt, as the snippet asks; each table is paired with the image of the same file name stem (labels/img_00216.txt with images/img_00216.png, the pairing the record verified). All 200 tables were read while testing: 200 stems, none unpaired, 6945 rows of five fields, 13 to 64 a table, every centre on its image. labels/ and not yogo_labels/, as the record's label array names it (the record says yogo_labels/ holds the same rows at full float precision; the planes z 0 and z 1 read from it had the same number of boxes and covered fraction)"
+- "boxes: instance, as the draft: each box is filled with its 1-based row number in its table (ids restart in every plane). No params.classes: the tables hold class ids only (in this run 0: 6592 rows, 1: 38, 2: 45, 5: 96, 6: 174) and the names of the seven classes are neither in the record nor in the run's folders, so no semantic label is bound; one can be added (boxes: semantic with classes) once a person supplies the seven names in id order"
+- "label_key unknown-cell-instance and segmentation_type instance, as the draft (annotations.source mixed -> unknown; the boxes mark blood cells and parasites -> cell); NEEDS A HUMAN DECISION as in the catalog's other box bindings: the record's encoding is boxes-table, which has no segmentation_type. The labels are filled rectangles around a cell, not its outline; where boxes overlap the smaller one is on top. The instance label holds the boxes of every class, class 0 (95% of the rows) and the others alike"
+- "boxes past the image edge are clipped, with nothing to declare: 679 of the run's 6945 boxes reach past their frame by 1 to 15 px (344 by 1 px; the furthest are img_10336.txt row 27 and img_13193.txt row 33, pixel edges x 1017..1047 of 1032), boxes of cells at the edge of the frame. The issue's table labels/img_00216.txt (z 0, 52 rows, class ids 0 and 6) has 8 such boxes, 1 to 4 px past: row 8 is painted x 0..37, y 735..772 and row 21 x 1002..1032, y 578..624"
+- "The smoke warning that the label dtype uint16 is not the record's 'unknown' is expected: the record describes the tables' rows, the array is their boxes painted as ids"

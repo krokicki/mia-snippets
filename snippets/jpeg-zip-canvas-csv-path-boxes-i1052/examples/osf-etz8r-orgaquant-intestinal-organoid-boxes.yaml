@@ -1,0 +1,99 @@
+record: osf-etz8r-orgaquant-intestinal-organoid-boxes
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 072f0e04bfd9149c4d336c7e77524a1663981ec4
+raw:
+# raw 0: the 112 test patches
+- snippet: jpeg-zip-canvas-csv-path-boxes-i1052
+  urls:
+  - https://osf.io/download/y29h7/
+  params:
+    glob: Intestinal Organoid Dataset/test/*.jpg
+    canvas: [450, 450]
+# raw 1: the 1630 train patches that train_labels.csv names, of the folder's 1642
+- snippet: jpeg-zip-canvas-csv-path-boxes-i1052
+  urls:
+  - https://osf.io/download/y29h7/
+  params:
+    glob: Intestinal Organoid Dataset/train/*.jpg
+    canvas: [450, 450]
+    table: Intestinal Organoid Dataset/train_labels.csv
+    unlisted: leave_out
+labels:
+- snippet: jpeg-zip-canvas-csv-path-boxes-i1052
+  urls:
+  - https://osf.io/download/y29h7/
+  params:
+    glob: Intestinal Organoid Dataset/test/*.jpg
+    canvas: [450, 450]
+    table: Intestinal Organoid Dataset/test_labels.csv
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-organoid-instance
+  segmentation_type: instance
+- snippet: jpeg-zip-canvas-csv-path-boxes-i1052
+  urls:
+  - https://osf.io/download/y29h7/
+  params:
+    glob: Intestinal Organoid Dataset/train/*.jpg
+    canvas: [450, 450]
+    table: Intestinal Organoid Dataset/train_labels.csv
+    boxes: instance
+    unlisted: leave_out
+  pairs_with: 1
+  label_key: manual_gt-organoid-instance
+  segmentation_type: instance
+reasons:
+- >-
+  jpeg-zip-canvas-csv-path-boxes-i1052 for the raws and the labels, instead of the draft's
+  jpeg-zip-csv-box-rows-krokicki-29 (raw) and jpeg-zip-inner-csv-boxes-krokicki-93 (label): no merged snippet
+  reads these box tables (the errors are in the issue). They are members of the zip, their six cells are
+  path,x1,y1,x2,y2,class by position, test_labels.csv has a header line and train_labels.csv none, and a row
+  names its image by an absolute Windows path of which only the file name is in the zip. One snippet reads both,
+  so a label has its raw's planes and its raw's offsets by construction
+- >-
+  urls: the zip alone, as a plain url (the draft's). https://osf.io/download/y29h7/ ends in '/', so the harness
+  lists it as a directory and a member glob url matches nothing; the images go in params.glob and the table in
+  params.table
+- >-
+  glob per split folder (the draft's): Intestinal Organoid Dataset/test/*.jpg matches 112 members and
+  .../train/*.jpg 1642 (record layout), one z plane each in member-name order. The raws are zcyx
+  (112, 3, 450, 450) and (1630, 3, 450, 450) uint8 with R, G, B as c: every JPEG has three samples (record
+  arrays[0]: 450x450x3 uint8), identical or within 2 of each other, read as stored. They are stacks of
+  independent 2D patches, not volumes (record dimensionality 2D)
+- >-
+  canvas [450, 450] on the four arrays (the draft's): the test patches are all 450x450 and the train patches
+  300x300 (1191) or 450x450 (451) (record alignment_notes; the snippet's error without a canvas measures the
+  same), so 450 is the largest height and width. A 300x300 patch sits unchanged at row 75, column 75 with 0
+  around it, and its boxes are moved by the same 75
+- >-
+  table per split: test_labels.csv with the test glob (1135 boxes on all 112 images), train_labels.csv with the
+  train glob (13004 boxes on 1630 images). Every row names an image of its own folder by file name
+  (C:/Users/Timothy/Desktop/keras-retinanet/images/test/Subset_1_450x450_001.jpg is the member Intestinal
+  Organoid Dataset/test/Subset_1_450x450_001.jpg); x1,y1,x2,y2 are edges in patch pixels (x2 and y2 reach the
+  patch's width and height), so a box fills columns x1 to x2-1 and rows y1 to y2-1
+- >-
+  raw 1 and label 1 with unlisted leave_out, and the train table on the raw as well, where the issue's report
+  wanted the unnamed images as all-background planes: train_labels.csv names 1630 of the 1642 train images,
+  and the 12 it does not name (Subset_2_300x300_161, Subset_2_450x450_070, Subset_3_300x300_192,
+  Subset_3_450x450_015, Subset_3_450x450_106, Subset_4_300x300_126, Subset_4_300x300_213, Subset_5_300x300_020,
+  Subset_5_300x300_136, Subset_5_300x300_149, Subset_5_300x300_156, Subset_5_300x300_166) are not empty:
+  looked at, Subset_3_450x450_106 and Subset_5_300x300_166 show sharp ring-shaped organoids like those boxed
+  in the other images, and Subset_3_450x450_015 two dark ones. Nothing says they hold no organoid (the table
+  has no row 'path,,,,,' for them), so they are unannotated images, and a plane of background for them would
+  be a wrong label. leave_out keeps them out of both arrays: 1630 planes. The test arrays need no unlisted:
+  test_labels.csv names all 112 test images
+- >-
+  boxes instance (the draft's): one box per organoid and a single class (organoid, record classes), each box
+  filled with its 1-based number among its image's boxes in table order (up to 28 on a test patch, 39 on a
+  train patch), ids restarting in every plane; where boxes overlap the smaller one is on top, and no box of
+  the 14139 lies wholly under others
+- >-
+  label_key manual_gt-organoid-instance and segmentation_type instance (the draft's): annotations.source manual
+  -> manual_gt; the only class is organoid; boxes filled with per-image numbers are instance ids. The labels
+  are filled boxes, not outlines of the organoids, and blurred organoids outside the focal plane carry none
+- >-
+  voxel size: none; the record's voxel_size_nm is null (its notes: no pixel size found), and neither the JPEGs
+  nor the tables state one
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet

@@ -1,0 +1,10 @@
+name: tiff-stack-label-on-coarser-grid-i880
+spec_version: 1
+summary: A TIFF stack of grey planes, an ImageJ stack behind one IFD (over 4 GiB) included, from a plain URL or a zip member, planes read by byte offset and only the rows asked for. One url - the stack as it is, or one channel of an ImageJ hyperstack (`channel`; the error lists the channels with their lookup tables, display ranges and plane labels). Two urls, a label stack and then the file with the grid - the label ids on the second file's y/x grid, whose pixels are a whole number k of label pixels wide by the two files' own ImageJ pixel sizes (a 7 nm label under a 14 nm raw, k 2); grid pixel (y, x) takes label pixel (y*k, x*k), one stored id and never an interpolation, a common corner assumed.
+formats: [tiff]
+containers: [http, zip]
+params:
+  channel: {type: int, required: false, doc: "one url only: 0-based index on the channel axis of an ImageJ hyperstack of the one channel to present; the array then has no c axis. Required for a file with channels: without it, or with an index the file does not have, the error lists the file's channels in file order, each with what ImageJ's metadata says of it (lookup table colour, display range, label of its first plane). Choose the one the labels annotate; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-bsst1175-hela-sbf-sem-lysosomes-clem]
+supersedes: null

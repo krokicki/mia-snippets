@@ -1,0 +1,62 @@
+record: zenodo-7671626-zebrafish-embryo-nuclei-nisnet3d
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: ede44edc43a7dd07866857a1c4449b0b44f2cfb1
+raw:
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://zenodo.org/records/7671626/files/Embryo3.zip::Embryo3/image_cropped_0128_0128.tif
+  params: {}
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://zenodo.org/records/7671626/files/Embryo3.zip::Embryo3/image_cropped_0128_0256.tif
+  params: {}
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://zenodo.org/records/7671626/files/Embryo3.zip::Embryo3/image_cropped_0256_0128.tif
+  params: {}
+- snippet: tiff-zip-member-i566
+  urls:
+  - https://zenodo.org/records/7671626/files/Embryo3.zip::Embryo3/image_cropped_0256_0256.tif
+  params: {}
+labels:
+- snippet: nrrd-zip-member-i717
+  urls:
+  - https://zenodo.org/records/7671626/files/Embryo3.zip::Embryo3/labelled_0128_0128.nrrd
+  params:
+    components: true
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: nrrd-zip-member-i717
+  urls:
+  - https://zenodo.org/records/7671626/files/Embryo3.zip::Embryo3/labelled_0128_0256.nrrd
+  params:
+    components: true
+  pairs_with: 1
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: nrrd-zip-member-i717
+  urls:
+  - https://zenodo.org/records/7671626/files/Embryo3.zip::Embryo3/labelled_0256_0128.nrrd
+  params:
+    components: true
+  pairs_with: 2
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: nrrd-zip-member-i717
+  urls:
+  - https://zenodo.org/records/7671626/files/Embryo3.zip::Embryo3/labelled_0256_0256.nrrd
+  params:
+    components: true
+  pairs_with: 3
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+reasons:
+- "nrrd-zip-member-i717 for the labels: they are ITK-SNAP NRRD0004 volumes (unsigned short, little-endian, raw encoding, sizes 256 256 122, data attached) kept as deflated members of Embryo3.zip. slicer-seg-nrrd-glob reads one plane per file and nrrd-rar5-member-krokicki-143 reads RAR archives (the issue's two errors). The snippet fetches each member whole (128 to 142 KB compressed, 16 MB staged), parses the header and returns zyx (122, 256, 256), the raw's shape"
+- "raw by tiff-zip-member-i566 with no params, as in the draft: it passes smoke alone (shape [122, 256, 256], uint8)"
+- "four Embryo3 pairs, not the draft's one: tiles 0128_0128 (the record's sample), 0128_0256, 0256_0128 and 0256_0256, the four in the middle of the embryo's 4 x 4 tiles, each with 4.7 to 5.6 % of its voxels labelled (the corner tiles hold 0.3 to 1 %). All 16 Embryo3 labels were read and are alike in type, shape and ids"
+- "pairs_with k: labelled_<y>_<x>.nrrd is the label of image_cropped_<y>_<x>.tif (record alignment_notes). Both are 256 x 256 in y and x, so the shape cannot show a flipped or exchanged axis; measured instead: the labelled voxels correlate with the raw's intensity at 0.75 to 0.77 in these four pairs as stored, at 0.10 to 0.20 with y flipped and 0.12 to 0.26 with y and x exchanged, and the outlines of a preview lie on the nuclei. The snippet applies no flip"
+- "components: true on every label, which settles the record's encoding 'unknown': the stored ids are not instance ids and not classes. Each volume holds exactly the ids 1..6, ITK-SNAP's six default labels, and each id covers many separate nuclei (harness describe --binding without the param, labelled_0128_0128 at z = 20: 6 ids, a median of 29 components per id, none with one). The annotators used the six labels as colours that keep touching nuclei apart: taken as one mask the labelled voxels of that volume make 470 components, the largest of 12,349 voxels, while the components of single ids number 861 with a median of 435 voxels (25th to 75th percentile 325 to 567), the size of one nucleus. With the param each such component is an instance id (861, 882, 928 and 1035 in the four volumes), and describe --binding then reports one component for nearly every id on a plane (127 of 129 at z = 12)"
+- "label dtype uint32, not the record's uint16 (smoke's warning): with components the array holds instance ids 1..n, whose count is not known when the array is opened, so the snippet presents them as uint32; the stored values are uint16 as the record says"
+- "label_key manual_gt-nucleus-instance, segmentation_type instance: the dataset's description says hand-labelled 3D nuclei segmentations made to train the instance segmentation network NISNet3D, and with components each id is one nucleus, the same through its planes"
+- "voxel_size_nm null on both: the TIFF crops are uncalibrated and the NRRD headers give unit space directions with no unit (record notes; the maintainer's per-embryo sizes come from the source stacks and the record keeps voxel_size_nm null)"

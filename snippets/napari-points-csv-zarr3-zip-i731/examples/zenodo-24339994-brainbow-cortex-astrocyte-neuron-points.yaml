@@ -1,0 +1,29 @@
+record: zenodo-24339994-brainbow-cortex-astrocyte-neuron-points
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 7eb2576c4bbfc8b5acc0f8fb0ff29e0ec3e7e225
+raw:
+  - snippet: ome-zarr3-zip-i330
+    urls:
+      - https://zenodo.org/api/records/24339994/files/brainhack-donostia-2026.zip/content::brainhack-donostia-2026/data/patches.ome.zarr/raw/9846151_L0_z250_y2500_x1000/0/zarr.json
+    params: {t: 0}
+labels:
+  - snippet: napari-points-csv-zarr3-zip-i731
+    urls:
+      - https://zenodo.org/api/records/24339994/files/brainhack-donostia-2026.zip/content::brainhack-donostia-2026/data/annotations/9846151_L0_z250_y2500_x1000.csv
+      - https://zenodo.org/api/records/24339994/files/brainhack-donostia-2026.zip/content::brainhack-donostia-2026/data/patches.ome.zarr/raw/9846151_L0_z250_y2500_x1000/0/zarr.json
+    params: {}
+    pairs_with: 0
+    label_key: proofread-cell-points
+    segmentation_type: semantic
+reasons:
+  - "raw: unchanged from the draft. ome-zarr3-zip-i330 reads the patch, an OME-Zarr 0.5 (Zarr v3) image inside the record's download_url zip, bound by its level-0 zarr.json member; czyx 3 x 100 x 512 x 512, one zstd chunk of 88.65 MB."
+  - "t: 0: the array is tczyx 1 x 3 x 100 x 512 x 512 (record technical.arrays), so its one timepoint is presented; c is left out, all three channels (CFP, YFP, RFP MAGIC Markers) in stored order."
+  - "one patch of 19 is bound: the record's technical.sample patch 9846151_L0_z250_y2500_x1000. The other 18 pairs bind the same way (patches.ome.zarr/raw/<name>/0/zarr.json with annotations/<name>.csv); all 19 tables open through the label snippet on the array of their own name. Two of them (z250_y4500_x1000 and z500_y4500_x2200) have a header and no points, an all-background label."
+  - "label with napari-points-csv-zarr3-zip-i731, written for this issue: the draft's linajea-track-points-zarr3-zip-i646 reads tab-separated text without a header in the group's scaled coordinates and refuses this table. The label entry is the patch's table and the zarr.json of the array its raw entry reads, so the label has that raw's z, y, x grid (100 x 512 x 512); of the store only that zarr.json and its group's are read."
+  - "pairing: the dataset's README says each CSV annotates the patch group of the same name, with axis-0, axis-1, axis-2 the z, y, x of a cell centre as voxel indices local to the patch. So no scale or translation is applied (the group's translation places the patch in the source image, which the table does not use) and a point marks the voxel its coordinates round to; one of the 12 rows has coordinates that are not whole (99.0, 236.657, 382.542 -> 99, 237, 383), and rows lie on the last index of every axis (z 99, y 511, x 511), all inside the grid."
+  - "measured on the pixels, through both snippets, on the brightest channel averaged over a 3 x 9 x 9 voxel box: the 12 marked voxels read 534 to 2918 (median 979) against a median of 175 and a 99th percentile of 367 at 2000 random voxels of the patch, so every mark is in the brightest 0.2 % or better; with y and x exchanged the same points read 187 (background), and read as x, y, z all 12 fall outside the grid. The brightness centroid around the marks is on average -0.16, -0.34, -0.50 voxels (z, y, x) from them."
+  - "value left at its default, class: a marked voxel holds the table's class code (1 astrocyte, 2 pyramidal neuron, 3 unknown, per the README and the record), read from the column named class; pred_id, probability and validated are not read. All 12 points of this patch are class 1."
+  - "no radius: the table states an annotated cell centre and no size, and the record's encoding is points-table. A point is one voxel, so background means 'no annotated centre here', not 'no cell', and a sample must be taken where the points are."
+  - "label_key proofread-cell-points: annotations.source proofread -> proofread; the rows are cell centres of three cell types (astrocyte, pyramidal neuron, unknown) -> cell; encoding points-table -> points. Unchanged from the draft."
+  - "segmentation_type semantic: a marked voxel holds a class id, not an id of its own; the binding schema has no points type."
+  - "the label dtype warning is expected: the record gives the table's dtype as unknown; the painted class codes are uint8."

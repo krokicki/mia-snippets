@@ -1,0 +1,11 @@
+name: zarr2-zip-instance-masks-i635
+spec_version: 1
+summary: One plain (non-NGFF) Zarr v2 array whose store is a directory inside a zip (FISBe's <sample>.zarr/volumes/raw and volumes/gt_instances), read chunk member by chunk member in as few requests as that takes - short members (a whole FISBe label array) cut out of range reads of the zip that they share, longer ones (raw chunks) staged one by one, four at a time; stored and deflated members. The store names no axes - czyx / zyx / yx by rank, or params.axes; voxel size None. With instance_masks the c axis is a stack of per-object masks (FISBe's one binary mask per neuron) and the array is presented without it as integer instance ids, id = mask index + 1, the lowest id winning where masks overlap. null, blosc (any inner codec and shuffle), zlib, gzip or zstd chunks, keys with . or / separators; a chunk member the zip lacks reads as fill_value. One array per binding entry, no globs; a url that names no array is refused with the zip's arrays listed.
+formats: [zarr]
+containers: [zip]
+params:
+  axes: {type: str, required: false, doc: "one letter of c, z, y, x per array dimension, in storage order (e.g. zyxc); the default is yx / zyx / czyx by rank, since a plain Zarr array names no axes. An array of another rank, or axes that do not fit, are refused with the array's shape and chunks; reason required in binding"}
+  instance_masks: {type: bool, required: false, doc: "true for a label stored as one mask per object along the axis named c (shape (objects, z, y, x), each mask zero outside its object): the array is then presented without c, as instance ids of the smallest unsigned type that holds them, id = mask index + 1 and 0 where no mask is set; a voxel inside several masks gets the lowest of their ids. Default false: the array as stored, c included, of which a label crop shows mask 0 alone. Refused, with the array's axes and shape, on an array without a c axis or of a float type"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-10875063-fisbe-fly-neurons-mcfo]
+supersedes: null

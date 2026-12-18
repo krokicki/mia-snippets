@@ -1,0 +1,40 @@
+record: zenodo-1220711-l23-axon-projections
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: e167a3f4194f0a7cbdae173d81c20253d9bb1225
+raw:
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/1220711/files/AV203.zip::AV203/AV203_stack.tif
+  params:
+    axes: zcyx
+labels:
+- snippet: imagej-roi-zip-tiff-stack-planes-i872
+  urls:
+  - https://zenodo.org/records/1220711/files/AV203.zip::AV203/AV203_ROI_Box.zip
+  - https://zenodo.org/records/1220711/files/AV203.zip::AV203/AV203_stack.tif
+  params:
+    exclude: [bregma]
+    classes: [TeA, PM, PP, PL1, PL2, wM1, wS1, wS2, AM, CM, striatum]
+  pairs_with: 0
+  label_key: manual_gt-projection_area-semantic
+  segmentation_type: semantic
+- snippet: imagej-roi-zip-tiff-stack-planes-i872
+  urls:
+  - https://zenodo.org/records/1220711/files/AV203.zip::AV203/AV203_ROI_Point.zip
+  - https://zenodo.org/records/1220711/files/AV203.zip::AV203/AV203_stack.tif
+  params:
+    exclude: [bregma]
+    classes: [TeA, PM, PP, PL1, PL2, wM1, wS1, wS2, AM, CM, striatum]
+  pairs_with: 0
+  label_key: manual_gt-projection_area-points
+  segmentation_type: semantic
+reasons:
+- "raw: unchanged from the draft. axes zcyx: the ImageJ hyperstack stores the 52 coronal sections as frames (tifffile TCYX, 52 x 2 x 2848 x 4172); the record's alignment_notes call them the z-stack and the ROIs name them by frame, so T is bound as z. Only AV203 is bound; AV198, AV199, AV201 and AV202 have the same layout and can be added as further raw entries with their own labels."
+- "labels with imagej-roi-zip-tiff-stack-planes-i872, written for this issue: the draft's imagej-roi-zip-tiff-grid refuses the rectangles and puts every ROI on one yx plane, and tiff-imagej-points takes loose .roi files on a single-plane TIFF. The new snippet draws each ROI on the plane its header names, so both labels are zyx (52, 2848, 4172) on the raw's grid."
+- "labels, plane: every ROI of both sets carries a hyperstack position (channel c, slice 1, frame t) and no stack position; frame t is plane t - 1. The ROIs lie on frames 15, 27, 33, 36, 40 and 50, and the atlas overlays beside them are named s15_wM1.pdf, s27_AM.pdf, s33_striatum.pdf, s36_wS2_wS1_CM.pdf, s40_PM_PL1_PL2_TeA.pdf and s50_PP.pdf: section and areas agree with frame and ROI names for all eleven. The ROI's channel is not used (a label has no c axis)."
+- "labels, exclude [bregma]: bregma.roi is in both sets a rectangle over the whole section (x 12..4158, y 6..2848) on frame 26; it marks the section at bregma, a reference and not a projection area, and would cover 11.8 million pixels of plane 25. The name is as this zip stores it (the other mice have 'Bregma')."
+- "labels, classes [TeA, PM, PP, PL1, PL2, wM1, wS1, wS2, AM, CM, striatum]: the ROI names are area names, the same eleven in both sets and in the ROI zips of all five mice, so a pixel holds the 1-based position of its area in this list (TeA 1 .. striatum 11) and the ids mean the same area in the box label, the point label and every mouse. The order is the record's (alignment_notes), with CM and striatum, which the record does not name, behind it. Without classes the ids would be positions in each zip, which differ between the two sets."
+- "segmentation_type semantic for both labels, which follows from classes: a pixel holds its area's class id, not an id of its own. The draft had instance, with ids in zip order."
+- "label 0 (box set): 9 polygons of 4 or 5 vertices and the rectangle wM1, filled: 1,196,861 pixels on planes 14, 26, 32, 35, 39 and 49, 47,456 to 221,524 per area. CM and wS1 overlap in 4,340 pixels, which CM (later in the zip) keeps. label_key manual_gt-projection_area-semantic: annotations.source manual, class projection_area from the record's 'FIJI ROI files marking axonal projection areas'; the draft's key ended in -instance."
+- "label 1 (point set): 11 single points, one pixel each (radius left at 0: the ROI holds a position and no extent), on the same six planes, each on the plane of the box-set area of its name. Background means 'no point here'. label_key manual_gt-projection_area-points as in the draft."
+- "the label dtype warning is expected: the record gives the ROI sets' dtype as unknown; the painted ids are uint16."

@@ -1,0 +1,68 @@
+record: zenodo-17088532-cellfmcount-neural-progenitor-nuclei
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 20df43711d40a249908501141bacacc818462ecd
+raw:
+# raw 0: the 3,023 images, (3023, 1200, 1600) uint16: 1,630 grey 8-bit, 520 grey 12-bit, 733 palette, 140 RGB
+- snippet: tiff-grey-palette-rgb-zip-canvas-csv-points-i1046
+  urls: ["https://zenodo.org/records/17088532/files/cellfmcount.zip"]
+  params: {glob: "dataset/img/*.tiff", canvas: [1200, 1600], dtype: uint16, rgb_spread: 1}
+labels:
+# label 0: the cell points of raw 0 as row numbers, (3023, 1200, 1600) uint32
+- snippet: tiff-grey-palette-rgb-zip-canvas-csv-points-i1046
+  urls: ["https://zenodo.org/records/17088532/files/cellfmcount.zip"]
+  params: {glob: "dataset/img/*.tiff", points: "dataset/ground_truth/*.csv", canvas: [1200, 1600], margin: 2}
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: instance
+reasons:
+- 'tiff-grey-palette-rgb-zip-canvas-csv-points-i1046 for both arrays instead of the draft''s
+  tiff-grey-lut-zip-canvas-glob-i493 (refuses the RGB files) and png-mask-csv-points-tiff-grid (one table on one
+  image as yx): one snippet reads the images and their point tables, so both arrays have the same key order, the
+  same canvas and the same placement. The whole set is bound, one image per z plane (record dimensionality 2D:
+  z is a stack of independent images, not depth)'
+- 'what the files are, read from every member of the zip (more kinds than the two the match report saw): 1,630
+  grey 8-bit (MINISBLACK; 1,392 of 1200x1600, 238 of 600x800), 520 grey with 12-bit packed samples (QCapture
+  Pro, 1001x1001, values 11..2252), 733 8-bit palette (533 of 1036x1391, 200 of 1040x1392) and 140 8-bit RGB
+  (119 of 1036x1391, 19 of 447x600, 2 of 1200x1600; saved by Photoshop). All single-page and uncompressed, in
+  deflated members. The kinds follow no name pattern, so one glob takes them all'
+- 'palette files are read as their stored indices: all 733 carry one colormap, the plain grey ramp (entry i =
+  i * 256, red = green = blue), so an index is the grey level the file shows. The snippet reads a palette only
+  under that ramp and raises on any other colormap'
+- 'RGB files are read as one grey value, the record''s channels 1: 137 of the 140 have red = green = blue at
+  every pixel, and 2248.tiff has a fourth sample, alpha, 255 throughout. rgb_spread 1 because 1200.tiff has green
+  one level below red = blue at 352 of its 1,920,000 pixels and 1210.tiff at 1 pixel (both Photoshop 25.11);
+  the value is the middle sample, which there is red = blue. Without it those two planes raise. No file has a
+  larger difference; a colour picture would still raise'
+- 'dtype uint16 and not the record''s uint8 (smoke warns): the record probed one palette file, and 520 of the
+  images are 12-bit. The 8-bit files keep their values 0..255 beside them; nothing is rescaled, and a crop is of
+  one image'
+- 'glob dataset/img/*.tiff and points dataset/ground_truth/*.csv: the record''s path patterns, anchored at their
+  folders. Default key (the base name without its extension, digit runs as numbers): img/<id>.tiff pairs with
+  ground_truth/<id>.csv, 3,023 to 3,023 (ids 0..3024 without 195 and 1280, so plane k is the k-th id, not id k)'
+- 'canvas [1200, 1600] on both arrays: the largest height and width of the six image sizes, as the snippet
+  measured it when opened without canvas and dtype (harness smoke reported [3023, 1200, 1600] for both arrays).
+  It is stated so that a job does not take the whole zip (1,715,550,370 bytes) to open the arrays: smoke with
+  it fetched 3,225,762 bytes. Each image sits unchanged in the centre of its plane with 0 around it and its
+  points are placed the same way; 21.7% of the array is fill, which is not data and cannot be told from data by
+  its value (25% of the image pixels are 0). A human should decide whether crops that hold canvas beside an
+  image are wanted'
+- 'X,Y are read as the 0-based column and row of the image, the snippet''s fixed reading, checked on all 431,321
+  points of the 2,505 tables with rows (518 are header-only: planes of zeros): the smallest X is 0 in 5 tables and the smallest Y is 0 in
+  5, and X never equals the width; read as 0-based 4 points lie outside their image, read as 1-based 14 would.
+  With X and Y exchanged 1,705 tables would have points outside. Every row is two whole numbers, and every
+  table''s row count equals cell_count in metadata.csv'
+- 'margin 2: the 4 points outside their image are a click one or two pixels past the border - 1186.csv row 50
+  (971,-1), 1285.csv row 39 (1151,-2), 1416.csv row 63 (333,-2), 1401.csv row 154 (1206,1200 on height 1200) -
+  and are put on the nearest edge pixel so that each table keeps its count. Without it those four planes raise'
+- 'ids: each point''s pixel holds its 1-based row number in its table (at most 2,546), uint32; one pixel per
+  point. 161 points in 93 tables share a pixel with a later row and are overwritten by it. label_key
+  manual_gt-cell-points and segmentation_type instance as in the draft: manual dot annotations at cell centres,
+  encoding points-table'
+- 'voxel size: the snippet states None and the record''s voxel_size_nm is null; the set mixes 20x and 40x
+  objectives, and the files'' resolution tags are print sizes (300 or 450 per inch, or none)'
+- 'tested: all 3,023 planes of both arrays read through the snippet equal a decoding of every member that uses
+  neither tifffile nor the snippet; 2459.tiff (RGB) was read after 2330.tiff (palette) and before it again.
+  From zenodo.org: harness smoke ok (3,225,762 bytes); harness crop --n 4 wrote 4 crops whose overlay points lie
+  on nuclei'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

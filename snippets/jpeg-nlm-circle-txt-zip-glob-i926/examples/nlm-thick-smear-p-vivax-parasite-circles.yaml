@@ -1,0 +1,87 @@
+record: nlm-thick-smear-p-vivax-parasite-circles
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: jpeg-zip-glob
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThickBloodSmearsPV/NIH-NLM-ThickBloodSmearsPV.zip
+  params:
+    glob: NIH-NLM-ThickBloodSmearsPV/All_PvTk/*/*.jpg
+labels:
+- snippet: jpeg-nlm-circle-txt-zip-glob-i926
+  urls:
+  - https://data.lhncbc.nlm.nih.gov/public/Malaria/NIH-NLM-ThickBloodSmearsPV/NIH-NLM-ThickBloodSmearsPV.zip
+  params:
+    glob: NIH-NLM-ThickBloodSmearsPV/All_PvTk/*/*.jpg
+    image_folder: All_PvTk
+    annotation_folder: All_annotations
+    classes: [Parasitized]
+  pairs_with: 0
+  label_key: manual_gt-parasite-points
+  segmentation_type: instance
+reasons:
+- >-
+  raw, the draft's: jpeg-zip-glob over the record's zip, glob NIH-NLM-ThickBloodSmearsPV/All_PvTk/*/*.jpg
+  (record technical.arrays path_pattern), anchored at the folder and ending in .jpg so that the Thumbs.db of
+  each of the 150 patient folders is left out; zcyx [3014, 3, 3024, 4032], z a stack of independent photos
+  (record dimensionality 2D). Checked on every file while testing, not only the first: the frame headers of all
+  3,014 JPEGs give 4032 wide, 3024 high, 8 bit, three components, so no image differs from the first
+- >-
+  label with jpeg-nlm-circle-txt-zip-glob-i926 instead of the draft's jpeg-nlm-gt-txt-zip-glob-krokicki-55,
+  which was bound only to record its error (it wants Img/ and GT/ siblings and Polygon or Point lines): the
+  new snippet reads the same NLM line format (line 1 n,width,height, then
+  id,class,comment,shape,n_points,coordinates) from parallel folder trees and draws Circle and Polygon lines
+- >-
+  urls and glob of the label are those of the raw it pairs with: the snippet lists and sorts the image members
+  as jpeg-zip-glob does, so z index k of the label is the annotation of z index k of the raw
+- >-
+  image_folder All_PvTk and annotation_folder All_annotations: the annotation of
+  NIH-NLM-ThickBloodSmearsPV/All_PvTk/<patient>/<stem>.jpg is
+  NIH-NLM-ThickBloodSmearsPV/All_annotations/<patient>/<stem>.txt (record alignment_notes; the snippet's error
+  without them names this pair, the only folder beside the images' that holds .txt files). The zip's listing
+  shows what the record's one sampled pair could not: 1,210 of the 3,014 annotation files (all files of 60
+  patient folders) are named without the underscore of the image name, 20190502110341.txt for
+  20190502_110341.jpg. The snippet takes <stem>.txt and otherwise the stem without its underscores; with that
+  every image has exactly one annotation file and none is left over. It raises at open for an image without
+  one, with two, or for a file that two images would share
+- >-
+  classes [Parasitized]: the record's one class (technical.arrays classes), and the only class name in the
+  files, read on all 3,014 while testing (43,101 lines). No white blood cell lines exist in this set; the
+  snippet raises at read for a class that is in neither classes nor skip, so one would not be dropped unseen
+- >-
+  what is drawn: each Circle line (43,042; 2 points, the centre and one point on the circumference) as the
+  filled disc of its own radius, the distance between the two points (6 to 144 pixels, median 40), and not as
+  a centre point. The radius is what the annotator drew around the parasite and differs from parasite to
+  parasite, so the disc carries what the file says; it holds the parasite with a margin and is not its
+  outline. 59 lines in 45 files are Polygon lines of the same class (8 to 23 corners), which the record's one
+  sampled file did not show; they are filled in the same array. Where shapes overlap (0.08 % of the labelled
+  pixels) the smaller is on top. Every one of the 43,101 objects has pixels in its plane
+- >-
+  label_key manual_gt-parasite-points and segmentation_type instance, the draft's (annotations.source manual
+  -> manual_gt; the lines mark Plasmodium vivax parasites -> parasite; record encoding points-table ->
+  points): a pixel holds the object's 1-based line number in its annotation file, 1 to 98 objects per image,
+  restarting in every plane. A reviewer who reads the annotators' discs as extents rather than as markers may
+  prefer another key; the pixels are the same
+- >-
+  placement checked on the data: coordinates are used as written, x the column and y the row of the JPEG as
+  stored (as libjpeg decodes it, EXIF orientation not applied). Line 1 is n,4032,3024 in all 3,014 files, the
+  frame headers' width and height, and n is the number of lines in each; the snippet checks both, and each
+  image's frame header, on every plane it reads. The photos carry EXIF orientation 8 (3,013) or 6 (one,
+  PvTk4/20190410_170828.jpg), which a viewer applies and the annotation files do not: centre x reaches 3670,
+  past the 3024 of the upright view. All centres, circumference points and corners lie inside the stored grid
+  (centre x 629..3670, y 81..2977) and no disc reaches the border. Overlays of PvTk100/20190709_171448,
+  PvTk4/20190410_170828 (the orientation 6 file), PvTk101/20190711_153232 (a polygon) and
+  PvTk21/20190502_110341 (paired by the name without underscore) show each circle around a parasite. Purple
+  stain (mean of red and blue minus green) under the labels on 40 planes spread over the set: 46.8 as placed
+  against 27.3 mirrored in x, 28.6 mirrored in y, 26.0 rotated 180 degrees, 28.2 moved 150 pixels and 27.7
+  over the field of view, the labels as placed being the highest on every one of the 40 planes, so there is no
+  flip, transpose or offset
+- >-
+  the drawing checked on the data: all 3,014 planes read whole equal an independently written drawing of the
+  same files pixel for pixel, and 2,416 region reads equal the same cuts of their plane
+- >-
+  voxel size: the snippets report None (neither the JPEGs nor the annotation files state one); the record
+  found none either (smartphone photos through the eyepiece of a 100x microscope)
+- >-
+  warning expected from smoke: label dtype uint16 against the record's 'unknown', which is what the record
+  gives for an annotation table

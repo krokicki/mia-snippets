@@ -1,0 +1,238 @@
+record: zenodo-8188948-odt-sh-sy5y-segmentation
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: b87beeee3431c3dc553ac55a0401974c5f714bb0
+raw:
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_1.mat
+  params:
+    key: RECON
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_2.mat
+  params:
+    key: RECON
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_3.mat
+  params:
+    key: RECON
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_4.mat
+  params:
+    key: RECON
+labels:
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_1.mat
+  params:
+    key: maskCellpose
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_1.mat
+  params:
+    key: maskManual
+    column: Nucleoli
+  pairs_with: 0
+  label_key: unknown-nucleoli_manual-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_1.mat
+  params:
+    key: maskManual
+    column: LS
+  pairs_with: 0
+  label_key: unknown-lipid_structure_manual-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_1.mat
+  params:
+    key: maskODTSAS
+    column: Cell
+  pairs_with: 0
+  label_key: unknown-cell_odtsas-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_1.mat
+  params:
+    key: maskODTSAS
+    column: Nucleoli
+  pairs_with: 0
+  label_key: unknown-nucleoli_odtsas-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_1.mat
+  params:
+    key: maskODTSAS
+    column: LS
+  pairs_with: 0
+  label_key: unknown-lipid_structure_odtsas-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_2.mat
+  params:
+    key: maskCellpose
+  pairs_with: 1
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_2.mat
+  params:
+    key: maskManual
+    column: Nucleoli
+  pairs_with: 1
+  label_key: unknown-nucleoli_manual-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_2.mat
+  params:
+    key: maskManual
+    column: LS
+    ids: true
+  pairs_with: 1
+  label_key: unknown-lipid_structure_manual-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_2.mat
+  params:
+    key: maskODTSAS
+    column: Cell
+  pairs_with: 1
+  label_key: unknown-cell_odtsas-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_2.mat
+  params:
+    key: maskODTSAS
+    column: Nucleoli
+  pairs_with: 1
+  label_key: unknown-nucleoli_odtsas-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_2.mat
+  params:
+    key: maskODTSAS
+    column: LS
+  pairs_with: 1
+  label_key: unknown-lipid_structure_odtsas-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_3.mat
+  params:
+    key: maskCellpose
+    ids: true
+  pairs_with: 2
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_3.mat
+  params:
+    key: maskManual
+    column: Nucleoli
+  pairs_with: 2
+  label_key: unknown-nucleoli_manual-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_3.mat
+  params:
+    key: maskManual
+    column: LS
+  pairs_with: 2
+  label_key: unknown-lipid_structure_manual-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_3.mat
+  params:
+    key: maskODTSAS
+    column: Cell
+  pairs_with: 2
+  label_key: unknown-cell_odtsas-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_3.mat
+  params:
+    key: maskODTSAS
+    column: Nucleoli
+  pairs_with: 2
+  label_key: unknown-nucleoli_odtsas-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_3.mat
+  params:
+    key: maskODTSAS
+    column: LS
+  pairs_with: 2
+  label_key: unknown-lipid_structure_odtsas-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_4.mat
+  params:
+    key: maskCellpose
+    ids: true
+  pairs_with: 3
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: mat73-variable-table-column-i900
+  urls:
+  - https://zenodo.org/records/8188948/files/REC_SH-SY5Y_4.mat
+  params:
+    key: maskODTSAS
+    column: Cell
+    ids: true
+  pairs_with: 3
+  label_key: unknown-cell_odtsas-semantic
+  segmentation_type: binary
+reasons:
+- 'snippet mat73-variable-table-column-i900: the four files are MATLAB v7.3 MAT-files (HDF5 behind a 512-byte
+  header) at plain Zenodo URLs, read by range. It reads a numeric variable by name, the array in a cell of a
+  MATLAB table by table and column, and presents a mask stored as a MATLAB double as integers; no other catalog
+  snippet does the last two (hdf5-zip-member-krokicki-134 failed with "label 2: dtype float64 is not an integer
+  type" and cannot name an array under /#refs#)'
+- 'key RECON for raw and maskCellpose for the first label of each file: the top-level variables the record''s
+  technical.arrays name (RECON single, maskCellpose the binary Cell mask of Cellpose, same file and shape)'
+- 'key maskManual / maskODTSAS with column Nucleoli, LS, Cell: the two MATLAB tables of masks the record''s
+  alignment_notes and the Zenodo description name ("Access a particular 3D binary mask from maskManual and
+  maskODTSAS tables, using the following names: Cell, Nucleoli, LS", cellMask = maskODTSAS.Cell{1}). The columns
+  bound are the ones each file has, from the snippet''s key error: maskManual has Nucleoli and LS in files 1 to 3
+  (no Cell) and is absent from file 4; maskODTSAS has Cell, Nucleoli, LS in files 1 to 3 and only Cell in file 4.
+  Every one is a logical or double volume of its file''s RECON shape'
+- 'row left out: each table has one row'
+- 'ids true on maskCellpose of files 3 and 4, on maskManual LS of file 2 and on maskODTSAS Cell of file 4: those
+  four are MATLAB doubles (float64) in the snippet''s key error, where the same variable is a logical (uint8) in
+  the other files; a label must be of an integer type, and the snippet refuses a value that is not whole. The
+  others are logical and read as stored'
+- 'axes left at the snippet''s default for a MATLAB volume (stored zxy, presented zyx): the record states no axis
+  order (axes null). Raw and labels of a file come from that file through the same order, so they agree whatever
+  it is; that MATLAB''s third dimension is the optical axis rests on the masks measured through the snippet
+  (README): the cell is thinnest along it'
+- 'one raw per file with its labels: the volumes are cubes of different sizes (802, 736, 654, 680 per side), so
+  they are separate arrays'
+- 'label_key: provenance unknown because annotations.source is mixed (the draft''s rule), although the Zenodo
+  description says which mask is manual (maskManual) and which a program''s (Cellpose, ODT-SAS); encoding binary
+  -> semantic, segmentation_type binary. unknown-cell-semantic for maskCellpose is the draft''s. A raw has up to
+  six masks and two of them are of the class Cell, so the table masks carry their table in the class slug
+  (nucleoli_manual, lipid_structure_manual, cell_odtsas, nucleoli_odtsas, lipid_structure_odtsas; LS is the
+  deposit''s short for lipid structures): these slugs are this binding''s wording and should be reviewed'
+- 'voxel size: none bound. The files state dx, the sample size in XY in micrometres (0.14494, 0.18475, 0.14822,
+  0.19997 for files 1 to 4), and nothing for z, so the snippet reports voxel_size_nm None'

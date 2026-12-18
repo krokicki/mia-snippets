@@ -1,0 +1,9 @@
+name: nd2-zstack-qpdata-instances-i686
+spec_version: 1
+summary: One Nikon ND2 z stack (NIS-Elements Ver3.0 chunk container, uncompressed 8- or 16-bit frames) from a zip member or a plain URL as zcyx, its frames stacked along z after the file's own experiment says they are the positions of one z stack loop, with the loop's z step as the z voxel size; and the QuPath .qpdata that outlines objects on that stack as a zyx label of instance ids - every annotation and detection without a class is filled on the z plane its ROI names, with an id of its own (uint16, file order). The first bytes say which of the two a file is. ND2 container and Java object stream are parsed by the snippet; nothing is deserialized.
+formats: [nd2, other]
+containers: [zip, http]
+params: {}
+requires: [numpy]   # no nd2 package and no Java serialization reader on the allowlist: both are parsed in snippet.py
+tested_on: [zenodo-14873352-neuropal-celegans-qupath-neuron-masks]
+supersedes: null

@@ -1,0 +1,12 @@
+name: csv-column-class-hdf5-planes-i934
+spec_version: 1
+summary: "One column of a CSV table (a header row, then one row per image) as a per-plane class label on the grid of an HDF5 stack of images: the urls are the table and then the HDF5 file, whose rank 3 dataset `dataset` is asked only for its stored shape; plane k of the label, zyx [rows, height, width] as hdf5-zip-member-krokicki-134 presents the stack, is filled with the class of data row k, the 1-based position of the row's value of `column` in `classes` (so a class the table codes 0 keeps an id). The table must have as many data rows as the stack has planes, and a value of the column that `classes` does not list is refused with every value and its rows."
+formats: [csv, hdf5]
+containers: [http, zip, s3]
+params:
+  column: {type: str, required: false, doc: "the header of the table's column that holds each image's class, e.g. 'strata'. Needed: left out, or not a header of the table, the error lists every column with the values it holds and the rows of each (a column of many values with their number and range), which shows which column is a class and which an identifier or a split"}
+  classes: {type: list, required: false, doc: "the values of `column` in class id order, each once, as the table writes them (whole numbers or words), e.g. [0, 1, 2, 3]: a plane holds the 1-based position of its row's value in this list, because 0 is 'no class' to the harness, so the table's 0 is id 1, its 1 id 2 and so on. Needed, and every value the column holds must be listed: left out, or with a value of the column missing, the error lists every value with its number of rows. A listed value that no row has is allowed and marks nothing. Say in the reasons what each value means and where that is written; reason required in binding"}
+  dataset: {type: str, required: false, doc: "HDF5 path of the stack of images the table's rows describe, e.g. 'sections': the dataset the paired raw reads with hdf5-zip-member-krokicki-134 (its `key`). The label takes its stored shape, never its pixels. It must be rank 3 with the image as its first stored dimension, as many as the table has data rows. May be left out for a file that holds one array of numbers; otherwise, or when it does not fit, the error lists the file's numeric datasets with dtype and stored shape"}
+requires: [numpy, h5py]
+tested_on: [dryad-rg58m-rcm-skin-strata-sections]
+supersedes: null

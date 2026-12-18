@@ -1,0 +1,87 @@
+record: figshare-31634557-hek293-fucci-timelapse-tracks
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 37def1275ef0979cb152afa34bf35dbb3ffb5331
+raw:
+- snippet: tiff-zip-member-timepoint
+  urls:
+  - https://ndownloader.figshare.com/files/62617384
+  params:
+    axes: tcyx
+    t: 0
+- snippet: tiff-zip-member-timepoint
+  urls:
+  - https://ndownloader.figshare.com/files/62617384
+  params:
+    axes: tcyx
+    t: 47
+- snippet: tiff-zip-member-timepoint
+  urls:
+  - https://ndownloader.figshare.com/files/62617384
+  params:
+    axes: tcyx
+    t: 95
+labels:
+- snippet: trackmate-xml-spot-polygons-frame-i1017
+  urls:
+  - https://ndownloader.figshare.com/files/62617381
+  - https://ndownloader.figshare.com/files/62617384
+  params:
+    t: 0
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: trackmate-xml-spot-polygons-frame-i1017
+  urls:
+  - https://ndownloader.figshare.com/files/62617381
+  - https://ndownloader.figshare.com/files/62617384
+  params:
+    t: 47
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: trackmate-xml-spot-polygons-frame-i1017
+  urls:
+  - https://ndownloader.figshare.com/files/62617381
+  - https://ndownloader.figshare.com/files/62617384
+  params:
+    t: 95
+  pairs_with: 2
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw: tiff-zip-member-timepoint with axes tcyx, as in the draft. The ImageJ header says zcyx (channels=3, slices=96,
+  288 images), but the 96 planes are time points: the TrackMate document made on this file says nslices 1 and nframes
+  96, and the record''s alignment_notes say the same (imaged every 15 min for 24 h). Measured here: with the planes
+  read as time points, TrackMate''s own per-spot sums (TOTAL_INTENSITY_CH1..3) are reproduced exactly from channels
+  0, 1, 2 of frame t for all 7985 spots that lie inside the image, and for none of the 7817 of frames 1..94 with
+  the channels rolled or on a neighbouring frame.'
+- 't 0, 47 and 95, the file bound three times: the first, the middle and the last of the 96 frames (0, 11.75 and
+  23.75 h), since an array has no time axis and neighbouring frames show nearly the same cells. The draft bound
+  t 0 only; any t in 0..95 reads the same way. Each label has its raw''s t.'
+- 'label with trackmate-xml-spot-polygons-frame-i1017, written for this issue: no catalog snippet reads a TrackMate
+  XML with outlines (the draft''s tgmm-xml-points-tiff-stack-krokicki-126 was a placeholder and refuses the root
+  <TrackMate>). urls are the XML and the raw''s TIFF; of the TIFF only the header is read, to check that the document
+  is of its grid (377 rows, 437 columns, an axis of 96).'
+- 'the document''s frame t is the raw''s time point t, counted from 0, x is the column and y the row, and a whole
+  number is a pixel''s centre: filled by the snippet''s rule, every one of the 8027 spots has the pixel count TrackMate
+  recorded for it (TOTAL_INTENSITY / MEAN_INTENSITY) and the 7985 inside the image have its three channel sums on
+  frame t exactly; none has with x and y exchanged, with the outline moved half a pixel either way, or (the 7817
+  of frames 1..94) on the frame before or after or with the channels rolled.'
+- 'ids left out (spot): a pixel holds its spot''s ID + 1, so each outline of a frame is one instance (56, 81 and
+  114 ids in the frames 0, 47 and 95; the IDs run 2001..10046, the label is uint16). TRACK_ID was not chosen: the
+  tracks have 19 divisions, after which both daughters carry their mother''s TRACK_ID, and daughters touch, so two
+  cells would read as one instance; untracked cells have none at all. The lineage of label id k is in the document''s
+  edges of spot k - 1.'
+- 'spots left out (visible): every spot that passes the document''s own spot filters, 7987 of 8027. The 357 of them
+  outside the filtered tracks (273 in the 64 tracks the track filter drops, 84 in no track) are painted too: the
+  track filter is on TOTAL_DISTANCE_TRAVELED (> 64.3 pixels), which says how far a cell moved and not whether it
+  is one, and drawn over the brightfield channel of frame 95 their outlines lie on cells as the others do, many
+  at the image''s border. Left as background they would mark cells as not cells. They are smaller (median AREA 309
+  and 248 pixels against 465), so some may be parts of cells; spots: filtered leaves them out. The 40 spots with
+  VISIBILITY 0 (median AREA 74) are not painted: the document''s QUALITY and RADIUS filters reject them.'
+- 'label_key unknown-cell-instance and segmentation_type instance, unchanged from the draft: the outlines are Cellpose
+  masks of whole cells (custom BrightfieldModel, contours simplified by TrackMate) in a file named ''corrected'',
+  so partly curated: source mixed -> unknown. Background 0 means no spot of the document here; the outlines are
+  a model''s, not ground truth drawn by hand.'
+- 'the label dtype warning is expected: the record gives the label''s dtype as ''unknown''; the painted ids are
+  uint16.'

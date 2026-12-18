@@ -1,0 +1,23 @@
+record: s-biad962-arabidopsis-root-cell-masks
+record_commit: 6b3374b7d91cbce3c6131d2b670060c8e307520a
+snippets_commit: 6ab918ad58bfcf0fadd48ff41ea66582029c95a9
+raw:
+  - snippet: czi-zstack-tiff-mask-zgrid-i864
+    urls:
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/425/S-BIAD425/Files/Venus/Venus_rep1/raw/Ler/Ler_FLCVenus_root1.czi"
+    params: {}
+labels:
+  - snippet: czi-zstack-tiff-mask-zgrid-i864
+    urls:
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/962/S-BIAD962/Files/S-BIAD425/segmentations/Venus_rep1/corrected_segmentations/Ler_FLCVenus_root1.tif"
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/425/S-BIAD425/Files/Venus/Venus_rep1/raw/Ler/Ler_FLCVenus_root1.czi"
+    params: {}
+    pairs_with: 0
+    label_key: proofread-cell-instance
+    segmentation_type: instance
+reasons:
+  - "raw url is the source CZI that annotation_file_list.tsv (column Source image) and the record's technical.sample.urls give for this mask, at its ftp.ebi.ac.uk path (the list names www.ebi.ac.uk/biostudies/files/S-BIAD425/..., the same file under biostudies/fire/S-BIAD/425/S-BIAD425/Files/)"
+  - "raw with czi-zstack-tiff-mask-zgrid-i864, no params: the CZI is one scene with 76 uncompressed Gray8 subblocks, one per (channel, z), read by byte range as czyx (2, 38, 512, 1024) uint8, voxel size x/y 345.94 nm, z 500 nm from the CZI's Scaling, all as the record states. Both channels are kept, as the record counts them (channels 2): by the file's own channel list 0 is ChS1 (excitation 514 nm, detection 518-535 nm: FLC-Venus) and 1 is Ch2 (detection 611-656 nm: the propidium iodide cell walls, which the mask outlines follow)"
+  - "label urls are the mask TIFF and its CZI again: the mask has 55 pages of 512x1024 and the CZI 38 z planes of 512x1024, and the harness needs a label on its raw's grid. The snippet reads the CZI's header, directory and metadata for the grid, no CZI pixel, and gives raw plane z the mask page floor((z + 0.5) * 55 / 38), whole pages and no interpolation"
+  - "why the 55 pages span the 38 planes: 38 * 500 nm / 345.94 nm = 54.92, so the mask was made on the stack resampled along z to the xy pixel size (the snippet refuses a page count further than one from that). The deposit does not say so; it holds for all 37 pairs of annotation_file_list.tsv (pages = round(planes * 500 / 345.94) for every one, same 512x1024), and in this pair the mask page whose cell borders best match the wall channel of raw plane z is the page the rule gives for 24 of the planes 6 to 37 and one page off for the other 8 (planes 0 to 5, at the root's surface, give no clear best page)"
+  - "label_key proofread-cell-instance is the draft's (downloads.json labels); segmentation_type instance from the record's encoding instance-ids (uint16, 1629 values in the sampled mask)"

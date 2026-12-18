@@ -1,0 +1,10 @@
+name: tiff-grey-or-palette-stored-glob-i932
+spec_version: 1
+summary: TIFF files that hold ONE plane of whole numbers each (one page of one unsigned 8- or 16-bit sample per pixel), grey (MINISBLACK) or palette (PALETTE with a ColorMap) and both kinds mixed in one folder, all of one height, width and type, from zip members or an HTTP directory chosen by glob (or plain URLs), one file per z plane in name order as zyx - the stored sample of a grey page and the stored index of a palette page in one integer array, the colormap never applied and no list of values needed. For label masks saved from ImageJ partly with a colour LUT (palette files, which the grey single-plane snippets refuse) and partly without (grey files, which the palette snippets refuse), where the stored number is the id in both, e.g. per-image instance ids. A palette file whose colormap is a grey scale that falls as the stored value rises (an inverting LUT) raises, since its numbers elsewhere may be displayed greys. The first file's ImageJ calibration, where it has one, is the voxel size in y and x. `count` pins the number of planes. Access is plane; a region's rows are read by range where the pixels are stored raw, a whole plane is its file in one request, a deflated member is staged whole.
+formats: [tiff]
+containers: [zip, http]
+params:
+  count: {type: int, required: false, doc: "the number of planes the array must have, from a complete listing (`harness list`). Open fails on another number and states the number found and the first file names, so a changed or incomplete listing is noticed instead of shifting z; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-10572231-stardist-bf-neutrophils]
+supersedes: null

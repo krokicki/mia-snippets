@@ -1,0 +1,58 @@
+record: zenodo-10462310-birch-pollen-flat-selection
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: 1bba91584ab2261469ebb8b6c89b2799ba6805cb
+raw:
+  # raw 0: the 1086 training grains, 13 pages each: zcyx (14118, 3, 302, 340) uint8
+  - snippet: tiff-colour-pages-zip-folder-class-canvas-i1188
+    urls: ["https://zenodo.org/records/10462310/files/birch_pollen_selection_training_data.zip"]
+    params:
+      glob: "birch_pollen_selection_training_data/Betula_*_train/*.tif"
+      pages: 13
+      canvas: [302, 340]
+      count: 1086
+  # raw 1: the 526 test grains, 13 pages each: zcyx (6838, 3, 206, 224) uint8
+  - snippet: tiff-colour-pages-zip-folder-class-canvas-i1188
+    urls: ["https://zenodo.org/records/10462310/files/birch_pollen_selection_test_data.zip"]
+    params:
+      glob: "birch_pollen_selection_test_data/Betula_*_test/*.tif"
+      pages: 13
+      canvas: [206, 224]
+      count: 526
+labels:
+  # the class of each training grain on the pixels its pages occupy: zyx (14118, 302, 340) uint8
+  - snippet: tiff-colour-pages-zip-folder-class-canvas-i1188
+    urls: ["https://zenodo.org/records/10462310/files/birch_pollen_selection_training_data.zip"]
+    params:
+      glob: "birch_pollen_selection_training_data/Betula_*_train/*.tif"
+      pages: 13
+      canvas: [302, 340]
+      count: 1086
+      classes: {Betula_flat_train: 1, Betula_flat_test: 1, Betula_nonflat_train: 2, Betula_nonflat_test: 2}
+    pairs_with: 0
+    label_key: unknown-pollen-semantic
+    segmentation_type: semantic
+  # the class of each test grain: zyx (6838, 206, 224) uint8
+  - snippet: tiff-colour-pages-zip-folder-class-canvas-i1188
+    urls: ["https://zenodo.org/records/10462310/files/birch_pollen_selection_test_data.zip"]
+    params:
+      glob: "birch_pollen_selection_test_data/Betula_*_test/*.tif"
+      pages: 13
+      canvas: [206, 224]
+      count: 526
+      classes: {Betula_flat_train: 1, Betula_flat_test: 1, Betula_nonflat_train: 2, Betula_nonflat_test: 2}
+    pairs_with: 1
+    label_key: unknown-pollen-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-colour-pages-zip-folder-class-canvas-i1188 for the raws and the labels: the deposit is 1612 multi-page colour TIFFs (13 pages each, 8 bit, JPEG-compressed YCbCr, 3 samples a pixel) of differing height and width, deflated members of two zips, and its only annotation is the class a file's folder stands for. No other snippet reads colour pages of differing size from a zip glob as one array, nor gives a folder's class on such planes (the errors of the five nearest are in issue 1188)"
+  - "two raws, one per zip: the urls are the record's two direct Zenodo file URLs, and the deposit's own training and test parts stay apart, each on its own canvas. glob 'birch_pollen_selection_training_data/Betula_*_train/*.tif' and 'birch_pollen_selection_test_data/Betula_*_test/*.tif' are the record's path_pattern for each zip: the flat and the non-flat folder of each, 456 + 630 and 137 + 389 files (record layout). Files are ordered by member name, so the flat folder's files come first in each array"
+  - "pages 13: every one of the 1612 files has 13 pages (the snippet's statement when opened without pages: 'Page counts: 13 pages in 1086 files' and '13 pages in 526 files'), as the record's shape [13, 242, 260, 3] says of its sample. A file with another count would raise by name when first read"
+  - "z is an index over independent 2D colour planes, not a depth: the 13 consecutive planes of a grain are the 13 pages of its file in file order (z // 13 is the file, z % 13 the page). What the pages are is not documented (TIFF axis Q, Zenodo description; they look like one grain at 13 focus positions), so no spacing is given and the last page of a grain is followed by the first page of the next grain"
+  - "c is R, G, B: the pages are stored as YCbCr JPEG (photometric 6, 2x2 chroma subsampling), which the decoder returns as RGB; uint8 as the record says"
+  - "canvas [302, 340] for the training zip and [206, 224] for the test zip: the files differ in size (record shape_varies), and an array has one shape. Measured by the snippet on every file (its statement when opened without canvas): the training pages are 77 to 302 pixels high and 88 to 340 wide, 1033 of the 1086 files fit 256x256, the tallest is Betula_nonflat_train/41-LiBPA 13.18-13.19 x6000 y6500-0.tif (302x267) and the widest Betula_nonflat_train/69-LiBPA 13.18-13.19 x5200 y1000-0.tif (278x340); the test pages are 76 to 206 high and 88 to 224 wide, the tallest Betula_flat_test/95-KM23B 600-700 60-61 Axioskop 40 Greifswald 0.63 Adapter x800 y12500-1.tif (206x205), the widest Betula_flat_test/85-KM23B 600-700 61-62 Axioskop 40 Greifswald 0.63 Adapter x6800 y7500-0.tif (200x224). These are the smallest canvases that hold every file; each page sits unchanged in the centre of its plane with 0 around it, which is 60% of the training array and 33% of the test array. The 0 is fill, not data: the pictures' own background is light grey"
+  - "count 1086 and 526: the files each glob chooses in the zip's directory (the record's 456 + 630 and 137 + 389), so that a changed zip fails the open instead of shifting z"
+  - "classes: the folder is the class (record alignment_notes: image-level class = folder). Betula_flat_train and Betula_flat_test -> 1 (flat: a grain in equatorial view, suitable for size measurement), Betula_nonflat_train and Betula_nonflat_test -> 2 (non-flat). The record gives the two names without ids, so the ids are this binding's choice; one mapping serves both labels. The id is painted on the whole rectangle a grain's pages occupy on the canvas, on all 13 planes of the grain, and 0 on the fill: it is the class of the picture, not an outline of the grain"
+  - "label_key unknown-pollen-semantic, segmentation_type semantic: two classes of one object type, one class per picture; the record names no annotation source (the deposit is training and test data for an automatic selection, how the folders were sorted is not stated), hence unknown. A human should confirm the key"
+  - "voxel size left null: record voxel_size_nm null, TIFF resolution 1/1 with unit NONE; the snippet reports None"
+  - "staged left false: open reads the two zip directories and a plane costs its file, one zip member of 29 to 232 KB in one request. A job that reads most of the files would do better with staged true (the zips are 116.4 MB and 47.1 MB)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

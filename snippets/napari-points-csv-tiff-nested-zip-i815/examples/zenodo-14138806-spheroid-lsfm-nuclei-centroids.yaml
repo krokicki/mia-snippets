@@ -1,0 +1,30 @@
+record: zenodo-14138806-spheroid-lsfm-nuclei-centroids
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+- snippet: tiff-nested-zip-member-krokicki-241
+  urls:
+  - https://zenodo.org/api/records/14138806/files/dataset_upload.zip/content::dataset_upload/SH-SY5Y/test.zip
+  params:
+    member: test/patches/sample_01/patch_0006.tif
+labels:
+- snippet: napari-points-csv-tiff-nested-zip-i815
+  urls:
+  - https://zenodo.org/api/records/14138806/files/dataset_upload.zip/content::dataset_upload/SH-SY5Y/test.zip::test/points_csv/sample_01/patch_0006.csv
+  - https://zenodo.org/api/records/14138806/files/dataset_upload.zip/content::dataset_upload/SH-SY5Y/test.zip::test/patches/sample_01/patch_0006.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-nucleus-points
+  segmentation_type: instance
+reasons:
+- "raw: unchanged from the draft. tiff-nested-zip-member-krokicki-241 reads the SH-SY5Y test patch test/patches/sample_01/patch_0006.tif inside the nested zip dataset_upload/SH-SY5Y/test.zip (deflated in the outer zip, 84 MB, staged whole); axes left to the file: zyx 46 x 256 x 256 float32, an ImageJ hyperstack, as the record says."
+- "label with napari-points-csv-tiff-nested-zip-i815, written for this issue: the draft's napari-points-csv-zarr3-zip-i731 and zarr2-zip-array-points-csv-i755 mark such a table on a Zarr grid only, and no snippet read a table that is a member of a zip in a zip. The label entry is the patch's table and the TIFF its raw entry reads, both as <outer zip url>::<inner zip>::<member>, so the label has that raw's z, y, x grid (46 x 256 x 256); the inner zip is the file the raw entry stages (no further bytes), and of the TIFF only the header is read."
+- "pairing: points_csv/sample_01/patch_0006.csv annotates patches/sample_01/patch_0006.tif (record alignment_notes; the Zenodo description lists the two folders side by side). Its columns are index, axis-0, axis-1, axis-2, a napari points layer: axis-0, axis-1, axis-2 are z, y, x in voxels of the patch. All 45 points lie inside the grid (z 23 to 44, y 22.7 to 244.5, x 77.0 to 245.3)."
+- "measured on the pixels of all 18 test patches (2430 points), through both snippets' files, on a 3 x 7 x 7 voxel box mean of the raw: the marked voxels read a median of 0.563 against 0.259 at 9000 random voxels, and all but one of the 2430 marks lie above the random median; with y and x exchanged the same points read 0.332, and read as x, y, z 84 % of them fall outside the grid. So the order is z, y, x."
+- "round, not floor: a point marks the voxel floor(coordinate + 0.5), napari's convention for the coordinates it saves (a whole number is the centre of a voxel). z is a whole number on every row and y and x on none, so the two rules differ by at most one voxel in y and x; the nuclei are tens of voxels across and the pixels do not tell the rules apart (box mean 0.563 rounded, 0.561 floored)."
+- "no params: the snippet has none. The draft's value: row is what it always does: a marked voxel holds the point's 1-based row number (the table has no class column; each row is one nucleus centroid), uint16."
+- "one patch of the 18 of test.zip is bound, the draft's. The others bind the same way, one raw entry and one label entry per patch (test/patches/sample_NN/patch_NNNN.tif with test/points_csv/sample_NN/patch_NNNN.csv); all 18 tables, and the 30 of SH-SY5Y/train.zip, open through the label snippet on the TIFF of their own name. The snippet takes no glob: a patch is a stack of its own (the patches overlap in the source image), and joining them along z would make an array whose neighbouring planes are not neighbours."
+- "a point is one voxel: the table states a centroid and no size, and the record's encoding is points-table. Background means 'no annotated centroid here', not 'no nucleus', and planes 0 to 22 of this patch hold no point, so a sample must be taken where the points are."
+- "label_key unknown-nucleus-points: annotations.source is mixed -> unknown; class nucleus (nuclei centroids); encoding points-table -> points. Unchanged from the draft."
+- "segmentation_type instance: a marked voxel holds an id of its own, the row number of its point."
+- "the label dtype warning is expected: the record gives the table's dtype (float64); the painted row numbers are uint16."

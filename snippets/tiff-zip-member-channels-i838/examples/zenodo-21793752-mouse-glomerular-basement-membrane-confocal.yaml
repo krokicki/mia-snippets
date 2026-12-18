@@ -1,0 +1,72 @@
+record: zenodo-21793752-mouse-glomerular-basement-membrane-confocal
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 016df12c54a311f4e065e4aba40e31ff0d712aed
+raw:
+- snippet: tiff-zip-member-channels-i838
+  urls:
+  - https://zenodo.org/records/21793752/files/ds_train.zip::ds_train/NCWM.CKM105.Series004.New.COL4-muation.tif
+  params:
+    channels: [0, 1, 2]
+- snippet: tiff-zip-member-channels-i838
+  urls:
+  - https://zenodo.org/records/21793752/files/ds_test_labeled.zip::ds_test_labeled/Chris/NCWM.BDP669.Series008.Test.Chris.tif
+  params:
+    channels: [0, 1, 2]
+- snippet: tiff-zip-member-channels-i838
+  urls:
+  - https://zenodo.org/records/21793752/files/ds_test_unlabeled.zip::ds_test_unlabeled/NCW.CKM105.Series003.tif
+  params:
+    channels: [0, 1, 2]
+labels:
+- snippet: tiff-zip-member-channel-values-i762
+  urls:
+  - https://zenodo.org/records/21793752/files/ds_train.zip::ds_train/NCWM.CKM105.Series004.New.COL4-muation.tif
+  params:
+    channel: 3
+    values:
+      '0': 0
+      '255': 1
+  pairs_with: 0
+  label_key: manual_gt-glomerular_basement_membrane-semantic
+  segmentation_type: binary
+- snippet: tiff-zip-member-channel-values-i762
+  urls:
+  - https://zenodo.org/records/21793752/files/ds_test_labeled.zip::ds_test_labeled/Chris/NCWM.BDP669.Series008.Test.Chris.tif
+  params:
+    channel: 3
+    values:
+      '0': 0
+      '255': 1
+  pairs_with: 1
+  label_key: manual_gt-glomerular_basement_membrane-semantic
+  segmentation_type: binary
+reasons:
+- 'snippet tiff-zip-member-channels-i838 for the raws: each annotated TIFF is an ImageJ hyperstack ZCYX of 4 uint8
+  channels of which channel 3 is the hand-drawn GBM mask (record: "channel index 3 is the binary GBM mask ...
+  channels 0-2 are the markers"). tiff-zip-member-box-i733 keeps all 4 channels, so the mask would be served as an
+  image channel, or one channel only; this snippet presents the channels a list names as the c axis.'
+- 'channels [0, 1, 2] on the two annotated files: the three marker channels, without the mask. Measured on the
+  staged files: channel 3 stores only 0 and 255 in both (13.46 and 32.11 mean), channels 0-2 store 251 and 224-239
+  distinct values; the snippet''s listing gives channel 3 no ImageJ slice label on any plane and a grey lookup
+  table, channels 0-2 the labels of the acquisition and red, green and blue.'
+- 'channels [0, 1, 2] on the unannotated file: its 3 channels, all markers (record: "3 marker channels, no mask");
+  the snippet takes no file without the list, and the same list gives every raw of the dataset c = 3.'
+- 'Channel order is the file''s, not the slice labels'': the labels number the acquisition''s channels and differ
+  between files (channels 0, 1, 2 are labelled c:1/3, c:2/3, c:3/3 in ds_test_labeled/Chris/NCWM.BDP669.Series008
+  and c:2/3, c:3/3, c:1/3 in ds_train/NCWM.CKM105.Series004 and ds_test_unlabeled/NCW.CKM105.Series003), while the
+  lookup tables are red, green, blue for channels 0, 1, 2 in both annotated files. The file names begin NCWM
+  (annotated) and NCW (unannotated), which reads as Nephrin, Collagen IV, WGA, Mask in file order; that reading is
+  an inference from the names, the record does not state the order.'
+- 'Draft lists one file per file set (the record''s three sample files); the full binding takes the 12 members of
+  ds_train.zip, the 9 of ds_test_labeled.zip (3 sub-volumes x annotators Chris/David/Robin, each label paired
+  with the raw of its own file) and the 62 of ds_test_unlabeled.zip (3 channels, no labels) the same way.'
+- 'labels with tiff-zip-member-channel-values-i762, channel 3: the record says the binary GBM mask is the 4th
+  channel; that snippet returns one channel without a c axis, which a label needs.'
+- 'values {0: 0, 255: 1}: tiff-zip-member-channel-values-i762 opened with values {} reported that channel 3 of
+  ds_test_labeled/Chris/NCWM.BDP669.Series008.Test.Chris.tif stores only 0 (87.41%) and 255 (12.59%) on all 6
+  planes; channel 3 of ds_train/NCWM.CKM105.Series004 read whole holds the same two values; 255 is the mask.'
+- 'label_key manual_gt-glomerular_basement_membrane-semantic: annotations.source manual, class glomerular basement
+  membrane (GBM) from the record, binary encoding folds to semantic; segmentation_type binary.'
+- 'Voxel size is each file''s own (ImageJ unit micron, XResolution, spacing): 51.6 nm, 47.3 nm and 44.4 nm in y and
+  x for the three files bound here, 299.9 nm in z; the record keeps imaging.voxel_size_nm null because the volumes
+  differ, and two training volumes have no calibration (the snippet then reports none).'

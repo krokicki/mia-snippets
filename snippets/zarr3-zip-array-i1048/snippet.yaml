@@ -1,0 +1,12 @@
+name: zarr3-zip-array-i1048
+spec_version: 1
+summary: One Zarr v3 array that stands alone (zarr.json with node_type array, no OME-Zarr image group above it) stored as the members of a zip, at the zip's root (<zip url>::zarr.json, or the bare zip url) or in a directory of it (<zip url>::<array dir>/zarr.json); axes from params.axes or the array's dimension_names, in any stored order, presented as c z y x; one timepoint (t) or one channel (c) of an array that has those axes; regular chunk grid with chunks one member each or in shards (sharding_indexed), of which the index and only the inner chunks under the region are read by range inside the stored member; transpose, bytes, blosc, zstd, gzip and crc32c codecs; a chunk or shard the zip has no member for, and an inner chunk the shard index marks absent, read as fill_value. No voxel size (a plain array states none).
+formats: [zarr]
+containers: [zip]
+params:
+  axes: {type: str, required: false, doc: "the array's axes in stored order, one letter for each dimension, distinct letters from t c z y x with y and x among them (yxz for an H x W x N stack). Needed when the array's dimension_names are missing or not those letters: open then raises an error that shows the dimension_names, the shape and the chunks, and the order comes from what the dataset's documentation says of the dimensions. When set it replaces the dimension_names. Reason required in binding"}
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the array has more than one timepoint (one binding entry per timepoint; the error gives the range), not allowed when it has no t axis; a t axis of length 1 is dropped without it. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis. Without it a c axis stays and crops are drawn across channels. An index the array does not have raises an error with its stored axes and shape; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [s-biad4278-remoscope-whole-blood-sepsis]
+supersedes: null

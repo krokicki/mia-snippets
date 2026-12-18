@@ -1,0 +1,69 @@
+record: zenodo-10810199-microfluidic-droplet-cell-count-brightfield
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: 79f26dc336bd274e963e84f39bc8d6c0099fcfe9
+raw:
+  # the raw droplet crops of one split and condition each, classes 0, 1 and 2 together: zyx (files, 119, 119) uint16
+  - snippet: tiff-folder-class-zip-canvas-lazy-i1187
+    urls: ["https://zenodo.org/records/10810199/files/ImageDatasets.zip"]
+    params: {glob: "Image datasets/Training datasets/With beadlines/Raw images/[012]/*", count: 48000, canvas: [119, 119]}
+  - snippet: tiff-folder-class-zip-canvas-lazy-i1187
+    urls: ["https://zenodo.org/records/10810199/files/ImageDatasets.zip"]
+    params: {glob: "Image datasets/Training datasets/Without beadlines/Raw images/[012]/*", count: 7500, canvas: [119, 119]}
+  - snippet: tiff-folder-class-zip-canvas-lazy-i1187
+    urls: ["https://zenodo.org/records/10810199/files/ImageDatasets.zip"]
+    params: {glob: "Image datasets/Validation dataset/With beadlines/Raw images/[012]/*", count: 3000, canvas: [119, 119]}
+  - snippet: tiff-folder-class-zip-canvas-lazy-i1187
+    urls: ["https://zenodo.org/records/10810199/files/ImageDatasets.zip"]
+    params: {glob: "Image datasets/Validation dataset/Without beadlines/Raw images/[012]/*", count: 3000, canvas: [119, 119]}
+labels:
+  # the cell content of each droplet: the id of its class folder over the crop's own height x width, 0 beyond; zyx uint8
+  - snippet: tiff-folder-class-zip-canvas-lazy-i1187
+    urls: ["https://zenodo.org/records/10810199/files/ImageDatasets.zip"]
+    params:
+      glob: "Image datasets/Training datasets/With beadlines/Raw images/[012]/*"
+      count: 48000
+      canvas: [119, 119]
+      classes: {'0': 1, '1': 2, '2': 3}
+    pairs_with: 0
+    label_key: manual_gt-droplet-semantic
+    segmentation_type: semantic
+  - snippet: tiff-folder-class-zip-canvas-lazy-i1187
+    urls: ["https://zenodo.org/records/10810199/files/ImageDatasets.zip"]
+    params:
+      glob: "Image datasets/Training datasets/Without beadlines/Raw images/[012]/*"
+      count: 7500
+      canvas: [119, 119]
+      classes: {'0': 1, '1': 2, '2': 3}
+    pairs_with: 1
+    label_key: manual_gt-droplet-semantic
+    segmentation_type: semantic
+  - snippet: tiff-folder-class-zip-canvas-lazy-i1187
+    urls: ["https://zenodo.org/records/10810199/files/ImageDatasets.zip"]
+    params:
+      glob: "Image datasets/Validation dataset/With beadlines/Raw images/[012]/*"
+      count: 3000
+      canvas: [119, 119]
+      classes: {'0': 1, '1': 2, '2': 3}
+    pairs_with: 2
+    label_key: manual_gt-droplet-semantic
+    segmentation_type: semantic
+  - snippet: tiff-folder-class-zip-canvas-lazy-i1187
+    urls: ["https://zenodo.org/records/10810199/files/ImageDatasets.zip"]
+    params:
+      glob: "Image datasets/Validation dataset/Without beadlines/Raw images/[012]/*"
+      count: 3000
+      canvas: [119, 119]
+      classes: {'0': 1, '1': 2, '2': 3}
+    pairs_with: 3
+    label_key: manual_gt-droplet-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-folder-class-zip-canvas-lazy-i1187 because the dataset's only annotation is the class folder directly above each raw TIFF member of one zip (0 empty, 1 single cell, 2 multiple cells) and no other snippet gives a folder class as a label over TIFF members of a zip; tiff-grey-lut-zip-canvas-glob-i493 reads the raw only, with one request per matched member at open (2 min 24 s per 1,000 files) and a base-name key that raises on names repeated across folders. This snippet opens each array from the zip's directory and one member."
+  - "raw: only the `Raw images` folders (record technical.arrays.0, role raw); the `Minimally preprocessed images` and `Fully preprocessed images` sets are role other (resized to 55 x 55, normalised, filtered) and are not bound."
+  - "four raw arrays, one per split and condition (Training datasets / Validation dataset x With beadlines / Without beadlines), each the three class folders together: the deposit's own division, kept so that a consumer can hold the validation sets apart. The glob names the full path, since base names repeat across folders (1.tif is in Training and in Validation `Without beadlines/Raw images/0`); the planes are in the order of the full member names."
+  - "the four sets are bound as the deposit has them, with one finding for whoever uses the splits: 2,962 of the 3,000 raw files of `Validation dataset/Without beadlines` have the class folder, name and CRC-32 of a file of `Training datasets/Without beadlines` (their `0/1.tif` are the same 60 x 60 picture), so raw 3 is almost wholly a copy of planes of raw 1; a binding that must not hold a picture twice leaves raw 3 and its label out."
+  - "count 48000 / 7500 / 3000 / 3000: the files of the three class folders of each set in the zip's directory (16,000, 2,500, 1,000 and 1,000 per class; 61,500 raw files in all, the record's n_items)."
+  - "canvas [119, 119]: measured on every one of the 61,500 raw files (the zip fetched whole once for this, each file's TIFF header read): the crops differ in size, 48 x 48 to 119 x 119, all but 24 square; the highest and the widest file of each set is 119 and 119 (Training With beadlines, one file, `Raw images/2/210301_1203_20210127_VaccineeAC_Aa-44360.tiff`), 102 and 102 (Training Without), 88 and 88 (Validation With), 102 and 102 (Validation Without). One canvas for the four arrays, the smallest that holds every file, so every plane has one shape and no read can meet a file larger than the canvas (the snippet raises on one). Half of the crops are at most 63 x 63, so a typical plane is filled to about 28%; the label says which part of a plane is the crop."
+  - "classes {'0': 1, '1': 2, '2': 3}: the class is the folder directly above the file, 0 empty / 1 single cell / 2 multiple cells (record layout: 'class folders: 0 empty, 1 single cell, 2 multiple cells'; the zip holds no table or label file). Id 0 is 'no class' to the harness and marks the canvas beyond a crop, so each folder's id is its number plus 1: 1 empty, 2 single cell, 3 multiple cells."
+  - "label_key manual_gt-droplet-semantic, as the issue's draft binding has it: the classes were assigned by hand (manual_gt), the label marks the whole droplet crop with its cell-content class (droplet), and class ids are semantic. The id covers the whole crop, not the outline of a cell: the deposit has no masks."
+  - "voxel size: none. The record states none (imaging.voxel_size_nm null) and the TIFFs carry no calibration (XResolution 1/1, ResolutionUnit NONE in the three files looked at); the snippet reports None."

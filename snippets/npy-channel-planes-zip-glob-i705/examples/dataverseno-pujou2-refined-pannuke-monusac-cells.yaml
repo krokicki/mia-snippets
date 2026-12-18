@@ -1,0 +1,65 @@
+record: dataverseno-pujou2-refined-pannuke-monusac-cells
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: b0682167689942d45dbc29353ee5d77a9d35e55b
+raw:
+  # raw 0: images.zip, 10,724 RGB patches of 256x256, one per z plane in name order
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://dataverse.no/api/access/datafile/265315"]
+    params: {glob: "images/*.png", count: 10724}
+labels:
+  # masks.zip, 10,724 .npy of (7, 256, 256): one label per channel, in the files' channel order.
+  # The order is NOT the README's class numbering: see reasons.
+  - snippet: npy-channel-planes-zip-glob-i705
+    urls: ["https://dataverse.no/api/access/datafile/265329"]
+    params: {glob: "masks/*.npy", channel: 0}
+    pairs_with: 0
+    label_key: unknown-neoplastic-instance
+    segmentation_type: instance
+  - snippet: npy-channel-planes-zip-glob-i705
+    urls: ["https://dataverse.no/api/access/datafile/265329"]
+    params: {glob: "masks/*.npy", channel: 1}
+    pairs_with: 0
+    label_key: unknown-lymphocyte-instance
+    segmentation_type: instance
+  - snippet: npy-channel-planes-zip-glob-i705
+    urls: ["https://dataverse.no/api/access/datafile/265329"]
+    params: {glob: "masks/*.npy", channel: 2}
+    pairs_with: 0
+    label_key: unknown-connective-instance
+    segmentation_type: instance
+  - snippet: npy-channel-planes-zip-glob-i705
+    urls: ["https://dataverse.no/api/access/datafile/265329"]
+    params: {glob: "masks/*.npy", channel: 3}
+    pairs_with: 0
+    label_key: unknown-dead-instance
+    segmentation_type: instance
+  - snippet: npy-channel-planes-zip-glob-i705
+    urls: ["https://dataverse.no/api/access/datafile/265329"]
+    params: {glob: "masks/*.npy", channel: 4}
+    pairs_with: 0
+    label_key: unknown-epithelial-instance
+    segmentation_type: instance
+  - snippet: npy-channel-planes-zip-glob-i705
+    urls: ["https://dataverse.no/api/access/datafile/265329"]
+    params: {glob: "masks/*.npy", channel: 5}
+    pairs_with: 0
+    label_key: unknown-macrophage-instance
+    segmentation_type: instance
+  - snippet: npy-channel-planes-zip-glob-i705
+    urls: ["https://dataverse.no/api/access/datafile/265329"]
+    params: {glob: "masks/*.npy", channel: 6}
+    pairs_with: 0
+    label_key: unknown-neutrophil-instance
+    segmentation_type: instance
+reasons:
+  - "raw, as in the draft: images.zip (datafile 265315) holds 10,724 256x256 RGB PNGs (record layout, listing_complete); jpeg-png-zip-rgb-glob gives zcyx (10724, 3, 256, 256), one patch per z plane in member-name order; count 10724 from the record's listing, so a changed zip fails at open instead of shifting z"
+  - "labels: npy-channel-planes-zip-glob-i705 instead of the draft's npy-volume-i633, which reads one file as cyx and has no channel param and no stacking. Each label is one channel of every masks/*.npy of masks.zip (datafile 265329) as zyx (10724, 256, 256), one file per z plane in member-name order, so it lies on raw 0's grid"
+  - "urls: the zip itself with the folder pattern in params.glob (not the draft's <zip>::masks/*.npy member glob), as the raw is bound: harness fetch and stage fetch every binding url, so masks.zip is one 48 MB download, where the member glob is 10,724 downloads inflated to 24.9 GB in the cache. glob 'masks/*.npy' is anchored at the folder; the zip's only other entry is the folder masks/ itself"
+  - "pairing: masks/<stem>.npy pairs with images/<stem>.png by base name (record alignment_notes, README). The two zips' directories were listed (harness list) and hold the same 10,724 stems, so the masks sorted by name and the images sorted by name agree plane for plane (plane 0 is 0_mk_f1 in both)"
+  - "channel order, which the record leaves open ('channel c is presumably class c+1, not verified'): it is NOT c+1. The README (datafile 267444, read in full, 131 lines) numbers the classes 1 neoplastic, 2 epithelial, 3 lymphocyte, 4 neutrophil, 5 macrophage, 6 dead, 7 connective after 0 background, says nothing about which channel holds which, and states the cell count of each class: neoplastic 105,451, epithelial 29,926, lymphocyte 65,275, neutrophil 3,833, macrophage 3,410, dead 2,908, connective 50,585. All 10,724 files were read with np.load(allow_pickle=False) from the staged zip and the distinct nonzero ids of each channel counted per file and summed: channel 0: 105,451, channel 1: 65,275, channel 2: 50,585, channel 3: 2,908, channel 4: 29,926, channel 5: 3,410, channel 6: 3,833. Every count equals exactly one class's, so channel 0 is neoplastic, 1 lymphocyte, 2 connective, 3 dead, 4 epithelial, 5 macrophage, 6 neutrophil: PanNuke's own channel order (neoplastic, inflammatory, connective, dead, epithelial) with its inflammatory channel now lymphocyte, and macrophage and neutrophil appended. Consistent with that, the MoNuSAC files (_mk_) have no id at all in channels 2 and 3 (MoNuSAC annotates no connective or dead cells)"
+  - "all seven classes are bound, one label per channel, with channel as the only param that differs; label keys as the draft intended them (unknown-<class>-instance: annotations.source is mixed -> unknown; encoding instance-ids -> instance)"
+  - "segmentation_type instance although the README calls the values binary (1/0): the files hold ids. Over all files the largest id is 3,517 (PanNuke) and 130 (MoNuSAC), up to 218 ids in one plane, and the per-channel count of distinct ids reproduces the README's cell counts, which a 0/1 mask could not. The ids are objects: on every 10th plane of each channel (7,511 planes, read through the snippet from the staged zip and measured as harness describe measures a label plane) 25,983 of 26,084 ids are one 4-connected component, and no id has more than 8. An id is a number within its channel: ids repeat between the channels of a file (3,312 times over the set), so the seven labels are not merged into one"
+  - "dtype: no params.dtype. The files' dtypes differ within the set: the 7,901 PanNuke files (_pk_, 1,835,136 bytes each) are int32 and the 2,823 MoNuSAC files (_mk_, 3,670,144 bytes each) float64, which the zip's directory shows as exactly two member sizes. The first file by name (masks/0_mk_f1.npy) is float64, so the snippet's default is int32, the integer files' own dtype. Every value of every float file is a finite whole number (all 10,724 files checked) and the largest id is 3,517, so each plane is cast without changing a value; the snippet checks this again at each read and raises otherwise. The record's dtype is 'unknown', hence smoke's warning"
+  - "every plane was read through the snippet: all 75,068 planes (7 channels x 10,724 files) through open_array and read from the staged zip, each equal to np.load's values of its file and channel and of dtype int32. All files are .npy 1.0, C order, little-endian, shape (7, 256, 256). 344 files have no id in any channel: their planes are all 0 in every label"
+  - "voxel size: none from the files (.npy and these PNGs carry no calibration) and none in the record; the MoNuSAC patches are partly upsampled, so the set has no single pixel size"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

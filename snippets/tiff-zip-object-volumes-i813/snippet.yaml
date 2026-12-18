@@ -1,0 +1,10 @@
+name: tiff-zip-object-volumes-i813
+spec_version: 1
+summary: The objects of one 3-D image, stored as one multi-page TIFF volume per object among the members of a zip (labels/Labels [1].tif, Labels [2].tif, ..., each on the image's whole grid, one page per z plane, 0 outside its object), merged into one zyx array of instance ids. The url is the zip and `members` the pattern of the object volumes in it; they are ordered by the numbers in their names, white space ignored. An object is one nonzero value of one member (a member with two values is two objects); its id is the stored value, or a new id after the largest stored value where an earlier member holds that value already; a voxel set in several members takes the later member's. The zip is read by range in io's blocks, not one request a member; the first read decodes every member and keeps the objects' bounding boxes (access file).
+formats: [tiff]
+containers: [zip]
+params:
+  members: {type: str, required: false, doc: "needed (not marked required so that the snippet's own error can list what the zip holds): fnmatch pattern over the zip's member names (`*` also crosses `/`) that fits the object volumes of one image and nothing else, e.g. 'labels/Labels*.tif'. A pattern that is a member's exact name is that member, so '[' in a name needs no escaping there. Left out, or matching nothing, open raises with the zip's folders, their file counts and their first and last files"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-7692392-3dl-nucount-3d-nuclei-labels]
+supersedes: null

@@ -1,0 +1,61 @@
+record: zenodo-10572231-stardist-bf-neutrophils
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - https://zenodo.org/api/records/10572231/files/StarDist_BF_Neutrophils_dataset.zip/content::StarDist_BF_Neutrophils_dataset_OK/Training_data/Training_sources/*.tif
+  params:
+    count: 36
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - https://zenodo.org/api/records/10572231/files/StarDist_BF_Neutrophils_dataset.zip/content::StarDist_BF_Neutrophils_dataset_OK/Quality_control_data/Neutrophils_QC_Sources/*.tif
+  params:
+    count: 4
+labels:
+- snippet: tiff-grey-or-palette-stored-glob-i932
+  urls:
+  - https://zenodo.org/api/records/10572231/files/StarDist_BF_Neutrophils_dataset.zip/content::StarDist_BF_Neutrophils_dataset_OK/Training_data/Training_targets/*.tif
+  params:
+    count: 36
+  pairs_with: 0
+  label_key: manual_gt-neutrophil-instance
+  segmentation_type: instance
+- snippet: tiff-grey-or-palette-stored-glob-i932
+  urls:
+  - https://zenodo.org/api/records/10572231/files/StarDist_BF_Neutrophils_dataset.zip/content::StarDist_BF_Neutrophils_dataset_OK/Quality_control_data/Neutrophils_QC_targets/*.tif
+  params:
+    count: 4
+  pairs_with: 1
+  label_key: manual_gt-neutrophil-instance
+  segmentation_type: instance
+reasons:
+- 'two raw arrays, one per folder of the zip (harness list): Training_data/Training_sources
+  (36 .tif) and Quality_control_data/Neutrophils_QC_Sources (4 .tif), each with the
+  label folder of the same file names (record alignment_notes); count pins 36 and
+  4 from the listing, on the raws and on the labels'
+- 'raw: tiff-single-plane-glob-i540, one uint16 MINISBLACK YX plane per zip member,
+  stacked zyx in name order; z is the file index, not depth (record dimensionality
+  2D)'
+- 'labels: tiff-grey-or-palette-stored-glob-i932 because each label folder mixes two
+  kinds of uint8 ImageJ TIFF that hold the same thing: palette files with a colour
+  colormap (34 of the 36 training targets, 3 of the 4 QC targets) and plain grey MINISBLACK
+  files (Training_targets neu_n3_p3_7150_9400_training_subset-00014.tif and -0006.tif,
+  QC_targets -00017.tif). tiff-single-plane-glob-i540 refuses the palette files and
+  tiff-palette-stored-values-glob-i902 the grey ones; this snippet returns the stored
+  sample of a grey page and the stored index of a palette page, no colormap applied,
+  and needs no list of values (the ids differ per file)'
+- 'pairing by plane: both snippets order a glob''s files by name, and the file names
+  of each label folder are those of its raw folder (checked for all 36 and 4 names),
+  so plane k of a label array is the mask of plane k of its raw'
+- 'segmentation_type instance: record encoding instance-ids; all 40 planes read through
+  the snippet hold 70 to 255 ids each, numbered from 1 (one id missing on two planes), with one 4-connected component
+  per id for all but 0 to 4 ids on the palette planes. The two grey training planes
+  hold 255 ids each (the most uint8 has), 15 of them with two components: whether
+  those images had more than 255 cells before they were saved as 8 bits is not known,
+  the values are read as stored. Ids are per image, not the same cell from plane to
+  plane'
+- 'label_key manual_gt-neutrophil-instance: annotations.source manual; the masks mark
+  neutrophils (record title and description); encoding instance-ids'
+- 'voxel size: the label files carry no calibration and tiff-single-plane-glob-i540
+  reports none for the raw, so it is the record''s (650 nm in y and x)'

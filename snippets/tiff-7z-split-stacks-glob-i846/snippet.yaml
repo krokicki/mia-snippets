@@ -1,0 +1,12 @@
+name: tiff-7z-split-stacks-glob-i846
+spec_version: 1
+summary: Grey TIFF stacks (plain multi-page TIFFs, one page per plane) that are members of a 7z archive published in several volumes (.7z.001, .7z.002, ... - the url of every volume, in order) or in one file, the members chosen by a glob over their names and presented as one zyx array - every plane of every member, member after member in name order, as z. Nothing is fetched whole - the volumes are read by range as one byte stream, and a member inside a solid LZMA2 folder is reached by finding, near it, a chunk that starts with an empty dictionary (7-Zip writes one every four dictionary sizes) and telling its place from the CRC32s the archive records. Every member read has the archive's size and CRC32. Members of several sample types (uint8 and int32 masks) come out as one type.
+formats: [tiff]
+containers: [http]
+params:
+  members: {type: str, required: false, doc: "needed (not marked required so that the snippet's own error can list what the archive holds when it is missing): a glob over the full member names in the 7z archive (fnmatch syntax, case-sensitive, * also crosses /), e.g. 'INPUT/MCONE_*.tiff'. The matches are sorted by name, and member m is planes m * Z to (m + 1) * Z - 1 of the array. The urls are the plain urls of the archive's volumes, never <url>::<member>. A raw and its label take globs whose matches sort alike"}
+  dtype: {type: str, required: false, doc: "the array's type where it is to be another than the common type of the members read at open (numpy's promotion of them, e.g. int32 for uint8 and int32 masks), as a numpy name, e.g. 'uint8' for masks of 0 and 1 stored partly as int32. A member that holds a value the type does not hold unchanged makes its read fail and say so; nothing is scaled or clipped; reason required in binding"}
+  threshold: {type: float, required: false, doc: "for masks of which some members are stored as floats between 0 and 1 (a read of such a member fails without it and states the member's type, its range and how many values are neither 0 nor 1): every member is presented as 1 where its value is above this number and 0 elsewhere, as uint8 (or `dtype`, an integer or boolean type). Members that hold only 0 and 1 are unchanged by a threshold between them. Not for a raw; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-13591396-odt-limited-angle-segment-support]
+supersedes: null

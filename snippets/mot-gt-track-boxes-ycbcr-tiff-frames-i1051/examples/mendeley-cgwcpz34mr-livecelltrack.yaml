@@ -1,0 +1,44 @@
+record: mendeley-cgwcpz34mr-livecelltrack
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 072f0e04bfd9149c4d336c7e77524a1663981ec4
+raw:
+  # raw 0: scratch-wound sequence C2_4, 100 frames, zyx (100, 400, 294) uint8
+  - snippet: tiff-grey-rgb-zip-glob-i400
+    urls:
+      - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/cfe69571-607a-482c-b06a-45372b1f53f4::Cell_imaging/scratch_wound/data/C2_4/img1/*.tif
+    params: {}
+  # raw 1: HeLa sequence Burst1_A1_1_VesselID-29_0-1, 50 frames, zyx (50, 346, 468) uint8
+  - snippet: mot-gt-track-boxes-ycbcr-tiff-frames-i1051
+    urls:
+      - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/cfe69571-607a-482c-b06a-45372b1f53f4::Cell_imaging/HeLa/data/Burst1_A1_1_VesselID-29_0-1/img1/*.tiff
+    params: {}
+labels:
+  # label 0: the tracks of C2_4/gt/gt.txt on the frames of raw 0, zyx (100, 400, 294) uint16
+  - snippet: mot-gt-track-boxes-ycbcr-tiff-frames-i1051
+    urls:
+      - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/cfe69571-607a-482c-b06a-45372b1f53f4::Cell_imaging/scratch_wound/data/C2_4/gt/gt.txt
+      - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/cfe69571-607a-482c-b06a-45372b1f53f4::Cell_imaging/scratch_wound/data/C2_4/img1/*.tif
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  # label 1: the tracks of Burst1_A1_1_VesselID-29_0-1/gt/gt.txt on the frames of raw 1, zyx (50, 346, 468) uint16
+  - snippet: mot-gt-track-boxes-ycbcr-tiff-frames-i1051
+    urls:
+      - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/cfe69571-607a-482c-b06a-45372b1f53f4::Cell_imaging/HeLa/data/Burst1_A1_1_VesselID-29_0-1/gt/gt.txt
+      - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/cfe69571-607a-482c-b06a-45372b1f53f4::Cell_imaging/HeLa/data/Burst1_A1_1_VesselID-29_0-1/img1/*.tiff
+    params: {}
+    pairs_with: 1
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+reasons:
+  - "Data URL (from the draft): the S3 object named in record.yaml technical.sample.urls; the Mendeley download_url answered 403 Forbidden to harness list, the S3 object lists and reads"
+  - "One sequence per raw array (from the draft): each sequence folder has its own gt.txt, and the frames of different sequences are different movies. The example binds one sequence of each set, C2_4 and Burst1_A1_1_VesselID-29_0-1, as the draft did; the other 18 are bound the same way"
+  - "raw 0 (unchanged from the draft): the scratch-wound frames are RGB TIFFs with three equal samples (record: grey stored as RGB), so tiff-grey-rgb-zip-glob-i400 returns the shared value, zyx [100, 400, 294]"
+  - "raw 1 with mot-gt-track-boxes-ycbcr-tiff-frames-i1051 instead of the draft's tiff-rgb-zip-sizes-glob-i412: the HeLa frames are photometric YCBCR with 2x2 subsampled chroma in PackBits strips (written by ffmpeg), which tifffile does not decode. i412 with size opens them without reading a file and raises at the first read ('photometric YCBCR; this snippet reads single-page 8-bit RGB TIFFs only'); the draft passed smoke because smoke reads its patch from raw 0. The new snippet unpacks the strips itself"
+  - "raw 1 is zyx [50, 346, 468] uint8, each frame its luma samples as stored, not the draft's zcyx: Cb and Cr are 128 (no colour) at every sample of the frames looked at, so the frames are grey pictures stored as colour (the question the record left unchecked), and the snippet raises on a frame with any colour. The values are not rescaled by the files' ReferenceBlackWhite (15..235): the luma spans 0..249"
+  - "labels with mot-gt-track-boxes-ycbcr-tiff-frames-i1051 instead of the draft's png-coco-boxes-zip-i547 on annotations/train.json, which cannot be bound per sequence (its error is in the issue): each sequence's gt/gt.txt is a MOT table without header, <frame>,<id>,<bb_left>,<bb_top>,<bb_width>,<bb_height>,<conf>,<x>,<y>,<z>, and every line's box is filled with its track id on the plane of its frame, zyx uint16"
+  - "label urls: the sequence's gt.txt and then the urls of the raw it pairs with, unchanged, so the planes are the raw's frame files in the raw's order; a line's frame is the number in a frame file's name (00001.tif is frame 1). Height and width are read from the first frame's TIFF header: the table states none, and the sequences differ (F2_1 and F2_5 are 424 x 294, not the record's 400 x 294)"
+  - "label values: the track id of each line, not renumbered (4528..6580 in C2_4, 1..42 in the HeLa sequence), the same cell through z. Box edges count from 0 at the top left (HeLa boxes span 0.00..468.01 across and 0.00..346.01 down on 468 x 346 frames); a pixel is in a box when its centre is. Scratch-wound boxes are 25 x 25 around a cell's centre point (README), reach over the edge of the frame and are cut there, and overlap widely: a pixel takes the box whose centre is nearest"
+  - "label_key manual_gt-cell-instance and segmentation_type instance (from the draft): annotations.source manual, the boxes mark cells, each box carries its track id. The labels are filled boxes, not outlines of the cells"
+  - "voxel size: none; the record's voxel_size_nm is null, the table states none and the frames' resolution tags (72 dpi on the HeLa frames) are a print size"

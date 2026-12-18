@@ -1,0 +1,35 @@
+record: czcdp-10310-cryoet-phantom-particles
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 8fdd1e4a71e9020059c1773e10339eef56b7825f
+raw:
+  - snippet: ome-zarr2-http-i374
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_5_4/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_5_4.zarr/0/.zarray
+    params: {}
+labels:
+  - snippet: ome-zarr2-http-i374
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_5_4/Reconstructions/VoxelSpacing10.012/Annotations/106/membrane-1.0_segmentationmask.zarr/0/.zarray
+    params: {}
+    pairs_with: 0
+    label_key: unknown-membrane-semantic
+    segmentation_type: binary
+  - snippet: ndjson-points-ome-zarr2-volume-i681
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_5_4/Reconstructions/VoxelSpacing10.012/Annotations/100/ferritin_complex-2.0_point.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_5_4/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_5_4.zarr/0/.zarray
+    params: {radius: 6}
+    pairs_with: 0
+    label_key: unknown-ferritin_complex-points
+    segmentation_type: instance
+reasons:
+  - "raw: level 0 of the record's sample tomogram TS_5_4.zarr (technical.sample.urls; the denoised tomogram of run TS_5_4 at 10.012 A), read with ome-zarr2-http-i374, default params: OME-Zarr v2, zyx 184x630x630 float32, voxel 1.0012 nm from the group's multiscales. The draft's snippet and level"
+  - "every level is named by its .zarray object (.../TS_5_4.zarr/0/.zarray) where the draft named its directory (.../TS_5_4.zarr/0): both snippets read either form as the same array, but the directory is no object of this host (404), so the harness has no ETag or size to record for it and harness verify refuses every crop of the draft's raw with 'crop.json has no source validators'. With the .zarray url the crops carry the validators of the level's metadata"
+  - "label 0: the record's inspected membrane segmentation mask, level 0, with ome-zarr2-http-i374, default params: binary int8 {0,1}, same grid 184x630x630 as the tomogram (record alignment_notes); key unknown-membrane-semantic and segmentation_type binary as the draft gives them (class membrane from the file name; annotations.source mixed -> unknown). The draft's snippet and level"
+  - "label 1 with ndjson-points-ome-zarr2-volume-i681 in place of the draft's ndjson-points-mrc-volume-krokicki-35, which takes the grid only from an MRC header and answers 404 for the zarr level (issue 681). Urls: the record's sample ferritin_complex point file (annotation set 100, ground_truth_status true), then level 0 of the tomogram of raw 0, the same url as the raw. The snippet reads that .zarray and the group's .zattrs for the grid, never a chunk, so the label is zyx 184x630x630 like the raw, and checks that every point lies on it"
+  - "label 1 values: the file has 46 points (46 lines of type point, 4,838 B, no newline after the last; the annotation metadata gives object_count 46), each marked with its 1-based line number, ids 1 to 46, on the voxel its location lies in (plane = floor(z), row = floor(y), column = floor(x)). No two share a voxel, and the 46 voxels lie on 35 of the 184 planes; background 0 means 'no picked particle here'"
+  - "label 1 frame, checked on this run: the mean of the raw around the 43 points that are 12 voxels inside the volume shows a ferritin shell, a dark ring 4 to 6 voxels from the point (-1.7 volume sd); with y, x or z mirrored or x and y swapped there is none (within 0.3 sd). The centre of that mean shell is at array index location - 0.36 (y) and - 0.60 (x), standard error 0.07 and 0.08, so a location counts from the volume's corner and its voxel is floor(location), not the nearest whole number; in z it is at location - 1.5 (se 0.3), a voxel lower than the file says, which is the file's own offset and is not corrected (figures in the snippet's README)"
+  - "label 1 radius 6 (voxels of level 0, 6.0 nm): each point is drawn as a ball of that radius around its voxel, the size of the ferritin shell in this tomogram: in the mean of the raw around the points the shell is darkest 4.5 to 5.5 voxels from the point and back at the background by 7.5, and a radius-6 ball's outer part (more than 3 voxels from the point) has a raw mean of -1.70 volume sd against -0.08 outside the balls. The file gives a position and no size, so the ball is a mark of the binding's choice, not the particle's measured extent, and it holds for ferritin only: another particle class needs its own radius. Without it each point is its one voxel, 46 voxels in 73 million, and no test crop of this binding held one (12 crops, seeds 1 to 3: the crops placed on an annotation went to the membrane mask); with it 6 of the 12 hold a particle. 11 pairs of points are less than 12 voxels apart (the nearest 9.0), where two balls meet and each voxel goes to the nearer point; 42,348 voxels are labelled, 0.058 % of the volume"
+  - "label 1 key unknown-ferritin_complex-points and segmentation_type instance, as the draft gives them: class from the file name, encoding points-table -> points, annotations.source mixed -> unknown; each point is one particle and holds its own id (ids restart in every file), and the binding schema has no points type"
+  - "the label dtype warning for label 1 is expected: the record gives the ndjson's dtype as 'unknown'; the painted ids are uint16"
+  - "only run TS_5_4 at 10.012 A and its ferritin_complex picks are bound: the record names file urls for this run only and the host serves no directory index (harness list of Tomograms/100/ is a 404), so the other runs, the five other particle classes and the 4.99 A tomograms cannot be bound from this record"

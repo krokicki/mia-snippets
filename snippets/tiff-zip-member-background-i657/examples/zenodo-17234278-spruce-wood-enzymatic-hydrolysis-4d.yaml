@@ -1,0 +1,46 @@
+record: zenodo-17234278-spruce-wood-enzymatic-hydrolysis-4d
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 40402ef46b916c7bac2cfea85d8e3cd169c593f6
+raw:
+- snippet: tiff-zip-member-background-i657
+  urls:
+  - 'https://zenodo.org/records/17234278/files/Spruce_images_0_15_30_FPU.zip::Spruce_images_0_15_30_FPU/Control_dataset/Control _dataset _1/Intensity_images/Ctrl_1_0h.tif'
+  params: {}
+- snippet: tiff-zip-member-background-i657
+  urls:
+  - 'https://zenodo.org/records/17234278/files/Spruce_images_0_15_30_FPU.zip::Spruce_images_0_15_30_FPU/Hydrolysis_dataset/Hydrolysis_15FPU_dataset/Hydrolysis_15FPU dataset_2/Intensity_images/Hydr_15FPU_2_12h.tif'
+  params: {}
+- snippet: tiff-zip-member-background-i657
+  urls:
+  - 'https://zenodo.org/records/17234278/files/Spruce_images_0_15_30_FPU.zip::Spruce_images_0_15_30_FPU/Hydrolysis_dataset/Hydrolysis_30FPU_dataset/Hydrolysis_30FPU dataset_3/Intensity_images/Hydr_30FPU_3_24h.tif'
+  params: {}
+labels:
+- snippet: tiff-zip-member-background-i657
+  urls:
+  - 'https://zenodo.org/records/17234278/files/Spruce_images_0_15_30_FPU.zip::Spruce_images_0_15_30_FPU/Control_dataset/Control _dataset _1/Segmentations/Ctrl_1_0h_cell_wall_segmentation.tif'
+  params: {background: 1}
+  pairs_with: 0
+  label_key: unknown-cell_wall-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-background-i657
+  urls:
+  - 'https://zenodo.org/records/17234278/files/Spruce_images_0_15_30_FPU.zip::Spruce_images_0_15_30_FPU/Hydrolysis_dataset/Hydrolysis_15FPU_dataset/Hydrolysis_15FPU dataset_2/Segmentations/Hydr_15FPU_2_12h_cell_wall_segmentation.tif'
+  params: {background: 1}
+  pairs_with: 1
+  label_key: unknown-cell_wall-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-background-i657
+  urls:
+  - 'https://zenodo.org/records/17234278/files/Spruce_images_0_15_30_FPU.zip::Spruce_images_0_15_30_FPU/Hydrolysis_dataset/Hydrolysis_30FPU_dataset/Hydrolysis_30FPU dataset_3/Segmentations/Hydr_30FPU_3_24h_cell_wall_segmentation.tif'
+  params: {background: 1}
+  pairs_with: 2
+  label_key: unknown-cell_wall-instance
+  segmentation_type: instance
+reasons:
+- "snippet tiff-zip-member-background-i657: every array is one TIFF stack that is a deflated member of the 24.4 GB zip (record technical.arrays: format tiff, 450 members). It fetches that member alone, at its first read; the open inflates only the member's first bytes, so the arrays that are not read cost one block each."
+- "three of the 225 raw/label pairs, one of each treatment: control series 1 at 0 h (the record's sample), 15 FPU series 2 at 12 h and 30 FPU series 3 at 24 h. All 225 pairs are bound the same way (9 series x 25 hours: <series>/Intensity_images/<stem>.tif with <series>/Segmentations/<stem>_cell_wall_segmentation.tif); this example names three so that its test fetches three pairs at most, not the zip."
+- "label i pairs_with raw i: the same series folder and stem (record alignment same-grid: one label stack per intensity stack, shapes and header calibration match)."
+- "background 1 on the labels: the files hold no 0 and store everything outside the cell walls as id 1 (record: 1 is the most frequent value; match report: fraction_nonzero 1.0 and whole planes of the single id 1 outside the 40 um section). With background 1 those voxels are 0 and the cell wall ids 2 and up are unchanged."
+- "no axes param: the files are plain multi-page TIFFs that tifffile wrote, 400 pages of 512 x 512, read as zyx (400, 512, 512), which is the record's axes and shape. Time is in the file name, one array per time point."
+- "label_key unknown-cell_wall-instance: annotations.source is mixed -> unknown; class cell wall from the file names (*_cell_wall_segmentation.tif) and the record text; encoding instance-ids -> instance."
+- "segmentation_type instance: record encoding instance-ids, each cell wall has a unique id tracked across time points."

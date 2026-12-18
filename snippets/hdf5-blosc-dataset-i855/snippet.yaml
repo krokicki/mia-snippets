@@ -1,0 +1,11 @@
+name: hdf5-blosc-dataset-i855
+spec_version: 1
+summary: "One dataset of an HDF5 file at a plain URL whose chunks are compressed with the Blosc HDF5 filter (id 32001; PyTables and deepdish write it), which h5py in the harness has no plugin for: every array of such a file opens, and every read through the HDF5 library fails with \"can't open directory (.../lib/hdf5/plugin)\". The snippet takes each chunk's stored bytes by range (h5py read_direct_chunk) and decodes them with imagecodecs (Blosc with the shuffle its header states; HDF5 shuffle, deflate and Fletcher32 beside it), reading only the chunks under the region asked for; a dataset without Blosc is read by h5py. Presented in czyx order (`axes` gives the storage order, e.g. zxy). Written for the DeepD3 files of Zenodo 7590773: Segmentation_{U,V,W}.mask (key mask, stored z, x, y) and the stacks of a .d3set (data/stacks/x<n>, data/spines/x<n>, data/dendrites/x<n>), whose voxel size is read from the d3set's meta table (Resolution_XY, Resolution_Z)."
+formats: [hdf5, other]
+containers: [http]
+params:
+  key: {type: str, required: false, doc: "HDF5 path of the dataset to read, e.g. 'mask' or 'data/stacks/x0'; one array per key. Left out, the file's one array of numbers (two or more dimensions) is read, and a file with several (or none) raises an error that lists them. A key that is not in the file raises the same list: every such dataset with its dtype and stored shape, so the stacks x<n> of a d3set and their shapes are read from it"}
+  axes: {type: str, required: false, doc: "one czyx letter per dataset dimension, in STORAGE order (y and x among them). Defaults by rank: yx / zyx / czyx. The array is presented in czyx order either way: 'zxy' for a dataset stored z, x, y (a DeepD3 Segmentation_*.mask, 71 x 1444 x 366 beside a 71 x 366 x 1444 TIFF) is presented as zyx with y and x transposed. The stored shape is in the key error and in smoke's shapes; that a swapped shape is a transposition is measured against the paired raw, not assumed. Reason required in binding"}
+requires: [numpy, h5py, imagecodecs]
+tested_on: [zenodo-7590773-deepd3-dendritic-spines]
+supersedes: null

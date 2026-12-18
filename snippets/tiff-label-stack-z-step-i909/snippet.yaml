@@ -1,0 +1,11 @@
+name: tiff-label-stack-z-step-i909
+spec_version: 1
+summary: A label stack with a whole number of z planes for every plane of its raw (a segmentation made on a copy of the raw scaled in z, S-BIAD2103's Cellpose masks of `denoised-scaleZx2` - 112 planes over an image of 56), presented on the raw's z grid. One TIFF z stack of one-sample planes, one page per plane (ImageJ), from a plain URL or a zip member; the array keeps one stored plane in `z_step`, array[z] = file[z_first + z * z_step], a stored plane and never an interpolation, y and x as stored. Ids stored as float32 are presented as uint32, every value read checked to be whole. Planes are read by byte offset, only the rows asked for. A y/x window of the raw (a mask with fewer rows and columns) is bound on the raw's side, with the box of the snippet that reads it.
+formats: [tiff]
+containers: [http, zip]
+params:
+  z_step: {type: int, required: false, doc: "always needed (declared optional so that the snippet, not the loader, answers a binding without it): how many stored z planes the file has for one plane of its raw (2 for a mask made on a copy of the raw scaled x2 in z): the array keeps one in z_step, array[z] = file[z_first + z * z_step]. It must divide the file's plane count. Without it, or with one that does not divide, the error states the file's planes, shape, dtype and header voxel size and lists every z_step with the plane count it leaves; choose the one whose count is the raw's z; reason required in binding"}
+  z_first: {type: int, required: false, doc: "which of the z_step stored planes under plane 0 of the array is kept, 0 (the default) to z_step - 1; the array's plane z is then the file's plane z_first + z * z_step. Leave it out unless the label was measured against its raw and another plane fits better (README: for the two files of S-BIAD2103 the edges of the cells put stored plane 2z on image plane z, z_first 0); reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad2103-mouse-adipocytes-3d-confocal]
+supersedes: null

@@ -1,0 +1,61 @@
+record: zenodo-4317170-polymer-film-fib-sem
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 354a5b8d44911912ae5a98ebccbc2ab7159fef77
+raw:
+  # raw 0: HPC22, 200 slices, zyx (200, 2247, 3372) uint16
+  - snippet: tiff-single-plane-glob-i540
+    urls:
+      - "https://zenodo.org/api/records/4317170/files/fib_sem_cnn.zip/content::data/raw/HPC22/HPC22_*.tif"
+    params: {count: 200}
+  # raw 1: HPC30
+  - snippet: tiff-single-plane-glob-i540
+    urls:
+      - "https://zenodo.org/api/records/4317170/files/fib_sem_cnn.zip/content::data/raw/HPC30/HPC30_*.tif"
+    params: {count: 200}
+  # raw 2: HPC45
+  - snippet: tiff-single-plane-glob-i540
+    urls:
+      - "https://zenodo.org/api/records/4317170/files/fib_sem_cnn.zip/content::data/raw/HPC45/HPC45_*.tif"
+    params: {count: 200}
+labels:
+  # label 0: the 100 manual patches of HPC22 on the raw's grid, zyx (200, 2247, 3372) uint8; 1 = pore, 2 = solid
+  - snippet: npy-patches-at-regions-i915
+    urls:
+      - "https://zenodo.org/api/records/4317170/files/fib_sem_cnn.zip/content::data/manual_segmentation/manual_segmentation_HPC22.npy"
+      - "https://zenodo.org/api/records/4317170/files/fib_sem_cnn.zip/content::data/manual_segmentation/segmentation_regions_HPC22.npy"
+    params: {shape: [200, 2247, 3372]}
+    pairs_with: 0
+    label_key: manual_gt-pore_solid-semantic
+    segmentation_type: semantic
+  # label 1: HPC30
+  - snippet: npy-patches-at-regions-i915
+    urls:
+      - "https://zenodo.org/api/records/4317170/files/fib_sem_cnn.zip/content::data/manual_segmentation/manual_segmentation_HPC30.npy"
+      - "https://zenodo.org/api/records/4317170/files/fib_sem_cnn.zip/content::data/manual_segmentation/segmentation_regions_HPC30.npy"
+    params: {shape: [200, 2247, 3372]}
+    pairs_with: 1
+    label_key: manual_gt-pore_solid-semantic
+    segmentation_type: semantic
+  # label 2: HPC45
+  - snippet: npy-patches-at-regions-i915
+    urls:
+      - "https://zenodo.org/api/records/4317170/files/fib_sem_cnn.zip/content::data/manual_segmentation/manual_segmentation_HPC45.npy"
+      - "https://zenodo.org/api/records/4317170/files/fib_sem_cnn.zip/content::data/manual_segmentation/segmentation_regions_HPC45.npy"
+    params: {shape: [200, 2247, 3372]}
+    pairs_with: 2
+    label_key: manual_gt-pore_solid-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw 0, 1, 2 (unchanged from the draft, which passes smoke): tiff-single-plane-glob-i540 over the member globs data/raw/HPC<nn>/HPC<nn>_*.tif of record.yaml data.download_url (the zip), one uint16 TIFF of 2247 x 3372 per z plane, one raw per HPC folder (record: three volumes HPC22, HPC30, HPC45), each zyx (200, 2247, 3372)"
+  - "count 200 (from the draft): the listing of data/raw/HPC<nn>/HPC<nn>_*.tif gives 200 members per volume, 0001 to 0200, and the record's layout says 3 x 200 slices; a changed listing then fails at open instead of shifting z"
+  - "labels with npy-patches-at-regions-i915 (the draft bound none): each volume's manual segmentation is data/manual_segmentation/manual_segmentation_HPC<nn>.npy, float32 (100, 256, 256) of 0.0 and 1.0, with segmentation_regions_HPC<nn>.npy, uint16 (3, 100), that places the 100 patches. The snippet takes the two files as the two urls and gives a zyx uint8 volume on the raw's grid with patch k at rows r[0,k]..r[0,k]+255 and columns r[1,k]..r[1,k]+255 of plane r[2,k], counted from 0, and 0 elsewhere. npy-volume-i633 on the patch file alone is (100, 256, 256) float32, off the raw's grid and not an integer label (its errors are in the issue)"
+  - "the rows of segmentation_regions are (first row y, first column x, plane z) from 0, a corner and not a centre, settled three ways that agree. (1) The deposit's extract_data_regions.py cuts data[r0-128 : r0+256+128, r1-128 : r1+256+128, r2-5 : r2+6] from the array (2247, 3372, 200) that preprocess_data.py fills with slice file HPC<nn>_<z+1>.tif at index z. (2) manual_segmentation_HPC22.mat, the deposit's Matlab copy, holds the same patches (M{k} equals patch k as stored, no transpose) and region_coord_list, which is the .npy plus 1 in every entry of the three rows; Matlab counts from 1 and postprocessing.m cuts (r1 : r1+255, r2 : r2+255, r3) with it. (3) Under 10 patches of HPC22 the mask correlates with the raw (smoothed over 5 x 5 pixels) at 0.512 on plane r2 on average, against 0.463 one plane before, 0.476 one after and 0.425 two before, plane r2 being the best for 9 of the 10; of the shifts of -4..4 pixels in y and x the average is highest at no shift. Plane r2 is the file HPC<nn>_<r2+1>.tif. extract_data_training.py samples its training neighbourhoods one pixel up and left (margin - 1 + rows); that is the deposit's training code, not where the patches lie"
+  - "shape [200, 2247, 3372]: the raw arrays' zyx shape, as smoke reports it under shapes.raw and the record's arrays say (2247 x 3372, 200 slices per volume). Neither .npy file states the volume's size; without the param the snippet's error says the patches lie on planes 3..195, rows 285..1981 and columns 256..3075, which this shape holds"
+  - "label values: the snippet presents a patch pixel as its stored value + 1, so 1 = pore (stored 0), 2 = solid polymer (stored 1), and 0 = not annotated, outside the patches. Both stored values are annotation, and 0 is the harness's unlabelled value, so labelled pore is kept apart from unlabelled. Stored 0 is pore: zeros are 21.7 %, 29.5 % and 44.9 % of the patch pixels of HPC22, HPC30 and HPC45, the films with 22 %, 30 % and 45 % HPC leached out; extract_data_training.py names M == False and M == True 'pore and solid pixels'; and the raw is darker under the zeros. Read through the snippet, the three label volumes hold 1,423,601 / 5,129,999, 1,935,918 / 4,617,682 and 2,940,209 / 3,613,391 voxels of id 1 / id 2, the counts of 0 / 1 in the files (HPC22's are the record's), 6,553,600 each"
+  - "labels pair with raws by name: manual_segmentation_HPC<nn> and segmentation_regions_HPC<nn> with data/raw/HPC<nn>/. The three segmentation_regions files hold the same numbers: the patches were drawn at the same 100 places of each film"
+  - "label_key manual_gt-pore_solid-semantic and segmentation_type semantic: manual segmentation (the record's label array: '100 manually segmented 256 x 256 patches per volume'), two classes, pore and solid, with 0 unlabelled; binary would merge the labelled classes or lose the unlabelled voxels"
+  - "the label is sparse: 100 patches of 256 x 256 are 0.43 % of a volume's voxels, on 81 of its 200 planes (planes 3 to 195, one or two patches on each). The label's access is file (the patch files are deflated zip members, fetched whole, 138 to 166 KB each for 26 MB), so the harness searches the whole label plane and moves a crop onto a patch; a plane without one is skipped for the crops aimed at annotation"
+  - "smoke warns that the label dtype uint8 is not the record's float32: the record describes the stored patches, and a label array is of an integer type (SPEC 2), the float mask cast as the report asks"
+  - "data/seg/HPC<nn>/seg_HPC<nn>_<nnnn>.png stay unbound, as in the draft: the record says they are the final CNN segmentations, model output and not manual annotation"
+  - "voxel size: the snippets report None (the .npy files state none; no pixel size is read from the TIFFs); the record's 10 x 10 x 50 nm is from the deposit's description"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

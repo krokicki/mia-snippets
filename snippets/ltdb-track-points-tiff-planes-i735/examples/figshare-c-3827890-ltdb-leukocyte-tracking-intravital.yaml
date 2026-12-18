@@ -1,0 +1,62 @@
+record: figshare-c-3827890-ltdb-leukocyte-tracking-intravital
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 8fdd1e4a71e9020059c1773e10339eef56b7825f
+raw:
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ndownloader.figshare.com/files/10637359::CS018/CS018_Z*_C*_T000.tif
+  params:
+    key: _Z(?P<z>\d+)_C(?P<c>\d+)_T000\.tif$
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ndownloader.figshare.com/files/10637359::CS018/CS018_Z*_C*_T059.tif
+  params:
+    key: _Z(?P<z>\d+)_C(?P<c>\d+)_T059\.tif$
+labels:
+- snippet: ltdb-track-points-tiff-planes-i735
+  urls:
+  - https://ndownloader.figshare.com/files/10639546::CS018_a_GT.csv
+  - https://ndownloader.figshare.com/files/10637359::CS018/CS018_Z*_C*_T000.tif
+  params:
+    frame: 1
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: instance
+- snippet: ltdb-track-points-tiff-planes-i735
+  urls:
+  - https://ndownloader.figshare.com/files/10639546::CS018_a_GT.csv
+  - https://ndownloader.figshare.com/files/10637359::CS018/CS018_Z*_C*_T059.tif
+  params:
+    frame: 60
+  pairs_with: 1
+  label_key: manual_gt-cell-points
+  segmentation_type: instance
+reasons:
+- 'raw: unchanged from the draft for T000. record.yaml says one single-page uint16 TIFF per (z, channel, time), named
+  <VideoID>_Z###_C###_T###.tif; each glob takes video CS018 at one time point (56 files, Z000-Z013 x C000-C003) and
+  key reads z and c from the name, giving zcyx [14, 4, 135, 143]. T000 and T059 are the first and the last of the 60
+  time points of CS018, which are the first and last frames of its track table.'
+- 'labels with ltdb-track-points-tiff-planes-i735, written for this issue: the draft''s
+  csv-zyx-points-tiff-series-krokicki-102 needs a CSV with the columns id, x, y, z, label in voxels. Each label is
+  the consensus track table of the video (CS018_a_GT.csv, record.yaml sample and arrays[1]) and the glob of the raw
+  entry it pairs with, so the label has that raw''s grid (zyx [14, 135, 143]); of the planes only the zip''s listing
+  and one header are read.'
+- 'frame: one more than the paired raw''s T, 1 for _T000 and 60 for _T059. The table''s t counts from 1 and the file
+  names from 0: CS018_a_GT.csv has rows at t 1..60 and none at t 0, and the planes are T000..T059 (the same holds
+  for all 18 CS videos: the largest t of a table never passes the number of time points, and equals it in 16 of
+  them). Frame 1 marks 10 cells and frame 60 marks 9.'
+- 'coordinates: the table gives x, y, z in um from the top-left corner of the stack and its line 1 the voxel size
+  (0.56 x 0.56 x 3 um); the snippet marks voxel (floor(z/dz), floor(y/dy), floor(x/dx)), x as the column and y as
+  the row. Measured on the pixels of CS018 (frames 1, 30 and 59, 32 cells, channel C000, the one line 2 of the
+  table flags): the raw at the marked voxels averages 3196 against 959 at random voxels, 914 with x and y swapped,
+  1091 with y counted from the bottom and 1184 with z counted from the last plane; at the files one time point
+  later (T = frame) 3087. On CS007 the same reading gives 5103 against 360, 461, 1029, 777 and 4440.'
+- 'values: a marked voxel holds the row''s track_id (1..15 in this table, uint16), the number that names the cell''s
+  track through the frames. No row of the table lies outside the stack at any frame, no track_id is twice in a
+  frame and no two cells share a voxel; the snippet would refuse each.'
+- 'no radius_um: the table states a tracked centre and no size (record encoding tracks-table). A cell is one voxel.'
+- 'label_key manual_gt-cell-points: annotations.source manual -> manual_gt, tracked leukocytes -> cell, centroid
+  table -> points. Unchanged from the draft.'
+- 'segmentation_type instance: each row is one cell with its own id; the binding schema has no points type.
+  Background 0 means no tracked centre here, not no cell: only the cells the operators tracked are in the table.'
+- 'the label dtype warning is expected: the record gives the table''s dtype as unknown; the painted ids are uint16.'

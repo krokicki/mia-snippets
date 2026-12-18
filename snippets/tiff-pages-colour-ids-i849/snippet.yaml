@@ -1,0 +1,10 @@
+name: tiff-pages-colour-ids-i849
+spec_version: 1
+summary: "One multi-page RGB or RGBA TIFF (8-bit; photometric RGB, 3 samples or 4 with alpha) in which a label volume is painted, one flat colour per object on a black or transparent background, from a plain URL or a zip member, staged whole with io.fetch. Every page is one z plane; the array is one id per voxel (zyx uint32, yx for one page), never the samples (no c axis): id = R*65536 + G*256 + B, black = 0 = background, the same colour the same id on every page. Alpha is checked on what is read: a pixel is opaque (alpha 255) or transparent and black (background); anything else raises with the alpha values. A colour need not be one object (a 255-colour table painted over 828 organelles): `same_colour` says whether the pieces of one colour (voxels joined through their faces in z, y, x) are objects of their own (split: ids 1..n) or one object (merge: the colour id); without it a file where a colour has several pieces raises, listing them, and a file where every colour is one piece reads as colour ids."
+formats: [tiff]
+containers: [http, zip]
+params:
+  same_colour: {type: str, required: false, doc: "'split' or 'merge': what the pieces of one colour are (a piece is the voxels of one colour that are joined through their faces in z, y and x, over the whole volume). 'split': every piece is an object with an id of its own, 1..n in the order of the pieces' first voxels (z, then y, then x), for a file painted with fewer colours than it has objects, where a colour comes back for another object elsewhere. 'merge': all pieces of one colour are one object, id R*65536 + G*256 + B, for objects drawn in parts; only the strips a read covers are then decoded. Left out: the whole volume is decoded at the first read and a file in which some colour has several pieces raises, giving how many colours have several pieces and, for the first of them, each piece's voxel count and bounding box, to choose by; a file in which every colour is one piece reads as with 'merge'. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [platelet-em-sbfsem-organelles]
+supersedes: null

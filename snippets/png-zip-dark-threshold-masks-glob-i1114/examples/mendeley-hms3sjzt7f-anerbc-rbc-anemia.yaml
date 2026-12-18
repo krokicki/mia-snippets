@@ -1,0 +1,64 @@
+record: mendeley-hms3sjzt7f-anerbc-rbc-anemia
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+- snippet: png-zip-dark-threshold-masks-glob-i1114
+  urls:
+  - https://data.mendeley.com/public-api/zip/hms3sjzt7f/download/1
+  params:
+    glob: '*/AneRBC_dataset/AneRBC-I/*_individuals/Original_images/*.png'
+    count: 1000
+labels:
+- snippet: png-zip-dark-threshold-masks-glob-i1114
+  urls:
+  - https://data.mendeley.com/public-api/zip/hms3sjzt7f/download/1
+  params:
+    glob: '*/AneRBC_dataset/AneRBC-I/*_individuals/Original_images/*.png'
+    masks:
+    - /Original_images/
+    - /Binary_segmented/
+    threshold: 128
+    foreground: dark
+    rgb: mean
+    count: 1000
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: the 1000 RGB PNGs of AneRBC-I (500 Anemic_individuals, 500 Healthy_individuals) under Original_images/
+  in the Mendeley v1 zip (record download_url; 7.95 GB, 43,002 members, read by range, not staged), one file per
+  z plane in member name order (planes 0..499 anaemic 001_a..500_a, 500..999 healthy 001_h..500_h), R, G, B as
+  c; smoke opens it as zcyx [1000, 3, 960, 1224] uint8, the record''s 960 x 1224 x 3. z counts independent 2D
+  pictures.'
+- 'glob */AneRBC_dataset/AneRBC-I/*_individuals/Original_images/*.png: the record''s path_pattern for the raw,
+  with AneRBC-I/ written out so that it does not reach AneRBC-II. AneRBC-II is left out: the deposit''s
+  readme.txt says it is the sub-division of AneRBC-I, each image cut into 12 tiles of 306 x 320, so it holds the
+  same pixels again. The label takes the same glob, so both arrays have the same images as planes.'
+- 'masks [/Original_images/, /Binary_segmented/]: record alignment_notes, same file name in both folders; the
+  zip''s directory has a mask for each of the 1000 images. The snippet fails at open if an image has no mask, so
+  plane k of the label is the mask of plane k of the raw; smoke opens the label as zyx [1000, 960, 1224].'
+- 'count 1000 on both: record n_items and readme.txt (1000 original images in AneRBC-I); open found 1000, so a
+  changed archive fails at open instead of shifting z.'
+- 'foreground dark: the masks draw the red blood cells dark on a white background. Measured on 14 masks spread
+  over both folders: the pixels that are white (255, 255, 255) in the mask are the pixels that are white in the
+  RGB_segmented picture of the same image (record: the RBC foreground in its original colours, the background
+  removed), on every pixel of 13 files and all but 4 pixels of 001_a, and white covers 0.51 to 0.87 of a plane.
+  A reader that makes the bright side foreground (the draft, png-zip-threshold-masks-glob-i440) marked the
+  background: fraction_nonzero 0.898/0.630/0.659/0.655/0.571 on planes 100/300/500/700/900, where this binding
+  gives 0.102/0.370/0.341/0.345/0.429.'
+- 'threshold 128: the cells are not 0 in the masks but a darkened picture of themselves (per file the smallest
+  value is 0 to 13 and the median 14 to 72; record: 77 distinct values in the sample), and around each cell lies
+  a rim one pixel wide of lighter values that are not white (0.017 to 0.068 of a plane; in 001_a and 251_h 0.986
+  and 0.965 of those pixels touch a white pixel). 128 puts every pixel on the nearer side: the cells'' bodies are foreground, the
+  rim goes to the background. No foreground pixel lies on the white of RGB_segmented in the 14 files.'
+- 'rgb mean: without it the snippet refuses the masks, whose R, G and B are not equal (only 001_a of the 14
+  measured is grey; the others are coloured on most of the cells'' area and have 981 to 19541 of 1175040 pixels
+  with samples on both sides of 128, e.g. 17515 in Healthy_individuals/251_h, where mean makes 8965 of them
+  foreground, red 9241, green 17453, blue 24). They are pixels near the threshold on the cells'' rims; mean
+  prefers no sample. The choice moves the foreground fraction by less than 0.01 of a plane (plane 900: mean
+  0.4394, red 0.4308, green 0.4474, blue 0.4417).'
+- 'label_key manual_gt-cell-semantic: annotations.source manual; class cell (record classes: RBC foreground);
+  encoding binary.'
+- 'RGB_segmented is not bound: record encoding other, classes null; it is the image with its background set to
+  255, not a label.'
+- 'No voxel size: record voxel_size_nm null; the snippet returns None.'

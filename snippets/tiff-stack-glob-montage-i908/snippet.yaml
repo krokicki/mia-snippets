@@ -1,0 +1,10 @@
+name: tiff-stack-glob-montage-i908
+spec_version: 1
+summary: "Small grey TIFF stacks, one independent patch per file (e.g. 16 pages of 64x64, a tifffile 'shaped' TIFF with series axes QYX), chosen by `<dir url>/::<glob>` over an HTTP directory index (or a zip member glob, or plain URLs) and tiled side by side into one montage volume: zyx (pages, rows * h, columns * w), yx for one-page files. z is each file's own pages; the files share no axis. File k in url order, then sorted name order, is tile k, row by row; tiles after the last file are 0, and the default grid has none where a nearly square one divides the file count (128 files: 8 rows of 16). Each file is checked against the first (pages, height, width, dtype) when a read touches it; a read opens only the files under the region."
+formats: [tiff]
+containers: [http, zip]
+params:
+  columns: {type: int, required: false, doc: "tiles per montage row, 1 or more; file k sits at row k // columns, column k % columns. Default: the smallest number from ceil(sqrt(N)) to 2 * ceil(sqrt(N)) that divides the N files, so that no tile is fill (16 for 128 files, 32 for 768), and ceil(sqrt(N)) when none does. A value of N or more gives one row of N tiles; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad3820-dm4isl-insilico-labeling-benchmark]
+supersedes: null

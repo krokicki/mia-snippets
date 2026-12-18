@@ -1,0 +1,47 @@
+record: cardona-sstem-drosophila-vnc-trakem2
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 8fdd1e4a71e9020059c1773e10339eef56b7825f
+raw:
+  - snippet: tiff-stack-tarbz2-member-i682
+    urls:
+      - "https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/data/sections-180-220.tif.tar.bz2"
+    params: {}
+labels:
+  - snippet: tiff-stack-tarbz2-member-i682
+    urls:
+      - "https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/data/membranes-neurites-glia.tif.tar.bz2"
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-neurite-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-tarbz2-member-i682
+    urls:
+      - "https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/data/synapses.tif.tar.bz2"
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-synapse-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-tarbz2-member-i682
+    urls:
+      - "https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/data/mitochondria.tif.tar.bz2"
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-mitochondria-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-tarbz2-member-i682
+    urls:
+      - "https://syn.mrc-lmb.cam.ac.uk/acardona/INI-2008-2011/data/noise.tif.tar.bz2"
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-noise-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-stack-tarbz2-member-i682 for the raw and the four labels: each array of the record is one ImageJ TIFF stack of 30 pages that is the only member of a tar.bz2 (record.technical.layout). The draft's tiff-tarbz2-glob-krokicki-22 reads members of one page and refuses these ('has 30 pages'), and the tar readers that take multi-page members inflate gzip only ('not a gzip file'). This snippet stages the tar.bz2 and reads the member's pages as z in file order: zyx (30, 512, 512) for all five, as the record says"
+  - "no params: each archive holds exactly one TIFF member (sections-180-220.tif, membranes-neurites-glia.tif, synapses.tif, mitochondria.tif, noise.tif), which is the default of `member`; the stacks are greyscale, so `palette` does not apply"
+  - "per-label archives used (not tifs.tar.bz2): the record's notes say the standalone mitochondria archive is the 2010-11-01 corrected export. Read through this snippet, tifs/mithocondria.tif (uint16, 13 ids) and tifs/synapses.tif (84 ids) differ from the standalone stacks (uint8 with 15 ids; 85 ids), while the raw, membranes and noise stacks of tifs.tar.bz2 equal the standalone ones voxel for voxel"
+  - "values as stored: raw uint8 0..255; membranes-neurites-glia uint16 0..171 (170 ids); synapses uint16 0..88 (85 ids); mitochondria uint8 0..15 (15 ids); noise uint16 0..4 (4 ids), equal to the record's dtypes and value ranges. Each array was compared with tifffile.imread of the member inflated by bz2, whole and on random crops: equal"
+  - "each label pairs with raw 0: record alignment same-grid, slice i pairs with raw slice i. All five files have 30 pages of 512 x 512, read in file order with no reordering, and the crop overlays show the outlines on the membranes, the mitochondria and the synaptic clefts of the raw"
+  - "label keys (from the draft): annotations.source manual -> manual_gt; all label arrays encoding instance-ids -> instance; classes from the file names and the record's description (neurites/glia, synapses, mitochondria, noise). Open point for the reviewer: membranes-neurites-glia.tif holds all membranes as one object beside one id per neurite and glial cell (record alignment_notes). In the file that object is id 168: 21.9 % of the voxels, present in every plane, on the dark membrane lines of the raw. It is returned as stored, so under manual_gt-neurite-instance one of the 170 ids is the membranes and not a neurite, and with it 99.7 % of the voxels are nonzero"
+  - "segmentation_type instance for all four: each id is one object (a neurite or glial cell, one element of a synapse, a mitochondrion, a noise element). noise.tif has labels in 4 of the 30 planes only"
+  - "voxel size: the four label stacks state unit nm, spacing 50 and 0.25 pixels per nm, which the snippet reports as z 50, y 4, x 4 nm, equal to the record's voxel_size_nm. The raw stack has no unit and no resolution tags, so the snippet reports none for it and the record's 4 x 4 x 50 nm stands"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

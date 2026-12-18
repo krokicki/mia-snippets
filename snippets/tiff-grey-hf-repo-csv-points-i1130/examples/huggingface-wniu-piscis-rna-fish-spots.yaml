@@ -1,0 +1,273 @@
+record: huggingface-wniu-piscis-rna-fish-spots
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+  # raw 0: 20191221_183732_211__ChannelDAPI,CY3,A594,CY5,Brightfield_Seq0000_crop1to1407_14Jan2019_CY5, the 12 crops of 256x256 in test/, train/ and val/: zyx (12, 256, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/20191221_183732_211__ChannelDAPI,CY3,A594,CY5,Brightfield_Seq0000_crop1to1407_14Jan2019_CY5/*/x/*.tif", size: [256, 256], count: 12}
+  # raw 1: 20191221_183732_211__ChannelDAPI,CY3,A594,CY5,Brightfield_Seq0000_crop1to1407_14Jan2019_CY5, the 4 crops of 254x256 in test/, train/ and val/: zyx (4, 254, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/20191221_183732_211__ChannelDAPI,CY3,A594,CY5,Brightfield_Seq0000_crop1to1407_14Jan2019_CY5/*/x/*.tif", size: [254, 256], count: 4}
+  # raw 2: 20220612_101953_317__Well2_ChannelDAPI,CY3,A594,Brightfield_Seq0001_CY3, the 24 crops of 256x256 in test/, train/ and val/: zyx (24, 256, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/20220612_101953_317__Well2_ChannelDAPI,CY3,A594,Brightfield_Seq0001_CY3/*/x/*.tif", size: [256, 256], count: 24}
+  # raw 3: 20220612_101953_317__Well2_ChannelDAPI,CY3,A594,Brightfield_Seq0001_CY3, the 8 crops of 254x256 in test/, train/ and val/: zyx (8, 254, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/20220612_101953_317__Well2_ChannelDAPI,CY3,A594,Brightfield_Seq0001_CY3/*/x/*.tif", size: [254, 256], count: 8}
+  # raw 4: A3_GFP1_A594, the 51 crops of 256x256 in test/, train/ and val/: zyx (51, 256, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_A594/*/x/*.tif", size: [256, 256], count: 51}
+  # raw 5: A3_GFP1_A594, the 18 crops of 254x256 in test/, train/ and val/: zyx (18, 254, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_A594/*/x/*.tif", size: [254, 256], count: 18}
+  # raw 6: A3_GFP1_CY3, the 20 crops of 256x256 in test/, train/ and val/: zyx (20, 256, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_CY3/*/x/*.tif", size: [256, 256], count: 20}
+  # raw 7: A3_GFP1_CY3, the 7 crops of 254x256 in test/, train/ and val/: zyx (7, 254, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_CY3/*/x/*.tif", size: [254, 256], count: 7}
+  # raw 8: A3_GFP1_CY5, the 30 crops of 256x256 in test/, train/ and val/: zyx (30, 256, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_CY5/*/x/*.tif", size: [256, 256], count: 30}
+  # raw 9: A3_GFP1_CY5, the 10 crops of 254x256 in test/, train/ and val/: zyx (10, 254, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_CY5/*/x/*.tif", size: [254, 256], count: 10}
+  # raw 10: ChannelDAPI,A594,YFP,Brightfield_Seq0000_A594, the 24 crops of 256x256 in test/, train/ and val/: zyx (24, 256, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/ChannelDAPI,A594,YFP,Brightfield_Seq0000_A594/*/x/*.tif", size: [256, 256], count: 24}
+  # raw 11: ChannelDAPI,A594,YFP,Brightfield_Seq0000_A594, the 8 crops of 254x256 in test/, train/ and val/: zyx (8, 254, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/ChannelDAPI,A594,YFP,Brightfield_Seq0000_A594/*/x/*.tif", size: [254, 256], count: 8}
+  # raw 12: Well2_ChannelDAPI_DMin,CY3,A594,CY5,CY7_Seq0000_CY5, the 14 crops of 256x256 in test/, train/ and val/: zyx (14, 256, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/Well2_ChannelDAPI_DMin,CY3,A594,CY5,CY7_Seq0000_CY5/*/x/*.tif", size: [256, 256], count: 14}
+  # raw 13: Well2_ChannelDAPI_DMin,CY3,A594,CY5,CY7_Seq0000_CY5, the 7 crops of 254x256 in test/, train/ and val/: zyx (7, 254, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/Well2_ChannelDAPI_DMin,CY3,A594,CY5,CY7_Seq0000_CY5/*/x/*.tif", size: [254, 256], count: 7}
+  # raw 14: untreated014_A594, the 25 crops of 256x256 in test/, train/ and val/: zyx (25, 256, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_A594/*/x/*.tif", size: [256, 256], count: 25}
+  # raw 15: untreated014_A594, the 2 crops of 256x154 in test/, train/ and val/: zyx (2, 256, 154) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_A594/*/x/*.tif", size: [256, 154], count: 2}
+  # raw 16: untreated014_CY5, the 81 crops of 256x256 in test/, train/ and val/: zyx (81, 256, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_CY5/*/x/*.tif", size: [256, 256], count: 81}
+  # raw 17: untreated014_CY5, the 8 crops of 256x154 in test/, train/ and val/: zyx (8, 256, 154) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_CY5/*/x/*.tif", size: [256, 154], count: 8}
+  # raw 18: untreated014_CY5, the 5 crops of 150x256 in test/, train/ and val/: zyx (5, 150, 256) uint16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_CY5/*/x/*.tif", size: [150, 256], count: 5}
+  # raw 19: microtubule_subset, the 60 crops of 256x256 in test/, train/ and val/: zyx (60, 256, 256) uint8
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/microtubule_subset/*/x/*.tif", size: [256, 256], count: 60}
+  # raw 20: particle_subset, the 60 crops of 256x256 in test/, train/ and val/: zyx (60, 256, 256) float32
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/particle_subset/*/x/*.tif", size: [256, 256], count: 60}
+  # raw 21: receptor_subset, the 60 crops of 256x256 in test/, train/ and val/: zyx (60, 256, 256) uint8
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/receptor_subset/*/x/*.tif", size: [256, 256], count: 60}
+  # raw 22: vesicle_subset, the 60 crops of 256x256 in test/, train/ and val/: zyx (60, 256, 256) uint8
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/vesicle_subset/*/x/*.tif", size: [256, 256], count: 60}
+labels:
+  # the spots of raw 0
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/20191221_183732_211__ChannelDAPI,CY3,A594,CY5,Brightfield_Seq0000_crop1to1407_14Jan2019_CY5/*/x/*.tif", size: [256, 256], count: 12, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 0
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 1
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/20191221_183732_211__ChannelDAPI,CY3,A594,CY5,Brightfield_Seq0000_crop1to1407_14Jan2019_CY5/*/x/*.tif", size: [254, 256], count: 4, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 1
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 2
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/20220612_101953_317__Well2_ChannelDAPI,CY3,A594,Brightfield_Seq0001_CY3/*/x/*.tif", size: [256, 256], count: 24, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 2
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 3
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/20220612_101953_317__Well2_ChannelDAPI,CY3,A594,Brightfield_Seq0001_CY3/*/x/*.tif", size: [254, 256], count: 8, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 3
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 4
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_A594/*/x/*.tif", size: [256, 256], count: 51, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 4
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 5
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_A594/*/x/*.tif", size: [254, 256], count: 18, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 5
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 6
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_CY3/*/x/*.tif", size: [256, 256], count: 20, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 6
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 7
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_CY3/*/x/*.tif", size: [254, 256], count: 7, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 7
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 8
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_CY5/*/x/*.tif", size: [256, 256], count: 30, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 8
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 9
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/A3_GFP1_CY5/*/x/*.tif", size: [254, 256], count: 10, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 9
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 10
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/ChannelDAPI,A594,YFP,Brightfield_Seq0000_A594/*/x/*.tif", size: [256, 256], count: 24, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 10
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 11
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/ChannelDAPI,A594,YFP,Brightfield_Seq0000_A594/*/x/*.tif", size: [254, 256], count: 8, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 11
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 12
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/Well2_ChannelDAPI_DMin,CY3,A594,CY5,CY7_Seq0000_CY5/*/x/*.tif", size: [256, 256], count: 14, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 12
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 13
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/Well2_ChannelDAPI_DMin,CY3,A594,CY5,CY7_Seq0000_CY5/*/x/*.tif", size: [254, 256], count: 7, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 13
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 14
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_A594/*/x/*.tif", size: [256, 256], count: 25, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 14
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 15
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_A594/*/x/*.tif", size: [256, 154], count: 2, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 15
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 16
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_CY5/*/x/*.tif", size: [256, 256], count: 81, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 16
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 17
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_CY5/*/x/*.tif", size: [256, 154], count: 8, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 17
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 18
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/untreated014_CY5/*/x/*.tif", size: [150, 256], count: 5, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 18
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 19
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/microtubule_subset/*/x/*.tif", size: [256, 256], count: 60, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 19
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 20
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/particle_subset/*/x/*.tif", size: [256, 256], count: 60, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 20
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 21
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/receptor_subset/*/x/*.tif", size: [256, 256], count: 60, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 21
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+  # the spots of raw 22
+  - snippet: tiff-grey-hf-repo-csv-points-i1130
+    urls: ["https://huggingface.co/api/datasets/wniu/Piscis/revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha"]
+    params: {glob: "20251212/vesicle_subset/*/x/*.tif", size: [256, 256], count: 60, points: "../y/{name}.csv", columns: yx}
+    pairs_with: 22
+    label_key: manual_gt-rna_spot-points
+    segmentation_type: instance
+reasons:
+  - "tiff-grey-hf-repo-csv-points-i1130 for every array: the dataset is per-file TIFFs and CSVs in a Hugging Face Hub repository with no directory index (harness list of resolve/main/20251212/ is 404) and no archive or manifest table, so no glob url can name the files; the draft bound the record's one sample file with tiff-pages-glob-txt-points, which looks the points up in the image's zip and takes whole numbers only. The file names come from the Hub's repo-info document, whose `siblings` name every file in one answer (1,272, the record's listing); the snippet reads it with io.fetch, takes the paths its glob matches and reads each from resolve/<the document's sha>/<path>. huggingface.co redirects the TIFFs to us.aws.cdn.hf.co; both are the hosts the issue grants"
+  - "urls: the repo-info document at the commit that main named when this was written (2026-12-16), .../revision/9a805320bf6a37d6c46422c1b28627adf6e31f2e?expand[]=siblings&expand[]=sha. The revision keeps the listing and the files those that were tested; expand[] leaves out of the document what changes daily (the download count), so its validators and its cache entry stay. The same url without /revision/<sha> reads main"
+  - "glob 20251212/<subset>/*/x/*.tif, one per subset: the 20251212 layout is <subset>/{test,train,val}/x/NN.tif (record path_pattern), and the three split folders of a subset are one array, in natural path order (test, train, val; 2.tif before 10.tif). z is a file's place in that order, not a depth: every file is a separate crop (record dimensionality 2D). The older folders (20230616, 20230709, 20230905: .npz, .nc, .json) are not this layout and are not bound"
+  - "size, one array per size of a subset: the crops of an experimental subset are 256x256 with smaller edge tiles (254x256 in seven subsets; 256x154 in untreated014_A594; 256x154 and 150x256 in untreated014_CY5; the record's shape_varies), measured by the snippet from every file's header (bound without size, such a subset raises with its sizes and their counts). Each plane is its file and nothing is added; one canvas [256, 256] per subset would open without measuring but put 0 beside the edge tiles, below the camera offset of about 600 to 1600 that these images have. The four synthetic subsets are 256x256 throughout; their size is bound too so that all arrays are bound alike"
+  - "count per raw and label: the number of files of that size the snippet measured (they sum to 358 experimental and 240 synthetic crops, the record's 598 items), so a repository that changed fails at open instead of shifting z"
+  - "dtype: the nine experimental subsets are uint16 (record), microtubule_subset, receptor_subset and vesicle_subset uint8 and particle_subset float32 in 0..1 (record: dtype varies by subset), each as stored. An array has one type; the globs are per subset, and a subset has one type. Every one of the 598 TIFFs was read through the snippet and equals tifffile's own decoding of it (single-page YX, min-is-black, uncompressed, one strip, written by tifffile.py)"
+  - "points ../y/{name}.csv: the spots of <split>/x/NN.tif are in <split>/y/NN.csv (record alignment_notes; Piscis data.py: y_path = split/y/<x stem>.csv), headerless, one spot per line, two np.savetxt floats. Each label takes the glob, size and count of its raw, so its planes are the raw's. All 598 CSVs are in the listing and were read: 47,990 points, 2 to 542 per image, none empty"
+  - "columns yx, verified, where the draft had the record's 'likely row, column': (1) of the 77 crops that are not square, 31 have points that lie on the image only as row,column and none only as column,row; (2) laid over the images, 91 to 93 percent of the points of the experimental subsets sit on a 3x3 local maximum of the image as yx, 7 to 11 percent as xy (chance), and every subset's points are brighter than its image median as yx. For the record's sample (A3_GFP1_A594/train/x/00.tif, y/00.csv, plane 9 of raw 4) the snippet's own error without columns says: 111 points, image mean 931.71, mean at the points 5241.49 as yx and 766.495 as xy"
+  - "origin left at its default, centre: a whole coordinate is a pixel's centre and a point marks the pixel nearest to it. Over all 47,990 points both columns run from -0.494 to size - 0.506, i.e. within [-0.5, size - 0.5), which is the range of pixel centres and not of corners (235 coordinates are below 0, e.g. the sample's first line -6.1e-10,90.44; with origin corner they raise as off the image). So no point is off its image and nothing is clamped"
+  - "radius left at its default 0: each spot marks the one pixel that holds it (a diffraction-limited spot is a few pixels wide; the files give a position and no size). The value is the 1-based line of the point in its CSV, so ids restart in every plane"
+  - "label_key manual_gt-rna_spot-points and segmentation_type instance, as the draft (annotations.source manual -> manual_gt, class RNA FISH spot, encoding points-table -> points; one id per spot). NEEDS A HUMAN DECISION for labels 19 to 22: the record has one label array for all y/*.csv, so they carry the same key, but the four *_subset folders are synthetic images (deepBlink: microtubule, particle, receptor, vesicle) whose points are the simulation's positions, not manual annotation of RNA FISH. A points table has no segmentation_type of its own: 0 means no point here, not background"
+  - "voxel size: the arrays report None. The files' resolution tags are 1/1 with no unit (tifffile's default) and the record found no calibration"
+  - "the smoke warnings are expected: raws 19 to 22 are uint8 and float32 where the record's first raw array says uint16 and its second 'unknown' (the record: dtype varies by subset), and the labels' uint16 ids are the points of the record's float64 table"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

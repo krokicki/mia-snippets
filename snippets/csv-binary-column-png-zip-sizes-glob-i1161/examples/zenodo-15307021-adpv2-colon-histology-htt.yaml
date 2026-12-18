@@ -1,0 +1,64 @@
+record: zenodo-15307021-adpv2-colon-histology-htt
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: 8c9f318dd61bfff910c5bff861f73d1bc78ed0aa
+raw:
+# raw 0: the 1,000 RGBA patches of colon_batch_12.zip, one per z plane in the centre of a 2720 x 2720 canvas,
+# zcyx (1000, 3, 2720, 2720) uint8
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/records/15307021/files/colon_batch_12.zip
+  params:
+    glob: '*.png'
+    canvas: [2720, 2720]
+labels:
+# label 0: column SE of the batch's annotation table on the same planes, zyx (1000, 2720, 2720) uint8: 1 on the
+# pixels of a patch whose row holds SE = 1 (189 of the 1,000), 0 on the other 811 patches and on the fill
+- snippet: csv-binary-column-png-zip-sizes-glob-i1161
+  urls:
+  - https://zenodo.org/records/15307021/files/colon_batch_12.zip
+  - https://zenodo.org/records/15307021/files/colon_annotations_batch_12.csv
+  params:
+    glob: '*.png'
+    canvas: [2720, 2720]
+    column: SE
+    id_column: patch image id
+    id_pattern: '(\d+)_cell_.*'
+  pairs_with: 0
+  label_key: manual_gt-se-semantic
+  segmentation_type: binary
+reasons:
+- 'raw (unchanged from the draft, which passes smoke): jpeg-png-zip-sizes-glob-i565 with glob ''*.png'', because
+  harness list shows the 1,000 PNGs at the top level of colon_batch_12.zip beside the batch''s two CSVs'
+- 'canvas [2720, 2720] instead of size, on the raw and on the label: the pictures differ in size (record: batch 12
+  patch widths 1084, 1089, 1360, 2158 px; paper Table 1 gives 1088-2720 px per 544 um patch), and the header scan
+  that size needs did not finish for one zip of 1,000 PNGs on zenodo.org in 20 minutes (the issue''s report). With
+  canvas both snippets open from the zip''s directory, and the label from the table besides. 2720 is the record''s
+  stated maximum; the planes read in the tests hold pictures of 1084 and 1360 px, so most of a plane is fill 0. A
+  picture larger than the canvas raises at read in both snippets, naming the file'
+- 'label snippet csv-binary-column-png-zip-sizes-glob-i1161 where the draft''s csv-image-class-png-zip-glob-i948
+  does not open: the record''s label array is the table colon_annotations_batch_12.csv, one row per patch with 44
+  columns of 0 or 1, several set in a row (parent levels of the taxonomy included), which is not one class id per
+  picture. One column is one binary array. The label takes its raw''s zip url, glob and canvas, so its planes are
+  the raw''s planes: the same members in the same order (by name as strings: 157153_cell_1_17_4_3.png is plane 0),
+  1 on the h x w rectangle a picture occupies in the centre of its plane (from row (2720 - h) // 2 and column
+  (2720 - w) // 2) where the patch has the tissue type, 0 on the fill and on the planes of patches without it'
+- 'label urls: the zip and the table as a plain url beside it (a copy is also in the zip)'
+- 'column SE: one of the 44 tissue-type columns, the first, which the snippet''s error without column lists with its
+  rows: ''SE'' (0 x811, 1 x189). A binding that presents the whole annotation lists this snippet once per column,
+  each with its own label_key; 17 columns of batch 12 hold no 1 (SS, NSM, KSE, F, VESGC, ST, CG, OG, PG, BG, SBC,
+  EMG, AMG, STC, FB, ADT, MC are 0 on all 1,000 rows) and give arrays that are 0 throughout'
+- 'id_column ''patch image id'' and id_pattern ''(\d+)_cell_.*'': the record says a row''s patch image id is the number
+  before _cell_ in the PNG name (45563 -> 45563_cell_6_2_6_2.png). The snippet lists ''patch image id'' as the one
+  column whose cells all differ, and with this pattern the 1,000 pictures and the 1,000 rows name each other one
+  to one; anything else would be refused'
+- 'Only colon_batch_12.zip is bound: it is the zip that was listed and smoked. The other 20 zips (colon_batch_1..11
+  in record 15307021, 13-17 in 15312384, 18-21 in 15312792) and their colon_annotations_batch_N.csv follow the same
+  naming per the record'
+- 'label_key manual_gt-se-semantic and segmentation_type binary: annotations.source manual -> manual_gt; the class
+  from the column abbreviation (full names are in the paper''s Appendix C, not in the record); a 0/1 plane -> binary.
+  The label says whether a patch contains the tissue type, not where in it: every pixel of a patch has the patch''s
+  value'
+- 'voxel size: both snippets report None, and the record''s voxel_size_nm is null (the pixel size differs per
+  patch: column PPM of colon_metadata_batch_N.csv)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

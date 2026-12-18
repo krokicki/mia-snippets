@@ -1,0 +1,10 @@
+name: hdf5-yeaz-frame-mask-i1105
+spec_version: 1
+summary: "One frame of a YeaZ mask file (HDF5: a group per field of view, FOV<n>, holding one 2-D dataset per frame, T<t>, stored (y, x); 0 is the background, any other value the number of a cell, the same from frame to frame after tracking) from a zip member or a plain URL, via h5py, presented as a uint32 yx label whatever the frame's stored dtype (uint16 and float64 mixed inside one file, int16, int32, int64). Values are handed on unchanged; every block read is checked, and a value that is not a whole number, not finite, negative or beyond uint32 is refused with the values met, never rounded. A missing `key`, or one that is not a frame of the file, is refused with the file's frames: each field of view, its frame numbers, and their stored dtypes and shapes. Deflated members are fetched whole."
+formats: [hdf5]
+containers: [zip, http, s3]
+params:
+  key: {type: str, required: false, doc: "HDF5 path of the frame to read, FOV<n>/T<t>, e.g. 'FOV0/T100': field of view n, frame t, both counted from 0 as YeaZ names them. One array per frame; a label takes the T of the raw frame it pairs with (the t of a time-lapse TIFF read one timepoint per array). Needed: left out, or naming no frame of the file, it raises an error that lists the file's frames, e.g. 'FOV0: 181 frames, each [650, 650]: T0..T7 uint16, T8..T180 float64', so the fields of view, the first and last frame and the frame shape are chosen from that error"}
+requires: [numpy, h5py]
+tested_on: [zenodo-18670420-yeaz-lyn-yeast-tracking-lineage]
+supersedes: null

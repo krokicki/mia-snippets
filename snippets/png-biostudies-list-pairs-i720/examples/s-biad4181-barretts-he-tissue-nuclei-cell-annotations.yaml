@@ -1,0 +1,75 @@
+record: s-biad4181-barretts-he-tissue-nuclei-cell-annotations
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: b578f3a3c1d743e8fe07e1571190ecabf774f8ab
+raw:
+  # 0: tissue_segmentation, 560 H&E tiles: zcyx (560, 3, 512, 512) uint8
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/tissue_segmentation.tsv"]
+    params: {column: source_image, count: 560}
+  # 1: cell_segmentation, the 66 tiles of 257x257: zcyx (66, 3, 257, 257) uint8
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/cell_segmentation.tsv"]
+    params: {column: source_image, rows: {Files: "*_mask.tif"}, drop: {Files: ["*/D0994_mask.tif"]}, count: 66}
+  # 2: cell_segmentation, the one tile of 256x256 (D0994): zcyx (1, 3, 256, 256) uint8
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/cell_segmentation.tsv"]
+    params: {column: source_image, rows: {Files: "*/D0994_mask.tif"}, count: 1}
+  # 3: cell_classification, 71 tiles: zcyx (71, 3, 512, 512) uint8
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/cell_classification.tsv"]
+    params: {column: source_image, count: 71}
+labels:
+  # tissue classes 0-3 of the grey mask PNGs, as stored
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/tissue_segmentation.tsv"]
+    params: {column: Files, count: 560}
+    pairs_with: 0
+    label_key: manual_gt-tissue-semantic
+    segmentation_type: semantic
+  # nucleus instance ids of the mask TIFFs, as stored
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/cell_segmentation.tsv"]
+    params: {column: Files, rows: {Files: "*_mask.tif"}, drop: {Files: ["*/D0994_mask.tif"]}, dtype: uint16, count: 66}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # the same nuclei by class: 1 epithelial, 2 other, 3 Cell
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/cell_segmentation.tsv"]
+    params: {column: Files, rows: {Files: "*_mask.tif"}, drop: {Files: ["*/D0994_mask.tif"]}, class_map: ["_mask.tif", "_classmap.json"], classes: [epithelial, other, Cell], count: 66}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: semantic
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/cell_segmentation.tsv"]
+    params: {column: Files, rows: {Files: "*/D0994_mask.tif"}, count: 1}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/cell_segmentation.tsv"]
+    params: {column: Files, rows: {Files: "*/D0994_mask.tif"}, class_map: ["_mask.tif", "_classmap.json"], classes: [epithelial, other, Cell], count: 1}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: semantic
+  # cell class points: 1 Epithelial, 2 Lymphocyte, 3 Stroma, 4 Plasma, 5 OtherImmune, one pixel per point
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/181/S-BIAD4181/Files/file_lists/annotation/cell_classification.tsv"]
+    params: {column: Files, grid: source_image, classes: [Epithelial, Lymphocyte, Stroma, Plasma, OtherImmune], count: 71}
+    pairs_with: 3
+    label_key: manual_gt-cell-points
+    segmentation_type: semantic
+reasons:
+  - "Snippet png-biostudies-list-pairs-i720 on the submission's own annotation file lists (Files/file_lists/annotation/<set>.tsv, on the record's host; the record's notes name the lists): the files lie in 207 slide folders below three set folders, and a glob url reaches one folder, so a binding of globs needs a url per folder and array (the match's draft was too large). Each list row names an annotation file (Files) and the image it belongs to (source_image); the snippet makes one z plane per row, so a raw (column source_image) and its labels (column Files) with the same rows, drop and count pair plane for plane by the list's word, not by file names. z counts tiles, not depth (the record's dimensionality is 2D)"
+  - "No root: the lists' paths (barretts_ecology_annotations/...) lie below the submission's Files/ folder, which is the snippet's default for a list under .../Files/"
+  - "count on every array (560, 66, 1, 71): the rows of each list after rows and drop, as smoke's shapes give them and as the three set READMEs state (560 tile and mask pairs, 67 nucleus tiles, 71 point tables). A changed list then fails at open instead of shifting z"
+  - "Raw 0 and label 0, tissue_segmentation.tsv: every row is one mask PNG and its tile. The label is the grey mask as stored, uint8 with 0 background, 1 columnar epithelium, 2 stroma, 3 squamous epithelium (tissue_segmentation/README.md and the record); segmentation_type semantic. All 560 masks were downloaded and decoded while the snippet was written: they hold only the values 0 to 3 (the record's sampled mask held 0 to 2; 3 is in 40 masks), and all 1120 PNG headers say 512x512"
+  - "rows {Files: '*_mask.tif'} on raws 1 and 2 and their labels: cell_segmentation.tsv names two annotation files per tile, <slide>_classmap.json and <slide>_mask.tif, so its 134 rows name each image twice (the snippet's error without rows says so); the mask rows are kept on the raw and on both labels"
+  - "drop {Files: ['*/D0994_mask.tif']} on raw 1 and its labels, and raw 2 with rows {Files: '*/D0994_mask.tif'}: the tile and mask of slide D0994 are 256x256 where the other 66 are 257x257 (every PNG header and every mask was read; the record probed three tiles and gives 257x257 with shape_varies null). An array has one height and width, so D0994 is a raw of its own with the same two labels, and no tile is left out"
+  - "dtype uint16 on the instance label of raw 1: 64 of its 66 masks are uint8 palette TIFFs (the snippet returns the stored indices, which are the instance ids), but D1198_mask.tif and D1497_mask.tif are uint16 greyscale with ids up to 257 and 266, which uint8 cannot hold. The ids are converted unchanged. This is why smoke warns that label 1's dtype uint16 is not the record's uint8, taken from one sampled mask. D0994's mask is uint8 and needs no dtype"
+  - "label_key manual_gt-nucleus-instance, segmentation_type instance: each nucleus is one id of its tile's mask (record: encoding instance-ids, manual annotation by one pathologist per cell_segmentation/README.md). Ids are per tile; they do not continue from one plane to the next"
+  - "A second label per nucleus raw, class_map ['_mask.tif', '_classmap.json'] with classes [epithelial, other, Cell], label_key manual_gt-nucleus-semantic, segmentation_type semantic: the record gives the classes of the instance label through <slide>_classmap.json, which lists the instance ids of each class, so the same mask rows are read with each id replaced by its class: 1 epithelial, 2 other, 3 Cell. 'Cell' is the third key that 65 of the 67 class maps carry (cell_segmentation/README.md: most likely nuclei recorded without either class, not resolved in the release); it gets its own id so that no nucleus is dropped or folded into a class the annotator did not give, and a consumer can treat 3 as unclassified. Checked on all 67 tiles: every id of a mask is under exactly one class"
+  - "Label of raw 3, cell_classification.tsv: Files are CSV tables x,y,class in tile pixels (record: points-table) and source_image the 512x512 tile, hence grid source_image. classes [Epithelial, Lymphocyte, Stroma, Plasma, OtherImmune] in the order of cell_classification/README.md and the record, so the label holds 1 to 5 at a point's pixel and 0 elsewhere; label_key manual_gt-cell-points, segmentation_type semantic (the binding schema has no points type: 0 means no annotated cell centre here, not no cell). No radius: a point marks exactly the pixel that holds it, which is all the tables state; a human who wants a visible mark can set radius, a mark size and not a cell's extent. All 71 tables were read: 25,518 points, the README's count, none outside its tile, 65 in a pixel an earlier line already marks (the earlier line is kept)"
+  - "One array per set, both cohorts together: the lists' Cohort column (NU (Test), MDA (Discovery)) separates tiles of 0.4548 and 0.5013 um per pixel (record notes), but no file states a pixel size, the record's voxel_size_nm is null and the arrays report None. rows {Cohort: 'NU*'} would split a set by cohort if a pixel size per array is wanted"
+  - "The files that are not bound hold no pixels of their own: the READMEs, and the class maps, which are read through class_map"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,36 @@
+record: zenodo-7934683-cryoppp-particle-picking
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: ca2d85a5aa23f13a6c17d2d4e9a81e0657213842
+raw:
+  - snippet: mrc-targz-member-krokicki-161
+    urls: ["https://calla.rnet.missouri.edu/cryoppp/10005.tar.gz"]
+    params: {member: "*/micrographs/stack_0002_2x_SumCorr.mrc"}
+  - snippet: mrc-targz-member-krokicki-161
+    urls: ["https://calla.rnet.missouri.edu/cryoppp/10005.tar.gz"]
+    params: {member: "*/micrographs/stack_0004_2x_SumCorr.mrc"}
+labels:
+  - snippet: csv-points-targz-member-mrc-targz-grid-i760
+    urls: ["https://calla.rnet.missouri.edu/cryoppp/10005.tar.gz"]
+    params: {archive: "https://zenodo.org/api/records/7934683/files/10005.tar.gz/content", member: "10005/ground_truth/particle_coordinates/stack_0002_2x_SumCorr.csv", micrograph: "10005/micrographs/stack_0002_2x_SumCorr.mrc", y_axis: up}
+    pairs_with: 0
+    label_key: manual_gt-protein_particle-points
+    segmentation_type: instance
+  - snippet: csv-points-targz-member-mrc-targz-grid-i760
+    urls: ["https://calla.rnet.missouri.edu/cryoppp/10005.tar.gz"]
+    params: {archive: "https://zenodo.org/api/records/7934683/files/10005.tar.gz/content", member: "10005/ground_truth/particle_coordinates/stack_0004_2x_SumCorr.csv", micrograph: "10005/micrographs/stack_0004_2x_SumCorr.mrc", y_axis: up}
+    pairs_with: 1
+    label_key: manual_gt-protein_particle-points
+    segmentation_type: instance
+reasons:
+  - "raw: the motion-corrected micrographs exist only as members of the per-EMPIAR tar.gz archives on calla.rnet.missouri.edu (record layout); mrc-targz-member-krokicki-161 reads one member by range-inflating, and smoke opened */micrographs/stack_0002_2x_SumCorr.mrc of 10005.tar.gz as zyx (1, 3710, 3838) float32"
+  - "raw members stack_0002 and stack_0004: the first two micrographs of 10005.tar.gz, in archive order, that have a coordinate table (stack_0003 has none: the Zenodo archive holds 29 tables for the archive's micrographs), met at compressed bytes 0 and 96 MB, so the test reads the least of the 15.4 GB archive; the record says the CSV stem matches the micrograph stem"
+  - "labels: csv-points-targz-member-mrc-targz-grid-i760, because the table is a member of one tar.gz (Zenodo's labels-only 10005.tar.gz, 441 kB) and the micrograph it was picked on is a member of another (calla's 10005.tar.gz); csv-points-targz-member-mrc-grid-i630 takes the grid from a plain MRC url, which CryoPPP does not have"
+  - "label urls [micrograph archive] with params.archive the Zenodo archive: the record's download host is calla.rnet.missouri.edu and the worker refused a CryoVirusDB binding (same layout, same group) whose label url was on zenodo.org; the job is granted zenodo.org and the snippet fetches the archive through io. urls [Zenodo archive, calla archive] without params.archive reads the same plane"
+  - "micrograph: the full name of the member the paired raw reads (10005/micrographs/<stem>.mrc), the table's stem with .mrc"
+  - "y_axis up: decided on the data. The raw was binned 4x, z-scored and averaged around every centre with the label read both ways: on stack_0002, 0004, 0005 and 0006 'up' shows a dark particle (-0.07..-0.13 within 48 px of the centre) inside a bright fringe (+0.07..+0.08 at 48-64 px), 'down' is flat (within 0.04); the table's Diameter is 142 px"
+  - "radius unset: each particle marks its centre pixel only; the table's Diameter (142 in every row) is a picking parameter, not a measured extent"
+  - "search_gib unset: both micrographs lie in the first 0.1 GiB of the archive"
+  - "sample_data/ was not bound: its micrographs are 40-frame SerialEM dose-fractionation movies (record: 40 x 3710 x 3838 uint16, 'Dose frac. image'), not the summed micrographs the coordinates were picked on, and no snippet sums frames"
+  - "label_key manual_gt-protein_particle-points: annotations.source manual, record text 'manually labelled protein particles', encoding points-table; segmentation_type instance: each particle has its own id (its row number), and the binding schema has no points type"
+  - "the record's dtype uint16 describes the sample_data TIFF movie; the tarball micrograph is float32 (smoke warning)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

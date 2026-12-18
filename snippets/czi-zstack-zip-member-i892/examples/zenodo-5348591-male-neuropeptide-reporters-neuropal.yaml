@@ -1,0 +1,14 @@
+record: zenodo-5348591-male-neuropeptide-reporters-neuropal
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: fa5ddc1acbc3f020fe2ef9ee84189a815de73676
+raw:
+  - snippet: czi-zstack-zip-member-i892
+    urls:
+      - "https://zenodo.org/api/records/5348591/files/Tekieli%20T%202021%20Male%20Neuropeptide%20Expression.zip/content::Tekieli T 2021 Male Neuropeptide Expression/nlp-51/OH17099_syb3936_nlp-51_otIs669_him-5_male_head_a3_5-6-21.czi"
+    params: {}
+labels: []
+reasons:
+  - "raw url is the record's sample volume (technical.sample.urls), the smallest of the zip's 23 CZI members (75,969,760 bytes, 51.9 MB deflated). Each of the 23 is its own raw entry with its own shape and voxel size, one member url each and no glob (which would also match the __MACOSX/._*.czi AppleDouble entries); this example binds the one that was tested end to end"
+  - "raw with czi-zstack-zip-member-i892: the member is a deflated Zeiss CZI z-stack, one scene, no mosaic, 126 uncompressed Gray16 subblocks, one per (channel, z). The CZI's subblock directory is at the file's end, so the snippet stages the member whole through io.fetch (inflated, CRC-checked) and reads it as czyx (6, 21, 309, 972) uint16, voxel size x/y 207.50 nm, z 1217.37 nm from the file's own Scaling, as the record states (axes czyx, that shape, uint16, scaling per file)"
+  - "no params: all six channels are kept, as the record counts them (channels 6). By the file's own channel list they are 0 Ch1-T1 (EBFP, excitation 405 nm), 1 Ch2-T1 (R14H4 RFP, 561 nm), 2 T PMT-T1 (the transmitted-light detector, no fluorophore), 3 ChS1-T2 (EGFP, 488 nm: the nlp-51 reporter), 4 Ch2-T2 (mRFP1.2, 488 nm), 5 Ch2-T3 (mCherry, 633 nm); params.channel would return one of them as zyx"
+  - "no labels bound, as the draft says: the three .xlsx sheets are image-level lists of the neurons that express each reporter, with no positions, so there is no label array on the raw grid"

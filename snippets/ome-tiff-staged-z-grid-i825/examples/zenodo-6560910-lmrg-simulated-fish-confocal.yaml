@@ -1,0 +1,96 @@
+labels:
+- label_key: auto_pred-spot-instance
+  pairs_with: 0
+  params:
+    drop_values:
+    - 1
+    grid: https://zenodo.org/records/6560910/files/celegans_dyn-10_ceff-0_final.ics.ome.tiff
+  segmentation_type: instance
+  snippet: ome-tiff-staged-z-grid-i825
+  urls:
+  - https://zenodo.org/records/6560910/files/celegans_dyn-10_ceff-0_label.ics.ome.tiff
+- label_key: auto_pred-spot-instance
+  pairs_with: 1
+  params:
+    drop_values:
+    - 1
+    grid: https://zenodo.org/records/6560910/files/celegans_dyn-10_ceff-90_final.ics.ome.tiff
+  segmentation_type: instance
+  snippet: ome-tiff-staged-z-grid-i825
+  urls:
+  - https://zenodo.org/records/6560910/files/celegans_dyn-10_ceff-90_label.ics.ome.tiff
+- label_key: auto_pred-spot-instance
+  pairs_with: 2
+  params:
+    drop_values:
+    - 1
+    grid: https://zenodo.org/records/6560910/files/celegans_dyn-90_ceff-0_final.ics.ome.tiff
+  segmentation_type: instance
+  snippet: ome-tiff-staged-z-grid-i825
+  urls:
+  - https://zenodo.org/records/6560910/files/celegans_dyn-90_ceff-0_label.ics.ome.tiff
+- label_key: auto_pred-spot-instance
+  pairs_with: 3
+  params:
+    drop_values:
+    - 1
+    grid: https://zenodo.org/records/6560910/files/celegans_dyn-90_ceff-90_final.ics.ome.tiff
+  segmentation_type: instance
+  snippet: ome-tiff-staged-z-grid-i825
+  urls:
+  - https://zenodo.org/records/6560910/files/celegans_dyn-90_ceff-90_label.ics.ome.tiff
+raw:
+- params: {}
+  snippet: ome-tiff-staged-i576
+  urls:
+  - https://zenodo.org/records/6560910/files/celegans_dyn-10_ceff-0_final.ics.ome.tiff
+- params: {}
+  snippet: ome-tiff-staged-i576
+  urls:
+  - https://zenodo.org/records/6560910/files/celegans_dyn-10_ceff-90_final.ics.ome.tiff
+- params: {}
+  snippet: ome-tiff-staged-i576
+  urls:
+  - https://zenodo.org/records/6560910/files/celegans_dyn-90_ceff-0_final.ics.ome.tiff
+- params: {}
+  snippet: ome-tiff-staged-i576
+  urls:
+  - https://zenodo.org/records/6560910/files/celegans_dyn-90_ceff-90_final.ics.ome.tiff
+reasons:
+- 'ome-tiff-staged-i576 for the four raws, as drafted: plain Zenodo URLs, uncompressed stripped
+  OME-TIFF written by Bio-Formats 5.8.2, one grey uint16 page per z plane; smoke opens all
+  four as zyx [80, 495, 495] with 161.616 x 161.616 x 200 nm from the OME header, matching
+  the record'
+- 'ome-tiff-staged-z-grid-i825 for the four labels instead of the draft''s ome-tiff-staged-i576:
+  each label is stored on another z grid than its raw (OME SizeZ 99, PhysicalSizeZ 0.161616
+  um against SizeZ 80, PhysicalSizeZ 0.2 um; SizeX/Y 495 and PhysicalSizeX/Y 0.161616 um in
+  both), so the draft failed smoke with ''label N zyx [99, 495, 495] does not match raw N
+  zyx [80, 495, 495] outside c''. With it smoke opens all four labels as zyx [80, 495, 495],
+  200 nm in z'
+- 'grid = the url of the label''s own raw (celegans_X_final for celegans_X_label): the snippet
+  takes the 80 planes and the 0.2 um from that file''s OME header and checks that both stacks
+  span one depth (99 x 0.161616 = 15.999984 um against 80 x 0.2 = 16 um, 0.016 nm apart) on
+  one y and x grid; plane k of the array is stored plane floor((k + 0.5) * 0.2 / 0.161616),
+  nearest neighbour, ids unchanged'
+- 'that the two stacks start at the same face and are not flipped is measured, not stated
+  by the files (no plane positions in either OME-XML): over the brighter half of 400 spots
+  per pair, the raw''s brightest plane at a spot lies a median 23 to 31 nm from the label''s
+  centre depth, within half a raw plane (100 nm) for 71-78% of them, against 1-3% if the label
+  were flipped in z; in all four pairs every one of the 1500 spot ids is still present on
+  the 80 planes'
+- 'drop_values [1]: value 1 is not a spot. Counted on all four label files: values are exactly
+  0..1501; 0 covers 86.6-89.9% of the voxels, 1 covers 10.0-13.4% as one body, and each of
+  2..1501 covers exactly 7 voxels (a centre and its 6 neighbours), 1500 ids as the 1500 spots
+  of the simulation''s ini; 99.87-100% of the voxels next to a spot hold 1, and the raw is
+  brighter under 1 than under 0 (mean 5616 against 5101 in the dyn-10 pairs, 9763-9791 against
+  5109-5110 in the dyn-90 pairs): 1 is the worm body the spots lie in. The label key is spot-instance,
+  so 1 is read as 0 and the ids 2..1501 stay as stored. Without it one instance would cover
+  a tenth of every volume'
+- 'pairs by file name: celegans_X_label pairs with celegans_X_final (record alignment_notes)'
+- 'label_key auto_pred-spot-instance: annotations.source automatic -> auto_pred; class spot
+  from the record (short_name ''Simulated 3D FISH spots with labels'', notes ''1500 spots'');
+  encoding instance-ids -> instance; harness describe --binding finds one connected component
+  for every id on every measured plane of the four labels'
+record: zenodo-6560910-lmrg-simulated-fish-confocal
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95

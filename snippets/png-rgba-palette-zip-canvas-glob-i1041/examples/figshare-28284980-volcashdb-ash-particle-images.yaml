@@ -1,0 +1,80 @@
+record: figshare-28284980-volcashdb-ash-particle-images
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 20df43711d40a249908501141bacacc818462ecd
+raw:
+  # raw 0: the VHX pictures (RGB with alpha) under 100 kB; particles/MAR-47-DB3_1_1_1_151_VHX_200_mesh60_LLbllcn.png, the record's sample, is among them
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_VHX_*.png", max_bytes: 100000, canvas: [488, 524], transparent: "zero", count: 422}
+  # raw 1: VHX, 100 to under 200 kB
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_VHX_*.png", min_bytes: 100000, max_bytes: 200000, canvas: [646, 660], transparent: "zero", count: 1095}
+  # raw 2: VHX, 200 to under 400 kB
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_VHX_*.png", min_bytes: 200000, max_bytes: 400000, canvas: [858, 920], transparent: "zero", count: 869}
+  # raw 3: VHX, 400 to under 800 kB
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_VHX_*.png", min_bytes: 400000, max_bytes: 800000, canvas: [1244, 1197], transparent: "zero", count: 819}
+  # raw 4: VHX, 800 kB to under 1.6 MB
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_VHX_*.png", min_bytes: 800000, max_bytes: 1600000, canvas: [1625, 1612], transparent: "zero", count: 1748}
+  # raw 5: VHX, 1.6 to under 3.2 MB
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_VHX_*.png", min_bytes: 1600000, max_bytes: 3200000, canvas: [2076, 1990], transparent: "zero", count: 450}
+  # raw 6: VHX, 3.2 MB and more
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_VHX_*.png", min_bytes: 3200000, canvas: [3642, 2359], transparent: "zero", count: 94}
+  # raw 7: the Leica multi-focus pictures (palette PNGs) of the sieve fraction phi1phi2 under 100 kB
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_mf_*_phi1phi2_*.png", max_bytes: 100000, canvas: [1756, 1567], transparent: "zero", count: 767}
+  # raw 8: phi1phi2, 100 to under 200 kB
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_mf_*_phi1phi2_*.png", min_bytes: 100000, max_bytes: 200000, canvas: [2320, 2276], transparent: "zero", count: 1204}
+  # raw 9: phi1phi2, 200 kB and more
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_mf_*_phi1phi2_*.png", min_bytes: 200000, canvas: [3451, 3022], transparent: "zero", count: 468}
+  # raw 10: phi0phi1 under 200 kB
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_mf_*_phi0phi1_*.png", max_bytes: 200000, canvas: [2826, 2992], transparent: "zero", count: 476}
+  # raw 11: phi0phi1, 200 to under 400 kB; particles/LAP-2-DB1_1_02_6_61_mf_5x_phi0phi1_LRJblmcb.png (palette, 4 bits) is among them
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_mf_*_phi0phi1_*.png", min_bytes: 200000, max_bytes: 400000, canvas: [3643, 3309], transparent: "zero", count: 1596}
+  # raw 12: phi0phi1, 400 to under 800 kB
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_mf_*_phi0phi1_*.png", min_bytes: 400000, max_bytes: 800000, canvas: [4713, 4106], transparent: "zero", count: 1551}
+  # raw 13: phi0phi1, 800 kB and more
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_mf_*_phi0phi1_*.png", min_bytes: 800000, canvas: [6877, 4949], transparent: "zero", count: 208}
+  # raw 14: morephi0, all 41
+  - snippet: png-rgba-palette-zip-canvas-glob-i1041
+    urls: ["https://ndownloader.figshare.com/files/52054592"]
+    params: {glob: "particles/*_mf_*_morephi0_*.png", canvas: [4891, 4556], transparent: "zero", count: 41}
+labels: []
+reasons:
+  - "png-rgba-palette-zip-canvas-glob-i1041 instead of the draft's tiff-png-rgb-zip-canvas-glob-i418: the zip's one folder mixes 5,497 PNGs of RGB with alpha (colour type 6, the Keyence VHX pictures) with 6,311 palette PNGs (colour type 3 with a tRNS chunk: 4,968 of 4 bits, 1,342 of 8 bits, 1 of 2 bits, the Leica multi-focus pictures), counted from the PNG header of every member. i418 raises on a palette PNG, and the palette readers return indices or greys. This snippet reads both kinds as R, G, B (a palette index as its colour) in one array"
+  - "urls: the zip itself, with the pattern in params.glob, not a `<zip>::<glob>` url: the snippet reads the zip's directory once at open (1.9 MB) and each picture's bytes when read"
+  - "15 raws, divided by name and by the length of the file in bytes (min_bytes, max_bytes), instead of one array: the 11,808 pictures are 186x186 to 6877x4949 (half up to 1188 high and 1210 wide), so one canvas of 6877x4949 would be 94% fill. The pixel sizes are in each file's header only, and the members lie in no order in the 5.78 GB zip, so choosing files by height and width costs 5.04 GB of the harness's 1 MiB blocks at every job (what png-zip-canvas-glob-i323 did, per the issue). The length is in the zip's directory and predicts the size within one kind of file (log length against log pixels: r = 0.98 for the RGBA files, 0.94 for the palette files), so each array opens from the directory alone"
+  - "glob particles/*_VHX_*.png (5,497 files, all RGB with alpha) and particles/*_mf_*_phi1phi2_*.png, *_mf_*_phi0phi1_*.png, *_mf_*_morephi0_*.png (2,439 + 3,831 + 41 files, all palette): the palette files are far shorter per pixel than the RGBA ones (about 0.08 against 1.0 bytes a pixel, the medians), so the two kinds get their own length classes, and the palette files are divided by sieve fraction as well, which the name gives, because a coarser fraction is larger pictures of the same length"
+  - "min_bytes, max_bytes: classes at 100, 200, 400, 800, 1600 and 3200 kB (those with few files joined to their neighbour), each array min_bytes <= length < max_bytes, so every file of a glob is in exactly one array"
+  - "canvas of each raw: the largest height and the largest width among the array's files, from the PNG header of every one of the 11,808 members (each header read with a ranged request outside the harness, since through it they cost the zip); each array was then opened through the snippet with these params and every one of its files compared with its canvas. The fill is 47% to 72% of an array (47, 52, 59, 57, 60, 54, 62, 61, 66, 69, 72, 66, 68, 68, 55%). A file that did not fit would raise at read; nothing is cropped"
+  - "count on every raw: 422 + 1095 + 869 + 819 + 1748 + 450 + 94 + 767 + 1204 + 468 + 476 + 1596 + 1551 + 208 + 41 = 11808, the record's n_items and every member of the zip; the arrays' member lists were compared and no member is in two"
+  - "transparent zero: every picture is a cut-out with alpha 0 outside the particle (the record's alignment_notes). Under alpha 0 the RGBA files store (0, 0, 0) and the palette files store (71, 112, 76), the colour of their one transparent palette entry, which is not a colour of the sample. zero reads 0 there in both kinds, the same value as the canvas's fill, so what is not particle is 0 everywhere; keep would give the palette pictures a green rectangle. Pixels of alpha 1 to 254 (most of a particle is 250 to 254, its edge lower) keep their stored colour, not multiplied by alpha"
+  - "the planes are padded: a picture's pixels are unchanged in the centre of a plane of params.canvas and the rest of the plane is 0 (fill, the default). The fill is not data. With the transparent surround of each cut-out it makes crops that are partly or wholly 0; the harness's content filter drops a crop that is nearly all one value"
+  - "the palette pictures hold few colours (8 in particles/LAP-2-DB1_1_02_6_61_mf_5x_phi0phi1_LRJblmcb.png, 27 in particles/LAP-2-DB1_1_02_6_10_mf_5x_phi0phi1_JJbllcf.png, 4 in the one 2 bit file): the files were reduced to a palette before they were published, and the array holds what they store"
+  - "each raw is a z stack of independent pictures in member-name order, not a 3D volume (record dimensionality 2D)"
+  - "no labels: the record's annotation is a class per picture (the last token of the file name), not a pixel array, so there is no label array to bind. Alpha is a particle mask, but the record lists no label for it and this snippet does not return it"
+  - "voxel size: the snippet reports None; the PNGs carry no calibration and the record gives none"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

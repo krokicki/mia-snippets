@@ -1,0 +1,10 @@
+name: parquet-png-list-instance-masks-i995
+spec_version: 1
+summary: The instance masks of a list column of an Apache Parquet table (a Hugging Face List(Image) column, or any list column of binary values holding PNG files, one binary mask per object and a varying number per row) as one instance-id label, zyx with z the table row. A row's plane holds id k + 1 where element k of its list is not zero, a later element over an earlier one where they overlap; an empty or null list is a plane of zeros. It pairs row by row with an image column of the same table read by parquet-png-column-krokicki-132. `column` names the list column; without it, or with a name the table lacks, the error lists the table's columns. The Parquet file is parsed in the snippet (no Parquet library) and read by range, one data page for a row.
+formats: [png, other]
+containers: [http]
+params:
+  column: {type: str, required: false, doc: "the list column that holds the masks, e.g. 'mask': a list of structs with a binary field `bytes` (a Hugging Face List(Image) column) or a list of binary values, by the column's name ('mask'; 'mask.list.element.bytes' and 'mask.list.element', the path of the stored column, name the same one). Must be set: without it, or with a name the table does not have, open_array raises and lists the table's list columns of binary values, which are the ones to choose from, and its other columns with their types; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [hf-htw-synthmt-synthetic-irm-microtubules]
+supersedes: null

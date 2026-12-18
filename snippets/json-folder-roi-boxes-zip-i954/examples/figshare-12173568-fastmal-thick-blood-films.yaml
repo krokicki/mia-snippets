@@ -1,0 +1,69 @@
+record: figshare-12173568-fastmal-thick-blood-films
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 05e358c60ad1642933cae2b284506f3680568fd3
+raw:
+- snippet: tiff-rgb-zip-sizes-glob-i412
+  urls:
+  - https://ndownloader.figshare.com/files/22404945::FASTMAL_THICK_FILMS/*/FieldPos*_EDOF_RGB.tiff
+  params:
+    size:
+    - 2160
+    - 2560
+labels:
+- snippet: json-folder-roi-boxes-zip-i954
+  urls:
+  - https://ndownloader.figshare.com/files/22404945::FASTMAL_THICK_FILMS/*/*.json
+  params:
+    size:
+    - 2160
+    - 2560
+    types:
+    - FASTMAL:PARASITE
+    boxes: instance
+    overhang: 3
+  pairs_with: 0
+  label_key: manual_gt-parasite-instance
+  segmentation_type: instance
+- snippet: json-folder-roi-boxes-zip-i954
+  urls:
+  - https://ndownloader.figshare.com/files/22404945::FASTMAL_THICK_FILMS/*/*.json
+  params:
+    size:
+    - 2160
+    - 2560
+    types:
+    - FASTMAL:WHITE_CELL
+    boxes: instance
+    overhang: 10
+  pairs_with: 0
+  label_key: manual_gt-white_cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw: tiff-rgb-zip-sizes-glob-i412 reads single-page 8-bit RGB TIFFs chosen by member
+  glob from a zip, one file per z plane (zcyx uint8); record arrays[0] says 239 files
+  FASTMAL_THICK_FILMS/*/FieldPos*_EDOF_RGB.tiff, yxs, uint8, photometric RGB'
+- 'raw size [2160, 2560]: record arrays[0].shape is [2160, 2560, 3] with shape_varies
+  false'
+- 'labels: json-folder-roi-boxes-zip-i954 reads the 13 per-folder ROI files that the
+  glob FASTMAL_THICK_FILMS/*/*.json matches (record arrays[1]: one JSON per sample
+  folder, rois[] per image_name, each roi a rectangle x, y, width, height in pixels
+  with a type). Its planes are the TIFF members of those 13 folders sorted by member
+  name, which are the 239 files of the raw glob in the raw reader''s order, so plane
+  k of a label is the image of plane k of raw 0'
+- 'label size [2160, 2560]: the JSON states no image size; the grid is y and x of
+  raw 0, the record''s raw shape'
+- 'types [FASTMAL:PARASITE] and [FASTMAL:WHITE_CELL]: the record''s classes parasite
+  and white cell, written with a colon as the files write them (the snippet''s error
+  lists FASTMAL:PARASITE 2914, FASTMAL:WHITE_CELL 2178, FASTMAL:IGNORE 93, FASTMAL:BACKGROUND
+  73, FASTMAL:PARASITE_CROWD 57, FASTMAL:WHITE_CELL_CROWD 17); one label per class.
+  The crowd, ignore and background rectangles are regions, not single objects, and
+  are not painted'
+- 'boxes instance: one rectangle per parasite or white cell, filled with its number
+  among its image''s rectangles of that type'
+- 'overhang 3 (parasite) and 10 (white cell): 9 of the 2914 parasite rectangles and
+  40 of the 2178 white cell rectangles were drawn across the border of their image
+  and reach past the 2160x2560 grid by 1 to 3 and 1 to 10 pixels (the numbers the
+  snippet''s error reports); they are cut to the grid'
+- 'label_key manual_gt-parasite-instance and manual_gt-white_cell-instance: annotations.source
+  manual, classes parasite and white cell from the record, one rectangle per object
+  so instance'

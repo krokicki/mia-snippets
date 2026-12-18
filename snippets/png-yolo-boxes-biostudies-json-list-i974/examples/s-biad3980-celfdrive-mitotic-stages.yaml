@@ -1,0 +1,370 @@
+record: s-biad3980-celfdrive-mitotic-stages
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 7335887348ff77634b8c874645db6dbf11408360
+raw:
+  # 0: 10xLLSMfinder/20231110/whole_images, 610 frames: zyx (610, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20231110/whole_images/*.png", count: 610}
+  # 1: 10xLLSMfinder/20240417/whole_images, 540 frames: zyx (540, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20240417/whole_images/*.png", count: 540}
+  # 2: 10xLLSMfinder/20240418/whole_images, 504 frames: zyx (504, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20240418/whole_images/*.png", count: 504}
+  # 3: 10xLLSMfinder/20240425/whole_images, 992 frames: zyx (992, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20240425/whole_images/*.png", count: 992}
+  # 4: 10xLLSMfinder/20240430/whole_images, 647 frames: zyx (647, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20240430/whole_images/*.png", count: 647}
+  # 5: 10xLLSMfinder/20240502/whole_images, 1125 frames: zyx (1125, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20240502/whole_images/*.png", count: 1125}
+  # 6: 10xLLSMfinder/20240504/whole_images, 426 frames: zyx (426, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20240504/whole_images/*.png", count: 426}
+  # 7: 10xLLSMfinder/20240506_C1/whole_images, 630 frames: zyx (630, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20240506_C1/whole_images/*.png", count: 630}
+  # 8: 10xLLSMfinder/20240520_C1/whole_images, 540 frames: zyx (540, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20240520_C1/whole_images/*.png", count: 540}
+  # 9: 10xLLSMfinder/20240520_C2/whole_images, 381 frames: zyx (381, 1200, 1920) uint8, 445 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json"]
+    params: {files: "10xLLSMfinder/20240520_C2/whole_images/*.png", count: 381}
+  # 10: 20xLLSMfinder/20250310_mc245_c1/whole_images, 126 frames: zyx (126, 2048, 2048) uint8, 225 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json"]
+    params: {files: "20xLLSMfinder/20250310_mc245_c1/whole_images/*.png", count: 126}
+  # 11: 20xLLSMfinder/20250310_mc245_c2/whole_images, 303 frames: zyx (303, 2048, 2048) uint8, 225 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json"]
+    params: {files: "20xLLSMfinder/20250310_mc245_c2/whole_images/*.png", count: 303}
+  # 12: 20xLLSMfinder/20250310_mc245_c3/whole_images, 141 frames: zyx (141, 2048, 2048) uint8, 225 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json"]
+    params: {files: "20xLLSMfinder/20250310_mc245_c3/whole_images/*.png", count: 141}
+  # 13: 20xLLSMfinder/20250311_mc225_c1/whole_images, 214 frames: zyx (214, 2048, 2048) uint8, 225 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json"]
+    params: {files: "20xLLSMfinder/20250311_mc225_c1/whole_images/*.png", count: 214}
+  # 14: 20xLLSMfinder/20250311_mc225_c2/whole_images, 642 frames: zyx (642, 2048, 2048) uint8, 225 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json"]
+    params: {files: "20xLLSMfinder/20250311_mc225_c2/whole_images/*.png", count: 642}
+  # 15: 20xLLSMfinder/20250317_mc225_c1/whole_images, 734 frames: zyx (734, 2048, 2048) uint8, 225 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json"]
+    params: {files: "20xLLSMfinder/20250317_mc225_c1/whole_images/*.png", count: 734}
+  # 16: 20xLLSMfinder/20250317_mc225_c2/whole_images, 629 frames: zyx (629, 2048, 2048) uint8, 225 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json"]
+    params: {files: "20xLLSMfinder/20250317_mc225_c2/whole_images/*.png", count: 629}
+  # 17: 20xLLSMfinder/20250317_mc225_c3/whole_images, 1264 frames: zyx (1264, 2048, 2048) uint8, 225 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json"]
+    params: {files: "20xLLSMfinder/20250317_mc225_c3/whole_images/*.png", count: 1264}
+  # 18: 40xSDC/20241022_SDM_siRDNA_MC225_slide1_max/whole_images, 4758 frames: zyx (4758, 944, 688) uint8, 229 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_sdc.json"]
+    params: {files: "40xSDC/20241022_SDM_siRDNA_MC225_slide1_max/whole_images/*.png", count: 4758}
+  # 19: 40xSDC/20241022_SDM_siRDNA_MC225_slide2_max/whole_images, 16230 frames: zyx (16230, 944, 688) uint8, 229 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_sdc.json"]
+    params: {files: "40xSDC/20241022_SDM_siRDNA_MC225_slide2_max/whole_images/*.png", count: 16230}
+  # 20: 40xWidefield/20231102_01_05/whole_images, 1505 frames: zyx (1505, 1040, 1040) uint8, 161.25 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_widefield.json"]
+    params: {files: "40xWidefield/20231102_01_05/whole_images/*.png", count: 1505}
+  # 21: 40xWidefield/20231102_06_07/whole_images, 602 frames: zyx (602, 1040, 1040) uint8, 161.25 nm per pixel
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_widefield.json"]
+    params: {files: "40xWidefield/20231102_06_07/whole_images/*.png", count: 602}
+labels:
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20231110/whole_images/*.png", count: 610, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 36}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20231110/whole_images/*.png", count: 610, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 36}
+    pairs_with: 0
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240417/whole_images/*.png", count: 540, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 27}
+    pairs_with: 1
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240417/whole_images/*.png", count: 540, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 27}
+    pairs_with: 1
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240418/whole_images/*.png", count: 504, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 141}
+    pairs_with: 2
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240418/whole_images/*.png", count: 504, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 141}
+    pairs_with: 2
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240425/whole_images/*.png", count: 992, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 222}
+    pairs_with: 3
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240425/whole_images/*.png", count: 992, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 222}
+    pairs_with: 3
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240430/whole_images/*.png", count: 647, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 259}
+    pairs_with: 4
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240430/whole_images/*.png", count: 647, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 259}
+    pairs_with: 4
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240502/whole_images/*.png", count: 1125, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase]}
+    pairs_with: 5
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240502/whole_images/*.png", count: 1125, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase]}
+    pairs_with: 5
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240504/whole_images/*.png", count: 426, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 68}
+    pairs_with: 6
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240504/whole_images/*.png", count: 426, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 68}
+    pairs_with: 6
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240506_C1/whole_images/*.png", count: 630, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 25}
+    pairs_with: 7
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240506_C1/whole_images/*.png", count: 630, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 25}
+    pairs_with: 7
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240520_C1/whole_images/*.png", count: 540, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 184}
+    pairs_with: 8
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240520_C1/whole_images/*.png", count: 540, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 184}
+    pairs_with: 8
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240520_C2/whole_images/*.png", count: 381, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 115}
+    pairs_with: 9
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_10x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "10xLLSMfinder/20240520_C2/whole_images/*.png", count: 381, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 115}
+    pairs_with: 9
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250310_mc245_c1/whole_images/*.png", count: 126, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 72}
+    pairs_with: 10
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250310_mc245_c1/whole_images/*.png", count: 126, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 72}
+    pairs_with: 10
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250310_mc245_c2/whole_images/*.png", count: 303, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 72}
+    pairs_with: 11
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250310_mc245_c2/whole_images/*.png", count: 303, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 72}
+    pairs_with: 11
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250310_mc245_c3/whole_images/*.png", count: 141, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 33}
+    pairs_with: 12
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250310_mc245_c3/whole_images/*.png", count: 141, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 33}
+    pairs_with: 12
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250311_mc225_c1/whole_images/*.png", count: 214, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 44}
+    pairs_with: 13
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250311_mc225_c1/whole_images/*.png", count: 214, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 44}
+    pairs_with: 13
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250311_mc225_c2/whole_images/*.png", count: 642, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 211}
+    pairs_with: 14
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250311_mc225_c2/whole_images/*.png", count: 642, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 211}
+    pairs_with: 14
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250317_mc225_c1/whole_images/*.png", count: 734, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 311}
+    pairs_with: 15
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250317_mc225_c1/whole_images/*.png", count: 734, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 311}
+    pairs_with: 15
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250317_mc225_c2/whole_images/*.png", count: 629, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 298}
+    pairs_with: 16
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250317_mc225_c2/whole_images/*.png", count: 629, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 298}
+    pairs_with: 16
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250317_mc225_c3/whole_images/*.png", count: 1264, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 871}
+    pairs_with: 17
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_20x_finder.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "20xLLSMfinder/20250317_mc225_c3/whole_images/*.png", count: 1264, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 871}
+    pairs_with: 17
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_sdc.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "40xSDC/20241022_SDM_siRDNA_MC225_slide1_max/whole_images/*.png", count: 4758, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 1299}
+    pairs_with: 18
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_sdc.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "40xSDC/20241022_SDM_siRDNA_MC225_slide1_max/whole_images/*.png", count: 4758, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 1299}
+    pairs_with: 18
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_sdc.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "40xSDC/20241022_SDM_siRDNA_MC225_slide2_max/whole_images/*.png", count: 16230, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 11830}
+    pairs_with: 19
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_sdc.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "40xSDC/20241022_SDM_siRDNA_MC225_slide2_max/whole_images/*.png", count: 16230, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 11830}
+    pairs_with: 19
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_widefield.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "40xWidefield/20231102_01_05/whole_images/*.png", count: 1505, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 663}
+    pairs_with: 20
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_widefield.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "40xWidefield/20231102_01_05/whole_images/*.png", count: 1505, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 663}
+    pairs_with: 20
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_widefield.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "40xWidefield/20231102_06_07/whole_images/*.png", count: 602, boxes: instance, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 293, overhang: 9}
+    pairs_with: 21
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: png-yolo-boxes-biostudies-json-list-i974
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_40x_widefield.json", "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/filelist_annotations.json"]
+    params: {files: "40xWidefield/20231102_06_07/whole_images/*.png", count: 602, boxes: semantic, classes: [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase], images_without_table: 293, overhang: 9}
+    pairs_with: 21
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "Snippet png-yolo-boxes-biostudies-json-list-i974 on the submission's own JSON file lists (bia_submission/file_lists/filelist_<configuration>.json for the frames, filelist_annotations.json for the box tables; the record's notes name them): the folders of the record's download_url (https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/980/S-BIAD3980/Files/) list no entry and its files answer 404 (the match's report), so a glob url there cannot stand for the 33,543 frames and 16,469 tables. The snippet takes the list as its url, chooses the frames by an fnmatch pattern over the list's paths (files) and resolves each path below the Files/ folder the list's url names (no root needed)"
+  - "The urls are the lists at https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/980/S-BIAD3980/Files/bia_submission/file_lists/: the record's host, ftp.ebi.ac.uk, holds the submission's files below /biostudies/fire/ and not below the /pub/databases/biostudies/ of download_url. It is the address to which the BioStudies files service (https://www.ebi.ac.uk/biostudies/files/S-BIAD3980/<path>, the one the match's draft used) redirects every file; www.ebi.ac.uk is not one of the record's hosts and the test crops refused a binding with urls there, so the redirect's target is bound and the reader's job needs ftp.ebi.ac.uk only"
+  - "One raw per acquisition folder (<configuration>/<acquisition>/whole_images/*.png), 22 in all, each with its count: an array has one frame size and the size goes by configuration (record: 10x 1200x1920, 20x 2048x2048, 40x SDC 944x688, 40x widefield 1040x1040; the lists' width and height say the same for every frame). z counts the frames of the folder in natural name order, position after position and time point after time point within a position; it is not a depth (record dimensionality 2D+t), and planes of two positions are not neighbours in space. A single position is files '<folder>/<stem>_t*.png'"
+  - "count on every array: the number of paths the pattern matches in the list (smoke's shapes), summing to the record's 33,543 PNG frames. A changed list then fails at open instead of shifting z"
+  - "Two labels per raw, boxes instance (label_key manual_gt-cell-instance, segmentation_type instance: each box filled with its row number in its table, ids restarting in every frame) and boxes semantic (manual_gt-cell-semantic, semantic: each box filled with its class id + 1). Both take the raw's image list with the same files and count, and the annotation list, whose every entry names its frame as source_image: plane k is the table of frame k (record alignment_notes: whole_labels/<stem>_tNNN.txt pairs with whole_images/<stem>_tNNN.png, fractions of the whole frame). NEEDS A HUMAN DECISION as in the catalog's other box bindings: the record's encoding is boxes-table, which has no segmentation_type; the labels are filled rectangles around mitotic cells, not their outlines"
+  - "classes [prophase, earlyprometaphase, prometaphase, metaphase, anaphase, telophase]: the record's six classes in id order 0..5, so the semantic label holds 1..6. All 16,469 tables were read while the snippet was written: 34,535 boxes, every row five fields, class ids 0..5 only"
+  - "images_without_table on the labels of 21 of the 22 raws (10xLLSMfinder/20240502 has a table for each of its 1125 frames): the number of the folder's frames that no entry of the annotation list names, 17,074 in all (33,543 frames less 16,469 tables). The record says frames without mitotic cells have no label file, so each is an all-background plane; the snippet counts them at open and raises on another number"
+  - "overhang 9 on the labels of 40xWidefield/20231102_06_07 only: one box of the set leaves its frame, row 2 of whole_labels/MAX_20231102_ON_mc191_ndc80gfp02_06_R3D_t068.txt (class 2, x 962..1049 of a frame 1040 wide), and is clipped at the edge. Every other box of the 16,469 tables lies inside its frame, so the other arrays keep the default 0, under which a box outside the frame raises"
+  - "Voxel size not set in the binding: the snippet reports y and x from the lists' pixel_size_x_um and pixel_size_y_um, which every frame of a folder states alike (10x 445 nm, 20x 225 nm, 40x SDC 229 nm, 40x widefield 161.25 nm; the record's notes give the same per configuration and leave imaging.voxel_size_nm null because it differs between them)"
+  - "The raws are the 8-bit PNG frames, which the record calls contrast-stretched (each frame clipped at its 99.99th percentile and scaled to 8 bit); they are the images the boxes were drawn on. The uint16 time-lapse TIFFs (<configuration>/<acquisition>/tifs/*.tif, 225 files, page i = time point i + 1) are not bound: this snippet reads PNG frames only. Each TIFF is one plain url, and the labels of a position (files '<folder>/whole_images/<stem>_t*.png') have its pages' order"
+  - "The smoke warnings 'dtype uint16 is not the record's [unknown]' are the labels: the record gives no dtype for a box table, and the snippet paints uint16 ids"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

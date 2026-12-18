@@ -1,0 +1,91 @@
+record: zenodo-3632035-bach-breast-histology
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: b578f3a3c1d743e8fe07e1571190ecabf774f8ab
+raw:
+- snippet: tiff-tiled-page-http-i139
+  urls:
+  - https://zenodo.org/records/3632035/files/ICIAR2018_BACH_Challenge.zip::ICIAR2018_BACH_Challenge/WSI/A04.svs
+  params: {}
+- snippet: tiff-tiled-page-http-i139
+  urls:
+  - https://zenodo.org/records/3632035/files/ICIAR2018_BACH_Challenge.zip::ICIAR2018_BACH_Challenge/WSI/A01.svs
+  params: {}
+- snippet: tiff-aperio-xml-regions-krokicki-57
+  urls:
+  - https://zenodo.org/records/3632035/files/ICIAR2018_BACH_Challenge.zip::ICIAR2018_BACH_Challenge/Photos/*.tif
+  params: {}
+labels:
+- snippet: aperio-xml-class-regions-svs-i722
+  urls:
+  - https://zenodo.org/records/3632035/files/ICIAR2018_BACH_Challenge.zip::ICIAR2018_BACH_Challenge/WSI/A04.svs
+  - https://zenodo.org/records/3632035/files/ICIAR2018_BACH_Challenge.zip::ICIAR2018_BACH_Challenge/WSI/A04.xml
+  params:
+    classes:
+    - Benign
+    - [Carcinoma in situ, In situ carcinoma]
+    - [Invasive carcinoma, Carcinoma invasive]
+  pairs_with: 0
+  label_key: manual_gt-breast_lesion-semantic
+  segmentation_type: semantic
+- snippet: aperio-xml-class-regions-svs-i722
+  urls:
+  - https://zenodo.org/records/3632035/files/ICIAR2018_BACH_Challenge.zip::ICIAR2018_BACH_Challenge/WSI/A01.svs
+  - https://zenodo.org/records/3632035/files/ICIAR2018_BACH_Challenge.zip::ICIAR2018_BACH_Challenge/WSI/A01.xml
+  params:
+    classes:
+    - Benign
+    - [Carcinoma in situ, In situ carcinoma]
+    - [Invasive carcinoma, Carcinoma invasive]
+  pairs_with: 1
+  label_key: manual_gt-breast_lesion-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  raw order changed from the draft: the two annotated slides come first (A04, then A01) and the Photos stack
+  last, because smoke reads its patch from raw 0 and the labels paired with it, and the issue asks for A04.xml
+  (class in Text) and A01.xml (class in Attribute Value) to be read in that order. A01.svs is added to the
+  draft's raws so that A01.xml has a slide to pair with. The raw snippets and their params are the draft's
+- >-
+  raw 0 and 1: tiff-tiled-page-http-i139 reads page 0 of WSI/A04.svs and WSI/A01.svs as yxc uint8, [45808,
+  64703, 3] and [42113, 62625, 3] (record: svs, shape_varies true, dtype unknown), one slide per array as the
+  slides differ in shape. Both are deflated zip members (287.7 MB and 255.4 MB), so each is staged whole. The
+  other 28 slides (A02, A03, A05-A10 annotated, 01-20 not) follow the same pattern and are not listed here
+- >-
+  raw 2, from the draft: tiff-aperio-xml-regions-krokicki-57 in its image form reads the 400 single-page RGB
+  TIFFs of Photos/{Benign,InSitu,Invasive,Normal}/ (glob Photos/*.tif, fnmatch * crosses folders) as zcyx [400,
+  3, 1536, 2048], the record's yxs 1536x2048x3 uint16; z is a stack of independent fields (record
+  dimensionality 2D). Their labels are image-level classes in a CSV (record encoding other), not a pixel mask,
+  so no label array is bound to them
+- >-
+  labels with aperio-xml-class-regions-svs-i722 instead of the draft's tiff-aperio-xml-regions-krokicki-57,
+  which fills instance ids, does not read a region's class and fails on these slides (TypeError). urls are the
+  slide and its annotation file (the draft had the slide in params.images): the XML states no image size, so
+  the snippet reads the first page's tags of the SVS for the grid and never a pixel. The slide is the member
+  its raw already stages, so the label costs only the XML on top (9,667 and 92,859 bytes as stored). Labels are
+  yx uint8 [45808, 64703] and [42113, 62625], the raws' grids, 466.667 nm from the XML's MicronsPerPixel
+  (the record's 0.467 um/px; the SVS itself says a nominal MPP = 0,500000 and the raw snippet reports none)
+- >-
+  classes [Benign, [Carcinoma in situ, In situ carcinoma], [Invasive carcinoma, Carcinoma invasive]]: ids 1
+  benign, 2 in situ, 3 invasive, the numbering of the BACH challenge, whose 0 (normal) is the label's
+  background. The lists hold the spellings found in the ten annotation files: A01 'Benign' 28, 'Carcinoma in
+  situ' 4, 'Invasive carcinoma' 8 regions, all in <Attribute Value> with Text empty; A04 'Invasive carcinoma'
+  1 region, in Text; 'In situ carcinoma' in A05, A08, A09 and A10 and 'Carcinoma invasive' in A02, so this
+  one list binds the eight other annotated slides unchanged. All 226 regions of the ten files are Type 0,
+  NegativeROA 0, in one <Annotation> layer per file
+- >-
+  checked against the dataset's own masks: the label read at every 32nd row and column equals
+  WSI/gt_thumbnails/ANN.png (red benign, green in situ, blue invasive) on all but 123 of A04's 2,895,504
+  thumbnail pixels and 362 of A01's 2,578,686, every one on a boundary between ids; the same holds for the
+  eight other files filled from their XML (1,338 pixels in all ten). The full-resolution pixel counts per class
+  equal the sums of the regions' own Area attributes to within 0.002% (A04 id 3: 1,978,957,558 of 2,963,915,024
+  pixels, 66.8%; A01 ids 1, 2, 3: 237,988,445, 8,176,932 and 287,930,933, 20.3% labelled)
+- >-
+  overlap: where regions of two classes overlap the later entry of classes keeps the pixel, so invasive over
+  in situ over benign. Neither bound file has such an overlap at 1/32; A10.xml has (in situ regions partly
+  inside its invasive region), and there this order reproduces the organisers' mask
+- >-
+  label_key manual_gt-breast_lesion-semantic and segmentation_type semantic, the draft's: annotations.source
+  manual (regions outlined by hand in ImageScope), the classes are lesion types, and the regions are filled as
+  class ids. The label is as coarse as the outlines: A04's one region is drawn around the whole tumour mass
+  and takes in some glass at its edge (5.8% of the labelled thumbnail pixels are glass), and 0 is everything
+  outside the regions, normal tissue and glass alike

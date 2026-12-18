@@ -1,0 +1,58 @@
+record: zenodo-16044804-midog2025-atypical-mitosis
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+# raw 0: the 11,937 patches, one PNG per z plane, zcyx (11937, 3, 128, 128) uint8
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/16044804/files/MIDOG25_Atypical_Classification_Train_Set.zip
+  params:
+    glob: MIDOG25_Binary_Classification_Train_Set/*.png
+    count: 11937
+labels:
+# label 0: the class of each patch over its whole plane, zyx (11937, 128, 128) uint8, 1 = AMF, 2 = NMF
+- snippet: csv-image-class-png-zip-glob-i948
+  urls:
+  - https://zenodo.org/records/16044804/files/MIDOG25_Atypical_Classification_Train_Set.csv
+  - https://zenodo.org/records/16044804/files/MIDOG25_Atypical_Classification_Train_Set.zip
+  params:
+    glob: MIDOG25_Binary_Classification_Train_Set/*.png
+    image_column: image_id
+    class_column: majority
+    classes:
+    - AMF
+    - NMF
+  pairs_with: 0
+  label_key: manual_gt-mitotic_figure-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw (unchanged from the draft, which passes smoke): record technical.arrays says 128x128x3 uint8 RGB PNG members
+  of the zip under MIDOG25_Binary_Classification_Train_Set/; jpeg-png-zip-rgb-glob reads RGB PNG zip members by glob
+  as zcyx, smoke shape [11937, 3, 128, 128]'
+- 'raw glob anchored at the zip''s one folder MIDOG25_Binary_Classification_Train_Set/ (record notes and layout tree;
+  the label snippet''s error without a glob lists the zip as 11937 files, all MIDOG25_Binary_Classification_Train_Set/*.png)'
+- 'raw count 11937 from the record''s complete listing (11,937 PNG members); smoke confirmed 11937 planes'
+- 'label snippet csv-image-class-png-zip-glob-i948 in place of the draft''s placeholder: the label is one class per
+  patch, a text column of the CSV, which no earlier snippet reads over a zip''s PNG members. Its urls are the table
+  and the raw''s zip, its glob the raw''s, so its planes are the raw''s planes: the same members sorted by name as
+  strings (1.png, 10.png, 100.png, ...), each filled with the class of its row; shape [11937, 128, 128] uint8, the
+  128 x 128 from the PNG header of 1.png'
+- 'image_column image_id: the column whose cell is the member''s file name (1.png ... 11937.png, 11,937 distinct
+  values for 11,937 rows, as the snippet''s error lists the columns). The snippet checked that the 11,937 members
+  and the 11,937 rows name the same images, each once. The column filename is the source slide (201.tiff, 475
+  distinct), and coordinateX/coordinateY are positions in that slide, not in the patch: none of them is read'
+- 'class_column majority: the record says to use ''majority'' as the label (technical.arrays[1].alignment_notes).
+  The table also holds expert1, expert2 and expert3 (the three annotators; expert3 is empty on 7,127 rows, where
+  expert1 and expert2 agree). majority is read as stored: on 49 of the 4,810 rows with three votes it is not the
+  value that two of the three give (the README has the counts), which the table does not explain'
+- 'classes [AMF, NMF]: exactly the values the column holds, as the snippet''s error listed them when classes was left
+  out: ''AMF'' (x1748), ''NMF'' (x10189), 11,937 rows in all. The order is the record''s class list (AMF = atypical
+  mitotic figure, NMF = normal mitotic figure), so the label holds 1 = atypical and 2 = normal; 0 does not occur,
+  every patch has a class'
+- 'label_key manual_gt-mitotic_figure-semantic (from the draft): annotations.source manual -> manual_gt; AMF and NMF
+  are both kinds of mitotic figure -> mitotic_figure; a class id per patch -> semantic. The label says which class a
+  patch is, not where the figure is: every pixel of a plane has the patch''s id'
+- 'voxel size: both snippets report None (the table states none and the PNG headers carry none; the patches come
+  from slides of several scanners, per the record''s notes)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

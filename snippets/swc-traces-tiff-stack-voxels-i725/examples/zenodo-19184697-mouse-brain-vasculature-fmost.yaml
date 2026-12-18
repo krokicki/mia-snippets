@@ -1,0 +1,97 @@
+record: zenodo-19184697-mouse-brain-vasculature-fmost
+record_commit: 7e5ba4568d1cfb452815f0a8c963b1a85f81a851
+snippets_commit: d376268f2c11b5f006ca5fbaff98cb864fddefa4
+raw:
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/0002-6_0_0-1_1_1.tif
+    params:
+      axes: zyx
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/cut_0_5_7_0_0_10_0001_02_02.tif
+    params:
+      axes: zyx
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/0049-53_0_0-1_0_0.tif
+    params:
+      axes: zyx
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/cut_0_5_6_0_0_6_0000_00_00.tif
+    params:
+      axes: zyx
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/0046-21_0_0-0_0_0.tif
+    params:
+      axes: zyx
+labels:
+  - snippet: swc-traces-tiff-stack-voxels-i725
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/0002-6_0_0-1_1_1.tif
+      - https://zenodo.org/records/19184697/files/train_data.zip::swc/0002-6_0_0-1_1_1.swc
+    params:
+      edges: true
+      voxel: round
+      max_edge: 100
+    pairs_with: 0
+    label_key: unknown-blood_vessel_centerline-semantic
+    segmentation_type: binary
+  - snippet: swc-traces-tiff-stack-voxels-i725
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/cut_0_5_7_0_0_10_0001_02_02.tif
+      - https://zenodo.org/records/19184697/files/train_data.zip::swc/cut_0_5_7_0_0_10_0001_02_02.swc
+    params:
+      edges: true
+      voxel: round
+      max_edge: 100
+    pairs_with: 1
+    label_key: unknown-blood_vessel_centerline-semantic
+    segmentation_type: binary
+  - snippet: swc-traces-tiff-stack-voxels-i725
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/0049-53_0_0-1_0_0.tif
+      - https://zenodo.org/records/19184697/files/train_data.zip::swc/0049-53_0_0-1_0_0.swc
+    params:
+      edges: true
+      voxel: round
+      max_edge: 100
+    pairs_with: 2
+    label_key: unknown-blood_vessel_centerline-semantic
+    segmentation_type: binary
+  - snippet: swc-traces-tiff-stack-voxels-i725
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/cut_0_5_6_0_0_6_0000_00_00.tif
+      - https://zenodo.org/records/19184697/files/train_data.zip::swc/cut_0_5_6_0_0_6_0000_00_00.swc
+    params:
+      edges: true
+      voxel: round
+      max_edge: 100
+    pairs_with: 3
+    label_key: unknown-blood_vessel_centerline-semantic
+    segmentation_type: binary
+  - snippet: swc-traces-tiff-stack-voxels-i725
+    urls:
+      - https://zenodo.org/records/19184697/files/train_data.zip::images/0046-21_0_0-0_0_0.tif
+      - https://zenodo.org/records/19184697/files/train_data.zip::swc/0046-21_0_0-0_0_0.swc
+    params:
+      edges: true
+      voxel: round
+      max_edge: 100
+    pairs_with: 4
+    label_key: unknown-blood_vessel_centerline-semantic
+    segmentation_type: binary
+reasons:
+  - "a sample of 5 of the 199 blocks of train_data.zip, in the order the issue asks the reads in: the ordinary pair 0002-6_0_0-1_1_1, then cut_0_5_7_0_0_10_0001_02_02, which swc-traces-tiff-stack-voxels-krokicki-402 refused, then one more of each name family, then 0046-21_0_0-0_0_0, the one block max_edge changes. The full binding is one raw and one label like these per stem of train_data.zip::images/*.tif: 143 '<cluster>-<block>_0_0-<x>_<y>_<z>' stems and 54 'cut_...' stems. Two stems are left out, 0007-57_0_0-0_0_0 and 0007-57_0_0-1_0_0: their SWC members are 0 bytes, which the snippet refuses ('leave an empty trace out of the urls'), their images are all but empty (mean 0.004 and 0.05 of 255) and their masks all 0. testData/ is not bound: its 20 stems duplicate 20 of images/ (test.txt)"
+  - "raw: unchanged from the draft. tiff-zip-member-i566 with axes zyx: tifffile reports QYX for these z stacks (192 pages of 192x192 uint8), the record says 192^3 3D sub-blocks. Voxel size 1000 x 1000 x 2000 nm (x, y, z) is the record's (README '1x1x2 um'); the TIFFs carry none"
+  - "labels are the SWC centre lines, not mask/*.tif: the deposit's Unet3D/PreMakeData.py (SwcToDF) writes mask/<name>.tif as a grey distance field around the SWC segments, 255 at distance 0 falling to 0 within 3 voxels, radius unused. It is not a binary, semantic or instance vessel mask and the deposit states no threshold, so it is not bound. Measured on all 197 blocks: the mask is 255 at the voxel of 99.4% of the nodes of the 143 NNNN files (99.4% of their nodes are on whole numbers)"
+  - "label with swc-traces-tiff-stack-voxels-i725, which supersedes the draft's swc-traces-tiff-stack-voxels-krokicki-402: the 54 cut_ files write id, type and parent as decimals ('1.0 0.0 74.88 1.4 86.27 3.4891 -1.0'), which that one refused at line 1 and this one reads; all their ids and parents are whole-valued. urls are the block's TIFF (read for its grid only: 192 pages of 192 x 192) and its SWC member"
+  - "SWC coordinates are voxels of the 192^3 block, x column, y row, z page, no offset: SwcToDF indexes dfImg[z, y, x], and over all 197 files the image under the nodes is 4 to 5 times its mean (59.0 against 12.6 for NNNN, 30.0 against 7.9 for cut_) and at the block's mean with two axes swapped or one mirrored (8.2 to 8.5 for cut_, 14.3 to 16.3 for NNNN)"
+  - "voxel round: whole numbers are voxel centres in this deposit. Its own code names a voxel with np.round(x, y, z) (PreMakeData.py GetPcKernelPc). Measured on the 54 cut_ files (558,414 nodes with two decimals, 479,628 of them in another voxel under floor): the image under the nodes is 30.0 with round and 27.3 with floor, the deposit's mask 204.9 and 177.9; with the edges drawn the image is 29.9 against 27.4 and the mask 196.9 against 175.5. The NNNN files read nearly the same under both: 67 of the 143 have whole numbers only, and in all of them 6,174 of 1,140,138 nodes change voxel (mask 228.7 under round, 200.0 under floor at those). A coordinate exactly on .5 (27,690 of 5.1 million) goes to the upper voxel, where np.round takes the even one"
+  - "no node of the 197 files is outside the grid under round or floor (x, y, z span 0.02 to 191.0, the grid under round holds -0.5 to below 191.5), so nothing is refused; the snippet refuses a node outside the grid and never clips it onto the grid as SwcToDF would"
+  - "edges true: the SWC states each node's parent and the label is the centre line, not its sample points. Nodes of the NNNN files are mostly one voxel step apart, often diagonal (median edge 1.41 voxels), those of cut_ files 1.2 voxels with 12% of edges over 2 voxels, so nodes alone leave a line that is not connected; with the edges the label is 0.20% (NNNN) and 0.30% (cut_) of a block"
+  - "max_edge 100, on every label so that the binding is uniform: 0046-21_0_0-0_0_0.swc gives the nodes on lines 2969, 2971 and 2973 (x 183 to 187, y 190, z 173 to 174, in a tree whose root is on line 2966) the parent 2964, a node at x 11, y 56, z 131 of another tree: three edges of 222 to 225 voxels across the block. The image along them is at the block's mean (8.3 against 7.5; 58 along the label elsewhere) and the deposit's mask does not have them (7.9 of 255), so they are a wrong parent, not a vessel: without max_edge they are 713 false voxels. The next longest edge of the 197 files is 65.6 voxels (0004-8_0_0-1_1_1 line 7184, which the mask has), so 100 changes this one file only; `max_edge: 0` lists each file's longest edges"
+  - "label_key unknown-blood_vessel_centerline-semantic, segmentation_type binary, pairs_with: unchanged from the draft. annotations.source mixed -> unknown; the label marks the vessel centre line, one voxel wide, not the vessel lumen, and the SWC radius column (1.0 to 43.4, no stated unit) is not drawn; every block has the single id 1 for its whole network (one SWC per block, 1 to 143 trees in it), so it is a class mark, not instances"
+  - "smoke warns 'label dtype uint16 is not the record's [uint8, unknown]' for each label: expected, the painted ids are uint16 and the record gives the SWC dtype as unknown"

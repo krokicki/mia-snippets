@@ -1,0 +1,62 @@
+record: seanoe-86411-indian-ocean-planktonic-foraminifera
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: 50ff3e901e36e4b0349002f76f55c7906ff54298
+raw:
+  # every picture of the archive, 163,278 .jpg and 21,943 .tiff (their first page): zcyx (185221, 3, 1024, 1024) uint8
+  - snippet: jpeg-tiff-rar5-class-canvas-lazy-i1154
+    urls: ["https://www.seanoe.org/data/00752/86411/data/91729.rar"]
+    params: {members: ["*.jpg", "*.tiff"], canvas: [1024, 1024]}
+labels:
+  # the taxon of each picture: the id of its folder over the picture's own height x width, 0 beyond; zyx uint8
+  - snippet: jpeg-tiff-rar5-class-canvas-lazy-i1154
+    urls: ["https://www.seanoe.org/data/00752/86411/data/91729.rar"]
+    params:
+      members: ["*.jpg", "*.tiff"]
+      canvas: [1024, 1024]
+      classes:
+        'Beella digitata': 1
+        'Candeina nitida': 2
+        'Gallietella vivans': 3
+        'Globigerina falconensis': 4
+        Globigerina_bulloides: 5
+        'Globigerinella adamsi': 6
+        'Globigerinella calida': 7
+        Globigerinella_siphonifera: 8
+        'Globigerinita uvula': 9
+        Globigerinita_glutinata: 10
+        'Globigerinoides conglobatus': 11
+        Globigerinoides_elongatus: 12
+        Globigerinoides_ruber: 13
+        Globigerinoides_sacculifer: 14
+        'Globoquadrina conglomerata': 15
+        'Globorotalia crassaformis': 16
+        'Globorotalia hirsuta': 17
+        'Globorotalia inflata': 18
+        'Globorotalia scitula': 19
+        'Globorotalia truncatulinoides': 20
+        Globorotalia_menardii: 21
+        Globorotalia_tumida: 22
+        Globorotalia_ungulata: 23
+        'Globorotaloides hexagonus': 24
+        Globoturborotalita_rubescens: 25
+        Globoturborotalita_tenella: 26
+        'Hastigerina pelagica': 27
+        'Neogloboquadrina pachyderma': 28
+        Neogloboquadrina_dutertrei: 29
+        Neogloboquadrina_incompta: 30
+        Orbulina_universa: 31
+        Pulleniatina_obliquiloculata: 32
+        'Sphaeroidinella dehiscens': 33
+        'Tenuitella iota': 34
+        'Turborotalita humilis': 35
+        'Turborotalita quinqueloba': 36
+    pairs_with: 0
+    label_key: proofread-foraminifera-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-tiff-rar5-class-canvas-lazy-i1154 because the archive is one RAR 5 file of 14.59 GB with 185,221 pictures, JPEG files and TIFF files mixed inside its 36 folders: png-jpeg-bmp-rar5-class-canvas-i1096 refuses the TIFF members and reads something of every matched member at open (10 min 44 s for one folder of 3797), tiff-rar5-glob-krokicki-133 stages the archive whole. This snippet opens the full glob from the archive's headers alone (6.9 s, 27 MB fetched, measured)."
+  - "members ['*.jpg', '*.tiff']: the archive's names end in .jpg (163,278), .tiff (21,943) and .lnk (1, 'Globigerinoides_ruber/Training_Dataset_for_Manuscript_Zip - Shortcut.lnk', a Windows shortcut); the two globs take every picture and leave the shortcut out, which '*' does not (the snippet refuses it at open)."
+  - "canvas [1024, 1024]: the pictures differ in size and the snippet does not read their sizes at open. Of 301 pictures measured evenly spaced through the archive (233 to 1335 pixels, 99% of them square, half at most 371 x 371) [512, 512] holds 77% whole, [768, 768] 97%, [1024, 1024] 99% and [2048, 2048] all; the largest files found are 2048 x 2286 (a .tiff) and 2048 x 1975 (a .jpg). On [1024, 1024] a picture of the largest 1% gives its top left 1024 x 1024 pixels, with its label over the same part, and the typical picture of 371 x 371 fills 13% of its plane instead of 3% on a canvas that holds the largest."
+  - "page left out (0): each .tiff has 15 pages of one size, JPEG-compressed YCbCr; page 0 is the fused full-focus colour picture, the same kind of picture as the .jpg files (page 1 its grey copy, 2 a depth map, 3 the background, 4 the object's mask, 5 to 14 the focal planes: looked at in one file), and 15 pages of one size were found in each of 25 files of 13 folders."
+  - "classes maps the archive's 36 folder names (the snippet's own listing) to ids 1..36 in name order, the names kept exactly (some have a space, some an underscore); the record gives the labels only as folder names ('Class label = parent folder name (taxon); no separate label files')."
+  - "label_key proofread-foraminifera-semantic: annotations.source is proofread; the label marks foraminifera by taxon (record organism Foraminifera); class ids are semantic. The id covers the whole picture, not the outline of the specimen: the archive has no mask for the .jpg files."

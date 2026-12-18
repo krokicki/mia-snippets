@@ -1,0 +1,143 @@
+record: bcdata-ki67-breast-tumor-cells
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: cf831079d5fb9ccac0189655c7cd786ca85e9ac2
+raw:
+- snippet: png-zip-hdf5-point-tables-i730
+  urls:
+  - https://drive.usercontent.google.com/download?id=16W04QOR1E-G3ifc4061Be4eGpjRYDlkA&export=download&confirm=t
+  params:
+    glob: BCData/images/train/*.png
+    count: 803
+- snippet: png-zip-hdf5-point-tables-i730
+  urls:
+  - https://drive.usercontent.google.com/download?id=16W04QOR1E-G3ifc4061Be4eGpjRYDlkA&export=download&confirm=t
+  params:
+    glob: BCData/images/validation/*.png
+    count: 133
+- snippet: png-zip-hdf5-point-tables-i730
+  urls:
+  - https://drive.usercontent.google.com/download?id=16W04QOR1E-G3ifc4061Be4eGpjRYDlkA&export=download&confirm=t
+  params:
+    glob: BCData/images/test/*.png
+    count: 402
+labels:
+- snippet: png-zip-hdf5-point-tables-i730
+  urls:
+  - https://drive.usercontent.google.com/download?id=16W04QOR1E-G3ifc4061Be4eGpjRYDlkA&export=download&confirm=t
+  params:
+    glob: BCData/images/train/*.png
+    count: 803
+    points: 'BCData/annotations/train/positive/{stem}.h5'
+    key: coordinates
+    order: xy
+  pairs_with: 0
+  label_key: manual_gt-ki67_positive_tumor_cell-points
+  segmentation_type: semantic
+- snippet: png-zip-hdf5-point-tables-i730
+  urls:
+  - https://drive.usercontent.google.com/download?id=16W04QOR1E-G3ifc4061Be4eGpjRYDlkA&export=download&confirm=t
+  params:
+    glob: BCData/images/train/*.png
+    count: 803
+    points: 'BCData/annotations/train/negative/{stem}.h5'
+    key: coordinates
+    order: xy
+  pairs_with: 0
+  label_key: manual_gt-ki67_negative_tumor_cell-points
+  segmentation_type: semantic
+- snippet: png-zip-hdf5-point-tables-i730
+  urls:
+  - https://drive.usercontent.google.com/download?id=16W04QOR1E-G3ifc4061Be4eGpjRYDlkA&export=download&confirm=t
+  params:
+    glob: BCData/images/validation/*.png
+    count: 133
+    points: 'BCData/annotations/validation/positive/{stem}.h5'
+    key: coordinates
+    order: xy
+  pairs_with: 1
+  label_key: manual_gt-ki67_positive_tumor_cell-points
+  segmentation_type: semantic
+- snippet: png-zip-hdf5-point-tables-i730
+  urls:
+  - https://drive.usercontent.google.com/download?id=16W04QOR1E-G3ifc4061Be4eGpjRYDlkA&export=download&confirm=t
+  params:
+    glob: BCData/images/validation/*.png
+    count: 133
+    points: 'BCData/annotations/validation/negative/{stem}.h5'
+    key: coordinates
+    order: xy
+  pairs_with: 1
+  label_key: manual_gt-ki67_negative_tumor_cell-points
+  segmentation_type: semantic
+- snippet: png-zip-hdf5-point-tables-i730
+  urls:
+  - https://drive.usercontent.google.com/download?id=16W04QOR1E-G3ifc4061Be4eGpjRYDlkA&export=download&confirm=t
+  params:
+    glob: BCData/images/test/*.png
+    count: 402
+    points: 'BCData/annotations/test/positive/{stem}.h5'
+    key: coordinates
+    order: xy
+  pairs_with: 2
+  label_key: manual_gt-ki67_positive_tumor_cell-points
+  segmentation_type: semantic
+- snippet: png-zip-hdf5-point-tables-i730
+  urls:
+  - https://drive.usercontent.google.com/download?id=16W04QOR1E-G3ifc4061Be4eGpjRYDlkA&export=download&confirm=t
+  params:
+    glob: BCData/images/test/*.png
+    count: 402
+    points: 'BCData/annotations/test/negative/{stem}.h5'
+    key: coordinates
+    order: xy
+  pairs_with: 2
+  label_key: manual_gt-ki67_negative_tumor_cell-points
+  segmentation_type: semantic
+reasons:
+- >-
+  png-zip-hdf5-point-tables-i730 for the raws instead of the draft's jpeg-png-zip-rgb-glob: the draft's raws pass
+  smoke as they are, but an example binding names the snippet it tests throughout, and this snippet's image form
+  reads the same members (640x640 8 bit RGB PNGs, record axes yxs) into the same arrays: zcyx [803, 3, 640, 640],
+  [133, 3, 640, 640] and [402, 3, 640, 640], c the samples R, G, B, z one image per plane in member-name order and
+  not depth (record dimensionality 2D)
+- >-
+  one raw per split folder, as in the draft (record layout BCData/images/{train,validation,test}/<id>.png); the
+  url is the zip in data.download_url and glob chooses the images inside it
+- >-
+  count 803, 133 and 402 on the raws and on their labels: the images per split in the record's complete listing,
+  so a changed zip is noticed instead of shifting z
+- >-
+  labels: the draft's hdf5-dataset-zip-glob-i436 stacks the tables themselves ([402, 32, 2]) and stops at the first
+  file with another N. Here each label takes its raw's glob and count, and points names the table of each image
+  from the image's stem (BCData/images/<split>/<id>.png -> BCData/annotations/<split>/<class>/<id>.h5), so plane k
+  of a label is the table of plane k of its raw by name; all 1,338 images have both tables. Plane k is 0 with 1 at
+  the pixel of each row, uint8 zyx
+- >-
+  key coordinates: the one dataset of every table (all 2,676 were read: int64 (N, 2), N from 1 to 398, no
+  attributes; three tables, test/positive/367, 378 and 379, are float64 of shape (0,) and give an empty plane)
+- >-
+  order xy (column 0 is x, the pixel column; column 1 is y, the row): the files do not say, the images are
+  square and the dataset page could not be reached from the job, so it is taken from the data. Under the
+  positive points read as x, y the images are dark (mean of R, G, B 30.0, 31.9 and 32.0 of 255 in train,
+  validation and test: the brown Ki-67 positive nuclei); read as y, x they are 143.1, 132.3 and 139.1, as with x
+  mirrored or the points moved 40 px. In all 1,283 images with five or more positive points x, y is the darker
+  reading. The negative points agree more weakly (145.8, 142.7, 139.1 against 157.1, 150.8, 149.7; pale blue
+  nuclei). Rings drawn at the points of test/165.png sit on its nuclei as x, y and on background as y, x. Both
+  columns run from 0 to 639: pixels counted from 0, none outside its image
+- >-
+  no radius: a point marks exactly its pixel, which is all the tables state. A human who wants a visible mark can
+  set radius (a disc in pixels); it is a mark size, not a cell's extent
+- >-
+  label_key manual_gt-ki67_positive_tumor_cell-points and manual_gt-ki67_negative_tumor_cell-points, the draft's
+  keys: annotations.source manual, the record's two classes and encoding points-table; one label per class folder
+  and raw. segmentation_type semantic as in the draft: every marked pixel is 1, the label's one class, and 0 means
+  'no cell centre here', not 'no cell' (the binding schema has no points type)
+- >-
+  the label dtype warning of smoke is expected: the record gives the tables' dtype (int64); the painted planes are
+  uint8
+- >-
+  voxel size: the snippet reports None (the tables state none and a PNG's pHYs is a print size); record
+  voxel_size_nm null
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet

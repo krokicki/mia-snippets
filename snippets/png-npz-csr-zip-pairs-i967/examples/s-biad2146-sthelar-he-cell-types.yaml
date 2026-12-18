@@ -1,0 +1,36 @@
+record: s-biad2146-sthelar-he-cell-types
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 9c2754e37c94aa2ebfb8a7c60ee91cb0babdd6a8
+raw:
+  # the 587,555 H&E patches of data_40x that have a label file, RGB uint8, one per z plane
+  - snippet: png-npz-csr-zip-pairs-i967
+    urls:
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/146/S-BIAD2146/Files/STHELAR/data_40x/data/images.zip::*.png"
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/146/S-BIAD2146/Files/STHELAR/data_40x/data/labels.zip::*.npz"
+    params: {}
+labels:
+  # inst_map: nucleus instance ids, numbered from 1 in every patch
+  - snippet: png-npz-csr-zip-pairs-i967
+    urls:
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/146/S-BIAD2146/Files/STHELAR/data_40x/data/images.zip::*.png"
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/146/S-BIAD2146/Files/STHELAR/data_40x/data/labels.zip::*.npz"
+    params: {matrix: inst_map}
+    pairs_with: 0
+    label_key: auto_pred-nucleus-instance
+    segmentation_type: instance
+  # type_map: the cell type of each nucleus, 1..9 = T_NK .. Dead
+  - snippet: png-npz-csr-zip-pairs-i967
+    urls:
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/146/S-BIAD2146/Files/STHELAR/data_40x/data/images.zip::*.png"
+      - "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/146/S-BIAD2146/Files/STHELAR/data_40x/data/labels.zip::*.npz"
+    params: {matrix: type_map}
+    pairs_with: 0
+    label_key: auto_pred-cell_type-semantic
+    segmentation_type: semantic
+reasons:
+  - "snippet png-npz-csr-zip-pairs-i967 on every array instead of the draft's png-image and npz-image-zip-member-krokicki-120: a label file of labels.zip holds no image but two SciPy CSR sparse matrices, each as four arrays (inst_map_data, inst_map_indices, inst_map_indptr, inst_map_shape and the same for type_map), which no catalog snippet rebuilds; and images.zip has more members than labels.zip, so the patches have to be chosen by the label files. This snippet reads both sides from the same urls, in one order, so a plane of the raw and the same plane of a label are one patch"
+  - "urls: both globs on every array, images.zip::*.png and labels.zip::*.npz, the whole of data_40x instead of the draft's one sample patch (breast_s0_22645). The array holds the names both zips have: 587,555 planes, all the label files. images.zip has 644,306 members: the 56,750 patches of the four slides bone_marrow_s0, bone_marrow_s1, bone_s0 and brain_s0 have no label file and are left out, as is the member breast_s0_._577.png (4,096 bytes, a macOS AppleDouble file, not a PNG). For the other 27 slides the two zips hold the same names, slide by slide (zip directories compared). One slide alone is bound with <slide>_*.png and <slide>_*.npz"
+  - "z is a run of independent 256x256 patches, not depth: ordered by file name with digit runs as numbers (breast_s0_73, breast_s0_74, breast_s0_325, ... tonsil_s1_43113), so the patches of a slide follow each other in the order of their numbers. Raw is zcyx (587555, 3, 256, 256) uint8 with c = R, G, B (record: yxs 256x256x3 uint8); the files state no pixel size"
+  - "matrix inst_map on label 0: nucleus instance ids as int32, 0 where the matrix stores nothing; ids start at 1 in every patch (1 to 159 nuclei a patch on 60 random patches, none empty). The matrices are CSR, rows are y: the same pixels are nonzero as in the member of the same name of masks_cell_ids_nuclei.zip, whose scipy.sparse.save_npz file says format csr (6 patches), and the nuclei are darker than their surroundings in the PNG read this way but not transposed. label_key auto_pred-nucleus-instance and segmentation_type instance as in the draft: annotations.source automatic, record encoding instance-ids"
+  - "matrix type_map on label 1, which the draft left out: one cell type per nucleus, int32, on exactly the pixels of inst_map (every instance has one value; 60 random patches). The stored values are 1..9, the index of annot_dicts_ct_1/cat2idx.json plus 1, and 0 is background only: 1 T_NK, 2 B_Plasma, 3 Myeloid, 4 Blood_vessel, 5 Fibroblast_Myofibroblast, 6 Epithelial, 7 Specialized, 8 Melanocyte, 9 Dead (label2cat.json puts Stem_like, Unknown and Less10 under Dead). This answers the record's open question (its classes are the cat2idx indices 0..8, where 0 would be both T_NK and background): the file has nine classes and the maps hold nine nonzero values, and by tissue, on 15 random patches of a slide, 1 to 3 make up 70 and 75% of the cells of tonsil_s0 and lymph_node_s0, 6 is 50 to 62% of skin_s1, liver_s1 and colon_s1, 8 occurs in skin alone and 7 is 37% of heart_s0 and absent from the others, which fits the index plus 1 and not the index itself (7 would be Melanocyte in heart). segmentation_type semantic: the value is a class, not an object; label_key auto_pred-cell_type-semantic names what the classes are"
+  - "checked on the real files: 60 random planes of the three arrays equal a separate decoding of the same members (imagecodecs for the PNG, the matrices filled row by row), raw and labels name the same file stems plane for plane, and the instance outlines drawn over the patch by harness preview lie on the nuclei"

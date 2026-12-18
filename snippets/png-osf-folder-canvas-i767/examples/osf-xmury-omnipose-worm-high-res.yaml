@@ -1,0 +1,38 @@
+record: osf-xmury-omnipose-worm-high-res
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: c0ecf8642a4a4d6b696dbd008a910a4259dfad3d
+raw:
+  # the 48 images of train/, zyx (48, 2048, 2048) uint8, ordered by stem ("13", "15", ..., "85")
+  - snippet: png-osf-folder-canvas-i767
+    urls: ["https://api.osf.io/v2/nodes/xmury/files/osfstorage/62f5c47a0beb5f0573b0b78b/"]
+    params: {glob: "train/*[0-9].png", pair: ["train/*.png", "train/*_masks.png"], canvas: [2048, 2048], count: 48}
+  # the 11 images of test/, zyx (11, 1915, 2048) uint8, ordered by stem ("0", "11", ..., "9")
+  - snippet: png-osf-folder-canvas-i767
+    urls: ["https://api.osf.io/v2/nodes/xmury/files/osfstorage/62f5c47a0beb5f0573b0b78b/"]
+    params: {glob: "test/*[0-9].png", pair: ["test/*.png", "test/*_masks.png"], canvas: [1915, 2048], count: 11}
+labels:
+  # the 48 instance masks of train/, the same stems in the same order
+  - snippet: png-osf-folder-canvas-i767
+    urls: ["https://api.osf.io/v2/nodes/xmury/files/osfstorage/62f5c47a0beb5f0573b0b78b/"]
+    params: {glob: "train/*_masks.png", pair: ["train/*_masks.png", "train/*.png"], canvas: [2048, 2048], count: 48}
+    pairs_with: 0
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  # the 11 instance masks of test/, the same stems in the same order
+  - snippet: png-osf-folder-canvas-i767
+    urls: ["https://api.osf.io/v2/nodes/xmury/files/osfstorage/62f5c47a0beb5f0573b0b78b/"]
+    params: {glob: "test/*_masks.png", pair: ["test/*_masks.png", "test/*.png"], canvas: [1915, 2048], count: 11}
+    pairs_with: 1
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+reasons:
+  - "png-osf-folder-canvas-i767 for raws and labels: the record's download_url is the OSF API's JSON listing of the folder datasets/worm_high_res, which no glob url can stand for (harness list finds no entry in it: JSON:API, not an HTML index), and the record holds the urls of one sample pair only (train/59). The snippet reads the listing and those of train/ and test/ and takes the files from there, so the binding holds all 59 image/mask pairs. png-osf-folder-glob-i470, which the draft named, reads files of one height and width only and raised on every plane whose size differs from its array's first file (train/50.png 1653x1316 after train/13.png 616x1500)"
+  - "glob 'train/*[0-9].png' and 'test/*[0-9].png' on the raws, 'train/*_masks.png' and 'test/*_masks.png' on the labels (the record's path patterns): an image's name is an integer (<n>.png), so the first leaves out <n>_masks.png, and neither matches train/<n>_flows.tif (the precomputed flow targets, which the record does not list as an array) or .DS_Store"
+  - "pair ['train/*.png', 'train/*_masks.png'] on a raw and its reverse on the labels (the same for test/): an image is kept only with its mask beside it and a mask only with its image, and both arrays are ordered by the stem as a string (train/13, train/15, ..., train/85; test/0, test/11, ..., test/9), so plane z of the labels is the mask of plane z of its raw. The order of the full names would differ (test/4.png sorts before test/44.png, test/4_masks.png after test/44_masks.png). All 59 images have a mask; a plane is read only when its image and mask have one height and width, and all 59 pairs do (every file was read while the snippet was written)"
+  - "canvas [2048, 2048] on the train arrays and [1915, 2048] on the test arrays: the files differ in size (the record: shape_varies) and an array has one shape. Bound without canvas, the snippet read the header of every file and gave these as the smallest canvases that hold them all: the 48 train images are 537 to 2048 pixels high and 652 to 2048 wide in 48 sizes (tallest train/18.png 2048x2048, widest train/15.png 2005x2048), the 11 test images 393 to 1915 high and 948 to 2048 wide in 11 sizes (tallest test/26.png 1915x948, widest test/16.png 1666x2048); the masks the same. Each file sits unchanged in the centre of its plane with 0 around it, the mask at the same place as its image"
+  - "count 48 on the train arrays and 11 on the test arrays: the record's 48 train and 11 test pairs; a changed folder then fails at open instead of shifting z"
+  - "one raw per split folder (train 48 planes, test 11), as the record's layout gives and the draft had: train/ and test/ are the authors' split. Each is a zyx array where the record describes yx files: the files are separate pictures, and z is a file's place in the order of the stems, not a depth"
+  - "label_key manual_gt-worm-instance, segmentation_type instance (from the draft): annotations.source manual, the masks mark whole C. elegans worms with one value each (record encoding instance-ids). The values are the files', unchanged and not consecutive: a mask of n worms stores them spread over 1..255 (train/50_masks.png holds 0, 127, 255; train/13_masks.png 0, 255; test/64_masks.png 0 and 12 values from 51 to 255), 0 is background, and the 0 around a file on the canvas is background too"
+  - "dtype uint8 for raws and labels: all 118 files are 8-bit grey PNGs (colour type 0) with no chunk but IHDR, IDAT and IEND; the images span 0..255 over the set (the record's 0..211 is the sample train/59.png)"
+  - "voxel size: the arrays report None. The PNGs carry no pHYs chunk, and the record found no pixel size"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,86 @@
+record: hf-cupofmocha-cytoal-thyroid-cytology-patches
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 2d7be89b97826038e80e9adea1e5e87d2cef543e
+raw:
+  # raw 0: dataset_final_6/1/ (class I), 4,569 patches, zcyx (4569, 3, 224, 224) uint8, one patch per z plane in file-name order
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/1, count: 4569}
+  # raw 1: dataset_final_6/2/ (class II), 4,727 patches, zcyx (4727, 3, 224, 224) uint8, one patch per z plane in file-name order
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/2, count: 4727}
+  # raw 2: dataset_final_6/3/ (class III), 4,565 patches, zcyx (4565, 3, 224, 224) uint8, one patch per z plane in file-name order
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/3, count: 4565}
+  # raw 3: dataset_final_6/4/ (class IV), 4,478 patches, zcyx (4478, 3, 224, 224) uint8, one patch per z plane in file-name order
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/4, count: 4478}
+  # raw 4: dataset_final_6/5/ (class V), 4,467 patches, zcyx (4467, 3, 224, 224) uint8, one patch per z plane in file-name order
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/5, glob: '*[0-9].png', count: 4467}
+  # raw 5: dataset_final_6/6/ (class VI), 4,689 patches, zcyx (4689, 3, 224, 224) uint8, one patch per z plane in file-name order
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/6, count: 4689}
+labels:
+  # the class of raw 0: zyx (4569, 224, 224) uint8, every pixel 1 (class I, the folder's name)
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/1, count: 4569, classes: {'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6}}
+    pairs_with: 0
+    label_key: unknown-tbsrtc_category-semantic
+    segmentation_type: semantic
+  # the class of raw 1: zyx (4727, 224, 224) uint8, every pixel 2 (class II, the folder's name)
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/2, count: 4727, classes: {'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6}}
+    pairs_with: 1
+    label_key: unknown-tbsrtc_category-semantic
+    segmentation_type: semantic
+  # the class of raw 2: zyx (4565, 224, 224) uint8, every pixel 3 (class III, the folder's name)
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/3, count: 4565, classes: {'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6}}
+    pairs_with: 2
+    label_key: unknown-tbsrtc_category-semantic
+    segmentation_type: semantic
+  # the class of raw 3: zyx (4478, 224, 224) uint8, every pixel 4 (class IV, the folder's name)
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/4, count: 4478, classes: {'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6}}
+    pairs_with: 3
+    label_key: unknown-tbsrtc_category-semantic
+    segmentation_type: semantic
+  # the class of raw 4: zyx (4467, 224, 224) uint8, every pixel 5 (class V, the folder's name)
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/5, glob: '*[0-9].png', count: 4467, classes: {'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6}}
+    pairs_with: 4
+    label_key: unknown-tbsrtc_category-semantic
+    segmentation_type: semantic
+  # the class of raw 5: zyx (4689, 224, 224) uint8, every pixel 6 (class VI, the folder's name)
+  - snippet: png-hf-folder-class-i1005
+    urls: ["https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings"]
+    params: {folder: dataset_final_6/6, count: 4689, classes: {'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6}}
+    pairs_with: 5
+    label_key: unknown-tbsrtc_category-semantic
+    segmentation_type: semantic
+reasons:
+  - "png-hf-folder-class-i1005 for raws and labels, one raw per class folder and its class as the label: the deposit is 27,496 PNG files in six class folders of a Hugging Face dataset repository, with no archive and no directory index (harness list on .../resolve/main/dataset_final_6/1/ is 404, so the draft's glob url for image-tiles-glob-i403 cannot be expanded), and no file holds the classes. The draft's second raw, the record's one sample file bound with png-image, is dropped: that file is plane 0 of raw 0 here"
+  - "urls: the repository's file listing from the Hub API, https://huggingface.co/api/datasets/cupofmocha/cytoal-thyroid-cytology-labeled/revision/main?expand%5B%5D=siblings, the same url on all 12 arrays: one JSON document of 1,710,918 bytes that names all 27,498 files of the repository, with a Content-Length and no paging, fetched once. The match agent's report proposed the folder listing /api/datasets/<repo>/tree/main/dataset_final_6/1, which comes in pages of 1000 (5 pages a folder) and names the next page in a Link response header only; io gives a snippet a file's bytes and no response header, and the page's body holds no cursor, so a snippet cannot follow it past the first 1000 files without rebuilding the Hub's cursor by hand. The names and their order are the same either way: for each of the six folders the snippet's file list was compared with the tree API's five pages (followed outside the harness), name for name"
+  - "the test the report asks for, a file from the second page of a folder's listing after a first-page one: there are no pages in this listing, so it was made on the tree API's page boundary instead. Planes 999 (last file of the tree API's first page), 1000 and 1001 (first files of its second page) of every folder, with planes 0, 2500 and the last, were read through the snippet and are equal, sample for sample, to a separate download and decode (pypng) of the file at that place in the tree API's listing; a read of planes 998 to 1001 of folder 1 in one box gave the same four planes"
+  - "revision main, as the record's urls (resolve/main): the listing and the files are those of the branch's head, which was commit f0c9e5f89d64d3a47861f024286a51eb06c9a69a when this was tested (the repository was last changed 2025-08-23). The commit can be written in place of main to pin both; count notices a folder whose number of files changed"
+  - "folder, per array: dataset_final_6/<1-6>, the six folders that hold the files (the snippet's error without folder lists them: 4569, 4727, 4565, 4478, 4468 and 4689 files, all named .png; the root holds README.md and .gitattributes only)"
+  - "glob '*[0-9].png' and count 4467 on folder 5 (raw 4 and its label), where the record counts 4,468: dataset_final_6/5/'1020195_4480_24640_6_6 - 副本.png' ('copy') is byte for byte dataset_final_6/5/1020195_4480_24640_6_6.png (same LFS sha256, 61,010 bytes), so it would be a second plane with the same picture and class in one raw. Every other file name of the six folders ends in a digit before .png, so this glob leaves out that one file and nothing else (4,467 of 4,468 in folder 5; it would match all files of the other folders, which keep the default '*.png')"
+  - "count, per folder: 4569, 4727, 4565, 4478, 4467, 4689, the files the listing holds in the folder that the glob matches; with the copy left out of folder 5 these are the record's counts (layout.tree), 27,495 planes in all. A changed repository then fails at open instead of shifting z"
+  - "raw: zcyx (n, 3, 224, 224) uint8 where the record describes yxs files of [224, 224, 3]: each patch is one z plane, R, G, B as c; z is a file's place among the folder's file names sorted as strings, not a depth (record dimensionality 2D). The snippet takes the planes' height and width from the first file's header and raises on a file that differs. Headers read while the snippet was written: 353 files, the first and the last of each form of file name in each folder and 30 drawn at random from each (three forms: <slide>_row_<y>_col_<x>.png, <slide>_<x>_<y>_<i>_<j>.png and, 252 files of folder 1, <slide>_x_<x>_y_<y>.png), all 8-bit RGB PNGs (colour type 2, not interlaced) of 224x224. The other 27,143 headers were not read: the record's shape_varies false rests on the same kind of sample"
+  - "classes {'1': 1, ..., '6': 6}, the same mapping on all six labels: the class of a patch is the number of its folder (the record: 'Patch class = folder number', ids 1-6 named I-VI, TBSRTC categories), and the snippet takes the id of the folder its own params name from this mapping, so no label can carry another folder's id. The ids are the record's, not the Cyto-AL dataloader's int(folder) - 1, because 0 is 'no class' to the harness"
+  - "label_key unknown-tbsrtc_category-semantic, segmentation_type semantic: the record does not say who assigned the categories, hence unknown; the label is one class per patch, painted over all of its 224x224 pixels. It outlines no cell or region inside a patch"
+  - "what the folders hold beside the record's description, not corrected here: four patches lie in two class folders each, byte for byte (same LFS sha256): 1027438_11200_17920_2_1.png, 1027438_29120_8960_7_7.png and 1027438_38080_15680_5_8.png in folders 1 and 2, 1027438_35840_15680_1_1.png in folders 3 and 4; they are bound in both, each with its folder's class, since nothing says which is right. And folder 1 holds 137 patches of a slide named 'VI 406' (as folder 6 does: 3,003 patches of slides named 'VI <n>'), where the slides named with a Roman numeral otherwise lie in the folder of that numeral (I in 1, II in 2, III in 3, IV in 4); the class bound is the folder's, as the record and the Cyto-AL dataloader take it"
+  - "splits: patches of one slide share the slide id that starts the file name, and file-name order keeps a slide's patches on neighbouring planes (13 to 29 slides a folder), so a split along z keeps most slides whole; slide 1027438 has patches in folders 1 to 4, and a few others in two folders"
+  - "voxel size: the arrays report None. The PNGs state none and the record found none (voxel_size_nm null)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

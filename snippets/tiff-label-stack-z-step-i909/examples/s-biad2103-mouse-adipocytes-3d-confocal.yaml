@@ -1,0 +1,96 @@
+record: s-biad2103-mouse-adipocytes-3d-confocal
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 9d4d5088ee48c0c91d27852176a158328ccaaef6
+raw:
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/103/S-BIAD2103/Files/mouse_adipose_tissue/images/2023-05-26_souris-swiss_NR-5DTAF_Hdz.lif%20-%20Series001-2.tif
+  params: {}
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/103/S-BIAD2103/Files/mouse_adipose_tissue/images/2023-05-26_souris-swiss_NR-5DTAF_Hdz.lif%20-%20Series003-2.tif
+  params:
+    y_first: 2
+    y_last: 511
+    x_first: 10
+    x_last: 501
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/103/S-BIAD2103/Files/mouse_adipose_tissue/images/2023-02-03_TAsscut-souris3-5DTAF-NR-Hdz_mosaiquemerging_clahe_denoised-ScaleZx2.tif
+  params: {}
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/103/S-BIAD2103/Files/mouse_adipose_tissue/images/2023-02-03_TAsscut-souris3-5DTAF-NR-Nyc.lif%20-%20mosaique_Merging_clahe_denoised-scaleZx2.tif
+  params: {}
+labels:
+- snippet: tiff-label-stack-z-step-i909
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/103/S-BIAD2103/Files/mouse_adipose_tissue/masks/2023-05-26_souris-swiss_NR-5DTAF_HdzSeries001_denoised-scaleZx2_cp_masks_Filtre.tif
+  params:
+    z_step: 2
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+- snippet: tiff-label-stack-z-step-i909
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/103/S-BIAD2103/Files/mouse_adipose_tissue/masks/2023-05-26_souris-swiss_NR-5DTAF_Hdz_Series003-denoised-scaleZx2_cp_masks_filtre.tif
+  params:
+    z_step: 2
+  pairs_with: 1
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/103/S-BIAD2103/Files/mouse_adipose_tissue/masks/2023-02-03_TAsscut-souris3-5DTAF-NR-Hdz_mosaiquemerging_clahe_denoised-ScaleZx2_cp_masks-filtre.tif
+  params:
+    dtype: uint16
+  pairs_with: 2
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/103/S-BIAD2103/Files/mouse_adipose_tissue/masks/2023-02-03_TAsscut-souris3-5DTAF-NR-Nyc.lif%20-%20mosaique_Merging_clahe_denoised-scaleZx2_cp_masks-filtre.tif
+  params:
+    dtype: uint16
+  pairs_with: 3
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+reasons:
+- 'snippet tiff-label-stack-z-step-i909 on the two Series masks, z_step 2: each mask is the Cellpose output of a
+  copy of its image scaled x2 in z (file names ..._denoised-scaleZx2_cp_masks...), so it has two planes for every
+  image plane (112 over 56, 164 over 82; header z spacing 2.5 um over 5.0008 um) and tiff-zip-member-box-i733,
+  which reads it on its own grid, fails smoke (label zyx [112, 512, 512] does not match raw zyxc [56, 512, 512, 3]
+  outside c). The snippet keeps one stored plane in two, array[z] = file[2z]; no plane is interpolated.'
+- 'z_first left at its default 0 (stored plane 2z on image plane z): measured, not stated. The edges of the cells
+  along z put mask plane j at image z = j/2 - 0.1 (Series001) and j/2 + 0.0 (Series003), and the pooled Pearson r
+  of the binary mask with the image is higher for plane 2z than for 2z + 1 in both (0.557 against 0.545, 0.609
+  against 0.600). Snippet README, "What was measured".'
+- 'raw 1 (Series003) cut to y_first 2, y_last 511, x_first 10, x_last 501 with the box of tiff-zip-member-box-i733:
+  its mask is 164x510x492 under an image of 82x512x512, a window whose corner no header or document states. The
+  corner (row 2, column 10) is where the binary mask, slid over the image, has its pooled r peak (0.617, against
+  0.555 at 0, 0; parabola vertex 2.12, 10.15; the same corner in the low, middle and high third of z). The raw is
+  cut, the label not padded, so that no background is presented for 2 rows and 20 columns nobody segmented.'
+- 'order: raw 0 is the Series001 pair, so that smoke reads the Series001 mask after an ordinary read of its image
+  (the issue asks for that test); raw 1 is Series003, raws 2 and 3 the two mosaic pairs, bound as the draft had
+  them (tiff-zip-member-box-i733 for image and mask, equal shapes 246x518x974 and 420x520x969).'
+- 'known limit of the two Series pairs, for the reviewer: the masks are about 1 to 2 % larger than their images in
+  y and x (labels right at the centre of the picture, 3 to 5 px outward at its borders, on cells some 70 px
+  across); a reader cannot undo it. Snippet README, "Known limits".'
+- 'Files named singly from harness list of images/ and masks/ (4 + 4 .tif): shapes differ per file, so each is its
+  own array. Pairing by file name as the record''s alignment_notes give it (mask name = image stem + _cp_masks
+  filtre; date + mosaic name or Series00N).'
+- 'Raw axes zyxc as tiff-zip-member-box-i733 reads the ImageJ RGB stacks (tifffile ZYXS, record axes zyxs); no axes
+  override. Sample 0 (red) is Nile Red, which fills the labelled cells (Series001 middle plane: mean 176.6 inside
+  ids, 15.0 outside), sample 1 (green) 5-DTAF, sample 2 (blue) is 0 on every measured plane; kept as stored.'
+- 'label dtype: record and file headers say float32 holding whole instance ids; a label must be integer. The
+  Series masks are uint32 through tiff-label-stack-z-step-i909, which checks every value read to be whole and
+  rounds none (both files read whole: largest id 71 and 46). The mosaic masks keep the draft''s dtype uint16 on
+  tiff-zip-member-box-i733 (the draft measured ids past 255: id_max 276 at z 221 of the Hdz mosaic, label 2 here;
+  that snippet raises on any value that is not whole or does not fit).'
+- 'segmentation_type instance: record encoding instance-ids (Cellpose masks, one id per adipocyte); harness
+  describe --binding gives one 4-connected component per id as the median on every measured plane of the Series
+  labels (label 0: 15 ids, all 15 with one component at z 28; label 1: 18 of 18 at z 41).'
+- 'label_key auto_pred-cell-instance: annotations.source automatic -> auto_pred; class adipocyte (one id per cell)
+  -> cell; instance-ids -> instance.'
+- 'voxel size: the raws'' own headers through tiff-zip-member-box-i733 (x, y 1155.5 nm, z 5000.8 nm for the Series
+  images). The Series labels say 1155.0 nm and 5000 nm (2500 nm x z_step); the raw''s is the one to use.'

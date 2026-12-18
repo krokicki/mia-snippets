@@ -1,0 +1,65 @@
+record: zenodo-19209795-lung-scc-cell-phenotype-crops
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: f3e56ecaf12e140fa2478593a38a851ffdb0a4fb
+raw:
+- snippet: tiff-crops-folder-points-csv-i985
+  urls:
+  - https://zenodo.org/records/19209795/files/Patient03.zip::Patient03/*/*.tiff
+  params: {}
+labels:
+- snippet: tiff-crops-folder-points-csv-i985
+  urls:
+  - https://zenodo.org/records/19209795/files/Patient03.zip::Patient03/*/positions.csv
+  params:
+    images:
+    - https://zenodo.org/records/19209795/files/Patient03.zip::Patient03/*/*.tiff
+    classes:
+    - Chondrocytes
+    - Lymphocytes
+    - Mitotic_SCC_cell
+    - Necrosis
+    - Other_non_neopl_cells
+    - Plasma_cells
+    - SCC_cell
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: semantic
+reasons:
+- >-
+  raw: the draft's raw widened from one class folder (Patient03/SCC_cell/*.tiff) to all class folders of
+  Patient03.zip by one glob, Patient03/*/*.tiff: 727 single-page uncompressed RGB TIFFs of 1000x1000x3 uint8
+  (deflated members) in 5 folders (Lymphocytes 167, Mitotic_SCC_cell 19, Other_non_neopl_cells 173, Plasma_cells
+  45, SCC_cell 323), read by tiff-crops-folder-points-csv-i985 instead of the draft's
+  tiff-points-table-image-id-i419 as zcyx (727, 3, 1000, 1000), the samples R, G, B as c and one crop per z
+  plane, sorted by member name. z is the file, not depth (record dimensionality 2D)
+- >-
+  label urls: the positions.csv of every class folder of the zip by one glob, Patient03/*/positions.csv (5
+  tables, Patient03/SCC_cell/positions.csv among them), in place of the draft's one table. The draft's snippet
+  takes the first row as a header line; these tables have none, and this snippet takes the three fields of every
+  line by their place (crop file name, x, y). A table's rows are joined to the crops of its own folder by file
+  name: each of the 5 tables has exactly one row per TIFF of its folder and none for another file
+- >-
+  images: the raw's urls exactly as the raw lists them, so plane k of the label is the annotation of plane k of
+  the raw
+- >-
+  classes, segmentation_type semantic, label_key manual_gt-cell-points: the class of a crop is stated only by
+  the name of its folder (record arrays[0].alignment_notes), so the snippet draws each point as the id of its
+  folder's name in this list, which is the record's seven classes in the record's order (Chondrocytes 1 ...
+  SCC_cell 7). One label of all classes replaces the draft's one label per class folder (manual_gt-<class>-points,
+  instance), in which every point would be number 1 and the class only in the key. Patient03.zip has crops of 5
+  of the 7 classes (its Chondrocytes/ and Necrosis/ are empty folder entries); all 7 are listed so that an id
+  means the same class in the label of every zip. annotations.source manual -> manual_gt; encoding points-table
+  -> points
+- >-
+  one zip of the 11: the full binding repeats this raw and label for every Patient<NN>.zip with the same
+  classes list (or gives one raw and one label the globs of all zips). Kept to one zip here because a label
+  reads every table and zip directory it names at open, and zenodo.org answered most requests of a job that
+  named all 11 zips with 429
+- >-
+  no radius, no_rows left at error: every row of the 5 tables is <name>,499,499, the centre pixel of its
+  1000x1000 crop (the crops are cell-centred), so each plane holds one marked pixel at row 499, column 499, and
+  every crop has a row. The tables state no size, so a point marks the one pixel that holds it; 0 is 'no point
+  here', not background: a crop shows many cells and only the centred one is labelled
+- >-
+  voxel size: the TIFFs carry no resolution tags and the tables state none, so voxel_size_nm is None (the
+  record's 120 nm is from the paper)

@@ -1,0 +1,72 @@
+record: figshare-plus-7787951-rpe-organelle-segmentation
+record_commit: 7e5ba4568d1cfb452815f0a8c963b1a85f81a851
+snippets_commit: 905fee9e376ccbf446076022cbe214ea0ba76392
+raw:
+- snippet: ome-tiff-staged-i576
+  urls:
+  - https://ndownloader.figshare.com/files/53783849
+  params: {}
+labels:
+- snippet: tiff-zip-member-channel-values-i762
+  urls:
+  - https://ndownloader.figshare.com/files/53763097
+  params:
+    axes: czyx
+    channel: 0
+    values: {128: 0, 0: 1, 255: 2}
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+- snippet: tiff-zip-member-channel-values-i762
+  urls:
+  - https://ndownloader.figshare.com/files/53763097
+  params:
+    axes: czyx
+    channel: 1
+    values: {128: 0, 0: 1, 255: 2}
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: semantic
+- snippet: tiff-zip-member-channel-values-i762
+  urls:
+  - https://ndownloader.figshare.com/files/53763097
+  params:
+    axes: czyx
+    channel: 2
+  pairs_with: 0
+  label_key: unknown-organelle-semantic
+  segmentation_type: binary
+reasons:
+- 'Raw: sample intensity stack P1-W1-ACTB_D02_F001.ome.tif (record technical.sample.urls), ome-tiff-staged-i576 with
+  no params; smoke reads zcyx 27x3x1076x1276 uint16, as the record''s arrays say.'
+- 'Labels, tiff-zip-member-channel-values-i762: the three labels are the three channels of one file,
+  P1-W1-ACTB_D02_F001.tif (the record''s sample pair of the raw), each bound as its own zyx 27x1076x1276 label by
+  `channel`; the snippet also maps stored values to class ids, which no other reader of one channel does.'
+- 'axes czyx on every label: the ImageJ header says frames=3 slices=27 channels=1 (tifffile TZYX, 3x27x1076x1276),
+  which does not map to czyx, and the record''s alignment_notes say the Figshare item states that the 3 planes are
+  channels (0 cell border, 1 nuclear border, 2 organelle segmentation). So the leading axis is c and the 27 pages
+  within it are z, the raw''s z.'
+- 'channel 0 = cell, 1 = nucleus, 2 = organelle: the order of the record''s classes (cell border, nuclear border,
+  organelle segmentation); the file names no channels.'
+- 'values {128: 0, 0: 1, 255: 2} on channels 0 and 1: with `values: {}` the snippet lists what each stores. Channel 0:
+  128 on 86.43% of the pixels and the only value on 13 of the 27 planes (z = 14..26), 0 on 9.09% (13 planes) and 255
+  on 4.48% (14 planes). Channel 1: 128 on 92.76% and alone on 15 planes (z = 12..26), 0 on 5.06%, 255 on 2.17%. The
+  planes that hold only 128 are those above the cells, where the organelle channel holds next to nothing (190 pixels
+  on z = 14 and 15, none from z = 16), the share of 0 falls
+  with z (cell 0.37 at z = 0, none from z = 13; nucleus 0.32 at z = 0, none from z = 11) and 255 is a thin line
+  around the 0 regions. Hence 128 = outside any object, 0 = object interior, 255 = object outline; the harness takes
+  0 for unlabelled, so 128 is returned as 0, the interior as class 1 and the outline as class 2. Mapped, the cell label
+  is nonzero on 0.42 of z = 0 and empty on z = 14..26, the nucleus label on 0.37 of z = 0 and empty on z = 12..26.'
+- 'No values on channel 2: it stores only 0 and 255 (255 on 0.14 of z = 0, falling to 157 pixels on z = 14 and none from z = 16), a binary mask whose
+  background is 0 already; it is returned as stored.'
+- 'segmentation_type semantic for cell and nucleus: the file holds interior and outline classes and no instance ids
+  (all interiors share one stored value). binary for the organelle channel: one foreground value.'
+- 'label_key provenance `unknown`: the released stacks are the output of the POLARIS Mask R-CNN pipeline trained on
+  manual annotations, and the record names no single source. Classes cell, nucleus, organelle from the record''s
+  classes; the organelle of this file is the GFP tag in its name (ACTB), and the generic class `organelle` is kept
+  because the record names no class per tag.'
+- 'Scope: one sample pair, the record''s method is `sample`; the other 3,839 pairs have per-file ids that only
+  api.figshare.com lists and the record does not carry.'
+- 'Voxel size: the label file states none (its ImageJ header has no unit; X/YResolution are 10000 pixels per
+  centimetre, a print size), so the snippet reports None; 217 x 217 x 500 nm is the record''s, stated on both
+  Figshare items.'

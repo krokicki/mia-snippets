@@ -1,0 +1,32 @@
+record: s-biad3820-dm4isl-insilico-labeling-benchmark
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 9d4d5088ee48c0c91d27852176a158328ccaaef6
+raw:
+  - snippet: tiff-stack-glob-montage-i908
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/820/S-BIAD3820/Files/DM4ISL_BIA_submission/Actin_filaments/BF/::*_BF.tiff"]
+    params: {}
+  - snippet: tiff-stack-glob-montage-i908
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/820/S-BIAD3820/Files/DM4ISL_BIA_submission/DNA/BF/::*_BF.tiff"]
+    params: {}
+  - snippet: tiff-stack-glob-montage-i908
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/820/S-BIAD3820/Files/DM4ISL_BIA_submission/Microtubules/BF/::*_BF.tiff"]
+    params: {}
+  - snippet: tiff-stack-glob-montage-i908
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/820/S-BIAD3820/Files/DM4ISL_BIA_submission/Mitochondria/BF/::*_BF.tiff"]
+    params: {}
+  - snippet: tiff-stack-glob-montage-i908
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/820/S-BIAD3820/Files/DM4ISL_BIA_submission/Nuclear_envelope/BF/::*_BF.tiff"]
+    params: {}
+  - snippet: tiff-stack-glob-montage-i908
+    urls: ["https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/820/S-BIAD3820/Files/DM4ISL_BIA_submission/Nucleoli/BF/::*_BF.tiff"]
+    params: {}
+labels: []
+reasons:
+  - "tiff-stack-glob-montage-i908 instead of the draft's tiff-shaped-pages-i676: the draft bound 2 of the 768 brightfield patches because that reader takes one file per array. This one takes the glob of a folder, so the whole brightfield set is bound: 6 organelle folders (Actin_filaments, DNA, Microtubules, Mitochondria, Nuclear_envelope, Nucleoli) x 128 files NNN_BF.tiff, including the two files the issue names, DNA/BF/000_BF.tiff (raw 1, tile 0) and Mitochondria/BF/127_BF.tiff (raw 3, tile 127)"
+  - "each file is its own zyx volume, as the record says (16x64x64 uint8): a plain uncompressed tifffile shaped TIFF, description {\"shape\": [16, 64, 64]}, series axes QYX, 16 pages of 64x64. The 16 pages are read as z; the files share no axis (tiff-pages-partner-glob-i507 would make the 128 patches z and each patch's z planes channels)"
+  - "one array per organelle folder, not one per patch: a patch is 64x64, a quarter of a crop's edge, so the snippet tiles the 128 patches of a folder into a montage and keeps their z. Default columns (the smallest number from ceil(sqrt(128)) = 12 to 24 that divides 128, which is 16) gives zyx (16, 512, 1024): 8 rows of 16 tiles, no fill. File NNN_BF.tiff is the tile at row NNN // 16, column NNN % 16 (the names sort as numbers: 000 to 127). A 256x256 crop shows about 4x4 patches of one z plane, cut wherever the box falls; neighbours in the montage are not neighbours in the specimen, and they differ in brightness, so the seams show"
+  - "six arrays, not one over six urls: an array is one set of patches, here one cell line (the tagged organelle), and tiles carry no name"
+  - "raw is BF only, as in the draft and the record (role raw: */BF/*_BF.tiff). GT (role target, the fluorescence of the same patches) and the model predictions (role other) are not bound; the snippet reads them the same way (tested: DNA and Mitochondria GT/::*_GT.tiff as zyx (16, 512, 1024) uint8, DNA DDPMstd/::*_DDPMstd.tiff as float32), with patch NNN in the tile its BF patch has. UncertaintyMaps (128x16x64x64 per file, axes QQYX) is refused by the snippet with its axes"
+  - "no labels (from the draft): the record's only label is a per-patch metadata CSV of boolean error flags, no voxels; GT, the predictions and DDPMstd are intensity images"
+  - "voxel size not set (from the draft): record voxel_size_nm is null and the TIFFs carry no calibration (resolution 1.0, unit NONE); the snippet reports None"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,75 @@
+record: empiar-13549-cas9-cryoem-heterogeneity-benchmark
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+# One raw and one label per stack: the stacks differ in particle count, so each is its own array. Two of the
+# table's 11,974 stacks, one of each state the table holds. The labels share one parameter set, written out on
+# label 0 (&state) and repeated as the YAML alias *state.
+raw:
+# 65 x 256 x 256, 2bp: the record's sample stack; the table names 27 of its images
+- snippet: mrcs-star-selected-krokicki-144
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13549/data/particle_stacks/Polish/job148/raw_movies/2bp/frames/FoilHole_10900853_Data_10900032_10900034_20230511_171134_EER_shiny.mrcs
+  params: {}
+# 106 x 256 x 256, 14bp; the table names 30 of its images
+- snippet: mrcs-star-selected-krokicki-144
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13549/data/particle_stacks/Polish/job148/raw_movies/14bp/frames/FoilHole_11952057_Data_11949253_11949255_20230513_040115_EER_shiny.mrcs
+  params: {}
+labels:
+- snippet: star-particle-folder-class-mrc-stack-i935
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13549/data/particle_stacks/job149_run_data_filtered_deepclassposes_214only_equalsize.star
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13549/data/particle_stacks/Polish/job148/raw_movies/2bp/frames/FoilHole_10900853_Data_10900032_10900034_20230511_171134_EER_shiny.mrcs
+  params: &state
+    class_column: _rlnMicrographName
+    class_pattern: "[0-9]+bp"
+    classes: [2bp, 3bp, 4bp, 5bp, 6bp, 7bp, 8bp, 9bp, 10bp, 11bp, 12bp, 13bp, 14bp]
+  pairs_with: 0
+  label_key: auto_pred-particle-semantic
+  segmentation_type: semantic
+- snippet: star-particle-folder-class-mrc-stack-i935
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13549/data/particle_stacks/job149_run_data_filtered_deepclassposes_214only_equalsize.star
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13549/data/particle_stacks/Polish/job148/raw_movies/14bp/frames/FoilHole_11952057_Data_11949253_11949255_20230513_040115_EER_shiny.mrcs
+  params: *state
+  pairs_with: 1
+  label_key: auto_pred-particle-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: mrcs-star-selected-krokicki-144 with one url (the stack alone), as in the draft: it reads the record''s sample
+  particle stack as stored (MRC mode 12, float16, the record''s dtype), shape [65, 256, 256], the record''s shape;
+  axes zyx with z counting the particle images (record: ''first axis = particle index, not z'').'
+- 'labels: star-particle-folder-class-mrc-stack-i935 instead of the draft''s star-particle-class-mrc-stack-krokicki-119,
+  which takes a class only as a whole column value and refuses _rlnMicrographName (more than 255 different values).
+  The record''s class (DNA extension 2bp..14bp) is in no column: it is the <N>bp folder inside the paths of
+  _rlnMicrographName and _rlnImageName. The new snippet pairs a row with a stack image through _rlnImageName
+  (NNNN@Polish/job148/raw_movies/<N>bp/frames/..._shiny.mrcs = image NNNN, from 1, of that stack), as krokicki-119
+  does, and takes the class from the folder.'
+- 'class_column _rlnMicrographName: the column the record names (alignment_notes: "the encoded state is the <N>bp
+  folder in rlnMicrographName"); the snippet lists the loop''s 31 columns when it is left out. _rlnImageName gives
+  the same ids on both stacks (compared), since its path has the same <N>bp folder.'
+- 'class_pattern "[0-9]+bp": with class_column alone the snippet lists the folders of the column''s paths over the
+  table''s 395,560 rows: level 1 MotionCorr; level 2 job048 (197,780 rows), job049 (197,780); level 3 raw_movies;
+  level 4 2bp (197,780), 14bp (197,780); level 5 frames. Level 4 is the record''s state, and digits followed by bp
+  matches those names whole and no other folder (job048, raw_movies, frames).'
+- 'classes [2bp, 3bp, ..., 14bp] -> ids 1..13: the order of the record''s classes list. This table (README: "only the
+  2 and 14 bp particles") has rows of 2bp and 14bp only, so its labels hold the ids 1 and 13; the other eleven names
+  are listed so that the ids are the same with the dataset''s other tables (job149: 2/8/14 bp, job189: 2-14 bp).
+  The snippet allows names without rows for that reason and refuses a folder the pattern finds that classes lacks.'
+- 'stack not set: each stack url''s path ends with exactly one stack path of the table (Polish/job148/raw_movies/
+  <N>bp/frames/<file>). The snippet compares the folders too, not the file name alone: the same file names exist
+  under Polish/job188/, a different polishing job with its own tables (job189_*), and the job149 table bound to a
+  job188 stack is refused.'
+- 'table job149_run_data_filtered_deepclassposes_214only_equalsize.star (484,393,859 B), as in the draft: a
+  README-listed table that references the job148 stacks. It is a curated equal-size subset, so it names only some
+  images of a stack: 27 of the 65 of the 2bp stack and 30 of the 106 of the 14bp stack; the label is 0 on the
+  others (checked against the table''s rows for both stacks, picked out independently with grep and awk).'
+- 'two stacks bound, one per state the table holds: the snippets take one stack per array and no glob, and stacks
+  differ in particle count (record: shape_varies), so each further stack is one more raw and label entry under
+  particle_stacks/Polish/job148|job188/raw_movies/<N>bp/frames/. The second stack was added to the draft''s one so
+  that the test reads a label of each id (1 and 13).'
+- 'label_key auto_pred-particle-semantic, segmentation_type semantic, as in the draft: annotations.source
+  ''automatic'' -> auto_pred; the label marks the state of a particle image -> class ''particle''; one class id over
+  a whole stack image -> semantic.'
+- 'not bound: the EER movies (movies/<N>bp/frames/*.eer, record format ''other''); no catalog snippet reads EER.'
+- 'smoke warns "label dtype uint8 is not the record''s [unknown]": the record gives the STAR tables no dtype.'

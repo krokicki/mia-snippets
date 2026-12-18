@@ -1,0 +1,12 @@
+name: hdf5-cellh5-timepoint-glob-i700
+spec_version: 1
+summary: "One timepoint (params.t) of the movie in each CellH5 file (.ch5, the HDF5 layout CellCognition writes: one position's images as sample/<s>/plate/<plate>/experiment/<well>/position/<n>/image/channel, stored (channel, time, z, y, x)), from plain urls or a glob over an HTTP directory (<dir url>/::*.ch5), one file per z plane in sorted name order (zyx; yx for one file), so the wells of a plate are one stack of fields of view at the same frame. The snippet finds the image dataset itself (the plate and well are part of its HDF5 path), an Array has no time axis so t fixes the frame, and a channel or z axis of one entry is dropped. Read with h5py by range, only the chunks a region covers; opening reads the first file only, every file must have the first file's size and dtype, and one that differs, lacks frame t or flags it as not written raises at read of its plane. Values as stored; voxel size None."
+formats: [hdf5]
+containers: [http]
+params:
+  t: {type: int, required: false, doc: "0-based index on the movie's time axis of the one frame to present, the same in every file. Required when the first file's movie has more than one frame (open raises, naming the range 0..T-1 and, where some are not, the frames the file flags as written); may be left out for a file with one frame. To crop several frames, bind the same urls once per frame; reason required in binding"}
+  channel: {type: int, required: false, doc: "0-based index on the channel axis of the one channel to present. Left out, a file with one channel is presented without a c axis and one with several with it; out of range raises with the file's channel names (definition/image/channel) by index"}
+  key: {type: str, required: false, doc: "HDF5 path of the image dataset, e.g. sample/0/plate/<plate>/experiment/<well>/position/<n>/image/channel. Only for a file that holds the images of several positions: left out, the snippet reads the one position of the file that has an image, and a file with several (or none) raises an error that lists every image dataset with dtype and shape (or what the positions hold instead); the key is one of those. It is read from every file the urls name, so it goes with one url"}
+requires: [numpy, h5py]
+tested_on: [idr0013-mitocheck-hela-h2b-timelapse-rnai]
+supersedes: null

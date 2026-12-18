@@ -1,0 +1,88 @@
+record: zenodo-3899529-mouse-kidney-microct-vessels-tubules
+record_commit: 19ea8426ceb2e42d563072dda93eaf41e02cf6a9
+snippets_commit: b87beeee3431c3dc553ac55a0401974c5f714bb0
+raw:
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - https://zenodo.org/records/3899529/files/Data_Kidney_X-ray_micro-CT.zip::Data_Kidney_X-ray_micro-CT/*.tif
+  params:
+    count: 3301
+labels:
+- snippet: tiff-palette-stored-values-glob-i902
+  urls:
+  - https://zenodo.org/records/3899529/files/Segmentation_Blood_Tubules_Tissue.zip::Segmentation_Blood_Tubules_Tissue/*.tif
+  params:
+    values:
+    - 0
+    - 51
+    - 204
+    - 255
+    keep:
+    - 255
+    count: 3301
+  pairs_with: 0
+  label_key: unknown-blood_vessel-semantic
+  segmentation_type: binary
+- snippet: tiff-palette-stored-values-glob-i902
+  urls:
+  - https://zenodo.org/records/3899529/files/Segmentation_Blood_Tubules_Tissue.zip::Segmentation_Blood_Tubules_Tissue/*.tif
+  params:
+    values:
+    - 0
+    - 51
+    - 204
+    - 255
+    keep:
+    - 204
+    count: 3301
+  pairs_with: 0
+  label_key: unknown-tissue-semantic
+  segmentation_type: binary
+- snippet: tiff-palette-stored-values-glob-i902
+  urls:
+  - https://zenodo.org/records/3899529/files/Segmentation_Blood_Tubules_Tissue.zip::Segmentation_Blood_Tubules_Tissue/*.tif
+  params:
+    values:
+    - 0
+    - 51
+    - 204
+    - 255
+    keep:
+    - 51
+    count: 3301
+  pairs_with: 0
+  label_key: unknown-tubules-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: one single-page uint16 ImageJ TIFF per z slice in Data_Kidney_X-ray_micro-CT.zip
+  (record technical.arrays), stacked in name order as zyx by tiff-single-plane-glob-i540;
+  count 3301 from the record''s complete listing.'
+- 'labels: tiff-palette-stored-values-glob-i902, since the 3,301 label slices are
+  palette TIFFs (photometric 3, ImageJ 1.52n) whose colormap is an inverting grey
+  LUT: the snippet returns the stored indices and applies no colormap. Same glob form
+  and name order as the raw, count 3301 from the same listing, so plane k of every
+  label is the slice of raw plane k (_NNNN = z).'
+- 'values [0, 51, 204, 255] are STORED values, not displayed greys. Opened without
+  values, the snippet lists the stored values of slices 0000, 0825, 1650, 2475 and
+  3300: 0 (68.72% of the pixels, all 37420 border pixels, the whole of the empty end
+  slices 0000 and 3300; shown as grey 255), 51 (shown as grey 204), 204 (shown as
+  grey 51) and 255 (shown as grey 0). So stored 0 is the background, as the record
+  and the Zenodo description say (0 background, 51 tubules, 204 tissue, 255 blood
+  vessels): read as displayed greys the background would be 255.'
+- 'Which of 51 and 204 is which cannot be told from the counts, since the inverting
+  LUT swaps exactly these two (51 <-> 204). Checked against the raw of slice 1650:
+  the mean raw intensity under stored 51 is 21142, under stored 204 it is 25595 and
+  under stored 255 it is 34766 (background 16842). The contrast agent fills the vessels,
+  so the brightest class is blood vessels = stored 255; tubular lumina are darker
+  than tissue, so tubules = stored 51 and tissue = stored 204, as the description
+  lists them.'
+- 'one binary array per class, label keys as in the issue''s draft binding (from
+  downloads.json labels): keep [255] for unknown-blood_vessel-semantic, keep [204]
+  for unknown-tissue-semantic, keep [51] for unknown-tubules-semantic; every other
+  pixel of each array is 0. The classes do not overlap, being values of one file.'
+- 'values is complete: all 3,301 files were read whole through the snippet once (the
+  zip fetched whole, 544 MB); they hold 0, 51, 204 and 255 and nothing else, and agree
+  with the first file in size, colormap and calibration. Planes 0000-0118 and 3236-3300
+  are all 0 (184 planes), so crops there have no label.'
+- 'no canvas or glob param: the files are named by a glob url and are all 2028 x 1716
+  (the snippet checks each file it reads against the first).'

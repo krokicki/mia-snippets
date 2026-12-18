@@ -1,0 +1,138 @@
+record: s-biad3411-skin-myelin-tem-masks
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a4372d76e9691eba1db421ff57671cb190ce9293
+raw:
+# raw 0: 917 TEM images, (917, 3276, 3056) uint16, each unchanged in the centre of its plane, planes in stem order
+- snippet: tiff-stem-paired-folders-canvas-i1031
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/411/S-BIAD3411/Files/Images/::*.tif
+  params:
+    array: images
+    suffix: .tif
+    partner:
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/411/S-BIAD3411/Files/Labels/::*_labeled.tif
+    partner_suffix: _labeled.tif
+    count: 917
+    canvas: [3276, 3056]
+    skip: [
+      Case36-6, Case10-7, Case42-1, Case42-2, Case1-27, Case1-28, Case1-30, Case1-32, Case1-33,
+      Case1-34, Case1-36, Case1-37, Case1-39, Case1-41, Case1-44, Case1-45, Case1-52, Case1-54,
+      Case1-55, Case1-62, Case1-64, Case1-79, Case10-11, Case10-27, Case10-28, Case11-25, Case11-27,
+      Case12-0, Case12-11, Case12-19, Case12-20, Case12-6, Case13-17, Case13-22, Case13-24,
+      Case13-25, Case13-27, Case13-3, Case13-30, Case13-31, Case13-32, Case13-8, Case14-1,
+      Case14-11, Case14-22, Case14-28, Case14-30, Case14-31, Case14-8, Case15-1, Case15-12,
+      Case15-14, Case15-16, Case15-18, Case15-19, Case15-20, Case15-23, Case15-27, Case15-37,
+      Case15-38, Case16-10, Case16-12, Case16-13, Case16-15, Case16-5, Case17-1, Case17-14,
+      Case17-16, Case17-17, Case17-22, Case18-14, Case18-15, Case18-3, Case18-8, Case19-0,
+      Case19-19, Case19-24, Case2-1, Case2-11, Case20-11, Case20-13, Case20-14, Case20-17,
+      Case20-21, Case20-22, Case21-10, Case21-11, Case21-24, Case21-3, Case21-8, Case22-17,
+      Case22-21, Case22-9, Case23-12, Case23-18, Case23-5, Case23-8, Case24-17, Case24-19, Case24-5,
+      Case24-7, Case25-16, Case25-17, Case26-30, Case26-32, Case26-37, Case27-16, Case3-0, Case3-12,
+      Case3-16, Case3-17, Case3-2, Case3-20, Case3-22, Case35-22, Case35-4, Case36-0, Case36-10,
+      Case36-15, Case36-16, Case36-18, Case36-23, Case36-25, Case36-7, Case38-0, Case38-1, Case38-2,
+      Case38-3, Case4-12, Case4-13, Case41-24, Case41-25, Case41-28, Case41-7, Case41-8, Case42-16,
+      Case42-17, Case43-18, Case44-20, Case44-42, Case44-47, Case44-49, Case44-51, Case44-52,
+      Case44-54, Case45-6, Case5-0, Case5-6, Case6-0, Case6-10, Case6-11, Case6-14, Case6-27,
+      Case6-28, Case6-5, Case6-7, Case7-10, Case7-26, Case7-27, Case7-3, Case7-35, Case7-57,
+      Case7-58, Case7-59, Case7-60, Case7-64, Case9-15, Case9-4, Case9-5, Case9-8
+    ]
+labels:
+# label 0: their labels at the same place, (917, 3276, 3056) uint8: 0 background, 128 myelin sheath, 255 axon
+- snippet: tiff-stem-paired-folders-canvas-i1031
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/411/S-BIAD3411/Files/Labels/::*_labeled.tif
+  params:
+    array: labels
+    suffix: _labeled.tif
+    partner:
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/411/S-BIAD3411/Files/Images/::*.tif
+    partner_suffix: .tif
+    count: 917
+    canvas: [3276, 3056]
+    skip: [
+      Case36-6, Case10-7, Case42-1, Case42-2, Case1-27, Case1-28, Case1-30, Case1-32, Case1-33,
+      Case1-34, Case1-36, Case1-37, Case1-39, Case1-41, Case1-44, Case1-45, Case1-52, Case1-54,
+      Case1-55, Case1-62, Case1-64, Case1-79, Case10-11, Case10-27, Case10-28, Case11-25, Case11-27,
+      Case12-0, Case12-11, Case12-19, Case12-20, Case12-6, Case13-17, Case13-22, Case13-24,
+      Case13-25, Case13-27, Case13-3, Case13-30, Case13-31, Case13-32, Case13-8, Case14-1,
+      Case14-11, Case14-22, Case14-28, Case14-30, Case14-31, Case14-8, Case15-1, Case15-12,
+      Case15-14, Case15-16, Case15-18, Case15-19, Case15-20, Case15-23, Case15-27, Case15-37,
+      Case15-38, Case16-10, Case16-12, Case16-13, Case16-15, Case16-5, Case17-1, Case17-14,
+      Case17-16, Case17-17, Case17-22, Case18-14, Case18-15, Case18-3, Case18-8, Case19-0,
+      Case19-19, Case19-24, Case2-1, Case2-11, Case20-11, Case20-13, Case20-14, Case20-17,
+      Case20-21, Case20-22, Case21-10, Case21-11, Case21-24, Case21-3, Case21-8, Case22-17,
+      Case22-21, Case22-9, Case23-12, Case23-18, Case23-5, Case23-8, Case24-17, Case24-19, Case24-5,
+      Case24-7, Case25-16, Case25-17, Case26-30, Case26-32, Case26-37, Case27-16, Case3-0, Case3-12,
+      Case3-16, Case3-17, Case3-2, Case3-20, Case3-22, Case35-22, Case35-4, Case36-0, Case36-10,
+      Case36-15, Case36-16, Case36-18, Case36-23, Case36-25, Case36-7, Case38-0, Case38-1, Case38-2,
+      Case38-3, Case4-12, Case4-13, Case41-24, Case41-25, Case41-28, Case41-7, Case41-8, Case42-16,
+      Case42-17, Case43-18, Case44-20, Case44-42, Case44-47, Case44-49, Case44-51, Case44-52,
+      Case44-54, Case45-6, Case5-0, Case5-6, Case6-0, Case6-10, Case6-11, Case6-14, Case6-27,
+      Case6-28, Case6-5, Case6-7, Case7-10, Case7-26, Case7-27, Case7-3, Case7-35, Case7-57,
+      Case7-58, Case7-59, Case7-60, Case7-64, Case9-15, Case9-4, Case9-5, Case9-8
+    ]
+  pairs_with: 0
+  label_key: unknown-myelin-semantic
+  segmentation_type: semantic
+reasons:
+- 'tiff-stem-paired-folders-canvas-i1031 for raw and label instead of the draft''s tiff-single-plane-glob-i540: the images are Images/<stem>.tif and their labels Labels/<stem>_labeled.tif, in two folders and
+  under names that differ at the end, pairing is partial, and nearly every file has its own height and width.
+  i540 pairs by suffix within one folder and takes one size per array, and tiff-tiles-canvas-glob pairs files
+  of the same name (the match agent''s report). This snippet pairs by stem across the two folders, orders both
+  arrays by stem and puts each file on a canvas'
+- 'urls and partner: data.download_url is the Files/ folder of ftp.ebi.ac.uk; each array takes its own folder
+  as a glob over the HTTP index (Images/::*.tif, Labels/::*_labeled.tif) and names the other''s glob in
+  partner. suffix ''.tif'' on the raw and ''_labeled.tif'' on the label, partner_suffix the other one:
+  Labels/<stem>_labeled.tif pairs with Images/<stem>.tif (record alignment_notes)'
+- 'array images on the raw and labels on the label: the canvas is measured from the labels'' headers (63 KB
+  files; an image costs a 1 MiB block), and a label plane read checks that its image has the label''s height
+  and width'
+- 'plane order: by stem as strings, the same in both arrays (Case1-0 is z 0, Case1-1 z 1, Case1-10 z 2,
+  Case1-11 z 3), not by either listing, which sort differently (Case1-1.tif before Case1-10.tif,
+  Case1-10_labeled.tif before Case1-1_labeled.tif). Each file is an independent 2D image (record
+  dimensionality 2D): z is this order, not depth'
+- 'unpaired files: without count the snippet reports 1,087 stems in both folders, 36 images without a label
+  (Case1-18.tif, Case1-24.tif, Case1-53.tif, ...) and 21 labels without an image (Case11-0_labeled.tif,
+  Case11-1_labeled.tif, ..., Case19-35_labeled.tif, ...), the record''s numbers. They are planes of neither
+  array: an image without a label would otherwise be labelled background throughout'
+- 'skip Case36-6: the index of Images/ listed Case36-6.tif as a file in one request and as an empty folder
+  Case36-6.tif/ in the requests of the following hour (the file''s url then redirects to the folder; the match
+  agent''s smoke saw 1122 files as well), so the glob stands for 1,123 or 1,122 images. Leaving the stem out
+  makes the planes the same either way'
+- 'skip Case10-7: its label holds the values 0, 85, 170 and 255 (426 pixels of 85), not the 0 / 128 / 255 of
+  the record''s classes that the other 1,107 labels hold (5 of them 0 and 128 only); as a plane it would add
+  ids that mean something else'
+- 'skip Case42-1 and Case42-2: their images are uint8 where every other paired image is uint16 (the byte size
+  of each image in Images.json is its label''s height x width x 2 plus a header of 246 to 3,398 bytes for
+  1,085 pairs, and height x width plus a header for these two; their headers say uint8). An array has one
+  dtype and the snippet raises on reading them'
+- 'canvas [3276, 3056] and the other 166 stems of skip: the headers of all 1,108 label files were read through
+  io (tifffile), and the snippet''s canvas rule applied to the 1,085 planes then left: they are 412 to 11712
+  pixels high and 372 to 16980 wide, in 1,078 different sizes. The canvas that holds them all is [11712,
+  16980], of which a file fills 2% on average; [3276, 3056], the 90th percentile of the heights and of the
+  widths, holds 919 planes that fill 22% of it on average and leaves out 166 stems, which are the skip list
+  here after the first four. The snippet''s own measuring open (params.canvas absent), which states the same,
+  was run on the host three times and ended each time on a 502 Bad Gateway of the proxy after some hundreds of
+  the 1,085 files, so the list comes from the same rule run on the headers read apart, not from its error
+  text. A file sits unchanged in the centre of its plane with 0 around it, its label at the same place; the
+  fill is not data. The 166 larger pairs (up to 7056x16980 and 11712x7808, montages) are not bound here: they
+  can be bound as a further raw and label with params.only and a canvas of their own'
+- 'count 917 on both arrays: 1,087 paired stems minus the 170 of skip (Case36-6 is paired only when the index
+  lists its image as a file; skip removes it either way). A listing that changes or comes back incomplete then
+  fails the open instead of shifting z'
+- 'values as stored: raw uint16 (record dtype), label uint8 with 0 background, 128 myelin sheath, 255 axon
+  (record classes); nothing is renumbered'
+- 'segmentation_type semantic and label_key unknown-myelin-semantic, from the draft: record encoding semantic-ids, classes myelin sheath and axon, annotations.source mixed -> unknown'
+- 'voxel size: the snippet reports None. The record says the headers carry no calibration, but the images are
+  ImageJ TIFFs that state one each (unit=inch with XResolution in pixels per inch, or unit=um), and not the
+  same one: 3.050 nm (Case1-0, Case3-1), 3.136 nm (Case2-0, Case42-1), 3.165 nm (Case19-37, Case5-3) and 3.229
+  nm (Case45-2) in the 17 headers looked at, none in Case12-4. An array has one voxel size, so none is given;
+  the record''s 3.16 nm from the paper lies among them'
+- 'tested from ftp.ebi.ac.uk: harness smoke ok. Read through the snippet and compared with the files fetched
+  whole and read with tifffile: Case1-0 (2232x1524, z 0), then Case1-1 (1338x1038, z 1) and Case1-10
+  (1668x1944, z 2, the same plane in both arrays), each as 256x256 regions and as the whole plane, pixels
+  equal and the fill 0. In each the raw''s mean inside the myelin label is darker than inside background and
+  axon (Case1-0: 32085 against 41609 and 41326), as osmium-stained myelin is in TEM, so the label lies on its
+  image'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

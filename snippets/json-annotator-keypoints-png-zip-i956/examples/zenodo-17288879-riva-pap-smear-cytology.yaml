@@ -1,0 +1,67 @@
+record: zenodo-17288879-riva-pap-smear-cytology
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 05e358c60ad1642933cae2b284506f3680568fd3
+raw:
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/17288879/files/riva_1.0.zip
+  params:
+    glob: images/*.png
+    count: 959
+labels:
+- snippet: json-annotator-keypoints-png-zip-i956
+  urls:
+  - https://zenodo.org/records/17288879/files/riva_1.0.zip::annotations/annotations.json
+  params:
+    glob: images/*.png
+    count: 959
+    annotators: [annotator_1, annotator_2, annotator_3, annotator_4]
+    classes: [NILM, INFL, LSIL, HSIL, SCC, ENDO, ASCH, ASCUS]
+    unit: percent
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: semantic
+reasons:
+- >-
+  raw: the draft's, unchanged (it passes smoke). glob images/*.png: the record's layout says the zip holds
+  images/<class>_<patient>_<n>.png, 1024x1024 RGB uint8. count 959: the record's n_items and layout list 959 PNGs
+  under images/; read by jpeg-png-zip-rgb-glob as zcyx (959, 3, 1024, 1024)
+- >-
+  label: the draft's csv-points-zip-image-key-i753 reads a delimited table, and annotations/annotations.json is
+  one JSON object for the whole set (959 keys, the pictures' base names without .png; each an object keyed by
+  annotator, each of those a list of {x, y, keypointlabels}). json-annotator-keypoints-png-zip-i956 reads it. The
+  draft's images, image_column, x_column and y_column are not params of it: the pictures are taken from the zip
+  that holds the JSON file (the url's zip, which is the raw's url), and the file's layout is fixed
+- >-
+  glob images/*.png and count 959 of the label are the raw's glob and count: the snippet orders its planes as
+  jpeg-png-zip-rgb-glob does (the matching members sorted by name as strings) and sizes them from the first
+  picture's PNG header (1024x1024), so plane k of the label is plane k of raw 0; every one of the 959 pictures has
+  an entry in the file under its base name, which the snippet checks at open
+- >-
+  annotators [annotator_1, annotator_2, annotator_3, annotator_4]: 573 pictures have one annotator (annotator_1
+  143, annotator_2 137, annotator_3 144, annotator_4 149) and 386 have all four, whose points repeat the same
+  cells (LSIL_7_7: 30, 25, 24 and 22 points), so a picture takes ONE annotator's points, the first listed one it
+  has: annotator_1 on 529 pictures, annotator_2 on 137, annotator_3 on 144, annotator_4 on 149. All four are
+  listed because each is the only annotator of some pictures (the snippet raises with the pictures left
+  otherwise); the order is the file's numbering, which nothing in the file ranks. 14,048 of the file's 26,158
+  points are drawn. Three pictures are planes without points, because annotator_1's entry for them is an empty
+  list, taken as that annotator's answer: HSIL_LSIL_4_2 (plane 479), SCC_3_14 (902), SCC_5_7 (956)
+- >-
+  classes [NILM, INFL, LSIL, HSIL, SCC, ENDO, ASCH, ASCUS]: the eight values of keypointlabels in the file, in the
+  order of the record's classes (ids 1..8). The file says INFL where the record's prose said INF. Points drawn per
+  id: 1 NILM 4,175, 2 INFL 4,926, 3 LSIL 2,054, 4 HSIL 998, 5 SCC 844, 6 ENDO 583, 7 ASCH 281, 8 ASCUS 187
+- >-
+  unit percent: the file does not state what x and y count. Over all points x runs 0.13..99.75 and y 0..99.24 on
+  pictures 1024 wide and high, which fits percent of the width and the height (Label Studio's keypoint export) and
+  not pixels (every point would lie in the upper left tenth) or fractions (the snippet raises: outside 0..1).
+  Drawn as percent on images/ASCH_2_22.png (plane 24) the 26 points lie on the nuclei of the cells, see the
+  snippet's README for the measurement over more planes. A point is in column floor(x * 1024 / 100) and row
+  floor(y * 1024 / 100); no two points of a picture share a pixel
+- >-
+  label_key manual_gt-cell-points, segmentation_type semantic: annotations.source manual, the points mark cells
+  (the record: nucleus coordinates and Bethesda class per cell), encoding points-table; a pixel's value is a
+  class id, not a cell number. dtype uint8 where the record gives float64 for the table of coordinates (smoke's
+  warning): a label array is of an integer type
+- >-
+  voxel size: the JSON file and the PNGs state none, so voxel_size_nm is None (the record's 250 nm is the
+  scanner figure from the paper)

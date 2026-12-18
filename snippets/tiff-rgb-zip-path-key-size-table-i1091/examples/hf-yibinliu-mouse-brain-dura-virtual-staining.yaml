@@ -1,0 +1,89 @@
+record: hf-yibinliu-mouse-brain-dura-virtual-staining
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 5d1860cbbf780930b742deb89e0ec964986a8c2f
+raw:
+  # raw 0: Brain Bright_Field, 24 files of 875x1400
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Brain/*/Bright_Field/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [875, 1400], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 1: Brain Bright_Field, 120 files of 891x1188
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Brain/*/Bright_Field/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [891, 1188], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 2: Brain Bright_Field, 311 files of 891x1426
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Brain/*/Bright_Field/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [891, 1426], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 3: Brain DAPI, 24 files of 875x1400
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Brain/*/DAPI/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [875, 1400], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 4: Brain DAPI, 120 files of 891x1188
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Brain/*/DAPI/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [891, 1188], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 5: Brain DAPI, 311 files of 891x1426
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Brain/*/DAPI/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [891, 1426], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 6: Brain IBA1, 24 files of 875x1400
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Brain/*/IBA1/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [875, 1400], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 7: Brain IBA1, 120 files of 891x1188
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Brain/*/IBA1/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [891, 1188], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 8: Brain IBA1, 311 files of 891x1426
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Brain/*/IBA1/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [891, 1426], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 9: Dura Bright_Field, 564 files of 1200x1600
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/Bright_Field/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [1200, 1600], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 10: Dura Bright_Field, 316 files of 1200x1920
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/Bright_Field/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [1200, 1920], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 11: Dura DAPI, 564 files of 1200x1600
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/DAPI/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [1200, 1600], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 12: Dura DAPI, 316 files of 1200x1920
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/DAPI/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [1200, 1920], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 13: Dura CD206, 446 files of 1200x1600
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/CD206/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [1200, 1600], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 14: Dura CD206, 255 files of 1200x1920
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/CD206/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [1200, 1920], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 15: Dura LYVE1, 279 files of 1200x1600
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/LYVE1/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [1200, 1600], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 16: Dura Neutrophil, 184 files of 1200x1600
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/Neutrophil/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [1200, 1600], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+  # raw 17: Dura Neutrophil, 237 files of 1200x1920
+  - snippet: tiff-rgb-zip-path-key-size-table-i1091
+    urls: ["https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::raw_data/*/Dura/*/Neutrophil/*.tif", "https://huggingface.co/datasets/YibinLiu/mouse-brain-dura-virtual-staining/resolve/main/mouse_brain_dura_virtual_staining_v1.0.0.zip::preprocessing_reports/raw_inventory.csv"]
+    params: {size: [1200, 1920], key: 'raw_data/(.+)/[^/]+/(FOV\d+_\d+X)_[^/]+\.tif'}
+labels: []
+reasons:
+  - "tiff-rgb-zip-path-key-size-table-i1091 instead of the draft's tiff-png-rgb-zip-canvas-glob-i418, which keys planes by base name and raises on any glob over more than one folder: the same name recurs in the 117 folders of raw_data (FOV001_40X_BF.tif is in EXP01_M001/LPS/Brain/Cortex/Bright_Field and in .../Hippocampus/Bright_Field). This snippet keys a plane by its member path, takes the sizes from the deposit's own table, fetches one deflated member (about 4 to 6 MB) when a plane is read, and keeps the colour as c (zcyx uint8, c = red, green, blue). The files are single-page 8-bit RGB TIFFs (photometric RGB), deflated members of one 39 GB zip"
+  - "18 raws, one per tissue, channel folder name and size, instead of the draft's 8 with a canvas of 891x1188 (Brain) and 1200x1600 (Dura): those sizes were measured in four folders, and preprocessing_reports/raw_inventory.csv states five sizes for the 4,526 files: Brain 875x1400 (72 files), 891x1188 (360), 891x1426 (933); Dura 1200x1600 (2,037), 1200x1920 (1,124), mixed inside 12 of the folders (EXP01_M001 and EXP01_M005 have Brain fields of two sizes). The snippet's error for a glob without `size` lists them. With `size` each plane is exactly its file: nothing is filled, cropped or resampled. The 18 arrays hold every one of the 4,526 TIFFs once (checked against the table: 24+120+311 fields for each of Brain Bright_Field, DAPI, IBA1; 564+316 for Dura Bright_Field and DAPI; 446+255 CD206; 279 LYVE1; 184+237 Neutrophil)"
+  - "urls: a member glob over all mice, treatments and regions of one tissue and channel folder name, and the table `<zip>::preprocessing_reports/raw_inventory.csv` (UTF-8 with a byte order mark; columns path, height, width among 21) as the second url of every raw, so that harness fetch caches it with the images. Open reads the zip's directory and the table and no image (26,273,321 bytes for all 18 arrays, once); a file whose own header states another size than its row raises when it is read"
+  - "key raw_data/(.+)/[^/]+/(FOV\\d+_\\d+X)_[^/]+\\.tif on every array: a plane's key is the folders above the channel folder (experiment and mouse, treatment, tissue, region or stain set) and the field's number and magnification (FOV001_40X; some dura fields are FOV001_00X), leaving out the channel folder and the suffix of the file name. That is the deposit's own fov_key (raw_inventory.csv), which pairs.csv pairs fields by; the suffix cannot be used (195 LYVE1 files under LYVE1_CD206/LYVE1 end in _Neutrophil, every IBA1 file ends in _IF, and so do the CD206, LYVE1 and Neutrophil files of some folders). Checked on all 4,526 files: every array is in the order of fov_key; the Bright_Field, DAPI (and in the brain IBA1) arrays of one tissue and size hold the same fields plane for plane; the CD206, LYVE1 and Neutrophil arrays hold a subset of their Bright_Field array's fields in the same order (a dura field has only the stains of its folder), and every one of the 3,191 pairs of pairs.csv is a target plane and the Bright_Field plane of the same key and size. Planes are ordered by key with digit runs as numbers; z is that order, independent fields, not depth"
+  - "fluorescence folders (DAPI, IBA1, CD206, LYVE1, Neutrophil) bound as raw, not labels, as in the draft: README says channel names record staining channels, not segmentation annotations; they are pseudocoloured uint8 intensity images of the same fields. All three colour samples are kept as c: README names the target sample of each stain (DAPI 2 = blue, CD206 1 = green, IBA1, LYVE1, Neutrophil 0 = red), and the other samples are not empty (EXP01_M001 Cortex DAPI FOV001: red up to 64, green up to 142, blue up to 255)"
+  - "alpha not set: the Brain files and two Dura files (EXP01_M007/LPS/Dura/CD206/CD206/FOV001_40X_IF.tif and EXP01_M010/LPS/Dura/Neutrophil_CD206/Neutrophil/FOV002_00X_Neutrophil.tif, the only two LZW-compressed files, whose OME-XML says 3 samples) have 4 samples a pixel (ExtraSamples: associated alpha in the Brain files probed, unassociated in those two); the other Dura files have 3. The fourth sample is 255 on every pixel of all 30 four-sample files read (28 Brain planes and those two), so leaving it out loses nothing. The snippet checks it on every file it reads and raises for a picture that is not opaque; alpha: ignore would then be a decision to take from that error"
+  - "pixels checked on 57 planes, the first, middle and last of each array and the files named here: each plane read through the snippet equals the member fetched on its own and decoded by libtiff (imagecodecs.tiff_decode), R, G, B in order, and its per-sample means equal the table's mean_r, mean_g, mean_b. raw_data/EXP01_M001/LPS/Brain/Cortex/Bright_Field/FOV001_40X_BF.tif and .../Hippocampus/Bright_Field/FOV001_40X_BF.tif are planes 0 and 17 of raw 0, two different pictures. harness smoke: ok, 18 raws, 29,498,652 bytes; harness crop --n 4: 4 crops of 4, 30,318,450 bytes"
+  - "no labels, as in the draft: the record's annotations are paired fluorescence targets (types other), not integer masks"
+  - "no voxel size: the snippet states None; README says no physical pixel calibration is supplied and the record's voxel_size_nm is null. The TIFFs state 96 pixels per inch, a screen resolution, not a calibration"
+  - "the 256x256 float32 NPY patches under deep learning/dataset_patches are crops of these TIFFs and are not bound, as in the draft"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

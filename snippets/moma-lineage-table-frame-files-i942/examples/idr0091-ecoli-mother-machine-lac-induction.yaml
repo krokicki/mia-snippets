@@ -1,0 +1,33 @@
+record: idr0091-ecoli-mother-machine-lac-induction
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: tiff-zip-channel-files-krokicki-104
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0091-julou-lacinduction/20200622-ftp/Julou_2020_lacInduction_GL_Images/20151204/20151204_switch6h_pos0_GL01/::*_t0[0-4][0-9][0-9]_c[0-9][0-9][0-9][0-9].tif
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0091-julou-lacinduction/20200622-ftp/Julou_2020_lacInduction_GL_Images/20151204/20151204_switch6h_pos0_GL01/::*_t050[0-5]_c[0-9][0-9][0-9][0-9].tif
+  params:
+    key: _t(?P<z>\d+)_c(?P<c>\d+)\.tif$
+labels:
+- snippet: moma-lineage-table-frame-files-i942
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0091-julou-lacinduction/20200622-ftp/Julou_2020_lacInduction_GL_Preproc/20151204/20151204_switch6h_pos0_GL01_frames.txt
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0091-julou-lacinduction/20200622-ftp/Julou_2020_lacInduction_GL_Images/20151204/20151204_switch6h_pos0_GL01/ExportedCellStats_20151204_switch6h_pos0_GL01.csv
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0091-julou-lacinduction/20200622-ftp/Julou_2020_lacInduction_GL_Images/20151204/20151204_switch6h_pos0_GL01/::*_t0[0-4][0-9][0-9]_c[0-9][0-9][0-9][0-9].tif
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0091-julou-lacinduction/20200622-ftp/Julou_2020_lacInduction_GL_Images/20151204/20151204_switch6h_pos0_GL01/::*_t050[0-5]_c[0-9][0-9][0-9][0-9].tif
+  params:
+    width: 11
+  pairs_with: 0
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw: unchanged from the draft but for its frames. Growth-lane frames are one single-page float32 TIFF per frame and channel (<lane>_t<NNNN>_c<NNNN>.tif); key reads the frame as the plane key and the channel as c, giving zcyx with the time-lapse frames along the plane axis and the three channels (two phase-contrast exposures and GFP) on c.'
+- 'frames t0001..t0505 of the 600 (two globs, t0001..t0499 and t0500..t0505), on the raw and on the label: the lineage table has rows at its frames 0..531 only, and at frames 505..531 it lists fewer cells than its own total_cell_in_lane counts in the lane (158 cells missing in all, down to one listed cell in a full lane), so those planes would show cells as background. At frames 0..504 every cell of the lane is listed. The snippet refuses the other frames and names these.'
+- 'label with moma-lineage-table-frame-files-i942, written for this issue: no catalog snippet read the MoMA table (comment lines naming the fields, then a >CELL line and one row per frame for each cell). Its urls are the table, the frame files the raw reads (their names give the frames and the first header the 432 x 101 grid) and the lane''s ExportedCellStats csv.'
+- 'row offset 35, read by the snippet from ExportedCellStats_20151204_switch6h_pos0_GL01.csv (trackRegionInterval = [35,406], imageHeight = 432) and not set as a param: vertical_top and vertical_botom count from the top of the region MoMA tracked in, not of the image (the record assumed image pixels). The table''s positions run 0 to 371 = 406 - 35, and on the pixels the bright septa between neighbouring cells in phase contrast lie on the rows between the marks at this offset: septum minus cell middle 0.103, against 0.095 and 0.093 one row up and down and 0.049 with no offset. The offset differs between lanes (35, 70 and others), so it is taken from each lane''s own csv.'
+- 'first_file left at its default 1: the table counts frames from 0 and the files from _t0001; the lane''s .timm file says MoMA loaded all 600 frames (TIME, 600, -1, -1), and the same phase-contrast measure falls from 0.103 to 0.040 with the label one frame early or late.'
+- 'width 11: the table gives a cell''s rows and no columns. The GFP profile across the lane over the cells'' rows peaks at column 50 of 101 and is above half its height on columns 45..55 (the lane in phase contrast on 44..55), so a cell is marked on those 11 columns; background-subtracted GFP is 16.4, 51.2 and 73.9 inside the marks at t0100, t0300 and t0505 against 4.5, 10.9 and 12.0 beside the lane. The marks are rectangles, not outlines.'
+- 'values: cell_ID + 1 (the table numbers cells from 0), one id from a cell''s birth to its division or exit; 160 of the table''s 161 cells live in the bound frames, 6 to 11 a plane. parent_ID, genealogy, lengths and fluorescence are not painted.'
+- 'label_key proofread-cell-instance and segmentation_type instance, unchanged from the draft: curated MoMA tracking (annotations.source proofread), each cell its own id.'
+- 'the label dtype warning is expected: the record gives the table''s dtype as unknown; the painted ids are uint16.'
+- 'not bound: the other lanes and dates (same layout, one raw and one table per lane; the lanes of 2017 on are one stack per lane, which this snippet does not read) and the Micro-Manager raw stacks, which carry no labels.'

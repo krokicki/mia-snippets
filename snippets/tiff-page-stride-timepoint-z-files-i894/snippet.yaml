@@ -1,0 +1,10 @@
+name: tiff-page-stride-timepoint-z-files-i894
+spec_version: 1
+summary: "One time point (t) of a volume kept as one multi-page TIFF or BigTIFF per z plane (and channel), plain urls, each file's pages being time points that lie a fixed stride apart (a page's pixels and its IFD, then the next page's). Page t is found from the first IFD alone, without walking the IFD chain: the stride is the distance from the first IFD to the next, the page count the file's size divided by it, page t starts t strides after page 0, and the IFD computed for page t is read with the page's first rows and must agree. For files too long to walk over HTTP (1998 pages in 1 GB: a walk asks for nearly every 1 MiB block). The last run of digits of a file name is its z plane number, the rest of the name its channel: one channel is zyx, several are czyx, in the file's dtype; only the rows a read covers are read. Only the first file is opened with the array (one HEAD, one range request, since zenodo.org limits requests); every other file is opened at its first read, must have the first file's size and is held to its layout by that check. Uncompressed one-strip one-sample pages only; a file whose pages are not evenly spaced is refused, and voxel_size_nm is None."
+formats: [tiff]
+containers: [http]
+params:
+  t: {type: int, required: false, doc: "0-based page to present of every file, the time point; the array then has no time axis. Required when the files have more than one page: without it open raises and names the range (0..1997). A t outside the range raises and names it. Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-24297361-sdt4d-immune-cells-two-photon]
+supersedes: null

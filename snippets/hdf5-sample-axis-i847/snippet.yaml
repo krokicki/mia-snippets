@@ -1,0 +1,12 @@
+name: hdf5-sample-axis-i847
+spec_version: 1
+summary: "One sample of an HDF5 dataset that stacks independent volumes along a sample axis (a training set stored as [samples, z, y, x], e.g. 4490 cubes of 5 x 256 x 256), from a plain URL or a zip member, read by range with h5py. `key` names the dataset and `index` the one sample, which is presented as the zyx volume it is (yx for [samples, y, x], czyx for [samples, c, z, y, x]): the sample axis is not c and not z, so a binding holds one entry per sample. The file is never walked: a key that is missing or wrong is refused with the members of the one group reached (the first 12 with dtype and stored shape), an index that is missing or out of range with the dataset's stored shape and the indexes it takes. `axes` names another storage order. Voxel size from element_size_um or resolution where the file has one."
+formats: [hdf5]
+containers: [http, zip, s3]
+params:
+  key: {type: str, required: false, doc: "HDF5 path of the dataset to read, e.g. 'lr_cube' or 'train/raw'. Needed: left out, the error lists the members of the file's root (names; the first 12 with what they are, a group or a dataset with dtype and stored shape); a path with a member that is not there lists the members of the last group reached, and a path that ends at a group lists that group's. Nothing below that one group is visited"}
+  index: {type: int, required: false, doc: "which sample of the dataset this array is, counted from 0 along the sample axis (the first stored dimension unless `axes` says otherwise), e.g. 0 or 4489 of a dataset stored as [4490, 5, 256, 256]. Needed: left out or outside the dataset, the error states the dataset's stored shape, the number of samples and the range index takes ('0..4489'). One sample per array: bind the dataset once per sample wanted, and give the arrays that belong together (an input and its target) the same index"}
+  axes: {type: str, required: false, doc: "one letter per stored dimension in storage order: n for the sample axis and different letters of czyx (y and x among them) for the rest. Default by rank: nyx, nzyx, nczyx. Set it when the file stores another order, e.g. 'ncyx' for [samples, channels, y, x] or 'zyxn' for a sample axis stored last; the array is presented in czyx order without n. Reason required in binding"}
+requires: [numpy, h5py]
+tested_on: [zenodo-19929571-microdiffuse3d-srs-3dsr-train]
+supersedes: null

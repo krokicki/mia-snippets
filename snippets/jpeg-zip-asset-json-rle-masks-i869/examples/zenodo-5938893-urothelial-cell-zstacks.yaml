@@ -1,0 +1,34 @@
+record: zenodo-5938893-urothelial-cell-zstacks
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 872b44ea98964c41d284e8b5fb1116333eb7e78a
+raw:
+  - snippet: jpeg-zip-asset-json-rle-masks-i869
+    urls: ["https://zenodo.org/records/5938893/files/CISD.zip"]
+    params: {annotations: CISD/CISD.json, images: CISD/edf, canvas: [706, 710]}
+  - snippet: jpeg-zip-asset-json-rle-masks-i869
+    urls: ["https://zenodo.org/records/5938893/files/CISD.zip"]
+    params: {annotations: CISD/CISD.json, images: CISD/stack, canvas: [706, 710]}
+labels:
+  - snippet: jpeg-zip-asset-json-rle-masks-i869
+    urls: ["https://zenodo.org/records/5938893/files/CISD.zip"]
+    params: {annotations: CISD/CISD.json, images: CISD/edf, canvas: [706, 710], masks: true}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: jpeg-zip-asset-json-rle-masks-i869
+    urls: ["https://zenodo.org/records/5938893/files/CISD.zip"]
+    params: {annotations: CISD/CISD.json, images: CISD/stack, canvas: [706, 710], masks: true}
+    pairs_with: 1
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+reasons:
+  - "snippet jpeg-zip-asset-json-rle-masks-i869 on every array instead of the draft's jpeg-zip-canvas-glob and jpeg-coco-polygons-zip-canvas-i431: CISD/CISD.json is not MS COCO (top-level info, assets, categories; each asset has file_name, set and annotations[].data[] of {category_name, bbox, mask: {counts, size}}), so no COCO snippet reads it. This snippet reads the pictures and the masks of the same assets from the one zip, in one order (the assets' file names sorted), so raw and label cannot disagree about which field a plane is"
+  - "annotations CISD/CISD.json: the zip's only .json member (this snippet's error without it). All 3,911 assets have exactly one picture in CISD/edf and CISD/center_slice and 21 in CISD/stack/<stem>/ (its error without `images`)"
+  - "raw 0 images CISD/edf, as the draft binds: one extended-depth-of-field picture per field, RGB uint8 as c, one field per z plane; z is a stack of independent fields, not depth"
+  - "raw 1 images CISD/stack: the 21 focal planes CISD/stack/<stem>/00000.jpg .. 00020.jpg of each field (the names start at 00000, not 00001), as a slot of 21 z planes per field: field k is z = 21 k .. 21 k + 20, so z inside a slot is the field's own focal series (record dimensionality 3D) and a new field starts every 21 planes. One field alone is bound as a volume of its own size with assets: <stem> (0241_BB_01471 gives (21, 3, 214, 356)); 3,911 such arrays are not written into one binding"
+  - "CISD/center_slice is not bound: its picture is plane 00010 of the field's stack, decoded pixel for pixel the same on the two fields compared (0241_BB_01471, 0229_K_00250), so raw 1 holds it already"
+  - "canvas [706, 710] on all four arrays, measured, not the draft's trial [1024, 1024]: the masks of the 3,911 assets state 3,544 distinct sizes, heights 150..706 and widths 140..710 (this snippet's error without canvas, which names [706, 710] as the smallest canvas), so there is no size to bind one array of. Each field sits unchanged in the centre of its planes with 0 around it, in the pictures and in the masks; 73% of the array is such fill, which a crop shows as black beside the field. The sizes come from the JSON, so open reads no JPEG header (the 3,911 header reads of jpeg-png-zip-sizes-glob-i565 did not finish in 20 minutes on zenodo.org); each picture's decoded size is compared with its asset's when it is read"
+  - "masks true on the labels, with the raw's other params: the masks are the uncompressed run-lengths in mask.counts, read row-major with background first. The file's bbox is [first row, first column, last row, last column] of the object read that way, for every one of the 9,378 instances (the snippet checks each at open and would raise; read column-major, as COCO has it, the masks do not fit their bboxes). On label 1 the field's one mask image is on each of its 21 focal planes: the pictures of a field are on one grid (record alignment same-grid), the outline was drawn once"
+  - "ids instance (default), segmentation_type instance: each instance has its 1-based number in its field, 2 to 7 per field, so ids restart in every field. The masks of a field overlap in 3,631 of the 3,911 fields (cells lying over each other, 10% of the labelled pixels): the instance covering fewer pixels is on top there, and all 9,378 instances keep at least one pixel. Categories are not kept in an instance label (SUPERFICIAL 9,330, UROTHELIAL 48; ids: semantic would give them)"
+  - "label_key manual_gt-cell-instance, as in the draft: annotations.source manual, instance masks of single cells (the categories are cell types)"
+  - "checked on the real file: all 3,911 planes of label 0 against a separate decoding of the runs (an id lies only inside its own mask, a labelled pixel is in some mask and the reverse, a mask's hidden part is under instances no larger, nothing outside the field's grid; 44% of the fields' pixels carry an id), and label 1 equals label 0 on the slots compared. Raw 0 and the 21 planes of raw 1 equal imagecodecs' decoding of the same members for the fields 0241_BB_01471 (214x356, plane 1503, slot from z 31563) and 0229_K_00250 (372x374, plane 0), placed at rows (706 - h) // 2 and columns (710 - w) // 2. The mask outlines drawn over the EDF picture of 0241_BB_01471 lie on the borders of its two overlapping cells"

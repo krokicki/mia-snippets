@@ -1,0 +1,63 @@
+record: zenodo-10719375-neurips22-multimodality-cellseg
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: bmp-png-tiff-zip-canvas-mixed-samples-i944
+  urls:
+  - https://zenodo.org/records/10719375/files/Training-labeled.zip
+  params:
+    glob: Training-labeled/images/cell_*
+    key: cell_(\d+)(?:_label)?\.\w+
+    rgb: true
+    dtype: uint16
+    canvas:
+    - 4096
+    - 4096
+labels:
+- snippet: bmp-png-tiff-zip-canvas-mixed-samples-i944
+  urls:
+  - https://zenodo.org/records/10719375/files/Training-labeled.zip
+  params:
+    glob: Training-labeled/labels/cell_*_label.tiff
+    key: cell_(\d+)(?:_label)?\.\w+
+    canvas:
+    - 4096
+    - 4096
+    pictures: Training-labeled/images/cell_*
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'glob/key: record pairs images/cell_NNNNN.<ext> with labels/cell_NNNNN_label.tiff;
+  the key is the cell number, so both arrays order alike (1000 planes each, cell_00001
+  to cell_01000). One key expression serves both arrays, as `pictures` matches the
+  images with the label array''s key.'
+- 'One snippet for both arrays, bmp-png-tiff-zip-canvas-mixed-samples-i944: the images
+  folder mixes, interleaved along the numbering, 139 BMP (24-bit, uint8 RGB), 368
+  RGB and 2 grey PNG (uint8) and 491 TIFF (10 RGB uint8; grey: 120 uint8, 320 uint16,
+  18 int32, 23 float64), so no glob separates formats, grey from colour or sample
+  types (decoded from every member of the zip when the snippet was written).'
+- 'rgb true on the raw: 517 of the 1000 images are RGB and 483 grey. The array is
+  zcyx with c = R, G, B; a grey image has its one sample in each of the three channels,
+  values unchanged, so every image is a plane of one array and pairs with its label
+  plane.'
+- 'dtype uint16 on the raw: the files store uint8, uint16, int32 and float64 samples.
+  Decoded, the 18 int32 files hold 167..4095 and the 23 float64 files whole numbers
+  0..255, the uint16 files up to 65535: uint16 holds every stored value unchanged,
+  nothing is rescaled, and the snippet raises on a file with a value uint16 does not
+  hold. The record''s dtype uint8 is that of its two samples.'
+- 'canvas [4096, 4096] on both arrays: the record says shape_varies; the largest height
+  and width among the 1000 images (cell_00229.png and cell_00230.png are 4096x4096,
+  every other image at most 2160x2560, the smallest 200x200), measured by this snippet
+  opened without canvas on the labels, which have their images'' sizes. Given to spare
+  a header read per image at every open (about 1000 megabyte blocks of a 2 GB zip
+  on a host that limits request rates).'
+- 'pictures on the label: every label TIFF (uint16, deflate, instance ids up to 1664)
+  has the height and width of its image, so both are centred alike on the canvas;
+  with this param the snippet checks that each time it reads a label, and at open
+  that every label has an image of its key.'
+- 'label dtype left at its default, the first file''s: all 1000 label files are uint16.'
+- 'label_key unknown-cell-instance: annotations.source is mixed (-> unknown), record
+  says per-cell instance masks, encoding instance-ids'
+- 'Not bound: Tuning.zip (101 pairs) and Testing.zip (50 pairs, 2 whole-slide images)
+  repeat the layout; train-unlabeled-part1/2.zip have no labels and were not listed.'

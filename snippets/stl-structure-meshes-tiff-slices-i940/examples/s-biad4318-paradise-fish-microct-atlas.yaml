@@ -1,0 +1,126 @@
+record: s-biad4318-paradise-fish-microct-atlas
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_1_11WPF/TIFF/::*.tif
+  params: {count: 282}
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_2_13WPF/TIFF/::*.tif
+  params: {count: 531}
+- snippet: tiff-plane-glob-lost-run-i594
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_3_16WPF/PF_3_16WPF.zip::PF_3_16WPF/TIFF/*.tif
+  params: {}
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_4_20WPF/TIFF/::*.tif
+  params: {count: 505}
+- snippet: tiff-plane-glob-lost-run-i594
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_5_MALE1/PF_5_MALE1.zip::*.tif
+  params: {}
+- snippet: tiff-plane-glob-lost-run-i594
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_6_MALE2/PF_6_MALE2.zip::*.tif
+  params: {}
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_7_MALE3/TIFF/::*.tif
+  params: {count: 1074}
+- snippet: tiff-plane-glob-lost-run-i594
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_8_FEMALE1/PF_8_FEMALE1.zip::*.tif
+  params: {}
+- snippet: tiff-plane-glob-lost-run-i594
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_9_FEMALE2/PF_9_FEMALE2.zip::*.tif
+  params: {}
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_10_FEMALE3/TIFF/::*.tif
+  params: {count: 1116}
+labels:
+- snippet: stl-structure-meshes-tiff-slices-i940
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_STL/PF1-STL/::*.stl
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_1_11WPF/TIFF/::*.tif
+  params:
+    mesh_axes: [z, -x, y]
+    mesh_origin: [-300, 1230, -282]
+  pairs_with: 0
+  label_key: manual_gt-anatomical_structure-semantic
+  segmentation_type: semantic
+- snippet: stl-structure-meshes-tiff-slices-i940
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_STL/PF2-STL/::*.stl
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_2_13WPF/TIFF/::*.tif
+  params:
+    mesh_axes: [z, -x, y]
+    mesh_origin: [-129, 2068, -525]
+  pairs_with: 1
+  label_key: manual_gt-anatomical_structure-semantic
+  segmentation_type: semantic
+- snippet: stl-structure-meshes-tiff-slices-i940
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_STL/PF3-STL/::*.stl
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_3_16WPF/PF_3_16WPF.zip::PF_3_16WPF/TIFF/*.tif
+  params:
+    mesh_axes: [z, -x, y]
+    mesh_origin: [-346, 2223, -451]
+  pairs_with: 2
+  label_key: manual_gt-anatomical_structure-semantic
+  segmentation_type: semantic
+- snippet: stl-structure-meshes-tiff-slices-i940
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_STL/PF4-STL/::*.stl
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_4_20WPF/TIFF/::*.tif
+  params:
+    mesh_axes: [z, -x, y]
+    mesh_origin: [-509, 1919, -641]
+  pairs_with: 3
+  label_key: manual_gt-anatomical_structure-semantic
+  segmentation_type: semantic
+- snippet: stl-structure-meshes-tiff-slices-i940
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_STL/PF5-STL/::*.stl
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_5_MALE1/PF_5_MALE1.zip::*.tif
+  params:
+    mesh_axes: [z, y, x]
+    mesh_origin: [1, 0, 0]
+  pairs_with: 4
+  label_key: manual_gt-anatomical_structure-semantic
+  segmentation_type: semantic
+- snippet: stl-structure-meshes-tiff-slices-i940
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_STL/PF8-STL/::*.stl
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_8_FEMALE1/PF_8_FEMALE1.zip::*.tif
+  params:
+    mesh_axes: [z, -x, y]
+    mesh_origin: [-20, 1912, -19]
+  pairs_with: 7
+  label_key: manual_gt-anatomical_structure-semantic
+  segmentation_type: semantic
+- snippet: stl-structure-meshes-tiff-slices-i940
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_STL/PF9-STL/::*.stl
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/318/S-BIAD4318/Files/Paradise-fish_TIFF/PF_9_FEMALE2/PF_9_FEMALE2.zip::*.tif
+  params:
+    mesh_axes: [z, -y, -x]
+    mesh_origin: [0, 2631, 766]
+  pairs_with: 8
+  label_key: manual_gt-anatomical_structure-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: unchanged from the draft, which passes smoke. Ten specimens, one zyx uint8 volume each, in specimen order PF_1..PF_10; one YX slice per file, the slice number in the file name is z. count 282 / 531 / 505 / 1074 / 1116 for the loose folders of PF_1, 2, 4, 7, 10 are the slice counts of the record''s layout tree; tiff-series-glob-checked-i584 there because the record notes that the EBI index reset connections; PF_3, 5, 6, 8, 9 are one zip of slices each, read by tiff-plane-glob-lost-run-i594 with no damaged file named.'
+- 'labels with stl-structure-meshes-tiff-slices-i940: each is the .stl files of one specimen''s folder (glob PF{n}-STL/::*.stl; 6 per juvenile, 22 per adult, all binary STL whose header starts with text, all closed surfaces) filled on the grid of that specimen''s slices, whose urls are the raw''s own. One semantic label per specimen; the id is the structure named in the file name, from the snippet''s table (1..22 the adults'' file numbers with 21 testis, 23 eggs, 24 the juveniles'' whole brain), the same id for a structure in every specimen. Where structures share a voxel the one enclosing the least volume keeps it (0.3 to 0.6% of the labelled pixels on the slices measured).'
+- 'mesh_axes and mesh_origin, which the record left open (alignment unknown): measured per specimen. Mesh coordinates are millimetres in the frame of the scan the structures were drawn in; the deposited slices are a crop of it, turned or mirrored. Score: mean gradient magnitude of the image on the label''s outline pixels minus the slice''s mean, grey levels per pixel, on 12 slices spread through z; in-plane place by cross-correlation, z by trying every page offset for which the meshes fit the grid. Score at the bound values, then the best of any other order or direction that fits the grid: PF_1 6.75 / 2.30 (all 48 tried, 8 fit), PF_2 5.99 / 2.49, PF_3 5.55 / 2.04, PF_4 5.35 / 2.57, PF_5 3.20 / 1.68, PF_8 6.41 / 2.79, PF_9 2.46 / 1.96.'
+- 'mesh_axes [z, -x, y] for PF_1, 2, 3, 4, 8: mesh x runs back along the rows, mesh y along the columns. mesh_origin z is minus the scan''s slice number that the first slice''s ImageJ label keeps (fish01_301.tif, fish_02_129.tif, fish03_0346.tif, fish04_0509.tif: -300, -129, -346, -509; PF_8 has no label, -20 measured). [z, y, x] at [1, 0, 0] for PF_5: the grid is the scan. [z, -y, -x] at [0, 2631, 766] for PF_9: the scan turned half round in the plane (grid 2633 x 766); its margin is the smallest, and a second measurement on slices blurred over 5 pixels gave the same place within one page (1.92 against 1.14). Outlines drawn on a middle slice of PF_5 and of PF_9 follow the body wall, the organs and the eye''s layers by eye.'
+- 'precision about one voxel: one voxel off on x costs 1 to 17% of the score, on y and z 0 to 5%; within half a voxel the score is flat (PF_1 at z -300, -300.5, -301: 6.75, 6.77, 6.70), so whole numbers are bound.'
+- 'voxel_size_nm not set: the snippet takes it from each first slice''s resolution tags, with z as x and y (no ImageJ spacing; CT cubes): 10 um for PF_1, 2, 3 (2539.9958 pixels per inch, unit inch), 16 um PF_4, 19 um PF_5 and PF_9, 25 um PF_8 (40 pixels per mm; the record''s notes expected 19 um for every adult). The record says the voxel size is not in the TIFF headers; it is, as pixels per inch. The outlines lie on the image''s edges at these sizes.'
+- 'no label for PF_6, PF_7 and PF_10 (raw 5, 6, 9): their frame could not be established and a label at a guessed place would be wrong. Their slices are dim (99th percentile 60 to 75 grey levels, PF_5 125 to 210) and the score has no peak that stands out (PF_6 1.1 against 0.86, PF_7 1.4 against 1.0 with places 20 voxels apart between two measurements, PF_10 1.39 against 1.34). The tissue''s extent suggests [z, y, x] near [0, 0, 0] for PF_6 and PF_7 and a mirrored y for PF_10, which is a guess, not a measurement. PF10-STL holds files named PF_8_FEMALE3-*; whether they belong to the slices of PF_10_FEMALE3 is likewise open.'
+- 'label_key manual_gt-anatomical_structure-semantic, segmentation_type semantic: as the match agent proposed (annotations.source manual; the record names the class only as anatomical structures). The label dtype warning is expected: the record gives the STL''s dtype as unknown; the filled ids are uint8.'
+- 'cost: an STL has no index, so the first read of a label fetches all its specimen''s meshes whole: 96, 290, 324, 241, 246, 248, 214 MB for PF_1, 2, 3, 4, 5, 8, 9 (1.66 GB for the seven).'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding written by the worker names a commit that contains the snippet.'

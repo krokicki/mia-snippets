@@ -1,0 +1,51 @@
+record: zenodo-19929571-microdiffuse3d-srs-3dsr-train
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 088d869dd69608f4f3cbf3803d0523c17cee4893
+raw:
+- snippet: hdf5-sample-axis-i847
+  urls:
+  - https://zenodo.org/api/records/19929571/files/data_d4.h5/content
+  params:
+    key: lr_cube
+    index: 0
+- snippet: hdf5-sample-axis-i847
+  urls:
+  - https://zenodo.org/api/records/19929571/files/data_d4.h5/content
+  params:
+    key: lr_cube
+    index: 4489
+- snippet: hdf5-sample-axis-i847
+  urls:
+  - https://zenodo.org/api/records/19929571/files/data_d4.h5/content
+  params:
+    key: hr_denoise_cube
+    index: 0
+- snippet: hdf5-sample-axis-i847
+  urls:
+  - https://zenodo.org/api/records/19929571/files/data_d4.h5/content
+  params:
+    key: hr_denoise_cube
+    index: 4489
+labels: []
+reasons:
+- 'snippet hdf5-sample-axis-i847: data_d4.h5 holds four root datasets, each with every training cube stacked along
+  its first stored dimension (lr_cube float32 [4490, 5, 256, 256], hr_denoise_cube float32 [4490, 20, 256, 256]; the
+  record: ~4,490 cubes). That dimension is the cube''s number, not c and not z, so each array is one cube (index)
+  read as the zyx volume it is; hdf5-zip-member-krokicki-134 opened lr_cube as czyx with 4490 channels'
+- 'keys lr_cube and hr_denoise_cube: two of the four root members the snippet''s key error lists (dino_lr_cube
+  float32 [4490, 5, 256, 1024], hr_denoise_cube, lr_cube, vae_hr_cube float32 [4490, 20, 8, 32, 32]); they are the
+  low-quality input and the denoised high-quality target the record describes. The other two are left out: by
+  name and shape they are precomputed network features of the cubes (256 x 1024 values per lr plane, 8 x 32 x 32
+  per hr plane), not micrographs; no pixel of them was read'
+- 'index 0 and 4489: the first and the last cube of each dataset, the two this binding was tested on, not the
+  whole set. Any index 0..4489 is read the same way; the snippet''s index error states the range. A plane of
+  one cube cost 56 to 106 MiB here (256 gzip chunks, each holding one 16 x 16 tile of 281 consecutive lr cubes
+  or 141 hr cubes), and the other cubes of the same run of 281 (141) then cost no further bytes at that plane'
+- 'same index = same place: measured on plane 0, the correlation of lr_cube[i] with hr_denoise_cube[i] is 0.55
+  (i = 0) and 0.61 (i = 4489), and with the other index 0.02 and 0.06. The two do not share a grid along z (5
+  planes against 20, same 256 x 256 in y and x), so they are four raws and no array pairs_with another'
+- 'no labels: the record''s annotations are restoration pairs (low- and high-quality intensity volumes), not
+  segmentations, so both members of a pair are raw arrays'
+- 'axes left at the default nzyx: 4490 is the number of cubes the record gives and 256 x 256 the cubes'' y and x,
+  which leaves the second stored dimension (5 planes of lr_cube, 20 of hr_denoise_cube) as z'
+- 'voxel size left unset: record voxel_size_nm is null and the file has no attribute on its root or its datasets'

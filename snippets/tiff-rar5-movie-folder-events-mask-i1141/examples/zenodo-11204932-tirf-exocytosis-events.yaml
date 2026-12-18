@@ -1,0 +1,166 @@
+record: zenodo-11204932-tirf-exocytosis-events
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: 90640fb132b21a4976adf09b65ee28737e4db341
+raw:
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Training%20Dataset.rar
+  params:
+    folder: Training Dataset/TIRF 200213 VAMP7 Nocodazole_Cell1avant
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Training%20Dataset.rar
+  params:
+    folder: Training Dataset/TIRF 201218 VAMP7 + Rectangles pattern 4_Cell1
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/Bafilomycin/TIRF 191204 VAMP7 +Bafalomycine A_Cell1avant
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/CD63/TIRF 190329 CD63 + Ring micropattern_Cell1
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/HeLa/TIRF 220622 HeLa VAMP7_Cell1
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/Histamine/TIRF 190516 VAMP7 + Histamine_Cell1ApresStimulation
+labels:
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Training%20Dataset.rar
+  params:
+    folder: Training Dataset/TIRF 200213 VAMP7 Nocodazole_Cell1avant
+    array: mask
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Training%20Dataset.rar
+  params:
+    folder: Training Dataset/TIRF 200213 VAMP7 Nocodazole_Cell1avant
+    array: events
+  pairs_with: 0
+  label_key: manual_gt-exocytic_event-points
+  segmentation_type: instance
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Training%20Dataset.rar
+  params:
+    folder: Training Dataset/TIRF 201218 VAMP7 + Rectangles pattern 4_Cell1
+    array: mask
+  pairs_with: 1
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Training%20Dataset.rar
+  params:
+    folder: Training Dataset/TIRF 201218 VAMP7 + Rectangles pattern 4_Cell1
+    array: events
+  pairs_with: 1
+  label_key: manual_gt-exocytic_event-points
+  segmentation_type: instance
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/Bafilomycin/TIRF 191204 VAMP7 +Bafalomycine A_Cell1avant
+    array: mask
+  pairs_with: 2
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/Bafilomycin/TIRF 191204 VAMP7 +Bafalomycine A_Cell1avant
+    array: events
+  pairs_with: 2
+  label_key: manual_gt-exocytic_event-points
+  segmentation_type: instance
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/CD63/TIRF 190329 CD63 + Ring micropattern_Cell1
+    array: mask
+  pairs_with: 3
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/HeLa/TIRF 220622 HeLa VAMP7_Cell1
+    array: mask
+  pairs_with: 4
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/HeLa/TIRF 220622 HeLa VAMP7_Cell1
+    array: events
+  pairs_with: 4
+  label_key: manual_gt-exocytic_event-points
+  segmentation_type: instance
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/Histamine/TIRF 190516 VAMP7 + Histamine_Cell1ApresStimulation
+    array: mask
+  pairs_with: 5
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-rar5-movie-folder-events-mask-i1141
+  urls:
+  - https://zenodo.org/records/11204932/files/Robustness%20dataset.rar
+  params:
+    folder: Robustness dataset/Histamine/TIRF 190516 VAMP7 + Histamine_Cell1ApresStimulation
+    array: events
+  pairs_with: 5
+  label_key: manual_gt-exocytic_event-points
+  segmentation_type: instance
+reasons:
+- 'snippet tiff-rar5-movie-folder-events-mask-i1141, written for this issue: the draft''s tiff-stack-rar5-member-i707
+  reads one TIFF member as one array (one frame of 1001), refuses the Results .txt and walks every header of the
+  archive on each open. This one presents a movie folder as one array and reads its mask and its table on the same
+  grid.'
+- 'raw: params.folder is the movie''s folder and array is left at its default, frames: the folder''s 1001 members
+  <stem>_t<N>.TIF as zyx (1001, rows, columns) uint16 in the order of N. z is time (record dimensionality 2D+t):
+  an Array has no time axis.'
+- 'six of the 210 movies: two of the 120 of Training Dataset.rar (the draft''s Cell1avant, whose mask is a MINISWHITE
+  TIFF, and Rectangles pattern 4_Cell1, whose mask is a palette TIFF) and one of each of the four sub-datasets of
+  Robustness dataset.rar (Bafilomycin, CD63, HeLa, Histamine). Folder names are those the snippet''s error lists
+  for a missing params.folder; every one of the 210 folders was opened through the snippet as frames, mask and events
+  (README).'
+- 'array mask, label_key manual_gt-cell-semantic, segmentation_type binary (as in the draft): each folder''s <stem>Mask.tif
+  is one uint8 plane of 0 and 255 on its movie''s grid, shown on every frame; 255 is the cell (the first frame is
+  brighter there, README). annotations.source manual -> manual_gt; the record and the Zenodo description call it
+  a cell mask.'
+- 'array events, label_key manual_gt-exocytic_event-points, segmentation_type instance: each row of the folder''s
+  ImageJ Results table marks the pixel floor(Y), floor(X) of frame Slice - 1 with its row number (uint32), so a
+  marked pixel holds an event''s id, not a class. Slice from 1 and X as the column were settled on the pixels: the
+  table''s Mean equals the raw at that pixel on that frame in 24 of 24 rows of ResultsCell1avant.txt (README). The
+  key is the vocabulary''s class for an exocytosis event (as zenodo-18962705-exofilt-yeast-exocyst-tracks uses it)
+  where the issue proposed manual_gt-vesicle-points.'
+- 'the CD63 movie has no events label: the nine .txt of CD63 that are named Results<cell>.txt are not ImageJ Results
+  tables (columns time, x, y, time, A, theta, A normalized; no Slice), and the snippet refuses them, naming their
+  columns. Its mask is bound.'
+- an event is one pixel on one frame (the table gives a position and the frame, no extent or duration), so crops
+  of a movie's other frames hold the mask alone.
+- 'the label dtype warnings are expected: the record gives the labels'' dtype as unknown; the masks are uint8 and
+  the painted event numbers uint32.'
+- 'voxel size: none from the files (the frames state 72 pixels per inch and MetaMorph''s calibration ''1.0 pixel'');
+  the record''s 160 nm is from the Zenodo description.'

@@ -1,0 +1,45 @@
+record: zenodo-13591396-odt-limited-angle-segment-support
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: ad0008e0c2f1d221958fb25cef068f47506f5b9e
+raw:
+- snippet: tiff-7z-split-stacks-glob-i846
+  urls:
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.001
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.002
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.003
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.004
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.005
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.006
+  params:
+    members: INPUT/MCONE_*.tiff
+labels:
+- snippet: tiff-7z-split-stacks-glob-i846
+  urls:
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.001
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.002
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.003
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.004
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.005
+  - https://zenodo.org/records/13591396/files/MCONE_DATASET.7z.006
+  params:
+    members: OUTPUT/*.tiff
+    threshold: 0.5
+  pairs_with: 0
+  label_key: auto_pred-object-semantic
+  segmentation_type: binary
+reasons:
+- 'urls: the six volumes MCONE_DATASET.7z.001 to .006 of the one split 7z archive (record technical.layout),
+  in order; the 7z header lies in .006 and the folders run across the volumes, so every array names all six.'
+- 'members INPUT/MCONE_*.tiff (raw) and OUTPUT/*.tiff (label) from record technical.arrays path_pattern: 3502
+  members each. Sorted by name, member k of the raw is INPUT/MCONE_<stem>.tiff and member k of the label is
+  OUTPUT/<stem>.tiff for the same stem (compared for all 3502 names of the 7z header), so plane k * 128 + p of
+  both arrays is plane p of one stem; the arrays are zyx (448256, 128, 128), z running through the volumes.'
+- 'threshold 0.5 for the label: the record says 2644 masks are uint8 and 858 int32, all 0 and 1. Read member
+  by member (all 3502, each with the archive''s CRC32), 2644 are uint8 0/1 (stems <n>_aug_<k>_128[noise]), 305
+  are int32 0/1 (stems <n>) and 553 are float32 (stems 1_<m>) holding 0, 1 and values between them on 0.7% to
+  7.9% of their voxels (median 2.0%), as a binary mask resampled to 128^3 does. The array is 1 where a value is
+  above 0.5, uint8: the uint8 and int32 members unchanged, the float members cut at the midpoint. The
+  publisher states no cut for the masks (Inference.py cuts the model''s output at 0.6), so 0.5 is this
+  binding''s choice; no mask is empty at it.'
+- 'label_key auto_pred-object-semantic: annotations.source automatic (GTVIC thresholding), class ''object''
+  from the label array''s classes (id 1), encoding binary.'

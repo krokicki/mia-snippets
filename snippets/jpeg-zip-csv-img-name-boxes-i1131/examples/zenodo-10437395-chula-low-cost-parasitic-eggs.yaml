@@ -1,0 +1,80 @@
+record: zenodo-10437395-chula-low-cost-parasitic-eggs
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+# the 2214 images that model_label.csv names, of the zip's 2287
+- snippet: jpeg-zip-csv-img-name-boxes-i1131
+  urls:
+  - https://zenodo.org/records/10437395/files/Chula_parasitic_egg_detection.zip
+  params:
+    glob: USB microscope/*/*.jpg
+    table: USB microscope/model_label.csv
+    unlisted: leave_out
+labels:
+- snippet: jpeg-zip-csv-img-name-boxes-i1131
+  urls:
+  - https://zenodo.org/records/10437395/files/Chula_parasitic_egg_detection.zip
+  params:
+    glob: USB microscope/*/*.jpg
+    table: USB microscope/model_label.csv
+    unlisted: leave_out
+    boxes: semantic
+    classes: ['0', '1', '2', '3']
+  pairs_with: 0
+  label_key: manual_gt-parasite_egg-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  jpeg-zip-csv-img-name-boxes-i1131 for the raw and the label, instead of the draft's
+  jpeg-zip-inner-csv-boxes-krokicki-93: that one refuses the header of model_label.csv, which is
+  '',img_name,class_id,xmin,xmax,ymin,ymax and not img,celltype,xmin,xmax,ymin,ymax, and raises on a row that
+  names no image of the array, of which this table has 1652. The other box readers fail as well (the errors are
+  in the issue). One snippet reads the raw and the label, so the label has its raw's planes by construction
+- >-
+  url: the zip alone, as a plain url (the draft's; record data.download_url). The images go in params.glob and
+  the table, a member of the same zip, in params.table
+- >-
+  glob 'USB microscope/*/*.jpg' (the draft's): record technical.arrays[0].path_pattern. It matches the 2287
+  JPEGs of the four class folders, all baseline 480x640x3 uint8 (every one decoded while testing; record
+  shape_varies false), whose file names are unique across the folders. The raw is zcyx with R, G, B as c
+  (record channels 3), one image per z plane in member-name order: a stack of independent 2D pictures, not a
+  volume (record dimensionality 2D)
+- >-
+  table 'USB microscope/model_label.csv' (the draft's): record technical.arrays[1].path_pattern. 2245 of its
+  3897 rows name 2214 images of the zip; the other 1652 rows name 1616 files that the zip does not hold (record
+  alignment_notes), and the snippet leaves them out
+- >-
+  unlisted leave_out, on the raw and the label (not in the draft, and not what the issue expected, which was
+  all-background planes): 73 images of the zip have no row, and they are not pictures without eggs. 67 of them
+  are pixel-identical copies of another member ('Hd26.jpg' of 'Hd26(1).jpg'), 59 of whose copies carry a box;
+  of the other six, 'AL32_8.jpg' shows an egg without a box and 'calibrate2.jpg' is a calibration target. A
+  plane of zeros would label a visible egg as background, so the array is the 2214 images the table names:
+  raw (2214, 3, 480, 640), label (2214, 480, 640). unlisted: background would keep all 2287 planes, 73 of them
+  0. The raw takes table and unlisted too so that it has the label's planes
+- >-
+  boxes semantic with classes ['0', '1', '2', '3'] (the draft's): the table's class_id values in the order of
+  the record's label classes (0 Ascaris lumbricoides, 1 Hymenolepis diminuta, 2 large egg (Fascilopsis buski),
+  3 Taenia spp_; the same as model_class.csv), so the label's ids are class_id + 1: 1 Ascaris, 2 Hymenolepis,
+  3 F. buski, 4 Taenia, 0 not boxed. On the bound images the table has 863, 866, 99 and 417 boxes of them.
+  boxes instance, the box's number among its image's rows, reads the same table and is not bound: the draft
+  asks for the class fill, and 2184 of the 2214 images have one box
+- >-
+  the class is the table's: 31 of the 2245 bound rows have a class_id that is not their image's folder (18 of
+  class 0 in 'Hymenolepis diminuta/', 8 of class 3 and 5 of class 1 in 'Ascaris lumbricoides/'), and two copies
+  of one picture can differ ('Hd27_17.jpg' class 1, 'Hd27_17(1).jpg' class 0). The label keeps class_id as
+  written; a reviewer may want the folder instead, which this snippet does not read
+- >-
+  box coordinates: xmin, xmax are edges along the columns and ymin, ymax along the rows, in image pixels from 0
+  at the top left (they reach 640 and 480, the width and the height; record alignment_notes: the column order
+  is xmin, xmax, ymin, ymax). 73 of the bound rows give a pair in reverse order (xmin > xmax in 25, ymin > ymax
+  in 68; the record counts 153 over the whole table); the snippet puts each pair in order, and eight such
+  boxes, drawn on their pictures, lie on eggs like the others. No bound row has a box without area, none
+  reaches outside its image
+- >-
+  label_key manual_gt-parasite_egg-semantic and segmentation_type semantic (the draft's): annotations.source
+  manual -> manual_gt; the boxes mark parasitic eggs of four species -> parasite_egg; class ids -> semantic.
+  These are boxes, not egg outlines
+- >-
+  not bound: 'USB microscope/model_class.csv' (the four class names, which the record carries)
+- >-
+  voxel size: none; the snippet reports None and the record's voxel_size_nm is null

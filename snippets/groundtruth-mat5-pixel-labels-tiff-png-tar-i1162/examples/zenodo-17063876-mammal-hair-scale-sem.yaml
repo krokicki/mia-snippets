@@ -1,0 +1,51 @@
+record: zenodo-17063876-mammal-hair-scale-sem
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: 0dcd791b9277139b75dfd4397482b8264d73ce55
+raw:
+  - snippet: groundtruth-mat5-pixel-labels-tiff-png-tar-i1162
+    urls: ["https://zenodo.org/records/17063876/files/seg.tar"]
+    params:
+      ground_truth: seg/gTruth_20241112.mat
+      array: image
+      size: [1024, 1280]
+      start: 462524928
+  - snippet: groundtruth-mat5-pixel-labels-tiff-png-tar-i1162
+    urls: ["https://zenodo.org/records/17063876/files/seg.tar"]
+    params:
+      ground_truth: seg/gTruth_20241112.mat
+      array: image
+      size: [2048, 2560]
+      start: 462524928
+labels:
+  - snippet: groundtruth-mat5-pixel-labels-tiff-png-tar-i1162
+    urls: ["https://zenodo.org/records/17063876/files/seg.tar"]
+    params:
+      ground_truth: seg/gTruth_20241112.mat
+      array: label
+      size: [1024, 1280]
+      start: 462524928
+    pairs_with: 0
+    label_key: manual_gt-hair_background_scale_bar_length-semantic
+    segmentation_type: semantic
+  - snippet: groundtruth-mat5-pixel-labels-tiff-png-tar-i1162
+    urls: ["https://zenodo.org/records/17063876/files/seg.tar"]
+    params:
+      ground_truth: seg/gTruth_20241112.mat
+      array: label
+      size: [2048, 2560]
+      start: 462524928
+    pairs_with: 1
+    label_key: manual_gt-hair_background_scale_bar_length-semantic
+    segmentation_type: semantic
+reasons:
+  - "what is bound: the labelled set of the record, which lies in seg.tar (record technical.arrays.1, path_pattern seg.tar::seg/PixelLabelData_1/Label_*.png; technical.layout.tree): 1144 pixel-label masks and the 1144 SEM images they were drawn on, seg/hair_202407_per15/<species>/<file>.Tif, which the record's notes did not reach (the tar was not walked past its first 31 headers). groundtruth-mat5-pixel-labels-tiff-png-tar-i1162 reads both and pairs them by the Image Labeler's groundTruth object seg/gTruth_20241112.mat, which the record names as the place where the image of each label is recorded ('not by file name'). The tar's plain URL is bound and the members come from the object, because io reads '::' as a zip member"
+  - "the record's raw array (technical.arrays.0, 2025_85_720_per25.zip, 4500 background-removed square TIFFs) is not bound here: this snippet does not read it (tiff-grey-lut-zip-canvas-glob-i493 does, smoke ok in the issue's draft), and the masks do not annotate it: they lie on the grids of the tar's own images, 1024 x 1280 and 2048 x 2560, not on the zip's squares. A species class label over the zip's folders is a second gap of the issue that this snippet does not close"
+  - "ground_truth seg/gTruth_20241112.mat: the snippet's listing (the binding without params) names it among the tar's first 32 files, 13587 bytes; the ten other .mat files there are the trained networks of seg/UNet, seg/SegNet and seg/DeepLabV3plus (61 to 117 MB) and their trainedInfo files, none of them a groundTruth object"
+  - "pairing: the object's, DataSource.Source{k} with LabelData(k).PixelLabelData, 1144 pairs, all with a mask. Its paths are the authors' (/home/lzh/hair/seg_pic_label/...); below the folder they share they are hair_202407_per15/<species>/<file>.Tif and PixelLabelData_1/Label_<n>.png, which the tar holds under seg/. Neither names nor archive order would give it: Label_1.png belongs to badger/abd_005.Tif and Label_1002.png to water deer/back_102.Tif, and the tar's first mask is Label_640.png, its first image goral/fu_001.Tif. Checked on six images read apart from the snippet's image array (goral/fu_001, abd_003, back_035, back_045, abd_002, abd_044): each has the size of the mask the object gives it (Label_340, 318, 331, 333, 317, 324), and its hair-to-background contrast under that mask is higher than under 12 other masks of that size; in overlays of two of them (abd_003, abd_044) class 1 lies on the hair, 2 around it, 3 on the data bar and 4 on its scale line"
+  - "size [1024, 1280] (raw 0, label 0: 980 pairs) and [2048, 2560] (raw 1, label 1: 164 pairs): the masks are of these two sizes, mixed within the species folders (the snippet's error without size lists them), and one array holds pairs of one size, so there is one raw and one label entry per size. Nothing is padded or resampled. Both entries of a size take the pairs whose mask has it, in the object's order, and the image entry checked at open that each of its images has that size too"
+  - "start 462524928 (all four): the byte of the tar header of the first file of seg/PixelLabelData_1/ (the issue's report, and the snippet's listing: 'seg/PixelLabelData_1/' first header at byte 462524928). The masks end before byte 471010304, where seg/hair_202407_per15/ begins. The 460 MB of MATLAB networks before it are not read. Every entry has the masks' byte, because an image entry needs the masks as well, for the sizes"
+  - "label_key manual_gt-hair_background_scale_bar_length-semantic, segmentation_type semantic: the masks are the hand-drawn pixel labels of a MATLAB Image Labeler session (annotations.source manual per the issue's match report), read as stored, uint8. The object's LabelDefinitions give the ids: 1 hair, 2 background, 3 scale_bar (the microscope's data bar below the image), 4 length (the scale line in it); 0 is a pixel no class was drawn on (0.1 to 0.3 % of the six masks looked at: 18 to 27 % hair, 67 to 76 % background, 6 % scale_bar, 0.1 to 0.3 % length). The record has classes null and says 'hair regions and scale bars'"
+  - "smoke's two warnings (label dtype uint8 is not the record's 'unknown') are the record's gap, not a mismatch: the record did not decode the PNGs (technical.arrays.1 dtype unknown, shape null). The raw arrays are uint8 grey, as the record's raw; their shapes are those of the tar's images, which the record does not describe"
+  - "voxel size: none. The record found none (voxel_size_nm null). The TIFFs are JEOL JSM-IT300 files whose resolution tags say 254 dpi, a print size; the pixel size depends on each image's magnification (x230, x250 in the two looked at) and is drawn into the data bar as a 100 um scale line"
+  - "cost: harness smoke on this binding fetched 2,191,523,840 bytes in 263 answered range requests and took 23.5 minutes, zenodo.org refusing 1203 further requests with 429, which io waited out. It is the walk of the image entries: a tar has no index and the 1144 images are found by passing them, so the snippet reads on through them (8 MiB a request) rather than making one request per image; the label entries alone cost 10 MB. Every plane read afterwards comes from the job's block cache"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

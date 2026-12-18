@@ -1,0 +1,134 @@
+record: hf-yanchaoz-emneuron-multispecies-vem-neurons
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: b0682167689942d45dbc29353ee5d77a9d35e55b
+raw:
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/AxonEM[H]-atum/0.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/AxonEM[M]-sstem/2.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/CREMI-sstem/0.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Fib-25-fib/0.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Hemi-brain-fib/0.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/J0126-sbem/0.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Kasthuri-atum/1.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Mira-adwt/0.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Mira-fish/0.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Mira-scn/1.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/valid.rar"]
+    params: {member: "valid/InDistribution/FIB25-1/raw.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/valid.rar"]
+    params: {member: "valid/OutofDistribution/Harris/raw.tif"}
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/valid.rar"]
+    params: {member: "valid/OutofDistribution/Microns[B]/raw.tif"}
+labels:
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/AxonEM[H]-atum/0_MaskIns.tif"}
+    pairs_with: 0
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/AxonEM[M]-sstem/2_MaskIns.tif"}
+    pairs_with: 1
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/CREMI-sstem/0_MaskIns.tif"}
+    pairs_with: 2
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Fib-25-fib/0_MaskIns.tif", dtype: uint32}
+    pairs_with: 3
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Hemi-brain-fib/0_MaskIns.tif"}
+    pairs_with: 4
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/J0126-sbem/0_MaskIns.tif"}
+    pairs_with: 5
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Kasthuri-atum/1_MaskIns.tif"}
+    pairs_with: 6
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Mira-adwt/0_MaskIns.tif"}
+    pairs_with: 7
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Mira-fish/0_MaskIns.tif"}
+    pairs_with: 8
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/labeled.rar"]
+    params: {member: "labeled/Mira-scn/1_MaskIns.tif"}
+    pairs_with: 9
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/valid.rar"]
+    params: {member: "valid/InDistribution/FIB25-1/label.tif", dtype: uint32}
+    pairs_with: 10
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/valid.rar"]
+    params: {member: "valid/OutofDistribution/Harris/label.tif"}
+    pairs_with: 11
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: tiff-stack-rar5-member-i707
+    urls: ["https://huggingface.co/datasets/yanchaoz/EMNeuron/resolve/main/valid.rar"]
+    params: {member: "valid/OutofDistribution/Microns[B]/label.tif"}
+    pairs_with: 12
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-stack-rar5-member-i707 for every array: labeled.rar (2,345,568,740 bytes) and valid.rar are RAR 5 archives, not solid, every member packed with method 3, and each member is one TIFF stack. tiff-stack-rar5-member-krokicki-199 lists them but cannot bind the folders AxonEM[H]-atum, AxonEM[M]-sstem and Microns[B] (its member is a glob, in which [H] is a character class), returns the float32 label stacks as floats, which a label may not be, and keeps every member it has read (2.6 GB for one 484 MB label stack). This snippet takes a member's name as written, reads a plane at its place and keeps the unpacked bytes of all arrays under 2 GiB"
+  - "urls are the archives' plain urls and the member is named by params.member: <url>::<member> is a zip member's address, which the harness expands through a zip directory"
+  - "one raw and one label per sub-dataset, 13 of the 89 raw/label pairs: the first volume of each of the ten folders of labeled.rar (the record's labeled/*/N.tif with N_MaskIns.tif beside it), except AxonEM[M]-sstem/2 and Kasthuri-atum/1 and Mira-scn/1, and three of the validation folders of valid.rar (raw.tif with label.tif). The other volumes read the same way: all 183 members of the two archives were unpacked to the CRC-32 of their headers and compared with tifffile; a further pair is a further raw and label entry"
+  - "AxonEM[M]-sstem/2, not 0: 0_MaskIns.tif is the value 1 everywhere, and 1_MaskIns.tif and 3_MaskIns.tif hold 10 and 4 ids over 98 % of the volume, so the three are not instance masks of the neurons seen in their raws; 2_MaskIns.tif has ids up to 188 with 18 % background, like the other folders"
+  - "Kasthuri-atum/1 (100 x 1024 x 1024, 80 MB packed) and Mira-scn/1 (40 x 990 x 990), not the folders' first volumes (256 x 1024 x 1024 with 204 MB packed, and 61 x 1391 x 1425): a smaller volume of the same sub-dataset, so that a test costs less; Kasthuri-atum/1.tif is also the one member that states a voxel size"
+  - "axes zyx, z the page index: every member is a stack of grey pages, written by tifffile with the description {\"shape\": [z, y, x]} or by ImageJ with images=z and slices=z, which is the record's order (SegNeuron's loader crops axes 0, 1, 2 as z, y, x). Shapes differ between volumes (50 x 512 x 512 to 520 x 520 x 520), so each volume is an array of its own. All raws are uint8"
+  - "label dtypes as stored where they are integers: uint8 (the AxonEM folders), uint16 or uint32. params.dtype uint32 on labeled/Fib-25-fib/0_MaskIns.tif and valid/InDistribution/FIB25-1/label.tif: these two stacks are float32 (ids up to 4458 and 258), which the harness refuses as a label; the snippet returns the same numbers as uint32 and checks every row it reads to hold whole, non-negative numbers (both stacks read whole: all are). The 8 float32 members of the two archives are the Fib-25-fib masks and the FIB25-1 and FIB25-2 labels"
+  - "valid/*/label.tif, not label_0.tif: the record pairs raw.tif with label.tif; label_0.tif (FAFB, FIB25, Harris) is the same segmentation without background (minimum id 1, every voxel labelled), while label.tif has 0 between the neurons like the _MaskIns stacks. The copies under valid/InDistribution/InDistribution/ are not bound"
+  - "segmentation_type instance, label_key unknown-neuron-instance: the record's encoding instance-ids, neuron instance masks; 0 is background (17 to 30 % of a volume) and the ids are not consecutive (25 ids in a plane of J0126-sbem/0 with a largest id of 10000). In the overlays of the test crops (Kasthuri-atum/1) the label borders follow the membranes of the raw. Provenance is unknown: the volumes are pooled from public and in-house datasets and the record names no annotation source"
+  - "voxel size: only labeled/Kasthuri-atum/1.tif states one (ImageJ unit=nm, spacing=30, 166666/1000000 pixels per nm: 6.0 x 6.0 x 30 nm, the record's 6x6x30 for Kasthuri). The other files state none (resolution 1/1 without a unit, or no resolution tags), and the record's voxel_size_nm is null; its notes give the sizes per sub-dataset from the paper"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

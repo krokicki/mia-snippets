@@ -1,0 +1,99 @@
+record: empiar-12535-mito-segem-sbem-vem
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 42383be9c2c0c689d0bfb639533293a6c1d4dfbf
+raw:
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12535/data/HuaLab-mouse-intestinal-tissue/raw/::HuaLab-mouse-intestinal-tissue-raw-_*.tiff
+  params:
+    count: 1000
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12535/data/HuaLab_mouse_testis_tissue/raw/::HuaLab_mouse_testis_tissue-raw-_*.tiff
+  params:
+    count: 2605
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12535/data/Hualab-DCN-A23-CBA-2M/raw/::DUP_aligned_Prefix_ONPOINT_slice_*.tif
+  params:
+    count: 3893
+labels:
+- snippet: hdf5-plane-glob-window-i690
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12535/data/HuaLab-mouse-intestinal-tissue/intestinal_mito_segmentation_h5/::*.h5
+  params:
+    key: data
+    count: 1000
+  pairs_with: 0
+  label_key: proofread-mitochondria-instance
+  segmentation_type: instance
+- snippet: hdf5-plane-glob-window-i690
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12535/data/HuaLab_mouse_testis_tissue/testis_mito_segmentation_h5/::*.h5
+  params:
+    key: data
+    count: 2605
+  pairs_with: 1
+  label_key: proofread-mitochondria-instance
+  segmentation_type: instance
+- snippet: hdf5-plane-glob-window-i690
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/12535/data/Hualab-DCN-A23-CBA-2M/brainstem_mito_segmentation_h5/::*.h5
+  params:
+    key: data
+    count: 3893
+    shape: [16449, 15303]
+    origin: [0, 0]
+  pairs_with: 2
+  label_key: proofread-mitochondria-instance
+  segmentation_type: instance
+reasons:
+- Three raw volumes (intestine, testis, brainstem), each a folder of single-plane grey TIFFs, one file per z plane
+  (record technical.layout; harness list of each raw/ folder). The stray raw_image/ folder of .partial/.aspx
+  upload leftovers is not bound.
+- 'Raw snippet tiff-series-glob-checked-i584 instead of tiff-series-glob: the host is ftp.ebi.ac.uk, which that
+  snippet was written for (dropped connections, 502 Bad Gateway); harness list of the brainstem label folder
+  returned ''ProxyError: 502 Bad Gateway'' once in the match round.'
+- 'count 1000 / 2605 / 3893 from harness list of each raw folder (all names of one pattern:
+  ...raw-_000001..001000.tiff, ...raw-_000001..002605.tiff, ...slice_0000..3892.tif), equal to record
+  technical.layout (listing_complete: true).'
+- 'count 1000 / 2605 / 3893 on the labels too: the files of each h5 folder as record technical.layout counts
+  them (listing_complete: true) and as harness list gave them (0000.h5..0999.h5, ..2604.h5, ..3892.h5), equal
+  to the raw''s. The host''s index is not always complete: on 2026-12-16 four listings in a row of the brainstem
+  folders lacked DUP_aligned_Prefix_ONPOINT_slice_2335.tif and _2925.tif (3891 names) and 3054.h5 (3892 names),
+  files that exist and were listed again minutes later; with count such a listing fails at open and names the
+  missing numbers, instead of shifting the planes after them.'
+- 'Labels: one 2-D HDF5 dataset per file, one file per z plane, read with hdf5-plane-glob-window-i690 over the
+  HTTP directory. All three label arrays are bound with it, the two that need no window too, because it tries a
+  listing, an open and a read again when ftp.ebi.ac.uk drops them; hdf5-dataset-zip-glob-i436 reads the intestine
+  and testis planes to the same values but has no window for the brainstem and no second try.'
+- 'key data: the only dataset of every file. Bound without a key, the snippet lists ''the file''s datasets of
+  numbers (dtype, shape): data (uint32 [5024, 6808])'' for the intestine, data (uint32 [4884, 10419]) for the
+  testis and data (uint32 [17408, 15360]) for the brainstem; record technical.arrays path_pattern says ''(data)''.'
+- 'shape [16449, 15303] on the brainstem labels: its h5 planes are stored 17408 x 15360 (34 x 512 by 30 x 512)
+  while the raw planes DUP_aligned_Prefix_ONPOINT_slice_NNNN.tif are 16449 x 15303; hdf5-dataset-zip-glob-i436
+  failed smoke with ''label 2 zyx [3893, 17408, 15360] does not match raw 2 zyx [3893, 16449, 15303] outside
+  c''. The window is the raw''s yx grid. Intestine and testis labels have no shape: they are stored on their
+  raw''s grid ([1000, 5024, 6808], [2605, 4884, 10419]).'
+- 'origin [0, 0] on the brainstem labels, established from the data (the snippet''s README gives the numbers).
+  (1) On 10 planes spread over the stack (0, 300, 700, 1000, 1500, 2000, 2500, 3000, 3500, 3892), read whole as
+  stored, no label lies in stored rows 16449..17407 or columns 15303..15359, while labels reach row 16448
+  (planes 300, 700), column 15302 (plane 0), row 0 (plane 3892) and column 0 (planes 300, 1000): the labelled
+  area is exactly rows 0..16448 by columns 0..15302, and the rest is padding after it. (2) Against the raw: on
+  1024-row bands of planes 0, 2000 and 3892 the raw is darkest under the label mask within 4 pixels of that
+  origin (the same measure leaves up to 3 pixels on the intestine and testis, whose labels are stored on the
+  raw''s grid), and a search over 1164 x 264 offsets finds the single minimum there, 5 times deeper than the 1%
+  quantile; at the centred origin [479, 28] the contrast is gone. (3) The bands of labels that the segmentation
+  left in the raw''s black alignment border stop 4 rows above the raw''s first data row (planes 0 and 3000) and
+  start 6 rows below its last (plane 3892): the labels follow the raw''s data edge on both sides.'
+- 'Pairing by position in the sorted listing: each h5 folder has as many files as its raw folder (1000, 2605,
+  3893), 4-digit zero-padded 0000.h5 upward with no gaps, so name order is slice order; h5 numbers are 0-based
+  while intestine and testis raw files are numbered from 000001 (record alignment_notes: 0000.h5 pairs with
+  _000001), brainstem raw and h5 are both 0000..3892. Checked on the data: the mitochondria of 0000.h5, 2000.h5
+  and 3892.h5 lie on those of raw planes 0, 2000 and 3892 (brainstem), of 0000.h5 and 0500.h5 on intestine planes
+  0 and 500, of 0000.h5 and 1300.h5 on testis planes 0 and 1300.'
+- 'label_key proofread-mitochondria-instance: annotations.source proofread; class mitochondria (record: h5
+  mitochondria segmentation volumes); encoding instance-ids (record technical.arrays, uint32 ids).'
+- 'segmentation_type instance from the record''s encoding instance-ids; harness describe --binding on 5 planes
+  each, through this snippet: testis every id one 4-connected component (39-65 ids), intestine 12-33 of 15-39
+  ids one component (max 4), brainstem 88-170 of 95-183 ids one component (max 4), id values rising with z.'

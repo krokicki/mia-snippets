@@ -1,0 +1,91 @@
+record: zenodo-19119233-planktoshare-pi10
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 8f59fcff8477056b53f48a6d9c9f54cacdaa593d
+raw:
+# raw 0: the 52,870 images that have a row in the table (12 second copies left out), one per z plane in the centre
+# of a 256 x 256 canvas, zcyx (52870, 3, 256, 256) uint8
+- snippet: tiff-rgb-zip-csv-image-class-canvas-i1143
+  urls:
+  - https://zenodo.org/records/19119233/files/PlanktoShare.zip::PlanktoShare/*.tif
+  - https://zenodo.org/api/records/19119233/files/PlanktoShare_labels.csv/content
+  params:
+    image_column: imageID
+    no_row: leave_out
+    duplicates: first
+    canvas: [256, 256]
+    larger: empty
+labels:
+# label 0: the group of each image on the pixels the image occupies, 0 on the fill, zyx (52870, 256, 256) uint8
+# 1 = Organism, 2 = Taxo_particle, 3 = Non_taxo_particle
+- snippet: tiff-rgb-zip-csv-image-class-canvas-i1143
+  urls:
+  - https://zenodo.org/records/19119233/files/PlanktoShare.zip::PlanktoShare/*.tif
+  - https://zenodo.org/api/records/19119233/files/PlanktoShare_labels.csv/content
+  params:
+    image_column: imageID
+    no_row: leave_out
+    duplicates: first
+    canvas: [256, 256]
+    larger: empty
+    class_column: group
+    classes:
+    - Organism
+    - Taxo_particle
+    - Non_taxo_particle
+  pairs_with: 0
+  label_key: manual_gt-particle-semantic
+  segmentation_type: semantic
+reasons:
+- 'tiff-rgb-zip-csv-image-class-canvas-i1143 for the raw and the label, in place of the draft''s
+  tiff-rgb-zip-sizes-glob-i412 and jpeg-tile-class-csv-i290: the record''s only annotation is one row per image in
+  PlanktoShare_labels.csv, joined on imageID = member file name, and no earlier snippet presents such a table on the
+  planes of RGB TIFF members of differing size. One snippet reads both arrays from the same urls (the zip''s glob and
+  the table) with the same image_column, no_row, duplicates, canvas and larger, so they have the same planes: the
+  chosen members sorted by member name, each image in the centre of its plane'
+- 'urls: the glob PlanktoShare/*.tif matches all 53,325 files of the zip (its directory holds nothing else but the
+  folder entry), and the table is the record''s PlanktoShare_labels.csv under its /content url'
+- 'image_column imageID: the column whose cell is the member''s file name, extension included
+  (pia6.2023-05-30.1203+N00025151.tif), 52,882 distinct values for 52,882 rows, as the snippet''s error without
+  image_column lists the columns; every row names a member of the zip'
+- 'no_row leave_out: 443 of the 53,325 members have no row (the snippet''s error without no_row names them, e.g.
+  pia1.2022-09-25.1800+N00000373.tif; the record: 443 zip images have no CSV row). An image without a row has no
+  class; kept with a label of 0 it would be a picture of a particle that the label calls background, so it is left
+  out of both arrays, which leaves 52,882 images'
+- 'duplicates first: 12 pairs of members hold the same bytes (one CRC-32 and one size in the zip''s directory; all
+  12 confirmed byte for byte on a copy of the zip): <name>(1).tif and <name>.tif, e.g.
+  pia1.2023-08-15.0710+N00022547(1).tif, 5 of pia1 2023-08-15 and 7 of pia6 2023-06-05/06. Both files of each pair
+  have a row, with the same group and customName. The same picture twice would give two identical crops, so the
+  second of each pair is left out: 52,870 planes'
+- 'canvas [256, 256] where the draft has [88, 112], the canvas of 11 measured files: the images differ in size
+  (3,665 different sizes, all multiples of 8 pixels), and neither the zip''s directory nor the table states a height
+  or width. Measured on a whole copy of the zip while the snippet was written (every header, here of the 52,870 planes):
+  heights 24 to 2008 (median 72, 90% up to 216, 99% up to 1224), widths 24 to 1904 (median 72, 90% up to 168, 99%
+  up to 480). Of the 52,870 planes 48,205 (91.2%) fit [256, 256], 38,965 fit [128, 128], 51,112 fit [512, 512],
+  52,173 fit [1024, 1024] and all fit [2048, 2048]. 256 is the crop edge, so a crop is a whole plane with the image
+  in its centre; a canvas that held every image, [2008, 1904], would be 99.9% zeros around the median image and a
+  256 x 256 crop of it nearly always empty'
+- 'larger empty: 4,665 of the 52,870 images (8.8%) are taller or wider than 256, and which ones is known only when
+  a plane is read. Their planes are left 0 in the raw and in the label, so a crop there holds nothing and is
+  rejected, instead of ending the job (larger: error). What is left out are the largest objects and the long narrow
+  ones (the tallest image is 2008 x 64): 2,821 of 39,279 Organism, 222 of 3,451 Taxo_particle and 1,622 of 10,140
+  Non_taxo_particle images. A reviewer who wants them gives a larger canvas. On the other side, 16,809 of the images
+  that fit (31.8% of the planes) cover less than 5% of a 256 x 256 plane, which the crop job''s content test rejects
+  (more than 95% of a crop one value); on [128, 128] that would be 139 images, with 13,905 (26.3%) too large'
+- 'class_column group, classes [Organism, Taxo_particle, Non_taxo_particle]: the record names group as the class
+  column and lists these three classes in this order (Organism 39,291 rows, Taxo_particle 3,451, Non_taxo_particle
+  10,140), which are all the values the column holds (the snippet''s error without classes lists them). The label
+  holds 1 = Organism (39,279 planes after the 12 copies are left out), 2 = Taxo_particle (3,451), 3 =
+  Non_taxo_particle (10,140), and 0 only on the fill and on the planes of images larger than the canvas. The finer
+  classes are in customName (132 values) and aphiaName (90), which the snippet reads the same way with another
+  class_column and classes'
+- 'label_key manual_gt-particle-semantic, segmentation_type semantic (the draft''s): annotations.source manual, a
+  class id per image, so semantic; the class slug particle is the draft''s choice, for a person to confirm. The
+  label is the class of the whole picture, not an outline of the object: the bright background around the object
+  inside the image carries the id too'
+- 'voxel size: the arrays report y = x = 10000 nm where the record has null and says the TIFF header states no
+  resolution. Every one of the 53,325 files states XResolution = YResolution = 1000 with ResolutionUnit 3
+  (centimetre), 10 um a pixel, which is the pixel size the record quotes for the Pi-10 line camera (2048 pixels of
+  10 um). The snippet reports what the files state; whether that is the size of a pixel in the water is for a
+  reviewer to confirm'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

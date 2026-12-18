@@ -1,0 +1,12 @@
+name: tiff-zip-member-inflate-planes-i922
+spec_version: 1
+summary: A run of the pages (z_first to z_last) of one multi-page grey TIFF that is a Deflate member of a zip, as zyx, read without staging the member - for a member too large to fetch whole from a slow host. The zip is read by range and the member inflated in order only as far as the pages asked for, with resumable marks every 4 MiB, the IFD chain followed as it is met; pages are strips of LZW, Deflate, PackBits or uncompressed data (Predictor 1 or 2). With class_id, the uint8 mask of one stored value. A file whose IFDs are not beside its pages is refused with the reason; stored members and plain URLs are read by range.
+formats: [tiff]
+containers: [zip, http]
+params:
+  z_first: {type: int, required: false, doc: "0-based page of the file that becomes plane 0 of the array (default 0). Every page before it is inflated on the way to it, though not decoded, so a run that starts at 0 is the cheapest. Give a raw and its label the same z_first and z_last; reason required in binding"}
+  z_last: {type: int, required: false, doc: "0-based page of the file that becomes the array's last plane (included). With it nothing past that page is read, at open or later: the first 100 pages of a 1000-page member cost about a tenth of it. Without it the pages are counted by following every IFD, which takes the whole file; that is done for a file of at most 256 MiB as stored, and for a larger one the open raises, saying about how many pages the file has (from its size and the spacing of its first two IFDs). A z_last past the last page raises at the read that reaches it, with the page count; reason required in binding"}
+  class_id: {type: int, required: false, doc: "for a semantic class-id map: the array is uint8, 1 where the file holds this value and 0 elsewhere, so one file is bound once per class as a binary label. The id's meaning comes from the record's classes, not from the file. Without it the array holds the stored values in the file's dtype; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [drp-328-estaillades-hexadecane-brine-microct]
+supersedes: null

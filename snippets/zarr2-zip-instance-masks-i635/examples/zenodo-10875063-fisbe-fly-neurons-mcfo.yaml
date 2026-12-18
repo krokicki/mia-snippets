@@ -1,0 +1,64 @@
+record: zenodo-10875063-fisbe-fly-neurons-mcfo
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 421353eb5e522d2e6bc1c6ee8da11c1e0b338f38
+raw:
+- snippet: zarr2-zip-instance-masks-i635
+  urls:
+  - https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/R54A09-20181019_64_H1.zarr/volumes/raw/.zarray
+  params: {}
+- snippet: zarr2-zip-instance-masks-i635
+  urls:
+  - https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/JRC_SS04989-20160318_24_A2.zarr/volumes/raw/.zarray
+  params: {}
+- snippet: zarr2-zip-instance-masks-i635
+  urls:
+  - https://zenodo.org/records/10875063/files/fisbe_v1.0_partly.zip::partly/test/R54A09-20181019_64_H4.zarr/volumes/raw/.zarray
+  params: {}
+labels:
+- snippet: zarr2-zip-instance-masks-i635
+  urls:
+  - https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/R54A09-20181019_64_H1.zarr/volumes/gt_instances/.zarray
+  params: {instance_masks: true}
+  pairs_with: 0
+  label_key: proofread-neurite-instance
+  segmentation_type: instance
+- snippet: zarr2-zip-instance-masks-i635
+  urls:
+  - https://zenodo.org/records/10875063/files/fisbe_v1.0_completely.zip::completely/test/JRC_SS04989-20160318_24_A2.zarr/volumes/gt_instances/.zarray
+  params: {instance_masks: true}
+  pairs_with: 1
+  label_key: proofread-neurite-instance
+  segmentation_type: instance
+- snippet: zarr2-zip-instance-masks-i635
+  urls:
+  - https://zenodo.org/records/10875063/files/fisbe_v1.0_partly.zip::partly/test/R54A09-20181019_64_H4.zarr/volumes/gt_instances/.zarray
+  params: {instance_masks: true}
+  pairs_with: 2
+  label_key: proofread-neurite-instance
+  segmentation_type: instance
+reasons:
+- 'snippet zarr2-zip-instance-masks-i635 for every array: plain (non-NGFF) Zarr v2 arrays that are directories
+  of a zip, blosc-zstd chunks as deflated members; ome-zarr2-zip-i303 (the draft) wants NGFF multiscales above
+  the array for its axes and these stores have only .zgroup files there'
+- 'three samples, not the draft''s one and not all 101: the record''s sample R54A09-20181019_64_H1 (1 neuron,
+  chunks (1, 54, 171, 172)), JRC_SS04989-20160318_24_A2 (3 neurons, chunks (3, 64, 64, 64)) and
+  partly/test/R54A09-20181019_64_H4 from the second zip (raw in (3, 64, 64, 64) chunks, its masks in
+  (1, 51, 171, 172)), so that both zips and both chunk layouts are read. One array per entry: the samples differ
+  in shape, so no glob can stand for them; the others are bound the same way. Zenodo limits requests to an
+  address (about three in four were answered 429 while this was tested), and every raw chunk is a request'
+- 'urls are the arrays'' .zarray members, as in the draft: a member of the zip that harness fetch can fetch'
+- 'raw axes czyx, the snippet''s default for four dimensions and what the record and the dataset''s description
+  give (c, z, y, x; three MCFO colour channels, which the dataset''s view_data.py shows as red, green and blue);
+  no axes param. c stays a plane axis, so a crop is one channel'
+- 'labels: instance_masks true. gt_instances is (neuron, z, y, x) uint8, one mask per neuron (record: one-hot,
+  "its first axis counts neurons"), read as zyx ids on the raw''s grid with id = mask index + 1; a voxel inside
+  several masks gets the lowest of their ids, the snippet''s fixed rule. In the slab checked each mask holds its
+  own index + 1 where it is set (mask 0 the values {0, 1}, mask 1 {0, 2}, mask 2 {0, 3}), so the ids are the
+  file''s own. Without the param a crop would show mask 0 alone'
+- 'label_key proofread-neurite-instance and segmentation_type instance, as the draft derived them:
+  annotations.source is proofread; the masks mark whole neurons, long thin filamentous structures (record title
+  and description); one mask per neuron is instance ids'
+- 'voxel size: none reported. The stores state none (raw has no .zattrs, gt_instances/.zattrs hold dim_neurons
+  only); the record''s 440 nm is the paper''s'
+- 'dim_neurons (the neurons FISBe''s evaluation treats as dim, listed in the val and test samples'' .zattrs) is
+  not read: every neuron is an instance here'

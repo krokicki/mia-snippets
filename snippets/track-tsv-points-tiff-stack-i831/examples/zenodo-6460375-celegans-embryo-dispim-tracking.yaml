@@ -1,0 +1,52 @@
+record: zenodo-6460375-celegans-embryo-dispim-tracking
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/records/6460375/files/nih_ls.zip::nih-ls/nih_diSPIM_deconv_1/images/nih_diSPIM_deconv_1_t112.tif
+    params: {}
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/records/6460375/files/nih_ls.zip::nih-ls/nih_diSPIM_deconv_2/images/nih_diSPIM_deconv_2_t112.tif
+    params: {}
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/records/6460375/files/nih_ls.zip::nih-ls/nih_diSPIM_deconv_3/images/nih_diSPIM_deconv_3_t112.tif
+    params: {}
+labels:
+  - snippet: track-tsv-points-tiff-stack-i831
+    urls:
+      - https://zenodo.org/records/6460375/files/nih_ls.zip::nih-ls/nih_diSPIM_deconv_1/tracks/tracks.txt
+      - https://zenodo.org/records/6460375/files/nih_ls.zip::nih-ls/nih_diSPIM_deconv_1/images/nih_diSPIM_deconv_1_t112.tif
+    params: {t: 112}
+    pairs_with: 0
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: track-tsv-points-tiff-stack-i831
+    urls:
+      - https://zenodo.org/records/6460375/files/nih_ls.zip::nih-ls/nih_diSPIM_deconv_2/tracks/tracks.txt
+      - https://zenodo.org/records/6460375/files/nih_ls.zip::nih-ls/nih_diSPIM_deconv_2/images/nih_diSPIM_deconv_2_t112.tif
+    params: {t: 112}
+    pairs_with: 1
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: track-tsv-points-tiff-stack-i831
+    urls:
+      - https://zenodo.org/records/6460375/files/nih_ls.zip::nih-ls/nih_diSPIM_deconv_3/tracks/tracks.txt
+      - https://zenodo.org/records/6460375/files/nih_ls.zip::nih-ls/nih_diSPIM_deconv_3/images/nih_diSPIM_deconv_3_t112.tif
+    params: {t: 112}
+    pairs_with: 2
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. One ImageJ z-stack per frame inside nih_ls.zip (stored members, uint8, uncompressed, no T axis), so tiff-zip-member-timepoint without t reads each as zyx; frame t112 of each of the three samples is bound, the record's sample frame among them: 240x244x410, 250x252x370, 250x238x380."
+  - "labels with track-tsv-points-tiff-stack-i831, written for this issue: the draft's linajea-track-points-zarr3-zip-i646 takes headerless tables and a Zarr v3 grid. Each label is the sample's tracks/tracks.txt (tab-separated, header 't z y x cell_id parent_id track_id radius name div_state') and the stack its raw entry reads, so the label has that raw's grid; of the stack only the header is read. All three samples are bound, the draft had sample 1 alone."
+  - "t 112: the table's t counts frames from 0 as the image file names do, so it is the number in the stack's name; the snippet takes it from the name by default and refuses a t that differs, and it is written here to state the pairing. Evidence: the deposit's README (MaMuT files count frames from 0, the .txt tables are their copies), the stack's ImageJ slice labels (Decon-t113-p01.tif in _t112.tif, the 1-based original), and the pixels: the mean raw of _t112.tif at the rows of t 110..114 is 59, 87, 120, 85, 75 (sample 1), 107, 122, 119, 120, 112 (sample 2) and 107, 119, 124, 114, 97 (sample 3). At t 112 the tables mark 83, 96 and 99 nuclei."
+  - "z, y, x as voxel indices (plane, row, column), rounded to the nearest: the MaMuT copy of the tracks declares spatialunits pixels, and on the pixels the mean raw at the marked voxels is 120, 119 and 124 (samples 1, 2, 3; the stacks' means are 5 to 7) against 16, 22 and 20 at random voxels of the box the cells span and 21, 32 and 26 with z and y swapped; the other orders put a fifth to a third of the rows outside the stack. The intensity centroid around the marks is within 0.11 voxels of them on every axis. No row of any frame lies outside its sample's stack; the snippet would refuse one."
+  - "values: a marked voxel holds cell_id + 1, because the tables number cells from 0 and 0 is the background; cell_id is unique over a table (up to 110898, so uint32). parent_id, track_id, name and div_state are not painted."
+  - "no radius and no radius_scale: a cell is the one voxel of its annotated centre, as the label_key's points says. The table's radius column (half StarryNite's diameter; its median at these three frames is 7.5, 9.25 and 10.5 voxels) would paint the nucleus as a ball with radius_scale 1; it is left for a binding that wants extents."
+  - "tracks_polar_bodies.txt is not bound: a second table per sample (1 to 3 polar bodies a frame, their own cell_ids from 0), which this snippet opens as its own label; they are not nuclei of the lineage, and one or two voxels a stack give a crop nothing to hold. The StarryNite files (tracks/nuclei, frames from 1), the MaMuT XML and the 2D mask .hdf are other copies or other things and are not read."
+  - "label_key proofread-nucleus-points: annotations.source proofread; the record says curated nuclei tracks; a table of centres -> points. Unchanged from the draft."
+  - "segmentation_type instance: each row is one nucleus with its own id; the binding schema has no points type. Background 0 means 'no annotated centre here'."
+  - "the label dtype warning is expected: the record gives the tracks' dtype as unknown; the painted ids are uint32."

@@ -1,0 +1,28 @@
+record: zenodo-17990626-s2dt-dendritic-spines
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: fa5ddc1acbc3f020fe2ef9ee84189a815de73676
+raw:
+  # raw 0: stack fov020, time point 1: 138 layer files, zyx (138, 1024, 1024) uint8
+  - snippet: tiff-single-plane-glob-i540
+    urls:
+      - "https://zenodo.org/records/17990626/files/S2D%2BT.zip::S2D+T/images/fov020_tp1_layer*.png"
+    params: {count: 138}
+labels:
+  # label 0: the spine boxes of fov020_tp1, each on the plane of its layer file, zyx (138, 1024, 1024) uint32
+  - snippet: csv-filename-boxes-plane-files-i891
+    urls:
+      - "https://zenodo.org/records/17990626/files/S2D%2BT.zip::S2D+T/time-tracked_csvs/fov020_tp1.csv"
+      - "https://zenodo.org/records/17990626/files/S2D%2BT.zip::S2D+T/images/fov020_tp1_layer*.png"
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-dendritic_spine-instance
+    segmentation_type: instance
+reasons:
+  - "raw (unchanged from the draft, which passes smoke alone): tiff-single-plane-glob-i540, not a PNG reader, because the members named .png are uncompressed single-page TIFFs (they start II*, 1024x1024 uint8, one page), one per z layer; its glob's files sorted by name are fov020_tp1_layer000..137, z = layer index (record technical.arrays[0].alignment_notes). The layer numbers have three digits throughout the zip, so name order is layer order"
+  - "raw urls: one stack (fov020, time point 1) of the 180 fovNNN_tpK stacks; the other 179 take the same form, each with its own table. The glob starts with the stack's name, so it does not match the macOS sidecars S2D+T/images/._fov020_tp1_layer*.png that the zip also holds (5 for this stack)"
+  - "count 138 on the raw: the zip's listing has fov020_tp1_layer000..137; the open fails on another number"
+  - "label with csv-filename-boxes-plane-files-i891 instead of the draft's csv-box-columns-image-planes-i537, which needs columns that state the image size (the table has none; its error is in the issue). The table S2D+T/time-tracked_csvs/fov020_tp1.csv has the header id,filename,xmin,ymin,xmax,ymax and 30 rows, one per spine, filename naming the layer file that holds the spine's representative 2D instance (record technical.arrays[1].alignment_notes); the snippet fills each row's box on that file's plane, the other planes and pixels being background"
+  - "label urls: the table, then the raw's url unchanged. Of the images the snippet reads the names (the zip's directory, to know the planes and their order: the same glob, expanded and sorted as the raw's snippet does) and the header of the first file, which gives the 1024 x 1024 grid that the table does not state. The snippet has no params: the columns are found by their headers"
+  - "label values are id + 1: id is the spine's track number, kept across the four time points of a field of view (record alignment_notes) and counted from 0 in this table (0..32, 30 of them present at time point 1), and 0 is background in a label. So the planes hold 1..33, and the spine with id k in the tables of fov020_tp1..tp4 is value k + 1 in each of their labels. In other fields the ids continue (726..741 in fov001, 1438..1475 in fov008): they are unique over the dataset, not per stack"
+  - "box corners: xmin, ymin, xmax, ymax are columns (x) and rows (y) of the 1024 x 1024 plane, both corner pixels included. Checked on the pixels of fov020_tp1 and fov008_tp1 (14 rows): the raw's mean inside the box on the named layer is 13 to 59, against 8 to 10 with x and y exchanged (one box on the image diagonal aside), 9 to 12 in the same box 15 layers away and 9 over the whole plane. The whole numbers are the floors of the float corners of the morphology table of the same spines (407.27, 661.58, 419.26, 673.29 is 407, 661, 419, 673), so a box is every pixel the float box touches"
+  - "label_key manual_gt-dendritic_spine-instance and segmentation_type instance (from the draft): manual annotations of dendritic spines, one id per spine. The labels are filled boxes on one plane per spine, not outlines and not the spine's whole extent in z"

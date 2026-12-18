@@ -1,0 +1,70 @@
+record: zenodo-18446012-cedar-cypress-pollen-durham
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 7335887348ff77634b8c874645db6dbf11408360
+raw:
+  # raw 0: the 592 pictures of cedar/, zcyx (592, 3, 512, 512) uint8
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "cedar/*.jpg"}
+  # raw 1: the 253 pictures of cedar_brst/, zcyx (253, 3, 512, 512) uint8
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "cedar_brst/*.jpg"}
+  # raw 2: the 292 pictures of cypre/, zcyx (292, 3, 512, 512) uint8
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "cypre/*.jpg"}
+  # raw 3: the 92 pictures of cypre_brst/, zcyx (92, 3, 512, 512) uint8
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "cypre_brst/*.jpg"}
+  # raw 4: the 251 pictures of dust/, zcyx (251, 3, 512, 512) uint8
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "dust/*.jpg"}
+labels:
+  # the class of raw 0: cedar = 1 on every plane, zyx (592, 512, 512) uint8
+  - snippet: jpeg-zip-glob-folder-class-i972
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "cedar/*.jpg", classes: {cedar: 1, cedar_brst: 2, cypre: 3, cypre_brst: 4, dust: 5}}
+    pairs_with: 0
+    label_key: manual_gt-pollen-semantic
+    segmentation_type: semantic
+  # the class of raw 1: cedar_brst = 2 on every plane, zyx (253, 512, 512) uint8
+  - snippet: jpeg-zip-glob-folder-class-i972
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "cedar_brst/*.jpg", classes: {cedar: 1, cedar_brst: 2, cypre: 3, cypre_brst: 4, dust: 5}}
+    pairs_with: 1
+    label_key: manual_gt-pollen-semantic
+    segmentation_type: semantic
+  # the class of raw 2: cypre = 3 on every plane, zyx (292, 512, 512) uint8
+  - snippet: jpeg-zip-glob-folder-class-i972
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "cypre/*.jpg", classes: {cedar: 1, cedar_brst: 2, cypre: 3, cypre_brst: 4, dust: 5}}
+    pairs_with: 2
+    label_key: manual_gt-pollen-semantic
+    segmentation_type: semantic
+  # the class of raw 3: cypre_brst = 4 on every plane, zyx (92, 512, 512) uint8
+  - snippet: jpeg-zip-glob-folder-class-i972
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "cypre_brst/*.jpg", classes: {cedar: 1, cedar_brst: 2, cypre: 3, cypre_brst: 4, dust: 5}}
+    pairs_with: 3
+    label_key: manual_gt-pollen-semantic
+    segmentation_type: semantic
+  # the class of raw 4: dust = 5 on every plane, zyx (251, 512, 512) uint8
+  - snippet: jpeg-zip-glob-folder-class-i972
+    urls: ["https://zenodo.org/records/18446012/files/pollen_images_1480_5classes.zip"]
+    params: {glob: "dust/*.jpg", classes: {cedar: 1, cedar_brst: 2, cypre: 3, cypre_brst: 4, dust: 5}}
+    pairs_with: 4
+    label_key: manual_gt-pollen-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw: the record's array pollen_images_1480_5classes.zip::*/*.jpg (jpeg, yxs 512x512x3 uint8, shape_varies false) read with jpeg-zip-glob, one z plane per JPEG, R, G, B as c; unchanged from the draft, where the five raws passed smoke"
+  - "one raw per class folder (cedar 592, cedar_brst 253, cypre 292, cypre_brst 92, dust 251 members; the record's layout tree), globs anchored at the folder as jpeg-zip-glob's doc asks, so that each array holds one class. z is a picture's place in the sorted member names, not a depth: the pictures are separate 512x512 crops of single particles (record dimensionality 2D)"
+  - "labels: jpeg-zip-glob-folder-class-i972, one per raw with the raw's url and glob, so that it takes the same members in the same order (both sort the matches of the glob by name). The record's only label is one class per picture, given by the folder of the zip member and repeated in features_labels_5classes.csv; no snippet of the catalog read a zip folder's class (jpeg-png-s3-list-class-canvas-i791 needs an S3 listing, jpeg-tile-class-csv-i290 a per-tile table)"
+  - "classes {cedar: 1, cedar_brst: 2, cypre: 3, cypre_brst: 4, dust: 5}, the same mapping on all five labels: the folder names are the zip's five folders and the ids follow the order of the record's technical.arrays[1].classes, which gives names and no ids. The snippet takes the id of the folder each member lies in, so no label can carry another folder's id"
+  - "the class is taken from the folder and the CSV is not read: all 1,480 rows of features_labels_5classes.csv were compared with the zip while the snippet was written, each filename is one member's name and its columns `type` and `label_from_name` (the CSV has no column named label) both give that member's folder, so the table adds nothing to the folder for the class"
+  - "label_key manual_gt-pollen-semantic, segmentation_type semantic (as the match agent's report gives them): annotations.source is manual (classes assigned by an expert), and the label is one class per picture painted over its whole 512x512 plane. It is a class of the crop, not an outline of the grain: the background around a grain carries the id too. The class slug 'pollen' is the match agent's reading of the record; dust (id 5) is the non-pollen class among the five, and cedar_brst and cypre_brst are burst grains of cedar and cypress, which a reviewer should confirm as classes of one key"
+  - "smoke warns that the labels' dtype uint8 is not the record's ['unknown']: the record describes the CSV table, which has no pixel type; the label array is the ids 1 to 5, uint8"
+  - "voxel size: the arrays report None. The JPEGs state none (a JFIF density is a print size) and the record found no pixel size (400x total magnification only)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

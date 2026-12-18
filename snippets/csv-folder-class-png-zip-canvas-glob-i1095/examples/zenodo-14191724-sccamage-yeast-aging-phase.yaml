@@ -1,0 +1,145 @@
+record: zenodo-14191724-sccamage-yeast-aging-phase
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 3f4cfcfde9097567ad7cb4be2a470cb030d62893
+raw:
+# raw 0: the 4134 phase-contrast crops of Live_vs_Dead.zip, one per z plane in the centre of a 354 x 302 canvas,
+# zyx (4134, 354, 302) uint8
+- snippet: png-zip-canvas-glob-krokicki-73
+  urls:
+  - https://zenodo.org/records/14191724/files/Live_vs_Dead.zip
+  params:
+    glob: Live_vs_Dead/Data/Day*/Day*_ph_*.png
+    canvas: [354, 302]
+    samples: grey
+    count: 4134
+# raw 1: the 4116 PI fluorescence crops of the same cells, zcyx (4116, 3, 354, 302) uint8
+- snippet: png-zip-canvas-glob-krokicki-73
+  urls:
+  - https://zenodo.org/records/14191724/files/Live_vs_Dead.zip
+  params:
+    glob: Live_vs_Dead/Data/Day*/Day*_f_*.png
+    canvas: [354, 302]
+    count: 4116
+# raw 2: the 6484 phase-contrast crops of Stress_dataset.zip, zyx (6484, 170, 153) uint8
+- snippet: png-zip-canvas-glob-krokicki-73
+  urls:
+  - https://zenodo.org/records/14191724/files/Stress_dataset.zip
+  params:
+    glob: Data/*/*.png
+    canvas: [170, 153]
+    samples: grey
+    count: 6484
+labels:
+# label 0: live or dead from the table, on the phase crops: 1 = Dead, 2 = live on the pixels of a crop, 0 on the
+# fill and on the whole plane of the 18 crops the table does not list
+- snippet: csv-folder-class-png-zip-canvas-glob-i1095
+  urls:
+  - https://zenodo.org/records/14191724/files/Live_vs_Dead.zip
+  - https://zenodo.org/records/14191724/files/Live_vs_Dead.zip::Live_vs_Dead/Final_Features_PI_dead_vs_live.csv
+  params:
+    glob: Live_vs_Dead/Data/Day*/Day*_ph_*.png
+    canvas: [354, 302]
+    count: 4134
+    image_column: Names
+    class_column: Cell_type
+    classes: {Dead: 1, live: 2}
+    images_without_row: 18
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+# label 1: the same table on the fluorescence crops, which its column filename names
+- snippet: csv-folder-class-png-zip-canvas-glob-i1095
+  urls:
+  - https://zenodo.org/records/14191724/files/Live_vs_Dead.zip
+  - https://zenodo.org/records/14191724/files/Live_vs_Dead.zip::Live_vs_Dead/Final_Features_PI_dead_vs_live.csv
+  params:
+    glob: Live_vs_Dead/Data/Day*/Day*_f_*.png
+    canvas: [354, 302]
+    count: 4116
+    image_column: filename
+    class_column: Cell_type
+    classes: {Dead: 1, live: 2}
+  pairs_with: 1
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+# labels 2 and 3: the culture day of each crop, from its folder Day<N>: the id is N
+- snippet: csv-folder-class-png-zip-canvas-glob-i1095
+  urls:
+  - https://zenodo.org/records/14191724/files/Live_vs_Dead.zip
+  params:
+    glob: Live_vs_Dead/Data/Day*/Day*_ph_*.png
+    canvas: [354, 302]
+    count: 4134
+    classes: {Day2: 2, Day4: 4, Day6: 6, Day8: 8, Day10: 10, Day12: 12, Day14: 14, Day16: 16, Day18: 18, Day20: 20}
+  pairs_with: 0
+  label_key: unknown-culture_day-semantic
+  segmentation_type: semantic
+- snippet: csv-folder-class-png-zip-canvas-glob-i1095
+  urls:
+  - https://zenodo.org/records/14191724/files/Live_vs_Dead.zip
+  params:
+    glob: Live_vs_Dead/Data/Day*/Day*_f_*.png
+    canvas: [354, 302]
+    count: 4116
+    classes: {Day2: 2, Day4: 4, Day6: 6, Day8: 8, Day10: 10, Day12: 12, Day14: 14, Day16: 16, Day18: 18, Day20: 20}
+  pairs_with: 1
+  label_key: unknown-culture_day-semantic
+  segmentation_type: semantic
+# label 4: the stress condition of each crop of Stress_dataset.zip, from its folder
+- snippet: csv-folder-class-png-zip-canvas-glob-i1095
+  urls:
+  - https://zenodo.org/records/14191724/files/Stress_dataset.zip
+  params:
+    glob: Data/*/*.png
+    canvas: [170, 153]
+    count: 6484
+    classes: {H2O2_1mM: 1, H2O2_4mM: 2, HU_100mM: 3, HU_200mM: 4, NC2: 5, Temp: 6}
+  pairs_with: 2
+  label_key: unknown-stress_condition-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw (unchanged from the draft, which passes smoke): png-zip-canvas-glob-krokicki-73, because the record''s raw
+  arrays are 8-bit RGB PNG zip members whose height and width vary (shape_varies: true), which this snippet places
+  one per z plane on a canvas'
+- 'raw 0 glob Live_vs_Dead/Data/Day*/Day*_ph_*.png and raw 1 glob Live_vs_Dead/Data/Day*/Day*_f_*.png: the record''s
+  path_patterns for the phase and the PI fluorescence crops; raw 2 glob Data/*/*.png: the record''s path_pattern for
+  Stress_dataset.zip'
+- 'raw 0 and raw 1 canvas [354, 302]: the 4134 ph pictures and the 4116 f pictures are 54 to 354 pixels high and 41
+  to 302 wide (the raw snippet''s error without a canvas, and the label snippet''s: "the smallest canvas that holds
+  them all is [354, 302]"), so nothing is cropped and the rest of a plane is fill 0. Raw 2 canvas [170, 153]: the
+  6484 Stress pictures are 56 to 170 pixels high and 42 to 153 wide'
+- 'raw 0 and raw 2 samples grey: the record says the phase-contrast crops are grey stored as RGB (samples_identical:
+  true), and the snippet checks it on every file it reads. Raw 1 is true RGB (record: samples differ), so it stays
+  zcyx'
+- 'count 4134, 4116, 6484, on each raw and on its labels: the numbers of pictures each glob matches, pinned so that a
+  changed zip fails at open instead of shifting z'
+- 'label snippet csv-folder-class-png-zip-canvas-glob-i1095 where the draft''s csv-points-zip-image-key-i753 does not
+  open: the record''s one label array is the per-cell table Final_Features_PI_dead_vs_live.csv, which holds a class
+  per picture and no coordinates. Every label takes its raw''s zip url, glob, canvas and count, so its planes are the
+  raw''s planes: the same members in the same order, the class id on the h x w rectangle a picture occupies in the
+  centre of its plane (from row (H - h) // 2 and column (W - w) // 2), 0 on the fill around it'
+- 'labels 0 and 1 urls: the zip and the table, a member of the same zip (the url ending .csv). image_column Names on
+  label 0 and filename on label 1: the record says Names = phase crop and filename = fluorescence crop, and the
+  snippet''s error without image_column names the one column whose cells name the glob''s pictures: Names (4116 of
+  4116 rows) for the ph glob, filename (4116 of 4116 rows) for the f glob'
+- 'class_column Cell_type and classes {Dead: 1, live: 2}: the record''s classes are 0 = Dead, 1 = live (column
+  Live_vs_Dead, which agrees with Cell_type on all 4116 rows). 0 is background to the harness and here the fill
+  around a crop, so the ids are the record''s plus one, in the record''s order; the snippet found Dead on 2114
+  pictures and live on 2002'
+- 'label 0 images_without_row 18: the ph glob matches 4134 pictures and the table has 4116 rows, each naming one of
+  them. The 18 without a row are Day20 files named "... - Copy.png" (Day20_ph_B_64.jpgROI_1 - Copy.png and 17 more),
+  which the snippet''s error names; they have no class, so their planes are 0 throughout. Label 1 needs no such
+  number: the 4116 f pictures and the 4116 rows name each other one to one'
+- 'labels 2, 3 and 4 have no table among their urls, so the class is the name of the folder that holds a picture:
+  the record says the Live_vs_Dead crops carry the culture day as their folder Day<N> and the Stress crops their
+  condition as their folder, and lists neither as an array. classes for the day gives each folder its day number
+  (Day2: 2 ... Day20: 20; the snippet''s error lists the ten folders), so an id reads as the day; classes for the
+  condition numbers the six folders from 1 in the order the record names them (H2O2_1mM, H2O2_4mM, HU_100mM,
+  HU_200mM, NC2 the control, Temp)'
+- 'label_key unknown-cell-semantic: annotations.source mixed -> unknown; the table classes a cell as Dead or live ->
+  cell; a class id per picture -> semantic (the record''s encoding ''other'' has no kind of its own).
+  unknown-culture_day-semantic and unknown-stress_condition-semantic by the same rule for the two folder classes. A
+  label here says which class a picture is, not where the cell is in it: every pixel of a crop has the crop''s id'
+- 'voxel size: both snippets report None, and the record''s voxel_size_nm is null'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

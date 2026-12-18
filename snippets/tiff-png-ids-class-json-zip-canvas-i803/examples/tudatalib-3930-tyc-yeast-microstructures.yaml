@@ -1,0 +1,34 @@
+record: tudatalib-3930-tyc-yeast-microstructures
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: ef0b115c8b43d5d35654aef22b6d7979b34efa90
+raw:
+  # the 105 images of train (81), val (8), test (8) and test_ood (8)
+  - snippet: tiff-png-ids-class-json-zip-canvas-i803
+    urls: ["https://tudatalib.ulb.tu-darmstadt.de/server/api/core/bitstreams/2dc780f7-c025-4322-aea7-ef3a286cf093/content"]
+    params: {glob: "labeled_set/*/images/*.tif"}
+labels:
+  # category_id 0: the yeast cells
+  - snippet: tiff-png-ids-class-json-zip-canvas-i803
+    urls: ["https://tudatalib.ulb.tu-darmstadt.de/server/api/core/bitstreams/2dc780f7-c025-4322-aea7-ef3a286cf093/content"]
+    params: {glob: "labeled_set/*/labels/masks/*.png", class_id: 0}
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  # category_id 1: the trap microstructures
+  - snippet: tiff-png-ids-class-json-zip-canvas-i803
+    urls: ["https://tudatalib.ulb.tu-darmstadt.de/server/api/core/bitstreams/2dc780f7-c025-4322-aea7-ef3a286cf093/content"]
+    params: {glob: "labeled_set/*/labels/masks/*.png", class_id: 1}
+    pairs_with: 0
+    label_key: manual_gt-trap-instance
+    segmentation_type: instance
+reasons:
+  - "url: the record's download_url (bitstream/handle/tudatalib/3930/labeled_set.zip) answers with the DSpace HTML page, not the zip (the draft: 1122 bytes, 'File is not a zip file'); server/api/core/bitstreams/2dc780f7-c025-4322-aea7-ef3a286cf093/content serves the zip itself (632,684,521 bytes; 315 files: 105 images, 105 masks, 105 class files). Its HEAD states no Content-Length, so io cannot read it by range (NeedsFetch) and the snippet stages the whole zip with io.fetch: one GET, 1948 s here (about 19.5 MB a minute), once per cache; every array of the binding then reads the staged file. The url is the zip and the member pattern is in params.glob"
+  - "snippet tiff-png-ids-class-json-zip-canvas-i803 for all three arrays, instead of the draft's tiff-png-zip-canvas-glob-i393 for the raw: no existing snippet reads the masks (RGB or RGB with alpha PNGs whose colour is an instance id, with the class of each instance in a JSON beside them), and the raw and its labels must agree on the canvas and on the order of the planes, which one snippet decides for both. The planes are in the order of the files' base names (digit runs as numbers), whatever their split folder; an image, its mask and its class file share a base name, and the 105 base names are distinct"
+  - "glob labeled_set/*/images/*.tif (raw) and labeled_set/*/labels/masks/*.png (labels): the images and the masks of all four split folders, train 81, val 8, test 8, test_ood 8, as the draft's raw glob. The unlabeled sets (unlabeled_set_1..3.zip) are other files and are not bound"
+  - "class_id 0 with label_key manual_gt-cell-instance and class_id 1 with manual_gt-trap-instance: the reverse of the record's layout note (trap=0, cell=1, taken from the dataset's README, which this job could not reach). The files decide: outlines of both classes were drawn on five images of five experiments (14072021HK13062_1,5uM_BF_P6_BF_2, SPD_BF4_..._000015_Brightfield_001, 60x_10BF_..._Pos21_img_000000018_01-BF0_000, jd1_pos_24_img_000000001_01-BF0_001, 100x_10BF_..._Pos10_img_000000054_00-BF_EGFP_000), and in each category_id 0 lies on the round yeast cells and category_id 1 on the trap posts, which come in pairs of one shape and size per image. The counts agree: 14,541 instances of category 0 and 4,405 of category 1 in the 105 class files, up to 469 of category 0 in one image beside 49 of category 1. A human should confirm the two names against the dataset's README"
+  - "the masks hold instance ids, read from the files: a pixel's id is R + 256 * G + 65536 * B and 0 is the background. 87 masks are RGB with alpha (alpha 255 everywhere) and 18 are RGB; G is above 0 in the 26 masks with more than 255 instances (up to 518) and B is 0 in all. In every mask the ids of the pixels are exactly the ids its class file lists (labels/classes/<name>.json, {\"annotations\": [{\"id\", \"category_id\"}]}), so the class of every instance is known. An array keeps the ids of its class as the mask gives them, so they are not consecutive within one class, and the cell and trap arrays of one plane never share an id. A trap instance is mostly a pair of posts under one id: harness describe --binding finds two 4-connected components for most trap ids and one for nearly every cell id, which is the annotation and not a defect of the reading. segmentation_type instance, annotations manual (record)"
+  - "the planes are padded: 78 images are 2048x2048 and 27 are 2304x2304, mixed within the splits, so every plane is a 2304x2304 canvas (the largest height and width, measured by the snippet from every header at open: params.canvas is left out, opening an array takes about 5 s on the staged zip, and at open every mask is checked against the height and width of its image, which all 105 have). A file's pixels are unchanged in the centre of its plane and the rest is 0: a 2048x2048 image has a border of 128 pixels of fill on each side, 15.6% of the array in all. A crop at the edge of such a plane shows black beside the image; nothing is cropped or resampled"
+  - "dtype: the raw is uint16. 87 images are uint16 and 18 (the SPD_BF4_* images) are uint8, LZW-compressed; an 8-bit image's values are returned unchanged in 16 bits, not rescaled, so those planes are darker than the others by their numbers. The labels are uint32 (an id is three bytes of a pixel)"
+  - "voxel size: the snippet states None and the record's voxel_size_nm is null. The images come from several microscopes and magnifications (60x and 100x in the names): 55 TIFFs state an XResolution of about 9.381 pixels (41 with no unit, 14 per inch, which is not a physical size), 50 state none"
+  - "all 105 planes of the raw and of both label arrays were read through the snippet and compared with a separate decoding of every member of the zip (tifffile and imagecodecs on the bytes, the class filter recomputed): equal"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

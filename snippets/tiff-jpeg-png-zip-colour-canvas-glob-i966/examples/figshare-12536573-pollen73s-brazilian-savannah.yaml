@@ -1,0 +1,33 @@
+record: figshare-12536573-pollen73s-brazilian-savannah
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 9c2754e37c94aa2ebfb8a7c60ee91cb0babdd6a8
+raw:
+  # raw 0: the pictures that fit 128x128
+  - snippet: tiff-jpeg-png-zip-colour-canvas-glob-i966
+    urls: ["https://ndownloader.figshare.com/files/23307950"]
+    params: {glob: "POLLEN73S/*/*", canvas: [128, 128], skip_larger: true, alpha: ignore, count: 128, staged: true}
+  # raw 1: the pictures that fit 256x256 and not 128x128
+  - snippet: tiff-jpeg-png-zip-colour-canvas-glob-i966
+    urls: ["https://ndownloader.figshare.com/files/23307950"]
+    params: {glob: "POLLEN73S/*/*", canvas: [256, 256], skip_fitting: [[128, 128]], skip_larger: true, alpha: ignore, count: 1090, staged: true}
+  # raw 2: the pictures that fit 512x512 and not 256x256
+  - snippet: tiff-jpeg-png-zip-colour-canvas-glob-i966
+    urls: ["https://ndownloader.figshare.com/files/23307950"]
+    params: {glob: "POLLEN73S/*/*", canvas: [512, 512], skip_fitting: [[256, 256]], skip_larger: true, alpha: ignore, count: 988, staged: true}
+  # raw 3: the pictures that fit 1024x1024 and not 512x512
+  - snippet: tiff-jpeg-png-zip-colour-canvas-glob-i966
+    urls: ["https://ndownloader.figshare.com/files/23307950"]
+    params: {glob: "POLLEN73S/*/*", canvas: [1024, 1024], skip_fitting: [[512, 512]], skip_larger: true, alpha: ignore, count: 310, staged: true}
+  # raw 4: the pictures that do not fit 1024x1024, on the canvas of the tallest (1280) and the widest (1706)
+  - snippet: tiff-jpeg-png-zip-colour-canvas-glob-i966
+    urls: ["https://ndownloader.figshare.com/files/23307950"]
+    params: {glob: "POLLEN73S/*/*", canvas: [1280, 1706], skip_fitting: [[1024, 1024]], alpha: ignore, count: 7, staged: true}
+labels: []
+reasons:
+  - "no labels: the record's annotations are image-level classes (the folder name), no masks, boxes or points"
+  - "one snippet for all 2,523 pictures: by their first bytes 1,736 are TIFF (1,679 named .TIF/.tif and 57 named .jpg, in cecropia_pachystachya, poaceae_sp and serjania_sp) and 787 JPEG (786 .jpg, 1 .JPG), which no other snippet reads together on a canvas; the planes are ordered by the whole member name, so the Figura1.TIF of each folder is its own plane"
+  - "glob POLLEN73S/*/*: every file of the 73 pollen-type folders, whatever its extension (.TIF, .tif, .jpg, .JPG); POLLEN73S/_README.txt has no folder and does not match"
+  - "canvas, skip_fitting, skip_larger: the pictures are 43 to 1280 pixels high and 60 to 1706 wide (the snippet's error without canvas), so one canvas of 1280x1706 would be 95% fill; bound as five size classes, a chain of squares, every picture in exactly one: 128 fit 128x128 (30% fill), 1,090 more fit 256x256 (43%), 988 more 512x512 (57%), 310 more 1024x1024 (58%), and the last 7 are on 1280x1706 (39%), which takes no skip_larger so that a larger picture would fail the open"
+  - "alpha ignore: the 1,155 TIFFs of 4 samples a pixel (33 folders) have a fourth sample of 127 or 128 on their leftmost column and bottom row (63 or 64 in the corner) and 255 on every other pixel; the stored colours of those pixels continue their neighbours' (mean brightness 0.99 to 1.02 of the next row or column, measured on all 1,155), so they are picture content and are read as stored"
+  - "count: the planes of each class as measured at open on all 2,523 files (128 + 1090 + 988 + 310 + 7 = 2523), so that a changed zip fails the open"
+  - "staged true: the headers of the 1,736 TIFFs follow their pixels, so measuring reads 397 MB of the 416 MB zip in any case; one download of the whole zip serves all five arrays"

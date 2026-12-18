@@ -1,0 +1,22 @@
+record: zenodo-7692392-3dl-nucount-3d-nuclei-labels
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+  - snippet: tiff-zip-member-dtype-i351
+    urls: ["https://zenodo.org/records/7692392/files/nucount_dataset.zip::0.tif"]
+    params: {}
+labels:
+  - snippet: tiff-zip-object-volumes-i813
+    urls: ["https://zenodo.org/records/7692392/files/nucount_dataset.zip"]
+    params: {members: "labels/Labels*.tif"}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "raw: 0.tif is the one image volume (record technical.arrays, 63x256x256 uint8 zyx); read as stored, no dtype param"
+  - "labels, tiff-zip-object-volumes-i813: the 95 members labels/Labels*.tif are one volume per annotated object on the raw's grid (record alignment_notes), so they are merged into one instance map; no other snippet merges 3-D object volumes from a zip"
+  - "labels url: the zip itself, not <zip>::labels/Labels*.tif. The snippet reads the zip by range in 1 MiB blocks (2 requests for the directory and all 95 members); one request a member met Zenodo's rate limit (44 members in 12 minutes, the other requests answered 429)"
+  - "members labels/Labels*.tif: the record's label path_pattern; it fits labels/Labels [1].tif to Labels [71].tif and labels/Labels[72].tif to Labels[97].tif (24 and 29 are absent) and not 0.tif"
+  - "ids: measured on all 95 members, 94 are nonempty (Labels [10] is all zeros) and hold 96 objects: Labels [71] holds two values (11 and 72) and Labels[72] two (1 and 73), each pair two separate nuclei, and the value 1 is also the one object of Labels [32], a third place. The snippet keeps each stored value as the id (1, and 2 to 98 without 25, 30 and 33) and gives the second object stored as 1, in Labels[72], the id 99"
+  - "label_key manual_gt-nucleus-instance: annotations.source manual, encoding instance-ids, class nucleus from the record id (3d-nuclei-labels) and the deposit's name 3DL_Nucount / nucount_dataset.zip; the record's description says 'cell segmentation' and technical.arrays classes is null, so the class rests on the record id and names"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

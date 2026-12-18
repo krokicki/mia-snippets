@@ -1,0 +1,31 @@
+record: zenodo-14873352-neuropal-celegans-qupath-neuron-masks
+record_commit: 2942186213ea0095551d7405ad58f0e36fc7d490
+snippets_commit: 94e8cf51c60ed6c84207e348b103a2bc9c47b6ea
+raw:
+  - snippet: nd2-zstack-qpdata-instances-i686
+    urls: ["https://zenodo.org/records/14873352/files/Zenodo-Segmented.zip::Zenodo-Segmented/Heads/20190928_05/head.nd2"]
+    params: {}
+  - snippet: nd2-zstack-qpdata-instances-i686
+    urls: ["https://zenodo.org/records/14873352/files/Zenodo-Segmented.zip::Zenodo-Segmented/Tails/20191010_tail_01/tail.nd2"]
+    params: {}
+labels:
+  - snippet: nd2-zstack-qpdata-instances-i686
+    urls: ["https://zenodo.org/records/14873352/files/Zenodo-Segmented.zip::Zenodo-Segmented/Heads/20190928_05/head.qpdata"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: nd2-zstack-qpdata-instances-i686
+    urls: ["https://zenodo.org/records/14873352/files/Zenodo-Segmented.zip::Zenodo-Segmented/Tails/20191010_tail_01/tail.qpdata"]
+    params: {}
+    pairs_with: 1
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+reasons:
+  - "raw: the draft bound one frame of head.nd2 with nd2-http (frame 10, a placeholder). nd2-zstack-qpdata-instances-i686 reads the whole file as zcyx 21x5x256x512 uint16, as the record says. That the 21 frames are z planes is read from the file, not assumed: its experiment (ImageMetadataLV) is a time loop of 1, a spectral loop (the 5 components) and a z stack loop of 21 positions, dZStep 1.5 um, and uiSequenceCount is 21. Voxel size 1500 x 266.67 x 266.67 nm from that step and ImageCalibrationLV, equal to the record's"
+  - "labels: the draft's qupath-qpdata-classes refuses a z stack and its params.classes 'Neuron' matched nothing. The new snippet takes no params: it fills every annotation and detection that has no class on the z plane its ROI names, each with its own id. head.qpdata holds 187 PathAnnotationObject, all without a class, all PolygonROI, on z 1..17, directly under the root; tail.qpdata 59, on z 2..14. The label is zyx 21x256x512 uint16 (size and 1500 x 266.67 x 266.67 nm from the file's image-server JSON, the same grid as the ND2)"
+  - "segmentation_type instance, with a limit: a neuron is drawn as one polygon on each z plane it shows on, and the file does not link them (no name, no class; an 'Object ID' uuid per polygon). So an id is one neuron's outline on one plane, an instance within a plane; the same neuron has another id on the next plane. Joining polygons that overlap on adjacent planes gives 75 groups from the 187 (head) and 21 from the 59 (tail), up to 12 planes in one group, which is my reading of how many neurons are outlined, not something the file states"
+  - "label_key unknown-neuron-instance kept from the draft: the record does not say how the outlines were made (annotations.source unknown); the deposit's readme.txt calls them neuron segmentations made in QuPath, without names"
+  - "pairing checked on pixels: the mean brightness of the ND2 (each channel as a z-score, the maximum over channels) inside the label is 30.4 (head) and 49.2 (tail) against 2.4 and 2.1 over the whole stack; it falls to 24.9/25.3 and 45.7/40.3 with the label moved one plane down or up, to 22..25 and 32..35 moved 5 px in y or x, and to 12, 6 and 4 with z, y or x flipped (head). So ROI z is the 0-based frame index and x, y are the ND2's columns and rows"
+  - "sparse labels: outlines cover 1.2 percent of the head stack and 0.3 percent of the tail stack. Planes 0, 15 and 18..20 of the head and 0, 1 and 15..20 of the tail hold none, and 0 there is 'not outlined', not background checked by anyone"
+  - "2 of the 31 volumes are bound, the two the record sampled (head 20190928_05, tail 20191010_tail_01). Every file is a deflated zip member, so each ND2 (28 MB, about 13 MB deflated) is fetched whole when it is opened; the other 29 folders (19 Heads, 10 Tails) hold the same four files and bind the same way, one raw and one label per folder"

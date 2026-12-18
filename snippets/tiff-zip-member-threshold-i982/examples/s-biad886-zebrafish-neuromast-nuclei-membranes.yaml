@@ -1,0 +1,86 @@
+labels:
+- label_key: auto_pred-nucleus-semantic
+  pairs_with: 0
+  params:
+    threshold: 0.6
+  segmentation_type: binary
+  snippet: tiff-zip-member-threshold-i982
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/886/S-BIAD886/Files/claudin_atoh/20220813_1_wt/20220813_1-OP1_wt/20220813_1-OP1_n_wt_struct_segmentation.tiff
+- label_key: auto_pred-membrane-semantic
+  pairs_with: 0
+  params:
+    threshold: 0.4
+  segmentation_type: binary
+  snippet: tiff-zip-member-threshold-i982
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/886/S-BIAD886/Files/claudin_atoh/20220813_1_wt/20220813_1-OP1_wt/20220813_1-OP1_m_wt_struct_segmentation.tiff
+- label_key: auto_pred-nucleus-semantic
+  pairs_with: 1
+  params:
+    threshold: 0.6
+  segmentation_type: binary
+  snippet: tiff-zip-member-threshold-i982
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/886/S-BIAD886/Files/claudin_atoh/20220813_1_wt/20220813_1-M2_wt/20220813_1-M2_n_wt_struct_segmentation.tiff
+- label_key: auto_pred-membrane-semantic
+  pairs_with: 1
+  params:
+    threshold: 0.4
+  segmentation_type: binary
+  snippet: tiff-zip-member-threshold-i982
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/886/S-BIAD886/Files/claudin_atoh/20220813_1_wt/20220813_1-M2_wt/20220813_1-M2_m_wt_struct_segmentation.tiff
+- label_key: auto_pred-nucleus-semantic
+  pairs_with: 2
+  params:
+    threshold: 0.6
+  segmentation_type: binary
+  snippet: tiff-zip-member-threshold-i982
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/886/S-BIAD886/Files/claudin_atoh/20220813_1_wt/20220813_1-O2_wt/20220813_1-O2_n_wt_struct_segmentation.tiff
+- label_key: auto_pred-membrane-semantic
+  pairs_with: 2
+  params:
+    threshold: 0.4
+  segmentation_type: binary
+  snippet: tiff-zip-member-threshold-i982
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/886/S-BIAD886/Files/claudin_atoh/20220813_1_wt/20220813_1-O2_wt/20220813_1-O2_m_wt_struct_segmentation.tiff
+raw:
+- params: {}
+  snippet: ome-tiff-staged-i576
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/886/S-BIAD886/Files/claudin_atoh/20220813_1_wt/20220813_1-OP1_wt/20220813_1-OP1_wt.tiff
+- params: {}
+  snippet: ome-tiff-staged-i576
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/886/S-BIAD886/Files/claudin_atoh/20220813_1_wt/20220813_1-M2_wt/20220813_1-M2_wt.tiff
+- params: {}
+  snippet: ome-tiff-staged-i576
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/886/S-BIAD886/Files/claudin_atoh/20220813_1_wt/20220813_1-O2_wt/20220813_1-O2_wt.tiff
+reasons:
+- 'raw: ome-tiff-staged-i576 with no params, one array per neuromast because z differs (90 for OP1, 119
+  for M2 and O2, record technical.arrays, confirmed by smoke); the .czi 6-channel originals are not bound'
+- voxel size x = y = 49.568 nm, z = 222.408 nm from record imaging.voxel_size_nm (CZI Scaling metadata);
+  the OME-XML has no PhysicalSize and the label TIFFs carry no calibration
+- 'labels: tiff-zip-member-threshold-i982, because the six label files are float32 probability maps 0..1
+  (record encoding: probability; plain uncompressed tifffile stacks, shape metadata [1, Z, 1048, 1048],
+  one page per z) and a label array must be of an integer type; the snippet returns uint8 zyx, 1 where
+  the stored value is >= threshold and 0 elsewhere, the size-1 leading axis dropped'
+- 'threshold 0.6 on the nucleus maps (*_n_wt_struct_segmentation.tiff) and 0.4 on the cell boundary /
+  membrane maps (*_m_wt_struct_segmentation.tiff): the paper, doi 10.1242/dev.202251, section ''Instance
+  segmentation'': ''First, the nucleus mask predictions and cell boundary predictions were binarized using
+  thresholds of 0.6 and 0.4, respectively.'' (read by the debugging agent from https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10905750/fullTextXML).
+  The paper does not say > or >=; the snippet takes >=. The two give the same masks for these files: the
+  maps are float32 and neither 0.6 nor 0.4 is a float32 number, so no stored value equals its cutoff'
+- 'label_key auto_pred-<class>-semantic: annotations.source automatic; classes nucleus and membrane from
+  record technical.arrays; binary masks fold into semantic; segmentation_type binary'
+- 'pairs_with: each map pairs with <name>_wt.tiff of the same folder (record alignment_notes, same-grid);
+  smoke opened all six maps with the z, y, x of their raws'
+- 'smoke''s warning that a label is uint8 where the record says float32 is expected: the record describes
+  the stored probabilities, the array is their mask'
+record: s-biad886-zebrafish-neuromast-nuclei-membranes
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 2f8f62b80bd5a7e39e50f895f2f0b2a5e73a1b52

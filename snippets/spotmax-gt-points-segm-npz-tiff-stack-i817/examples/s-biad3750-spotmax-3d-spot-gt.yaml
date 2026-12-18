@@ -1,0 +1,62 @@
+record: s-biad3750-spotmax-3d-spot-gt
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+- snippet: spotmax-gt-points-segm-npz-tiff-stack-i817
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/750/S-BIAD3750/Files/SpotMAX_gt_dataset/Yeast_smFISH/MDN1_gene/Position_1/Images/MMY116_2c_ACT1_MDN1_7_s10_MDN1.tif
+  params: {}
+labels:
+- snippet: spotmax-gt-points-segm-npz-tiff-stack-i817
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/750/S-BIAD3750/Files/SpotMAX_gt_dataset/Yeast_smFISH/MDN1_gene/Position_1/Images/MMY116_2c_ACT1_MDN1_7_s10_dimitra_MDN1_gt_manual.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/750/S-BIAD3750/Files/SpotMAX_gt_dataset/Yeast_smFISH/MDN1_gene/Position_1/Images/MMY116_2c_ACT1_MDN1_7_s10_MDN1.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-spot-points
+  segmentation_type: instance
+- snippet: spotmax-gt-points-segm-npz-tiff-stack-i817
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/750/S-BIAD3750/Files/SpotMAX_gt_dataset/Yeast_smFISH/MDN1_gene/Position_1/Images/MMY116_2c_ACT1_MDN1_7_s10_segm.npz
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/750/S-BIAD3750/Files/SpotMAX_gt_dataset/Yeast_smFISH/MDN1_gene/Position_1/Images/MMY116_2c_ACT1_MDN1_7_s10_MDN1.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw: the MDN1 spot-channel z-stack of the record''s sample, read by this snippet''s stack form (the TIFF alone, no
+  params) instead of the draft''s imagej-points-csv-tiff-stack-i322, whose stack form opened it too: an example binding
+  names the snippet it tests throughout. The array is the same, zyx (25, 700, 700) uint16, plane z = page z, and equals
+  tifffile''s own read voxel for voxel; its pages are uncompressed, so it is read by rows (access chunk)'
+- 'voxel size is the file''s own ImageJ calibration (unit micron, 13.876651 pixels per micron, spacing 0.29): y and x
+  72.06 nm, z 290 nm, the values the record''s notes give for this stack and the position''s metadata.csv states (0.0720635,
+  0.29); the metadata table is therefore not bound'
+- 'label 0: the annotator''s spot centres, MMY116_2c_ACT1_MDN1_7_s10_dimitra_MDN1_gt_manual.csv (columns frame_i, Cell_ID,
+  z, y, x, id; 36 rows), with the stack it was annotated on, whose header gives the grid. The snippet returns zyx (25, 700,
+  700) uint16: 0, and the row''s id in the voxel (z, y, x). No params: ids defaults to the table''s own id column (1..36,
+  each once), radius stays 0 because the table gives centres and no sizes'
+- 'coordinate frame of label 0, read from the files: z, y, x are whole numbers here, array indices counted from 0 (z runs
+  4..21 of 25 planes, y and x to 619 and 612 of 700; frame_i is 0 in every row, a single z-stack). Checked on the data: all
+  36 spots lie in the cell of segm.npz that their Cell_ID names (0 of 36 with x and y exchanged, 1 with y mirrored), and
+  the raw''s mean in a 3 x 3 window at the marked voxels is 1204.8 as read against 1038.6 with z reversed, 918.9 with x
+  and y exchanged, 894.7 and 905.3 mirrored, 1157.4 and 1196.5 one plane below and above; the stack''s mean is 896.7'
+- 'label 0, label_key unknown-spot-points as the draft: annotations.source mixed -> unknown, class spot (record: spot centres),
+  encoding points-table -> points. segmentation_type instance, as the catalog''s other point bindings: each nonzero id is
+  one spot and the schema has no points type. A label is ONE voxel per spot, a centre and not the spot''s extent; a consumer
+  must not take it for a mask, and most 256 x 256 crops of a plane hold none or a few single pixels'
+- 'label 1: the Cell-ACDC cell segmentation MMY116_2c_ACT1_MDN1_7_s10_segm.npz with the same stack for the grid, instead
+  of the draft''s npz-image-zip-member-krokicki-120, which reads it as yx and cannot pair with the zyx raw. The file holds
+  one array, arr_0, uint32 (700, 700), 14 cell ids (1..15 without 10), so no key is needed. It is 2-D: the position''s
+  metadata.csv says segm_isSegm3D False, the cells were outlined on one plane of the stack. The snippet presents it as zyx
+  (25, 700, 700) with THE SAME PLANE AT EVERY Z: a cell''s id fills its outline through the whole depth. That is an extrusion
+  for pairing with the stack, not a measured 3-D shape: it places a cell in y and x and says nothing of its extent in z.
+  The array equals numpy.load''s, broadcast over z'
+- 'label 1, label_key unknown-cell-instance as the draft; segmentation_type instance (record: instance-ids, one id per cell)'
+- 'label dtypes uint16 (spot ids) and uint32 (the .npz''s own); the record''s label dtype is unknown for both, which smoke
+  reports as a warning for each label'
+- 'scope: one position of one subset, the record''s sample. The deposit has 249 positions in five subsets (727 TIFFs, 11
+  of them 0 bytes, which the snippet refuses by name; 287 spot tables; 249 segm.npz). The snippet was also run on one position
+  each of SUT509, mtDNA and the C. elegans mNeonGreen subset (see its README): fractional coordinates are rounded to the
+  nearest voxel, a table without an id column is numbered by row, the C. elegans masks are 3-D and read as stored, and the
+  three annotators of a C. elegans position are three label arrays that need three label_keys, which is a naming decision
+  for a human'

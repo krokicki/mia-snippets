@@ -1,0 +1,52 @@
+record: zenodo-15480470-sted-synaptic-protein-segmentation
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: e14e872e0e19fcbaff0df36cc42e1158c9a1f17e
+raw:
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/records/15480470/files/valid_2024-05-16.hdf5
+  params:
+    key: crops
+labels:
+- snippet: hdf5-crop-voted-masks-i959
+  urls:
+  - https://zenodo.org/records/15480470/files/valid_2024-05-16.hdf5
+  params:
+    key: masks
+    patches: crops
+    choice: votes
+  pairs_with: 0
+  label_key: manual_gt-synaptic_protein_cluster-semantic
+  segmentation_type: binary
+reasons:
+- 'raw key crops: /crops is uint16 [1140, 80, 80], read by hdf5-zip-member-krokicki-134 as a zyx stack of
+  independent 80 x 80 patches, one plane per crop (the valid split, the smallest of the three files; train and
+  test are laid out the same, 3741 and 1386 crops)'
+- 'label snippet hdf5-crop-voted-masks-i959 with key masks and patches crops: /masks is uint8 [1140, 8, 80, 80],
+  8 candidate binary masks per crop (values 0 and 1 only, all 58 million counted), and which of them the
+  Zooniverse annotators chose is only in the JSON attribute `metadata` of /crops (1,102,698 characters, one
+  object per crop). The snippet reads it and returns zyx [1140, 80, 80] uint8, plane i = the chosen mask of crop
+  i; hdf5-sample-axis-i847 (index 2) gave one fixed candidate for every crop'
+- 'choice votes, threshold left at 0.5: the deposit''s loader (synaptic-protein-segmentation.py) builds its
+  target as the mean of masks[i][v] over the votes v of seg_votes; this is that mean made binary, a pixel being
+  set where at least half of the counted votes'' planes have it. choice majority (the one seg_majority plane)
+  was not taken: seg_majority is 8, no stored plane, on 99 of the 1140 crops, which would be empty planes,
+  where the votes leave 5 empty. On the 1041 other crops the two agree with a mean IoU of 0.85'
+- 'votes counted: seg_votes holds 35,369 votes with the values -1 (x156), 0 (x1568), 1 (x2876), 2 (x3614),
+  3 (x4232), 4 (x5662), 5 (x6041), 6 (x3674), 7 (x3971), 8 (x3575), as the snippet''s error lists them. The
+  planes are 0..7, so 8 and -1 name no plane and are not counted. The loader drops 8 the same way (votes <
+  len(mask)) but lets -1 through, which numpy then reads as plane 7; that is taken for an accident of the
+  loader, not for the annotation, and changes 1399 pixels on 47 crops. Crops 82, 919, 1056, 1090 and 1094 have no
+  counted vote and are empty planes'
+- 'ids left at binary (1 = inside the chosen mask), segmentation_type binary: one mask per crop, of the protein
+  cluster at its centre. class_majority (0 x531, 1 x153, 2 x36, 3 x382, 4 x38; equal to /labels on every crop)
+  is the cluster''s shape class, which ids: class would paint as class + 1; the loader names 0 to 3 (round,
+  elongated, perforated, multidomains) and no file names 4, so it is not bound here'
+- 'label_key class synaptic_protein_cluster: the record''s sample text (rat hippocampal neurons immunostained
+  for synaptic scaffold proteins; the two images of this file are Homer/PSD95 and Rim/Bassoon); source manual:
+  the choice among the candidates was made by Zooniverse annotators'
+- 'image left out (the label stays on the grid of the crops): the same masks pasted on the two original images
+  (original_images/*.tif, zyx [2, 3300, 2273] and [2, 2889, 2897]) is the other form the snippet reads, tested in
+  its README; with it in this binding every test crop would fall on the images, which hold 10,000 times the
+  crop positions of the 1140 patches'
+- 'voxel size left unset: no attribute of the file gives one (the record says 15 nm)'

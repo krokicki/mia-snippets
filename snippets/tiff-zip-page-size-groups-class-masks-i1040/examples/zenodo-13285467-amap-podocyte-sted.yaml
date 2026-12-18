@@ -1,0 +1,67 @@
+record: zenodo-13285467-amap-podocyte-sted
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: 8a8253d3197bbab224a0922ebc8f5ccae812f8f1
+raw:
+- snippet: tiff-zip-page-size-groups-class-masks-i1040
+  urls:
+  - https://zenodo.org/api/records/13285467/files/training.zip/content
+  params:
+    glob: training/41_P0_BBC*.tif
+labels:
+- snippet: tiff-zip-page-size-groups-class-masks-i1040
+  urls:
+  - https://zenodo.org/api/records/13285467/files/training.zip/content
+  - https://zenodo.org/api/records/13285467/files/validation.zip/content
+  - https://zenodo.org/api/records/13285467/files/labels.zip/content
+  params:
+    glob: training/41_P0_BBC*.tif
+    masks: labels/{name}_bin.tif
+    classes:
+    - [0, 0, 0]
+    - [127, 127, 1]
+    - [255, 255, 0]
+  pairs_with: 0
+  label_key: manual_gt-foot_process-semantic
+  segmentation_type: binary
+- snippet: tiff-zip-page-size-groups-class-masks-i1040
+  urls:
+  - https://zenodo.org/api/records/13285467/files/training.zip/content
+  - https://zenodo.org/api/records/13285467/files/validation.zip/content
+  - https://zenodo.org/api/records/13285467/files/labels.zip/content
+  params:
+    glob: training/41_P0_BBC*.tif
+    masks: labels/{name}_bin.tif
+    classes:
+    - [0, 0, 0]
+    - [127, 127, 0]
+    - [255, 255, 1]
+  pairs_with: 0
+  label_key: manual_gt-slit_diaphragm-semantic
+  segmentation_type: binary
+reasons:
+- 'Binds the record''s sample pair (technical.sample.urls): training/41_P0_BBC_Nephrin635_Podocin594_Series041_MIP(1-23).tif
+  and labels/41_P0_BBC_Nephrin635_Podocin594_Series041_MIP(1-23)_bin.tif, the read
+  that failed in the earlier round. A binding of the whole dataset takes glob ''*.tif''
+  over training.zip and validation.zip and one raw array, with its labels, for each
+  kind the snippet lists (pages, size, pixel_nm); see the snippet''s README.'
+- 'glob training/41_P0_BBC*.tif chooses that one image, so pages, size and pixel_nm
+  are not needed: the snippet opens it as zcyx [1, 2, 2048, 2048] uint8 (its two pages
+  as channels; names suggest Nephrin and Podocin) with the voxel size its ImageJ header
+  states, 11.358 nm (XResolution 88.043237 pixels per micron).'
+- 'masks labels/{name}_bin.tif: the record''s pairing rule, labels/<name>_bin.tif
+  for training/<name>.tif. The mask is 1024x1024 and its image 2048x2048 (record alignment:
+  scaled, factor 2), so the snippet repeats each mask pixel 2x2 onto the image''s
+  grid.'
+- 'The labels'' urls name all three zips: the snippet raises for a mask in labels.zip
+  whose image is in none of the urls'' zips, and labels.zip holds the masks of the
+  validation images too. Only the directory of validation.zip is read.'
+- 'classes: the sample mask stores exactly 0, 127 and 255 (record notes: 0: 1,041,695
+  px, 127: 688 px, 255: 6,193 px), each listed as its own range, so a value this binding
+  has not seen would raise. 127 = foot process (id 1 in the first label), 255 = slit
+  diaphragm (id 1 in the second), the other class 0 in each: inferred from component
+  geometry (127 is many compact blobs, 255 fewer, larger line-network components covering
+  less area); no document states it, so the crop judge should check that 255 lies
+  on the bright Nephrin lines and 127 between them.'
+- 'label_key: provenance manual_gt from annotations.source manual; class from the
+  record''s description (slit diaphragms and foot processes); kind semantic (a binary
+  mask folds into semantic). One array per class, segmentation_type binary.'

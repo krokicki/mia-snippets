@@ -1,0 +1,50 @@
+record: zenodo-14039591-grandqc-artifact-test-tiles
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 123967b15099235750c8cac22c60b7b70670f2b3
+raw:
+- snippet: png-palette-jpeg-tar-pairs-glob-i1175
+  urls:
+  - https://zenodo.org/api/records/14039591/files/MPP20.tar/content
+  params:
+    members: MPP20/Prostate/5fe08b37-e6eb-942a-a4ce-507361c4911e_102333/ALL/*.jpg
+    partner: MPP20/Prostate/5fe08b37-e6eb-942a-a4ce-507361c4911e_102333/ALL/*.png
+    stop: 4834304
+labels:
+- snippet: png-palette-jpeg-tar-pairs-glob-i1175
+  urls:
+  - https://zenodo.org/api/records/14039591/files/MPP20.tar/content
+  params:
+    members: MPP20/Prostate/5fe08b37-e6eb-942a-a4ce-507361c4911e_102333/ALL/*.png
+    partner: MPP20/Prostate/5fe08b37-e6eb-942a-a4ce-507361c4911e_102333/ALL/*.jpg
+    palette: index
+    stop: 4834304
+  pairs_with: 0
+  label_key: manual_gt-slide_artifact-semantic
+  segmentation_type: semantic
+reasons:
+- 'png-palette-jpeg-tar-pairs-glob-i1175: the tiles and masks are members of a plain, uncompressed tar on Zenodo
+  (MPP20.tar, 928,040,960 B), read by range and never fetched whole; the masks are palette (indexed-colour) PNGs,
+  which png-jpeg-tar-glob-krokicki-171 refuses (the issue''s smoke error). The tar''s own url is bound and the
+  members are named by params.members, because io reads ''::'' as a zip member.'
+- 'raw: the RGB JPEG tiles of one slide (record technical.arrays[0]: 512 x 512 x 3 uint8), the colour samples
+  read as c, so the array is zcyx (77, 3, 512, 512), one tile per z plane.'
+- 'members and stop: the snippet''s listing of MPP20.tar (this binding without members) gives the tar''s first
+  folder as ''MPP20/Prostate/5fe08b37-e6eb-942a-a4ce-507361c4911e_102333/ALL/'' (154 files: 77 .jpg, 77 .png; bytes
+  2048 to 4834304) and the next one from byte 4835328. stop 4834304 is the byte behind the folder''s last file, so
+  the walk reads 4.8 MB of headers and files instead of the 928 MB tar; start stays 0 (the folder begins at byte
+  2048, behind four directory entries). The draft''s count: 77 is not needed: stop bounds the walk, and the
+  number of planes follows from the pairs.'
+- 'partner: mask and tile share the file name apart from the extension (record alignment_notes), and the tar
+  does not store them interleaved (the third folder shows 22 .jpg against 18 .png after 256 files), so the planes
+  are paired by name, not by position or count: each array names the other''s glob as partner, keeps the members
+  whose name without the extension both have, and orders them by that name. Here all 77 tiles have a mask, so
+  both arrays have 77 planes; a tile without a mask would be left out of the raw.'
+- 'palette index: the masks are 8-bit palette PNGs whose stored indices are the class ids (record classes: 0
+  non-annotated, 1 tissue, 2 fold, 3 dark spot and foreign object, 4 pen marker, 5 edge and air bubble, 6 out
+  of focus, 7 background); the indices are returned as stored, uint8 zyx (77, 512, 512), never the palette''s
+  colours.'
+- 'label_key: annotations.source manual -> manual_gt; masks mark seven slide-quality/artifact classes (record
+  classes 1..7, 0 = non-annotated) -> slide_artifact; encoding semantic-ids -> semantic.'
+- 'voxel size: none; the JPEG and PNG files state none. The record gives it per archive (MPP20: 2.0 um/px).'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

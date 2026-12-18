@@ -1,0 +1,87 @@
+record: zenodo-10410655-ude-diatoms-in-the-wild
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 0cada30eeaf7c358e376d8bd8bb4a3f899b11db5
+raw:
+  # raw 0: the 71984 cutouts that fit 336 x 336, zyx (71984, 336, 336) uint8
+  - snippet: png-zip-canvas-glob-i323
+    urls:
+      - "https://zenodo.org/records/10410655/files/UDE%20Diatoms%20in%20the%20Wild%202024.zip"
+    params:
+      glob: "UDE Diatoms in the Wild 2024/images/*.png"
+      canvas: [336, 336]
+      oversize: skip
+      count: 71984
+  # raw 1: the 10398 cutouts that do not fit 336 x 336 and fit 768 x 768, zyx (10398, 768, 768) uint8
+  - snippet: png-zip-canvas-glob-i323
+    urls:
+      - "https://zenodo.org/records/10410655/files/UDE%20Diatoms%20in%20the%20Wild%202024.zip"
+    params:
+      glob: "UDE Diatoms in the Wild 2024/images/*.png"
+      canvas: [768, 768]
+      larger_than: [336, 336]
+      oversize: skip
+      count: 10398
+  # raw 2: the 1188 cutouts that do not fit 768 x 768, zyx (1188, 3058, 2965) uint8
+  - snippet: png-zip-canvas-glob-i323
+    urls:
+      - "https://zenodo.org/records/10410655/files/UDE%20Diatoms%20in%20the%20Wild%202024.zip"
+    params:
+      glob: "UDE Diatoms in the Wild 2024/images/*.png"
+      canvas: [3058, 2965]
+      larger_than: [768, 768]
+      count: 1188
+labels:
+  # label 0: the outlines of raw 0's cutouts, zyx (71984, 336, 336) uint8
+  - snippet: csv-outlines-png-zip-canvas-glob-i1192
+    urls:
+      - "https://zenodo.org/records/10410655/files/UDE%20Diatoms%20in%20the%20Wild%202024.zip"
+    params:
+      table: "UDE Diatoms in the Wild 2024/UDE Diatoms in the Wild 2024.csv"
+      glob: "UDE Diatoms in the Wild 2024/images/*.png"
+      canvas: [336, 336]
+      oversize: skip
+      count: 71984
+    pairs_with: 0
+    label_key: manual_gt-diatom-instance
+    segmentation_type: instance
+  # label 1: the outlines of raw 1's cutouts, zyx (10398, 768, 768) uint8
+  - snippet: csv-outlines-png-zip-canvas-glob-i1192
+    urls:
+      - "https://zenodo.org/records/10410655/files/UDE%20Diatoms%20in%20the%20Wild%202024.zip"
+    params:
+      table: "UDE Diatoms in the Wild 2024/UDE Diatoms in the Wild 2024.csv"
+      glob: "UDE Diatoms in the Wild 2024/images/*.png"
+      canvas: [768, 768]
+      larger_than: [336, 336]
+      oversize: skip
+      count: 10398
+    pairs_with: 1
+    label_key: manual_gt-diatom-instance
+    segmentation_type: instance
+  # label 2: the outlines of raw 2's cutouts, zyx (1188, 3058, 2965) uint8
+  - snippet: csv-outlines-png-zip-canvas-glob-i1192
+    urls:
+      - "https://zenodo.org/records/10410655/files/UDE%20Diatoms%20in%20the%20Wild%202024.zip"
+    params:
+      table: "UDE Diatoms in the Wild 2024/UDE Diatoms in the Wild 2024.csv"
+      glob: "UDE Diatoms in the Wild 2024/images/*.png"
+      canvas: [3058, 2965]
+      larger_than: [768, 768]
+      count: 1188
+    pairs_with: 2
+    label_key: manual_gt-diatom-instance
+    segmentation_type: instance
+reasons:
+  - "raws (from the draft, unchanged): png-zip-canvas-glob-i323 over 'UDE Diatoms in the Wild 2024/images/*.png', because the record says the cutouts are 8-bit grey PNGs of varying size (shape_varies: true) inside one zip; the snippet puts each unchanged in the centre of a canvas. The glob is anchored at the images folder of the record's layout tree"
+  - "canvas / larger_than / oversize (from the draft): the cutouts are 26 to 3058 pixels high and 24 to 2965 wide (90% up to 328 x 330, 99% up to 734 x 744), so three arrays by size, [336, 336], [768, 768] and [3058, 2965], keep the fill small instead of one canvas that is nearly all 0"
+  - "count 71984, 10398 and 1188 (from the draft, where they were not yet smoke-tested): they add up to the glob's 83570 files, so no cutout is left out. Smoke of this binding passed with them, for the raws by their PNG headers and for the labels by the table"
+  - "labels with csv-outlines-png-zip-canvas-glob-i1192 instead of the draft's csv-split-boxes-png-planes-i907, which reads boxes from columns id, filename, xmin, ymin, xmax, ymax on planes of one size (its error is in the issue). The table has one outline per cutout (column points, in slide coordinates), and the cutouts differ in size"
+  - "label url and params: the zip, glob, canvas, larger_than, oversize and count of the raw the label pairs with, copied, so that the label's planes are the raw's files in the raw's order; the draft had the table and the image glob as two urls and no params. Compared here: for each of the three pairs the label's list of files is the raw's, name for name"
+  - "table 'UDE Diatoms in the Wild 2024/UDE Diatoms in the Wild 2024.csv': the only CSV of the zip, 83570 rows, one for each PNG (no file without a row, no row without a file, no file with two rows)"
+  - "outline in the cutout: points minus (max(bbox_x0, 0), max(bbox_y0, 0)). 'Description of the CSV structure.txt' gives bbox_x0..y1 as the cutout's box in the virtual slide and points in the same coordinates; in every row the outline's extent is its box to within 0.5. The box includes both ends: of 5,996 PNG headers compared with their rows, 5,960 are (bbox_y1 - bbox_y0 + 1) x (bbox_x1 - bbox_x0 + 1) from max(bbox, 0) on and 36 are smaller in one direction, cutouts at the far edge of their slide; none is larger. 371 rows have a bbox_x0 or bbox_y0 below 0 and their files are named x_0 or y_0, which the snippet checks for every file"
+  - "sizes from the table, not from 83570 headers (the report: each open reading every header is about 2 GB): the snippet reads a PNG's header at open only where the row's box and the slide's known extent do not settle whether the file fits canvas or larger_than, 81, 93 and 14 files for the three labels. Sizing by the boxes alone would give 71982, 10400 and 1188 planes: two cutouts at the far edge of their slides are smaller than their boxes and belong to the first array"
+  - "label_key manual_gt-diatom-instance and segmentation_type instance (from the draft): the outlines are manual annotations (BIIGLE), one diatom valve per cutout, so each plane holds one object, value 1. The outline is a rotated rectangle in 74,626 rows, a circle in 7,256 and a polygon in 1,688, 'with roughly manually defined borders' (the description): the label is the annotated shape around the valve, not its segmentation. On 120 planes read with their raw planes (40 of each pair) the shape is nowhere outside its image, on none is it empty, and it covers 0.10 to 0.95 of its cutout, half on the median; drawn over 8 cutouts (polygons, rectangles, circles, two cut off at x 0) it lies around the valve"
+  - "half a pixel: a pixel is 1 when its centre, (column + 0.5, row + 0.5) of the cutout, is inside the outline, taking a whole-numbered slide coordinate as a pixel's corner (BIIGLE's image coordinates). The files do not say whether it is the corner or the centre; the other reading moves an outline by half a pixel, 45 nm"
+  - "voxel size: the snippets report None (a PNG's pHYs is not read and the table states none); the record's 90 nm is from the dataset's description"
+  - "smoke warns that the labels' dtype uint8 is not the record's ['unknown']: the record gives no dtype for a table; uint8 holds the values 0 and 1"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,50 @@
+record: zenodo-10539720-celltrackscolab-tcell-migration
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 02a4092ca0959f3c9301d5554833596255638be8
+raw:
+  - snippet: trackmate-spots-csv-tiff-movie-frame-i1035
+    urls:
+      - "https://zenodo.org/api/records/10539720/files/Tracks.zip/content::Tracks/ICAM/R1/Exp 1 20180126 ICAM 1.tiff"
+    params: {t: 0}
+  - snippet: trackmate-spots-csv-tiff-movie-frame-i1035
+    urls:
+      - "https://zenodo.org/api/records/10539720/files/Tracks.zip/content::Tracks/ICAM/R1/Exp 1 20180126 ICAM 1.tiff"
+    params: {t: 10}
+  - snippet: trackmate-spots-csv-tiff-movie-frame-i1035
+    urls:
+      - "https://zenodo.org/api/records/10539720/files/Tracks.zip/content::Tracks/ICAM/R1/Exp 1 20180126 ICAM 1.tiff"
+    params: {t: 20}
+labels:
+  - snippet: trackmate-spots-csv-tiff-movie-frame-i1035
+    urls:
+      - "https://zenodo.org/api/records/10539720/files/Tracks.zip/content::Tracks/ICAM/R1/Exp 1 20180126 ICAM 1-spots.csv"
+      - "https://zenodo.org/api/records/10539720/files/Tracks.zip/content::Tracks/ICAM/R1/Exp 1 20180126 ICAM 1.tiff"
+    params: {t: 0}
+    pairs_with: 0
+    label_key: auto_pred-cell-points
+    segmentation_type: instance
+  - snippet: trackmate-spots-csv-tiff-movie-frame-i1035
+    urls:
+      - "https://zenodo.org/api/records/10539720/files/Tracks.zip/content::Tracks/ICAM/R1/Exp 1 20180126 ICAM 1-spots.csv"
+      - "https://zenodo.org/api/records/10539720/files/Tracks.zip/content::Tracks/ICAM/R1/Exp 1 20180126 ICAM 1.tiff"
+    params: {t: 10}
+    pairs_with: 1
+    label_key: auto_pred-cell-points
+    segmentation_type: instance
+  - snippet: trackmate-spots-csv-tiff-movie-frame-i1035
+    urls:
+      - "https://zenodo.org/api/records/10539720/files/Tracks.zip/content::Tracks/ICAM/R1/Exp 1 20180126 ICAM 1-spots.csv"
+      - "https://zenodo.org/api/records/10539720/files/Tracks.zip/content::Tracks/ICAM/R1/Exp 1 20180126 ICAM 1.tiff"
+    params: {t: 20}
+    pairs_with: 2
+    label_key: auto_pred-cell-points
+    segmentation_type: instance
+reasons:
+  - "raw and labels with trackmate-spots-csv-tiff-movie-frame-i1035, written for this issue: the draft's tiff-movie-frame-track-table-i739 reads a frame of the movie but wants a table of one row per track (EXPERIMENT, FILE_ID, TRACK_START, TRACK_STOP), and the label here is TrackMate's spots table, one row per cell per frame under four header lines."
+  - "t: the movie is tifffile TYX (21, 1024, 1344) and an Array has no time axis, so each entry is one frame; the same movie is bound at t 0, 10 and 20 (the first, the middle and the last frame, 10 min apart at 1 min a frame), where the table has 154, 160 and 163 spots. Each label has its raw's t and marks the rows whose FRAME is t. FRAME is the 0-based frame: it is a whole number 0..20 on every row, and the local contrast at the marks (s.d. of 13 x 13 pixels: 192.9, against 34.0 at random places) falls to 164.7 and 155.5 when the spots are put one frame later or earlier."
+  - "label urls: the spots table and its movie, both members of Tracks.zip. The table is the one named after the movie ('Exp 1 20180126 ICAM 1-spots.csv' for 'Exp 1 20180126 ICAM 1.tiff'); this pair is an ordinary one, in one folder. The per-track table 'Exp 1 20180126 ICAM 1-tracks.csv' is not bound: it has one mean position per track and none per frame."
+  - "positions: POSITION_X and POSITION_Y are in µm (the table's units line) and the snippet divides them by the movie's own pixel size, ImageJ unit µm with XResolution 1550387/1000000 pixels per µm = 0.645 µm, the record's voxel_size_nm 645; pixel_size is left out. Read as pixels without that division, or with rows or columns flipped, the marks are at chance (local s.d. 32.7 to 40.1)."
+  - "mark left out (points): a spot marks the one pixel its position rounds to, with TRACK_ID + 1 since TRACK_ID starts at 0. The table gives no outline, so the label is a points label, as the draft's label_key says; mark disc would paint a disc of the row's RADIUS (about 10 pixels) instead."
+  - "untracked left out: no row of the table has an empty TRACK_ID."
+  - "label_key auto_pred-cell-points, unchanged from the draft: annotations.source automatic (StarDist detection, TrackMate linking), the spots are CD4+ T cells, a table of positions -> points. segmentation_type instance: a marked pixel holds its track's id + 1, the same cell keeping its id from frame to frame."
+  - "the label dtype warning is expected: the record gives the tables' dtype as unknown; the painted ids are uint16."

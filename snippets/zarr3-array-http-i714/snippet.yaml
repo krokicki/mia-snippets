@@ -1,0 +1,12 @@
+name: zarr3-array-http-i714
+spec_version: 1
+summary: One Zarr v3 array that stands alone (zarr.json with node_type array, no OME-Zarr image group above it) at a plain HTTP(S) URL, given as its directory or its zarr.json; axes from dimension_names in any stored order (x y z, x y z t as TensorStore writes them), presented as c z y x; voxel size from attributes.dimension_units (strings with number and unit, "406 nm"); one timepoint (t) or one channel (c) of an array that has those axes; regular chunk grid with chunks one object each or in shards (sharding_indexed), read by range; transpose, bytes, blosc, zstd, gzip and crc32c codecs; chunk keys derived from the metadata, so no directory listing is needed (GCS or S3 over https), and a chunk that answers 404 reads as fill_value.
+formats: [zarr]
+containers: [http, s3]
+params:
+  t: {type: int, required: false, doc: "0-based timepoint to read; the array then has no t axis. Required when the array has more than one timepoint (one binding entry per timepoint; the error gives the range), not allowed when it has no t axis; a t axis of length 1 is dropped without it. A label gets no t when it has no t axis. Reason required in binding"}
+  c: {type: int, required: false, doc: "0-based channel to read; the array then has no c axis. Without it a c axis stays and crops are drawn across channels. An index the array does not have raises an error with its stored axes and shape; reason required in binding"}
+  axes: {type: str, required: false, doc: "the array's axes in stored order, as distinct letters from t c z y x with y and x among them (xyzt). Only for an array whose dimension_names are missing, wrong or not those letters: open then raises an error that shows the dimension_names and the shape. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zapbench-zebrafish-whole-brain-lightsheet]
+supersedes: null

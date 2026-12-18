@@ -1,0 +1,19 @@
+record: zenodo-11656716-infection-inspection-ecoli-cipro
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+  - snippet: png-tiff-zip-deflate64-glob-i927
+    urls: [https://zenodo.org/records/11656716/files/InfectionInspection.zip]
+    params: {glob: "ID*.png"}
+labels: []
+reasons:
+  - "png-tiff-zip-deflate64-glob-i927 instead of the draft's png-zip-canvas-glob-i323: all 49,061 image members of InfectionInspection.zip are compressed with Deflate64 (zip method 9 in the zip's directory), which zipfile refuses (NotImplementedError at open, as the match agent reports for both snippets tried) and io's member reading refuses too. This snippet reads the zip by range and inflates each member itself, checking it against the directory's size and CRC-32"
+  - "the members named ID<n>.png are of two formats, which no reader could see before one inflated them: PNGs (ID0.png, the record's sample) and uncompressed RGB TIFFs written by tifffile (first bytes II*; ID11128.png was the first one met). 37,987 of the 49,061 members are exactly 196,880 bytes, the size of that TIFF (272 bytes of header and tags, 196,608 of pixels). The snippet tells a member's format from its first bytes, not its name, and reads both into one array, since they agree in size, bit depth and colour. Of 63 planes read spread evenly through the name order (about every 831st, and the smallest and the largest members in the zip), 14 were PNGs and 49 TIFFs, every 196,880-byte member a TIFF and every other a PNG, all 256 x 256 8-bit RGB"
+  - "glob ID*.png: the record's layout lists ID0.png ... ID49060.png flat in the zip beside 1_Metadata.csv (1,611,919,751 B inflated, also Deflate64), which the pattern leaves out; it matches 49,061 members, the record's n_items"
+  - "no canvas param, unlike the draft: this snippet has none, since every file of an array must have the first file's size. The size is 256x256, not the draft's and the record's 64x64: the record's shape is from the dataset's README ('64x64 RGB images'), not from a header, and the files read through this snippet say 256 x 256, 8-bit RGB. A file of another size or kind would raise when it is read"
+  - "urls: the zip itself (the record's sample url without ::ID0.png), with the pattern in params.glob: a `<zip>::<glob>` url is expanded by io, whose member reading refuses method 9"
+  - "axes zcyx 49061 x 3 x 256 x 256 uint8 (the record's dtype is unknown): one image per z plane, R, G, B as c in file order. z is a stack of independent 2D images (record dimensionality 2D), in string order of the member names: ID0.png, ID1.png, ID10.png, ID100.png, ..., so plane k is not IDk.png"
+  - "channels: the record says two stains (Nile Red, DAPI) and does not say which RGB channel holds which. In the planes read, R and G hold signal and B is 0 everywhere; the snippet passes the three samples on as they are stored"
+  - "no labels bound: the record's annotations are per-image classifications in CSV tables (DATA_ANON.csv, 1_Metadata.csv: Sensitive / Resistant by Our_ID), not masks, boxes or points"
+  - "voxel size: the snippet reports None (the PNGs carry no calibration, the TIFFs state 1 pixel per unit without a unit, and the record has none: cells were resized)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,380 @@
+record: hf-heath-afm-lab-afmlevel-afm-levelling-masks
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 398a8c9f4e4ed4193e89904bf6d99d09c41cdeb6
+raw:
+  # raw 0: test, 128x128: 2 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [128, 128], count: 2}
+  # raw 1: test, 200x200: 29 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [200, 200], count: 29}
+  # raw 2: test, 256x256: 32 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [256, 256], count: 32}
+  # raw 3: test, 256x512: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [256, 512], count: 1}
+  # raw 4: test, 300x300: 30 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [300, 300], count: 30}
+  # raw 5: test, 400x400: 2 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [400, 400], count: 2}
+  # raw 6: test, 512x511: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [512, 511], count: 1}
+  # raw 7: test, 512x512: 51 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [512, 512], count: 51}
+  # raw 8: test, 512x1023: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [512, 1023], count: 1}
+  # raw 9: test, 512x1024: 6 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [512, 1024], count: 6}
+  # raw 10: test, 520x1024: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [520, 1024], count: 1}
+  # raw 11: test, 544x544: 2 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [544, 544], count: 2}
+  # raw 12: test, 800x800: 3 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [800, 800], count: 3}
+  # raw 13: test, 880x880: 2 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [880, 880], count: 2}
+  # raw 14: test, 1024x1024: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Image/test_image_{id}.tiff", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [1024, 1024], count: 1}
+  # raw 15: train, 128x128: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [128, 128], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 16: train, 128x256: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [128, 256], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 17: train, 200x200: 395 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [200, 200], count: 395, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 18: train, 200x300: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [200, 300], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 19: train, 231x256: 10 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [231, 256], count: 10, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 20: train, 250x250: 33 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [250, 250], count: 33, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 21: train, 256x255: 6 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [256, 255], count: 6, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 22: train, 256x256: 535 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [256, 256], count: 535, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 23: train, 256x511: 2 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [256, 511], count: 2, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 24: train, 256x512: 43 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [256, 512], count: 43, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 25: train, 300x300: 143 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [300, 300], count: 143, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 26: train, 304x1024: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [304, 1024], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 27: train, 400x400: 19 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [400, 400], count: 19, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 28: train, 500x500: 63 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [500, 500], count: 63, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 29: train, 512x511: 69 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [512, 511], count: 69, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 30: train, 512x512: 476 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [512, 512], count: 476, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 31: train, 512x1023: 2 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [512, 1023], count: 2, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 32: train, 512x1024: 100 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [512, 1024], count: 100, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 33: train, 520x1024: 1 file
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [520, 1024], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 34: train, 1024x1023: 24 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [1024, 1023], count: 24, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+  # raw 35: train, 1024x1024: 60 files
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Image/train_image_{id}.tiff", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [1024, 1024], count: 60, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+labels:
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [128, 128], count: 2}
+    pairs_with: 0
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [200, 200], count: 29}
+    pairs_with: 1
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [256, 256], count: 32}
+    pairs_with: 2
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [256, 512], count: 1}
+    pairs_with: 3
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [300, 300], count: 30}
+    pairs_with: 4
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [400, 400], count: 2}
+    pairs_with: 5
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [512, 511], count: 1}
+    pairs_with: 6
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [512, 512], count: 51}
+    pairs_with: 7
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [512, 1023], count: 1}
+    pairs_with: 8
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [512, 1024], count: 6}
+    pairs_with: 9
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [520, 1024], count: 1}
+    pairs_with: 10
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [544, 544], count: 2}
+    pairs_with: 11
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [800, 800], count: 3}
+    pairs_with: 12
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [880, 880], count: 2}
+    pairs_with: 13
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/test/test_data_sources.csv"]
+    params: {files: "Mask/test_mask_{id}.csv", column: new_name, pattern: "test_image_{id}.tiff", sizes: "Mask/test_mask_{id}.csv", size: [1024, 1024], count: 1}
+    pairs_with: 14
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [128, 128], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 15
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [128, 256], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 16
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [200, 200], count: 395, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 17
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [200, 300], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 18
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [231, 256], count: 10, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 19
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [250, 250], count: 33, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 20
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [256, 255], count: 6, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 21
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [256, 256], count: 535, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 22
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [256, 511], count: 2, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 23
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [256, 512], count: 43, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 24
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [300, 300], count: 143, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 25
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [304, 1024], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 26
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [400, 400], count: 19, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 27
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [500, 500], count: 63, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 28
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [512, 511], count: 69, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 29
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [512, 512], count: 476, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 30
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [512, 1023], count: 2, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 31
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [512, 1024], count: 100, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 32
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [520, 1024], count: 1, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 33
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [1024, 1023], count: 24, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 34
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+  - snippet: tiff-csv-grid-masks-manifest-i1059
+    urls: ["https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data/resolve/main/train/training_data_sources.csv"]
+    params: {files: "Mask/train_mask_{id}.csv", column: new_name, pattern: "train_image_{id}.tiff", sizes: "Mask/train_mask_{id}.csv", size: [1024, 1024], count: 60, exclude: ["0248", "0797", "0798", "0799", "0800", "0801", "0802", "0803", "0804", "0805", "0806", "0807", "0808", "0809", "0810", "0811"]}
+    pairs_with: 35
+    label_key: unknown-foreground-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-csv-grid-masks-manifest-i1059 on raw and labels instead of the draft's tiff-series-http and png-mask-csv-points-tiff-grid: the masks are CSV pixel grids (a headerless text file, a line per image row, a 0 or 1 per pixel), which png-mask-csv-points-tiff-grid refuses (it reads a table with columns x,y) and no other snippet reads; and the draft bound the record's one sample triplet, where the set is 2,165 pairs of differing size in folders that cannot be listed. This snippet names the files from the dataset's own tables, measures every mask when an array is opened and divides the rows by size. 2,149 of the 2,165 pairs are bound; the other 16 are no pairs (exclude, below)"
+  - "urls: the two tables that name the files, test/test_data_sources.csv (164 rows) and train/training_data_sources.csv (2,001 rows), each with the columns new_name, Source, Link, Data Reference, Paper Reference; the folders of a HuggingFace dataset repo cannot be listed (resolve/main/test/Mask/ answers 404, the tree/ page is not a directory index). resolve/ so that the files are below the manifest's folder, as the record's sample urls are. The train table is not valid UTF-8 (a cp1252 dash in a citation); the snippet reads it as a one-byte encoding, and the names are ASCII"
+  - "column new_name, pattern 'test_image_{id}.tiff' / 'train_image_{id}.tiff': new_name holds the image's file name (test_image_000.tiff ... test_image_163.tiff, train_image_0000.tiff ... train_image_2000.tiff), and the id is the number in it, which the image, the levelled image and the mask of one sample share (record: paired by index)"
+  - "files 'Image/<split>_image_{id}.tiff' on raw and 'Mask/<split>_mask_{id}.csv' on labels: the record's layout and sample urls. Every one of the 2,165 ids resolved to a mask, and every one of the 2,149 bound ids to an image (all were read)"
+  - "sizes 'Mask/<split>_mask_{id}.csv' on raw and labels alike: the rows are measured from the masks, which are half the bytes of their float32 images (59 MB for the test table, 764 MB for the train table, staged whole and then in the cache for the labels' reads). A raw and its label so divide the rows by the same measurements and hold the same ids in the same planes. It rests on each image having its mask's size (record: alignment same-grid), which the snippet checks whenever it reads an image: all 2,149 bound images were read whole and have their mask's height and width, are float32 and hold no NaN; all 2,149 masks were read whole and hold 0 and 1 only (75% of the pixels are 1; no mask is all 0, 33 are all 1)"
+  - "exclude on every train array (raw and label alike): 16 rows of the train table whose mask is not the size of its image, so that it cannot be that image's mask: train_image_0248.tiff is 512x512 and train_mask_0248.csv 256x256; train_image_0797 to 0802 are 400x400 and their masks 250x250; train_image_0803 to 0811 are 400x400 and their masks 512x1024 (found by reading every image of the unexcluded binding: the snippet refuses such an image when it is read and names its id). They are left out so that a crop never lands on a plane that raises; their images have no label in this dataset"
+  - "size and count: the files of the test table measure 15 sizes, height x width (files): 128x128 (2), 200x200 (29), 256x256 (32), 256x512 (1), 300x300 (30), 400x400 (2), 512x511 (1), 512x512 (51), 512x1023 (1), 512x1024 (6), 520x1024 (1), 544x544 (2), 800x800 (3), 880x880 (2), 1024x1024 (1); those of the train table, without the 16 excluded rows, 21: 128x128 (1), 128x256 (1), 200x200 (395), 200x300 (1), 231x256 (10), 250x250 (33), 256x255 (6), 256x256 (535), 256x511 (2), 256x512 (43), 300x300 (143), 304x1024 (1), 400x400 (19), 500x500 (63), 512x511 (69), 512x512 (476), 512x1023 (2), 512x1024 (100), 520x1024 (1), 1024x1023 (24), 1024x1024 (60) (the snippet's own listing when size is left out; the excluded rows were 1 of 256x256, 6 of 250x250 and 9 of 512x1024 by their masks). An array has one shape, so there is one raw and one label per table and size, 164 + 1,985 = 2,149 files, every bound row in exactly one array: each plane is its file, nothing is added or cropped. count is the listed file count; open fails if the manifest or a file's size (both on the repo's main branch) changes it, instead of shifting z"
+  - "raw 0 is the test table's 128x128 array, whose plane 0 is the record's sample test_image_147.tiff (plane 1 is test_image_148.tiff), so smoke's patch is the sample the record describes"
+  - "no dtype param: the masks hold 0 and 1 and are read as uint8 with the values as stored (0 background, 1 foreground, the record's classes); the raw is float32 as the files are (record: float32, heights in nm). smoke warns that the labels' uint8 is not the record's dtype 'unknown': the record could not name a dtype for text"
+  - "label_key unknown-foreground-semantic and segmentation_type binary (from the draft): annotations.source is mixed -> unknown; classes are background/foreground -> foreground; encoding binary -> semantic"
+  - "the levelled images (record role target, Levelled/<split>_levelled_{id}.tiff, float32) are not bound: they are a second image of each sample, not a label, and a label array is of an integer type. The snippet reads them with files 'Levelled/<split>_levelled_{id}.tiff' if a binding wants them as raws"
+  - "voxel size: none; record voxel_size_nm is null, the TIFFs carry no resolution tags and the tables give no scan size"
+  - "the file urls are made by the snippet and are not binding urls: `harness fetch` and the stage's prefetch stage the two tables only, and the images and masks are read when they are asked for (README, Known limits). Opening the binding asks HuggingFace for every mask (a HEAD each, and a GET the first time), and HuggingFace limits an address to 3,000 file requests in five minutes, which the harness waits out as the 429 says: with the masks already in the cache, smoke of this binding took half a minute in a fresh window and 4.5 minutes in a used one, and reading all 2,149 pairs (1.6 GB of images the first time) 10 to 13 minutes"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

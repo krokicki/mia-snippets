@@ -1,0 +1,36 @@
+record: s-biad2441-human-fetal-lung-lightsheet-airway-masks
+record_commit: 944aa569a6533933f2b75b3d1e1dd2ab2f1ec8b1
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Biomarker/SM8_Epcam.tif
+    params:
+      axes: zyx
+labels:
+  - snippet: tiff-lobe-masks-obj-bbox-tiff-grid-i832
+    urls:
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Biomarker/SM8_Epcam.tif
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mask/SM8_LL.tif
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mask/SM8_LU.tif
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mask/SM8_RL.tif
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mask/SM8_RM.tif
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mask/SM8_RU.tif
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mesh/SM8_LL.obj
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mesh/SM8_LU.obj
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mesh/SM8_RL.obj
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mesh/SM8_RM.obj
+      - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/441/S-BIAD2441/Files/Lung%20Files/SM8/Mesh/SM8_RU.obj
+    params:
+      voxel_um: [3.0, null, null]
+    pairs_with: 0
+    label_key: proofread-airway_epithelium-semantic
+    segmentation_type: binary
+reasons:
+  - "raw axes zyx, as in the draft: SM8_Epcam.tif is an ImageJ stack whose 215 pages are tagged as frames (tifffile TYX) but are the light-sheet z steps (record alignment_notes; its Imaris OME block says SizeZ 215)"
+  - "label with tiff-lobe-masks-obj-bbox-tiff-grid-i832 (the draft's tiff-zip-member-timepoint read each mask on its own 7 um grid, 47x87x59 for SM8_LL): urls are the image, read for its grid only (zyx 215x938x903; ImageJ unit micron, spacing 4.0, 1.625 um in y and x), the five lobe masks Mask/SM8_{LL,LU,RL,RM,RU}.tif (uint8 0/255, 7 um isotropic by their ImageJ headers) and the mesh of the same name for each, Mesh/SM8_*.obj. The label is their union on the image grid, uint8, 255 = airway epithelium as in the files and the record's classes; 2.43% of the volume (4,427,755 voxels)"
+  - "the placement on the mask side is proven, not assumed: filling Mesh/SM8_LL.obj and SM8_RU.obj at the points bounding-box minimum + (i + 0.5, j + 0.5, k + 0.5) x 7 um (x the column, y the row, z the page) gives Mask/SM8_LL.tif and SM8_RU.tif voxel for voxel (29,929 and 11,909 voxels, none differing; Dice 0.94 and 0.92 when sampled at + 0 instead). So mask voxel (k, j, i) covers the mesh frame from minimum + 7 (i, j, k), with no doubt left about its start, and the snippet checks for every mask that its sizes are its mesh's extents / 7 rounded up (59, 87, 47 for LL)"
+  - "voxel_um [3.0, null, null]: the meshes were drawn with a z step of 3.0 um, not the 4.0 um of the image's header (ImageJ spacing 4.0, OME PhysicalSizeZ 4.000); y and x are the header's 1.625 um. Measured on all of SM8_Epcam.tif with the five masks placed, as the correlation r of log intensity with the label and the mean EpCAM inside the label (outside: 382 to 426): z step 2.8 um r 0.436; 2.9 0.477; 2.95 0.486; 3.0 0.482 (inside 2591); 3.05 0.466; 3.1 0.445; 3.5 0.269; 4.0 0.149 (inside 948). At 3.0 the outlines lie on the airway walls in planes 60, 100 and 130; at 4.0 they lie beside them. The study text says z steps are typically 3 um. Which of the two is the physical step is not decided here: the label's voxel_size_nm is the image header's, as the raw's is"
+  - "no flip (the param is left out), measured as the issue asked: with z step 3.0, r and mean EpCAM inside the label are 0.482 / 2591 for the frame as stored, 0.157 / 990 with z mirrored, 0.100 / 698 with y, 0.151 / 936 with x; for SM8_LL alone 0.273 / 2904 against 0.111 / 1216, 0.021 / 432 and 0.099 / 1129. In-plane scale and origin as stated: r peaks at the header's 1.625 um (0.457 at 1.6, 0.448 at 1.65) and at a shift of 0 in x (0.481 at +-3.5 um, 0.477 at +-7); it is flat between 0 and +3.5 um in y (0.482, 0.483; 0.479 at -3.5, 0.480 at +7) and between 0 and +7 um in z (0.482, 0.486 at +3.5, 0.484 at +7; 0.473 at -3.5), under one mask voxel, and 0 is kept"
+  - "what the label leaves out: the five lobe masks are the lobar airways only. Filled at 7 um, about a quarter of the whole-lung mesh Mesh/SM8_FULL.obj (32,775 of 129,423 voxels: the trachea and the main bronchi, down to where each lobar bronchus leaves) lies in no lobe mask, so those airways are background in this label although they are EpCAM-bright airway epithelium. The deposit has no mask of them; SM8_FULL.obj is served at its url and named in Files list_Meshes.tsv but is not in the Mesh/ directory index"
+  - "label_key proofread-airway_epithelium-semantic, segmentation_type binary: unchanged from the draft (annotations.source proofread; class id 255 'airway epithelium'; encoding binary)"

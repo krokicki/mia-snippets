@@ -1,0 +1,95 @@
+record: bbbc031-synthetic-24-well-plate-phenotypes
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 489093bb5a61d1691b0888c6cc6c65eee40da31a
+raw:
+- snippet: tiff-png-rgb-zip-canvas-glob-i418
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_dataset.zip
+  params:
+    glob: BBBC031_v1_dataset/Images/*_CELLMASK.png
+    key: (.+)_CELLMASK\.\w+
+labels:
+- snippet: tiff-png-zip-canvas-glob-i393
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_dataset.zip
+  params:
+    glob: BBBC031_v1_dataset/Masks/*_CELLMASK.tiff
+    key: (.+)_CELLMASK\.\w+
+  pairs_with: 0
+  label_key: auto_pred-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-canvas-glob-i393
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_dataset.zip
+  params:
+    glob: BBBC031_v1_dataset/Masks/*_NUCLMASK.tiff
+    key: (.+)_NUCLMASK\.\w+
+  pairs_with: 0
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: csv-points-zip-image-key-i753
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_DatasetGroundTruth.csv
+  params:
+    images:
+    - https://data.broadinstitute.org/bbbc/BBBC031/BBBC031_v1_dataset.zip
+    glob: BBBC031_v1_dataset/Images/*_CELLMASK.png
+    key: (.+)_CELLMASK\.\w+
+    image_column: ImageName
+    x_column: LocationX
+    y_column: LocationY
+    value_column: CellIdx
+    outside: clip
+  pairs_with: 0
+  label_key: auto_pred-cell-points
+  segmentation_type: instance
+reasons:
+- >-
+  raw and the two mask labels: the draft's, unchanged (they pass smoke): the 216 RGB PNGs of
+  BBBC031_v1_dataset/Images/ read by tiff-png-rgb-zip-canvas-glob-i418 as zcyx (216, 3, 950, 950), and the
+  950x950 binary TIFFs of BBBC031_v1_dataset/Masks/ (<image>_CELLMASK.tiff, <image>_NUCLMASK.tiff, values 0/255)
+  read by tiff-png-zip-canvas-glob-i393 as (216, 950, 950), which presents uint8 as uint16 with the values
+  unchanged (hence smoke's dtype warning). The image PNGs themselves carry a _CELLMASK suffix (record notes). The
+  key's capture group is the image stem (ProcessPlateSparse_w<well>_s<site>_z1_t1) without the suffix and
+  extension, so the raw and the labels are in one order. canvas is not given: all files are 950x950 and the
+  snippets measure it. label_key: annotations.source automatic -> auto_pred; cell / nucleus from the file names;
+  encoding binary -> semantic. Measured on 36 of the images: _CELLMASK is 0 on every pixel of _NUCLMASK (0 of
+  448,434 nucleus pixels), so the cell mask is the cell body around its nucleus, without it
+- >-
+  points label: the draft's tiff-points-table-image-id-i419 does not split a semicolon-separated table and its
+  images are TIFFs named by the table; csv-points-zip-image-key-i753 reads
+  BBBC031_v1_DatasetGroundTruth.csv (8,640 rows, 11 columns separated by ';', told from the header line, so no
+  delimiter param) onto the planes of the raw
+- >-
+  images, glob and key of the points label are the raw's urls, glob and key: the snippet orders its planes by the
+  same key as tiff-png-rgb-zip-canvas-glob-i418 (216 planes, 950x950 from the PNG headers), so plane k of the
+  label is plane k of raw 0. The key is also what joins a row to its picture: ImageName holds the image's file
+  stem without _CELLMASK and the extension (ProcessPlateSparse_wA04_s04_z1_t1 for
+  Images/ProcessPlateSparse_wA04_s04_z1_t1_CELLMASK.png, plane 30), which is the key's capture group. All 216
+  names of the table are keys of the 216 pictures, 40 rows each. Without the key the open raises with the
+  table's names and the file names side by side
+- >-
+  image_column ImageName, x_column LocationX, y_column LocationY: the table's columns for the picture and the
+  point (the snippet lists the columns and what they hold when one is missing). LocationX is the column and
+  LocationY the row of the pixel: read so, all 8,640 points lie on the nucleus mask (NUCLMASK > 0) of their
+  image; with x and y exchanged 2.5 % do (7 images, 280 points)
+- >-
+  value_column CellIdx, segmentation_type instance: CellIdx is the table's own number of the cell in its image
+  (1..40 in every image, in row order), so a point's pixel holds the id by which the table's other columns
+  (ProcessID 1..7, colour and shape parameters) are looked up. No two rows share a pixel: 8,640 marked pixels
+- >-
+  origin left at 0 and outside clip: LocationX and LocationY are whole numbers 1..950 on 950-pixel axes, which
+  looks like a count from 1, but measured against the nucleus masks the value as written is the 0-based index of
+  the nucleus's centre pixel: for 1,355 isolated nuclei of 36 images, coordinate minus the centre of the
+  nucleus's bounding box is 0.0 or 0.5 and never negative (x: 670 at 0.0, 683 at 0.5, 2 at 1.0; y: 659, 695,
+  1), mean 0.25 in x and 0.26 in y, against -0.75 with 1 subtracted (origin 1). So nothing is subtracted, and the 26 points with x or y of 950 (13
+  and 13, in 26 images) are centred one pixel past the right or bottom edge of a nucleus that the edge cuts:
+  clip draws them on the edge pixel beside them (column or row 949), where all 26 lie on their nucleus mask. No
+  point is farther out, which the snippet checks
+- >-
+  rounding left at floor: every coordinate is a whole number, so floor and round agree. no radius or disc: the
+  table gives a location per cell, not an extent, so a point marks one pixel; 0 is 'no point here'. label_key
+  auto_pred-cell-points: the record's points-table of simulated cells (ground truth of the simulation, source
+  automatic)
+- >-
+  voxel size: the table and the PNGs state none (simulated images), so voxel_size_nm is None

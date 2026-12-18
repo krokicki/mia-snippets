@@ -1,0 +1,98 @@
+record: rodare-4030-widefield-confocal-nuclei-pairs
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 8b97ac45cb75723491c2f46b4d10058858e0437b
+# The registered patch pairs of the record's .npz files: raw 2k is a widefield patch and raw 2k + 1 the confocal
+# patch registered to it (the same index of the other array of the same file). Two patches of each file.
+raw:
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/val.npz
+  params: {key: w, index: 0}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/val.npz
+  params: {key: c, index: 0}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/val.npz
+  params: {key: w, index: 279}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/val.npz
+  params: {key: c, index: 279}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/test.npz
+  params: {key: w, index: 0}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/test.npz
+  params: {key: c, index: 0}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/test.npz
+  params: {key: w, index: 559}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/test.npz
+  params: {key: c, index: 559}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/train.npz
+  params: {key: w, index: 0}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/train.npz
+  params: {key: c, index: 0}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/train.npz
+  params: {key: w, index: 4472}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/train.npz
+  params: {key: c, index: 4472}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/confocal_widefield.npz
+  params: {key: w_img, index: 300, axes: pyxz}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/confocal_widefield.npz
+  params: {key: c_img, index: 300, axes: pyxz}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/confocal_widefield.npz
+  params: {key: w_img, index: 599, axes: pyxz}
+- snippet: npz-patch-volume-i878
+  urls:
+  - https://rodare.hzdr.de/record/4030/files/confocal_widefield.npz
+  params: {key: c_img, index: 599, axes: pyxz}
+labels: []
+reasons:
+- 'npz-patch-volume-i878 for the .npz arrays: each is one 4-D array of an .npz at a plain URL with an axis of
+  independent patches (train/val/test.npz w and c, float32 (n, 40, 128, 128); confocal_widefield.npz w_img and
+  c_img, float64 (600, 128, 128, 40)), which the draft left unbound: npy-volume-i633 has no letter for a patch
+  axis and npz-image-zip-member-krokicki-120 reads 2-D images only. One patch is one zyx array, read by range.'
+- 'key: the record names the members (w.npy = widefield, c.npy = registered confocal; w_img.npy and c_img.npy in
+  confocal_widefield.npz), and the snippet''s error without a key lists the same arrays with dtype and shape.'
+- 'index: the patch along the first axis; w and c of one file take the same index (record: patch i of c pairs
+  with patch i of w). Two patches per file are bound here: 0 and 279 of val (559 patches), 0 and 559 of test
+  (560), 0 and 4472 of train (4473, the last one, 11.7 GB into each array), 300 and 599 of confocal_widefield
+  (600; its patch 0 is background without a nucleus). Every other patch binds the same way with its index.'
+- 'axes: none for train/val/test, whose arrays are (patch, z, y, x) as the record says (shape (N, 40, 128, 128)),
+  the snippet''s default pzyx for a 4-D array. axes pyxz for confocal_widefield.npz: its arrays are
+  (600, 128, 128, 40), z last (record axes yxz); the snippet hands the patch on as zyx (40, 128, 128), so these
+  shapes read [40, 128, 128] where the record''s read [128, 128, 40].'
+- 'The confocal patches are listed under raw (from the draft): the record gives them role target (a restoration
+  pair), they are images and not segmentations, so no labels entry, label_key or segmentation_type applies.'
+- 'The draft''s two TIFF z-stacks (Widefield-20x.zip and Confocal-20x.zip, field G05_s8, through
+  tiff-zip-channel-files-krokicki-104 with key ZStep_(?P<z>\d+)/) passed smoke as drafted and are a matter for
+  the dataset''s binding. They are left out of this example: beside 2048 x 2048 planes the 128 x 128 patches
+  would get no test crop, and this example is the binding the new snippet is tested on.'
+- 'dtype: float32 and float64 values between 0 and 1 as stored (the record: normalized to 0-1); nothing is
+  rescaled.'
+- 'voxel size: none from the files (.npy carries none); the record gives 341.3 nm in x and y and 700 nm in z
+  for the patches.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

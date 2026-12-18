@@ -1,0 +1,10 @@
+name: png-series-glob-i677
+spec_version: 1
+summary: A numbered series of grey PNG files (bit depth 8 or 16) over HTTP, one file per z plane, as zyx with the stored values unchanged (each url a file or a `<dir>/::<glob>` over one folder's index, files in number order, urls concatenated in order; access plane), for a host that drops and cuts connections over a pass of hundreds of files. What image-tiles-glob-i403 presents of such files, read as tiff-series-glob-checked-i584 reads its TIFFs - requests that fail in transit (timeouts, dropped connections, a server that disconnects, proxy or gateway errors, 5xx, 429, 408, a body shorter than the file's size) are tried 8 times over three minutes, for the directory index and for each file, and an error that stays names its url. Every file is walked chunk by chunk before it is decoded - a file that ends before a chunk it announces or before its IEND raises ShortFile with the url, the size that came and the chunk wanted instead of the decoder's 'input stream too small'.
+formats: [png]
+containers: [http]
+params:
+  count: {type: int, required: false, doc: "the number of files (z planes) the urls must stand for, from a complete listing (`harness list <glob url>`, or the count of the raw series the array pairs with). Open fails on another number and says how many files it found, the first and last of them and which numbers no file carries, so a changed listing is noticed instead of shifting z. Without it the count is whatever the globs match; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [empiar-13356-human-liver-vem]
+supersedes: null

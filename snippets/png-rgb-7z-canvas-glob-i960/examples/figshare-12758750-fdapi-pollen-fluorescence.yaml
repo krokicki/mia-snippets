@@ -1,0 +1,49 @@
+record: figshare-12758750-fdapi-pollen-fluorescence
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: e14e872e0e19fcbaff0df36cc42e1158c9a1f17e
+raw:
+  # raw 0: Actinidia deliciosa, 10,312 crops, 9,619 of them 41x41
+  - snippet: png-rgb-7z-canvas-glob-i960
+    urls: ["https://ndownloader.figshare.com/files/24144923"]
+    params: {members: "dataset/Actinidiadeliciosa/*.png", canvas: [41, 41], count: 10312}
+  # raw 1: Clivia miniata, 2,107 crops, 1,837 of them 81x81
+  - snippet: png-rgb-7z-canvas-glob-i960
+    urls: ["https://ndownloader.figshare.com/files/24144923"]
+    params: {members: "dataset/Cliviaminiata/*.png", canvas: [81, 81], count: 2107}
+  # raw 2: Corylus avellana, 19,563 crops, 17,879 of them 51x51
+  - snippet: png-rgb-7z-canvas-glob-i960
+    urls: ["https://ndownloader.figshare.com/files/24144923"]
+    params: {members: "dataset/Corylusavellana/*.png", canvas: [51, 51], count: 19563}
+  # raw 3: Magnolia stellata, 3,055 crops, 2,800 of them 51x51
+  - snippet: png-rgb-7z-canvas-glob-i960
+    urls: ["https://ndownloader.figshare.com/files/24144923"]
+    params: {members: "dataset/Magnoliastellata/*.png", canvas: [51, 51], count: 3055}
+  # raw 4: Malus domestica, 5,504 crops, 4,843 of them 61x61
+  - snippet: png-rgb-7z-canvas-glob-i960
+    urls: ["https://ndownloader.figshare.com/files/24144923"]
+    params: {members: "dataset/Malusdomestica/*.png", canvas: [61, 61], count: 5504}
+  # raw 5: Olea europaea (the folder is spelt Oleaeuropea), 6,567 crops, 6,185 of them 41x41
+  - snippet: png-rgb-7z-canvas-glob-i960
+    urls: ["https://ndownloader.figshare.com/files/24144923"]
+    params: {members: "dataset/Oleaeuropea/*.png", canvas: [41, 41], count: 6567}
+  # raw 6: Quercus suber, 8,372 crops, 7,486 of them 59x59
+  - snippet: png-rgb-7z-canvas-glob-i960
+    urls: ["https://ndownloader.figshare.com/files/24144923"]
+    params: {members: "dataset/Quercussuber/*.png", canvas: [59, 59], count: 8372}
+  # raw 7: Solanum lycopersicum, 7,097 crops, 6,678 of them 41x41
+  - snippet: png-rgb-7z-canvas-glob-i960
+    urls: ["https://ndownloader.figshare.com/files/24144923"]
+    params: {members: "dataset/Solanumlycopersicum/*.png", canvas: [41, 41], count: 7097}
+labels: []
+reasons:
+  - "png-rgb-7z-canvas-glob-i960 instead of the draft's image-tiles-7z-glob-i117: the record's one data URL is a solid 7z archive (dataset.7z, 202,648,797 bytes, one LZMA2 folder of 203,347,631 bytes) of 62,577 RGB uint8 PNGs, one cropped pollen grain each, whose height and width differ within every species folder (record shape_varies: true; 30 to 69 distinct sizes per folder). image-tiles-7z-glob-i117 needs every file of an array to have the first file's shape and fails at read (the issue's error at dataset/Actinidiadeliciosa/Actnidiadeliciosa05157.png, 41x41 after the 39x41 first file). This snippet parses the same container and puts each image unchanged in the centre of a z plane of one canvas. It reads the IHDR of every matched member at open, so the sizes below are its own statement, and an image that did not fit would fail at open, not at crop or stage"
+  - "urls: the archive's plain url (record data.download_url), with the pattern in params.members, as in the draft; no member of a solid 7z can be had by range, so the 203 MB archive is fetched whole, once per job, and unpacked once for the eight arrays"
+  - "one raw array per species folder, as in the draft, with the draft's globs: the grains of one species were cut to one nominal size (41, 51, 59, 61 or 81 pixels square), so a canvas per folder holds each grain with almost no fill, and the folder name, the record's only annotation (the class), stays the array. The member names in dataset/Actinidiadeliciosa/ are spelt Actnidiadeliciosa and the folder of Olea europaea is spelt Oleaeuropea; the globs match by folder. z is the order of the member names, a stack of independent crops (record dimensionality 2D), not depth"
+  - "canvas on every raw: the smallest canvas that holds the folder's images, as the snippet's error without canvas states it, e.g. for raw 0 'the 10312 images are 29 to 41 pixels high and 28 to 41 wide (height x width; 9619 are 41x41, the most common size; 1 fit 32x32, 10312 fit 64x64) ... the smallest canvas that holds them all is canvas: [41, 41]'. In every folder it is the size most of the images have: [41, 41] for raws 0, 5 and 7 (9,619 of 10,312, 6,185 of 6,567 and 6,678 of 7,097 images are that size), [81, 81] for raw 1 (1,837 of 2,107), [51, 51] for raws 2 and 3 (17,879 of 19,563 and 2,800 of 3,055), [61, 61] for raw 4 (4,843 of 5,504) and [59, 59] for raw 6 (7,486 of 8,372). The other 5,250 images are smaller on one or both sides, 26 pixels at the least, and sit in the centre of their plane"
+  - "every plane of those 5,250 images is padded: the image's pixels are unchanged and the rest of the plane is the fill, 0 in all three channels (fill left at its default: the images are fluorescence on a black background). The fill is 1.2% of the eight arrays (0.7% to 1.9% per array) and is not data. Nothing is cropped or resampled. No skip_larger or skip_fitting: every image of a folder fits its canvas and is in its array, 62,577 in all"
+  - "count on every raw: the number of planes each folder has now (10312, 2107, 19563, 3055, 5504, 6567, 8372, 7097, the counts of the record's tree), so that a changed archive fails at open instead of shifting z"
+  - "axes zcyx, uint8, c = the PNG's R, G and B samples as stored (colour type 2, 8 bits; record axes yxs, channels 3: FDA fluoresces green and PI red in one colour camera image). All 62,577 files are of that kind; the snippet checks it at open"
+  - "no labels, as in the draft: the record's only annotation is a species class per image given by the folder name, which the binding format does not represent as an array; it is kept apart by array here"
+  - "voxel size: none. The snippet reports None (the PNGs have no pHYs chunk, and one would be a print density) and the record's voxel_size_nm is null (no pixel size found in the paper or the figshare record)"
+  - "the planes are 41 to 81 pixels on a side, smaller than the crop size, so the harness crops each plane whole: one grain per crop"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

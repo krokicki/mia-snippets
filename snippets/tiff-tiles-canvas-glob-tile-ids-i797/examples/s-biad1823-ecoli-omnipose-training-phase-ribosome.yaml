@@ -1,0 +1,163 @@
+record: s-biad1823-ecoli-omnipose-training-phase-ribosome
+record_commit: 7e5ba4568d1cfb452815f0a8c963b1a85f81a851
+snippets_commit: 627b81f16a28d9d30f9e48abcbb210755db5f507
+raw:
+  # raw 0: phase/11_TM1_5uM, 204 files of 750x900 (3 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/11_TM1_5uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [750, 900], count: 204, dtype: float64}
+  # raw 1: phase/14_CecA_10uM, 220 files of 1000x900 (3 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/14_CecA_10uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [1000, 900], count: 220, dtype: float64}
+  # raw 2: phase/15_LL-37_20uM, 92 files of 1000x1200 (4 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/15_LL-37_20uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [1000, 1200], count: 92, dtype: float64}
+  # raw 3: phase/1_PR-39_4uM, 98 files of 800x1200 (4 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/1_PR-39_4uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [800, 1200], count: 98, dtype: float64}
+  # raw 4: phase/2_DJK-5_5uM, 29 files of 833x1200 (4 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/2_DJK-5_5uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [833, 1200], count: 29, dtype: float64}
+  # raw 5: phase/3_Indo_25uM, 36 files of 1000x900 (3 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/3_Indo_25uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [1000, 900], count: 36, dtype: float64}
+  # raw 6: phase/5_LL-37_2uM, 160 files of 1000x1200 (4 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/5_LL-37_2uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [1000, 1200], count: 160, dtype: float64}
+  # raw 7: phase/9_Tac1_1.2uM, 24 files of 1000x900 (3 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/9_Tac1_1.2uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [1000, 900], count: 24, dtype: float64}
+  # raw 8: ribo/11_TM1_5uM, 125 files of 850x1200 (4 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_ribo/11_TM1_5uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [850, 1200], count: 125, dtype: float64}
+  # raw 9: ribo/14_CecA_10uM, 247 files of 850x1200 (4 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_ribo/14_CecA_10uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [850, 1200], count: 247, dtype: float64}
+  # raw 10: ribo/15_LL-37_20uM, 125 files of 850x1200 (4 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_ribo/15_LL-37_20uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [850, 1200], count: 125, dtype: float64}
+  # raw 11: ribo/1_PR-39_4uM, 95 files of 850x1200 (4 trench tiles 300 px wide)
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_ribo/1_PR-39_4uM/train_[0-9][0-9][0-9][0-9][0-9].tif"
+    params: {canvas: [850, 1200], count: 95, dtype: float64}
+labels:
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/11_TM1_5uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [750, 900], count: 204, dtype: uint16, tile_width: 300}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/14_CecA_10uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [1000, 900], count: 220, dtype: uint16, tile_width: 300}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/15_LL-37_20uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [1000, 1200], count: 92, dtype: uint16, tile_width: 300}
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/1_PR-39_4uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [800, 1200], count: 98, dtype: uint16, tile_width: 300}
+    pairs_with: 3
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/2_DJK-5_5uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [833, 1200], count: 29, dtype: uint16, tile_width: 300}
+    pairs_with: 4
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/3_Indo_25uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [1000, 900], count: 36, dtype: uint16, tile_width: 300}
+    pairs_with: 5
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/5_LL-37_2uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [1000, 1200], count: 160, dtype: uint16, tile_width: 300}
+    pairs_with: 6
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_phase/9_Tac1_1.2uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [1000, 900], count: 24, dtype: uint16, tile_width: 300}
+    pairs_with: 7
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_ribo/11_TM1_5uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [850, 1200], count: 125, dtype: uint16, tile_width: 300}
+    pairs_with: 8
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_ribo/14_CecA_10uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [850, 1200], count: 247, dtype: uint16, tile_width: 300}
+    pairs_with: 9
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_ribo/15_LL-37_20uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [850, 1200], count: 125, dtype: uint16, tile_width: 300}
+    pairs_with: 10
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-tiles-canvas-glob-tile-ids-i797
+    urls:
+      - "https://www.ebi.ac.uk/biostudies/files/S-BIAD1823/training_data_omnipose_microwells_wide-trench/training_data_omnipose.zip::training_data_omnipose_retraining_wide_trenches_ribo/1_PR-39_4uM/train_[0-9][0-9][0-9][0-9][0-9]_masks.tif"
+    params: {canvas: [850, 1200], count: 95, dtype: uint16, tile_width: 300}
+    pairs_with: 11
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "snippet tiff-tiles-canvas-glob-tile-ids-i797 instead of the draft's tiff-tiles-canvas-glob: it reads the same files the same way (zip member glob over the deflated 2.2 GB zip, one single-page YX float64 TIFF per z plane, no file read at open) and adds tile_width, which makes the mask ids unique within a plane. The draft's snippet returns the ids as stored, where an id is a different cell in every trench tile (the draft's KNOWN DEFECT)"
+  - "tile_width 300 on labels: every file is a row of trench images 300 px wide (3 in the folders 900 wide, 4 in those 1200 wide), each segmented by itself with ids from 1. Seen in the pixels: the raws show the image seams at columns 300, 600 and 900 and one trench per tile, some tiles being mirrored or repeated copies of another; in 120 masks (12 spread through each of 10 folders, 432 tiles) the ids of every non-empty tile are exactly 1..n with no gap, no id has more than one 4-connected piece within its tile except five 1-2 px crumbs, and 3 tiles are empty (phase/15_LL-37_20uM train_00048: ids per tile 36, 0, 34, 0). The snippet returns id k of tile t as t * 1000 + k (tile 0 unchanged), so value // 1000 is the tile and value % 1000 the file's id"
+  - "tile offsets and not one id per connected component: cells of neighbouring tiles touch across a seam (phase/1_PR-39_4uM: 23 seam rows where different ids meet; phase/2_DJK-5_5uM: 47 seam rows where the same id continues into the next tile; in phase/1_PR-39_4uM train_00051 id 1 of tiles 0 and 1 is a cell at the tile edge and its mirrored copy, 804 px each, one piece of 1608 px), so components would join two cells there, and they would split the five cells with a crumb. On 7 planes read through the snippet (phase 11_TM1 z0, 15_LL-37 z46, 1_PR-39 z49, 2_DJK-5 z14; ribo 14_CecA z123, 15_LL-37 z62, 1_PR-39 z47) the files hold 36-82 ids with median 2-4 pieces each, and the snippet 70-289 ids of exactly one piece each"
+  - "tile_id_step not given (1000): the largest id of a tile is 92 in the masks looked at; the snippet raises on a tile with an id of 1000 or more instead of letting two tiles share an id. The largest id returned is 3 * 1000 + 92, within uint16"
+  - "one raw and one label array per folder (8 phase, 4 ribo): the files of a folder have one size and the folders differ. canvas is each folder's file size, so no plane is padded: P/11_TM1 750x900, P/14_CecA 1000x900, P/15_LL-37 1000x1200, P/1_PR-39 800x1200, P/2_DJK-5 833x1200, P/3_Indo 1000x900, P/5_LL-37 1000x1200, P/9_Tac1 1000x900, all ribo folders 850x1200. Checked for every file: the zip directory gives each folder's raws and masks one uncompressed size, height x width x 8 + 272 bytes (5,400,272 for 750x900). canvas is given although the snippet would take the first file's size, because with canvas and dtype it opens an array without reading a file (the host dropped connections under many requests in an earlier round)"
+  - "urls use train_[0-9][0-9][0-9][0-9][0-9].tif and train_[0-9][0-9][0-9][0-9][0-9]_masks.tif because train_*.tif also matches the _masks.tif files; both globs sort by the same five digits, and in the zip's listing mask k is the raw k's name with _masks for every file of all 12 folders. count pins each folder's pair count (863 phase pairs, 592 ribo pairs), so a changed listing cannot shift z"
+  - "labels dtype uint16: the masks are whole-number float64 ids (record: 'Integer cell IDs stored as float64'); a label array must be an integer type, and the snippet raises on a value that is not a whole number in range. smoke therefore warns that uint16 is not the record's float64"
+  - "raw dtype float64: it is the dtype the files have (every raw's uncompressed size in the zip directory is height x width x 8 + 272 bytes, and the raws read are float64), so nothing is converted (whole numbers up to 46,336 in the 6 raws looked at); a file of another dtype is returned as float64 only if that keeps every value, else the read raises. It is given so that open reads no file: without it the 12 raw arrays cost one member each at open, 17.5 MB together, and the crop job of this snippet's first test met its byte cap after 4 crops (21.6 MB fetched). With it open costs the zip directory alone and a plane 0.8 to 2.2 MB. 5 of those 6 raws end in rows of 0 (the last 200 of the 1000 rows of phase/15_LL-37_20uM train_00048, 10 to 50 rows in the others): that fill is in the files, not added by the snippet"
+  - "label_key unknown-cell-instance (from the draft): annotations.source is mixed (Omnipose output curated by hand) -> unknown; the masks mark E. coli cells -> cell; record encoding instance-ids, which now holds within a plane -> instance"
+  - "z is the order of the file names within a folder, not depth: every plane is its own training image, and many tiles recur, mirrored or not, within a plane and between planes"
+  - "voxel size: none in the TIFF headers; the record gives 65 nm in x and y from the paper"
+  - "microwell folder (record arrays 2 and 3) is not bound: LL-37_treated has TIFF raws with PNG masks, indolicidin_treated masks have values in [0, 1] of unverified meaning, and bthai/serratia/wiggins/A22/5I_crop are undocumented and possibly of other species and pixel size (record notes). Not read by this snippet's test"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

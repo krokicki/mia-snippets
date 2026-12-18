@@ -1,0 +1,99 @@
+record: zenodo-6637357-tomotwin-simulated-tomograms
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 407f5b15416b970a8ff027bfa0304454eb6e9d7e
+raw:
+- snippet: mrc-targz-member-krokicki-161
+  urls:
+  - https://zenodo.org/records/6637357/files/tomo_simulation_gen.tar.gz
+  params: {}
+labels:
+- snippet: tem-simulator-points-mrc-targz-i896
+  urls:
+  - https://zenodo.org/records/6637357/files/tomo_simulation_gen.tar.gz
+  params:
+    table: coords/1avo_coords.txt
+  pairs_with: 0
+  label_key: auto_pred-1avo-points
+  segmentation_type: instance
+- snippet: tem-simulator-points-mrc-targz-i896
+  urls:
+  - https://zenodo.org/records/6637357/files/tomo_simulation_gen.tar.gz
+  params:
+    table: coords/1e9r_coords.txt
+  pairs_with: 0
+  label_key: auto_pred-1e9r-points
+  segmentation_type: instance
+- snippet: tem-simulator-points-mrc-targz-i896
+  urls:
+  - https://zenodo.org/records/6637357/files/tomo_simulation_gen.tar.gz
+  params:
+    table: coords/1fpy_coords.txt
+  pairs_with: 0
+  label_key: auto_pred-1fpy-points
+  segmentation_type: instance
+- snippet: tem-simulator-points-mrc-targz-i896
+  urls:
+  - https://zenodo.org/records/6637357/files/tomo_simulation_gen.tar.gz
+  params:
+    table: coords/1fzg_coords.txt
+  pairs_with: 0
+  label_key: auto_pred-1fzg-points
+  segmentation_type: instance
+- snippet: tem-simulator-points-mrc-targz-i896
+  urls:
+  - https://zenodo.org/records/6637357/files/tomo_simulation_gen.tar.gz
+  params:
+    table: coords/1jz8_coords.txt
+  pairs_with: 0
+  label_key: auto_pred-1jz8-points
+  segmentation_type: instance
+- snippet: tem-simulator-points-mrc-targz-i896
+  urls:
+  - https://zenodo.org/records/6637357/files/tomo_simulation_gen.tar.gz
+  params:
+    table: coords/1oao_coords.txt
+  pairs_with: 0
+  label_key: auto_pred-1oao-points
+  segmentation_type: instance
+- snippet: tem-simulator-points-mrc-targz-i896
+  urls:
+  - https://zenodo.org/records/6637357/files/tomo_simulation_gen.tar.gz
+  params:
+    table: coords/2df7_coords.txt
+  pairs_with: 0
+  label_key: auto_pred-2df7-points
+  segmentation_type: instance
+reasons:
+- 'raw, unchanged from the draft: mrc-targz-member-krokicki-161 on tomo_simulation_gen.tar.gz (201,380,982 B, the
+  smallest of the deposit''s 12 archives; the url is the landing page''s /files/<name>), params empty: its default
+  member is the first regular member ending in .mrc, which is tomo_simulation_gen/gen_01.2022-05-17T082627+0200/tiltseries_rec.mrc
+  (zyx 200 x 512 x 512, float32), the archive''s only tomogram'
+- 'labels with tem-simulator-points-mrc-targz-i896, one per protein of this tomogram. The annotations are not .coord
+  files, as the issue expected, but TEM-simulator particle coordinate files in the tomogram''s folder: coords/<pdb>_coords.txt,
+  100 particles each for 1avo, 1e9r, 1fpy, 1fzg, 1jz8, 1oao and 2df7 (a line ''100 6'', then x y z in nm from the
+  centre of the sample and three Euler angles). One file is one protein. The archive was walked whole to see them
+  (22 files)'
+- 'volume left out: the snippet''s default is the first regular member ending in .mrc, the choice the raw''s snippet
+  makes with its empty params, so labels and raw are on one grid (200 x 512 x 512). coords/occupancy.mrc comes after
+  it in the archive'
+- 'table: the name of each protein''s table relative to the tomogram''s folder, from the list the snippet''s error
+  gives when table is left out'
+- 'where a particle goes is not a param: the snippet fixes it as measured on this archive (snippet README): column
+  = floor(256 - y / 1.0204), row = floor(256 + x / 1.0204), section = floor(100 + z / 1.0204), the voxel size being
+  the MRC header''s (cell 5224.49 A over 512, 2040.82 A over 200). Of the 16 ways to assign and mirror the axes
+  this is the only one under which the tomogram is darker at the particles (mean within 4 voxels minus mean at 10
+  to 14 voxels: -0.35 standard deviations for 677 of the 700 proteins and -9.9 for 9 of the 10 gold fiducials (those 14 voxels from every face); -0.02 to +0.01
+  and -0.43 to +0.07 for the 15 others) and under which the deposit''s own occupancy map holds the particle''s class
+  at its voxel (557 of 710; 0 to 35 for the others)'
+- 'no radius: a table states a position and no size, and the record''s annotation type is points, so each particle
+  marks one voxel with its 1-based row number'
+- 'label_key auto_pred-<pdb>-points: provenance auto_pred because the positions are the simulation''s own (the record''s
+  source: automatic), the class is the PDB id the table''s file name carries, kind points. segmentation_type instance:
+  each particle holds its own id (ids restart in every table); the binding schema has no points type'
+- 'not bound: coords/fiducial_coords.txt (10 gold fiducials) and coords/vesicle_coords.txt (4 vesicle centres) are
+  tables of the same kind that the snippet reads the same way, but the record''s annotation is of the proteins;
+  coords/occupancy.mrc (int8, the tomogram''s grid, class ids named by coords/occu_map.json) is a volume, not a
+  table'
+- 'cost: the tables lie behind the tomogram in the archive, so opening the first label inflates the archive up to
+  them (all of its 201 MB, once per job; the blocks are the ones the raw''s reads use)'
+- 'the label dtype warnings, if any, are expected: the record describes no label array; the painted ids are uint16'

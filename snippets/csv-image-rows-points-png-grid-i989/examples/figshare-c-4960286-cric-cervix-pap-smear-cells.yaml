@@ -1,0 +1,96 @@
+record: figshare-c-4960286-cric-cervix-pap-smear-cells
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: f3e56ecaf12e140fa2478593a38a851ffdb0a4fb
+raw:
+- snippet: png-image
+  urls:
+  - https://ndownloader.figshare.com/files/22491374
+  params: {}
+labels:
+- snippet: csv-image-rows-points-png-grid-i989
+  urls:
+  - https://ndownloader.figshare.com/files/22494383
+  params:
+    image: https://ndownloader.figshare.com/files/22491374
+    image_column: image_filename
+    image_value: f0f7dd54c926f100051df6361d0fbeac.png
+    x_column: nucleus_x
+    y_column: nucleus_y
+    origin: 1
+    value_column: cell_id
+  pairs_with: 0
+  label_key: manual_gt-nucleus-points
+  segmentation_type: instance
+- snippet: csv-image-rows-points-png-grid-i989
+  urls:
+  - https://ndownloader.figshare.com/files/22494383
+  params:
+    image: https://ndownloader.figshare.com/files/22491374
+    image_column: image_filename
+    image_value: f0f7dd54c926f100051df6361d0fbeac.png
+    x_column: nucleus_x
+    y_column: nucleus_y
+    origin: 1
+    class_column: bethesda_system
+    classes:
+    - Negative for intraepithelial lesion
+    - ASC-US
+    - ASC-H
+    - LSIL
+    - HSIL
+    - SCC
+  pairs_with: 0
+  label_key: manual_gt-nucleus_bethesda_class-points
+  segmentation_type: semantic
+reasons:
+- >-
+  raw: the draft's, unchanged: the one slide image the record gives a file link for (technical.sample.urls,
+  slide image #326, f0f7dd54c926f100051df6361d0fbeac.png), read by png-image with no params as cyx
+  (3, 1020, 1376) uint8
+- >-
+  labels: csv-image-rows-points-png-grid-i989 instead of the draft's tiff-points-table-image-id-i419, which
+  reads TIFFs and joins rows to images by file name. The url is classifications.csv (record
+  technical.sample.urls; 11,534 rows for 400 images) and image is the raw's url: the snippet reads the PNG's
+  header for the grid (1020 x 1376) and draws this picture's rows on it
+- >-
+  image_column image_filename, image_value f0f7dd54c926f100051df6361d0fbeac.png: the download link holds no
+  file name, so the binding names the rows. The name is the record's (technical.sample.description: slide image
+  #326, f0f7dd54c926f100051df6361d0fbeac.png), and the link itself redirects to
+  .../figshare-com-storage/22491374/f0f7dd54c926f100051df6361d0fbeac.png. The table has 6 rows for it
+  (image_id 326, cell_id 2408..2413)
+- >-
+  x_column nucleus_x, y_column nucleus_y: the table's columns for the point (the snippet lists the columns and
+  what they hold when one is missing). nucleus_x is the column and nucleus_y the row of the pixel: read so, each
+  of the six points lies on a nucleus (the raw's mean in a 9x9 window at the points is 99 against an image mean
+  of 243, and 250 with x and y exchanged; seen on details around each point)
+- >-
+  origin 1, FOR A HUMAN TO CONFIRM: the deposit's README says of nucleus_x and nucleus_y 'Integer between 1 and
+  1384 equal to coordinate x of the pixel', a count from 1 by its wording (the record reads it so too), so 1 is
+  subtracted. The table does not settle it: over all 11,534 rows y is 1..1019 on a height of 1020 and x is
+  3..1278, so both origins keep every point inside, and the six marks lie up to about 10 pixels from the centres
+  of nuclei some 20 to 45 pixels across. The difference is one pixel up and left
+- >-
+  the README's 1384 is neither the width (1376) nor the height (1020), and over the whole table nucleus_x stops
+  sharply at 1278 (382 points from 1200 to 1278, none beyond), as if the points had been marked on a frame 1280
+  wide. In this picture the six points are on their nuclei with x as written (a scale of 1376/1280 would move
+  them 37 to 83 pixels), so nothing is scaled. The snippet raises on any point outside the picture; none is
+  here. The other 399 pictures could not be looked at (no links in the record)
+- >-
+  label 0, value_column cell_id, segmentation_type instance, label_key manual_gt-nucleus-points (the draft's
+  key: annotations.source manual, the points are nucleus coordinates, encoding points-table): cell_id is the
+  table's own number of the cell (1..11534, each once), so a point's pixel holds the id by which its
+  classification is looked up in the table: 2408..2413 here. The binding schema has no points type: an object is
+  ONE pixel, a position and not the outline of a nucleus, and 0 means 'no point here'
+- >-
+  label 1, class_column bethesda_system with classes, segmentation_type semantic, label_key
+  manual_gt-nucleus_bethesda_class-points (not in the draft): the classification is what the collection is
+  for, and the record's label has classes. The list is the six values the column holds, in the order of the
+  record's technical.arrays classes and the deposit's README, so the ids are 1 Negative for intraepithelial
+  lesion (NILM), 2 ASC-US, 3 ASC-H, 4 LSIL, 5 HSIL, 6 SCC for any picture of the table; this picture has four
+  points of class 4 and two of class 1. A second key because one raw cannot have one key twice
+- >-
+  only this picture is bound: the other 399 are separate figshare articles whose file links are not in the
+  record. Each needs its own raw and label entries with its own image and image_value
+- >-
+  the label dtype warnings are expected: the record gives the table's dtype as unknown; the painted ids are
+  uint32. No voxel size: the table and the PNG state none (the record has 228 nm from the paper)

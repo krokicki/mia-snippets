@@ -1,0 +1,55 @@
+record: zenodo-6460303-celegans-embryo-nuclei-tracking
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/records/6460303/files/mskcc_confocal.zip::mskcc-confocal/mskcc_confocal_s1/images/mskcc_confocal_s1_t100.tif
+    params: {}
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/records/6460303/files/mskcc_confocal.zip::mskcc-confocal/mskcc_confocal_s2/images/mskcc_confocal_s2_t100.tif
+    params: {}
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/records/6460303/files/mskcc_confocal.zip::mskcc-confocal/mskcc_confocal_s3/images/mskcc_confocal_s3_t100.tif
+    params: {}
+labels:
+  - snippet: track-tsv-points-z-step-tiff-stack-i921
+    urls:
+      - https://zenodo.org/records/6460303/files/mskcc_confocal.zip::mskcc-confocal/mskcc_confocal_s1/tracks/tracks.txt
+      - https://zenodo.org/records/6460303/files/mskcc_confocal.zip::mskcc-confocal/mskcc_confocal_s1/images/mskcc_confocal_s1_t100.tif
+    params: {t: 100, z_step: 5}
+    pairs_with: 0
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: track-tsv-points-z-step-tiff-stack-i921
+    urls:
+      - https://zenodo.org/records/6460303/files/mskcc_confocal.zip::mskcc-confocal/mskcc_confocal_s2/tracks/tracks.txt
+      - https://zenodo.org/records/6460303/files/mskcc_confocal.zip::mskcc-confocal/mskcc_confocal_s2/images/mskcc_confocal_s2_t100.tif
+    params: {t: 100, z_step: 5}
+    pairs_with: 1
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: track-tsv-points-z-step-tiff-stack-i921
+    urls:
+      - https://zenodo.org/records/6460303/files/mskcc_confocal.zip::mskcc-confocal/mskcc_confocal_s3/tracks/tracks.txt
+      - https://zenodo.org/records/6460303/files/mskcc_confocal.zip::mskcc-confocal/mskcc_confocal_s3/images/mskcc_confocal_s3_t100.tif
+    params: {t: 100, z_step: 5}
+    pairs_with: 2
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+reasons:
+  - "raw: tiff-zip-member-timepoint without t, as the draft: one MetaMorph stack per frame inside mskcc_confocal.zip (stored members, uint16, uncompressed, 41 pages of 512 x 512, no time axis), read as zyx 41 x 512 x 512. Frame t100 of each of the three samples is bound in place of the draft's t000: at t000 an embryo has two nuclei (two marked voxels in a stack), at t100 it has 87, 80 and 84, and t100 is where the mapping below was measured on the pixels. The zip holds 400 frames per sample, each one more entry of the same form."
+  - "labels with track-tsv-points-z-step-tiff-stack-i921, written for this issue: the draft's linajea-track-points-zarr3-zip-i646 takes headerless tables and a Zarr v3 grid, and track-tsv-points-tiff-stack-i831, which reads this header ('t z y x cell_id parent_id track_id radius name div_state'), takes z as a plane and refuses these rows (z up to 190 on 41 planes). Each label is the sample's tracks/tracks.txt and the stack its raw entry reads, so the label has that raw's grid; of the stack only the IFDs are read. All three samples are bound, the draft had sample 1 alone."
+  - "z_step 5: the table's z, y, x are in pixels of the plane (the MaMuT copy says spatialunits pixels) and the planes are 5 pixels apart: the record's voxel_size_nm z 750 over x 150, the deposit's README (zyx 0.75 x 0.15 x 0.15 um). Neither file states it (the stack's MetaMorph description gives z-positions 0.75 um apart but a pixel size of 1.72016 um under a 5x setting). The tables agree: 127,555 of sample 1's 129,879 z values are multiples of 5, and with 5 no row of any frame of the six tables is off its stack."
+  - "first_plane 1, the snippet's default, and not the plane = z / 5 the issue supposed: the tables count planes from 1, as the StarryNite and AceTree files they were made from do (AB in tracks/nuclei/t001-nuclei has z 19.0, the table 95.0). On the pixels the raw along z through each nucleus is highest at z / 5 - 1 for 57 of 87, 53 of 80 and 59 of 84 cells of the three bound stacks (at z / 5 for 13, 19 and 8), and the fitted peak lies at z / 5 - 1.09, - 0.88 and - 1.10 planes; the same on sample 1 at t250 and t399 (README)."
+  - "t 100: the table's t counts frames from 0 as the image file names do (the deposit's README: the MaMuT files count frames from 0 and the .txt tables are their copies), so it is the number in the stack's name; the snippet takes it from the name by default and refuses a t that differs, and it is written here to state the pairing. On the pixels the mean raw of _t100.tif above its median is 591, 658 and 662 at the rows of t 100 (samples 1, 2, 3) against 524, 402, 494 at those of t 99 and 545, 439, 506 at those of t 101."
+  - "y, x as a row and a column, rounded to the nearest: the mean raw above the stack's median at the marked voxels is 591, 658 and 662 against 133, 118 and 164 with y and x swapped and 125, 125 and 135 at random voxels of the box the cells span; the raw's centroid in each cell's disk is within 0.05 pixels of the mark in y and 0.5 in x."
+  - "values: a marked voxel holds cell_id + 1, because the tables number cells from 0 (cell_id 0 is AB of sample 1's first frame) and 0 is the background; cell_id is unique over a table (up to 129878, so uint32). parent_id, track_id, name and div_state are not painted."
+  - "no radius and no radius_scale: a cell is the one voxel of its annotated centre, as the label_key's points says. The table's radius column (half StarryNite's diameter; its median at these three frames is 10.5, 10.5 and 9.5 pixels) would paint the nucleus as a ball with radius_scale 1; it is left for a binding that wants extents."
+  - "tracks_polar_bodies.txt is not bound: a second table per sample (1 to 4 polar bodies a frame, their own cell_ids from 0), which this snippet opens as its own label; they are not nuclei of the lineage, and one or two voxels a stack give a crop nothing to hold. The StarryNite files (tracks/nuclei, frames from 1) and the MaMuT XML are other copies of the tracks and are not read."
+  - "the per-sample 2D foreground mask (tracks/mskcc_confocal_s<k>_mask.hdf) is not bound, as in the draft: the README calls it a rough polygon-shaped 2D foreground mask for filtering background, it has no z axis to match the zyx raw, and it marks no object class."
+  - "label_key proofread-nucleus-points: annotations.source proofread, the tracks mark nuclei (record title and description), a table of centres -> points. Unchanged from the draft."
+  - "segmentation_type instance: each row is one nucleus with its own id; the binding schema has no points type. Background 0 means 'no annotated centre here'."
+  - "the label dtype warning is expected: the record gives the tracks' dtype as unknown; the painted ids are uint32."

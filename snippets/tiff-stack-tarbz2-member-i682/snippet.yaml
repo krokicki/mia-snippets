@@ -1,0 +1,11 @@
+name: tiff-stack-tarbz2-member-i682
+spec_version: 1
+summary: One multi-page TIFF stack (as ImageJ saves it) that is a member of a tar.bz2 archive, its grey pages stacked along z in file order (zyx; yx for one page), values as stored; voxel size from the ImageJ calibration (unit, X/YResolution, spacing) where the file states one. The archive is staged whole, its bzip2 blocks are indexed at open, and a read inflates only the blocks holding the rows asked for.
+formats: [tiff]
+containers: [http, s3]
+params:
+  member: {type: str, required: false, doc: "the member's full name in the tar, e.g. tifs/synapses.tif, or a glob that matches exactly one (fnmatch syntax, case-sensitive; `*` also crosses `/`). Default: the archive's only regular member named .tif or .tiff (macOS `._` files left out). When none or several match, the error lists the archive's regular members with their sizes"}
+  palette: {type: str, required: false, doc: "'index': a palette (indexed-colour) stack whose colour map is not a linear grey ramp is returned as its stored palette indices (the ids of an indexed mask), never as the map's colours. Without it such a file raises, the error quoting the map's first entries. A palette stack with a linear grey ramp is read as its indices either way; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [cardona-sstem-drosophila-vnc-trakem2]
+supersedes: null

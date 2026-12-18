@@ -1,0 +1,89 @@
+record: mendeley-89s3ymz5wn-a431-weakly-annotated-cells
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: f3e56ecaf12e140fa2478593a38a851ffdb0a4fb
+raw:
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/96d6f730-81f7-4876-85ac-bbab003c5ea9::train/img_*.tif
+  params: {}
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/96d6f730-81f7-4876-85ac-bbab003c5ea9::test/img_*.tif
+  params: {}
+labels:
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/96d6f730-81f7-4876-85ac-bbab003c5ea9::train/masks_*.tif
+  params:
+    samples: grey
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/96d6f730-81f7-4876-85ac-bbab003c5ea9::test/masks_*.tif
+  params: {}
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: json-image-list-points-tiff-grid-i986
+  urls:
+  - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/96d6f730-81f7-4876-85ac-bbab003c5ea9::train.json
+  params:
+    images:
+    - https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/96d6f730-81f7-4876-85ac-bbab003c5ea9::train/img_*.tif
+    order: row-column
+    max_outside: 5
+  pairs_with: 0
+  label_key: unknown-nucleus-points
+  segmentation_type: semantic
+reasons:
+- >-
+  URL: the record's download_url (data.mendeley.com/public-files/.../file_downloaded) answered harness list with
+  403 Forbidden; the same zip is read from the S3 address the record gives in technical.sample.urls, which lists
+  all 1051 members (draft)
+- >-
+  Two raw arrays, train/img_*.tif (500 files) and test/img_*.tif (25 files), one file per z plane: the record
+  says the test images are from a different experiment and carry a different kind of label, and each label
+  pairs with its own split by the same index (img_NNNN.tif <-> masks_NNNN.tif, record alignment_notes); the
+  globs sort both by the same four-digit number (draft)
+- >-
+  Raw files are single-page uint16 YX ImageJ TIFFs, 512x512, read by tiff-zip-glob-rgb without a sample param; no
+  voxel size (ImageJ unit empty, ResolutionUnit NONE; record voxel_size_nm null) (draft)
+- >-
+  Train masks with tiff-zip-glob-rgb, params.samples grey: the files are 512x512x3 uint8 RGB and the record says
+  they are RGB {0,255} foreground, i.e. one binary mask stored as three equal samples; the snippet raises if the
+  samples differ. label_key unknown-cell-semantic, segmentation_type binary: record encoding binary, weak
+  image-level foreground of the A431 cells (graph-cut), so class cell; annotations.source is mixed, which maps to
+  unknown (draft)
+- >-
+  Test masks with tiff-zip-glob-rgb, label_key unknown-cell-instance, segmentation_type instance: record encoding
+  instance-ids (int16, 0-305), manually drawn single-cell masks, class cell; annotations.source is mixed for the
+  record as a whole, which maps to unknown (draft)
+- >-
+  train.json with json-image-list-points-tiff-grid-i986, pairs_with 0: the record's fourth array (encoding
+  points-table, nucleus locations) is ONE JSON list with an entry per training image, {img_id, mask_file,
+  locations, image_file}, which no other snippet reads (the issue's three attempts). images is the urls of raw 0
+  as that raw lists them, so plane k of the label is the points of plane k of the raw: each image gets the entry
+  whose image_file is its file name (train/img_0000.tif <-> "image_file": "img_0000.tif"). All 500 entries and
+  all 500 images pair, and in every entry img_id, the number in image_file and the number in mask_file agree
+  (the snippet raises otherwise). The test images have no entry and no points label
+- >-
+  order row-column: a pair is [row, column] = [y, x]. The images are square (512x512) and the values of both
+  positions span the same range, so the extents do not decide; the pixels do. The dataset's own
+  training masks (the weak foreground of the cells) decide: with the pairs read as [row, column], 99.97 % of the
+  points lie on mask foreground (all of them in 472 of the 500 images, at least 98.6 % in every image); with the
+  values swapped 78.1 % do, the foreground's share of any position (all of them in only 12 images, as few as
+  7.9 % in one). On the raw the points as [row, column] sit in the dark nucleus of one cell each (img_0000,
+  img_0001 and the crops' overlays looked at); swapped they fall on membranes and on empty background
+- >-
+  max_outside 5: 7 of the 123,072 points lie one pixel outside their 512x512 image, all in the second value
+  (the column): [53, -1] in img_0022.tif, [0, 512] in img_0099.tif and five with column 512 in img_0209.tif
+  (rows 324, 242, 195, 215, 149), so at most 5 in one image. They are on no pixel of the image and mark nothing;
+  the other 123,065 points are each marked in a pixel of their own (no two share a pixel). They are not moved
+  onto the edge
+- >-
+  label_key unknown-nucleus-points, segmentation_type semantic: the record calls the entries per-image nucleus
+  locations (class nucleus, encoding points-table -> points) and annotations.source is mixed, which maps to
+  unknown. A marked pixel holds the one class id, 1 = a nucleus is located here, not an object id; it is a points
+  table, one pixel per nucleus, so 0 means 'no location here', not background

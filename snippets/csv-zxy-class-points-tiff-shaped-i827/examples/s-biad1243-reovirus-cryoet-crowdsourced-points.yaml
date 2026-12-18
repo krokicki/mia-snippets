@@ -1,0 +1,60 @@
+record: s-biad1243-reovirus-cryoet-crowdsourced-points
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+- snippet: tiff-shaped-pages-i676
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/243/S-BIAD1243/Files/Original_Tomogram_ROI_16_144_450_1900_450_1900.tif
+labels:
+- snippet: csv-zxy-class-points-tiff-shaped-i827
+  params:
+    x_is: row
+    class_codes: [0, 1, 2, 5]
+  pairs_with: 0
+  label_key: unknown-virus_particle-points
+  segmentation_type: instance
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/243/S-BIAD1243/Files/3D_Virus_Classifier_CrowdsourcedWorkflow_Aggregated.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/243/S-BIAD1243/Files/Original_Tomogram_ROI_16_144_450_1900_450_1900.tif
+reasons:
+- 'raw: unchanged from the draft. Original_Tomogram_ROI_16_144_450_1900_450_1900.tif is the source_image that Main_Anno_File_list.tsv
+  names for all three point tables: a tifffile stack with the shaped description {"shape": [128, 1450, 1450]}, float32, ADOBE_DEFLATE
+  pages, which tiff-shaped-pages-i676 reads as zyx (staged whole, 934 MB); the match agent''s raw-only smoke passed with shape
+  [128, 1450, 1450].'
+- 'label with csv-zxy-class-points-tiff-shaped-i827: 3D_Virus_Classifier_CrowdsourcedWorkflow_Aggregated.csv (header '',z,x,y,class_code'',
+  848 rows of whole numbers, CRLF lines, the unnamed first column 0..847) and the raw''s own file, of which the snippet reads
+  the first IFD and the description for the grid (128 planes of 1450 rows and 1450 columns) and no pixel. Each row is one voxel
+  holding the row''s 1-based number (index + 1), 848 ids, uint16.'
+- 'x_is: row, measured on the pixels, against the usual reading: the deposit does not say which of x and y is the column, and
+  both fit the square grid (x 3-1437, y 48-1431). The mean of the raw in a 61 x 61 window about the marked voxels (835 of the
+  848 rows, those 30 voxels inside the plane) is a dark ring 9 to 15 voxels from the marked voxel when x is the row and y the
+  column: that annulus is 0.385 sd of the volume below the annulus at 18 to 27 voxels. With x as the column it is +0.002, as
+  it is for 20 draws of as many random voxels (-0.008 to +0.010) and for either reading mirrored in the rows or the columns
+  (-0.007 to +0.009). So z,x,y is the array order plane, row, column. A plane drawn with both readings shows the same: the marks
+  lie on the ring-shaped particles with x as the row and between them with x as the column.'
+- 'z and the origin, measured the same way: the ring is strongest at the table''s own plane and falls equally on both sides
+  (-0.384 / -0.383 one plane off, -0.378 / -0.377 two, -0.355 / -0.358 four, -0.284 / -0.297 eight), so z is a 0-based plane
+  of this crop (the table''s z 13-98 lies inside its 128 planes; the crop is planes 16-144 of the full tomogram by its name,
+  and the table is already in the crop''s frame). The centre of the mean ring lies 0.5 voxel from the marked voxel in the row
+  and 0.25 in the column (searched in steps of 0.25), so x and y count from 0, not from 1.'
+- 'class_codes [0, 1, 2, 5]: the values the table holds (214, 22, 74 and 538 rows). Neither the table nor the study record
+  (S-BIAD1243.json: "point data and optional classification label for the point") says what they mean, and the snippet gives
+  them none: every row is painted as one particle, no class is assigned. The rows of each code are particles by the pixels:
+  the ring measure above, per code and averaged over 5 planes, is -0.443 (code 0, 210 rows; a ring 12 to 21 voxels out with
+  a bright inside), -0.446 (code 1, 22 rows), -0.173 (code 2, 73 rows) and -0.383 (code 5, 530 rows; a smaller dark ring
+  6 to 12 voxels out), against -0.038 to +0.085 for random voxels in the same numbers. Code 2 is the weakest: its rows may be
+  the particles the volunteers were least sure of.'
+- 'one table only: 2D_Virus_Classifier_CrowdsourcedWorkflow_Aggregated.csv (1064 rows, codes 0/1/2/5 in 202/82/100/680 rows)
+  is the same kind of label from the other classifier workflow, opens with the same params (measured: ring -0.330 with x
+  as the row, +0.001 as the column), and would take the same key unknown-virus_particle-points, which a raw takes once.
+  The 3D table is bound, as in the draft; the 2D table needs a second key named by a person.'
+- 'VirusPicker_Locations.csv is not bound: 90,708 unaggregated volunteer clicks with fractional x and y up to 1999.5 and
+  2000.0 and z 29-139, outside this 128 x 1450 x 1450 crop (it is in another frame, which the deposit does not document).
+  The snippet refuses it at its header (no class_code column), and it would refuse it again for its fractions and for the rows
+  outside the grid.'
+- 'no radius: the table states a position and no size, and the record''s encoding is points-table. A point is one voxel.'
+- 'label_key unknown-virus_particle-points: annotations.source is mixed -> unknown; the tables mark virus particles (record
+  title and description) -> virus_particle; encoding points-table -> points. Unchanged from the draft.'
+- 'segmentation_type instance: each row is one particle and holds its own number; the binding schema has no points type.
+  Background 0 means "no aggregated point here".'

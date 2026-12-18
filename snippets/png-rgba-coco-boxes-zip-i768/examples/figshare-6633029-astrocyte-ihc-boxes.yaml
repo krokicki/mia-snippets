@@ -1,0 +1,203 @@
+record: figshare-6633029-astrocyte-ihc-boxes
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: d339cc0cda45c6604ed2ec7198f845a6b986ca1e
+raw:
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885691
+  - https://ndownloader.figshare.com/files/42885691::GFAP/train.json
+  params:
+    images: GFAP/train/*.png
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885691
+  - https://ndownloader.figshare.com/files/42885691::GFAP/test_03557_consensus.json
+  params:
+    images: GFAP/test_03557/*.png
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885691
+  - https://ndownloader.figshare.com/files/42885691::GFAP/test_05019_cohort_1_consensus.json
+  params:
+    images: GFAP/test_05019_cohort_1/*.png
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885691
+  - https://ndownloader.figshare.com/files/42885691::GFAP/test_05019_cohort_2_consensus.json
+  params:
+    images: GFAP/test_05019_cohort_2/*.png
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885565
+  - https://ndownloader.figshare.com/files/42885565::ALDH1L1/train.json
+  params:
+    images: ALDH1L1/train/*.png
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885565
+  - https://ndownloader.figshare.com/files/42885565::ALDH1L1/test_03557_consensus.json
+  params:
+    images: ALDH1L1/test_03557/*.png
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885565
+  - https://ndownloader.figshare.com/files/42885565::ALDH1L1/test_05019_cohort_1_consensus.json
+  params:
+    images: ALDH1L1/test_05019_cohort_1/*.png
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885565
+  - https://ndownloader.figshare.com/files/42885565::ALDH1L1/test_05019_cohort_2_consensus.json
+  params:
+    images: ALDH1L1/test_05019_cohort_2/*.png
+labels:
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885691
+  - https://ndownloader.figshare.com/files/42885691::GFAP/train.json
+  params:
+    images: GFAP/train/*.png
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-glia-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885691
+  - https://ndownloader.figshare.com/files/42885691::GFAP/test_03557_consensus.json
+  params:
+    images: GFAP/test_03557/*.png
+    boxes: instance
+    empty: drop
+    parts: split
+  pairs_with: 1
+  label_key: manual_gt-glia-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885691
+  - https://ndownloader.figshare.com/files/42885691::GFAP/test_05019_cohort_1_consensus.json
+  params:
+    images: GFAP/test_05019_cohort_1/*.png
+    boxes: instance
+  pairs_with: 2
+  label_key: manual_gt-glia-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885691
+  - https://ndownloader.figshare.com/files/42885691::GFAP/test_05019_cohort_2_consensus.json
+  params:
+    images: GFAP/test_05019_cohort_2/*.png
+    boxes: instance
+    parts: split
+  pairs_with: 3
+  label_key: manual_gt-glia-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885565
+  - https://ndownloader.figshare.com/files/42885565::ALDH1L1/train.json
+  params:
+    images: ALDH1L1/train/*.png
+    boxes: instance
+  pairs_with: 4
+  label_key: manual_gt-glia-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885565
+  - https://ndownloader.figshare.com/files/42885565::ALDH1L1/test_03557_consensus.json
+  params:
+    images: ALDH1L1/test_03557/*.png
+    boxes: instance
+    parts: split
+  pairs_with: 5
+  label_key: manual_gt-glia-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885565
+  - https://ndownloader.figshare.com/files/42885565::ALDH1L1/test_05019_cohort_1_consensus.json
+  params:
+    images: ALDH1L1/test_05019_cohort_1/*.png
+    boxes: instance
+  pairs_with: 6
+  label_key: manual_gt-glia-instance
+  segmentation_type: instance
+- snippet: png-rgba-coco-boxes-zip-i768
+  urls:
+  - https://ndownloader.figshare.com/files/42885565
+  - https://ndownloader.figshare.com/files/42885565::ALDH1L1/test_05019_cohort_2_consensus.json
+  params:
+    images: ALDH1L1/test_05019_cohort_2/*.png
+    boxes: instance
+    parts: split
+  pairs_with: 7
+  label_key: manual_gt-glia-instance
+  segmentation_type: instance
+reasons:
+- 'snippet png-rgba-coco-boxes-zip-i768 for every array: the patches are RGBA PNGs in one zip, and a COCO file of the
+  same zip says which of a folder''s PNGs it lists and holds their boxes. It is png-coco-boxes-zip-i547 with an alpha
+  sample accepted (c = R, G, B) and the param `parts`; png-coco-boxes-zip-i547 raises on ''a 8-bit RGB with alpha PNG'',
+  and png-coco-folder-boxes-zip-canvas-i429 raises on the 33 PNGs of ALDH1L1/train that train.json does not list and on
+  the box without pixels of GFAP/test_03557_consensus.json'
+- 'urls: the two patch zips of the record''s technical.layout, figshare files 42885691 (GFAP.zip) and 42885565 (ALDH1L1.zip),
+  each a plain url, and the COCO file as a member of the same zip (the snippet takes the zip first, then the JSON)'
+- 'one raw per split folder (train, test_03557, test_05019_cohort_1, test_05019_cohort_2) of each zip, as the record''s
+  layout lists them, read with train.json or the test set''s consensus file; images is the folder''s PNGs. 4593, 137,
+  200 and 95 planes for GFAP and 3248, 189, 140 and 95 for ALDH1L1, zcyx N x 3 x 500 x 500 uint8, c = R, G, B as the record''s
+  channels 3 says. No size param: every images[] entry of the eight files states 500 x 500'
+- 'the COCO file chooses the planes: ALDH1L1/train/ holds 3281 PNGs and ALDH1L1/train.json lists 3248 of them; the other
+  33 (31 of slide 26707, 2 of slide 26710, e.g. ''26707_22_(40000, 29500, 500, 500).png'') have no entry and no boxes
+  and are not in the array. The other seven files list every PNG of their folder'
+- 'test sets are bound with their consensus file only: the record says the test sets were annotated by junior, mid-level
+  and expert annotators plus consensus; the per-annotator files (junior_N, medior_N, expert_1) are not bound'
+- 'alpha: the record says the patches are RGBA with alpha constant 255 in the 3 PNGs it read. The snippet leaves the alpha
+  out of c and sets a pixel of alpha 0 to 0; here that changes nothing: in the 347 PNGs decoded for it (all 137 of GFAP/test_03557
+  and 30 evenly spaced planes of each of the other seven arrays) every alpha is 255. All 347 are 8-bit RGBA, 500 x 500,
+  not interlaced, written by Matplotlib (tEXt Software). The other 8,350 bound PNGs were not decoded'
+- 'boxes instance, segmentation_type instance: the record''s label is a COCO boxes-table, one box around each glial cell,
+  alignment same-grid, bbox [x, y, w, h] in patch pixels; each box is filled with its number among its image''s annotations.
+  The files have one category (id 0, glia), so a semantic label would be the same mask with one value and is not bound.
+  NEEDS A HUMAN DECISION, boxes as labels: the planes are filled rectangles around the cells, not their outlines, and
+  a consumer must not take them for pixel-accurate masks'
+- 'label_key manual_gt-glia-instance: annotations.source manual -> manual_gt; class from the label array''s classes (id
+  0, name glia); kind instance for boxes painted as instance ids'
+- 'empty drop on the GFAP/test_03557 label only: annotation 683 of GFAP/test_03557_consensus.json has bbox [0.0, 0.0,
+  0.0, 0.0] and area 0, the first of the 8 annotations of ''21_05_11_104_12_I_GFAP_1_500_mwcitr_level_2_000040_(150000,
+  348000, 500, 500).png'' (plane 68). Its segmentation is a rectangle from x 499.8 to 516, past the patch''s last pixel
+  centre, so nothing of it lies on this patch. The plane carries the other seven boxes as 2..8. No other box of the eight
+  files covers no pixel; the other labels do not set the param and would raise if one appeared'
+- 'parts split on the four labels whose file needs it (GFAP test_03557 and test_05019_cohort_2, ALDH1L1 test_03557 and
+  test_05019_cohort_2): 15 annotations of these consensus files (2, 4, 2 and 7) hold two rectangles in `segmentation`,
+  each the size of an ordinary box (11 to 40 pixels a side), with a bbox around both, e.g. annotation 1011 of ALDH1L1/test_05019_cohort_2_consensus.json:
+  bbox [0.0, 0.0, 452.0, 265.0] around rectangles of 13 x 27 and 27 x 19 pixels at opposite ends of the patch. These are
+  two cells exported under one annotation, not one cell in two pieces, so the 30 rectangles are painted, the second of
+  a pair with a number after its image''s last annotation. NEEDS A HUMAN DECISION if the bbox as written is wanted instead
+  (parts hull); without the param the snippet raises and names them. The two train files and the two cohort_1 consensus
+  files have no such annotation'
+- 'bbox is read as COCO''s [x, y, width, height] in patch pixels (record alignment_notes), not a param; a box covers the
+  pixels whose centre lies in it and is cut at the patch''s edge (boxes reach up to 14 pixels past it: 150 in GFAP/train.json,
+  816 in ALDH1L1/train.json, 11 in ALDH1L1/test_05019_cohort_1_consensus.json). 93 annotations (75 in the consensus files)
+  have a polygon that is no axis-parallel rectangle (3 to 15 corners); their bbox is painted like any other. Annotation
+  242 of ALDH1L1/test_05019_cohort_2_consensus.json is a 1 x 1 box (a stray click) and is painted as its pixel. Where
+  boxes overlap the smaller one is on top (1315 pairs in GFAP/train.json, 2670 in ALDH1L1/train.json)'
+- '58 planes have no box: 45 of ALDH1L1/train and 13 of GFAP/test_05019_cohort_1 are listed without annotations (patches
+  without an astrocyte) and are all-background planes'
+- 'tested on the host: harness smoke of the 16 arrays passes with an empty cache, 10,657,654 bytes fetched (the two zip
+  directories, the eight COCO files, the first PNG of each raw). harness crop --n 4 made 4 crops of 4 (908,306 bytes more),
+  boxes on stained cell bodies in the overlays; harness verify''s only finding is ''crop.json has no licence'', which
+  the issue''s record block does not carry. As the issue asks, GFAP/test_03557 was read at the record''s sample ''..._000016_(122000,
+  304000, 500, 500).png'' (plane 16: 3 x 500 x 500 uint8, values 80..255, label ids 1..6) and then at ''..._000040_(150000,
+  348000, 500, 500).png'' (plane 68: values 68..255, label ids 2..8), and ALDH1L1/train opens with 3248 planes. Every
+  plane of the eight labels (8,697) equals a separate rasterisation of the COCO files (pixel centres inside each box,
+  smaller box on top, the same split and drop). 347 raw planes (those named under alpha) equal a decode of the same zip
+  member outside the snippet, and one PNG of each array equals a decode by hand (inflate and unfilter of the IDAT data),
+  R, G, B in file order'
+- 'label dtype uint16: harness smoke warns that it is not the record''s ''unknown'' (the record describes the labels as
+  box tables). The raws are uint8 as the record says'
+- 'voxel size: none; the record''s voxel_size_nm is null (0.5019 or 0.3557 um/px per slide, mixed within splits), the
+  COCO files state none and the PNGs'' pHYs (3937 px/m, 100 dpi) is Matplotlib''s print density'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written
+  by the worker names a commit that contains the snippet

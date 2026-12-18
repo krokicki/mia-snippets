@@ -1,0 +1,178 @@
+record: zenodo-17068651-celldetective-nk-mcf7-segmentation
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 9c2754e37c94aa2ebfb8a7c60ee91cb0babdd6a8
+raw:
+  # 0: MCF-7 set, 94 snapshots and tiles of 512x512, uint16, 0.3112 um/px (3 or 4 channels: the 3 that all have)
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes/*_snap_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/Aligned_*.tif"
+    params: {channels: [brightfield_channel, live_nuclei_channel, dead_nuclei_channel], suffix: .tif, not_suffix: _labelled.tif, canvas: [512, 512]}
+  # 1: MCF-7 set, 22 regions of interest of 502 to 1475 px, uint16, 0.3112 um/px (4 or 5 channels: the 4 that all have)
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/DecExp_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/Jan*_roi_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/NKratio_Exp_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes/*_activated_effector_*.tif"
+    params: {channels: [brightfield_channel, live_nuclei_channel, dead_nuclei_channel, effector_fluo_channel], suffix: .tif, not_suffix: _labelled.tif, canvas: [1475, 1377]}
+  # 2: MCF-7 set, 6 LAMP1 frames of 896 to 1628 px, float32, 0.1568 um/px, 5 channels
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/LAMP1*.tif"
+    params: {channels: [brightfield_channel, live_nuclei_channel, dead_nuclei_channel, effector_fluo_channel, fluo_channel_1], suffix: .tif, not_suffix: _labelled.tif, canvas: [1628, 1628]}
+  # 3: NK set, 68 snapshots of 512x512 with the effector stain, uint16, 0.3112 um/px
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/ce4-*.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/feb_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/march_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/october_*.tif"
+    params: {channels: [brightfield_channel, live_nuclei_channel, dead_nuclei_channel, effector_fluo_channel], suffix: .tif, not_suffix: _labelled.tif, canvas: [512, 512]}
+  # 4: NK set, 9 snapshots of 512x512 without the effector stain, uint16, 0.3112 um/px
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/herceptin_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/june_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/may*.tif"
+    params: {channels: [brightfield_channel, live_nuclei_channel, dead_nuclei_channel], suffix: .tif, not_suffix: _labelled.tif, canvas: [512, 512]}
+  # 5: NK set, 9 regions of interest of 484 to 843 px, uint16, 0.3112 um/px, 4 channels
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/NKratio_Exp_*.tif"
+    params: {channels: [brightfield_channel, live_nuclei_channel, dead_nuclei_channel, effector_fluo_channel], suffix: .tif, not_suffix: _labelled.tif, canvas: [726, 843]}
+  # 6: NK set, 3 regions of interest of 890 to 1095 px, uint16, 0.1568 um/px, 5 channels
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7/*_primary_nk_*.tif"
+    params: {channels: [brightfield_channel, live_nuclei_channel, dead_nuclei_channel, effector_fluo_channel, fluo_channel_1], suffix: .tif, not_suffix: _labelled.tif, canvas: [1036, 1095]}
+  # 7: NK set, 8 LornaLAMP frames of 1024x1024, float32, 0.1568 um/px, 5 channels
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/LornaLAMP_*.tif"
+    params: {channels: [brightfield_channel, live_nuclei_channel, dead_nuclei_channel, effector_fluo_channel, fluo_channel_1], suffix: .tif, not_suffix: _labelled.tif, canvas: [1024, 1024]}
+  # 8: NK set, 8 LAMP1 frames of 1628x1628, float32, 0.1568 um/px, 5 channels
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/LAMP1_*.tif"
+    params: {channels: [brightfield_channel, live_nuclei_channel, dead_nuclei_channel, effector_fluo_channel, fluo_channel_1], suffix: .tif, not_suffix: _labelled.tif, canvas: [1628, 1628]}
+  # 9: RICM set, 119 frames at 0.2 um/px, float32, 1002x1004 but one region of 505x565 (1 or 2 channels: the RICM one)
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes/*Dalia*.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/DominiqueCinetique_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes/*_RICM_*_normed_*.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/Exp*.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/Marie_*.tif"
+    params: {channels: [adhesion_channel], suffix: .tif, not_suffix: _labelled.tif, canvas: [1002, 1004]}
+  # 10: RICM set, 16 frames at 0.125 um/px, float32, 1002x1004 (1 or 2 channels: the RICM one)
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/Dominique[0-9]*.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/StaticRICM-*.tif"
+    params: {channels: [adhesion_channel], suffix: .tif, not_suffix: _labelled.tif, canvas: [1002, 1004]}
+labels:
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes/*_snap_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/Aligned_*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [512, 512]}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/DecExp_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/Jan*_roi_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/NKratio_Exp_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes/*_activated_effector_*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [1475, 1377]}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_mcf7_nuclei_w_lymphocytes.zip::db_mcf7_nuclei_w_lymphocytes*/LAMP1*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [1628, 1628]}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/ce4-*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/feb_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/march_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/october_*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [512, 512]}
+    pairs_with: 3
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/herceptin_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/june_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/may*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [512, 512]}
+    pairs_with: 4
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/NKratio_Exp_*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [726, 843]}
+    pairs_with: 5
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7/*_primary_nk_*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [1036, 1095]}
+    pairs_with: 6
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/LornaLAMP_*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [1024, 1024]}
+    pairs_with: 7
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_primary_NK_w_mcf7.zip::db_primary_NK_w_mcf7*/LAMP1_*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [1628, 1628]}
+    pairs_with: 8
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes/*Dalia*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/DominiqueCinetique_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes/*_RICM_*_normed_*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/Exp*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/Marie_*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [1002, 1004]}
+    pairs_with: 9
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-json-named-channels-zip-canvas-i961
+    urls:
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/Dominique[0-9]*_labelled.tif"
+      - "https://zenodo.org/records/17068651/files/db_spreading_lymphocytes.zip::db_spreading_lymphocytes*/StaticRICM-*_labelled.tif"
+    params: {suffix: _labelled.tif, pairs_suffix: .tif, canvas: [1002, 1004]}
+    pairs_with: 10
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-json-named-channels-zip-canvas-i961 for every array, instead of the draft's tiff-zip-channel-canvas-glob-i479: the frames store their channels in three ways (one page of 3 or 4 planar samples that tifffile wrote as RGB, 4 or 5 grey ImageJ pages, one grey page), in an order that differs from frame to frame, and only <name>.json beside each frame says which plane is which channel. This snippet reads the channels by those names, so channel j of an array is the same stain in every plane; i479 refuses the sample layout and takes pages by position"
+  - "eleven raws, not the draft's three: an array has one dtype, one pixel size and one canvas, and each zip mixes uint16 with float32 frames, 0.3112 with 0.1568 um/px (0.2 with 0.125 in the RICM set) and frames of 512x512 with regions of up to 1628x1628. The frames of a kind share the start of their names, so each raw is the globs of one kind. Checked on the three zips read whole: the 22 raw globs match each of the 362 frames once (122 + 105 + 135), and every frame of an array has the array's dtype and its JSON's spatial_calibration. The snippet raises on a frame that does not fit, so a wrong grouping fails instead of mixing kinds"
+  - "the globs are anchored at the folder name, and where a frame's name must start the pattern there is no slash before the * (db_mcf7_nuclei_w_lymphocytes*/Aligned_*.tif): * crosses /, so each glob takes the frames of the folder and of its test_set/ or test/ subfolder, as the record's path_pattern does. The 8 test_set frames of the MCF-7 set have the names of 8 frames of the folder above (raw and JSON byte for byte the same, the masks not), and both are bound: planes are keyed by folder and name, so they are different planes. Whether the test frames should be left out is a human's decision"
+  - "channels by name, the ones every frame of the array has: brightfield, live nuclei (Hoechst), dead nuclei (PI) for raws 0 and 4 (19 of the 94 frames of raw 0 and all 9 of raw 4 have no effector_fluo_channel); these and effector_fluo_channel (CFSE) for raws 1, 3 and 5; all five with fluo_channel_1 for raws 2, 6, 7 and 8; adhesion_channel (RICM) alone for raws 9 and 10, where 41 of the 135 frames also have a brightfield_channel that the other 94 lack. The order brightfield, live, dead, effector, fluo is this binding's, the same in every array; no file is in that order throughout. The 4 frames of raw 1 that have fluo_channel_1 lose it, as the 75 four-channel frames of raw 0 lose the effector channel: an array has one set of channels and nothing is filled in"
+  - "raw 3 and raw 4 split the 77 snapshots of the NK set by their names into those with the effector stain (68) and without (9), because the masks there mark the NK cells, which that stain shows; raw 0 is not split so, because its masks mark the nuclei, which all 94 frames show"
+  - "suffix .tif and not_suffix _labelled.tif on every raw, suffix _labelled.tif and pairs_suffix .tif on every label: the masks lie beside the frames as <name>_labelled.tif, which a frame glob *.tif matches too, so not_suffix leaves them out of the raw (the draft's *[!d].tif would also drop a frame whose name ends in d). Planes are ordered by folder and name without the suffix, and open checks from the zip's directory that the masks and the frames of each array are the same names, so plane k of a label is plane k of its raw. A label's urls are its raw's with _labelled.tif for .tif"
+  - "canvas, the same for a raw and its label: the largest height and width among the array's frames, as the snippet measured them when opened without canvas (and as the survey of the zips read whole gives them). Stated so that a job opens each array from one frame's header instead of every frame's: zenodo.org limits requests. Every frame of raws 0, 3, 4, 7, 8 and 10 has the canvas's size; raw 9 has one 505x565 region among 118 frames of 1002x1004"
+  - "the planes of raws 1, 2, 5 and 6 are padded: these are regions of interest of many sizes (raw 1: 502 to 1475 px, 68% of the canvas is fill; raw 2: 44%; raw 5: 34%; raw 6: 15%). A frame's pixels are unchanged at the top left of its plane, so a crop's row and column are the frame's own, and the rest is 0, which cannot be told from a mask's background by its value. A human should decide whether crops that reach into the fill are wanted; one array per frame (58 arrays) is the only reading without fill"
+  - "dtype is each array's frames' own: uint16 (raws 0, 1, 3 to 6) and float32 (2, 7 to 10); the snippet's dtype param is not used, since no array mixes types. 78 of the float32 RICM frames hold NaN pixels, which are read as they are. The masks are int16 with ids from 0 (largest id 255, none negative), read as int16"
+  - "label keys as in the draft: annotations.source manual -> manual_gt; the MCF-7 set marks nuclei, the NK and RICM sets mark cells (record title and description); encoding instance-ids -> instance. Each mask has its frame's height and width (all 362 pairs compared), so a label lies on its raw"
+  - "voxel size: the snippet states each raw's own, from the JSON's spatial_calibration: 311.2 nm (raws 0, 1, 3, 4, 5), 156.8 nm (2, 6, 7, 8), 200 nm (9) and 125 nm (10). The record's imaging.voxel_size_nm is null because the sets differ; the labels state none"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

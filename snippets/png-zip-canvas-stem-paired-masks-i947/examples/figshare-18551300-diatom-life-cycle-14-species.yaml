@@ -1,0 +1,94 @@
+record: figshare-18551300-diatom-life-cycle-14-species
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+# raw 0: the 797 pictures that have a usable mask, (797, 3, 177, 696) uint8, c being R, G, B
+- snippet: png-zip-canvas-stem-paired-masks-i947
+  urls:
+  - https://ndownloader.figshare.com/files/34144662
+  params:
+    array: pictures
+    glob: dataset/*/*/*.png
+    masks: masks/{stem}_imag_res_fill.png
+    unpaired_pictures: 177
+    unpaired_masks: 105
+    leave_out:
+    - dataset/train/008_Nitzschia_amphibia/008_Nitzschia_amphibia_0016.png
+    - dataset/train/011_Sellaphora_blackfordensis/011_Sellaphora_blackfordensis_0021.png
+    canvas: [177, 696]
+labels:
+# label 0: their masks, (797, 177, 696) uint8, 1 on the valve
+- snippet: png-zip-canvas-stem-paired-masks-i947
+  urls:
+  - https://ndownloader.figshare.com/files/34144662
+  params:
+    array: masks
+    glob: dataset/*/*/*.png
+    masks: masks/{stem}_imag_res_fill.png
+    unpaired_pictures: 177
+    unpaired_masks: 105
+    leave_out:
+    - dataset/train/008_Nitzschia_amphibia/008_Nitzschia_amphibia_0016.png
+    - dataset/train/011_Sellaphora_blackfordensis/011_Sellaphora_blackfordensis_0021.png
+    canvas: [177, 696]
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+reasons:
+- 'png-zip-canvas-stem-paired-masks-i947 for raw and label: one zip of 1,880 PNGs, 976 pictures
+  dataset/<train|val|test>/<NNN_Genus_species>/<stem>.png and 904 masks masks/<stem>_imag_res_fill.png in one flat
+  folder. A mask differs from its picture in the folder and in a suffix, the pictures'' folders differ by split
+  and species, the masks are 8-bit RGB files, and pairing is partial; the snippet pairs by stem, reads an RGB mask
+  as one sample after checking the three equal, and makes planes only of pictures that have a mask'
+- 'array pictures / masks: the raw is the pictures, the label their masks. Every other param is the same on
+  both, so plane k of each is the same picture; the order is the pictures'' member names as strings (test, then
+  train, then val; plane 0 is dataset/test/001_Eunotia_tenella/001_Eunotia_tenella_0010.png)'
+- 'glob dataset/*/*/*.png: the 976 pictures of the three splits and 14 species folders, the record''s raw
+  path_pattern. The splits are in one array because each picture is its own plane and the split is in the
+  member name'
+- 'masks masks/{stem}_imag_res_fill.png: the record pairs masks/<stem>_imag_res_fill.png with
+  dataset/<split>/<class>/<stem>.png. No two pictures share a stem (the snippet raises if they do)'
+- 'unpaired_pictures 177: the snippet finds 799 of the 976 pictures with a mask and 177 without, spread over
+  splits and species (142 train, 20 test, 15 val; the first is
+  dataset/test/003_Gomphonema_augur/003_Gomphonema_augur_0069.png), the number the record''s alignment_notes
+  give. They are left out of both arrays: each shows a valve, and a plane of zeros would label it as background'
+- 'unpaired_masks 105: the snippet lists 105 files in masks/ whose stem is no picture''s (the first is
+  masks/002_Fragilariforma_bicapitata_0016_imag_res_fill.png), the record''s number. All 904 files in masks/ end
+  _imag_res_fill.png, so none of them is a mask of an unpaired picture under another name. They are not read'
+- 'leave_out, two of the 799 pairs, leaving 797 planes: the mask of
+  dataset/train/011_Sellaphora_blackfordensis/011_Sellaphora_blackfordensis_0021.png (161x473) is 0 everywhere and
+  that of dataset/train/008_Nitzschia_amphibia/008_Nitzschia_amphibia_0016.png (95x374) has 18 pixels set, a speck
+  at the left edge, while both pictures show a whole valve (looked at). As a plane each would label its valve as
+  background, the reason the pictures without a mask are left out. Found by decoding all 904 masks: the other
+  797 paired masks cover 30% to 87% of their picture (median 67%). The snippet raises on reading the empty one and
+  names this param; the speck it would read as stored'
+- 'canvas [177, 696]: the snippet measured the 797 pictures of the array as 25 to 177 high and 68 to 696 wide
+  (dataset/train/010_Sellaphora_obesa/010_Sellaphora_obesa_0055.png is 177x628,
+  dataset/train/011_Sellaphora_blackfordensis/011_Sellaphora_blackfordensis_0018.png 172x696) and named this
+  canvas. The draft''s [183, 704] was measured over all 976 pictures; the highest and the widest of those have no
+  mask. Each picture sits unchanged in the centre of its plane with 0 around it, its mask at the same place; the
+  fill is not data'
+- 'raw as zcyx with R, G, B, not as one grey plane: all 976 pictures are 8-bit RGB and 972 of them are grey stored
+  as RGB, but four are not (the samples differ by up to 4 levels, e.g.
+  dataset/train/006_Luticola_goeppertiana/006_Luticola_goeppertiana_0094.png and
+  dataset/train/007_Nitzschia_capitellata/007_Nitzschia_capitellata_0086.png, both planes here), so the three
+  samples are given as stored'
+- 'label values: all 904 masks are 8-bit RGB with the three samples equal at every pixel and hold 0 and 255 only
+  (one holds 0 only); the snippet checks both at each read and gives 1 where the file is 255. Every paired mask
+  has its picture''s height and width, which the snippet also checks at each read'
+- 'segmentation_type binary: record encoding binary, mask values 0/255, one mask per picture'
+- 'label_key manual_gt-cell-semantic as in the draft: the mask marks the diatom valve, a single cell per the
+  record''s sample; binary folds to semantic. The record says the masks'' provenance (manual or automatic) is not
+  documented; the name _imag_res_fill and the masks themselves (some with a jagged outline following the striae,
+  e.g. 008_Nitzschia_amphibia_0023 covering 32% of its picture) look like the filled result of an automatic
+  segmentation, so manual_gt is the draft''s reading, not something the files confirm'
+- 'voxel size: none. The PNGs hold IHDR and IDAT chunks only, the snippet reports None and the record found no
+  pixel size for the whole set'
+- 'tested from ndownloader.figshare.com (redirects to the r2.cloudflarestorage.com host): harness smoke ok, raw
+  [797, 3, 177, 696], label [797, 177, 696], no warnings. Read through the snippet besides: all 797 planes of
+  both arrays, each compared with the picture and the mask decoded independently and with the fill around them,
+  among them plane 79 (train/001_Eunotia_tenella_0001, 30x79 at row 73, column 308, 1,572 mask pixels) and then
+  plane 0 (test/001_Eunotia_tenella_0010, 34x196, the mask png-zip-canvas-folder-masks-i484 refused, 4,259 mask
+  pixels). The mask''s outline drawn over the picture lies on the valve''s edge'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

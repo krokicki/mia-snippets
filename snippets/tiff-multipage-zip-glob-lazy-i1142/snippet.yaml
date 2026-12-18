@@ -1,0 +1,10 @@
+name: tiff-multipage-zip-glob-lazy-i1142
+spec_version: 1
+summary: "Plain multi-page TIFF videos (single-channel, uncompressed pages that follow each other from the first strip, the other IFDs behind them, as tifffile and ImageJ write them) that are members of one zip, deflated or stored; the url is the zip and params.member one TIFF's name in it or a glob over its members. The array is zyx: the pages of the chosen files end to end, files in name order (z is time for videos), one page size and dtype. Opening costs the zip's directory and the first block of one file, whatever the zip's size: page size, dtype and layout come from that file's first IFD and every other file's page count from its uncompressed size in the zip directory, checked against the file's own first IFD when a plane of it is first read. A read inflates only the member it touches, up to the rows it wants, through a seekable inflater, and asks for the packed bytes in long ranges (8 MiB requests). No voxel size, no channels, no compressed pages, no OME-TIFF."
+formats: [tiff]
+containers: [zip, http]
+params:
+  member: {type: str, required: false, doc: "always needed: the full name of one TIFF in the url's zip ('000_AD/000_AD_resize_img.tiff'), or an fnmatch glob over the zip's member names (`*` also crosses `/`; '*/*_resize_img.tiff'), which takes every matching file, sorted by name, into one array. It is not marked required so that a binding without it gets the snippet's own error, which lists the zip's TIFF files by name pattern (every number as #) with their count, sizes and an example; a glob that matches nothing, or files not named .tif/.tiff, gets the same list. Files of one array share a page size, dtype and layout: a glob that mixes them is refused with the kinds it matches"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [figshare-22193590-drosophila-heart-ocm]
+supersedes: null

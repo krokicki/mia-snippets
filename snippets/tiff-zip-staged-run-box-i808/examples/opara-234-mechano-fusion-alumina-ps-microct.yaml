@@ -1,0 +1,161 @@
+record: opara-234-mechano-fusion-alumina-ps-microct
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+  # 0: the box of Particle1's label stacks, zyx (100, 152, 141) at z 139, y 533, x 273 of the raw volume
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Raw_Images/*.tiff"]
+    params: {first: 140, last: 239, count: 100, y_first: 533, y_last: 684, x_first: 273, x_last: 413}
+  # 1: the box of Particle2's label stacks, zyx (103, 166, 89) at z 226, y 694, x 381 of the raw volume
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Raw_Images/*.tiff"]
+    params: {first: 227, last: 329, count: 103, y_first: 694, y_last: 859, x_first: 381, x_last: 469}
+  # 2: the box of Particle3's label stacks, zyx (71, 116, 56) at z 341, y 748, x 394 of the raw volume
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Raw_Images/*.tiff"]
+    params: {first: 342, last: 412, count: 71, y_first: 748, y_last: 863, x_first: 394, x_last: 449}
+  # 3: the box of Particle4's label stacks, zyx (110, 184, 121) at z 377, y 318, x 299 of the raw volume
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Raw_Images/*.tiff"]
+    params: {first: 378, last: 487, count: 110, y_first: 318, y_last: 501, x_first: 299, x_last: 419}
+  # 4: the box of Particle5's label stacks, zyx (100, 156, 79) at z 417, y 710, x 419 of the raw volume
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Raw_Images/*.tiff"]
+    params: {first: 418, last: 517, count: 100, y_first: 710, y_last: 865, x_first: 419, x_last: 497}
+  # 5: the box of Particle6's label stacks, zyx (100, 174, 94) at z 431, y 504, x 364 of the raw volume
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Raw_Images/*.tiff"]
+    params: {first: 432, last: 531, count: 100, y_first: 504, y_last: 677, x_first: 364, x_last: 457}
+  # 6: the box of Particle7's label stacks, zyx (125, 160, 105) at z 535, y 194, x 345 of the raw volume
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Raw_Images/*.tiff"]
+    params: {first: 536, last: 660, count: 125, y_first: 194, y_last: 353, x_first: 345, x_last: 449}
+  # 7: the box of Particle8's label stacks, zyx (82, 162, 92) at z 586, y 718, x 460 of the raw volume
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Raw_Images/*.tiff"]
+    params: {first: 587, last: 668, count: 82, y_first: 718, y_last: 879, x_first: 460, x_last: 551}
+  # 8: the box of Particle9's label stacks, zyx (91, 172, 103) at z 735, y 252, x 355 of the raw volume
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Raw_Images/*.tiff"]
+    params: {first: 736, last: 826, count: 91, y_first: 252, y_last: 423, x_first: 355, x_last: 457}
+labels:
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle1/Alumina/*.tif"]
+    params: {count: 100}
+    pairs_with: 0
+    label_key: auto_pred-alumina-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle1/Polystyrene/*.tif"]
+    params: {count: 100}
+    pairs_with: 0
+    label_key: auto_pred-polystyrene-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle2/Alumina/*.tif"]
+    params: {count: 103}
+    pairs_with: 1
+    label_key: auto_pred-alumina-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle2/Polystyrene/*.tif"]
+    params: {count: 103}
+    pairs_with: 1
+    label_key: auto_pred-polystyrene-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle3/Alumina/*.tif"]
+    params: {count: 71}
+    pairs_with: 2
+    label_key: auto_pred-alumina-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle3/Polystyrene/*.tif"]
+    params: {count: 71}
+    pairs_with: 2
+    label_key: auto_pred-polystyrene-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle4/Alumina/*.tif"]
+    params: {count: 110}
+    pairs_with: 3
+    label_key: auto_pred-alumina-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle4/Polystyrene/*.tif"]
+    params: {count: 110}
+    pairs_with: 3
+    label_key: auto_pred-polystyrene-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle5/Alumina/*.tif"]
+    params: {count: 100}
+    pairs_with: 4
+    label_key: auto_pred-alumina-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle5/Polystyrene/*.tif"]
+    params: {count: 100}
+    pairs_with: 4
+    label_key: auto_pred-polystyrene-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle6/Alumina/*.tif"]
+    params: {count: 100}
+    pairs_with: 5
+    label_key: auto_pred-alumina-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle6/Polystyrene/*.tif"]
+    params: {count: 100}
+    pairs_with: 5
+    label_key: auto_pred-polystyrene-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle7/Alumina/*.tif"]
+    params: {count: 125}
+    pairs_with: 6
+    label_key: auto_pred-alumina-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle7/Polystyrene/*.tif"]
+    params: {count: 125}
+    pairs_with: 6
+    label_key: auto_pred-polystyrene-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle8/Alumina/*.tif"]
+    params: {count: 82}
+    pairs_with: 7
+    label_key: auto_pred-alumina-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle8/Polystyrene/*.tif"]
+    params: {count: 82}
+    pairs_with: 7
+    label_key: auto_pred-polystyrene-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle9/Alumina/*.tif"]
+    params: {count: 91}
+    pairs_with: 8
+    label_key: auto_pred-alumina-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-staged-run-box-i808
+    urls: ["https://opara.zih.tu-dresden.de/server/api/core/bitstreams/11e3d24d-2177-4be1-827b-760de311944e/content::Experiment3-3000rpm-20min/Segmented_Images/Particle9/Polystyrene/*.tif"]
+    params: {count: 91}
+    pairs_with: 8
+    label_key: auto_pred-polystyrene-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-zip-staged-run-box-i808 for raw and labels: the OPARA server sends no Content-Length, so a zip member cannot be read by range; the snippet stages Experiment3-3000rpm-20min.zip whole with io.fetch(<zip url>) (1,136,342,214 bytes, once) and stacks the numbered single-page grey TIFF members as zyx. Each label stack is a per-particle sub-volume cut from the raw volume, so the raw is bound once per ParticleN folder as the z/y/x box that folder's stacks were cut from (first / last / count and y_first / y_last / x_first / x_last); tiff-zip-staged-run-flip-i804 (tried: 'label 0 zyx [71, 116, 56] does not match raw 0 zyx [946, 975, 942]') keeps a z run but no y/x window, and tiff-zip-member-box-i733 a y/x box of one TIFF, not of a run of slice members"
+  - "raw boxes: MEASURED, stated nowhere in the deposit (README.txt, Header.txt and Experiment3_CT-Reconstruction_info.txt give no crop offsets; the label TIFFs carry ImageJ's unit and resolution only). On the staged zip, for each of the 9 particles: (1) the phi coefficient of (raw > 38600) with the Alumina mask over the crop's box, at every placement in the raw volume and for the 8 mirrorings of the mask (half resolution by FFT, the 6 best peaks of each mirroring climbed at full resolution: 48 candidates per particle); (2) at every candidate the Polystyrene mask's contrast, (mean raw in the mask - mean raw in the 2-voxel shell around it) / sd; (3) around the candidate that wins both, the contrast at all 343 shifts of up to 3 voxels. The unmirrored mask at one placement wins both scores for all 9 particles: phi 0.889 to 0.938 at its best placement (the bound voxel, or 1 to 2 columns from it: next reason), and the polystyrene contrast 1.15 to 1.30 at the bound voxel against at most 0.44 at any other candidate and 1.04 to 1.20 one voxel off. Origins zyx (0-based, stored rows and columns): Particle1 (139, 533, 273), 2 (226, 694, 381), 3 (341, 748, 394), 4 (377, 318, 299), 5 (417, 710, 419), 6 (431, 504, 364), 7 (535, 194, 345), 8 (586, 718, 460), 9 (735, 252, 355). Table and method in the snippet's README, 'What was measured'"
+  - "x origin of Particles 2 to 9: their Alumina mask is cut by the crop's x = 0 face (1,865 to 6,856 mask voxels lie on it; the particle goes on in the raw to the left of the box), which pulls the alumina-only score 1 or 2 columns towards the cut. The x origin bound is where the polystyrene contrast peaks (+1 column for Particles 4, 5, 7, 8, 9 and +2 for 2, 3, 6 against the alumina-only best), and a test that does not depend on the cut agrees: the raw grey value on the mask's -x and +x surfaces is equal at +0.97 to +1.7 columns (Particles 2, 4, 5, 7, 8, 9; Particles 3 and 6 have under 300 -x surface voxels and give +2.7 and +2.5). Particle1 is not cut and all scores agree on one voxel (balance -0.03). The labels are bound as deposited: a cut mask is the deposit's, and the raw box shows the same cut"
+  - "first / last are file numbers, not z indices: Raw_Images is numbered from 0001.tiff, so z index k is file number k + 1 (Particle3: z 341 to 411 = 0342.tiff to 0412.tiff); label folders are numbered from 0000"
+  - "count on every array: the raw run and each label glob must hold the particle's slice count (100, 103, 71, 110, 100, 100, 125, 82, 91); a member missing in between, or a changed zip, then fails at open instead of shifting z"
+  - "no mirroring, rotation or rescaling: MEASURED. The best mirrored mask scores below the unmirrored one for every particle and loses the polystyrene contrast (at most 0.44 against 1.15 to 1.30); quarter turns in the plane were searched for all 9 particles with the grey-value correlation and none came first; the fit is to the voxel on every side of an uncut particle (Particle1), and the label TIFFs state 2.405 pixels per micron, the raw's 0.4158 um. Rows and columns are counted as stored: the raw slices carry the TIFF Orientation tag 4 (row 0 at the bottom) and the label slices none, the labels fit the stored rows, and the snippet does not apply the tag"
+  - "label keys auto_pred-alumina-semantic / auto_pred-polystyrene-semantic, segmentation_type binary (from the draft): the stacks are 0 / 255 masks of a classified image (ImageJ slice label 'MASK_Classified image'), one class each, classes alumina and polystyrene from the record's arrays"
+  - "Polystyrene_Split is not bound: it is the Polystyrene mask again with zero lines drawn between the parts of a 3D watershed (Particle1: every Split voxel is a Polystyrene voxel, 4,995 Polystyrene voxels are not Split), still 0 / 255 with no ids. As a binary label it would be a second mask of the class polystyrene on the same raw; as instances it needs a reader that numbers the connected parts in 3D, which this snippet does not do"
+  - "only Experiment3 is bound. Experiment1 (bitstream 48913355-31e9-434b-94fc-2f04edb5cb50) and Experiment2 (04ba0b31-6675-4882-bc00-dd8640d657da) were staged and looked at: in Experiment1 the Alumina and Polystyrene stacks of Particles 3, 5, 6, 7 and 9 differ in shape (Particle3 Alumina 159 x 169 x 210, Polystyrene 159 x 210 x 210), in Experiment2 those of Particles 1 and 7, so one box does not fit both classes there; Experiment2's Particles 2, 3, 4, 5, 6 and 8 each have one placement that stands out, but their masks are cut by the y face and the one-row correction rests on the polystyrene contrast alone, so they are left for a round that confirms it (README, 'Not bound')"
+  - "no voxel size from the snippet: it reports none; Raw_Images/Header.txt says Pixel Size 0.415804 (um) for Experiment3 and the record leaves voxel_size_nm null because it differs per experiment"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

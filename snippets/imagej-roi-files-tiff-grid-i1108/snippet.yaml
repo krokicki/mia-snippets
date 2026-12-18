@@ -1,0 +1,9 @@
+name: imagej-roi-files-tiff-grid-i1108
+spec_version: 1
+summary: One or more loose ImageJ .roi files (one polygon, freehand or traced outline per file, as File > Save As > Selection writes them; plain URLs or zip members) filled onto the yx grid of the single-plane TIFF they were drawn on, as yx instance ids in the order of the .roi urls. A polygon saved with ImageJ's spline-fit option is filled as the spline ImageJ fits through its vertices on opening the file; a pixel belongs to an outline that encloses its centre (ImageJ's pixel-corner convention). The TIFF gives only the shape and voxel size.
+formats: [other, tiff]
+containers: [http, zip]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-16311731-cerebral-organoid-brightfield-rois]
+supersedes: null

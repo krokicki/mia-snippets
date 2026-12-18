@@ -1,0 +1,57 @@
+record: zenodo-4630933-elephant-parhyale-ce-tracking
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+  - snippet: bdv-hdf5-mastodon-spots-i828
+    urls:
+      - https://zenodo.org/records/4630933/files/Fluo-N3DH-CE_01.h5?download=1
+      - https://zenodo.org/records/4630933/files/Fluo-N3DH-CE_01.xml?download=1
+    params: {t: 194}
+  - snippet: bdv-hdf5-mastodon-spots-i828
+    urls:
+      - https://zenodo.org/records/4630933/files/Fluo-N3DH-CE_02.h5?download=1
+      - https://zenodo.org/records/4630933/files/Fluo-N3DH-CE_02.xml?download=1
+    params: {t: 189}
+  - snippet: bdv-hdf5-mastodon-spots-i828
+    urls:
+      - https://zenodo.org/records/4630933/files/PH-li13-T4.h5?download=1
+      - https://zenodo.org/records/4630933/files/PH-li13-T4.xml?download=1
+    params: {t: 0}
+labels:
+  - snippet: bdv-hdf5-mastodon-spots-i828
+    urls:
+      - https://zenodo.org/records/4630933/files/Fluo-N3DH-CE_01.mastodon?download=1
+      - https://zenodo.org/records/4630933/files/Fluo-N3DH-CE_01.xml?download=1
+    params: {t: 194}
+    pairs_with: 0
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: bdv-hdf5-mastodon-spots-i828
+    urls:
+      - https://zenodo.org/records/4630933/files/Fluo-N3DH-CE_02.mastodon?download=1
+      - https://zenodo.org/records/4630933/files/Fluo-N3DH-CE_02.xml?download=1
+    params: {t: 189}
+    pairs_with: 1
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+  - snippet: bdv-hdf5-mastodon-spots-i828
+    urls:
+      - https://zenodo.org/records/4630933/files/PH-li13-T4.mastodon?download=1
+      - https://zenodo.org/records/4630933/files/PH-li13-T4.xml?download=1
+    params: {t: 0}
+    pairs_with: 2
+    label_key: proofread-nucleus-points
+    segmentation_type: instance
+reasons:
+  - "raw 0 and 1 (CE1, CE2) with bdv-hdf5-mastodon-spots-i828, written for this issue: the two C. elegans sequences exist only as BigDataViewer HDF5, and no catalog snippet reads a 3-D BDV dataset from a plain URL (the draft left them unbound). Each entry is the .h5 and the SpimData .xml of the same stem; the snippet reads t<5 digits>/s00/0/cells by range as zyx (CE1 35 x 512 x 708, CE2 31 x 512 x 712, chunks 16 x 16 x 16, gzip) and presents the stored int16 as the uint16 it holds (values reach 65279 and 65280, which int16 would show as negative). The XML is bound for the voxel size only: 90 x 90 x 1000 nm."
+  - "raw 2 (PH) is PH-li13-T4.h5 with the same snippet, not the draft's PH-li13-T4.tif with tiff-zip-member-timepoint: read as a whole timepoint (t 0) that entry raised IndexError in tifffile's page list (the 6.2 GB file is an ImageJ hyperstack written past 4 GB, one IFD for all 6048 planes, which fits its size, 504 x 12 x 500 x 1024 x 2 bytes plus 335, and the reader asks tifffile for one page per plane), so its planes after the first do not read. The record says the .h5 holds the same data; it reads as zyx 12 x 500 x 1024 uint16, the shape the record gives for a TIFF timepoint, voxel 311.96 x 311.96 x 2480 nm from PH-li13-T4.xml."
+  - "t: one timepoint per entry, the raw and its label the same. CE1 t 194 and CE2 t 189 are the last timepoints their projects hold spots at (0..194 and 0..189 of the 250 imaged; 363 spots each, the most of any timepoint; the first timepoints hold 4 and 2). PH holds spots at all 504 timepoints (350 to 673 each); t 0 has 382. t is the 0-based index, which is the number in the HDF5 group name here (the XML's timepoints start at 0)."
+  - "setup and level are left out: each file has one setup (0), which the snippet takes, and level 0 is the full resolution, the grid the spots are on."
+  - "labels with bdv-hdf5-mastodon-spots-i828: the annotations are Mastodon projects (a zip whose model.raw holds the spots as 3-D ellipsoids and the links between them), which no catalog snippet read. Each label is the .mastodon and the SpimData .xml of its sequence. The grid is the XML's ViewSetup size, so the label has its raw's shape; spot positions are in the space the XML's affine of that timepoint maps voxel indices into (a scaling by the voxel size, no offset), and the snippet inverts it: voxel = floor(inverse(position) + 0.5)."
+  - "the marks are on the nuclei, measured on the pixels of the three bound timepoints: mean raw at the marked voxels 46712 (CE1), 41151 (CE2) and 24471 (PH) against 10836, 11231 and 1724 over the whole volume; the mean raw at the marks falls on both sides when they are shifted along z, y or x, and the intensity centroid around the marks is within 0.16 voxel of them on every axis. With x and y swapped the same marks read 22388, 12889 and 4734."
+  - "mark is left at its default, point: a spot is the one voxel its centre falls in, as the label key says (points). The file also states each spot's ellipsoid, and mark: ellipsoid paints it (mean raw inside 31612, 23761 and 16140 against 8924, 8745 and 1271 outside); it is the annotation's approximation of a nucleus, not a segmentation, so it is not bound here."
+  - "tags is left out: every spot is painted. The projects carry ELEPHANT's tag sets; of the Detection tags only tp, fn and unlabeled are on any spot (no fp, tn, tb or fb in any of the three files), so no spot says 'not a nucleus'. Most CE spots are 'unlabeled' (found by the model and kept in the published tracks: 23346 of 23829 in CE1); every PH spot is Tracking: Approved."
+  - "values: a marked voxel holds 1 + the spot's index in model.raw, the number the file's links refer to (uint16 for CE1 and CE2 with 23829 and 22550 spots, uint32 for PH with 260600). The links are not painted. No spot of any timepoint of the three projects lies outside its grid; the snippet would refuse one."
+  - "label_key proofread-nucleus-points, as the match report gives it by rule: annotations.source proofread -> proofread; the spots are nuclei -> nucleus; centres -> points."
+  - "segmentation_type instance: each spot is one nucleus with its own id; the binding schema has no points type. Background 0 means 'no annotated centre here'. In CE1 and CE2 the spots are the tracked nuclei of the whole embryo; a sample must still be taken where the marks are, one voxel each."
+  - "the three label dtype warnings of smoke are expected: the record gives the .mastodon arrays' dtype as unknown (the projects were not probed); the painted ids are uint16 (CE1, CE2) and uint32 (PH). The record gives no shape or dtype for the .h5 arrays either (its probe of the HDF5 failed); the shapes read here are the ones its notes take from the XML."

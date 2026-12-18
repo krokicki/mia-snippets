@@ -1,0 +1,74 @@
+record: zenodo-13120679-hepg2-dic-cells
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 0d6f34d2c3a6805c35769a7437c6e7f84a5e1883
+raw:
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://zenodo.org/records/13120679/files/2021-11-15_HepG2_Calcein_AM.zip"]
+    params: {glob: "2021-11-15_HepG2_Calcein_AM/coco_format/train/images/*.png", count: 312}
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://zenodo.org/records/13120679/files/2021-11-15_HepG2_Calcein_AM.zip"]
+    params: {glob: "2021-11-15_HepG2_Calcein_AM/coco_format/val/images/*.png", count: 104}
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://zenodo.org/records/13120679/files/2021-11-15_HepG2_Calcein_AM.zip"]
+    params: {glob: "2021-11-15_HepG2_Calcein_AM/coco_format/test/images/*.png", count: 104}
+labels:
+  - snippet: png-coco-rle-zip-glob-i1164
+    urls: ["https://zenodo.org/records/13120679/files/2021-11-15_HepG2_Calcein_AM.zip"]
+    params:
+      glob: "2021-11-15_HepG2_Calcein_AM/coco_format/train/images/*.png"
+      annotations: 2021-11-15_HepG2_Calcein_AM/coco_format/train/annotations.json
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: png-coco-rle-zip-glob-i1164
+    urls: ["https://zenodo.org/records/13120679/files/2021-11-15_HepG2_Calcein_AM.zip"]
+    params:
+      glob: "2021-11-15_HepG2_Calcein_AM/coco_format/val/images/*.png"
+      annotations: 2021-11-15_HepG2_Calcein_AM/coco_format/val/annotations.json
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: png-coco-rle-zip-glob-i1164
+    urls: ["https://zenodo.org/records/13120679/files/2021-11-15_HepG2_Calcein_AM.zip"]
+    params:
+      glob: "2021-11-15_HepG2_Calcein_AM/coco_format/test/images/*.png"
+      annotations: 2021-11-15_HepG2_Calcein_AM/coco_format/test/annotations.json
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: png-coco-rle-zip-glob-i1164
+    urls: ["https://zenodo.org/records/13120679/files/2021-11-15_HepG2_Calcein_AM.zip"]
+    params:
+      glob: "2021-11-15_HepG2_Calcein_AM/coco_format/train/images/*.png"
+      annotations: 2021-11-15_HepG2_Calcein_AM/coco_format/train/annotations.json
+      ids: semantic
+    pairs_with: 0
+    label_key: unknown-cell_class-semantic
+    segmentation_type: semantic
+  - snippet: png-coco-rle-zip-glob-i1164
+    urls: ["https://zenodo.org/records/13120679/files/2021-11-15_HepG2_Calcein_AM.zip"]
+    params:
+      glob: "2021-11-15_HepG2_Calcein_AM/coco_format/val/images/*.png"
+      annotations: 2021-11-15_HepG2_Calcein_AM/coco_format/val/annotations.json
+      ids: semantic
+    pairs_with: 1
+    label_key: unknown-cell_class-semantic
+    segmentation_type: semantic
+  - snippet: png-coco-rle-zip-glob-i1164
+    urls: ["https://zenodo.org/records/13120679/files/2021-11-15_HepG2_Calcein_AM.zip"]
+    params:
+      glob: "2021-11-15_HepG2_Calcein_AM/coco_format/test/images/*.png"
+      annotations: 2021-11-15_HepG2_Calcein_AM/coco_format/test/annotations.json
+      ids: semantic
+    pairs_with: 2
+    label_key: unknown-cell_class-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw, as in the draft: jpeg-png-zip-rgb-glob, one array per split folder (train, val, test), the PNGs sorted by name, one per z plane with R, G, B as c. The PNGs are RGB uint8 864x1152 (record technical.arrays) and their three samples differ (R, G and B differ on 993285 of the 995328 pixels of test/images/0022.png: the error of png-zip-grey-glob-krokicki-92 in the issue), so they are not grey saved as RGB. count 312, 104 and 104 from the zip's listing, which this binding's smoke read again. z is a stack of independent micrographs, not depth (record dimensionality 2D)"
+  - "label snippet png-coco-rle-zip-glob-i1164 instead of the draft's jpeg-coco-polygons-zip-canvas-i431, which reads polygons only: every segmentation of the three COCO files is a run-length mask {size: [864, 1152], counts: <packed string>} (12,198 of 12,198). The draft's canvas and vertices are dropped: this snippet has neither (all 520 `images` entries state 864x1152, the raw's size, and a run-length mask has no vertices)"
+  - "urls the zip itself, glob the raw array's glob, as the draft has them: the planes are then the raw's images in the raw's order. annotations: the split's own COCO member (coco_format/<split>/annotations.json), because each file lists the images of its own folder only (312, 104 and 104 entries, file_name the bare name NNNN.png, matched with the end of the member's name), so one label array per split, paired with that split's raw"
+  - "ids instance (default) and no `categories` for unknown-cell-instance: every annotation is one cell (iscrowd 0 throughout), numbered from 1 within its image in file order. The files' categories are `_background_` (id 0, no annotation), `cell` (id 1) and `bad_cell` (id 2); the match report had seen category 1 only. The record's 12,198 cells are the annotations of both: 11,236 cell + 962 bad_cell (train 7,020 + 487, val 2,208 + 204, test 2,008 + 271), and the Zenodo page describes the deposit as holding 'both healthy and unhealthy cells in a single image', so a bad_cell is a cell and both are read as instances"
+  - "second label per split, ids semantic, label_key unknown-cell_class-semantic (not in the draft): the same masks holding their COCO category_id, 1 = cell and 2 = bad_cell, so the class the instance ids drop is kept. 225 of the 520 images have no bad_cell (train 147, val 38, test 40); their planes hold 0 and 1 only"
+  - "label_key unknown-cell-instance, as in the draft: annotations.source unknown (the Zenodo page says the paired calcein-AM fluorescence images are there for high-quality ground truth and does not say how the masks were drawn), class cell, encoding instance. The masks are of whole cells on the DIC image: 49.2% of all pixels carry an id, and 1 to 83 cells per image"
+  - "checked on the real files: all 520 planes of each label array equal a separate decoding of the same strings written from pycocotools' rleFrString and rleDecode (column-major); no two masks overlap on any plane, so the snippet's overlap rule decides nothing here, and all 12,198 annotations keep pixels. The file's bbox and area are not the masks' own, as numbers taken from an outline would not be: the mask's box equals bbox for 685 annotations, is within 2 px of it for 11,600 of the 12,198 and within 5 px for all but 22, and area is 1.0% above the mask's pixel count at the median. That is with the runs read down the columns; read along the rows, the box is more than 5 px off bbox for every one of 306 annotations tried (every 40th). The outlines of test plane 0 (0022.png) drawn over the decoded PNG lie on the cells' borders and match the deposit's visualization/0022.jpg, its one bad_cell among its 27 annotations included"
+  - "smoke's warnings 'label N: dtype uint16 is not the record's ['unknown']' are expected: the record gives no dtype for masks kept as run lengths in JSON (technical.arrays label: dtype unknown, encoding other), and the snippet paints them as uint16 ids, which hold the 83 annotations of the fullest image and the category ids 1 and 2. The label shapes [312, 864, 1152], [104, 864, 1152] and [104, 864, 1152] are the raws' without c"

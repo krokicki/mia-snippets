@@ -1,0 +1,23 @@
+record: zenodo-16311731-cerebral-organoid-brightfield-rois
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 94d59dcf55ed219e3a1aa68ae9afa7731fe33d7a
+raw:
+  - snippet: tiff-pages-staged-i383
+    urls:
+      - https://zenodo.org/records/16311731/files/B310-CondCO-day18-a.tif
+    params: {}
+labels:
+  - snippet: imagej-roi-files-tiff-grid-i1108
+    urls:
+      - https://zenodo.org/records/16311731/files/B310-CondCO-day18-a.roi
+      - https://zenodo.org/records/16311731/files/B310-CondCO-day18-a.tif
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-organoid-instance
+    segmentation_type: instance
+reasons:
+  - "urls: the record's technical.sample pair B310-CondCO-day18-a.tif and .roi. The record page is not listable by the harness (harness list answers 404), so this binding claims no other pair; each further image would be one more raw entry and one more label entry of the same form"
+  - "raw with tiff-pages-staged-i383, no params: a single-page grey ImageJ TIFF, yx 960x1280 uint8 per the record, small enough (1.2 MB) to stage whole"
+  - "label with imagej-roi-files-tiff-grid-i1108, no params: the outline is one loose ImageJ .roi at a plain URL (version 228, type 0 polygon, 216 vertices, options 129: sub-pixel coordinates and spline fit), which no other snippet takes beside a TIFF. The label urls name the raw TIFF again because an .roi holds coordinates only: the snippet reads the TIFF's header for the 960x1280 grid and its 2160.0045 nm pixel size, and none of its pixels (the raw has staged the file, so this costs no bytes)"
+  - "the outline is filled as ImageJ fills it, the spline through the stored vertices with pixels taken by their centres: the label has 315,315 pixels, the pixel count behind the area the record's CSV gives for this image (1,471,139.784 um^2 at 2.1600045 um per pixel); the polygon without the spline has 315,262"
+  - "label_key manual_gt-organoid-instance, segmentation_type instance: annotations.source is manual, the class organoid is the record's classes entry, one outline per image filled as instance id 1 (the .roi's position among the label's .roi urls)"

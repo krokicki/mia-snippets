@@ -1,0 +1,10 @@
+name: obj-cell-meshes-tiff-grid-i839
+spec_version: 1
+summary: "A label only. Segmented cells kept as closed triangle surfaces, one Wavefront OBJ file per cell (text: `v x y z` and `f a b c` lines, as VTK writes them), filled as a zyx instance label (uint16) on the grid of the TIFF stack they were segmented in. urls, told apart by their content, in any order, globs expanded: exactly one TIFF (an ImageJ hyperstack or any stack with z, y and x axes; read for its sizes only), one or more .obj (each file one cell: the files sorted by name are ids 1, 2, ...) and at most one resolution table (a CSV with the columns `testcase` and `scaling_ZYX`, z;y;x in micron per pixel: the row named as the TIFF gives the voxel size). Mesh coordinates are micrometres from the corner of the first voxel, x the column, y the row, z the page: a voxel holds the id of the cell whose surface encloses its centre ((i + 0.5, j + 0.5, k + 0.5) x voxel size), 0 elsewhere. Files named <embryo>_<cell>_<timestep>.obj must be of one embryo and timestep, that of <embryo>_<timestep>.tif. Voxel size: `voxel_size_nm`, else the table, else the TIFF's ImageJ calibration."
+formats: [other, tiff]
+containers: [zip, http]
+params:
+  voxel_size_nm: {type: list, required: false, doc: "[z, y, x] voxel size of the TIFF in nm: mesh coordinates are micrometres and need it to reach voxels. Not needed when urls hold the deposit's resolution table (images/resolution.csv: the row whose testcase is the TIFF's name, scaling_ZYX x 1000) or the TIFF has an ImageJ calibration; given all the same, it replaces them. Without any of the three the open is refused with an error that says what the TIFF states and what to add. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [zenodo-7778752-celegans-embryo-cell-meshes]
+supersedes: null

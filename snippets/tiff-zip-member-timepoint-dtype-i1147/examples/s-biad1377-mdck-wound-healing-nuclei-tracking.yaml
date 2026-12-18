@@ -1,0 +1,52 @@
+record: s-biad1377-mdck-wound-healing-nuclei-tracking
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 8f59fcff8477056b53f48a6d9c9f54cacdaa593d
+raw:
+- snippet: tiff-zip-member-timepoint-dtype-i1147
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/377/S-BIAD1377/Files/data/MAX_CTRL_Wound3_project.tif
+  params:
+    t: 32
+labels:
+- snippet: tiff-zip-member-timepoint-dtype-i1147
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/377/S-BIAD1377/Files/analysis/LblImg_MAX_CTRL_Wound3_project_denoised.tif
+  params:
+    t: 32
+    dtype: uint16
+  pairs_with: 0
+  label_key: auto_pred-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'tiff-zip-member-timepoint-dtype-i1147 for the label: LblImg_MAX_CTRL_Wound3_project_denoised.tif
+  is a big-endian, uncompressed ImageJ time series, tifffile axes TYX (64, 1024, 1024)
+  float32 (ImageJ images=64 frames=64), holding whole-number ids. An Array has no
+  time axis and a label has to be of an integer type, so one frame is presented as
+  yx (1024, 1024) in an unsigned integer type. The snippets with t return the float32
+  (smoke: "dtype float32 is not an integer type"), those with a dtype conversion refuse
+  the T axis, and relabelling the frames as z planes is wrong for a 2D time-lapse'
+- 'dtype: uint16 on the label: the record gives the ids as 0..1081 (447 whole values
+  on page 32), which uint8 does not hold and uint16 does (the snippet refuses uint8
+  on this frame and names uint16). Every read checks that the values of the rows it
+  takes are whole, not negative and fit, so no id is changed. smoke warns that uint16
+  is not the record''s float32: that is this conversion'
+- 't: 32 is the middle frame of 64 (0..63), the frame the record''s sample read of
+  the label (page 32); the label takes the same t as its raw. One timepoint per bound
+  array; Wound4 and further frames follow the same pattern'
+- 'The raw through the same snippet, without dtype: MAX_CTRL_Wound3_project.tif is
+  an ImageJ hyperstack TCYX (64, 2, 1024, 1024) uint16 (images=128 channels=2 frames=64),
+  matching the record''s tcyx, presented at t 32 as cyx (2, 1024, 1024) uint16 as
+  stored, the same array tiff-zip-member-timepoint gives'
+- 'No channel param: both channels are kept (cyx). The record names GFP-H2B and Scarlet-CAAX,
+  but neither it nor the file''s ImageJ metadata says which channel index is which'
+- 'No axes param: the files'' own ImageJ metadata give TCYX and TYX, matching the
+  record''s tcyx and tyx'
+- 'Voxel size y 602.9, x 602.9 nm is read from the raw file (ImageJ unit micron, X/YResolution
+  1.658568 px/um) and matches the record. The label file states no unit, so its voxel
+  size is None; it is on the raw''s grid (record: same-grid, 1024 x 1024, one label
+  frame per time point)'
+- 'label_key auto_pred-nucleus-instance: the labels are automatic (Cellpose label
+  images, coloured by TrackMate track index: analysis.json), of nuclei, encoding instance-ids'
+- 'Not bound: the N2V-denoised movies (role other; this snippet reads them at a t
+  as float32) and the TrackMate Tracks.xml files (tracks-table, optional beside the
+  label images)'

@@ -1,0 +1,37 @@
+record: zenodo-18347668-lycoperdioid-spore-sem
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 41a30827e9d78f6a5bc754e73dacc29bbf89258f
+raw:
+- snippet: tiff-grey-rgb-fei-scan-zip-glob-i1079
+  urls:
+  - https://zenodo.org/records/18347668/files/SEM_fungal_spore_images.zip::SEM_fungal_spore_images/*/*.tif
+  params: {}
+labels: []
+reasons:
+- 'raw: record technical.arrays path_pattern SEM_fungal_spore_images/*/*.tif inside data.download_url zip (800 single-page
+  TIFFs, 5 species folders x 160), bound as one zip glob URL. (From the rejected binding, unchanged.)'
+- 'snippet tiff-grey-rgb-fei-scan-zip-glob-i1079 in place of tiff-grey-rgb-zip-glob-i400, which it supersedes: the
+  rejected binding read each 943x1024 page as stored, and the reviewer found the microscope''s data bar in two of its
+  crops (b0-002: WD, a scale line and the laboratory''s name; b0-003: the 2 um bar). Both findings are right: every file
+  carries an FEI header (TIFF tag 34682) with [Image] ResolutionX 1024 and ResolutionY 884 and [PrivateFei] DatabarHeight
+  59, so rows 0..883 are the scan and rows 884..942 the bar the microscope draws (date, det, HV, mag, spot, WD, micron
+  bar, METU Central Laboratory), as the record''s alignment_notes say. The new snippet reads the scan''s rows only, from
+  that header: the array is zyx (800, 884, 1024) uint8 where it was (800, 943, 1024).'
+- 'no params: databar is left at its default drop (no labels are drawn on the whole page, so nothing needs the bar),
+  and pixel_size at its default header.'
+- 'checked on every file (the zip taken whole): all 800 are one uncompressed uint8 RGB page of 943x1024 with R = G = B
+  at every pixel, all state ResolutionX 1024, ResolutionY 884, DatabarHeight 59 and [Scan] PixelWidth = PixelHeight =
+  7.28516e-09 m; in all 800 row 884 is black from edge to edge and more than nine tenths of the pixels of rows 884..942
+  are 0 or 255, while row 883 is grey image. Each of the 800 planes read through the snippet, whole and as the 256x256
+  box on rows 628..883, equals rows 0..883 of the file as tifffile decodes it; none raises.'
+- 'voxel size: the snippet states y and x 7.28516 nm from the files'' [Scan] PixelHeight and PixelWidth, the same in
+  all 800 files; the record''s 7.285 nm is that value rounded. No z: z is a file index, not a spatial axis, each plane
+  an independent 2D micrograph (record dimensionality 2D).'
+- 'each RGB page is returned as the one value its three samples share (grey SEM saved as RGB, record samples_identical
+  true); the snippet raises where samples differ, and they differ nowhere in the 800 files.'
+- 'no labels bound: the record''s annotation is the species, which is the folder name; there are no mask or point files
+  in the zip (its 805 members are the 800 TIFFs and 5 folders).'
+- 'harness smoke on this binding: ok, raw [800, 884, 1024], no warnings. harness crop --n 4: 4 crops made, all inside the
+  884 rows (source_shape [800, 884, 1024], voxel_size_nm 7.28516).'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet.'

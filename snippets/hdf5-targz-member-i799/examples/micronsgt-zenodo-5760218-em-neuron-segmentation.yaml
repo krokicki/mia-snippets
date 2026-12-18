@@ -1,0 +1,27 @@
+record: micronsgt-zenodo-5760218-em-neuron-segmentation
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 627b81f16a28d9d30f9e48abcbb210755db5f507
+raw:
+  - snippet: hdf5-targz-member-i799
+    urls: ["https://zenodo.org/record/5760218/files/basil.tar.gz"]
+    params:
+      member: basil/basil_vol001.h5
+      key: volumes/image
+labels:
+  - snippet: hdf5-targz-member-i799
+    urls: ["https://zenodo.org/record/5760218/files/basil.tar.gz"]
+    params:
+      member: basil/basil_vol001.h5
+      key: volumes/segmentation
+    pairs_with: 0
+    label_key: unknown-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "hdf5-targz-member-i799: the record's files are gzip-compressed tars of HDF5 volumes (basil.tar.gz, 893,177,029 B, 8 members; minnie.tar.gz; pinky.tar.gz, 3,405,665,486 B), and basil_vol001.h5 alone is 2,359,300,096 B. No other snippet reads an HDF5 member of a tar.gz (hdf5-zip-member-krokicki-134: 'File is not a zip file'; netcdf-blocks-targz-krokicki-178 takes .nc members only). This one inflates the gzip stream by range reads only as far as h5py's reads reach and keeps an index of inflater states, so neither the archive nor the member is fetched or held whole"
+  - "urls are the archive's own, https://zenodo.org/record/5760218/files/basil.tar.gz: the record's download_url is the landing page https://zenodo.org/record/5760218, and the file is that page's /files/<name> on the same host (zenodo.org redirects /record/ to /records/ itself). The member is named by params.member, not by <url>::<member> as the draft had it, which io reads as a zip member"
+  - "member basil/basil_vol001.h5 by its full name: it is the first member of basil.tar.gz, so it costs the least of the archive (a member costs every compressed byte before it), and it is the volume the record's notes name. The archive's other members are basil/basil_vol003, 005, 011, 002, 008, 004 and 006 (.h5), in that order"
+  - "key volumes/image for the raw and volumes/segmentation for the label: the draft's keys image and segmentation are not datasets of the file. The file's datasets, as the snippet lists them for a key that is not there: volumes/image (uint8, 72 x 2560 x 2560), volumes/mask (uint8, 72 x 2560 x 2560), volumes/segmentation (uint16, 72 x 2560 x 2560), volumes/synapse (uint8, 72 x 2560 x 2560)"
+  - "axes left at the default zyx: the datasets are 72 x 2560 x 2560 with resolution (40, 4, 4), sections first, and the snippet reports 40 nm in z and 4 nm in y and x from that attribute (basil; the minnie volumes say 40, 8, 8)"
+  - "label_key unknown-neurite-instance: annotations.source is unknown; the record calls it 3D neuron segmentation. segmentation_type instance: volumes/segmentation holds one id per object (plane 36: 120 ids between 1 and 163 on 59% of the pixels) and 0 where nothing is labelled"
+  - "volumes/mask and volumes/synapse are not bound: the mask (values 0 and 1) marks the part of the volume that was annotated, which the segmentation already says with its 0 (no id lies outside the mask), and the synapse volume (ids on under 0.1% of plane 36) has no label name in this record's draft; the match binds it under its own label_key if it wants it"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

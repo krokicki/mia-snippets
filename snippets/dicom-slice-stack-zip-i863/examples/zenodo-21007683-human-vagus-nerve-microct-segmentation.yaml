@@ -1,0 +1,34 @@
+record: zenodo-21007683-human-vagus-nerve-microct-segmentation
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 6ab918ad58bfcf0fadd48ff41ea66582029c95a9
+raw:
+  # segment 813 of the micro-CT, planes 0000 to 0067: zyx (68, 2864, 2864) uint16, stored values
+  - snippet: dicom-slice-stack-zip-i863
+    urls:
+      - "https://zenodo.org/api/records/21007683/files/human_cervical_vagus_uCT.zip/content::*/source/813/img/img_813_01_00[0-5]?.dcm"
+      - "https://zenodo.org/api/records/21007683/files/human_cervical_vagus_uCT.zip/content::*/source/813/img/img_813_01_006[0-7].dcm"
+    params: {}
+labels:
+  # its mask files: zyx (68, 2864, 2864) uint8, 1 where a file stores 786 and 0 where it stores 0
+  - snippet: dicom-slice-stack-zip-i863
+    urls:
+      - "https://zenodo.org/api/records/21007683/files/human_cervical_vagus_uCT.zip/content::*/derivative/813/mask/mask_813_01_00[0-5]?.dcm"
+      - "https://zenodo.org/api/records/21007683/files/human_cervical_vagus_uCT.zip/content::*/derivative/813/mask/mask_813_01_006[0-7].dcm"
+    params:
+      values: [786]
+    pairs_with: 0
+    label_key: unknown-endoneurium-semantic
+    segmentation_type: binary
+reasons:
+  - "raw and label on dicom-slice-stack-zip-i863 instead of the draft's tiff-zip-glob-rgb and dicom-burned-mask-zip-glob-krokicki-139: both are stacks of single-frame grey DICOM files, one per z plane (Part 10, implicit VR little endian, 2864 rows x 2864 columns of uint16, uncompressed, deflated members of one zip), which no TIFF reader opens; the masks are masks, not copies of the raw slices with marks burned in, so there is nothing to compare with a raw slice"
+  - "glob urls with a leading * (from the draft): the zip's index spells the top folder's micro sign in cp437, so the record's spelling of the member names is not found"
+  - "segment 813 as the volume (from the draft). Two globs per array, planes 0000-0059 and 0060-0067, leave out plane 0068: derivative/813/mask/mask_813_01_0068.dcm is cut short (its header says 2864 x 2864, its pixel data is 6,289,854 bytes, 1,098 whole rows, all 0), which the snippet refuses, and the raw plane 0068 is left out with it so that label plane z is the mask of raw plane z. It is the only DICOM member of the zip that is not a whole image by its size in the zip's index"
+  - "plane order: the files in the order of the numbers in their names (0000 to 0067), which is the order of their ImagePositionPatient (z from -5.55231 mm to -3.82907 mm); raw and mask folders hold the same numbers, and the mask file of a number carries the same InstanceNumber and ImagePositionPatient as its raw file"
+  - "raw without params: the stored values (0 to about 650 on the planes looked at), uint16 as the record says. RescaleIntercept -1024 / RescaleSlope 1 (Hounsfield units) are not applied"
+  - "values [786]: the stored values of the mask files of segment 813 are 0 and 786 and nothing else, on all 68 planes read through the snippet (32,521 to 36,590 pixels of 786 a plane, 0.40-0.45%); 786 becomes id 1. The number is not a class id: sampled planes of the other segments hold 0 and one value of their own (795: 2069, 796: 1230, 797: 1418, 798: 1404), so each segment's mask is one class under a number that differs by segment"
+  - "label_key class endoneurium, segmentation_type binary (the draft had the placeholder nerve_tissue, semantic): the README names epineurium, endoneurium and background, but a mask file holds one value besides 0. Drawn over the raw plane (segment 813 plane 30, segment 795 plane 216), the marked pixels are the filled cross-sections of the bright rounded fascicles, and the tissue around them is unmarked: that is the endoneurium compartment, not the epineurium. The class name is this reading of the pictures; no file states it. Provenance unknown, as in the draft (annotations.source: unknown)"
+  - "smoke warns that the label's dtype uint8 is not the record's uint16: the record describes the stored values, the snippet returns ids 0 and 1"
+  - "voxel size, differing from the record's 6430 nm in z: the arrays report x and y 6430 nm (PixelSpacing 0.00643 mm) and z 25720 nm. The files are every fourth slice of the scan: from one file to the next InstanceNumber falls by 4 (1729, 1725, ...) and ImagePositionPatient moves 0.02572 mm, four times the SliceThickness of 0.00643 mm that the record took for the spacing"
+  - "segments 795, 796, 797 and 798 (433 planes each, same layout) are left out of this example: only 7 of their 433 mask planes each were looked at. A binding that adds them gives each label its own values (above); a plane holding anything else raises at read and names it"
+  - "derivative/epineurium.stl and endoneurium.stl (surface meshes) are left out: no catalog snippet reads a mesh"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

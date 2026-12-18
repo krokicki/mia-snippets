@@ -1,0 +1,218 @@
+record: gigadb-100883-multistage-malaria-cell-crops
+record_commit: 7e5ba4568d1cfb452815f0a8c963b1a85f81a851
+snippets_commit: c953bcbcdd2900a946dcf4cb7f7c64e0d8e79c7f
+raw:
+  # raw 0: 1_multistage_malaria_classification/train/gametocyte/, 44 pictures, zcyx (44, 3, 194, 184) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/gametocyte/&max-keys=1000"]
+    params: {canvas: [194, 184], count: 44}
+  # raw 1: 1_multistage_malaria_classification/train/leukocyte/, 107 pictures, zcyx (107, 3, 212, 232) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/leukocyte/&max-keys=1000"]
+    params: {canvas: [212, 232], count: 107}
+  # raw 2: 1_multistage_malaria_classification/train/red_blood_cell/, 5000 pictures, zcyx (5000, 3, 187, 207) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/red_blood_cell/&max-keys=1000"]
+    params: {canvas: [187, 207], count: 5000}
+  # raw 3: 1_multistage_malaria_classification/train/ring/, 253 pictures, zcyx (253, 3, 240, 196) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/ring/&max-keys=1000"]
+    params: {canvas: [240, 196], count: 253}
+  # raw 4: 1_multistage_malaria_classification/train/schizont/, 79 pictures, zcyx (79, 3, 217, 211) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/schizont/&max-keys=1000"]
+    params: {canvas: [217, 211], count: 79}
+  # raw 5: 1_multistage_malaria_classification/train/trophozoite/, 1373 pictures, zcyx (1373, 3, 255, 231) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/trophozoite/&max-keys=1000"]
+    params: {canvas: [255, 231], count: 1373}
+  # raw 6: 1_multistage_malaria_classification/test/gametocyte/, 100 pictures, zcyx (100, 3, 185, 181) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/gametocyte/&max-keys=1000"]
+    params: {canvas: [185, 181], count: 100}
+  # raw 7: 1_multistage_malaria_classification/test/leukocyte/, 100 pictures, zcyx (100, 3, 191, 250) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/leukocyte/&max-keys=1000"]
+    params: {canvas: [191, 250], count: 100}
+  # raw 8: 1_multistage_malaria_classification/test/red_blood_cell/, 100 pictures, zcyx (100, 3, 153, 180) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/red_blood_cell/&max-keys=1000"]
+    params: {canvas: [153, 180], count: 100}
+  # raw 9: 1_multistage_malaria_classification/test/ring/, 100 pictures, zcyx (100, 3, 178, 169) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/ring/&max-keys=1000"]
+    params: {canvas: [178, 169], count: 100}
+  # raw 10: 1_multistage_malaria_classification/test/schizont/, 100 pictures, zcyx (100, 3, 199, 190) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/schizont/&max-keys=1000"]
+    params: {canvas: [199, 190], count: 100}
+  # raw 11: 1_multistage_malaria_classification/test/trophozoite/, 100 pictures, zcyx (100, 3, 185, 201) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/trophozoite/&max-keys=1000"]
+    params: {canvas: [185, 201], count: 100}
+  # raw 12: 2_Unseen_Malaria_classification/test/Parasitized/, 6890 pictures, zcyx (6890, 3, 385, 364) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/2_Unseen_Malaria_classification/test/Parasitized/&max-keys=1000"]
+    params: {canvas: [385, 364], count: 6890}
+  # raw 13: 2_Unseen_Malaria_classification/test/Uninfected/, 6890 pictures, zcyx (6890, 3, 235, 238) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/2_Unseen_Malaria_classification/test/Uninfected/&max-keys=1000"]
+    params: {canvas: [235, 238], count: 6890}
+  # raw 14: 3_babesia_classification/train/RBCell/, 600 pictures, zcyx (600, 3, 311, 376) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/3_babesia_classification/train/RBCell/&max-keys=1000"]
+    params: {canvas: [311, 376], count: 600}
+  # raw 15: 3_babesia_classification/train/babesia_ours/, 600 pictures, zcyx (600, 3, 559, 534) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/3_babesia_classification/train/babesia_ours/&max-keys=1000"]
+    params: {canvas: [559, 534], count: 600}
+  # raw 16: 3_babesia_classification/test/RBCell/, 500 pictures, zcyx (500, 3, 278, 300) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/3_babesia_classification/test/RBCell/&max-keys=1000"]
+    params: {canvas: [278, 300], count: 500}
+  # raw 17: 3_babesia_classification/test/babesia_ours/, 500 pictures, zcyx (500, 3, 478, 489) uint8
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/3_babesia_classification/test/babesia_ours/&max-keys=1000"]
+    params: {canvas: [478, 489], count: 500}
+labels:
+  # the class of raw 0: gametocyte = 6 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/gametocyte/&max-keys=1000"]
+    params: {canvas: [194, 184], count: 44, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 1: leukocyte = 2 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/leukocyte/&max-keys=1000"]
+    params: {canvas: [212, 232], count: 107, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 1
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 2: red_blood_cell = 1 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/red_blood_cell/&max-keys=1000"]
+    params: {canvas: [187, 207], count: 5000, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 2
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 3: ring = 3 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/ring/&max-keys=1000"]
+    params: {canvas: [240, 196], count: 253, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 3
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 4: schizont = 5 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/schizont/&max-keys=1000"]
+    params: {canvas: [217, 211], count: 79, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 4
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 5: trophozoite = 4 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/train/trophozoite/&max-keys=1000"]
+    params: {canvas: [255, 231], count: 1373, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 5
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 6: gametocyte = 6 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/gametocyte/&max-keys=1000"]
+    params: {canvas: [185, 181], count: 100, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 6
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 7: leukocyte = 2 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/leukocyte/&max-keys=1000"]
+    params: {canvas: [191, 250], count: 100, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 7
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 8: red_blood_cell = 1 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/red_blood_cell/&max-keys=1000"]
+    params: {canvas: [153, 180], count: 100, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 8
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 9: ring = 3 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/ring/&max-keys=1000"]
+    params: {canvas: [178, 169], count: 100, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 9
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 10: schizont = 5 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/schizont/&max-keys=1000"]
+    params: {canvas: [199, 190], count: 100, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 10
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 11: trophozoite = 4 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/1_multistage_malaria_classification/test/trophozoite/&max-keys=1000"]
+    params: {canvas: [185, 201], count: 100, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 11
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 12: Parasitized = 7 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/2_Unseen_Malaria_classification/test/Parasitized/&max-keys=1000"]
+    params: {canvas: [385, 364], count: 6890, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 12
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 13: Uninfected = 8 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/2_Unseen_Malaria_classification/test/Uninfected/&max-keys=1000"]
+    params: {canvas: [235, 238], count: 6890, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 13
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 14: RBCell = 10 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/3_babesia_classification/train/RBCell/&max-keys=1000"]
+    params: {canvas: [311, 376], count: 600, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 14
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 15: babesia_ours = 9 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/3_babesia_classification/train/babesia_ours/&max-keys=1000"]
+    params: {canvas: [559, 534], count: 600, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 15
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 16: RBCell = 10 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/3_babesia_classification/test/RBCell/&max-keys=1000"]
+    params: {canvas: [278, 300], count: 500, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 16
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 17: babesia_ours = 9 over each picture's own height x width, 0 beyond
+  - snippet: jpeg-png-s3-list-class-canvas-i791
+    urls: ["https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=live/pub/10.5524/100001_101000/100883/3_babesia_classification/test/babesia_ours/&max-keys=1000"]
+    params: {canvas: [478, 489], count: 500, classes: {red_blood_cell: 1, leukocyte: 2, ring: 3, trophozoite: 4, schizont: 5, gametocyte: 6, Parasitized: 7, Uninfected: 8, babesia_ours: 9, RBCell: 10}}
+    pairs_with: 17
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-png-s3-list-class-canvas-i791 for raws and labels, one raw per class folder and its class as the label: the deposit is per-file S3 objects with no directory index (a GET of a folder is 403, so no glob url stands for the files) and no archive; the file names come only from the bucket's ListObjectsV2 listing, an XML document without Content-Length in pages of 1000 keys, which this snippet reads with io.fetch, following NextContinuationToken (2_Unseen_Malaria_classification/test/Parasitized and Uninfected take 7 pages each for 6,890 keys, 1_multistage_malaria_classification/train/red_blood_cell 5). The draft bound the record's one sample file with image-tiles-glob-i403, which cannot list a folder, has no canvas and makes no class label"
+  - "urls: the listing of each folder, https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/?list-type=2&prefix=<the folder's key prefix, ending in />&max-keys=1000, the record's download_url split into bucket endpoint and prefix. The planes of an array are the keys directly in the folder, sorted; a file's url is the endpoint and the key"
+  - "the files are named .tif and none is a TIFF; the snippet tells them apart by their first bytes. Every one of the deposit's 31,333 image files was read while the snippet was written: 17,345 are baseline JPEGs of 3 components, 13,780 RGB PNGs (the two 2_Unseen_Malaria_classification/test folders, all 6,890 files each) and 208 RGB PNGs with alpha (the files named cell_original_*.png_<uuid>.tif of the leukocyte folders: 53 of the 107 in train/leukocyte, 51 of the 100 in test/leukocyte); all 8 bits a sample, so every raw is zcyx uint8 with R, G, B as c (the record: channels 3, uint8)"
+  - "the alpha sample of the 104 RGBA leukocyte PNGs is left out and their R, G, B samples are returned as stored: 78 of the 104 are opaque throughout (alpha 255 everywhere); the other 26 have alpha below 255 on up to 15% of their pixels, and where alpha is 0 the stored colour is black (0, 0, 0 or 0, 0, 1), so those pixels read as black, as the background outside the cell does in the 2_Unseen_Malaria_classification/test pictures (the record: 33% zeros in its sample)"
+  - "canvas, per folder: the pictures of a folder differ in size (the record: shape_varies) and an array has one shape, so each plane is the canvas with the file unchanged at its top left and 0 beyond; a label takes the canvas of its raw. Each canvas is the largest height and the largest width among the folder's files: for the 14 folders of at most 600 files it is what the snippet's error stated when the folder was bound without canvas (e.g. test/ring: 'the 100 files of the array (100 JPEG) are 82 to 178 pixels high and 80 to 169 wide, in 99 different sizes (height x width); the tallest is a345_29.tif (178x137), the widest a750_54.tif (133x169); the smallest canvas that holds them all is canvas: [178, 169]'); for the four larger ones (train/red_blood_cell 5,000 files, train/trophozoite 1,373, the two 2_Unseen_Malaria_classification/test folders 6,890 each) it is from the header of every file as read while the snippet was written, which gave the same canvas as the snippet's error on each of the other 14; the snippet's own measure fetches every file of the folder, about 4 files a second"
+  - "count, per folder: the number of files the listing holds directly in the folder, which is the record's count for each (layout.tree: train gametocyte 44, leukocyte 107, red_blood_cell 5000, ring 253, schizont 79, trophozoite 1373; test 100 each; 6,890 and 6,890; 600, 600, 500, 500); a changed folder then fails at open instead of shifting z"
+  - "glob is left at its default, every file directly in the folder: the 18 folders hold nothing but their .tif pictures"
+  - "classes, the same mapping on all 18 labels: the class of a picture is the name of its folder (the record: 'Class label = parent folder name'; its CSV tables repeat it), and the snippet takes the id of the folder its url lists from this mapping, so no label can carry another folder's id. The ids follow the order of the record's technical.arrays[2].classes: red_blood_cell 1, leukocyte 2, ring 3, trophozoite 4, schizont 5, gametocyte 6, Parasitized 7, Uninfected 8, babesia_ours 9, 'RB Cell' 10; the tenth is written RBCell, the folder's name (3_babesia_classification/{train,test}/RBCell)"
+  - "label_key unknown-cell-semantic, segmentation_type semantic (as the match agent's report gives them): annotations.source is mixed, hence unknown; the label is one class per picture, painted as that id over the picture's own height x width (read from its header) and 0 on the rest of the canvas, where there is no picture. It is a class of the whole crop, not an outline of the cell: the corners of a crop around a round cell carry the id too"
+  - "2_Unseen_Malaria_classification/train/Parasitized (2,149 files) and train/Uninfected (5,307) are left out, where the match agent's report meant to bind them: every one of their 7,456 objects has the name and the ETag (the MD5) of an object under 1_multistage_malaria_classification/train or test (Parasitized = gametocyte, ring, schizont and trophozoite, 1,749 train + 400 test; Uninfected = red_blood_cell and leukocyte, 5,107 train + 200 test), compared over both listings. Bound as well, each of those pictures would be in two raws, once with its stage (ids 1 to 6) and once as 7 or 8 under the same label_key. The snippet reads the two folders like the others (canvas [255, 231] count 2149, canvas [212, 250] count 5307), if a reviewer wants them"
+  - "1_multistage_malaria_classification/difficult/ (441 JPEGs) is left out: it has no class (the record: unused, no split), so it would be a raw without a label. The snippet reads it (canvas [212, 240], count 441)"
+  - "one raw per folder, train and test apart: the folders are the authors' splits and classes. Each is a zcyx array where the record describes yxs files: the files are separate pictures of single cells, and z is a file's place in the sorted names, not a depth"
+  - "voxel size: the arrays report None. The files state none (the JPEGs carry a JFIF header and no EXIF, the PNGs no pHYs chunk), and the record found no pixel size shared by the subsets"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

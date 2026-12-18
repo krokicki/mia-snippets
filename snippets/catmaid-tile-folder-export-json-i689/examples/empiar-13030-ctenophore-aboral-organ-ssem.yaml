@@ -1,0 +1,67 @@
+record: empiar-13030-ctenophore-aboral-organ-ssem
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 42383be9c2c0c689d0bfb639533293a6c1d4dfbf
+raw:
+- snippet: catmaid-tile-folder-export-json-i689
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13030/data/catmaid_reconstructions/catmaid_tiles/
+  params:
+    voxel_size_nm: [50, 2.8, 2.8]
+labels:
+- snippet: catmaid-tile-folder-export-json-i689
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13030/data/catmaid_reconstructions/catmaid-export-pid-35-2025-10-01-07-35.json
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13030/data/catmaid_reconstructions/catmaid_tiles/
+  params:
+    marks: nodes
+    voxel_size_nm: [50, 2.8, 2.8]
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: instance
+- snippet: catmaid-tile-folder-export-json-i689
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13030/data/catmaid_reconstructions/catmaid-export-pid-35-2025-10-01-07-35.json
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13030/data/catmaid_reconstructions/catmaid_tiles/
+  params:
+    marks: synapses
+    voxel_size_nm: [50, 2.8, 2.8]
+  pairs_with: 0
+  label_key: manual_gt-synapse-points
+  segmentation_type: binary
+reasons:
+- >-
+  catmaid-tile-folder-export-json-i689: the deposit holds the aligned CATMAID stack as a file-based tile folder
+  (catmaid_tiles/<section>/<row>_<col>_<zoom>.jpg, 1024 x 1024 grey JPEG) and the tracings as a CATMAID
+  Django-fixture export, with no CATMAID server, so no stack info document and no skeleton REST list, which
+  catmaid-stack-empty-tiles-i586 and catmaid-tiles-skeletons-krokicki-23 both need
+- >-
+  raw is the aligned tile stack, not raw_data/*/*.tif: the skeletons and synapses are in the aligned CATMAID
+  stack space (record alignment_notes), and the unaligned tiles of varying size have no label on their grid.
+  One url, the tile folder; the grid is the folder's own: x 17767 and y 30563 from its metadata.json
+  (volume_width_px, volume_height_px), z 620 from the section folders 0/ to 619/ its index lists. Array zyx uint8
+  [620, 30563, 17767]. A zoom-0 tile that a section's index does not list reads as 0 (the export wrote no file
+  where a tile holds no image: section 0 lists 509 of 540 tiles, 0/28_8_0.jpg answers 404)
+- >-
+  the width is 17767, not the 17761 of INFO_Mnemiopsis.yaml (processed_image_metadata.dimensions.x): the tiles of
+  column 17 hold image up to their column 358 (x 17766) on section 81, as metadata.json says; y 30563 and z 620
+  agree with the INFO file. metadata.json's volume_sections 624 and missing_layers [82, 109, 469, 507] count
+  layers of the TrakEM2 project, not folders: there are 620 folders, the four named ones hold tiles, and the
+  treenodes lie on sections 0 to 619, every one of them
+- >-
+  voxel_size_nm [50, 2.8, 2.8] (z, y, x), the same for the raw and both labels: no file the snippet reads states
+  it (metadata.json counts in pixels: units 'pixel', resolution 1.0). It is the record's voxel_size_nm and
+  INFO_Mnemiopsis.yaml's processed_image_metadata.voxel_size (x 2.8, y 2.8, z 50 nm/px). With it every treenode
+  and connector of the export lies inside the volume (x up to 16669, y up to 25972, z 0 to 619) and every z is
+  a whole multiple of 50 nm
+- >-
+  marks nodes, label_key manual_gt-cell-points, instance: the pixel holding a treenode has its skeleton's id
+  (uint32), 0 elsewhere, which is 'no point here'. Urls: the export and the tile folder, whose grid the label is
+  on. annotations.source manual gives manual_gt; the 1,124 skeletons trace the cells of the volume, class cell
+- >-
+  marks synapses, label_key manual_gt-synapse-points, binary: the pixel holding a synaptic connector has 1
+  (uint8), 0 elsewhere. Of the export's 597 connectors the 428 that are linked presynaptic_to and postsynaptic_to
+  are marked; 168 are linked only as 'abutting' (cell contacts, not synapses) and one has no link, so marking
+  every connector would not be a synapse label
+- >-
+  dtype: the labels are uint32 and uint8 against the record's 'unknown' (smoke warns): the record states no dtype
+  for the JSON tracings

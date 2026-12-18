@@ -1,0 +1,48 @@
+record: mendeley-pxntznfrht-single-cell-cancer-classification
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a4372d76e9691eba1db421ff57671cb190ce9293
+raw:
+  # raw 0: the 247 cancer crops that fit in 256x256, each whole at the top left of its plane, zcyx (247, 3, 256, 256) uint8
+  - snippet: tiff-rgb-hf-repo-sizes-i1029
+    urls: ["https://huggingface.co/api/datasets/Jiabang/Single-cell_Microscopy_Images_for_Cancer_Classification/revision/9c4b9ef5c8fe2e236eaa4fcbc262d9a81018d2a7?expand[]=siblings&expand[]=sha"]
+    params: {glob: "cell_40x/cancer/*.tif", within: [256, 256], canvas: [256, 256], count: 247}
+  # raw 1: the 229 cancer crops larger than that which fit in 384x384, zcyx (229, 3, 384, 384) uint8
+  - snippet: tiff-rgb-hf-repo-sizes-i1029
+    urls: ["https://huggingface.co/api/datasets/Jiabang/Single-cell_Microscopy_Images_for_Cancer_Classification/revision/9c4b9ef5c8fe2e236eaa4fcbc262d9a81018d2a7?expand[]=siblings&expand[]=sha"]
+    params: {glob: "cell_40x/cancer/*.tif", larger_than: [256, 256], within: [384, 384], canvas: [384, 384], count: 229}
+  # raw 2: the 51 cancer crops larger than that which fit in 512x512, zcyx (51, 3, 512, 512) uint8
+  - snippet: tiff-rgb-hf-repo-sizes-i1029
+    urls: ["https://huggingface.co/api/datasets/Jiabang/Single-cell_Microscopy_Images_for_Cancer_Classification/revision/9c4b9ef5c8fe2e236eaa4fcbc262d9a81018d2a7?expand[]=siblings&expand[]=sha"]
+    params: {glob: "cell_40x/cancer/*.tif", larger_than: [384, 384], within: [512, 512], canvas: [512, 512], count: 51}
+  # raw 3: the 15 cancer crops larger than 512x512, zcyx (15, 3, 716, 764) uint8
+  - snippet: tiff-rgb-hf-repo-sizes-i1029
+    urls: ["https://huggingface.co/api/datasets/Jiabang/Single-cell_Microscopy_Images_for_Cancer_Classification/revision/9c4b9ef5c8fe2e236eaa4fcbc262d9a81018d2a7?expand[]=siblings&expand[]=sha"]
+    params: {glob: "cell_40x/cancer/*.tif", larger_than: [512, 512], canvas: [716, 764], count: 15}
+  # raw 4: the 239 normal crops that fit in 256x256, each whole at the top left of its plane, zcyx (239, 3, 256, 256) uint8
+  - snippet: tiff-rgb-hf-repo-sizes-i1029
+    urls: ["https://huggingface.co/api/datasets/Jiabang/Single-cell_Microscopy_Images_for_Cancer_Classification/revision/9c4b9ef5c8fe2e236eaa4fcbc262d9a81018d2a7?expand[]=siblings&expand[]=sha"]
+    params: {glob: "cell_40x/normal/*.tif", within: [256, 256], canvas: [256, 256], count: 239}
+  # raw 5: the 246 normal crops larger than that which fit in 384x384, zcyx (246, 3, 384, 384) uint8
+  - snippet: tiff-rgb-hf-repo-sizes-i1029
+    urls: ["https://huggingface.co/api/datasets/Jiabang/Single-cell_Microscopy_Images_for_Cancer_Classification/revision/9c4b9ef5c8fe2e236eaa4fcbc262d9a81018d2a7?expand[]=siblings&expand[]=sha"]
+    params: {glob: "cell_40x/normal/*.tif", larger_than: [256, 256], within: [384, 384], canvas: [384, 384], count: 246}
+  # raw 6: the 85 normal crops larger than that which fit in 512x512, zcyx (85, 3, 512, 512) uint8
+  - snippet: tiff-rgb-hf-repo-sizes-i1029
+    urls: ["https://huggingface.co/api/datasets/Jiabang/Single-cell_Microscopy_Images_for_Cancer_Classification/revision/9c4b9ef5c8fe2e236eaa4fcbc262d9a81018d2a7?expand[]=siblings&expand[]=sha"]
+    params: {glob: "cell_40x/normal/*.tif", larger_than: [384, 384], within: [512, 512], canvas: [512, 512], count: 85}
+  # raw 7: the 21 normal crops larger than 512x512, zcyx (21, 3, 756, 736) uint8
+  - snippet: tiff-rgb-hf-repo-sizes-i1029
+    urls: ["https://huggingface.co/api/datasets/Jiabang/Single-cell_Microscopy_Images_for_Cancer_Classification/revision/9c4b9ef5c8fe2e236eaa4fcbc262d9a81018d2a7?expand[]=siblings&expand[]=sha"]
+    params: {glob: "cell_40x/normal/*.tif", larger_than: [512, 512], canvas: [756, 736], count: 21}
+labels: []
+reasons:
+  - "tiff-rgb-hf-repo-sizes-i1029 for all 1,133 files: the dataset is per-file TIFFs in a Hugging Face Hub repository with no directory index (harness list of a resolve/main folder is 404), no archive and no manifest table. The file names come from the Hub's repo-info document, whose `siblings` name every file in one answer (1,135: .gitattributes, README.md, 542 under cell_40x/cancer/, 591 under cell_40x/normal/, the record's listing); the snippet reads it with io.fetch, takes the paths its glob matches and reads each from resolve/<the document's sha>/<path>. The draft bound the record's two sample files with tiff-rgb-zip-sizes-glob-i412, which cannot list a repository"
+  - "urls: the repo-info document at the commit that main named when this was written (2026-12-16), .../revision/9c4b9ef5c8fe2e236eaa4fcbc262d9a81018d2a7?expand[]=siblings&expand[]=sha (the sha the match agent's report gives). The revision keeps the listing and the files those that were tested; expand[] leaves out of the document what changes daily (the download count), so its validators and its cache entry stay. The same url without /revision/<sha> reads main"
+  - "glob cell_40x/cancer/*.tif and cell_40x/normal/*.tif: one folder per class (the record: class label = parent folder), kept apart so that an array is of one class; the folders hold nothing but .tif files and no folders below them. Plane k is the k-th of the sorted paths that the array's size class keeps; z is a file's place in that order, not a depth: every file is a separate single-cell crop"
+  - "every one of the 1,133 files was read while the snippet was written, through the snippet, and compared with tifffile's own decoding of the file (equal, and 0 beyond the file): each is a single-page uint8 RGB TIFF (photometric RGB, three samples a pixel, pixel-interleaved, uncompressed, one strip, written by tifffile.py), so every raw is zcyx uint8 with the three samples as c: per the record 0 = red = actin, 1 = green = vimentin, 2 = blue = nucleus (README of the dataset). The record's axes yxc per file"
+  - "canvas with within / larger_than, four size classes per folder: the crops differ in height and width in almost every file (cancer: 542 files in 515 sizes, 67 to 716 pixels high and 57 to 764 wide, median 201x210; normal: 591 files in 563 sizes, 73 to 756 high and 90 to 736 wide, median 224x226; the record knew 129x317 and 235x346, shape_varies), so one array per size (params.size) would be over a thousand arrays, and one canvas per folder ([716, 764] and [756, 736]) would be 91% and 90% fill. The classes are: fits in 256x256 (the crop size: such a plane is one whole cell picture at its top left; 247 cancer files with 52% fill, 239 normal with 45%), larger than that and fits in 384x384 (229 with 62%, 246 with 59%), larger than that and fits in 512x512 (51 with 66%, 85 with 63%), larger than 512x512 (15 on [716, 764] with 74%, 21 on [756, 736] with 77%: the smallest canvases that hold them, the tallest and widest files as the snippet's error stated them). Fill is 0, as is the background outside the segmented cell in the files themselves (a median of 48% and 46% of a file's pixels are 0 in all three samples)"
+  - "count per raw (247 + 229 + 51 + 15 = 542 cancer, 239 + 246 + 85 + 21 = 591 normal): the number of files the snippet measured in each class, so a repository that changed or a file of another size fails at open instead of shifting z"
+  - "open measures: with within / larger_than the snippet reads the TIFF header of every file the glob matches, 1,133 files of 185.7 MB in a job with an empty cache, and one HEAD per file (no file bytes) in a job that finds them cached. The Hub counts those requests (3,000 file requests per five minutes for an address, answered 429 with a wait beyond that; io waits): with an empty cache the 542 cancer files took 8 minutes 12 seconds, most of it two such waits, and the 591 normal files 40 seconds; with the files cached, smoke of this binding took 2 minutes to 3 minutes 22 seconds and crop --n 8 took 27 seconds. One canvas per folder would open without measuring, but its crops would be mostly fill"
+  - "No labels: the annotation is a per-image class (the folder name, cancer / normal), not a mask or a points array (the match agent's report), and the class is kept by binding each folder as its own raws"
+  - "voxel size: the arrays report None. The files' resolution tags are 1/1 with no unit (tifffile's default), and the record found no calibration (40x only)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,77 @@
+record: zenodo-6637456-tomotwin-simulated-cryoet
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 6ab918ad58bfcf0fadd48ff41ea66582029c95a9
+raw:
+# the subvolumes of the validation tomogram of round 1: 1513 members of 37x37x37 float32, zyx (55981, 37, 37)
+- snippet: mrc-targz-glob-i862
+  urls:
+  - https://zenodo.org/records/6637456/files/validation.tar.gz
+  params:
+    members: validation/round_1/tomo_08/*.mrc
+    stop: folder
+# the subvolumes of the first training tomogram of round 1: 1517 members, zyx (56129, 37, 37)
+- snippet: mrc-targz-glob-i862
+  urls:
+  - https://zenodo.org/records/6637456/files/training.tar.gz
+  params:
+    members: training/round_1/tomo_01/*.mrc
+    stop: folder
+labels:
+# the class of each subvolume, from its file name, over the whole subvolume: uint8 on the raw's grid
+- snippet: mrc-targz-glob-i862
+  urls:
+  - https://zenodo.org/records/6637456/files/validation.tar.gz
+  params:
+    members: validation/round_1/tomo_08/*.mrc
+    stop: folder
+    classes: ['0XXX', '1XXX', '1ss8', '4wrm', '6ahu', '6gy6', '6tps', '6vz8', '6x9q', '6zqj', '7b7u', '7s7k']
+  pairs_with: 0
+  label_key: auto_pred-particle-semantic
+  segmentation_type: semantic
+- snippet: mrc-targz-glob-i862
+  urls:
+  - https://zenodo.org/records/6637456/files/training.tar.gz
+  params:
+    members: training/round_1/tomo_01/*.mrc
+    stop: folder
+    classes: ['0XXX', '1XXX', '1ss8', '4wrm', '6ahu', '6gy6', '6tps', '6vz8', '6x9q', '6zqj', '7b7u', '7s7k']
+  pairs_with: 1
+  label_key: auto_pred-particle-semantic
+  segmentation_type: semantic
+reasons:
+- 'mrc-targz-glob-i862 for raw and label: the dataset is about 123,000 MRC members of 37x37x37 float32 in two tar.gz
+  archives, <split>/round_<r>/tomo_<tt>/round<rr>_t<tt>_<class>_<NNN>.mrc. The draft''s mrc-targz-member-krokicki-161
+  reads one member per array and pays every compressed byte before it; this snippet reads the members a glob matches
+  in one forward pass as one array, the subvolumes one after the other along z (plane z is section z % 37 of member
+  z // 37, members in name order), and with params.classes the class of each member as its label on the same grid.
+  The archive''s plain URL is bound and the members are named by params.members, because io reads ''::'' as a zip
+  member'
+- 'URLs are the record''s two archives, validation.tar.gz and training.tar.gz (the record lists no per-file URL and
+  download_url is the landing page); one raw per archive'
+- 'members <split>/round_1/tomo_<tt>/*.mrc with stop folder: one tomogram folder per array, the first of each archive
+  (validation/round_1/tomo_08, 1513 members; training/round_1/tomo_01, 1517 members). A tar.gz has no index, so an
+  array costs the compressed bytes up to its last member on every job: about 301 MB for each of these two folders,
+  against 3.4 GB for all of validation.tar.gz and 20.2 GB for training.tar.gz, which is over the job''s 5 GB cap.
+  stop folder ends the scan at the first file outside the folder; both archives were written from a directory tree
+  (their heads list each folder''s coords/ files and then its .mrc files in one run), which is what stop relies on.
+  A binding for more of the dataset names more folders (or a whole archive, without stop) at that cost'
+- 'classes: the 12 names the snippet''s error listed for the members of both folders when classes was left empty,
+  from the file names by the default class_regex (round01_t08_6x9q_000.mrc = class 6x9q). validation/round_1/tomo_08:
+  0XXX x100, 1XXX x8, 1ss8 x137, 4wrm x133, 6ahu x135, 6gy6 x146, 6tps x145, 6vz8 x144, 6x9q x150, 6zqj x141,
+  7b7u x137, 7s7k x137. Ids are 1 to 12 in the order listed, the same list on both labels so that an id means one
+  class in both arrays. Ten are PDB ids; what 0XXX and 1XXX stand for is not stated in the archive (the record
+  speaks of vesicles, fiducials and noise). The other rounds hold other proteins, so more folders need a longer list'
+- 'label_key auto_pred-particle-semantic, segmentation_type semantic (the match agent''s key): annotations.source
+  automatic (the class is known from the simulation, stated in the file name); the record calls the objects particles;
+  one class id per subvolume is semantic ids. The label says what a subvolume is, not where the particle is in it:
+  every voxel of a subvolume has its class id and no voxel is 0'
+- 'label dtype uint8 against the record''s float64: the record''s label array is the coords tables, which are not
+  bound; the class label is this snippet''s, 12 ids in uint8, hence smoke''s two dtype warnings'
+- 'coords/<class>.coords not bound: positions in the 512x512x200 tomograms of Zenodo 6637357, which are not in this
+  record, and the record gives their alignment to the subvolumes as unknown'
+- 'no axis override: zyx as the MRC header says (mapc, mapr, maps = 1, 2, 3), float32, as the record. Shape differs
+  from the record''s [37, 37, 37] by design: the record describes one member, the array is all the members of a folder'
+- 'voxel size: the headers'' cell lengths are 0, so the arrays report None; the record''s 1.02 nm is the simulated
+  tomograms'' pixel size from the paper, not confirmed for the subvolumes'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

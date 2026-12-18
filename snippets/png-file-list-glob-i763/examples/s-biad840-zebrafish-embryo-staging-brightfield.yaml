@@ -1,0 +1,23 @@
+record: s-biad840-zebrafish-embryo-staging-brightfield
+record_commit: 7e5ba4568d1cfb452815f0a8c963b1a85f81a851
+snippets_commit: 905fee9e376ccbf446076022cbe214ea0ba76392
+raw:
+  # plate C, 28.5 C: 172 HPF folders (3.5 ... 46.25) of 96 embryos each: zyx (16512, 966, 1155) uint8
+  - snippet: png-file-list-glob-i763
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/Princeton_Data/file_list.tsv"]
+    params: {glob: "Princeton_Data/Dataset_C/*/*.png", count: 16512}
+  # plate D, 25.0 C: 176 HPF folders (2.5 ... 46.25) of 96 embryos each: zyx (16896, 966, 1155) uint8
+  - snippet: png-file-list-glob-i763
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/Princeton_Data/file_list.tsv"]
+    params: {glob: "Princeton_Data/Dataset_D/*/*.png", count: 16896}
+labels: []
+reasons:
+  - "png-file-list-glob-i763 on the url Princeton_Data/file_list.tsv, the deposit's own file list: the 33,408 PNGs lie in 348 HPF folders (Dataset_C 172, Dataset_D 176, 96 files in each), and naming them by folder globs costs 348 directory indexes of ftp.ebi.ac.uk, which answers about one index in 4 to 8 with a page without entries or a 502 (an earlier round's smoke ended twice with `no member of .../Dataset_C/3.75/ matches '*.png'`). The snippet fetches the list once (2,636,667 B) and asks for no index"
+  - "no `base`: the list writes its paths from the deposit's Files/ folder ('Princeton_Data/Dataset_C/10/...') although it lies in Files/Princeton_Data/, and the snippet resolves them against the url's /Files/ folder, each space as %20. That gives the record's sample url, https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/840/S-BIAD840/Files/Princeton_Data/Dataset_C/10/20232103%20ZF%2015%20mins%2028.5%20C.nd2-0-26.png"
+  - "glob 'Princeton_Data/Dataset_C/*/*.png' and 'Princeton_Data/Dataset_D/*/*.png': two raw arrays, one per plate (Dataset_C at 28.5 C, Dataset_D at 25.0 C, the list's Incubation Temperature column), one segment per folder level: Princeton_Data, the plate, the HPF folder, the file. The two globs are the ones the snippet's error offers when it is bound without a glob; the third group it offers, 'Princeton_Data/*/*.nd2' (2 files in Raw/, 44.6 GB and 52.3 GB), is not bound: the record's raw array is the PNG set derived from them"
+  - "count 16512 and 16896: the rows the globs match in the list (172 x 96 and 176 x 96), together the record's n_items 33,408. A changed list then fails at open instead of shifting z"
+  - "plane order: by HPF folder read as a number (Dataset_C 3.5, 3.75, 4, ... 46.25; Dataset_D 2.5 ... 46.25; the list is sorted as text, 10 before 3.5), then in the list's order within a folder (embryo 0, 1, 10, 11, ... 19, 2, 20, ... 95, 96 planes per folder). So plane z of raw[0] is embryo row z % 96 of HPF folder z // 96, and its label, hours post fertilisation, is 3.5 + 0.25 * (z // 96) (raw[1]: 2.5 + 0.25 * (z // 96))"
+  - "axes zyx where z only counts image files: each plane is one independent 2D frame of one embryo (record imaging.dimensionality 2D), single-image grey 8-bit PNG, 966 x 1155 (record technical.arrays: png, yx, [966, 1155], uint8), values as stored"
+  - "labels: [] because the annotation is a per-image number (hours post fertilisation) in file_list.tsv's HPF column and the folder name, not a label image (record technical.notes: no label array is listed)"
+  - "no voxel size: the array reports None and the record has voxel_size_nm null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

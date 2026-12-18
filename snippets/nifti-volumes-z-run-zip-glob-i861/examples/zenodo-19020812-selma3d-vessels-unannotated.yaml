@@ -1,0 +1,44 @@
+record: zenodo-19020812-selma3d-vessels-unannotated
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: d3e25f76bc4d372857bba37ef2121f84c930e313
+raw:
+- snippet: nifti-volumes-z-run-zip-glob-i861
+  urls:
+  - https://zenodo.org/api/records/19020812/files/Vessels.zip/content::Vessels/patches/sample3_C00/patch_*.nii.gz
+  params: {}
+- snippet: nifti-volumes-z-run-zip-glob-i861
+  urls:
+  - https://zenodo.org/api/records/19020812/files/Vessels.zip/content::Vessels/patches/sample3_C01/patch_*.nii.gz
+  params: {}
+labels: []
+reasons:
+- 'nifti-volumes-z-run-zip-glob-i861 instead of the rejected nifti-volumes-grid-glob-i649: the record''s raw array
+  is 1000 independent 250x250x250 float32 NIfTI patches, and i649 tiled them side by side in y and x. The files
+  are 250 wide and a crop is 256, so every crop of that grid crossed a tile boundary: all 16 sample crops were
+  mosaics of two or four unrelated patches, which is what the reviewer''s findings describe. This snippet lays
+  the files end to end along z instead, so every plane of the array is one whole plane of one patch.'
+- 'each raw is zyx (125000, 250, 250): 500 files of 250 planes, plane Z being plane Z % 250 of file Z // 250 in
+  name order (patch_0000 to patch_0499). The raw is narrower than a 256 crop, so the harness crops a plane whole,
+  250 x 250, one position a plane. z is each file''s own inside a run of 250 planes; planes 250k - 1 and 250k
+  belong to different patches (in C00, neighbouring planes of the first file correlate at 0.99, its last plane
+  with the next file''s first at -0.16), so only a box deeper than one plane that crosses a multiple of 250 joins
+  two patches.'
+- 'urls are glob urls over the members of the record''s download_url zip, one per channel folder: harness list
+  shows Vessels/patches/sample3_C00/ and sample3_C01/, each with patch_0000.nii.gz to patch_0499.nii.gz and an
+  extraction_metadata.json, which the pattern patch_*.nii.gz leaves out. No params: the files are chosen by the
+  glob in the url (params.glob is for text file lists only).'
+- 'two raw arrays, one per channel folder (sample3_C00, sample3_C01): one array is one set, and the record
+  describes 500 patches each from channels C00 and C01 of sample 3, which differ in what they show (the first
+  file of C00 has p50 6018, that of C01 p50 730).'
+- 'axes zyx from the files'' own order (NIfTI dim x, y, z read slowest-first as z, y, x), as the record says; no
+  axis override. A section at a fixed z of the first C00 file is sharp and the two that hold z are blurred along
+  it, so the planes cropped are the optical sections.'
+- 'values are the stored float32 (datatype 16, scl_slope 1, scl_inter 0 in the four headers read), as the
+  record states; smoke gives no dtype warning. The first file of C01 measures 3 to 65437, p50 730, p99 26470,
+  the record''s sample.'
+- 'no voxel size is bound: the headers have pixdim 1.0, 1.0, 1.0 and no unit (xyzt_units 0), so the snippet
+  reports None, and it has no voxel-size param; the record''s 1625 x 1625 x 3000 nm is the nominal acquisition
+  resolution of S-BIAD1197 and the deposit does not say whether the patches were resampled.'
+- 'no labels: the dataset is unannotated by design (self-supervised).'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

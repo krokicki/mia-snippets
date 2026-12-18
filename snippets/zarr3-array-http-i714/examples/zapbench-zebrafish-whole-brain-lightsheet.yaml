@@ -1,0 +1,54 @@
+record: zapbench-zebrafish-whole-brain-lightsheet
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: ede44edc43a7dd07866857a1c4449b0b44f2cfb1
+raw:
+- snippet: zarr3-array-http-i714
+  urls:
+  - https://storage.googleapis.com/zapbench-release/volumes/20240930/annotations/subvolume_1/anatomy/clahe/zarr.json
+  params: {}
+- snippet: zarr3-array-http-i714
+  urls:
+  - https://storage.googleapis.com/zapbench-release/volumes/20240930/raw/zarr.json
+  params: {t: 0}
+labels:
+- snippet: zarr3-array-http-i714
+  urls:
+  - https://storage.googleapis.com/zapbench-release/volumes/20240930/annotations/subvolume_1/labels/rechunked/zarr.json
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: zarr3-array-http-i714
+  urls:
+  - https://storage.googleapis.com/zapbench-release/volumes/20240930/segmentation/zarr.json
+  params: {}
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'zarr3-array-http-i714 for all four arrays: each is a bare Zarr v3 array (zarr.json with zarr_format 3 and node_type
+  array; no group zarr.json above it, so no OME multiscales), which the OME-Zarr 0.5 readers refuse and the Zarr v2
+  readers do not find. The draft''s zarr2-http-krokicki-37 was bound only to show the failure'
+- 'urls: each array''s directory from the record (technical.sample.urls, and download_url with the path_pattern
+  raw and segmentation) with zarr.json appended. The snippet takes the directory either way, but zarr.json is an
+  object (it has validators, which crop.json then records, and harness fetch can stage it), while the directory
+  url answers 404 on storage.googleapis.com'
+- 'raw 0 and label 0, no params: annotations/subvolume_1/anatomy/clahe and labels/rechunked are both stored x, y, z
+  [100, 100, 288] (dimension_names), presented zyx (288, 100, 100), with dimension_units 406 nm, 406 nm, 1000 nm; the
+  record pairs them by subvolume folder as the same grid. Their z step of 1000 nm is not imaging.voxel_size_nm''s
+  4000 nm, which is the grid of raw and segmentation (record notes: take scale from each zarr.json)'
+- 'raw 1, t 0: 20240930/raw is stored x, y, z, t [2048, 1328, 72, 7879] and the harness has no time axis, so one
+  timepoint is one array; without t the snippet raises and gives the range 0 to 7878. The segmentation has no t axis
+  (record: one segmentation for all timepoints), so no timepoint is its own; 0, the first, is bound here, and every
+  other t binds the same way, one raw entry per timepoint'
+- 'label 1, no params: 20240930/segmentation is stored x, y, z [2048, 1328, 72] at 406, 406, 4000 nm, the grid of
+  raw at one t (record: same-grid, on the raw volume''s xyz grid), so it pairs with raw 1. Looked at, not only
+  compared by shape: in the crops of harness crop the outlines of harness preview lie on the tissue of the raw plane
+  and stop at its edge. Not checked: whether single cells stay inside their outlines at every timepoint (the
+  record''s tree lists an aligned/ array beside raw/, which the record does not describe)'
+- 'label_key unknown-cell-instance for both labels: annotations.source is mixed -> unknown; the labels mark neurons
+  (record: manual neuron instance labels; automatic FFN neuron segmentation) -> cell; encoding instance-ids ->
+  instance'
+- 'one subvolume pair and one timepoint are bound as the example; the record names 11 annotation subvolumes
+  (subvolume_1-3 of 100x100x288, eval_subvolume_1-8 of 50x50x288), which bind the same way, one raw entry with its
+  label per subvolume folder'

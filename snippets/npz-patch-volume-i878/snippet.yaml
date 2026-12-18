@@ -1,0 +1,12 @@
+name: npz-patch-volume-i878
+spec_version: 1
+summary: One patch of a stack of patches kept in one NumPy array - an array of an .npz archive (named by key) or a bare .npy file, at a plain URL or a zip member, of 3 to 5 dimensions with an axis that counts independent patches, e.g. float32 (n, 40, 128, 128) = (patch, z, y, x) or (n, 128, 128, 40) = (patch, y, x, z). The array is the patch at index along that axis, handed on as zyx (or yx, czyx) whatever order the file keeps the axes in. bool, integer and float, C or Fortran order, read without pickle. Opening reads the zip directory and the array's header; a read takes by range the bytes its region covers of an array np.savez stored, so a patch of a 23 GB .npz costs the patch or less; an array np.savez_compressed deflated is inflated up to the patch once. Values as stored.
+formats: [other]
+containers: [http, zip]
+params:
+  key: {type: str, required: false, doc: "name of the array in the .npz to read, as numpy.load names it (e.g. 'w', which is the member w.npy). Not needed when the .npz holds one array, and refused for a bare .npy. Without it on a file of several, or with a name the file does not have, open raises and lists the file's arrays with dtype and stored shape"}
+  index: {type: int, required: false, doc: "which patch of the stack this array is: a whole number 0..n-1 along the patch axis (the p of axes). Paired arrays (w and c of one file) take the same index. Always needed; left out or out of range, open raises and says the array's shape, its axes and the indices it takes"}
+  axes: {type: str, required: false, doc: "the array's axes in the order stored, a letter per dimension, each once: p for the patch axis that index counts along, y, x, and z or c for the others, e.g. 'pyxz' for (patch, y, x, z), 'pyxc' for (patch, y, x, samples). Without it a 4-D array is pzyx and a 3-D one pyx; a 5-D array raises with its shape. An .npy header names no axis, so the order comes from the record or from whoever wrote the file. The param names the stored axes only: the array is handed on as zyx (c first where there is one) in every case. Reason required in binding"}
+requires: [numpy]
+tested_on: [rodare-4030-widefield-confocal-nuclei-pairs]
+supersedes: null

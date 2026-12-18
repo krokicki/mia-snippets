@@ -1,0 +1,115 @@
+record: zenodo-15705300-nsclc-tumor-microenvironment-patches
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 41a30827e9d78f6a5bc754e73dacc29bbf89258f
+raw:
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/15705300/files/Data_NSCLC.zip
+  params:
+    glob: Data_NSCLC/*.png
+    count: 700
+labels:
+- snippet: icy-roi-xml-points-polygons-png-zip-i1087
+  urls:
+  - https://zenodo.org/records/15705300/files/Data_NSCLC.zip
+  params:
+    glob: Data_NSCLC/*.xml
+    rois: points
+    classes: [CD3, Nkp46, Tryptase]
+    skip: [Ash, Mitosis, Stroma]
+    radius: 3
+    outside: nearest
+    unclassed: name
+  pairs_with: 0
+  label_key: unknown-immune_cell-points
+  segmentation_type: semantic
+- snippet: icy-roi-xml-points-polygons-png-zip-i1087
+  urls:
+  - https://zenodo.org/records/15705300/files/Data_NSCLC.zip
+  params:
+    glob: Data_NSCLC/*.xml
+    rois: polygons
+    classes: [Tumor, Tumor Islet, Stroma, Necrotic, Blood vessel, Mucin, White]
+    skip: [Tile]
+  pairs_with: 0
+  label_key: unknown-tissue_region-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  raw as in the draft: glob Data_NSCLC/*.png (record layout: 700 RGB PNG patches of 512 x 512 under Data_NSCLC/,
+  anchored at the folder) and count 700 (record n_items, listing_complete true)
+- >-
+  labels with icy-roi-xml-points-polygons-png-zip-i1087, which the draft could not bind: the labels are 700 Icy
+  ROI XML files, one beside each PNG under the same stem. The url is the zip and glob Data_NSCLC/*.xml the XML
+  members (record technical.arrays[1] path_pattern). The snippet orders its planes by the image member names, so
+  plane k of both labels is plane k of the raw: checked against the raw reader's files for all 700 planes
+- >-
+  two labels, one per kind of ROI (rois points and rois polygons): the files mix 59,024 point ROIs (cells) and
+  3,571 polygon ROIs (regions), which the record says too. The numbers below are from all 700 files, which the
+  snippet reads at open, not from the 10 the record sampled
+- >-
+  classes [CD3, Nkp46, Tryptase] on the point label, the record's cell classes, drawn as ids 1, 2, 3: 56,308
+  CD3, 445 Nkp46 and 2,069 Tryptase point ROIs. skip [Ash, Mitosis, Stroma]: the files also hold 178 Ash points
+  (34 files), 21 Mitosis points (19 files) and one point of class Stroma, none of them in the record, which
+  names the three immune markers; they are not immune cells and are left out of this label. A reviewer who wants
+  them binds a further label with classes [Ash] or [Mitosis] and the others in skip
+- >-
+  unclassed name: two point ROIs of one file (Data_NSCLC/Axx_35344_47967.xml) have an empty <properties>, so
+  no cytomine.terms; both have the <name> CD3, where every other ROI's name is its Cytomine id. They read as CD3
+  points added by hand in Icy, and are drawn as CD3 (56,310 CD3 points in all)
+- >-
+  outside nearest: 22 CD3 points of 17 files have pos_x or pos_y exactly 512.0, on the right or the bottom edge
+  of their 512-pixel patch (the patches were cut with both edges included); none lies further out. Each is
+  marked in the last column or row, half a pixel from where the file puts it, so that no annotated cell is
+  dropped
+- >-
+  radius 3: a point ROI states no size and one pixel cannot be seen in a crop, so each point is a disc 7 pixels
+  across (3.4 um at 0.486 um per pixel) about the pixel it lies in, smaller than the stained cells it marks
+  (some 15 to 25 pixels across in the overlays). The discs are markers, not cell outlines. The nearest other
+  point is 19.8 pixels away at the median and closer than 7 pixels for 0.6 % of the points, where a pixel goes
+  to the nearer point. 58,824 points mark 55,976 distinct pixels: 2,840 repeat the position and class of an
+  earlier point of their file exactly; no pixel holds points of two classes. 8 files have no point ROI and are
+  empty planes
+- >-
+  classes [Tumor, Tumor Islet, Stroma, Necrotic, Blood vessel, Mucin, White] on the polygon label, ids 1 to 7:
+  every class of the polygon ROIs but Tile. The record names the first four; the files also hold 46 White, 27
+  Blood vessel and 2 Mucin polygons. They are all drawn because the regions are nested (Tumor is the tumour
+  area as a whole, the others lie inside it): a class left out would give its pixels to the class around it.
+  skip [Tile]: the one Tile polygon of every file is the frame of the patch, (0, 0) to (512, 512), and not
+  tissue
+- >-
+  how the polygons are drawn: filled by the even-odd rule on pixel centres (the non-zero rule gives the same
+  pixels for every polygon of these files) and cut at the patch; their vertices reach from -36,350 to 40,659
+  pixels, since they outline regions of the slide. Where polygons overlap the smaller is on top: of the
+  overlapping pairs of a file, 2,444 are nested (98 % or more of the smaller inside the larger) and 60 overlap
+  in part. Of 183,500,800 pixels, 51.8 % are Tumor (the tumour area outside its islets), 37.2 % Tumor Islet,
+  1.5 % Stroma, 1.5 % Necrotic, 0.6 % Blood vessel, 0.5 % White, 0.01 % Mucin and 6.8 % in no polygon. 5 of the
+  1,898 Tumor Islet polygons hold no pixel centre of their patch
+- >-
+  the drawing checked on the data: all 700 planes of both labels (and of the point label with radius 0) equal a
+  drawing written independently (the nearest point by brute force; polygons by counting the crossings of a ray
+  from each pixel centre) in every pixel. 2,160 region reads (offsets, steps, reversed slices, single rows and
+  columns, negative indices) equal the same cuts of their plane
+- >-
+  placement checked on the data: pos_x is the column and pos_y the row, counted from the top left corner of the
+  patch (the Tile polygon is that frame in all 700 files, and the <name> of every file ends in its PNG's stem).
+  The patches are multiplex immunohistochemistry: overlays of Axx_10326_75085, Axx_23166_65131 and
+  Axx_36202_41148 show the CD3 markers on the dark brown cells, the Tryptase markers on the teal cells and the
+  Tumor Islet regions on the nests of tumour cells. Darkness (255 minus the mean of R, G, B) under the CD3
+  markers on 39 planes spread over the set: 195.6 as placed, against 83.3 mirrored in x, 79.9 mirrored in y,
+  80.3 transposed, 77.8 turned 180 degrees, 85.6 moved 40 pixels, and 79.4 over the field; as placed is the
+  darkest on all 39. So there is no flip, transpose or offset
+- >-
+  label_key unknown-immune_cell-points and unknown-tissue_region-semantic, segmentation_type semantic (class
+  ids): the record states no annotation source. The files come from Cytomine (cytomineid on every ROI, one
+  userName in all 700), which holds manual and algorithm annotations alike, and the Zenodo description says only
+  that the patches are annotated. A reviewer who knows them to be manual changes the prefix to manual_gt
+- >-
+  voxel size: the snippet reports y and x 486.1878454685211 nm, from pixelSizeX and pixelSizeY 0.4861878454685211
+  um in all 700 files (record voxel_size_nm 486.19); the raw reader reports none
+- >-
+  expected from smoke: the warning that the label dtype uint8 is not the record's 'unknown', which is what the
+  record gives for annotation files
+- >-
+  snippets_commit is the commit before this snippet's own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet

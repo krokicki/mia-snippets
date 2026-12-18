@@ -1,0 +1,124 @@
+record: s-biad1908-celegans-dauer-sensilla-fib-sem
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - https://zenodo.org/api/records/5525883/files/dauer_E2.zip/content::dauer_E2/*.tif
+  params:
+    count: 971
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - https://zenodo.org/api/records/5525883/files/L1_E4.zip/content::L1_E4/*.tif
+  params:
+    count: 3754
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - https://zenodo.org/api/records/5525883/files/dauer_E1.zip/content::dauer_E1/*.tif
+  params:
+    count: 2000
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - https://zenodo.org/api/records/5525883/files/dauer_E3.zip/content::dauer_E3/*.tif
+  params:
+    count: 2300
+labels:
+- snippet: imod-model-offsection-contours-i937
+  urls:
+  - https://zenodo.org/api/records/5525883/files/dauer_E2v.mod/content
+  params:
+    names: '*'
+    exclude: Cuticle*; M. -*
+    ids: instance
+    y_origin: bottom
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: imod-model-offsection-contours-i937
+  urls:
+  - https://zenodo.org/api/records/5525883/files/L1_E4v.mod/content
+  params:
+    names: '*'
+    exclude: Cuticle*; M. -*
+    ids: instance
+    y_origin: bottom
+    off_section: nearest
+  pairs_with: 1
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: imod-model-offsection-contours-i937
+  urls:
+  - https://zenodo.org/api/records/5525883/files/dauer_E1v.mod/content
+  params:
+    names: '*'
+    exclude: Cuticle*; Pharynx Lamina; M. -*
+    ids: instance
+    y_origin: bottom
+  pairs_with: 2
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: imod-model-offsection-contours-i937
+  urls:
+  - https://zenodo.org/api/records/5525883/files/dauer_E3v_s.mod/content
+  params:
+    names: '#1; #2; #3; #4; #5; #6; #7; #8; #26; #27; #36; #37; #48; #49; #78; #79;
+      #82; #83; #84; #85; #94; #95; #96; #110'
+    ids: instance
+    y_origin: bottom
+  pairs_with: 3
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw: each volume is one zip of single-page TIFFs, one per z slice (record alignment_notes),
+  bound as a zip-member glob in name order with tiff-single-plane-glob-i540 -> zyx
+  uint8. The order is dauer_E2, L1_E4, dauer_E1, dauer_E3, so that the ordinary model
+  of E2 is read first and the model of L1_E4 after it (the issue asks for that order)'
+- count 971 / 3754 / 2000 / 2300 from the record's complete layout listing, so a changed
+  listing is noticed instead of shifting z
+- 'pairing: record alignment_notes (README) say each <volume>v.mod opens on <volume>/*.tif;
+  smoke confirms that each model''s image grid equals its raw''s shape: E2 (971,1743,1857),
+  L1_E4 (3754,1713,2380), E1 (2000,3468,2940), E3 (2300,1986,2284)'
+- 'dauer_E1v_s.mod is not bound: the record says it is a skeleton model of a quarter-size
+  E1 that opens without images, so it has no raw grid here'
+- 'names ''*'' with exclude: the models name one object per cell (neurons AWAL..,
+  sheath/socket cells, body wall muscles BWM-..); ''Cuticle*'', ''Pharynx Lamina''
+  and ''M. -*'' (measurement objects: single points and open lines) are not cells
+  and are left out'
+- 'ids: instance because each model object is one named cell (record annotations.types:
+  instance-segmentation); the id is the object''s number in its model. A few cells
+  are held as several objects (''AWBL part2'', three ''FLPL ?'', two ''ADLL ?'' in
+  E2) and so carry more than one id'
+- 'overlap left at its default (smaller): the sheath cells are drawn as one outer
+  outline around the dendrites they wrap, so in the model''s order (overlap: later)
+  the sheath erases them: on E2 section 800, 19 neurons (AWA, AWB, AWC, AFD, ASE..ASK,
+  ADL) lie wholly under ''AMsh(L/R)''. With the smaller object on top every one of
+  them keeps its id and the sheath is what is left around them'
+- 'y_origin: bottom because the raw is a TIFF stack with rows stored top-down, which
+  3dmod flips at load. Checked on the pixels: the raw under the lines between ids,
+  minus its 33 x 33 local mean, is -0.35, -0.40, -0.21 standard deviations on E2 sections
+  200, 485, 800 and -0.58, -0.56, -0.50, -0.58 on L1_E4 sections 800, 1500, 2400,
+  3100 (membranes are dark), and between -0.03 and 0.04 with the rows mirrored (top)'
+- 'off_section: nearest for L1_E4v.mod: its 106 cell objects have contours at z 0.2
+  or 0.4 from a whole section, which the snippet lists as ''one level per section''.
+  The offset is the same function of the section in every object (-0.2, 0, 0.2, 0.4,
+  -0.2, 0, 0.2, -0.4 for section mod 8, on 242,847 of the model''s 243,244 contour
+  levels; the other 397 are on whole sections), all but 49 sections of the cells''
+  ranges have a level, x, y and z span the image the header states
+  (2380 x 1713 x 3754, the TIFF series), and the header gives scale 1 and no offset:
+  the model was drawn on this stack section by section and only its z values came
+  back from the reslicing a little off. Each contour is drawn on the section 3dmod
+  shows it on. Checked on the pixels: the lines between ids are darkest on the raw
+  section of the same number or 4 after it (-0.50 to -0.58 sd), weaker 12 sections
+  away (-0.28 to -0.45) and gone 40 away (0.00 to -0.13)'
+- 'dauer_E3v_s.mod: the 24 cell objects that are drawn as contours with a mesh are
+  named by number. The other 88 cell objects are listed by the snippet as ''points
+  only'': one point every 20 sections or so, the nodes of the CATMAID skeleton tracing
+  the README names. A point has no outline, so there is no region to fill and none
+  to interpolate between sections; those cells are not in the label, which is therefore
+  incomplete on E3: 0 there means "not drawn" for them (fraction_nonzero 0.04)'
+- 'label_key manual_gt-cell-instance: annotations.source manual, class cell (sensory
+  neurons and support cells), encoding instance ids'
+- 'voxel size is not in the TIFFs (voxel_size_nm null); the record gives 5 x 5 x 8
+  nm from the paper. The model headers agree for the dauers (pixel size 5 nm, z-scale
+  1.6) and say otherwise for L1_E4 (pixel size 5 nm, z-scale 1: sections 5 nm apart
+  after its reslicing)'

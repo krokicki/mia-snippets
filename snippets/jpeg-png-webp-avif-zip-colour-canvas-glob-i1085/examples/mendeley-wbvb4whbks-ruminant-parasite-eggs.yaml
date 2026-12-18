@@ -1,0 +1,34 @@
+record: mendeley-wbvb4whbks-ruminant-parasite-eggs
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 41a30827e9d78f6a5bc754e73dacc29bbf89258f
+raw:
+  # raw 0: the pictures that fit 256x256
+  - snippet: jpeg-png-webp-avif-zip-colour-canvas-glob-i1085
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/50333ca3-322b-4a34-a34c-b740bf57fed7"]
+    params: {glob: "Parasitc Egg Image Database/*/*", exclude: "*.xlsx", canvas: [256, 256], skip_larger: true, count: 60, staged: true}
+  # raw 1: the pictures that fit 512x512 and not 256x256
+  - snippet: jpeg-png-webp-avif-zip-colour-canvas-glob-i1085
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/50333ca3-322b-4a34-a34c-b740bf57fed7"]
+    params: {glob: "Parasitc Egg Image Database/*/*", exclude: "*.xlsx", canvas: [512, 512], skip_fitting: [[256, 256]], skip_larger: true, count: 104, staged: true}
+  # raw 2: the pictures that fit 1024x1024 and not 512x512
+  - snippet: jpeg-png-webp-avif-zip-colour-canvas-glob-i1085
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/50333ca3-322b-4a34-a34c-b740bf57fed7"]
+    params: {glob: "Parasitc Egg Image Database/*/*", exclude: "*.xlsx", canvas: [1024, 1024], skip_fitting: [[512, 512]], skip_larger: true, count: 59, staged: true}
+  # raw 3: the pictures that fit 2048x2048 and not 1024x1024
+  - snippet: jpeg-png-webp-avif-zip-colour-canvas-glob-i1085
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/50333ca3-322b-4a34-a34c-b740bf57fed7"]
+    params: {glob: "Parasitc Egg Image Database/*/*", exclude: "*.xlsx", canvas: [2048, 2048], skip_fitting: [[1024, 1024]], skip_larger: true, count: 24, staged: true}
+  # raw 4: the pictures that do not fit 2048x2048, on the canvas of the tallest and widest (3000x4000)
+  - snippet: jpeg-png-webp-avif-zip-colour-canvas-glob-i1085
+    urls: ["https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/50333ca3-322b-4a34-a34c-b740bf57fed7"]
+    params: {glob: "Parasitc Egg Image Database/*/*", exclude: "*.xlsx", canvas: [3000, 4000], skip_fitting: [[2048, 2048]], count: 303, staged: true}
+labels: []
+reasons:
+  - "url: the zip's S3 location from the record's technical.sample.urls; the record's Mendeley download_url answers the harness 403 Forbidden (the match agent's harness list and describe)"
+  - "no labels: the record's annotations are image-level classes (the folder name), no masks, boxes or points, which a binding cannot hold"
+  - "one snippet for all 550 pictures: by their first bytes 490 are JPEG (408 .jpg, 73 .jpeg, 5 .JPG and 4 named .png; one, Paramphistomum spp/Param 42.jpg, a four-component Adobe YCCK file), 56 PNG (43 RGB with alpha, 9 palette, 4 RGB), 3 WEBP and 1 AVIF (the snippet's error without canvas), which no other snippet reads together"
+  - "glob Parasitc Egg Image Database/*/* with exclude *.xlsx: every file of the six class folders whatever its extension, since four JPEGs are named .png; the five .xlsx tables (one per parasite folder, file names and web sources) are the only other files and are left out by name"
+  - "canvas, skip_fitting, skip_larger: the pictures are 82 to 3000 pixels high and 65 to 4000 wide (the snippet's error without canvas), so one canvas of 3000x4000 would be 66% fill and a small picture a speck on it; bound as five size classes, a chain of squares, every picture in exactly one: 60 fit 256x256 (39% fill), 104 more fit 512x512 (62%), 59 more 1024x1024 (62%), 24 more 2048x2048 (67%), and the last 303 (the 300 of Negative Control, 2 of Balantidium coli, 1 of Ascaris spp) are on 3000x4000 (40%), which takes no skip_larger so that a larger picture would fail the open"
+  - "alpha not given: the 43 PNGs with an alpha sample are opaque (255 on every pixel, checked on all of them), as are the WEBPs and the AVIF, which have none; a picture that were not would raise at read"
+  - "count: the planes of each class as measured at open on all 550 files (60 + 104 + 59 + 24 + 303 = 550), so that a changed zip fails the open"
+  - "staged true: the 550 pictures lie through the whole zip and io reads by range in 1 MiB blocks, so reading the headers by range takes nearly all of its 379 MB in several hundred requests (the match agent measured 359,188,037 bytes for the JPEGs alone); one download of the whole zip serves all five arrays"

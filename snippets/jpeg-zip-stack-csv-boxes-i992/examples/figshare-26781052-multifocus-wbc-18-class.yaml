@@ -1,0 +1,92 @@
+record: figshare-26781052-multifocus-wbc-18-class
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: b213157946d265167a7d6429d07d17ab3a53e666
+raw:
+- snippet: jpeg-zip-glob
+  urls:
+  - https://ndownloader.figshare.com/files/48650791
+  params:
+    glob: multi-focus-wbc-dataset/[0-9]*_[0-9].jpg
+labels:
+- snippet: jpeg-zip-stack-csv-boxes-i992
+  urls:
+  - https://ndownloader.figshare.com/files/48650791
+  params:
+    glob: multi-focus-wbc-dataset/[0-9]*_[0-9].jpg
+    table: multi-focus-wbc-dataset/labels.csv
+    boxes: semantic
+    classes:
+    - seg_neutrophil
+    - lymphocyte
+    - immature_wbc
+    - blast
+    - band_neutrophil
+    - myelocyte
+    - abnormal_lymphocyte
+    - eosinophil
+    - monocyte
+    - smudge
+    - metamyelocyte
+    - agg_plt
+    - artifact
+    - n_rbc
+    - basophil
+    - g_plt
+    - promyelocyte
+    - unk_wbc
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  raw by jpeg-zip-glob with glob multi-focus-wbc-dataset/[0-9]*_[0-9].jpg (the draft's, from record
+  technical.arrays[0].path_pattern): anchored at multi-focus-wbc-dataset/ and starting with a digit, it matches
+  the 257,730 images <img_num>_<plane>.jpg of that folder (25,773 cells x 10 focal planes) and neither
+  validation/ (91,840 images with a table of their own) nor the __MACOSX sidecar files. zcyx
+  (257730, 3, 200, 200) uint8, R, G, B as c (record channels 3); the planes are the members sorted by name as
+  strings (0_0 ... 0_9, 10000_0, ...), so the ten focal planes of a cell are ten consecutive planes, and the
+  array is a stack of 2D images, not a volume (record dimensionality 2D)
+- >-
+  label by jpeg-zip-stack-csv-boxes-i992 instead of the draft's jpeg-zip-inner-csv-boxes-krokicki-93, which
+  wants the header img,celltype,xmin,xmax,ymin,ymax and a row per file. labels.csv has the header
+  img_num,rel_x,rel_y,cell_roi_w,cell_roi_h,label and one row per cell: img_num is the file name's part before
+  the underscore, and the row's box and class are painted on all ten planes of that cell. The label takes the
+  raw's url and glob unchanged, which gives it the raw's planes in the raw's order (zyx (257730, 200, 200)
+  uint16)
+- >-
+  table multi-focus-wbc-dataset/labels.csv (the draft's; record layout and technical.arrays[1].path_pattern):
+  the table in the folder of the images. It has 25,773 rows, each img_num 0..25772 once, and every one of the
+  25,773 cells of the glob has a row, so no plane is without a box
+- >-
+  box geometry, settled by the snippet (the record leaves open whether rel_x, rel_y is a corner or the centre):
+  rel_x, rel_y is the top left corner and cell_roi_w, cell_roi_h the width and height in pixels of the 200x200
+  image. Read so, the box is centred on the image's centre (100, 100) within half a pixel in 23,090 of the
+  25,773 rows, the crops having been cut around the cell's box, and the boxes drawn on the images lie on the
+  stained cells, the off-centre ones included; read as a centre, 15,418 boxes would leave their image. The
+  paper and the baseline code were not reachable from the job that wrote the snippet (github.com and
+  pmc.ncbi.nlm.nih.gov are not among its hosts)
+- >-
+  26 rows give a box that reaches over the edge of the 200x200 image (a cell or smudge larger than the crop,
+  e.g. img_num 5292: -30, -17, 261, 234); the snippet cuts these at the edge. No row lies outside its image
+- >-
+  boxes semantic with the 18 classes in the order of record technical.arrays[1].classes (the draft's), so
+  1 = seg_neutrophil ... 18 = unk_wbc. The table's label column holds exactly these 18 values (seg_neutrophil
+  8,546 rows, lymphocyte 4,209, ... promyelocyte 24, unk_wbc 3). boxes instance would fill every box with 1
+  (one row per cell) and is not bound
+- >-
+  label_key manual_gt-cell-semantic and segmentation_type semantic (the draft's): annotations.source manual ->
+  manual_gt; the boxes mark white blood cells -> cell; class ids -> semantic. These are boxes around the cells,
+  not their outlines, and classes such as smudge, artifact, agg_plt and g_plt are not cells in the strict sense
+- >-
+  smoke's warning "label 0: dtype uint16 is not the record's ['unknown']": the record gives no dtype for a CSV
+  table; the snippet paints ids as uint16
+- >-
+  not bound (as in the draft): multi-focus-wbc-dataset/validation/ (91,840 images, labels.csv with 9,184 rows
+  and six other class names, which this snippet reads the same way with that folder's glob and table; the
+  record lists no array for it), slide_number.csv and validation/cbc_result.csv (no pixels)
+- >-
+  voxel size: none; both snippets report None and the record's voxel_size_nm is null (the paper's 400 nm is the
+  step between the focal planes of one cell, and z of these arrays runs over files)
+- >-
+  snippets_commit is the commit before this snippet's own (a binding cannot name the commit that adds it):
+  jpeg-zip-glob is taken from it, and jpeg-zip-stack-csv-boxes-i992 is the one this pull request adds

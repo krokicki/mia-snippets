@@ -1,0 +1,9 @@
+name: napari-points-csv-tiff-nested-zip-i815
+spec_version: 1
+summary: "A label only. The points of one napari points table (CSV: comma-separated, a first line of column names, one point per line) marked on the grid of the TIFF stack they annotate, where both are members of a zip nested in another zip - each url is `<outer zip url>::<inner zip member>::<member of the inner zip>` (the two may be in different inner zips, and a member of a plain zip or a plain url is read too). The label is zyx with the stack's z, y, x shape (what tiff-nested-zip-member-krokicki-241 presents of the same TIFF for the raw): 0 background and, at each point's voxel, its 1-based row number (uint16; one id per point). Columns are placed by name (index, axis-0, axis-1, axis-2); axis-0, axis-1, axis-2 are z, y, x voxel indices of the stack (napari data coordinates), so a point marks the voxel floor(coordinate + 0.5). The urls are exactly one table and exactly one TIFF, in either order; a deflated inner zip is staged whole with io.fetch (the same file the raw entry stages), and of the TIFF only the header is read, never a pixel. macOS AppleDouble copies (__MACOSX/, ._*) are refused by name. A table with a header and no points is an all-background label. A point outside the grid and two points in one voxel are refused. A url that stops at the inner zip, or names a member it does not hold, raises with the zip's folders, their file counts and first names."
+formats: [csv, tiff]
+containers: [zip, http]
+params: {}
+requires: [numpy, tifffile]
+tested_on: [zenodo-14138806-spheroid-lsfm-nuclei-centroids]
+supersedes: null

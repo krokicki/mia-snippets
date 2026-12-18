@@ -1,0 +1,18 @@
+record: s-biad595-tara-oceans-marquesas-protists-confocal
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: a12718f7b9cbd556cd43792b47506b7c49ba6bb9
+raw:
+- snippet: png-rgb-http-dirs-canvas-glob-i1026
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/595/S-BIAD595/Files/images_dir_eHCFM/images/Haslea/::*.png
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/595/S-BIAD595/Files/images_dir_eHCFM/images/Fragilariopsis%20oceanica/::*.png
+  params: {canvas: [1724, 1120], count: 131}
+labels: []
+reasons:
+- "png-rgb-http-dirs-canvas-glob-i1026 instead of the draft's image-tiles-glob-i403, which read plane 0 and failed on the middle plane (Haslea/S123--D3--R27--G100010177--A130822--P70917--L02652--i01.png is 480x286, the first file 260x1117): every picture of this dataset has its own height and width, and that snippet requires one shape. This one puts each picture unchanged in the centre of a plane of `canvas`, 0 around it"
+- "urls: two of the dataset's 142 category folders, each as a glob over its HTTP directory index, taken one after another: Haslea/ (79 PNGs, the draft's folder and the record's sample) and Fragilariopsis%20oceanica/ (52 PNGs; the folder name percent-encoded as the index of images/ gives it). z 0..78 are the Haslea pictures and z 79..130 the Fragilariopsis ones, each folder sorted by file name. zcyx uint8, c = the R, G, B samples of the RGB composite (record axes yxs); z is a stack of separate particle pictures, not a volume (record dimensionality 2D). Voxel size None (record voxel_size_nm null; the PNGs have no pHYs chunk)"
+- "not all 142 folders in this array, NEEDS A HUMAN DECISION: one canvas that holds every picture of the dataset is at least [3030, 5230] (the tallest and the widest among 52,791 of the 104,953 headers, read by range request while testing: Lioloma/...L01614 is 3030x1624 and Lioloma/...L03268 2676x5230), while the median picture is 144 high and 196 wide, so about 1.5% of the 256x256 boxes drawn on such planes would hold any picture and the rest be 0. The index pages of the large folders also did not list the same files at every request (all 142 folders: 104,953 files at one time, 104,915 an hour later; detritus/ 24,329 and 24,360; the record says 104,985), so no count over all folders holds, while these two folders listed the same 79 and 52 files every time. Folders of pictures of like size are bound together as one raw each, with the canvas the snippet measures for them (it reads every header of an array of up to 1000 files); the two here have pictures of 156..1724 x 235..1120, and about a third of the boxes drawn on their planes hold picture"
+- "canvas [1724, 1120]: bound without canvas, the snippet read the header of each of the 131 files and stated 'the headers of the 131 file(s) of the array state 8-bit RGB x131, 156 to 1724 pixels high and 235 to 1120 wide, in 131 different sizes (height x width); the tallest is .../Haslea/S122--D0--R27--G100010237--A130820--P70917--L03357--i01.png (1724x409), the widest .../Haslea/S122--D1--R27--G100010241--A130821--P70916--L00731--i01.png (472x1120); the smallest canvas that holds them all is canvas: [1724, 1120]'. Every file was measured, so no plane can exceed it"
+- "count 131: the files the two globs match in the directory indexes (79 + 52), so a changed listing fails at open instead of shifting z"
+- "no label array, as the draft: the record's annotation is an image-level class (the folder name and the registry TSV row), not a mask"
+- "The record's shape [260, 1117, 3] is that of its one sample file (shape_varies true); the array's planes are the canvas"

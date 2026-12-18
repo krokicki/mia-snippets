@@ -1,0 +1,56 @@
+record: idr0007-sumo-chain-mutant-yeast-gfp-localization
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 6c5f367eef28ad6583d68d12d2b15d9a08b8d7b1
+raw:
+- snippet: tiff-flex-fields-glob-i1103
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/wt/Plate1/::*.flex
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/wt/Plate2/::*.flex
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/wt/Plate3/::*.flex
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/wt/Plate4/::*.flex
+  params: {}
+- snippet: tiff-flex-fields-glob-i1103
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/smt3allr/Plate1/::*.flex
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/smt3allr/Plate2/::*.flex
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/smt3allr/Plate3/::*.flex
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/smt3allr/Plate4/::*.flex
+  params: {}
+- snippet: tiff-flex-fields-glob-i1103
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/prosmt3allr/Plate1/::*.flex
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/prosmt3allr/Plate2/::*.flex
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/prosmt3allr/Plate3/::*.flex
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0007-srikumar-sumo/20150522-original-jcb/prosmt3allr/Plate4/::*.flex
+  params: {}
+labels: []
+reasons:
+- 'Coverage: all 1,152 .flex files of the deposit (3 strains x 4 plate folders x 96 wells) as 3 raw arrays, one per
+  strain, each over its 4 plate folders by `<folder>/::*.flex`: raw 0 wt, raw 1 smt3allr, raw 2 prosmt3allr. smoke
+  shapes [1152, 2, 1001, 1346], [1152, 2, 1006, 1347], [1152, 2, 1003, 1346]: 1152 = 384 files x 3 fields, 3,456
+  fields in all, the record''s n_items.'
+- 'One array per strain, not one for all: the page size differs by strain (y, x: wt 1001 x 1346, smt3allr 1006 x 1347,
+  prosmt3allr 1003 x 1346) and is the same within one. Found by reading the first IFD and Flex XML of all 1,152 files
+  (their first 32 kB); the record gives 1001 x 1346 from its one wt sample and notes the IDR study''s average height
+  of 1003. One array has one shape, and the snippet raises on a file that differs from the first, so nothing is
+  padded or cropped.'
+- 'Axes zcyx: z is the field (plane z = field z % 3 + 1 of file z // 3, files in the order of the urls and then by
+  name), not depth; c is the channel. Which page is which is read from each file''s Flex XML (TIFF tag 65200):
+  <Image BufferNo> 0..5 = Sublayout (field) 1, 1, 2, 2, 3, 3 with CameraRef Camera_1, Camera_2 alternating, one
+  Stack plane, in every one of the 1,152 files. This is the statement of the file the record lacked (it left axes
+  null), and it agrees with what the match measured (p50 per page alternating).'
+- 'Channels: c 0 = Camera_1 (pages named Exp1Cam1), c 1 = Camera_2 (Exp1Cam2). The XML of every file puts Camera1
+  behind filter 520/35 and Camera2 behind 600/40, with lasers 488 and 561 nm, so c 0 is GFP (the tagged protein) and
+  c 1 is mCherry (NUP49), the record''s two labels_stains. Both kept.'
+- 'voxel size 107.6 nm in y and x, read by the snippet from each file''s ImageResolutionX/Y (1.076e-007 m, the same
+  in all 1,152 files; binning 1), the record''s value. No z size: z is the field.'
+- 'No params: the snippet has none; fields, channels and pixel size are the file''s own statements.'
+- 'No labels bound: the record''s only annotation is a strain-level classification table (csv, encoding other),
+  not a mask or points on the image grid. The well of a file is its name (RRRCCC000.flex = WellCoordinate Row RRR,
+  Col CCC in the XML of every file), which is how that table''s Well column would be joined; no pixels come of it.'
+- 'Tested: harness smoke ok with the shapes above and no warnings (dtype uint16 as the record). Two files fetched
+  whole (wt/Plate1/001001000.flex, smt3allr/Plate3/009003000.flex) and decoded with tifffile: each (field, channel)
+  the snippet reads equals the page the XML names for it. harness crop --n 4: 4 crops made, from all three raws,
+  voxel_size_nm 107.6.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet.'

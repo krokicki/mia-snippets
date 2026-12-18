@@ -1,0 +1,11 @@
+name: tiff-stack-rar5-member-i707
+spec_version: 1
+summary: One TIFF stack (a grey volume, one page per z plane, zyx) that is a member of a RAR 5 archive (compressed or stored; not solid, encrypted or multi-volume), read by range requests. The url is the archive's plain url and `member` is the member's name, taken as it is written (a folder named AxonEM[H]-atum needs no escaping), or a glob that one member matches. Only the member's own packed bytes are taken and unpacked by the snippet's RAR 5 decoder, as far as the last row a read asks for; an uncompressed stack whose first page states its planes (tifffile's shape, ImageJ's image count) is read at each plane's place, without the page tags behind the pixels. The unpacked bytes of all arrays together are kept under 2 GiB, so a binding may name every volume of a large archive. With `dtype` a stack that holds whole, non-negative numbers in another type (float32 label ids) is presented as unsigned integers, every value checked. Voxel size from the resolution tags in ImageJ's unit, else none.
+formats: [tiff]
+containers: [http]
+params:
+  member: {type: str, required: true, doc: "the full name of one member of the RAR archive, as the archive has it, e.g. labeled/AxonEM[H]-atum/0.tif: an exact name is taken first, with any [ ] * ? in it read literally. A value that is no member's name and has * ? or [ in it is a glob that exactly one member must match (fnmatch syntax, case-sensitive, * also crosses /). The url is the archive's plain url, never <url>::<member>. When it is missing, matches nothing or matches several members, the error lists the archive's files by folder (count and first names)"}
+  dtype: {type: str, required: false, doc: "'uint8', 'uint16' or 'uint32': the stack holds whole, non-negative numbers in another dtype (float32 label ids, a float 0.0/255.0 mask) and the array has this one. Each read checks the rows it takes: a value that is not whole, is negative, NaN or infinite, or does not fit raises, naming the values' range and the smallest type that holds them; no value is changed. Without it the array has the file's own dtype; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [hf-yanchaoz-emneuron-multispecies-vem-neurons]
+supersedes: null

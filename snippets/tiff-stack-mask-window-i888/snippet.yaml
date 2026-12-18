@@ -1,0 +1,9 @@
+name: tiff-stack-mask-window-i888
+spec_version: 1
+summary: The 20 image stacks of BioStudies S-BIAD2104 (trout adipocytes ex situ, ImageJ TIFF stacks at plain URLs) and their 20 Cellpose mask stacks, each pair on one grid. A mask is a window of its image (same z planes, 25 to 130 pixels fewer rows and columns) at a corner no file states; the snippet holds, by file name, the corner (dy, dx) measured from the pixels of each pair. One url - an image, presented cut to its mask's window (image[z, dy + y, dx + x], uint8), or a mask, presented as it is with its float32 whole numbers as uint32 ids. Any other file, or one of these names with another shape, is refused with the list of the pairs. Planes are read by byte offset, only the rows asked for. No params.
+formats: [tiff]
+containers: [http, zip]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [s-biad2104-trout-adipocytes-ex-situ-confocal]
+supersedes: null

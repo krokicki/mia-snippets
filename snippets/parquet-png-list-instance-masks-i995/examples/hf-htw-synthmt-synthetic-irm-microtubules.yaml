@@ -1,0 +1,42 @@
+record: hf-htw-synthmt-synthetic-irm-microtubules
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: b4a0842686ee0aedc5d17b66c05ae53b0dcb571e
+raw:
+  # the synthetic IRM images: column image of the 8 shards, their rows one after another
+  - snippet: parquet-png-column-krokicki-132
+    urls:
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00000-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00001-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00002-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00003-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00004-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00005-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00006-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00007-of-00008.parquet
+    params: {column: image}
+labels:
+  # the masks of the same rows: column mask, a list of PNGs per row, as one plane of instance ids per row
+  - snippet: parquet-png-list-instance-masks-i995
+    urls:
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00000-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00001-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00002-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00003-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00004-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00005-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00006-of-00008.parquet
+      - https://huggingface.co/datasets/HTW-KI-Werkstatt/SynthMT/resolve/main/data/train-00007-of-00008.parquet
+    params: {column: mask}
+    pairs_with: 0
+    label_key: auto_pred-microtubule-instance
+    segmentation_type: instance
+reasons:
+  - "parquet-png-column-krokicki-132 with column image on the raw (the draft's choice, kept): the record says the parquet column 'image' holds the 512x512 8-bit RGB PNG of each row. The array is zcyx (6600, 3, 512, 512) uint8: z is the row of the table through the shards, c the PNG's samples R, G, B. The images are 2D and independent; z is not a depth"
+  - "parquet-png-list-instance-masks-i995 with column mask on the label, in place of the draft's parquet-png-column-krokicki-132: the record's column 'mask' is a list of images per row, one binary mask per microtubule (stored column mask.list.element.bytes), which that snippet refuses (it reads one image per row). This snippet's error lists 'mask' as the table's only list column of binary values. The array is zyx (6600, 512, 512) uint16, one plane of instance ids per row: element k of the row's list is id k + 1, background 0"
+  - "overlapping masks: microtubules cross, and a plane holds one id per pixel, so where two masks of a row overlap the later element of the list keeps the pixel (the snippet's rule, it has no param for it). In shard 0 that is 57,906 of 4,600,442 mask pixels (1.3%); every mask keeps at least one pixel in all 6,600 rows. Ids are per row (1..the number of the row's masks, 5 to 20), not across rows"
+  - "all 8 shards bound, where the draft bound shard 0 only: the record's layout lists data/train-0000{0-7}-of-00008.parquet and each opens (825 rows each, 6,600 rows = the record's n_items). The Hub directory cannot be listed, so the shards are named one by one; raw and label name them in the same order, so that z is the same row in both"
+  - "raw and label pair by row: both arrays are columns of the same tables, and z is the row in both. Checked on the data: on 40 rows spread over the shards the contrast between the pixels under the masks and the rest of the image (absolute difference of the means, samples averaged) is 83.5 grey levels with the row's own masks and 1.0 with the masks of another row (row + 37), the own masks giving the larger contrast in all 40"
+  - "label_key auto_pred-microtubule-instance, segmentation_type instance (from the draft): annotations.source automatic (the masks come from the generator of the synthetic images), masks mark microtubules, one mask per microtubule instance"
+  - "label dtype uint16: the values are instance ids made by the snippet, not the stored samples (every mask PNG is 512x512 8-bit grey with values 0 and 255). The record gives the label dtype as unknown, hence smoke's warning"
+  - "voxel size: the Parquet tables and the PNGs state none, so the arrays report None; the record has voxel_size_nm null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

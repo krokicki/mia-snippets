@@ -1,0 +1,66 @@
+record: hf-libreyolo-rf100-stomata-open-close
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 05e358c60ad1642933cae2b284506f3680568fd3
+raw:
+  # train: zcyx (1482, 3, 640, 640) uint8
+  - snippet: jpeg-yolo-boxes-hf-listing-i958
+    urls: ["https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true"]
+    params: {glob: "train/images/*.jpg", count: 1482}
+  # valid: zcyx (414, 3, 640, 640) uint8
+  - snippet: jpeg-yolo-boxes-hf-listing-i958
+    urls: ["https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true"]
+    params: {glob: "valid/images/*.jpg", count: 414}
+  # test: zcyx (209, 3, 640, 640) uint8
+  - snippet: jpeg-yolo-boxes-hf-listing-i958
+    urls: ["https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true"]
+    params: {glob: "test/images/*.jpg", count: 209}
+labels:
+  - snippet: jpeg-yolo-boxes-hf-listing-i958
+    urls: ["https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true"]
+    params: {glob: "train/images/*.jpg", count: 1482, boxes: instance, classes: [close, open]}
+    pairs_with: 0
+    label_key: unknown-stomata-instance
+    segmentation_type: instance
+  - snippet: jpeg-yolo-boxes-hf-listing-i958
+    urls: ["https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true"]
+    params: {glob: "train/images/*.jpg", count: 1482, boxes: semantic, classes: [close, open]}
+    pairs_with: 0
+    label_key: unknown-stomata-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-yolo-boxes-hf-listing-i958
+    urls: ["https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true"]
+    params: {glob: "valid/images/*.jpg", count: 414, boxes: instance, classes: [close, open]}
+    pairs_with: 1
+    label_key: unknown-stomata-instance
+    segmentation_type: instance
+  - snippet: jpeg-yolo-boxes-hf-listing-i958
+    urls: ["https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true"]
+    params: {glob: "valid/images/*.jpg", count: 414, boxes: semantic, classes: [close, open]}
+    pairs_with: 1
+    label_key: unknown-stomata-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-yolo-boxes-hf-listing-i958
+    urls: ["https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true"]
+    params: {glob: "test/images/*.jpg", count: 209, boxes: instance, classes: [close, open]}
+    pairs_with: 2
+    label_key: unknown-stomata-instance
+    segmentation_type: instance
+  - snippet: jpeg-yolo-boxes-hf-listing-i958
+    urls: ["https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true"]
+    params: {glob: "test/images/*.jpg", count: 209, boxes: semantic, classes: [close, open]}
+    pairs_with: 2
+    label_key: unknown-stomata-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-yolo-boxes-hf-listing-i958 on one url for all nine arrays, the repository's file listing https://huggingface.co/api/datasets/LibreYOLO/stomata-cells?blobs=true (a record evidence url; one JSON document of 903,707 bytes whose siblings[].rfilename name all 4,215 files, commit 51d39a78d5263deb3436903ad0deca086e19c614): Hugging Face has no directory index (harness list of .../resolve/main/ and .../resolve/main/train/images/ answers 404), so no glob url can stand for the 2,105 JPEGs and 2,105 tables, and jpeg-yolo-boxes-2 would need every one written out as a plain url. The snippet fetches the listing once and chooses the files from its paths"
+  - "Three raws, one per split folder (train, valid, test), since the record says splits are provided; z is a stack of independent 2D images in file name order (record dimensionality 2D), RGB samples kept as c (record axes yxs, 640x640x3 uint8, read as zcyx); voxel size None (record voxel_size_nm null)"
+  - "glob 'train/images/*.jpg', 'valid/images/*.jpg', 'test/images/*.jpg': the record's raw path_pattern */images/*.jpg, one segment per folder level, one glob per split. They are three of the groups the snippet's error offers when it is bound without a glob"
+  - "count 1482 / 414 / 209: the paths each glob matches in the listing, as that error gives them, together the record's n_items 2,105 (layout: train/images 1482 files, valid/images 414, test/images 209). A changed repository then fails at open instead of shifting z"
+  - "no `base`: the snippet resolves the listing's paths against the repository's file folder at main, https://huggingface.co/datasets/LibreYOLO/stomata-cells/resolve/main/, read from the listing's url, which names no revision. Plane 0 of raw[0] is then the record's sample url .../resolve/main/train/images/0-0_20170825-164658_jpg.rf.647aad096ee771fdb08b2e5028b61f28.jpg"
+  - "labels: the raw's url, glob and count, plus boxes and classes, so plane k of a label is the table of plane k of its raw. The snippet finds the table of <split>/images/<stem>.jpg at <split>/labels/<stem>.txt (record alignment_notes: <split>/labels/<stem>.txt pairs with <split>/images/<stem>.jpg; rows class x_center y_center width height, normalized to the image) and opens only when every image has one in the listing, which all 2,105 do"
+  - "classes [close, open]: class id order from the deposit's data.yaml (names: close, open; nc 2) and the record's classes (id 0 close, id 1 open)"
+  - "Two labels per raw, NEEDS A HUMAN DECISION as in the catalog's other box bindings: the record's encoding is boxes-table, which has no segmentation_type. boxes instance (unknown-stomata-instance) fills each box with its 1-based row number in its table, ids restart in every plane; boxes semantic (unknown-stomata-semantic) fills it with class id + 1, so 1 = close and 2 = open. The labels are filled rectangles, not stomata outlines; where boxes overlap the smaller is on top"
+  - "label_key provenance unknown: annotations.source is unknown. Class slug stomata: the record's title, description and sample say the boxes mark stomata (open or closed)"
+  - "No overhang and no drawn_on: the defaults raise on a box that leaves its image or on a turned image, and none does. Every table of the three splits was read and painted on the 640x640 grid with overhang 0 while testing (train 1,482 tables with 9,497 boxes, valid 414 with 2,660, test 209 with 1,355; 3,629 close and 9,883 open; no empty table, no row refused, every box inside its image), and all 209 images of test were read (640x640x3, none turned)"
+  - "The label dtype (uint16 ids) differs from the record's nominal float32, which describes the table's numbers; the array is its boxes painted as ids"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

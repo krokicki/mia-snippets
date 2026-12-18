@@ -1,0 +1,100 @@
+labels:
+- label_key: proofread-organelle-semantic
+  pairs_with: 0
+  params: {}
+  segmentation_type: semantic
+  snippet: tiff-pages-staged-i383
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/labels-semantic/train.tif
+- label_key: proofread-organelle-semantic
+  pairs_with: 1
+  params: {}
+  segmentation_type: semantic
+  snippet: tiff-pages-staged-i383
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/labels-semantic/eval.tif
+- label_key: proofread-organelle-semantic
+  pairs_with: 2
+  params: {}
+  segmentation_type: semantic
+  snippet: tiff-pages-staged-i383
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/labels-semantic/test.tif
+- label_key: proofread-cell-instance
+  pairs_with: 0
+  params: {}
+  segmentation_type: instance
+  snippet: tiff-pages-colour-ids-i849
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/labels-instance/train-cell.tif
+- label_key: proofread-organelle-instance
+  pairs_with: 0
+  params:
+    same_colour: split
+  segmentation_type: instance
+  snippet: tiff-pages-colour-ids-i849
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/labels-instance/train-organelle.tif
+- label_key: proofread-cell-instance
+  pairs_with: 1
+  params: {}
+  segmentation_type: instance
+  snippet: tiff-pages-colour-ids-i849
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/labels-instance/eval-cell.tif
+- label_key: proofread-organelle-instance
+  pairs_with: 1
+  params:
+    same_colour: split
+  segmentation_type: instance
+  snippet: tiff-pages-colour-ids-i849
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/labels-instance/eval-organelle.tif
+raw:
+- params: {}
+  snippet: tiff-pages-staged-i383
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/images/train.tif
+- params: {}
+  snippet: tiff-pages-staged-i383
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/images/eval.tif
+- params: {}
+  snippet: tiff-pages-staged-i383
+  urls:
+  - https://huggingface.co/datasets/MedOtter/3D-Platelet-EM/resolve/main/images/test.tif
+reasons:
+- 'tiff-pages-staged-i383 for raw and semantic labels: harness describe shows plain multi-page grey TIFFs
+  (train.tif 800x800 uint16 ADOBE_DEFLATE pages; eval.tif ImageJ slices=24; test.tif shaped [121, 609,
+  400]; labels-semantic/train.tif shaped [50, 800, 800] uint8 deflate), every page one z plane, axes zyx
+  as the record states; files are small (<= 61 MB) so staging whole is cheap.'
+- 'One raw array per split (train, eval, test): record path_patterns images/{train,eval}.tif and images/test.tif,
+  shapes differ (50x800x800, 24x800x800, 121x609x400).'
+- labels-semantic/<split>.tif pairs with images/<split>.tif (record alignment_notes, identical shapes).
+- 'label_key provenance proofread from annotations.source; semantic class slug organelle: the mask holds
+  7 classes (cell and five organelle classes) and the record titles it dense organelle segmentation /
+  annotation type organelle; kind semantic from encoding semantic-ids.'
+- 'labels-instance/<split>-{cell,organelle}.tif pair with images/<split>.tif (record alignment_notes);
+  class from the file names; kind instance (record: instance maps, RGBA colour per object).'
+- 'tiff-pages-colour-ids-i849 for the four labels-instance maps: each is a multi-page TIFF of 800x800
+  RGBA pages (photometric RGB, 4 samples uint8, the fourth associated alpha, deflate), one colour per
+  object (record: encoding rgb-colors, colours must be mapped to ids). The snippet reads every page as
+  a z plane and returns one zyx uint32 id array of its raw''s shape (50x800x800, 24x800x800) with no sample
+  axis; tiff-pages-staged-i383 returned the samples, (z, 800, 800, 4). Alpha is 255 on every painted pixel
+  and 0 on the background, which is transparent black (0 0 0 0) and reads as 0; the snippet raises on
+  any other alpha. smoke''s warning that the dtype uint32 is not the record''s uint8 is expected: the
+  array holds ids, the record describes the stored samples.'
+- 'cell maps (train-cell, eval-cell): no params. The snippet finds the pieces of each colour (voxels of
+  one colour joined through their faces in z, y, x) and every colour is one piece (30 colours in train,
+  17 in eval), so a colour is a cell and the id is its colour, R*65536 + G*256 + B, the same on every
+  page.'
+- 'organelle maps (train-organelle, eval-organelle): same_colour split. Without the param the snippet
+  refuses them: train has 255 colours in 828 pieces (every colour 2 to 4 pieces), eval 253 colours in
+  286 pieces (33 colours with 2). The pieces of one colour are different organelles, hundreds of pixels
+  apart and, for 162 of train''s 255 colours, of different classes in labels-semantic (an alpha granule
+  and a canalicular vessel piece in 102 colours): the map was painted with a table of 255 colours that
+  comes round again. With split each piece is one object with an id of its own (1..828 and 1..286, the
+  same through z); merge would give about three organelles one id.'
+record: platelet-em-sbfsem-organelles
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 088d869dd69608f4f3cbf3803d0523c17cee4893

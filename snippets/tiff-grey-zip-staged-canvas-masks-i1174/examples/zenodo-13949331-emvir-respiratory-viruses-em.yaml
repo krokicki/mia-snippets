@@ -1,0 +1,110 @@
+record: zenodo-13949331-emvir-respiratory-viruses-em
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 123967b15099235750c8cac22c60b7b70670f2b3
+raw:
+- snippet: tiff-grey-zip-staged-canvas-masks-i1174
+  urls:
+  - https://zenodo.org/records/13949331/files/EMViR_dataset.zip
+  params:
+    glob: EMViR_data_set/train_images/*.tif
+- snippet: tiff-grey-zip-staged-canvas-masks-i1174
+  urls:
+  - https://zenodo.org/records/13949331/files/EMViR_dataset.zip
+  params:
+    glob: EMViR_data_set/val_images/*.tif
+- snippet: tiff-grey-zip-staged-canvas-masks-i1174
+  urls:
+  - https://zenodo.org/records/13949331/files/EMViR_dataset.zip
+  params:
+    glob: EMViR_data_set/test_images/*.tif
+labels:
+- snippet: tiff-grey-zip-staged-canvas-masks-i1174
+  urls:
+  - https://zenodo.org/records/13949331/files/EMViR_dataset.zip
+  params:
+    glob: EMViR_data_set/train_masks/*.tif
+    pictures: EMViR_data_set/train_images/*.tif
+    values:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+  pairs_with: 0
+  label_key: unknown-virus-semantic
+  segmentation_type: semantic
+- snippet: tiff-grey-zip-staged-canvas-masks-i1174
+  urls:
+  - https://zenodo.org/records/13949331/files/EMViR_dataset.zip
+  params:
+    glob: EMViR_data_set/val_masks/*.tif
+    pictures: EMViR_data_set/val_images/*.tif
+    values:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+  pairs_with: 1
+  label_key: unknown-virus-semantic
+  segmentation_type: semantic
+- snippet: tiff-grey-zip-staged-canvas-masks-i1174
+  urls:
+  - https://zenodo.org/records/13949331/files/EMViR_dataset.zip
+  params:
+    glob: EMViR_data_set/test_masks/*.tif
+    pictures: EMViR_data_set/test_images/*.tif
+    values:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+  pairs_with: 2
+  label_key: unknown-virus-semantic
+  segmentation_type: semantic
+reasons:
+- One raw and one label array per split folder (train, val, test) of EMViR_dataset.zip,
+  as record technical.layout lists them. The snippet's listing of the zip confirms
+  the six folders (762, 157 and 165 .tif in <split>_images and as many in <split>_masks)
+  and nothing else in it.
+- 'tiff-grey-zip-staged-canvas-masks-i1174 for every array: the record says shape_varies,
+  every member but one is deflated and each TIFF keeps its tags after its pixels,
+  so a height and width cost the whole member. The canvas snippets that read members
+  one by one did not finish opening the val split in 20 minutes (issue 1174). This
+  snippet stages the zip whole (4,018,443,074 bytes, staged once in 23 minutes through
+  Zenodo''s rate limit) and measures the canvas from the staged members: harness smoke
+  then opens all six arrays in 24 s with 0 bytes fetched.'
+- 'urls: the zip itself, a plain URL. The snippet takes no member urls; the folders
+  are chosen by glob.'
+- 'glob anchored at each folder (EMViR_data_set/<split>_images/*.tif, .../<split>_masks/*.tif):
+  images and masks have the same base names, so a pattern over both folders raises.
+  Planes are ordered by base name, digit runs as numbers, the same in an image folder
+  and its mask folder.'
+- 'Shapes measured by the snippet: train [762, 7471, 7471], val [157, 4137, 4137],
+  test [165, 5158, 5158], raw and label alike. Every image is square, from 324 (train),
+  485 (val) and 810 (test) pixels up to those sizes, and sits in the centre of its
+  plane with 0 around it. All 2,168 files are single-page grey uint8 LZW TIFFs in
+  strips of 1 to 25 rows; the arrays are uint8, as the record says. The images cover
+  9.2% (train), 26.6% (val) and 18.7% (test) of their planes; the rest is fill.'
+- 'pictures on each label, the glob of the raw it pairs with: open checks that the
+  mask folder and the image folder hold the same base names and that every mask is
+  of its image''s height and width. All 1,084 pairs pass.'
+- 'values [0, 1, 2, 3, 4] on the labels, not the draft''s [0, 1]: the record sampled
+  one adenovirus mask and calls the masks binary 0/1. Bound with values [] the snippet
+  lists, for the val masks, 0 in 157 files, 1 in 39, 2 in 37, 3 in 49 and 4 in 32.
+  Over all 1,084 masks every file stores 0 and exactly one other value, which follows
+  the family in its file name: 1 = adeno (259 files), 2 = corona (320), 3 = orthomyxo
+  (306), 4 = paramyxo (199). With [0, 1] every corona, orthomyxo and paramyxo mask
+  raised when it was read.'
+- 'segmentation_type semantic, not the draft''s binary: the masks carry the virus
+  family as a class id (1..4), which binary would flatten to foreground. label_key
+  unknown-virus-semantic: annotations.source unknown -> unknown; the masks mark virus
+  particles against background (record description and technical.notes) -> virus;
+  class ids, particles of one image sharing an id -> semantic.'
+- 'voxel_size_nm is None: the TIFFs carry no resolution tags (their tags are ImageWidth,
+  ImageLength, BitsPerSample, Compression, PhotometricInterpretation, the strip tables,
+  SamplesPerPixel, PlanarConfiguration, Predictor and SampleFormat), as the record
+  notes.'
+- 'EMViR_masks_coco.zip (COCO JSON) is not bound: the record did not open it and the
+  TIFF masks carry the same annotation.'

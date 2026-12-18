@@ -1,0 +1,41 @@
+record: osf-uzxpc-al-wire-pitting-corrosion-xct
+record_commit: 8b7df7fd64019aa9ddfb4f02ef253bd709eb572d
+snippets_commit: cef8395231408b7d432d909a6c907fe8ff40f3b5
+raw:
+  # scan 1f: 57 XCT slices of Images/, zyx (57, 1014, 992) uint8, ordered by stem
+  - snippet: png-jpeg-osf-folder-class-masks-i691
+    urls: ["https://osf.io/uzxpc/files/osfstorage"]
+    params: {read: image, images: "Images/*02Jy20_1f_*.jpg", masks: "Masks/*02Jy20_1f_*.jpg", size: [1014, 992], count: 57}
+  # scan 2g: 43 XCT slices of Images/, zyx (43, 1014, 988) uint8, ordered by stem
+  - snippet: png-jpeg-osf-folder-class-masks-i691
+    urls: ["https://osf.io/uzxpc/files/osfstorage"]
+    params: {read: image, images: "Images/*29Jn20_2g_*.jpg", masks: "Masks/*29Jn20_2g_*.jpg", size: [1014, 988], count: 43}
+labels:
+  # the masks of scan 1f: grey 8-bit PNG files named .jpg, zyx (57, 1014, 992) uint8 with the values 0 and 1
+  - snippet: png-jpeg-binary-masks-osf-folder-i1149
+    urls: ["https://osf.io/uzxpc/files/osfstorage"]
+    params: {glob: "Masks/*02Jy20_1f_*.jpg", pair: ["Masks/*.jpg", "Images/*.jpg"], count: 57}
+    pairs_with: 0
+    label_key: unknown-pitting_corrosion-semantic
+    segmentation_type: binary
+  # the masks of scan 2g: one-component 8-bit JPEGs, zyx (43, 1014, 988) uint8 with the values 0 and 1
+  - snippet: png-jpeg-binary-masks-osf-folder-i1149
+    urls: ["https://osf.io/uzxpc/files/osfstorage"]
+    params: {glob: "Masks/*29Jn20_2g_*.jpg", pair: ["Masks/*.jpg", "Images/*.jpg"], count: 43}
+    pairs_with: 1
+    label_key: unknown-pitting_corrosion-semantic
+    segmentation_type: binary
+reasons:
+  - "png-jpeg-binary-masks-osf-folder-i1149 for both label arrays instead of the draft's png-binary-masks-tiff-osf-folder-i719, which reads PNG and TIFF only and failed on Masks/1100Al_s060_98RH03_29Jn20_2g_190.jpg. The 100 files of Masks/ are all named .jpg and are of two kinds, told by their first bytes: the 57 of scan 1f (*02Jy20_1f_*) are grey 8-bit PNGs of 1014x992 (IHDR, IDAT and IEND only), the 43 of scan 2g (*29Jn20_2g_*) are baseline JPEGs of one component, 8 bits, 1014x988 (JFIF, no Exif). This snippet decides for each file by its first bytes and reads both as a binary mask, 1 where the grey is at least 128, else 0, uint8. The same snippet, params and ordering on both label arrays; the 1f array reads as it did with the draft's snippet (the same 57 planes: every one equal to the PNG inflated and unfiltered by hand, cut at 128)"
+  - "url https://osf.io/uzxpc/files/osfstorage on every array: the record's data.download_url, the page of the project's storage. The page itself lists nothing; the OSF-folder snippets read node uzxpc and provider osfstorage from it and ask the OSF API (api.osf.io) for the listing. Models/ (2 files, 1.06 GB) and Scripts/ match no pattern and are not listed"
+  - "two raw arrays and two label arrays, one per scan, because the scans differ in size: the 57 files *02Jy20_1f_* are 1014x992 and the 43 files *29Jn20_2g_* are 1014x988 (height x width), pictures and masks alike. The record's shape_varies false and its shape [1014, 992] come from one sampled pair of scan 1f. An array has one shape and nothing is padded or resampled; bound as one array of 100 planes, the label snippet raises at plane 57 (the first JPEG, 1014x988 against the first file's 1014x992)"
+  - "raw (from the draft, unchanged): png-jpeg-osf-folder-class-masks-i691 with read image, the pictures of Images/ as one grey sample (one-component JPEGs, as stored); size [1014, 992] with count 57 and size [1014, 988] with count 43 pin each array; the masks pattern is given on the raw arrays so that only pictures with a mask are planes, ordered by stem"
+  - "glob 'Masks/*02Jy20_1f_*.jpg' and 'Masks/*29Jn20_2g_*.jpg' on the labels: the record's path pattern Masks/*.jpg narrowed to one scan each, the same narrowing as the raw arrays' images and masks patterns"
+  - "pair ['Masks/*.jpg', 'Images/*.jpg'] on the labels: a mask has its picture's name in the other folder (record: Masks/<name>.jpg <-> Images/<name>.jpg, all 100 names match; the listing confirms it). The label planes are ordered by stem, which is the order the raw snippet gives its pairs, so plane z of a label array is the mask of plane z of its raw array. The stems end in a slice number of three digits everywhere (165 to 502 in scan 1f, 190 to 910 in scan 2g), so the order of the strings is the order of the slices"
+  - "count 57 and 43 on raw and labels: the record's layout (1f: 57, 2g: 43); a changed folder then fails at open instead of shifting z"
+  - "threshold left at its default 0.5, grey >= 128: the record's 'threshold at 128'. What the cut decides: the 1f masks (PNG) are drawn with smooth edges, 7,658 of their 57.3 million pixels lying strictly between 0 and 255 and spread evenly over that range (1,647 in 1..63, 2,036 in 64..127, 1,945 in 128..191, 2,030 in 192..254), so the cut is where an edge lies; the 2g masks (JPEG) hold 0..41 and 219..255 with nothing between, the greys a JPEG leaves beside 0 and 255, so any threshold from 0.17 to 0.85 reads them the same"
+  - "one zyx array per scan where the record describes one yx file: the files of a scan are slices of one XCT volume of one height and width, and z is a file's place in the order of the stems. The slices are a selection (57 of the slice numbers 165 to 502, 43 of 190 to 910), not a contiguous stack, so z has no spacing; the record gives none (voxel_size_nm z null)"
+  - "label_key unknown-pitting_corrosion-semantic, segmentation_type binary (from the draft): annotations.source unknown -> unknown; class 'pitting corrosion' from the record's classes (id 255, read as 1; background 0); encoding binary -> semantic. Every plane has masked pixels and few of them: 174 to 812 of 1,005,888 pixels a plane in scan 1f, 78 to 328 of 1,001,832 in scan 2g (fraction_nonzero 0.0001 to 0.0008), one id, 1 to 4 components on the planes harness describe measured"
+  - "pairing looked at on the pixels: on planes 0 and 28 of scan 1f and planes 0 and 21 of scan 2g the outline of the mask lies on the dark pits at the rim of the wire's bright cross-section; the previews of harness crop show the same"
+  - "voxel size: the arrays report None. The PNGs carry no pHYs chunk and the JPEGs' JFIF header gives a density of 1:1 with no unit, which states no size. The record's 1250 nm in x and y is its own finding"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,213 @@
+record: figshare-31166800-modus-urine-sediment-detection
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 8f59fcff8477056b53f48a6d9c9f54cacdaa593d
+raw:
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64393776"]
+  params: {images: "10x_magnification/images/*.jpg", annotations: "10x_magnification/labels/*.xml", size: [960, 1280]}
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64393776"]
+  params: {images: "10x_magnification/images/*.jpg", annotations: "10x_magnification/labels/*.xml", size: [853, 1280]}
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64393776"]
+  params: {images: "10x_magnification/images/*.jpg", annotations: "10x_magnification/labels/*.xml", size: [858, 1280]}
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64396359"]
+  params: {images: "40x_magnification/images/*.jpg", annotations: "40x_magnification/labels/*.xml", size: [960, 1280]}
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64396359"]
+  params: {images: "40x_magnification/images/*.jpg", annotations: "40x_magnification/labels/*.xml", size: [858, 1280]}
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64396359"]
+  params: {images: "40x_magnification/images/*.jpg", annotations: "40x_magnification/labels/*.xml", size: [853, 1280]}
+labels:
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64393776"]
+  params:
+    images: "10x_magnification/images/*.jpg"
+    annotations: "10x_magnification/labels/*.xml"
+    size: [960, 1280]
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-urine_sediment_particle-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64393776"]
+  params:
+    images: "10x_magnification/images/*.jpg"
+    annotations: "10x_magnification/labels/*.xml"
+    size: [960, 1280]
+    boxes: semantic
+    classes: ["Erythrocyte", "Crenated erythrocyte", "Leukocyte", "Macrophage", "Calcium oxalate crystal (bipyramid)", "Calcium oxalate crystal (oval)", "Calcium oxalate crystal (spindle)", "Uric acid crystal", "Triple phosphate crystal", "Bilirubin crystal", "Granular cast", "Hyaline cast", "Waxy cast", "Cellular cast", "Muddy brown cast", "Fatty cast", "Squamous epithelial cell", "Transitional epithelial cell", "Fungal spore", "Sperm", "Air bubble", "Oval fat body"]
+  pairs_with: 0
+  label_key: manual_gt-urine_sediment_particle-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64393776"]
+  params:
+    images: "10x_magnification/images/*.jpg"
+    annotations: "10x_magnification/labels/*.xml"
+    size: [853, 1280]
+    boxes: instance
+  pairs_with: 1
+  label_key: manual_gt-urine_sediment_particle-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64393776"]
+  params:
+    images: "10x_magnification/images/*.jpg"
+    annotations: "10x_magnification/labels/*.xml"
+    size: [853, 1280]
+    boxes: semantic
+    classes: ["Erythrocyte", "Crenated erythrocyte", "Leukocyte", "Macrophage", "Calcium oxalate crystal (bipyramid)", "Calcium oxalate crystal (oval)", "Calcium oxalate crystal (spindle)", "Uric acid crystal", "Triple phosphate crystal", "Bilirubin crystal", "Granular cast", "Hyaline cast", "Waxy cast", "Cellular cast", "Muddy brown cast", "Fatty cast", "Squamous epithelial cell", "Transitional epithelial cell", "Fungal spore", "Sperm", "Air bubble", "Oval fat body"]
+  pairs_with: 1
+  label_key: manual_gt-urine_sediment_particle-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64393776"]
+  params:
+    images: "10x_magnification/images/*.jpg"
+    annotations: "10x_magnification/labels/*.xml"
+    size: [858, 1280]
+    boxes: instance
+  pairs_with: 2
+  label_key: manual_gt-urine_sediment_particle-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64393776"]
+  params:
+    images: "10x_magnification/images/*.jpg"
+    annotations: "10x_magnification/labels/*.xml"
+    size: [858, 1280]
+    boxes: semantic
+    classes: ["Erythrocyte", "Crenated erythrocyte", "Leukocyte", "Macrophage", "Calcium oxalate crystal (bipyramid)", "Calcium oxalate crystal (oval)", "Calcium oxalate crystal (spindle)", "Uric acid crystal", "Triple phosphate crystal", "Bilirubin crystal", "Granular cast", "Hyaline cast", "Waxy cast", "Cellular cast", "Muddy brown cast", "Fatty cast", "Squamous epithelial cell", "Transitional epithelial cell", "Fungal spore", "Sperm", "Air bubble", "Oval fat body"]
+  pairs_with: 2
+  label_key: manual_gt-urine_sediment_particle-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64396359"]
+  params:
+    images: "40x_magnification/images/*.jpg"
+    annotations: "40x_magnification/labels/*.xml"
+    size: [960, 1280]
+    boxes: instance
+  pairs_with: 3
+  label_key: manual_gt-urine_sediment_particle-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64396359"]
+  params:
+    images: "40x_magnification/images/*.jpg"
+    annotations: "40x_magnification/labels/*.xml"
+    size: [960, 1280]
+    boxes: semantic
+    classes: ["Erythrocyte", "Crenated erythrocyte", "Leukocyte", "Macrophage", "Calcium oxalate crystal (bipyramid)", "Calcium oxalate crystal (oval)", "Calcium oxalate crystal (spindle)", "Uric acid crystal", "Triple phosphate crystal", "Bilirubin crystal", "Granular cast", "Hyaline cast", "Waxy cast", "Cellular cast", "Muddy brown cast", "Fatty cast", "Squamous epithelial cell", "Transitional epithelial cell", "Fungal spore", "Sperm", "Air bubble", "Oval fat body"]
+  pairs_with: 3
+  label_key: manual_gt-urine_sediment_particle-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64396359"]
+  params:
+    images: "40x_magnification/images/*.jpg"
+    annotations: "40x_magnification/labels/*.xml"
+    size: [858, 1280]
+    boxes: instance
+  pairs_with: 4
+  label_key: manual_gt-urine_sediment_particle-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64396359"]
+  params:
+    images: "40x_magnification/images/*.jpg"
+    annotations: "40x_magnification/labels/*.xml"
+    size: [858, 1280]
+    boxes: semantic
+    classes: ["Erythrocyte", "Crenated erythrocyte", "Leukocyte", "Macrophage", "Calcium oxalate crystal (bipyramid)", "Calcium oxalate crystal (oval)", "Calcium oxalate crystal (spindle)", "Uric acid crystal", "Triple phosphate crystal", "Bilirubin crystal", "Granular cast", "Hyaline cast", "Waxy cast", "Cellular cast", "Muddy brown cast", "Fatty cast", "Squamous epithelial cell", "Transitional epithelial cell", "Fungal spore", "Sperm", "Air bubble", "Oval fat body"]
+  pairs_with: 4
+  label_key: manual_gt-urine_sediment_particle-semantic
+  segmentation_type: semantic
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64396359"]
+  params:
+    images: "40x_magnification/images/*.jpg"
+    annotations: "40x_magnification/labels/*.xml"
+    size: [853, 1280]
+    boxes: instance
+  pairs_with: 5
+  label_key: manual_gt-urine_sediment_particle-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-boxes-rar5-i1144
+  urls: ["https://ndownloader.figshare.com/files/64396359"]
+  params:
+    images: "40x_magnification/images/*.jpg"
+    annotations: "40x_magnification/labels/*.xml"
+    size: [853, 1280]
+    boxes: semantic
+    classes: ["Erythrocyte", "Crenated erythrocyte", "Leukocyte", "Macrophage", "Calcium oxalate crystal (bipyramid)", "Calcium oxalate crystal (oval)", "Calcium oxalate crystal (spindle)", "Uric acid crystal", "Triple phosphate crystal", "Bilirubin crystal", "Granular cast", "Hyaline cast", "Waxy cast", "Cellular cast", "Muddy brown cast", "Fatty cast", "Squamous epithelial cell", "Transitional epithelial cell", "Fungal spore", "Sperm", "Air bubble", "Oval fat body"]
+  pairs_with: 5
+  label_key: manual_gt-urine_sediment_particle-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  jpeg-voc-boxes-rar5-i1144 for the raw and the labels, instead of the draft's jpeg-yolo-boxes-rar5-krokicki-251:
+  the labels are Pascal VOC XMLs (<object><name>, <bndbox>), which that snippet's YOLO table reader refuses, and
+  the catalog's VOC readers read zips, not RAR 5 archives. This snippet reads both kinds of member, so a label
+  and its raw are listed, ordered and sized by the same code
+- >-
+  size, one raw per archive and image size with its two labels (six raws, twelve labels), against the draft's one
+  raw per archive: the images are not of one size, against the record's shape [960, 1280, 3]. The XMLs' <size>
+  (height x width) are 960x1280 (357 files), 853x1280 (2) and 858x1280 (2) in the 10x archive and 960x1280
+  (1,926), 858x1280 (675) and 853x1280 (219) in the 40x archive, and every JPEG's frame header agrees with its
+  XML (all 3,181 read). The draft's raw opened as (361, 3, 960, 1280) and (2820, 3, 960, 1280) because
+  jpeg-yolo-boxes-rar5-krokicki-251 takes the first image's size at open; it raises at read on the 4 and the 894
+  planes of another size. Each array here holds the files whose XML states its size, in member name order, and
+  every plane is exactly its file, so nothing is padded. The snippet's other choice, size canvas, is one raw per
+  archive with 0 under the 853- and 858-row images
+- >-
+  urls: the archives' plain urls (10x_magnification.rar 64393776, 40x_magnification.rar 64396359, the record's
+  layout), without ::<glob>, which is a zip member address; the members are chosen by params
+- >-
+  images <mag>_magnification/images/*.jpg and annotations <mag>_magnification/labels/*.xml, the draft's globs
+  (params glob and tables there): * also crosses /, so each takes train/ and test/ (10x 213 + 148, 40x 1,967 +
+  853 files, the record's 361 and 2,820), confirmed by listing the archives. An XML belongs to the image of its
+  file name (record alignment_notes: labels/<split>/<stem>.xml pairs with images/<split>/<stem>.jpg); no name
+  is held twice in an archive and every image has an XML. The image arrays take annotations too: the XMLs' <size>
+  say which files an array of one size holds
+- >-
+  raws are zcyx uint8 with c = R, G, B (record axes yxs, uint8): all 3,181 JPEGs are 8-bit with three samples and
+  no Exif. The planes are independent fields of view, not a volume (record dimensionality 2D)
+- >-
+  boxes as two labels per raw, instance and semantic: the draft binds instance and names semantic as the
+  alternative. NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table. instance fills each
+  box with its object number in its file (ids restart in every plane, at most 155 at 10x and 1,049 at 40x),
+  semantic with its class id. Both are filled rectangles, not object outlines (4.6% of the 10x pixels and 14.0%
+  of the 40x pixels lie in a box), and boxes of crowded cells overlap
+- >-
+  a box covers the pixels [ymin, ymax) x [xmin, xmax): the dataset's VOC2YOLO.py takes the numbers as edges
+  (width = xmax - xmin), xmin and ymin reach 0 and xmax and ymax the image's width and height. Where boxes
+  overlap the smaller one is on top; every one of the 3,732 + 59,315 boxes keeps a pixel of its own, none reaches
+  past its image and no XML is without an object. Box outlines drawn on 10x_magnification/images/test/L0004.jpg
+  (the issue's test file, plane 0 of raw 0) frame its three casts
+- >-
+  classes: the 22 names of the record, in the record's order, which is the order of class_names_list_40x in the
+  dataset's VOC2YOLO.py (semantic id = its class id + 1: 1 Erythrocyte ... 22 Oval fat body). They are the exact
+  <name> strings the snippet lists for the 40x XMLs (22 names, e.g. Erythrocyte 31,410, Leukocyte 9,258, Fatty
+  cast 12); the 10x XMLs use 8 of them, and the same list is given to both archives so that an id means one
+  class everywhere (VOC2YOLO.py numbers the 10x classes separately, 0 to 7, which is not used here)
+- >-
+  label_key manual_gt-urine_sediment_particle-{instance,semantic}: from the draft (annotations.source manual ->
+  manual_gt; the class slug urine_sediment_particle is the draft's and not confirmed)
+- >-
+  voxel size: none; the snippet reports None and the record's voxel_size_nm is null
+- >-
+  for a human: the record's files are those of figshare article version 1. Version 2 (2026-12-03) replaces the
+  two RARs with 10x_magnification.zip and 40x_magnification.zip (359 and 2,815 images, other member names) and
+  adds magnification_field_matches.csv; the version 1 file urls bound here still serve the RARs
+- >-
+  tested on all files: every plane of the eighteen arrays (3,181 images and their instance and semantic box
+  planes), read through the snippet from downloaded copies of the archives, equals a separate reading (the
+  members as jpeg-yolo-boxes-rar5-krokicki-251 unpacks them and a separate rasterisation of the XMLs); every
+  member unpacked passes the CRC32 of its header. harness smoke on this binding fetched 9.4 MB
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet

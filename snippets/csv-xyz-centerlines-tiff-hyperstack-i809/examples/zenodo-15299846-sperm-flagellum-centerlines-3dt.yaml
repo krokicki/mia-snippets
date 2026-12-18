@@ -1,0 +1,48 @@
+record: zenodo-15299846-sperm-flagellum-centerlines-3dt
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: c017015b673c1fa41b40c669c94c7a54f5fbba95
+raw:
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/records/11222052/files/Sperm-1-NoCap_210730_Exp4.tif
+    params:
+      t: 0
+  - snippet: tiff-zip-member-timepoint
+    urls:
+      - https://zenodo.org/records/10944023/files/Sperm-7-NoCap_210702_Exp15.tif
+    params:
+      t: 300
+labels:
+  - snippet: csv-xyz-centerlines-tiff-hyperstack-i809
+    urls:
+      - https://zenodo.org/api/records/15299846/files/Sperm_flagellum_centerlines_3D.zip/content::traces_voxels/3D+t freely swimming human sperm incubated in Non-Capacitating Conditions (NCC) 2021-07-30/Sperm-1-NoCap_210730_Exp4/X.csv
+      - https://zenodo.org/api/records/15299846/files/Sperm_flagellum_centerlines_3D.zip/content::traces_voxels/3D+t freely swimming human sperm incubated in Non-Capacitating Conditions (NCC) 2021-07-30/Sperm-1-NoCap_210730_Exp4/Y.csv
+      - https://zenodo.org/api/records/15299846/files/Sperm_flagellum_centerlines_3D.zip/content::traces_voxels/3D+t freely swimming human sperm incubated in Non-Capacitating Conditions (NCC) 2021-07-30/Sperm-1-NoCap_210730_Exp4/Z.csv
+      - https://zenodo.org/api/records/15299846/files/Sperm_flagellum_centerlines_3D.zip/content::traces_voxels/3D+t freely swimming human sperm incubated in Non-Capacitating Conditions (NCC) 2021-07-30/Sperm-1-NoCap_210730_Exp4/initial_tp.csv
+      - https://zenodo.org/records/11222052/files/Sperm-1-NoCap_210730_Exp4.tif
+    params:
+      t: 0
+    pairs_with: 0
+    label_key: unknown-flagellum-instance
+    segmentation_type: instance
+  - snippet: csv-xyz-centerlines-tiff-hyperstack-i809
+    urls:
+      - https://zenodo.org/api/records/15299846/files/Sperm_flagellum_centerlines_3D.zip/content::traces_voxels/3D+t freely swimming human sperm incubated in Non-Capacitating Conditions (NCC) 2021-07-02/Sperm-7-NoCap_210702_Exp15_cell-*/*.csv
+      - https://zenodo.org/records/10944023/files/Sperm-7-NoCap_210702_Exp15.tif
+    params:
+      t: 300
+    pairs_with: 1
+    label_key: unknown-flagellum-instance
+    segmentation_type: instance
+reasons:
+  - "raw: tiff-zip-member-timepoint with t, unchanged from the draft: each file is an ImageJ hyperstack with a time axis (tifffile series TZYX, uint8, uncompressed; 70 x 29 x 448 x 640 and 385 x 29 x 448 x 640; record arrays: tzyx), and one timepoint is presented as zyx"
+  - "raw 0 is the only hyperstack url the record gives (technical.sample.urls). raw 1 was added to the draft so that the binding also covers a recording with two traced cells, one of them starting late: Sperm-7-NoCap_210702_Exp15.tif, named by the files listing of Zenodo record 10944023 (one of the 12 image records of the record's layout; pattern Sperm-<n>-{NoCap,Cap}_<yymmdd>_Exp<k>.tif). The other 119 hyperstacks follow the same pattern"
+  - "label: csv-xyz-centerlines-tiff-hyperstack-i809 with the X.csv, Y.csv, Z.csv and initial_tp.csv of the cell's folder and the hyperstack, which is read for its grid only. The folder is named after the hyperstack's stem (record alignment_notes). The tables are one line per point and one field per timepoint (224 lines of 70 fields for a hyperstack of 70 frames; the record's note says the opposite), which no other snippet reads"
+  - "label 1 urls: one glob over the folders Sperm-7-NoCap_210702_Exp15_cell-1 and _cell-2, the two cells traced in that hyperstack (4 files each), drawn with the ids 1 and 2 in the order of the folders' names"
+  - "t 0 (label 0) and t 300 (label 1), each the t of the raw it pairs with. Field j of a cell's tables is frame initial_tp + j: initial_tp.csv is 0 for Sperm-1-NoCap_210730_Exp4 (frames 0 to 69) and for cell-1 of Exp15 (frames 0 to 384), and 249 for cell-2 of Exp15 (frames 249 to 369), so frame 300 is field 300 of cell-1 and field 51 of cell-2 and both cells are drawn"
+  - "coordinates: X is the column, Y the row and Z the plane of the stored hyperstack, counted from 0, fixed in the snippet and measured (snippet README): in the sample hyperstack the image's local contrast under the line is 36 at frame 0 against a background of 4, and falls on every shift of a pixel, a plane or a frame and on every swap or mirror of the axes; the micrometre Z of the deposit equals the recording's z-axis-values table at the 0-based plane and at frame initial_tp + j, to the 4 decimals of the files, for every one of the 135 cells; over the 135 cells the values reach 0 and never 640, 480 or the number of planes"
+  - "no radius: the centerline is drawn one voxel thin, as the deposit gives it (a line, not the outline of the flagellum, whose width the deposit does not state). No outside: both cells and the sample cell lie inside their grids at these frames"
+  - "label_key unknown-flagellum-instance, unchanged from the draft: annotations.source is mixed -> unknown; the traces are flagellum centerlines (record title and description) -> flagellum; one centerline per cell folder, each with its own id -> instance"
+  - "smoke warns that the label's dtype uint16 is not the record's float64: the record describes the coordinate tables (float64 text), and the label is the ids drawn from them"
+  - "traces_micrometers/ (the same centerlines in um, resampled to other points) is not bound: its coordinates are not voxels"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

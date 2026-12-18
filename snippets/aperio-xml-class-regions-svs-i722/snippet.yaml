@@ -1,0 +1,10 @@
+name: aperio-xml-class-regions-svs-i722
+spec_version: 1
+summary: "The regions of one Aperio ImageScope annotation XML file (root <Annotations MicronsPerPixel>, <Annotation> layers of <Region> outlines with <Vertex X Y> in level-0 pixels) filled as yx uint8 semantic class ids on the full-resolution pixel grid of the Aperio SVS they were drawn on. Two urls in any order (plain or zip members), the SVS (only its first page's tags are read, for the shape) and the XML. The class of a region is its Text attribute or, where Text is empty, the Value of its <Attributes><Attribute>; `classes` gives the class names in id order, the first is id 1, and a name the file has that is not listed raises with the names found. Where regions of two classes overlap the higher id is kept; only the requested rows and columns are rasterised. A label reader only; the slide's pixels are read by another snippet."
+formats: [svs, other]
+containers: [zip, http]
+params:
+  classes: {type: list, required: false, doc: "Required (the snippet says so itself, with the names the file has and their numbers of regions). The class names in id order, as the file spells them: the first entry is id 1, the second id 2, and so on; 0 is the background. An entry is one name or a list of the names that spell one class, e.g. [Benign, [Carcinoma in situ, In situ carcinoma], [Invasive carcinoma, Carcinoma invasive]]. A region's class name is its Text attribute or, where that is empty, the Value of its <Attribute>; '' names a region that states neither. Every name the file has must be listed, or open fails and lists them; a listed name the file does not have is allowed, so one list serves every file of a dataset. Where regions of two classes overlap the later entry keeps the pixel. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [zenodo-3632035-bach-breast-histology]
+supersedes: null

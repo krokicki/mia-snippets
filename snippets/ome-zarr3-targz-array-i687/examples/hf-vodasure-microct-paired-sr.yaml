@@ -1,0 +1,20 @@
+record: hf-vodasure-microct-paired-sr
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 94e8cf51c60ed6c84207e348b103a2bc9c47b6ea
+raw:
+  - snippet: ome-zarr3-targz-array-i687
+    urls: ["https://huggingface.co/datasets/AugustHoeg/VoDaSuRe/resolve/main/ome/test/Femur_01_80kV_ome.zarr.tar.gz"]
+    params: {array: Femur_01_80kV_ome.zarr/HR/0}
+  - snippet: ome-zarr3-targz-array-i687
+    urls: ["https://huggingface.co/datasets/AugustHoeg/VoDaSuRe/resolve/main/ome/test/Femur_01_80kV_ome.zarr.tar.gz"]
+    params: {array: Femur_01_80kV_ome.zarr/REG/0}
+  - snippet: ome-zarr3-targz-array-i687
+    urls: ["https://huggingface.co/datasets/AugustHoeg/VoDaSuRe/resolve/main/ome/test/Femur_01_80kV_ome.zarr.tar.gz"]
+    params: {array: Femur_01_80kV_ome.zarr/LR/0}
+labels: []
+reasons:
+  - "snippet ome-zarr3-targz-array-i687: each file of the dataset is an OME-Zarr 0.5 store on Zarr v3 (zarr.json, chunk members c/<z>/<y>/<x>, bytes + blosc lz4 bitshuffle) packed as a gzip-compressed tar; the catalog's tar.gz readers decode image files or N5 (n5-targz-timepoint-krokicki-176 found no attributes.json), zarr2-tar-member-krokicki-217 reads a plain tar of Zarr v2 and ome-zarr3-zip-i330 a zip"
+  - "url: the record's download_url repo (https://huggingface.co/datasets/AugustHoeg/VoDaSuRe) as its resolve/main file URL plus the record layout path ome/test/Femur_01_80kV_ome.zarr.tar.gz, the smallest archive (1,622,281,565 bytes): the snippet stages an archive whole, and this one fits a 5 GB job. The other 23 archives are bound the same way, one entry per array, by a job whose byte cap holds the archive (5.45 to 55.3 GB each)"
+  - "array Femur_01_80kV_ome.zarr/HR/0, REG/0 and LR/0: the full-resolution level of each of the store's three image groups, chosen from the snippet's own listing of the archive (HR/0-3, LR/0-2, REG/0-1; this archive has no LR/3, which the record layout names). HR is the high-resolution scan (the record's target role, zyx 960x1440x1600 uint16), REG the low-resolution scan registered and intensity-matched to HR (240x360x400, the grid of HR/2: 4 HR voxels per REG voxel in this sample), LR the unregistered low-resolution scan (600x600x600, in its own orientation). All three entries name one archive and share one pass over it"
+  - "all three are raw and labels is []: HR, REG and LR are intensity volumes of one sample (restoration pairs), none is an annotation, and the record lists no labels (the draft's reason, kept). No pairs_with: a pairing is of a label with a raw of the same shape, and HR/0 and REG/0 differ by 4 on every axis"
+  - "voxel size: none. The groups' multiscales give scale [1, 1, 1] at level 0 and name no unit on any axis, so the files state no physical size; the record's imaging.voxel_size_nm is null as well (it differs per sample and resolution, paper suppl. Table 4)"

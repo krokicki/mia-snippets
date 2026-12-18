@@ -1,0 +1,11 @@
+name: imc-txt-pixel-table-i929
+spec_version: 1
+summary: "One Hyperion imaging mass cytometry TXT file (a pixel table: tab-separated text, a header line, one row per pixel with X fastest, then Y; columns Start_push, End_push, Pushes_duration, X, Y, Z and then one column per channel, named marker(isotope)) as a channel image cyx of float32 ion counts: (channels, max Y + 1, max X + 1). Opening reads the header and the last row by range; a read fetches the file whole and parses only the image rows asked for, each checked against its X and Y. `channels` or `exclude` chooses the channel columns by name; a name the file lacks raises with the file's channel columns. The file states no pixel size. One file per array."
+formats: [other]
+containers: [http]
+params:
+  channels: {type: list, required: false, doc: "the channel columns to keep, each named exactly as the file's header has it (e.g. ['DNA(Ir191Di)', 'CD45(Sm149Di)']), in the order the array is to have them: entry k is channel k. Use it where the files of a dataset order their columns differently, or to keep a few. A name the file does not have raises an error that lists the file's channel columns, so `channels: ['?']` shows them. Not together with `exclude`. Without either the array has every channel column in the file's order; reason required in binding"}
+  exclude: {type: list, required: false, doc: "the channel columns to leave out, each named exactly as the file's header has it (e.g. ['80Ar(ArAr80Di)', '131Xe(Xe131Di)'], columns that are no marker of the panel); the others keep the file's order. A name the file does not have raises an error that lists the file's channel columns. Not together with `channels`; reason required in binding"}
+requires: [numpy]
+tested_on: [s-biad4618-imc-aml-bone-marrow-cell-masks]
+supersedes: null

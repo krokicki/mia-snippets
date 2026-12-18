@@ -1,0 +1,69 @@
+record: zenodo-17637147-femur-vesseltree-young-female-mouse
+record_commit: 7e5ba4568d1cfb452815f0a8c963b1a85f81a851
+snippets_commit: 7eb2576c4bbfc8b5acc0f8fb0ff29e0ec3e7e225
+raw:
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/17637147/files/Fused_TIF.zip::Fused_TIF/DS-AA464_C2.tif
+  params:
+    z_first: 71
+    z_last: 519
+    y_first: 1485
+    y_last: 2111
+    x_first: 664
+    x_last: 1830
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/17637147/files/Fused_TIF.zip::Fused_TIF/DS-AA464_C0.tif
+  params:
+    z_first: 71
+    z_last: 519
+    y_first: 1485
+    y_last: 2111
+    x_first: 664
+    x_last: 1830
+labels:
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/17637147/files/CD105.zip::CD105/DS-AA464_shaft_1.tif
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-blood_vessel-semantic
+  segmentation_type: binary
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/17637147/files/Megakaryocytes.zip::Megakaryocytes/DS-AA464_shaft_1_MK_binary.tif
+  params: {}
+  pairs_with: 1
+  label_key: auto_pred-megakaryocyte-semantic
+  segmentation_type: binary
+reasons:
+- 'snippet tiff-zip-member-box-i733: the fused files are one-IFD ImageJ stacks (16.2 GB each, 658 planes behind a
+  single IFD) in deflated zip members, and the masks cover only a z/y/x box of that grid. tiff-zip-member-box-i90
+  has x_first/x_last but reads plane k as series[0].pages[k] (IndexError on every plane but file plane 0);
+  tiff-zip-member-i566 reads the stack by byte offset but has no x run (2124 columns against the masks'' 1167).
+  This snippet is i566 plus x_first/x_last.'
+- 'Raw channels: one file per channel, C0 GPIX/megakaryocytes, C1 CD31, C2 CD105, C3 autofluorescence (record.yaml
+  technical.arrays[0].alignment_notes); C2 is bound under the CD105 vessel mask and C0 under the megakaryocyte mask.'
+- 'x 664..1830 (0-based, both ends included) on the fused 658x5808x2124 grid: record.yaml quotes the guide''s shaft
+  ROI x 665-1831, y 1486-4623, z 68-516 (1-based); the debugging round (advice.md) read from
+  Autofluorescence/DS-AA464_AF_filled.tif xorigin 1726.4, yorigin 3861.0, zorigin 335.0 um = 664, 1485, 67 voxels
+  at 2.6/2.6/5 um. Measured on the staged files through this snippet: the correlation of mask and raw over mask
+  planes 224, 250, 280, 305, 330, 355, 380 is highest at exactly these columns and at rows 1485..2111 (CD105 mask
+  on C2 0.650 against 0.642/0.643 one column or row to either side; MK mask on C0 0.239 against 0.236).'
+- 'z 71..519, not the draft''s 67..515 (the guide''s z 68-516 and the 335.0 um origin): measured on the staged
+  files, the masks lie 4 planes deeper in the fused stack than those say. The same correlation by z shift of the
+  box, x and y as bound: CD105 mask on C2 0.450 at z_first 67, 0.514 at 68, 0.581 at 69, 0.631 at 70, 0.650 at 71,
+  0.632 at 72, 0.584 at 73, and each of the seven planes alone is best at 71; MK mask on C0 0.190 at 67, 0.239 at
+  71, 0.237 at 72, six of the seven planes best at 71 and one at 72. Both pairs agree, the peak is symmetric about
+  71, and the same shift fits planes 224 to 380, so it is an offset and not a scale. z_last 519 keeps the 449
+  planes of the masks.'
+- 'y 1485..2111 (627 rows): shaft_1 is the first of 5 pieces cut along y by Scripts/00_5slices.py (int(3138/5) =
+  627); the debugging round (advice.md) found shaft_1_AF_0-1.tif equal to rows 0..626 of AF_filled.tif on all 9
+  measured planes, and rows 1..627 and 627..1253 different.'
+- 'Labels without params: both files are tifffile ''shaped'' stacks with axes QYX, which this snippet reads as zyx
+  (record: pages are z, axes zyx), so the draft''s axes override is not needed; they are already the box, so they
+  take no run.'
+- 'label_key: annotations.source automatic -> auto_pred; classes ''CD105 vessel'' -> blood_vessel and
+  ''megakaryocyte'' -> megakaryocyte (record technical.arrays classes); encoding binary -> semantic in the key,
+  segmentation_type binary (values 0/255 and 0/65535).'

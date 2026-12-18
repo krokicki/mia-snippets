@@ -1,0 +1,11 @@
+name: tiff-shaped-axes-i1043
+spec_version: 1
+summary: One plain multi-page TIFF at an http URL, written by tifffile with a shaped description that names no axes (shape [39, 47, 320, 320]), whose pages are z planes, channels, time points or several of these - zyx, zcyx, tzyx, tyx, czyx. The binding names the axes of the stated shape (axes) and the time point to read (t); the array is the rest, in the file's own dtype (uint16, uint8). A page holds y x (grey), c y x (samples as separate planes, as tifffile writes a [z, 3, y, x] stack) or y x c (interleaved). Open costs the first IFD and the description and walks no IFD. Pages at the start of the file (its first eighth - time point 0 of a movie) are read by range, the IFD chain walked through 8 MiB requests, not one per IFD; any other read stages the file whole with io.fetch once and counts its pages against the stated shape. Only the strips, and of separate sample planes the channels, that a read covers are decoded (zstd, deflate, lzw, raw). For compressed tifffile stacks of up to some hundred MB whose IFDs lie between the pages, where walking every IFD by range at open costs the whole file in 1 MiB requests.
+formats: [tiff]
+containers: [http]
+params:
+  axes: {type: str, required: false, doc: "the axes of the shape the description states, one letter of tczyx per number, ending in the axes of a page (yx, cyx or yxc): zyx, zcyx, tzyx, tyx. Needed unless the shape has two numbers or the description names its axes; a wrong or missing value raises an error with the stated shape, page 0 and the values that fit. Which it is comes from the record; reason required in binding"}
+  t: {type: int, required: false, doc: "the time point to read, from 0, when axes has t (an Array has no time axis); the error for a missing or wrong t gives the number of time points. Time point 0 is read by range; a later one stages the file"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-18686988-aydin-denoising-example-datasets]
+supersedes: null

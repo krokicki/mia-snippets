@@ -1,0 +1,73 @@
+record: bbbc041-malaria-pvivax-blood-smears
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 193e26ef8a720c416668e97bc9a1512835e1298e
+raw:
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC041/malaria.zip
+  params:
+    glob: malaria/images/*.png
+    size:
+    - 1200
+    - 1600
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC041/malaria.zip
+  params:
+    glob: malaria/images/*.jpg
+    size:
+    - 1383
+    - 1944
+labels:
+- snippet: json-list-rc-boxes-zip-i781
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC041/malaria.zip::malaria/training.json
+  params:
+    boxes: semantic
+    classes:
+    - red blood cell
+    - trophozoite
+    - ring
+    - schizont
+    - gametocyte
+    - leukocyte
+    - difficult
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: json-list-rc-boxes-zip-i781
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC041/malaria.zip::malaria/test.json
+  params:
+    boxes: semantic
+    classes:
+    - red blood cell
+    - trophozoite
+    - ring
+    - schizont
+    - gametocyte
+    - leukocyte
+    - difficult
+  pairs_with: 1
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- 'glob malaria/images/*.png and malaria/images/*.jpg: record layout.tree places the
+  1,208 training PNGs and the 120 test JPGs in malaria/images/; anchored at the folder,
+  so the __MACOSX/malaria/images/._*.png sidecars of the zip are not matched'
+- 'size [1200,1600] and [1383,1944]: record arrays and notes say every training PNG
+  is 1600x1200 and every test JPG 1944x1383; one array per size, nothing padded'
+- 'labels url malaria.zip::malaria/training.json pairs with raw 0 and ::malaria/test.json
+  with raw 1: training.json lists the 1,208 PNGs and test.json the 120 JPGs, each by
+  pathname /images/<uuid>.png|jpg, which the snippet reads from the JSON''s folder
+  malaria/ and orders by member name as raw''s glob does, so plane k of a label is
+  the image of plane k of its raw'
+- 'boxes semantic with classes [red blood cell, trophozoite, ring, schizont, gametocyte,
+  leukocyte, difficult]: the record''s label classes in the record''s order, the
+  category texts of the JSON files, so a box is 1..7 by its class; the same list on
+  both arrays so that test.json, which has no leukocyte, keeps the values of training.json'
+- 'no size on the labels: each JSON states one shape for all its images (r 1200, c
+  1600 and r 1383, c 1944)'
+- 'label_key manual_gt-cell-semantic: annotations.source manual -> manual_gt; the
+  record says every cell has a box and a class, so the mask marks cells; boxes painted
+  by category are class ids -> semantic'

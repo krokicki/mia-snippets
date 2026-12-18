@@ -1,0 +1,25 @@
+record: zenodo-17153082-iga-ema-monkey-liver-if
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+  # the 368 images of the 4-class folder: grayzone (50), negative (149), positive-strong (85), positive-weak (84)
+  - snippet: jpeg-rar5-glob-i936
+    urls:
+      - https://zenodo.org/api/records/17153082/files/data.rar/content
+    params:
+      members: "ema2_4classseperation_5CV/train/*/*.jpg"
+      size: canvas
+      channel: 1
+labels: []
+reasons:
+  - "jpeg-rar5-glob-i936 instead of the draft's jpeg-rar5-csv-box-rows-krokicki-213: the 368 images have 90 sizes (heights 975 to 988 and one of 796, widths 1169 to 1182), and that snippet reads images of one size, so it opened the array at the first image's 981 x 1171 and failed on the next size (n85.jpg, 983 x 1174). This snippet reads every matched member's JPEG frame header at open and knows the sizes before any read"
+  - "members ema2_4classseperation_5CV/train/*/*.jpg, the draft's glob under this snippet's param name: the record says the 2-, 3- and 4-class folders are copies of the same images and only the 4-class folder holds all 368. Checked on the archive's headers: every one of the 636 members of the 2- and 3-class folders has the CRC-32 of a member of the 4-class folder. The url is the archive's plain url (a <url>::<member> url is a zip member's address)"
+  - "size canvas: without size the snippet raises and lists the 90 sizes; the largest groups are 12 files each ([980, 1177], [984, 1177], [982, 1176], [983, 1175]), so one array per size would be 90 raws of 4 images on average. With canvas every plane is 988 x 1182, the largest height and the largest width of the 368; each file is unchanged at the top left of its plane and the rest of the plane is 0"
+  - "the planes are padded: 1.23% of the array is fill, a band of up to 13 rows at the bottom and up to 13 columns at the right of a plane, and 192 rows on one plane (z 18, grayzone/x19.jpg, 796 x 1178, the one image far from the others' size). The fill is 0, and the images hold dark pixels of their own (green is 0 to 255, its 1st percentile on the middle plane 30), so it cannot be told from data by its value: a plane's image extent is its file's height and width. A crop at the right or bottom edge of a plane holds a few rows or columns of fill; nothing is cropped or resampled. A human should decide whether that is acceptable"
+  - "one raw for the four class folders, as drafted: z is the order of the member names with digit runs as numbers, so the folders follow each other, grayzone z 0 to 49 (x1 ... x50), negative z 50 to 198 (n1 ... n150), positive-strong z 199 to 283 (c1 ... d54), positive-weak z 284 to 367 (a1 ... b43). z is that order of independent 2D images (record dimensionality 2D), not depth"
+  - "channel 1 (green), where the draft bound all three samples: the array is zyx (368, 988, 1182), uint8. The files are baseline 8-bit colour JPEGs (three components, JFIF) of one stain, a green fluorescent conjugate, and the picture is green alone: over the 368 images green has a mean of 96.8 and values 0 to 255, red a mean of 2.0 and blue of 2.1, with 0.6% of the red and blue samples above 20 (measured on every 8th image), which is what JPEG compression leaves in the colour planes of a one-colour picture; the record says the same (signal in the green channel, sample means R 1.9, G 95.5, B 2.1). The harness draws a crop from one channel of one plane, so of a zcyx array two crops in three would be that residue, stretched to noise (seen in test crops of the zcyx reading). The record's channels: 3 is the file's layout, not three stains. A human should decide whether the red and blue samples are to be kept: without params.channel the snippet reads zcyx (368, 3, 988, 1182), c = R, G, B, which was tested as well"
+  - "negative/n26.jpg and negative/n27.jpg (z 75 and 76) are the same file (one CRC-32, 979 x 1170): the dataset holds 367 distinct images under 368 names. Both are bound, as the record counts 368 items"
+  - "8 of the 368 members are compressed by RAR (method 3: grayzone x31 and x49, negative n120, n133 and n146, positive-strong d8 and d42, positive-weak b9), the other 360 stored; the snippet unpacks them itself and checks every member read against the CRC-32 of its header"
+  - "no labels, as drafted: the annotations are image-level classes given by the folder name (no label files), so there is no label array to bind"
+  - "voxel size: the snippet reports None. The JPEGs carry the JFIF default density of 96 dpi, no calibration, and the record found none"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

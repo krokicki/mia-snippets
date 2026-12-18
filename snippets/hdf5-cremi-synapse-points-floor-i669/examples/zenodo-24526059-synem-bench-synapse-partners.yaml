@@ -1,0 +1,221 @@
+record: zenodo-24526059-synem-bench-synapse-partners
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 7939b84f253d64e42eda5802730efd118fd353f0
+raw:
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/WASP/test/WASPSYN23_train_sample3_vol0_img_zyx_2217-2617_4038-4448_6335-6735.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/HEMIBRAIN/test/HEMIBRAIN_synapses_x15035-15635_y28559-29159_z9602-10202.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/MANC/test/MANC_synapses_x23400-24000_y24000-24600_z14400-15000.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/OCTO/test/OCTO_cube1_v2_8083_8765_y5878_6542_z4697_5319.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/ANT/test/eciton_FB_5_m.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/BEE/test/megalopta_fb_cube_3_m.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/CREMI/test/sample_C_20160501.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/FAFB/test/cube_10.hdf
+  params:
+    key: volumes/raw
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/H01/test/h01_region_5.hdf
+  params:
+    key: volumes/raw
+labels:
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/WASP/test/WASPSYN23_train_sample3_vol0_img_zyx_2217-2617_4038-4448_6335-6735.hdf
+  params:
+    sites: pre
+  pairs_with: 0
+  label_key: unknown-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/WASP/test/WASPSYN23_train_sample3_vol0_img_zyx_2217-2617_4038-4448_6335-6735.hdf
+  params:
+    sites: post
+  pairs_with: 0
+  label_key: unknown-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/HEMIBRAIN/test/HEMIBRAIN_synapses_x15035-15635_y28559-29159_z9602-10202.hdf
+  params:
+    sites: pre
+  pairs_with: 1
+  label_key: unknown-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/HEMIBRAIN/test/HEMIBRAIN_synapses_x15035-15635_y28559-29159_z9602-10202.hdf
+  params:
+    sites: post
+  pairs_with: 1
+  label_key: unknown-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/MANC/test/MANC_synapses_x23400-24000_y24000-24600_z14400-15000.hdf
+  params:
+    sites: pre
+  pairs_with: 2
+  label_key: unknown-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/MANC/test/MANC_synapses_x23400-24000_y24000-24600_z14400-15000.hdf
+  params:
+    sites: post
+  pairs_with: 2
+  label_key: unknown-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/OCTO/test/OCTO_cube1_v2_8083_8765_y5878_6542_z4697_5319.hdf
+  params:
+    sites: pre
+  pairs_with: 3
+  label_key: unknown-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_fib-sem.zip/content::fib-sem/OCTO/test/OCTO_cube1_v2_8083_8765_y5878_6542_z4697_5319.hdf
+  params:
+    sites: post
+  pairs_with: 3
+  label_key: unknown-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/ANT/test/eciton_FB_5_m.hdf
+  params:
+    sites: pre
+  pairs_with: 4
+  label_key: unknown-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/ANT/test/eciton_FB_5_m.hdf
+  params:
+    sites: post
+  pairs_with: 4
+  label_key: unknown-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/BEE/test/megalopta_fb_cube_3_m.hdf
+  params:
+    sites: pre
+  pairs_with: 5
+  label_key: unknown-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/BEE/test/megalopta_fb_cube_3_m.hdf
+  params:
+    sites: post
+  pairs_with: 5
+  label_key: unknown-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/CREMI/test/sample_C_20160501.hdf
+  params:
+    sites: pre
+  pairs_with: 6
+  label_key: unknown-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/CREMI/test/sample_C_20160501.hdf
+  params:
+    sites: post
+  pairs_with: 6
+  label_key: unknown-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/FAFB/test/cube_10.hdf
+  params:
+    sites: pre
+  pairs_with: 7
+  label_key: unknown-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/FAFB/test/cube_10.hdf
+  params:
+    sites: post
+  pairs_with: 7
+  label_key: unknown-postsynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/H01/test/h01_region_5.hdf
+  params:
+    sites: pre
+  pairs_with: 8
+  label_key: unknown-presynaptic_site-points
+  segmentation_type: instance
+- snippet: hdf5-cremi-synapse-points-floor-i669
+  urls:
+  - https://zenodo.org/api/records/24526059/files/SynEM-Bench_anisotropic-em.zip/content::anisotropic-em/H01/test/h01_region_5.hdf
+  params:
+    sites: post
+  pairs_with: 8
+  label_key: unknown-postsynaptic_site-points
+  segmentation_type: instance
+reasons:
+- One subvolume per dataset, the test file the issue's draft names for each of the nine (4 fib-sem, 5 anisotropic-em), fib-sem
+  first; the other 47 .hdf members of the two zips (12 fib-sem, 35 anisotropic-em) have the same layout and bind the same
+  way. They were not read in this round.
+- 'raw: hdf5-zip-member-krokicki-134 with key volumes/raw, the CREMI-format raw volume the record and the deposit''s README
+  name (uint8, Z, Y, X); axes default zyx, as the record says. Both zips store their members, so the volumes are read by
+  range.'
+- 'labels: hdf5-cremi-synapse-points-floor-i669 for all nine files, in place of the draft''s hdf5-cremi-synapse-points-i450,
+  which marks a site only where location / resolution is whole and so fails on the five anisotropic-em files. This snippet
+  puts a site in the voxel that holds its location, floor(location / resolution), the rule the deposit''s README.md states
+  for every file (''locations: site positions in nm (Z, Y, X), relative to the first voxel of volumes/raw. Voxel index =
+  floor(location / resolution)''). On the four fib-sem files the locations are whole multiples of 8 nm and the voxels are
+  the ones i450 marks.'
+- 'sites: pre and sites: post are bound as two labels per raw so that the two classes the record lists (presynaptic_site,
+  postsynaptic_site) stay apart; with ''both'' the value alone does not say which kind a site is.'
+- 'No radius_nm: a site marks exactly the voxel that holds its location; the tables state a position and no size, so a larger
+  mark would be this binding''s invention. A crop of one plane therefore holds few marked pixels.'
+- 'A voxel holds the lowest id + 1 of the sites in it. The files give a presynaptic site one id per partner, all at one
+  location (README: ''Several ids can share a location (e.g. one presynaptic site listed once per partner)''), so a pre
+  label has one marked voxel per presynaptic location, not per id.'
+- 'label_key unknown-presynaptic_site-points / unknown-postsynaptic_site-points: annotations.source is unknown, class from
+  the record''s classes, encoding points-table -> points.'
+- 'segmentation_type instance: each marked voxel holds one site''s id + 1, the nearest type the schema has to numbered points.'
+- The labels are uint16, and uint32 for FAFB cube_10 (its ids reach 65402237 and more), not the record's float64 and uint64,
+  which are the dtypes of the locations and partners tables the label is drawn from (smoke warnings).
+- 'The partners table (encoding graph) is not bound as an array of its own: it is the pre/post pairing the points snippet
+  reads to tell the two kinds apart, and no snippet presents a graph.'

@@ -1,0 +1,46 @@
+record: dryad-rg58m-rcm-skin-strata-sections
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: hdf5-zip-member-krokicki-134
+  urls:
+  - https://zenodo.org/records/4997933/files/sections_500.hdf5
+  params:
+    key: sections
+labels:
+- snippet: csv-column-class-hdf5-planes-i934
+  urls:
+  - https://zenodo.org/records/4997933/files/metadata.csv
+  - https://zenodo.org/records/4997933/files/sections_500.hdf5
+  params:
+    column: strata
+    classes: [0, 1, 2, 3]
+    dataset: sections
+  pairs_with: 0
+  label_key: manual_gt-skin_strata-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: key ''sections'' is the one dataset of sections_500.hdf5 (README_for_metadata.txt, record); default zyx =
+  stored [sections, rows, columns] (README: first axis the individual sections, second and third rows and columns);
+  z is the section index over 308 concatenated depth stacks, not one volume. Smoke shape [16144, 500, 500].'
+- 'label snippet csv-column-class-hdf5-planes-i934, urls the table and then the HDF5 file of the raw: the annotation
+  is not a mask but one row per section of metadata.csv (header participant,stack,age,phototype,testing,bodysite,strata;
+  16144 data rows), row i describing section i along the first axis of the HDF5 files (README_for_metadata.txt: "The
+  order of the rows corresponds with the first (zeroth) axis in the hdf5 files"). The snippet fills plane k of a zyx
+  [16144, 500, 500] uint8 array, the stored shape of dataset ''sections'' (params.dataset, the raw''s key), with the
+  class of row k, and checks that the table has as many rows as the stack has planes.'
+- 'column strata: the README names it as the class ("strata : 0, 1, 2 or 3, corresponding to stratum corneum, viable
+  epidermis, dermal-epidermal junction or papillary dermis"); the other columns are not labels (participant, stack,
+  age, phototype and bodysite describe the acquisition, testing 0/1 is the test split), as the snippet''s list of the
+  columns and their values shows.'
+- 'classes [0, 1, 2, 3]: every value the column holds, as the snippet''s error listed them when classes was left out:
+  0 (x3952), 1 (x3896), 2 (x4946), 3 (x3350), 16144 rows in all. A label id is the 1-based position in this list,
+  because id 0 is "no class" to the harness and the table''s 0 is a real class: id 1 = strata 0 stratum corneum, id 2
+  = strata 1 viable epidermis, id 3 = strata 2 dermal-epidermal junction, id 4 = strata 3 papillary dermis (names
+  from the README). The record lists the classes with the table''s numbers 0-3; the label''s ids are those plus one.'
+- 'label_key manual_gt-skin_strata-semantic: annotations.source manual -> manual_gt; class skin_strata from the
+  record''s title and classes (four anatomical strata); a per-section class painted over its plane is semantic ids
+  -> semantic.'
+- 'sections_250.hdf5 (the same sections at half the resolution, record: alignment scaled) is left out: it duplicates
+  the raw. It reads the same way (raw key sections, label urls metadata.csv and sections_250.hdf5), smoke shape
+  [16144, 250, 250].'

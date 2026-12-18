@@ -1,0 +1,65 @@
+record: zenodo-23478267-cochleanet-light-sheet-training
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 58e052463c2a117f5540833103e12aa7b49d22b1
+raw:
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/23478267/files/SGN_v1.zip::SGN_v1/train/M_19R_crop_04_PV.tif
+    params: {}
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/23478267/files/IHC_v1.zip::IHC_v1/train/M_01L_crop_0516-1274-1078_Vglut3.tif
+    params: {}
+  - snippet: zarr2-zip-array-points-csv-i755
+    urls:
+      - https://zenodo.org/records/23478267/files/synapses_v1.zip::synapses_v1/train/images/M_27R_crop_apex_CTBP2.zarr/raw
+    params: {}
+  - snippet: zarr2-zip-array-points-csv-i755
+    urls:
+      - https://zenodo.org/records/23478267/files/synapses_v1.zip::synapses_v1/train/images/M_26L_crop_mid_CTBP2.zarr/raw
+    params: {}
+labels:
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/23478267/files/SGN_v1.zip::SGN_v1/train/M_19R_crop_04_PV_annotations.tif
+    params: {}
+    pairs_with: 0
+    label_key: proofread-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-zip-member-i566
+    urls:
+      - https://zenodo.org/records/23478267/files/IHC_v1.zip::IHC_v1/train/M_01L_crop_0516-1274-1078_Vglut3_annotations.tif
+    params: {}
+    pairs_with: 1
+    label_key: proofread-cell-instance
+    segmentation_type: instance
+  - snippet: zarr2-zip-array-points-csv-i755
+    urls:
+      - https://zenodo.org/records/23478267/files/synapses_v1.zip::synapses_v1/train/labels/M_27R_crop_apex_CTBP2.csv
+      - https://zenodo.org/records/23478267/files/synapses_v1.zip::synapses_v1/train/images/M_27R_crop_apex_CTBP2.zarr/raw/.zarray
+    params: {}
+    pairs_with: 2
+    label_key: proofread-synapse-points
+    segmentation_type: instance
+  - snippet: zarr2-zip-array-points-csv-i755
+    urls:
+      - https://zenodo.org/records/23478267/files/synapses_v1.zip::synapses_v1/train/labels/M_26L_crop_mid_CTBP2.csv
+      - https://zenodo.org/records/23478267/files/synapses_v1.zip::synapses_v1/train/images/M_26L_crop_mid_CTBP2.zarr/raw/.zarray
+    params: {}
+    pairs_with: 3
+    label_key: proofread-synapse-points
+    segmentation_type: instance
+reasons:
+  - "raw[0]/labels[0] and raw[1]/labels[1] are unchanged from the draft: the two TIFF pairs read with tiff-zip-member-i566 and no params, each zyx 64 x 256 x 256 (axes per the record and the READMEs; the TIFFs state none)."
+  - "raw[2]: the draft's ome-zarr2-zip-i303 needs an NGFF image group, and synapses_v1/<split>/images/<name>.zarr holds only .zgroup and raw/.zarray (plus raw_ihc/.zarray in 7 crops), no .zattrs and no multiscales. zarr2-zip-array-points-csv-i755, written for this issue, reads the array directory as a plain Zarr v2 array: M_27R_crop_apex_CTBP2 is 40 x 120 x 146 uint16, blosc lz4 chunks of 20 x 60 x 146 as deflated zip members raw/<i>.<j>.<k>."
+  - "raw[3]: M_26L_crop_mid_CTBP2 (106 x 136 x 347), the one crop the README says is uint8, bound so that both dtypes are tested; the dtype warning for it is expected (the record's raw dtype is the uint16 of the other 14 crops)."
+  - "axes left at the snippet's default for three dimensions, zyx: the store names no axes, and the archive's README says 'axis order Z-Y-X' for raw; the record says zyx too. Measured on all 15 crops: read as zyx every one of the 3996 points lies inside its array and the marked voxels have a median of 796 (median over the crops), against 0 to 176 for random voxels of the 14 uint16 crops (per-crop medians); with any two axes exchanged 42 to 76 % of the points fall outside the arrays and the rest read 131 to 192."
+  - "voxel size: the store states none, so the arrays report none; 380 nm isotropic is the record's (README: 'The voxel size is 0.38 um in all three axes. The Zarr files do not store the voxel size')."
+  - "labels[2] and labels[3]: no catalog snippet reads these tables (header axis-0,axis-1,axis-2, one synapse per row, no id column). The label form of the same snippet takes the crop's table and the .zarray of the array its raw entry reads, so the label has that raw's grid (40 x 120 x 146 and 106 x 136 x 347); of the store only the .zarray is read. README: 'The columns axis-0, axis-1 and axis-2 are the Z, Y and X coordinates in voxels of raw', and labels/<name>.csv pairs with images/<name>.zarr."
+  - "a marked voxel holds the synapse's 1-based row number (43 rows in M_27R_crop_apex_CTBP2, 220 in M_26L_crop_mid_CTBP2, the n_objects of the archive's crops.tsv), so segmentation_type instance: one id per synapse; the binding schema has no points type."
+  - "voxel left at the snippet's default, floor, and not the nearest whole number the issue proposed: the tables are written with voxel i spanning i to i + 1. Over the 15 tables the coordinates run from 0.5 to size - 0.5 on every axis (the lowest is 0.499999, the highest 0.4992 below its array's size) and gather at .5 (260, 386 and 179 of the 3996 z, y and x values lie within 0.01 of it; none is whole), so rounding would put 8 points of 3 crops one voxel outside their arrays (y 270.5001 of 271, y 890.5008 of 891, y 200.5 of 201) and floor puts none outside and no two in one voxel. On the pixels: the marked voxels are brighter under floor than under round in all 15 crops (M_27R_crop_apex median 796 against 706, M_26L_crop_mid 137 against 118; random voxels 176 and 19), the brightness centroid of the 7 x 7 x 7 voxels around the rounded coordinate lies -0.37, -0.40, -0.39 voxels (z, y, x) from the coordinate when voxel centres are counted as whole numbers (-0.48, -0.50, -0.51 with the window around the floored one), and the brightest voxel of that window is floor(c) for 48 % of the points and round(c) for 7 %."
+  - "no radius: a table states a punctum's position and no size, and the record's encoding is points-table. A point is one voxel, so background means 'no annotated synapse centre here' and a sample must be taken where the points are. (The model's training target is each point's voxel smoothed with a Gaussian of sigma 1 voxel, per the README; that is the training's choice, not in the files.)"
+  - "label_key proofread-synapse-points, as the draft proposed: annotations.source proofread; class ribbon synapse (CtBP2 punctum) -> synapse; encoding points-table -> points."
+  - "two of the 15 synapse crops are bound, the two the issue names as test files. The other 13 bind the same way (images/<name>.zarr/raw with labels/<name>.csv and images/<name>.zarr/raw/.zarray, train or val): all 15 tables open through the snippet on the array of their own name and paint as many voxels as crops.tsv counts synapses, 3996 in all. Likewise only one crop per TIFF archive is listed, as in the draft: the full binding needs one raw and one label entry per crop, 48 for SGN_v1 and 89 for IHC_v1."
+  - "raw_ihc arrays are left unbound, as in the draft: 7 crops only, a second stain that can be larger than raw and was not used for training; the table's coordinates are in voxels of raw."
+  - "the label dtype warnings are expected: the record gives the tables' dtype as float64 (their coordinates); the painted row numbers are uint16."

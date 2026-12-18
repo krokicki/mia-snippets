@@ -1,0 +1,10 @@
+name: npy-patches-at-regions-i915
+spec_version: 1
+summary: Annotated patches kept as two NumPy .npy files, placed where they were cut from - a (n, h, w) array of n patches of one size (bool, integer or float class values such as 0.0 / 1.0) and a (3, n) array of whole numbers that gives each patch the row and the column of its first pixel and its plane, counted from 0 (row 0 = y, row 1 = x, row 2 = z, as the manual segmentations of Zenodo 4317170 are kept, manual_segmentation_HPC<nn>.npy with segmentation_regions_HPC<nn>.npy). The array is a zyx uint8 label volume of the size `shape` names, the raw volume's. A patch pixel is its stored value + 1 (stored 0 is id 1, stored 1 is id 2), since every pixel of a patch is annotated and 0 is kept for the voxels outside the patches, which are unlabelled. The two urls are plain URLs or zip members, in either order (told apart by their number of dimensions); read without pickle, C or Fortran order. Opening reads the two headers and the (3, n) array and checks that every patch lies inside `shape`; a read takes the patches its region meets, by range where the file allows it, and a deflated zip member is fetched whole. Access is plane (file for a staged member), so the harness finds the patches on a plane.
+formats: [other]
+containers: [zip, http]
+params:
+  shape: {type: list, required: false, doc: "[z, y, x], the size of the volume the patches were cut from - the shape of the raw array this label pairs with, as `harness smoke` reports it under shapes.raw (and in its error when a label does not match its raw). Always needed, since neither .npy file states it. Left out, or too small for a patch, open raises and says which planes, rows and columns the patches lie on and the smallest volume that holds them; a shape that holds them but is not the raw's is smoke's error for the pair. Reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-4317170-polymer-film-fib-sem]
+supersedes: null

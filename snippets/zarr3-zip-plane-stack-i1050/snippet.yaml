@@ -1,0 +1,10 @@
+name: zarr3-zip-plane-stack-i1050
+spec_version: 1
+summary: One plain (non-OME) Zarr v3 array inside a zip (zarr.json, no dimension_names, no multiscales) whose last two axes are y and x and whose axes before them count independent planes (a field of view, a well), presented as a stack of yx planes - the leading axes flattened in C order into z, or fixed by params.index (all fixed gives one yx plane). Each chunk is one zip member taken whole (stored, or deflated by the zip and then staged through io.fetch) and decoded whole - bytes, then at most one of zstd, gzip, blosc, then at most crc32c; no shards. bool, integer and float types as stored (an int64 label stays int64); a chunk the zip has no member for reads as fill_value; voxel size None. One array per binding entry, no globs; a url that names no array lists the arrays of the zip.
+formats: [zarr]
+containers: [zip]
+params:
+  index: {type: list, required: false, doc: "one entry per axis before y and x, in storage order, each a 0-based index that fixes that axis or null to keep it (e.g. [3, null] for one field of view and all its wells, [3, 40] for one plane). The kept axes are flattened in C order into z; with none kept the array is yx. Left out, every leading axis is kept (z = i0 * n1 + i1 for two of them). A list of another length or an index out of range raises an error that names each leading axis and its range (axis 0 has 9 entries (0..8); axis 1 has 96 entries (0..95)); reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [s-biad4378-chlorella-vulgaris-bf-chlorophyll]
+supersedes: null

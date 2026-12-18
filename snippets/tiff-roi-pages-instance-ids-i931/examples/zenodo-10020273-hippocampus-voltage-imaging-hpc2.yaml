@@ -1,0 +1,53 @@
+record: zenodo-10020273-hippocampus-voltage-imaging-hpc2
+record_commit: 62d025dde28ddd41edf3b69dc6058d5aae7e0a6f
+snippets_commit: 98cd61d866aba345247054e64669631724df6958
+raw:
+- snippet: tiff-zip-member-timepoint
+  urls:
+  - https://zenodo.org/api/records/10020273/files/voltage_HPC2.zip/content::HPC2/02_02.tif
+  params:
+    axes: tyx
+    t: 0
+- snippet: tiff-zip-member-timepoint
+  urls:
+  - https://zenodo.org/api/records/10020273/files/voltage_HPC2.zip/content::HPC2/02_01.tif
+  params:
+    axes: tyx
+    t: 0
+labels:
+- snippet: tiff-roi-pages-instance-ids-i931
+  urls:
+  - https://zenodo.org/api/records/10020273/files/voltage_HPC2.zip/content::HPC2_GT/02_02.tif
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-neuron-instance
+  segmentation_type: instance
+- snippet: tiff-roi-pages-instance-ids-i931
+  urls:
+  - https://zenodo.org/api/records/10020273/files/voltage_HPC2.zip/content::HPC2_GT/02_01.tif
+  params: {}
+  pairs_with: 1
+  label_key: manual_gt-neuron-instance
+  segmentation_type: instance
+reasons:
+- 'Two of the 13 pairs are bound, 1.94 GB of deflated video members: 02_02, whose 5 ROIs do not overlap, and after
+  it 02_01, the smallest video, whose 6 ROIs share 39 pixels. Each video is fetched whole for one frame (0.8-2.0 GB
+  a deflated member, 16.7 GB for all 13), so the other 11 pairs are left to a binding whose job has the bytes;
+  their masks were read with this snippet without their videos (README).'
+- 'raw axes tyx: 02_01 is an ImageJ stack that states slices=15000 and no frames, 02_02 a plain multi-page TIFF
+  written by the Hamamatsu camera software (20000 pages, tifffile axes IYX); both hold pages of 124 x 314 uint16. The
+  record says dimensionality 2D+t and 10,000-20,000 frames per video, so the pages are time points, not z.'
+- 'raw t 0: the ROI masks are one static yx plane per video, so one frame is presented; the first frame is taken,
+  no file or record names another.'
+- 'label snippet tiff-roi-pages-instance-ids-i931: HPC2_GT/<name>.tif is a tifffile shaped stack QYX (02_02
+  5 x 124 x 314, 02_01 6 x 124 x 314, uint8 holding 0 and 255) and the record says each page is one neuron ROI as
+  a binary mask, the page axis an ROI index. The pages are merged into one yx plane of instance ids, id = 1-based
+  page number. tiff-zip-member-channel with channels onehot raises on 02_01, where 39 pixels are set in two pages.'
+- 'label overlap left at its default (smaller): neither the record nor the files give the ROIs an order, so a
+  pixel set in two pages goes to the ROI covering fewer pixels (the later page among equals), which keeps the
+  smaller neuron of an overlapping pair whole; in 02_01 the 39 shared pixels leave ROIs 1 and 2, which keep 223 of
+  235 and 192 of 219 pixels.'
+- 'pairs_with by file name: HPC2_GT/<name>.tif belongs to HPC2/<name>.tif (record alignment_notes); mask and video
+  are both 124 x 314 for 02_02 and for 02_01.'
+- 'label_key manual_gt-neuron-instance: annotations.source manual; class neuron from the record''s classes; one
+  ROI per page gives instance ids.'

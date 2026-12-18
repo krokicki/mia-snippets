@@ -1,0 +1,128 @@
+record: uci-966-vine-wood-fungi-fluorescence
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: ede44edc43a7dd07866857a1c4449b0b44f2cfb1
+raw:
+# Original images/Microscope 1: 5 RGB PNGs, 1536 x 2048
+- snippet: tiff-png-nested-zip-staged-glob-i715
+  urls:
+  - "https://archive.ics.uci.edu/static/public/966/an+eye+on+the+vine+-+a+dataset+for+fungi+segmentation+in+microscopic+vine+wood+images.zip::An eye on the vine.zip"
+  params:
+    glob: An eye on the vine/Original images/Microscope 1/images/*.png
+    partner: An eye on the vine/Original images/Microscope 1/masks/*.png
+# Original images/Microscope 2: 11 RGB PNGs of two sizes, 6 of 1040 x 1392 and 5 of 2304 x 2304
+- snippet: tiff-png-nested-zip-staged-glob-i715
+  urls:
+  - "https://archive.ics.uci.edu/static/public/966/an+eye+on+the+vine+-+a+dataset+for+fungi+segmentation+in+microscopic+vine+wood+images.zip::An eye on the vine.zip"
+  params:
+    glob: An eye on the vine/Original images/Microscope 2/images/*.png
+    partner: An eye on the vine/Original images/Microscope 2/masks/*.png
+    size: [1040, 1392]
+- snippet: tiff-png-nested-zip-staged-glob-i715
+  urls:
+  - "https://archive.ics.uci.edu/static/public/966/an+eye+on+the+vine+-+a+dataset+for+fungi+segmentation+in+microscopic+vine+wood+images.zip::An eye on the vine.zip"
+  params:
+    glob: An eye on the vine/Original images/Microscope 2/images/*.png
+    partner: An eye on the vine/Original images/Microscope 2/masks/*.png
+    size: [2304, 2304]
+# Thumbnail images/Synthetic images: 427 RGB TIFFs, 256 x 256
+- snippet: tiff-png-nested-zip-staged-glob-i715
+  urls:
+  - "https://archive.ics.uci.edu/static/public/966/an+eye+on+the+vine+-+a+dataset+for+fungi+segmentation+in+microscopic+vine+wood+images.zip::An eye on the vine.zip"
+  params:
+    glob: An eye on the vine/Thumbnail images/Synthetic images/images/*.tif
+    partner: An eye on the vine/Thumbnail images/Synthetic images/masks/*.tif
+labels:
+- snippet: tiff-png-nested-zip-staged-glob-i715
+  urls:
+  - "https://archive.ics.uci.edu/static/public/966/an+eye+on+the+vine+-+a+dataset+for+fungi+segmentation+in+microscopic+vine+wood+images.zip::An eye on the vine.zip"
+  params:
+    glob: An eye on the vine/Original images/Microscope 1/masks/*.png
+    mask: true
+  pairs_with: 0
+  label_key: unknown-fungus-semantic
+  segmentation_type: binary
+- snippet: tiff-png-nested-zip-staged-glob-i715
+  urls:
+  - "https://archive.ics.uci.edu/static/public/966/an+eye+on+the+vine+-+a+dataset+for+fungi+segmentation+in+microscopic+vine+wood+images.zip::An eye on the vine.zip"
+  params:
+    glob: An eye on the vine/Original images/Microscope 2/masks/*.png
+    mask: true
+    size: [1040, 1392]
+  pairs_with: 1
+  label_key: unknown-fungus-semantic
+  segmentation_type: binary
+- snippet: tiff-png-nested-zip-staged-glob-i715
+  urls:
+  - "https://archive.ics.uci.edu/static/public/966/an+eye+on+the+vine+-+a+dataset+for+fungi+segmentation+in+microscopic+vine+wood+images.zip::An eye on the vine.zip"
+  params:
+    glob: An eye on the vine/Original images/Microscope 2/masks/*.png
+    mask: true
+    size: [2304, 2304]
+  pairs_with: 2
+  label_key: unknown-fungus-semantic
+  segmentation_type: binary
+- snippet: tiff-png-nested-zip-staged-glob-i715
+  urls:
+  - "https://archive.ics.uci.edu/static/public/966/an+eye+on+the+vine+-+a+dataset+for+fungi+segmentation+in+microscopic+vine+wood+images.zip::An eye on the vine.zip"
+  params:
+    glob: An eye on the vine/Thumbnail images/Synthetic images/masks/*.tif
+    mask: true
+    threshold: 1
+  pairs_with: 3
+  label_key: unknown-fungus-semantic
+  segmentation_type: binary
+reasons:
+- 'snippet tiff-png-nested-zip-staged-glob-i715 for every array: the download zip (163,461,403 bytes) is served by
+  archive.ics.uci.edu without Content-Length, so harness list and every io.open / io.fetch / io.list / io.expand of a
+  member raise NeedsFetch, and it holds one member, the deflated zip ''An eye on the vine.zip'' (164,034,154 bytes),
+  with the images inside. The snippet stages the outer zip whole with io.fetch (once per job), takes the inner zip the
+  url names out of it in memory and chooses the images with params.glob among the inner zip''s member names. The urls
+  stay as in the draft, <outer zip>::An eye on the vine.zip.'
+- 'what the inner zip holds (read from it; 2,649 files): Readme.md; Original images/Microscope 1/{images,masks}/ 5 PNG
+  each (M1_1_10x.png ...), 1536 x 2048; Original images/Microscope 2/{images,masks}/ 11 PNG each (M2_1.png ...), 6 of
+  1040 x 1392 and 5 of 2304 x 2304; Thumbnail images/Real images/With fungi/{images,masks}/ 569 TIFF each (0.tif ...),
+  Without fungi/ 312 each, Thumbnail images/Synthetic images/ 427 each, all 256 x 256. Every image is 8-bit RGB
+  (TIFF: LZW, one page; no resolution tags, no pHYs chunk), and so is every mask, as a picture: the thumbnail masks
+  are RGB TIFFs, the original masks RGBA PNGs with alpha 255 everywhere (one, M1_3_40x.png, plain RGB). The record''s
+  counts (570, 313, 428 pairs; 6 and 12) are each one more than the files there are. Every plane of every folder, image
+  and mask, was read through the snippet and compared with a separate decoding of the member (3,972 planes).'
+- 'raw arrays are zcyx with c = red, green, blue as stored (uint8). The stain is WGA-FITC (Readme.md), so the signal is
+  mostly in green; blue is 0 throughout the Microscope 2 images. z is a file index (independent fields of view, record
+  dimensionality 2D), ordered by the number in the file name (0, 1, 2, ..., not 0, 1, 10).'
+- 'mask: true on every label: the masks are RGB or RGBA pictures and a label has no c axis. The snippet gives one
+  uint8 plane, a pixel''s largest colour sample: 0 on the background and 255 on the fungus for the original masks
+  (the only values there). The three colour samples are equal except at 3 pixels of M1_3_40x.png, which are (0, 255,
+  0) and count as fungus.'
+- 'partner on every raw: the masks'' glob, so that a raw holds exactly the images that have a mask and a mask without
+  an image raises. Here every image has one (same base name in images/ and masks/), so it removes nothing; no key is
+  needed.'
+- 'size on raws 1, 2 and labels 1, 2: Original images/Microscope 2 mixes two image sizes whose file names no single
+  glob separates (1040 x 1392: M2_1, 4, 5, 6, 7, 8; 2304 x 2304: M2_2, 3, 9, 10, 11), and an array has one shape. Without
+  size the snippet raises and lists both sizes with their files. One raw and one label per size; nothing is padded
+  or resampled.'
+- 'threshold 1 on label 3: the synthetic masks are not two-valued. They are grey pictures of a resampled filament
+  map with values 0 to 255: 40.9 percent of their pixels are 0, 50.5 percent are 1 to 15 (nearly all exactly 1, in
+  wide flat areas: the background is 0 or 1), 4.3 percent 16 to 239 on the edges of filaments and along the thin ones,
+  4.3 percent 240 to 255. Read as nonzero the label would cover 59 percent of every image (harness describe --binding
+  on the label without threshold: fraction_nonzero 0.56 to 0.64, 253 to 255 distinct ids a plane). Above 1 it covers
+  9.6 percent and is the filaments, whole (median 12 connected components on 22 of the masks); above 127 it covers 6.9 percent, but the filaments thinner than a pixel, which the
+  images show, break into pieces (median 154 components). The image is brighter inside the label than outside in all
+  61 pairs looked at (green, median ratio 1.85 at 127). A human may prefer 127; the snippet takes either.'
+- 'label_key unknown-fungus-semantic for all four labels, as the draft: the record gives no annotation source. The
+  zip''s Readme.md says more than the record: masks are "the manually-obtained binary segmentation mask", the image
+  bank "labeled by expert annotation"; and the synthetic images are simulated (filament shapes from retina vessel
+  maps of the DRIVE database, blurred with a fluorescence PSF over real background), so their mask is the map the
+  image was made from, not an annotation. A human may want manual_gt for labels 0 to 2 and another source for label 3,
+  or the synthetic set left out.'
+- 'not bound: Thumbnail images/Real images (With fungi 569 pairs, Without fungi 312 pairs). They are 256 x 256 tiles of
+  the 16 original images bound here: 821 of the 881 thumbnails equal, pixel for pixel, a tile of an original on its
+  256 pixel grid, mask included (the other 60 were not located), and the 518 such With fungi thumbnails are only 223
+  distinct tiles, each repeated. Binding them beside the originals would crop the same pixels twice. The snippet reads
+  them all the same (glob An eye on the vine/Thumbnail images/Real images/With fungi/images/*.tif, masks with mask:
+  true: 0 and 255, 11 of the With fungi masks and all Without fungi masks empty), and they were read in full in the
+  test above.'
+- 'voxel size: the snippet reports None; neither the TIFFs nor the PNGs state one, and the record has none. Readme.md
+  names the objectives (Microscope 1: 40x 0.65 NA and 10x 0.25 NA, with the magnification in the file name;
+  Microscope 2: 40x 0.65 NA) but no pixel size.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet.'

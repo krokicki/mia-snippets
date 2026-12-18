@@ -1,0 +1,70 @@
+record: s-biad1659-hela-nuclei-cell-cycle
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 016df12c54a311f4e065e4aba40e31ff0d712aed
+raw:
+# the first crop of File list.tsv (the record's sample), at its own shape: czyx 3 x 5 x 195 x 206
+- snippet: ome-tiff-biostudies-list-crops-i840
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/659/S-BIAD1659/Files/Annotation%20list.tsv
+  params:
+    column: source_image
+    rows: {source_image: raw_data/r04c04f04_n00500031296_c0.tiff}
+# the first crop of Annotation list.tsv, of another shape: czyx 3 x 5 x 206 x 171
+- snippet: ome-tiff-biostudies-list-crops-i840
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/659/S-BIAD1659/Files/Annotation%20list.tsv
+  params:
+    column: source_image
+    rows: {source_image: raw_data/r04c04f04_n01200231312_c0.tiff}
+# a set: the 65 crops of one nucleus track of the same field, 5 planes each, on a 258 x 212 canvas
+- snippet: ome-tiff-biostudies-list-crops-i840
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/659/S-BIAD1659/Files/Annotation%20list.tsv
+  params:
+    column: source_image
+    rows: {source_image: 'raw_data/r04c04f04_n000*'}
+    canvas: [258, 212]
+    count: 65
+labels:
+- snippet: ome-tiff-biostudies-list-crops-i840
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/659/S-BIAD1659/Files/Annotation%20list.tsv
+  params:
+    column: Files
+    mask_of: source_image
+    rows: {source_image: raw_data/r04c04f04_n00500031296_c0.tiff}
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-biostudies-list-crops-i840
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/659/S-BIAD1659/Files/Annotation%20list.tsv
+  params:
+    column: Files
+    mask_of: source_image
+    rows: {source_image: raw_data/r04c04f04_n01200231312_c0.tiff}
+  pairs_with: 1
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-biostudies-list-crops-i840
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/659/S-BIAD1659/Files/Annotation%20list.tsv
+  params:
+    column: Files
+    mask_of: source_image
+    rows: {source_image: 'raw_data/r04c04f04_n000*'}
+    canvas: [258, 212]
+    count: 65
+  pairs_with: 2
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+reasons:
+- "url: Annotation list.tsv (982,332 rows; columns Files, source_image, Annotation Type), the list that pairs each mask with its crop: the two folders hold 982,332 files each and are not listed. Every row's mask is segmentation_masks/<stem>_mask.tiff of raw_data/<stem>.tiff and the source_image cells are exactly the Files cells of File list.tsv (both lists read whole)"
+- "column source_image for the crops and column Files with mask_of source_image for their masks; the same rows on both arrays of a pair, so they hold the same rows in the same order"
+- "raw 0 and 1: one row each, read at its own shape without fill: the record's sample crop r04c04f04_n00500031296_c0 (czyx 3 x 5 x 195 x 206, the first row of File list.tsv) and r04c04f04_n01200231312_c0 (3 x 5 x 206 x 171, the first row of Annotation list.tsv), the two the issue names; the mask of the second, which timed out for the record's inspector, was read"
+- "raw 2: rows raw_data/r04c04f04_n000* are the 65 crops of track 0 of field r04c04f04 (File list.tsv: Field r04c04f04, Track 0, frames 0 to 64, the same 65 files; the name is <field>_n<track, 3 digits><frame, 3 digits><id>), one nucleus track over 65 frames 20 minutes apart; count 65 pins them. canvas [258, 212] is what the snippet's error names without a canvas, from the 65 mask headers (194 to 258 high, 183 to 212 wide, 42 shapes): each crop lies at the origin of its slot, 0 beyond it. The whole deposit is not bound as one array: a canvas must hold the largest file, known only by opening each (README, Known limits)"
+- "mask_of: each mask is ONE plane (YX uint16) of its crop's height and width while the crop has 5 z planes; the snippet repeats the mask on each z plane of its crop (label zyx 5 x height x width per crop). The study says only that nuclei were segmented with Cellpose 2.0 on the SiR-DNA channel of each frame, not on which plane: the label is the nucleus's footprint through the 4 um stack, not a 3D segmentation. On the two sample crops the nucleus signal overlaps the mask on every plane (IoU 0.68 to 0.93 in channels 0 and 2, highest mid-stack)"
+- "axes czyx 3 x 5 x height x width uint16 from each file's OME series, as the record states; channel names in the files are placeholders C:0..C:2. The files state no pixel size (voxel_size_nm None); the record's 102 nm and 1000 nm are from the study's text"
+- "label_key unknown-nucleus-semantic: annotations.source mixed -> unknown; the masks mark nuclei (Cellpose nucleus masks); values 0 and 1 in every mask read (the 2 samples, 5 of track 0 and 299 drawn at random) -> semantic; segmentation_type binary"
+- "the Cell cycle phase column of File list.tsv (G1, S, G2, and - for unlabeled) is a classification table, one value per crop, not an array, and is not bound"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

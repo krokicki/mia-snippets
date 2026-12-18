@@ -1,0 +1,33 @@
+record: zenodo-7197573-intestinal-organoid-nuclei-tracking
+record_commit: 597872923ebeca87995cb6926774f3510f134ab2
+snippets_commit: 354a5b8d44911912ae5a98ebccbc2ab7159fef77
+raw:
+  - snippet: tiff-zip-member-background-i679
+    urls:
+      - "https://zenodo.org/records/7197573/files/Dataset%20intestinal%20organoid%20proliferation.zip::Microscopy images/nd478xy09/nd478xy09t001c1.tif"
+    params: {}
+  - snippet: tiff-zip-member-background-i679
+    urls:
+      - "https://zenodo.org/records/7197573/files/Dataset%20intestinal%20organoid%20proliferation.zip::Microscopy images/nd478xy09/nd478xy09t001c2.tif"
+    params: {}
+labels:
+  - snippet: organoidtracker-trackmate-xml-points-tiff-stack-i914
+    urls:
+      - "https://zenodo.org/records/7197573/files/Dataset%20intestinal%20organoid%20proliferation.zip::Tracking Data/TrackMate format/nd478xy09.xml"
+      - "https://zenodo.org/records/7197573/files/Dataset%20intestinal%20organoid%20proliferation.zip::Tracking Data/OrganoidTracker format/nd478xy09.aut"
+      - "https://zenodo.org/records/7197573/files/Dataset%20intestinal%20organoid%20proliferation.zip::Microscopy images/nd478xy09/nd478xy09t001c1.tif"
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. One shaped TIFF z-stack per time point per channel (README: 'One image per time point per channel'), a deflated zip member, 27x512x512 uint8; the record says the pages are z (TrackMate ImageData nslices = 27), so zyx as tiff-zip-member-background-i679 presents pages. Only time point 1 of position nd478xy09 (the record's sample urls) is bound."
+  - "c1 and c2 are bound as two separate raw arrays, as in the draft. Which holds the nuclei was open in the issue and is now measured: c1. The 3x3x3 mean of the raw at the 31 tracked spots of t001 is +4.65 sd above the stack's mean on c1 and +0.30 on c2 (t100, 41 spots: +5.28 and +0.11); on c1 of t001 of the other eight positions it is +3.90 to +6.21. So the label pairs with raw 0, the c1 stack. c2 is on the same grid and has no label here."
+  - "label with organoidtracker-trackmate-xml-points-tiff-stack-i914: three urls, the position's TrackMate XML, the position's OrganoidTracker .aut and the stack of the time point, bound with the raw's own url so that the label has the raw's grid (the snippet uses the stack's header and its name only). The time point is the stack's: nd478xy09t001c1.tif is frame 1 of nd478xy09.xml, 31 spots."
+  - "the .aut is bound although the draft had the XML alone: OrganoidTracker keeps a per-time-point image offset in the .aut (image_offsets) and its TrackMate export leaves it out. This position has none (image_offsets is empty), so here the .aut changes no voxel; it is required by the snippet because position nd799xy08 has x 190, y 120, z -3 from time point 116, where the spots as the XML writes them are at -0.26 sd on the raw and less the offset at +3.38 (t250: -0.33 against +4.55), with every spot of t116 to t135 still inside the stack. The snippet also takes voxel_size_nm from the .aut (image_resolution 0.32, 0.32, 2.0 um = the record's 320, 320, 2000 nm) and checks that the .aut's positions at the time point are the frame's spots."
+  - "placement, measured on the pixels and as the record's alignment_notes say: column = POSITION_X, row = POSITION_Y, plane = POSITION_Z counted from 0, frame n = file tNNN. On c1 of nd478xy09 t001 / t050 / t100 / t193 the spots are at +4.65 / +5.24 / +5.28 / +4.80 sd; with x and y exchanged -0.32 / +0.15 / -0.14 / -0.25; one plane before +4.35 / +4.31 / +4.69 / +4.21 and after +4.51 / +5.17 / +4.83 / +4.45; with the spots of the frame before or after +5.18 and +4.68 (t050), +4.41 and +4.08 (t100); random voxels of the spots' box +0.88 / +0.78 / +0.58 / +0.32."
+  - "values: a marked voxel holds the Spot's ID + 1 (32 is the spot with ID 31). The IDs count from 0 over the whole file, so the ID itself would put a nucleus on the background; TRACK_ID is 1 for every edge of the file (one <Track> holds all 7306), so it names no nucleus. The lineage of label id k is in the Edges of spot k - 1."
+  - "no radius, no radius_z: the file states a centre and no extent (RADIUS is 3 for all 7337 spots, OrganoidTracker's constant); the record's encoding is tracks-table. A point is one voxel."
+  - "label_key manual_gt-nucleus-points and segmentation_type instance: unchanged from the draft. The nuclei were tracked by hand (the .aut's name is 'Manual nd478xy09'), one spot per nucleus per time point, each with its own number; the binding schema has no points type. Background 0 means 'no tracked centre here'."
+  - "only frame 1 of nd478xy09 is bound, as its raw is. Every frame of the nine positions was opened through the snippet on a blank stack of the position's shape: all frames with spots open with every spot inside the stack (offsets subtracted) and no two spots on one voxel; the last frame of eight positions (nd478xy09: 194) holds no spot and is refused, so it is not to be bound."
+  - "the label dtype warning is expected: the record gives the label's dtype as 'unknown'; the painted numbers are uint16."

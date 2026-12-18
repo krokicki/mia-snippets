@@ -1,0 +1,69 @@
+record: s-biad3897-sparcs-sting-autophagy-single-cell-images
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: 8fdd1e4a71e9020059c1773e10339eef56b7825f
+raw:
+- snippet: h5sc-single-cell-stack-i685
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/897/S-BIAD3897/Files/Autophagy/training/::*.h5sc
+  params:
+    channels: [Hoechst, WGA-Alexa488, mCherry]
+- snippet: h5sc-single-cell-stack-i685
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/897/S-BIAD3897/Files/STING/training/::*.h5sc
+  params:
+    channels: [2, 3, 4]
+labels:
+- snippet: h5sc-single-cell-stack-i685
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/897/S-BIAD3897/Files/Autophagy/training/::*.h5sc
+  params:
+    mask: seg_all_nucleus
+  pairs_with: 0
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: h5sc-single-cell-stack-i685
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/897/S-BIAD3897/Files/Autophagy/training/::*.h5sc
+  params:
+    mask: seg_all_cytosol
+  pairs_with: 0
+  label_key: auto_pred-cell-semantic
+  segmentation_type: binary
+- snippet: h5sc-single-cell-stack-i685
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/897/S-BIAD3897/Files/STING/training/::*.h5sc
+  params:
+    mask: seg_all_nucleus
+  pairs_with: 1
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: h5sc-single-cell-stack-i685
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/897/S-BIAD3897/Files/STING/training/::*.h5sc
+  params:
+    mask: seg_all_cytosol
+  pairs_with: 1
+  label_key: auto_pred-cell-semantic
+  segmentation_type: binary
+reasons:
+- 'two raws, one per training directory, each a glob over its .h5sc files (14 under Autophagy/training, 20 under
+  STING/training): the crops are 128x128 in the Autophagy files and 320x320 in the STING files, and one array
+  has one size in y and x. The cells of a directory''s files follow one another along z in the order of the file
+  names; z is the cell index (obsm/single_cell_images is stored cell, channel, y, x), each plane an independent
+  crop of one cell, not a plane of a volume'
+- 'channels: the three image channels of each file (channel_mapping image_channel), leaving out channels 0 and 1,
+  which the file''s channel_mapping calls mask. Autophagy by the names its files give them (Hoechst, WGA-Alexa488,
+  mCherry); STING by index [2, 3, 4], which its files name Hoechst, WGA-Alexa647 and hsSTING1-mNeon, the last
+  written with an en dash (U+2013) that a binding is better off not repeating'
+- 'mask: each raw has two labels, the file''s two mask channels seg_all_nucleus and seg_all_cytosol, read with the
+  default threshold: 1 where the stored float is above 0.5. The masks are stored with soft edges; in the five
+  cells looked at (README) a Gaussian of sigma 1 applied to the thresholded mask gives back the stored values,
+  so 0.5 is where the binary mask''s outline lies'
+- 'label_key: auto_pred, since the masks are the segmentation scPortrait made the crops from, one per cell in each
+  of several hundred thousand cells per file, not drawn by hand; seg_all_cytosol is keyed cell because it covers
+  the whole cell, nucleus included (no or few nucleus pixels lie outside it in the cells looked at).
+  segmentation_type binary: each label is one mask of 0 and 1'
+- 'voxel size: none; the files state no pixel size (record: voxel_size_nm null)'
+- 'the record''s own label (obs/treatment, a condition string per cell) is a classification, not a pixel label,
+  and is not bound; the screen directories (Autophagy/screen, STING/screen: 208 more files of the same layout)
+  are not bound here and would be two more raws of the same params'

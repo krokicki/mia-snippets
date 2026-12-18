@@ -1,0 +1,88 @@
+record: empiar-13714-platynereis-2dpf-full-body-ssem
+record_commit: 0a3501d2a16a875e7dfa6eda5361fcea89f2349b
+snippets_commit: add4b3e0bd9f293bd8f689b2e8a38a07f270df4e
+raw:
+- snippet: catmaid-tile-zips-export-json-i776
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13714/data/catmaid/catmaid_image_tiles/
+  params:
+    voxel_size_nm: [30, 3, 3]
+labels:
+- snippet: catmaid-tile-zips-export-json-i776
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13714/data/catmaid/catmaid-export-pid-26-2026-04-05-18-56.json
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13714/data/catmaid/catmaid_image_tiles/
+  params:
+    marks: nodes
+    voxel_size_nm: [30, 3, 3]
+    drop_skeletons: [2048306]
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: catmaid-tile-zips-export-json-i776
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13714/data/catmaid/catmaid-export-pid-26-2026-04-05-18-56.json
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13714/data/catmaid/catmaid_image_tiles/
+  params:
+    marks: synapses
+    voxel_size_nm: [30, 3, 3]
+  pairs_with: 0
+  label_key: manual_gt-synapse-points
+  segmentation_type: binary
+reasons:
+- >-
+  catmaid-tile-zips-export-json-i776 instead of the draft's catmaid-tiles-skeletons-krokicki-23: the deposit
+  holds the aligned CATMAID stack as a file-based image stack packed one zip per section
+  (catmaid_image_tiles/<section>.zip, members <section>/<row>_<col>_<zoom>.jpg, 1024 x 1024 grey JPEG) and the
+  tracings as a CATMAID Django-fixture export, with no CATMAID server, so no stack info document and no skeleton
+  REST documents, which that snippet and catmaid-stack-empty-tiles-i586 need; catmaid-tile-folder-export-json-i689
+  reads sections that are folders of tile files, not zips
+- >-
+  raw is the aligned tile stack, not raw_data/*/*.tif: the draft's reason, by README-Ben.txt, is that the tiles
+  were stitched and aligned with TrakEM2, exported for CATMAID and the cells reconstructed there (INFO-Ben-EMPIAR.yaml
+  says the same: stitching and alignment TrakEM2, tracing catmaid); the skeletons are in the aligned CATMAID
+  stack space (record alignment_notes), and the unaligned microscope tiles of varying size and bit depth, some
+  corrupt, have no label on their grid. One url, the folder of the zips, which the draft had beside the export:
+  the raw needs no export
+- >-
+  the grid is the folder's own: x 71000 and y 45000 from its metadata.json (volume_width_px, volume_height_px),
+  which the match report did not see, z 6400 from the zips 0.zip to 6399.zip its index lists. Array zyx uint8
+  [6400, 45000, 71000], INFO-Ben-EMPIAR.yaml's processed_image_metadata.dimensions. The record's raw array is
+  the microscope tiles (yx, 8956 x 6187, shape varies), so its shape is not this one
+- >-
+  3132.zip and 3532.zip do not exist (6,398 zips): metadata.json names the two as missing_layers and
+  INFO-Ben-EMPIAR.yaml as lost sections. They stay in z as planes of 0, so that plane z is CATMAID's section z,
+  which the tracings count in; no treenode lies on either (37 and 52 on their neighbours 3131 and 3133), and the
+  harness's content filter rejects a crop of an empty plane
+- >-
+  voxel_size_nm [30, 3, 3] (z, y, x), the same for the raw and both labels: no file the snippet reads states it
+  (metadata.json counts in pixels: units 'pixel', resolution 1.0). It is the record's voxel_size_nm and
+  INFO-Ben-EMPIAR.yaml's processed_image_metadata.voxel_size (x 3, y 3, z 30 nm/px). With it the treenodes span
+  z 0 to 6399, every z a whole multiple of 30 nm, y 3955 to 42739 and x 2507 to 69803, inside the volume but for
+  one skeleton (next reason)
+- >-
+  no translation between project and stack coordinates: the export has no stack record, and the snippet assumes
+  CATMAID's default 0. Evidence on this deposit: the z of the 124,699 treenodes are whole multiples of 30 nm
+  from 0 to 191,970, exactly the sections 0 to 6399 the zips number, with none on the two lost sections; in x
+  and y the nodes lie on tissue as placed and off it when mirrored or transposed where the tissue is small and
+  off-centre (README, Tested on), and drawn on the raw they sit inside cell profiles
+- >-
+  drop_skeletons [2048306]: the only skeleton with a treenode outside the stack, and all 11 of its nodes are:
+  x -5147 to -2603 nm, y -3655 to -1303 nm, all on section 3200, up to 1,716 pixels left of and 1,218 above the
+  image's first pixel. Its neuron is named 'neuron 2048307 RS' and its nodes were placed within one minute on
+  2020-04-05 as one chain of straight segments that spells the letters R and S: a scribble beside the canvas, not a cell.
+  It is left out whole; nothing is moved or clipped. The other 1,082 skeletons are marked
+- >-
+  marks nodes, label_key manual_gt-cell-instance (the draft's), instance: the pixel holding a treenode has its
+  skeleton's id (uint32), 0 elsewhere, which is 'no point here': the tracing is a centre line of points, not a
+  filled cell. Urls: the export and the zip folder, whose grid the label is on. annotations.source manual
+  (README-Ben.txt: 'Some cells were manually reconstructed in catmaid') gives manual_gt; the skeletons trace
+  neurons, muscles and other cells of the larva, class cell
+- >-
+  marks synapses, label_key manual_gt-synapse-points, binary, which the draft left out: the pixel holding a
+  synaptic connector has 1 (uint8), 0 elsewhere. Of the export's 1,529 connectors the 1,497 that a
+  treenodeconnector links as presynaptic_to or postsynaptic_to are marked; of the others 31 are linked only as
+  desmosome_with, which are cell junctions, not synapses, and one has no link
+- >-
+  dtype: the labels are uint32 and uint8 against the record's 'unknown' (smoke warns): the record states no dtype
+  for the JSON tracings

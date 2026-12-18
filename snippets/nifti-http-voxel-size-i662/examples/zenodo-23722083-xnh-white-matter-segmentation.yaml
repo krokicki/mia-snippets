@@ -1,0 +1,35 @@
+record: zenodo-23722083-xnh-white-matter-segmentation
+record_commit: 29e5541f9c29613abc0c1f42597aeed2ee7cd196
+snippets_commit: 7bc322426f932a84d6bcd9725a94baa6eb5acdea
+raw:
+  - snippet: nifti-http-voxel-size-i662
+    urls: ["https://zenodo.org/records/23722083/files/CC.nii"]
+    params: {pixdim_unit: um}
+  - snippet: nifti-http-voxel-size-i662
+    urls: ["https://zenodo.org/records/23722083/files/CS.nii"]
+    params: {pixdim_unit: um}
+labels:
+  - snippet: nifti-http-voxel-size-i662
+    urls: ["https://zenodo.org/records/23722083/files/CC_Label.nii"]
+    params: {pixdim_unit: um}
+    pairs_with: 0
+    label_key: proofread-white_matter_microstructure-semantic
+    segmentation_type: semantic
+  - snippet: nifti-http-voxel-size-i662
+    urls: ["https://zenodo.org/records/23722083/files/CS_Label.nii"]
+    params: {voxel_size_nm: [500, 500, 500]}
+    pairs_with: 1
+    label_key: proofread-white_matter_microstructure-semantic
+    segmentation_type: semantic
+reasons:
+  - "nifti-http-voxel-size-i662: all four files are uncompressed single-file NIfTI-1 (.nii) at plain Zenodo URLs, one URL per array, read by row range (access chunk). nifti-http, the draft's snippet, opens them the same way but cannot report the voxel size of the CS pair: it refuses pixdim_unit um on CS.nii ('the header's xyzt_units says mm') and no unit makes CS_Label.nii's pixdim of 1.0 right. This snippet reads the files as nifti-http does and takes the unit or the size from the binding"
+  - "urls are the record's file URL pattern https://zenodo.org/records/23722083/files/<name> for the four names in technical.layout.tree (CC.nii and CC_Label.nii are technical.sample.urls; CS.nii and CS_Label.nii follow the same pattern and open)"
+  - "pairing from the record's alignment_notes: <region>.nii with <region>_Label.nii. The shapes match as opened, CC 1532 x 410 x 410 and CS 1561 x 410 x 410 (zyx), float64 raws and uint8 labels, the record's shapes and dtypes"
+  - "axes zyx are the file's own order (dim 410 x 410 x 1532 as x, y, z) and the record's; the snippet has no axis param"
+  - "pixdim_unit um on CC.nii and CC_Label.nii: both headers have pixdim 0.375 on all three axes and xyzt_units 0 (no unit), so without the param no voxel size is reported. The record's technical.notes give the CC voxel as 375 nm isotropic, from the paper's Methods, so the unit is um: 0.375 um = 375 nm"
+  - "pixdim_unit um on CS.nii, against the header: its pixdim is 0.5 on all three axes with xyzt_units 2 (mm), which is 500000 nm. The record's technical.notes give the CS voxel as 500 nm isotropic, from the paper's Methods, and say of this header 'CS.nii is 0.5 with unit mm (should be um)'; 410 voxels of 0.5 mm would also be a 205 mm field of view, which a nano-holotomography scan of a resin-embedded sample does not have, and its sibling CC.nii holds its 375 nm as 0.375. The numbers are right and the unit is wrong, so the unit is stated: 0.5 um = 500 nm"
+  - "voxel_size_nm [500, 500, 500] on CS_Label.nii: its header has pixdim 1.0 on all three axes and xyzt_units 0, the default of a file written without calibration, which is 500 nm in no unit. It is the label of CS.nii on the same grid (record alignment same-grid; both open as 1561 x 410 x 410), so its voxel is the raw's 500 nm isotropic, the record's value for CS; [z, y, x], all equal"
+  - "stored_values not set: the labels open as uint8 and the raws as float64, the stored types, so no header scaling changes them (a scaled label would be float32 and refused)"
+  - "label_key proofread-white_matter_microstructure-semantic, kept from the draft, which takes the provenance proofread from the record's annotations.source (that part of the record is not in the issue, so it was not checked again here); one uint8 volume holds four classes (1 blood vessels, 2 vacuoles, 3 cells, 4 axons), so the class slug is the title's collective term 'brain white matter microstructures' and not a single class name"
+  - "segmentation_type semantic: the record's encoding is semantic-ids with ids 0-4, and harness describe --binding on this binding found ids 1-4 on 5 planes of each label with 0 or 1 one-component ids per plane and a median of 14.5 to 26 components per id (max 308), which is what class ids look like"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
