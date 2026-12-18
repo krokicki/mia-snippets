@@ -1,0 +1,22 @@
+record: janelia-manc-v1-male-adult-nerve-cord-fib-sem
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: c03c8d8b65e671564cbbe6be203c1a1f4203343a
+raw:
+  - snippet: precomputed-http-scales
+    urls: ["https://storage.googleapis.com/flyem-vnc-2-26-213dba213ef26e094c16c860ae7f4be0/v3_emdata_clahe_xy/jpeg/info"]
+    params: {}
+labels:
+  - snippet: precomputed-http-scales
+    urls: ["https://storage.googleapis.com/manc-seg-v1p2/manc-seg-v1.2/info"]
+    params:
+      grid: "https://storage.googleapis.com/flyem-vnc-2-26-213dba213ef26e094c16c860ae7f4be0/v3_emdata_clahe_xy/jpeg/info"
+    pairs_with: 0
+    label_key: proofread-cell-instance
+    segmentation_type: instance
+reasons:
+  - "precomputed-http-scales: both arrays are Neuroglancer precomputed layers in public buckets read over https, chunks of 64x64x64 in neuroglancer_uint64_sharded_v1 shard files (the EM jpeg, the segmentation compressed_segmentation with gzip shard contents). It reads them as precomputed-http-brotli-krokicki-71 does and also offers the coarser scales both layers store on the same grid, so a stage that asks for the source's levels reads a coarse level from the source's pyramid, and fetches the chunks under a box together"
+  - "urls are the layers' info objects: the snippet takes the layer root or its info, and info is an object that exists, so `harness fetch` and the prefetch of `harness stage`, which fetch every binding url whole, get a file with validators"
+  - "scale left at its default 0 on both: the EM's scale 0 (8 nm isotropic, zyx 82276x59467x46113 uint8) and the segmentation's scale 0 (8 nm, uint64) are the arrays the record describes; the coarser scales are the harness's to take"
+  - "grid on the label: the segmentation's scale 0 is 82304x56064x42944 (zyx) against the EM's 82276x59467x46113, both at voxel_offset 0, so the label is presented on the EM's grid and reads 0 where the segmentation has no voxels"
+  - "axes zyx and voxel size 8 nm on every axis come from the info files (sizes, offsets and resolution are x, y, z there and are presented reversed)"
+  - "label_key proofread-cell-instance: the record describes a flood-filling-network neuron segmentation that was proofread -> proofread; ids are neurons -> cell; uint64 ids, 0 is background -> instance, renumbered per crop by the harness"

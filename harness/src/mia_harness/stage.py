@@ -17,16 +17,17 @@ from .binding import ArrayBinding, Binding, LabelBinding, binding_hash, load_bin
 from .filters import ordered
 from .io import IO, BudgetExceeded, HostNotAllowed, _split
 from .boxes import write_crop_boxes
-from .plan import (BYTE_CAP, DrawsEnded, LevelPlan, PlanInput, PlanRule, StagePlan, room_per_split,
+from .plan import (BYTE_CAP, DrawsEnded, LevelPlan, PlanInput, PlanRule, StagePlan, room_per_split, scaled_axes,
                    select_samples, share_out, stage_plan)
 from .provenance import (VOXEL_AXIS, Artifact, Geometry, Plan, Provenance, SourceFile, Verification,
                          convention_attributes, stage_step,
                          VolumeSummary, VoxelAxis, merge_geometry, stage_json, summary)
-from .pyramid import (Pyramid, PyramidInfo, _canonical, _read_yx, block_mean, chunk_blocks, down_planes,
-                      open_pyramid, read_run, reads_whole_planes, stored_parts, stride, write_pyramid,
+from .pyramid import (LevelSource, Pyramid, PyramidInfo, _canonical, _read_yx, block_mean, chunk_blocks,
+                      down_planes, open_pyramid, read_run, reads_whole_planes, stored_parts, stride, write_pyramid,
                       write_volume_groups)
 
 from .run import open_arrays
+from .scales import CHECKED, Scales, open_scales
 
 # What identifies a staged volume in place of this code's commit: the worker reads the same file. Change it when
 # `stage` would write other arrays, levels or layout for the same binding, plan and voxel size: every volume is
@@ -41,7 +42,8 @@ SAMPLE_KEEP = 4096     # values kept per channel (sorted) in stage.json's intens
 
 @dataclass
 class _Group:
-    """One array of a volume to write: the raw or one label, its binding, stored axes, plan and name."""
+    """One array of a volume to write: the raw or one label, its binding, stored axes, plan and name, and the
+    scales its reader offers."""
     kind: Literal["raw", "label"]
     array: Array
     binding: ArrayBinding
@@ -49,6 +51,20 @@ class _Group:
     plan: StagePlan
     path: str                  # under v<i>.zarr: "raw" or "labels/<label_key>"
     name: str                  # "v<i>" or "v<i>/<label_key>", for error lines
+    scales: Scales
+
+    def sources(self) -> list[LevelSource]:
+        """Where each level of the plan is read (`Scales.source`)."""
+        return self.scales.sources(self.plan)
+
+    def read_from(self) -> dict[str, dict]:
+        """Per level that is a scale of the source, by the level's path: the scale's factors and params."""
+        out = {}
+        for i, source in enumerate(self.sources()):
+            if source.array is not self.array:
+                factors = {axis: source.z if axis == "z" else source.yx for axis in self.axes if axis in "zyx"}
+                out[f"s{i}"] = {"factors": factors, "params": source.params}
+        return out
 
 
 @dataclass
@@ -207,7 +223,24 @@ def _raw_planes(plan: StagePlan, axes: str, level: int, chunk: tuple[int, ...],
     return frozenset((frame, origin["z"] + at["z"] * thick + part) for part in stored_parts(thick, kind))
 
 
-def _ahead(arrays: list[Array], rule: PlanRule) -> Callable[[dict], None]:
+def _finest_box(array: Array, sample: dict, rule: PlanRule) -> dict[str, tuple[int, int]]:
+    """The raw voxels of `array` under the sample's box at the rule's finest level, half-open per axis but c: along
+    t its frames, which no level scales."""
+    axes, factor, deep = _canonical(array.axes), min(rule.levels), sample.get("size") or {}
+    placed = [axis for axis in axes if axis in "yx" or axis in deep]      # the axes of a sample's `starts`
+    starts = dict(zip(placed, sample["starts"][str(factor)]))
+    scaled = scaled_axes(rule, axes)
+    box = {}
+    for axis in (axis for axis in axes if axis != "c"):
+        if axis not in placed:
+            box[axis] = (sample["plane"][axis], sample["plane"][axis] + 1)
+            continue
+        step = factor if axis in scaled else 1
+        box[axis] = (starts[axis] * step, (starts[axis] + (rule.patch if axis in "yx" else deep[axis])) * step)
+    return box
+
+
+def _ahead(arrays: list[Array], rule: PlanRule, scales: list[Scales]) -> Callable[[dict], None]:
     """`select_samples`' `fetch`: ahead of the write, the reads writing the kept samples makes, so the job's byte
     cap is met at the draw, where ending costs nothing written, and the samples kept are fetched whole. Of an
     array read by region a kept sample's reads are its own box at every level (`stage_plan` over it alone),
@@ -215,22 +248,32 @@ def _ahead(arrays: list[Array], rule: PlanRule) -> Callable[[dict], None]:
     more. An array read by whole planes is read as the write reads it: for each raw plane the sample touches, the
     box that spans every part the samples kept so far cover of it (`chunk_blocks`), so the last read of a plane
     is the write's.
+
+    A level is read from the scale its array's `scales` name for it (one entry per array). On each of the first
+    CHECKED kept samples every scale a level of the rule would be read from is first checked against the array
+    (`Scales.check`), before a level of the sample is read from it; when one is dropped there, the samples kept
+    before are read again as the write now reads them.
     ponytail: for an array read by whole planes the plan is recomputed over every kept sample per kept sample, n²
-    in the crops of a volume."""
+    in the crops of a volume. A scale dropped where the job's byte cap is close leaves those earlier samples to
+    the write, which then fails at the cap; fetch them before the check if that is ever seen."""
     kept: list[dict] = []
 
     def fetch(sample: dict) -> None:
         kept.append(sample)
         for n, array in enumerate(arrays):
             kind = "raw" if n == 0 else "label"
-            axes, plan = _planned(array, {"": [sample]}, rule)
-            touched = None
-            if reads_whole_planes(array):
-                touched = frozenset().union(*(_raw_planes(plan, axes, i, chunk, kind)
-                                              for i, level in enumerate(plan.levels) for chunk in level.chunks))
-                plan = _planned(array, {"": kept}, rule)[1]
-            for _ in chunk_blocks(array, plan, axes, _channels(array), kind, touched):
-                pass
+            scaled = scaled_axes(rule, _canonical(array.axes))
+            dropped = len(kept) <= CHECKED and scales[n].check(_finest_box(array, sample, rule),
+                                                               f"sample {len(kept) - 1}", rule.levels, scaled)
+            for one in kept if dropped else [sample]:
+                axes, plan = _planned(array, {"": [one]}, rule)
+                touched = None
+                if reads_whole_planes(array):
+                    touched = frozenset().union(*(_raw_planes(plan, axes, i, chunk, kind)
+                                                  for i, level in enumerate(plan.levels) for chunk in level.chunks))
+                    plan = _planned(array, {"": kept}, rule)[1]
+                for _ in chunk_blocks(array, plan, axes, _channels(array), kind, touched, scales[n].sources(plan)):
+                    pass
 
     return fetch
 
@@ -249,12 +292,14 @@ def _ends_at_cap(read: Callable[[dict], T]) -> Callable[[dict], T]:
 
 
 def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule_input: PlanInput,
-                 voxel: dict[str, VoxelAxis], errors: list[str], counts: dict[str, int]) -> _Volume | None:
+                 voxel: dict[str, VoxelAxis], errors: list[str], counts: dict[str, int],
+                 offers: dict[int, Scales]) -> _Volume | None:
     """Raw `i`'s samples (`counts` per split, its share of the record's) and its groups' plans, or None after an
     error line. Under filters each draw's boxes are read and tested (`keeper`); what writing a kept draw reads is
     read from every array (`_ahead`), so a volume whose draws the job's byte cap ends keeps what it had and its
     selection says `ended`. The selection is kept where the rule has filters, where a split kept fewer crops than
-    it owed and where the raw's crops were gathered. A raw none of whose draws was kept comes back without groups."""
+    it owed and where the raw's crops were gathered. A raw none of whose draws was kept comes back without groups.
+    `offers` holds the scales each opened array's reader offers, by the array's `id`."""
     rule = rule_input.rule
     vox, missing = _voxel_size(raw, voxel)
     if missing:
@@ -270,7 +315,7 @@ def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule
     axes = _canonical(raw.axes)
     arrays = [raw] + [arr for _, arr in mine]
     keep = keeper(rule, raw, arrays[1:])
-    fetch = _ends_at_cap(_ahead(arrays, rule))
+    fetch = _ends_at_cap(_ahead(arrays, rule, [offers[id(array)] for array in arrays]))
     samples, selection = select_samples(rule, binding.record, i, axes, _shape(raw), {a: v.nm for a, v in vox.items()},
                                         counts, _ends_at_cap(keep) if keep else None, fetch)
     told = any(counts["staged"] < counts["wanted"] or "units" in counts for counts in selection.values())
@@ -281,7 +326,7 @@ def _plan_volume(i: int, raw: Array, binding: Binding, labels: list[Array], rule
 
     def group(kind: Literal["raw", "label"], array: Array, b: ArrayBinding, path: str, name: str) -> _Group:
         axes, plan = _planned(array, samples, rule)   # same boxes for every group; a label's chunks lack c
-        return _Group(kind, array, b, axes, plan, path, name)
+        return _Group(kind, array, b, axes, plan, path, name, offers[id(array)])
 
     groups = [group("raw", raw, binding.raw[i], "raw", f"v{i}")]
     groups += [group("label", arr, lb, f"labels/{lb.label_key}", f"v{i}/{lb.label_key}") for lb, arr in mine]
@@ -297,34 +342,40 @@ def geometry_check(group: _Group, p: Pyramid, samples: dict[str, list[dict]], pa
                    errors: list[str]) -> dict:
     """The first GEOMETRY_SAMPLES planned samples (train, val, test), every level, every frame and every plane of
     each, read through the reader against a fresh snippet read of their raw_index_box (a frame at a time, a deep
-    one as boxes of planes, `read_run`), block-meaned or strided afresh (staging spec §6)."""
+    one as boxes of planes, `read_run`), block-meaned or strided afresh (staging spec §6). A level is read afresh
+    from what it was built from: the scale of the source the group names for it (`_Group.sources`) as it is, else
+    the array, reduced."""
     down = block_mean if group.kind == "raw" else stride
     drawn = [s for split in ("train", "val", "test") for s in samples.get(split, [])][:GEOMETRY_SAMPLES]
     channels = _channels(group.array)
     mismatches = []
+    sources = group.sources()
     for k, sample in enumerate(drawn):
         for level, info in enumerate(p.levels):
+            source = sources[level]
+            factor = info.factor // source.yx           # 1 for a scale: its voxels are the level's
             region = p.locate(level, sample)
             box = p.raw_index_box(level, region)
             deep = isinstance(region.get("z"), slice)
-            thick = p.step(level, "z") if deep else 1   # raw planes per staged plane
+            thick = (p.step(level, "z") if deep else 1) // source.z   # source planes per staged plane
             depth = (region["z"].stop - region["z"].start) if deep else 1
             frames = range(*box["t"]) if "t" in box else [None]
             staged = np.asarray(p.read(level, region)).reshape(len(frames), channels, depth, patch, patch)
 
             def fresh_planes(frame: int | None, channel: int) -> list[np.ndarray]:
-                """The sample's staged planes of one frame and channel, from the raw planes they cover: the mean
-                of `thick` raw planes, or of a label the middle one."""
+                """The sample's staged planes of one frame and channel, from the source planes they cover: the
+                mean of `thick` planes, or of a label the middle one."""
                 outer = ({"t": frame} if frame is not None else {}) | ({"c": channel} if "c" in group.axes else {})
-                rows, cols = slice(*box["y"]), slice(*box["x"])
+                rows, cols = (slice(low // source.yx, high // source.yx) for low, high in (box["y"], box["x"]))
                 if "z" not in box:
-                    return [down(_read_yx(group.array, outer, rows, cols), info.factor)]
-                first, stop = box["z"][0], box["z"][0] + depth * thick
+                    return [down(_read_yx(source.array, outer, rows, cols), factor)]
+                first = box["z"][0] // source.z
+                stop = first + depth * thick
                 if thick == 1 or group.kind == "label":
                     along = range(first + (thick - 1) // 2, stop, thick)
-                    return [down(plane, info.factor) for plane in read_run(group.array, outer, along, rows, cols)]
-                planes = read_run(group.array, outer, range(first, stop), rows, cols)
-                return [down_planes(list(itertools.islice(planes, thick)), info.factor, "raw") for _ in range(depth)]
+                    return [down(plane, factor) for plane in read_run(source.array, outer, along, rows, cols)]
+                planes = read_run(source.array, outer, range(first, stop), rows, cols)
+                return [down_planes(list(itertools.islice(planes, thick)), factor, "raw") for _ in range(depth)]
 
             fresh = np.stack([np.stack([np.stack(fresh_planes(frame, c)) for c in range(channels)])
                               for frame in frames]).astype(staged.dtype, copy=False)
@@ -365,20 +416,27 @@ def _write_volume(volume: _Volume, out: Path, binding: Binding, artifact: Artifa
     # the staging step's parameters: what the command received
     parameters = {"binding": binding.model_dump(mode="json"), "plan": rule.document(),
                   "voxel_size": {a: VOXEL_AXIS.dump_python(v, mode="json") for a, v in volume.voxel.items()}}
-    provenances, sources, checks, infos, sample = [], [], [], [], []
+    provenances, sources, checks, infos, sample, read = [], [], [], [], [], []
     for group in volume.groups:
         label = group.binding if isinstance(group.binding, LabelBinding) else None
         names = {"label_key": label.label_key, "segmentation_type": label.segmentation_type} if label else {}
         # what the writer (name, colors) and the reader (sparse, raw extent) need until `mia` is set
         provisional = {"kind": group.kind, **names, "plan": plan.model_dump(mode="json"),
                        "geometry": {"axes": group.axes, "raw_shape": list(_shape(group.array))}}
+        method = "mean" if group.kind == "raw" else "nearest"
+        # a level that is a scale of the source holds the source's downsampling, every other the method's
+        read_from = group.read_from()
+        theirs = {f"s{i}": "source" if f"s{i}" in read_from else method for i in range(len(rule.levels))}
         info = write_pyramid(group.array, vdir / group.path, plan=group.plan, voxel_size_nm=nm, kind=group.kind,
                              coordinate_system=f"{binding.record}.v{volume.index}", mia=provisional,
-                             downsampling_metadata={"method": "mean" if group.kind == "raw" else "nearest",
+                             downsampling_metadata={"method": method,
                                                     "factors": list(rule.levels), "module": "mia_harness.pyramid",
                                                     "commit": artifact.harness_commit, "edge": "clip",
-                                                    "nearest_offset": "(L-1)//2"})
+                                                    "nearest_offset": "(L-1)//2",
+                                                    **({"levels": theirs} if read_from else {})},
+                             sources=group.sources())
         infos.append(info)
+        read.append(read_from)
         p = open_pyramid(vdir / group.path)
         geometry = geometry_check(group, p, volume.samples, rule.patch, errors)
         checks.append({**geometry, "mismatches": [{"group": group.name, **m} for m in geometry["mismatches"]]})
@@ -388,7 +446,8 @@ def _write_volume(volume: _Volume, out: Path, binding: Binding, artifact: Artifa
         provenance = Provenance(
             segmentation_type=label.segmentation_type if label else None,
             geometry=Geometry(raw_shape=list(info.shape), source_axes=group.array.axes, axes=info.axes), plan=plan,
-            statistics={"intensity_sample": sample} if group.kind == "raw" else None, checks={"geometry": geometry})
+            statistics={"intensity_sample": sample} if group.kind == "raw" else None, checks={"geometry": geometry},
+            source_scales=read_from or None)
         step = stage_step(artifact, group_sources, parameters, started=started, ended=_now())
         attrs = zarr.open_group(vdir / group.path, mode="r+").attrs
         attrs.put({**attrs.asdict(), "mia": provenance.model_dump(mode="json"), **convention_attributes([step])})
@@ -402,7 +461,8 @@ def _write_volume(volume: _Volume, out: Path, binding: Binding, artifact: Artifa
                         convention_attributes([stage_step(artifact, sources, parameters, started=started, ended=_now())]))
     raw_info, raw_plan = infos[0], volume.groups[0].plan
     levels = [{"factor": li.factor, "path": li.path, "shape": list(li.shape), "scale_nm": li.scale_nm,
-               "translation_nm": li.translation_nm, "origin": dict(lp.origin), "extent": dict(lp.extent)}
+               "translation_nm": li.translation_nm, "origin": dict(lp.origin), "extent": dict(lp.extent),
+               **({"read_from": read[0][li.path]} if li.path in read[0] else {})}
               for li, lp in zip(raw_info.levels, raw_plan.levels)]
     return VolumeSummary(path=vdir.name, axes=raw_info.axes, shape=list(raw_info.shape), dtype=raw_info.dtype,
                          voxel_size_nm=nm, levels=levels, labels=labels, intensity_sample=sample,
@@ -432,7 +492,10 @@ def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan
     and stage.json. Nothing is fetched ahead of its draw: what writing a kept draw reads is read from every array
     then, so each read goes where its reader sends it, `io.open` by range into the job's blocks, `io.fetch` whole
     into the dataset cache, both within the job's byte cap, and the draws end at the cap with the crops kept
-    (`selection.ended`); with no hosts every read is a cache hit, or the error names the file."""
+    (`selection.ended`); with no hosts every read is a cache hit, or the error names the file. Under a rule
+    with `use_source_multiscales` a level is the scale its array's reader offers at exactly the level's factors
+    (`scales.py`); a scale that is not what it declares is dropped, with a line in stage.json's `scales_dropped`,
+    and its level is reduced from the array as any other. Under any other rule no scale is opened."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     errors: list[str] = []
@@ -441,6 +504,7 @@ def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan
     checks: list[dict] = []
     artifact = None
     blocked: dict = {}
+    dropped: list[str] = []      # a line per scale a reader offered that is not used
     rng = np.random.default_rng(seed)
     started = _now()
     try:
@@ -451,12 +515,17 @@ def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan
                             env_digest=plan.env_digest, snippets_commit=binding.snippets_commit,
                             record=binding.record, record_commit=binding.record_commit)
         raws, labels = open_arrays(binding, Path(snapshot), io)
+        offers = {id(array): (open_scales(array, bound, kind, name, Path(snapshot), io, dropped)
+                              if plan.rule.use_source_multiscales else Scales(array, kind, name, dropped))
+                  for kind, arrays, bounds in (("raw", raws, binding.raw), ("label", labels, binding.labels))
+                  for n, (array, bound) in enumerate(zip(arrays, bounds))
+                  for name in [f"raw {n}" if kind == "raw" else f"label {bound.label_key}"]}
         # the record's crops shared among its raws by the room each holds; a raw that drew none is not staged
         shares = share_out(plan.rule, binding.record,
                            [room_per_split(plan.rule, binding.record, i, _canonical(raw.axes), _shape(raw))
                             for i, raw in enumerate(raws)])
         drew = [v for i, raw in enumerate(raws) if any(shares[i].values())
-                and (v := _plan_volume(i, raw, binding, labels, plan, voxel, errors, shares[i])) is not None]
+                and (v := _plan_volume(i, raw, binding, labels, plan, voxel, errors, shares[i], offers)) is not None]
         planned = [v for v in drew if v.groups]
         # with its planes, those of every frame: registration shares the record's weight by planes, the unwritten
         # volumes' included
@@ -485,5 +554,7 @@ def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan
                         verification=Verification(checks={"geometry": merge_geometry(checks)})) | blocked
     if unstaged:
         report["unstaged"] = unstaged
+    if dropped:
+        report["scales_dropped"] = dropped
     (out / "stage.json").write_text(json.dumps(report, separators=(",", ":")) + "\n")
     return report

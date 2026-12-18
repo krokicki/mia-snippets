@@ -485,25 +485,80 @@ class IO:
         size = self._size(url)
         if self._local(url) is not None:
             return b"".join(self._bytes(url, start, end))
-        d = self.staging_dir / "blocks" / _key(url, self._head(url))
+        d = self._blocks(url)
         first, last = start // BLOCK, (end - 1) // BLOCK
         missing = [i for i in range(first, last + 1) if not (d / str(i)).is_file()]
         self._afford(url, sum(min(size, (i + 1) * BLOCK) - i * BLOCK for i in missing))
-        runs = ([i for _, i in run] for _, run in itertools.groupby(enumerate(missing), lambda t: t[1] - t[0]))
-        pieces = [run[k:k + PIECE // BLOCK] for run in runs for k in range(0, len(run), PIECE // BLOCK)]
-
-        def keep(piece: list[int]) -> None:
-            data = self._retry(lambda: b"".join(self._get(url, piece[0] * BLOCK, min(size, (piece[-1] + 1) * BLOCK))))
-            for i in piece:
-                tmp = d / f".{i}.tmp"
-                tmp.write_bytes(data[(i - piece[0]) * BLOCK:(i - piece[0] + 1) * BLOCK])
-                os.replace(tmp, d / str(i))
-
-        if pieces:
-            d.mkdir(parents=True, exist_ok=True)
-            self._together(keep, pieces)   # a piece that fails for good fails the read; the others' blocks stay
+        if missing:
+            d.mkdir(parents=True, exist_ok=True)   # a piece that fails for good fails the read; the others' blocks stay
+            self._together(lambda piece: self._keep(url, piece), _pieces(missing))
         data = b"".join((d / str(i)).read_bytes() for i in range(first, last + 1))
         return data[start - first * BLOCK:end - first * BLOCK]
+
+    def _blocks(self, url: str) -> Path:
+        """Where the job keeps the blocks of url, under the file's validators."""
+        return self.staging_dir / "blocks" / _key(url, self._head(url))
+
+    def _keep(self, url: str, piece: list[int]) -> None:
+        """One request for a run of adjacent blocks of url, each then kept in the job's block cache."""
+        d, size = self._blocks(url), self._size(url)
+        data = self._retry(lambda: b"".join(self._get(url, piece[0] * BLOCK, min(size, (piece[-1] + 1) * BLOCK))))
+        for i in piece:
+            tmp = d / f".{i}.tmp"
+            tmp.write_bytes(data[(i - piece[0]) * BLOCK:(i - piece[0] + 1) * BLOCK])
+            os.replace(tmp, d / str(i))
+
+    def read_many(self, reads: list[str | tuple[str, int, int]]) -> list[bytes | None]:
+        """Several reads at once, answered in the order asked: each a url (the whole file) or (url, start, end),
+        its bytes [start, end). None for a file its host says is not there (404, 410): a chunk that was never
+        written. The reads share the job's PARALLEL connections, its byte cap and its meter.
+
+        A batch is turned into the distinct 1 MiB blocks the job does not hold: reads that overlap or lie in one
+        block are one fetch, and a block that is held costs nothing. The requests (runs of adjacent blocks, PIECE
+        at most) are admitted in order while they fit under the cap; one that does not fit and those after it are
+        not started, and the call then raises BudgetExceeded with what it fetched kept and counted. A file with
+        no length, or a server that ignores Range, raises NeedsFetch as `open` does; a zip member is not taken."""
+        asked = [(read, 0, None) if isinstance(read, str) else read for read in reads]
+        if any(_split(url)[1] is not None for url, _, _ in asked):
+            raise ValueError("io.read_many takes file urls, not zip members")
+        urls = list(dict.fromkeys(_split(url)[0] for url, _, _ in asked))
+        sizes = dict(zip(urls, self._together(self._there, urls)))
+        spans: list[tuple[str, int, int] | None] = []
+        missing: dict[str, set[int]] = {}   # url -> the blocks of it that the batch needs and the job does not hold
+        for url, start, end in asked:
+            url = _split(url)[0]
+            if (size := sizes[url]) is None:
+                spans.append(None)
+                continue
+            end = size if end is None else min(end, size)
+            spans.append((url, start, end))
+            if end > start and self._local(url) is None:
+                d = self._blocks(url)
+                missing.setdefault(url, set()).update(
+                    i for i in range(start // BLOCK, (end - 1) // BLOCK + 1) if not (d / str(i)).is_file())
+        left, admitted, refused = self.byte_cap - self.bytes_fetched, [], None
+        for url, piece in ((url, piece) for url, blocks in missing.items() for piece in _pieces(sorted(blocks))):
+            left -= min(sizes[url], (piece[-1] + 1) * BLOCK) - piece[0] * BLOCK
+            if left < 0:
+                refused = url
+                break
+            admitted.append((url, piece))
+        for url in {url for url, _ in admitted}:
+            self._blocks(url).mkdir(parents=True, exist_ok=True)
+        self._together(lambda one: self._keep(*one), admitted)
+        if refused is not None:
+            raise BudgetExceeded(f"{refused}: the rest of {len(asked)} reads would pass the cap "
+                                 f"({self.bytes_fetched} of {self.byte_cap} used)")
+        return [None if span is None else self._read(*span) if span[2] > span[1] else b"" for span in spans]
+
+    def _there(self, url: str) -> int | None:
+        """The file's size, or None when its host says it is not there (404, 410)."""
+        try:
+            return self._size(url)
+        except httpx.HTTPStatusError as answer:
+            if answer.response.status_code in (404, 410):
+                return None
+            raise
 
 
 class _RangeFile(io.RawIOBase):
@@ -544,6 +599,12 @@ class _RangeFile(io.RawIOBase):
         data = self.read(len(m))
         m[:len(data)] = data
         return len(data)
+
+
+def _pieces(blocks: list[int]) -> list[list[int]]:
+    """Sorted block numbers as the requests that fetch them: runs of adjacent blocks, PIECE long at most."""
+    runs = ([i for _, i in run] for _, run in itertools.groupby(enumerate(blocks), lambda t: t[1] - t[0]))
+    return [run[k:k + PIECE // BLOCK] for run in runs for k in range(0, len(run), PIECE // BLOCK)]
 
 
 def _unanswered(error: BaseException) -> str:

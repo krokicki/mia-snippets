@@ -98,6 +98,39 @@ def test_what_stage_writes_is_what_the_staging_version_names(tmp_path, io, serve
         f"digest {digest}. If it should not have changed, the change is a defect.")
 
 
+# What a stage holds under a rule that asks for the source's levels, of a reader that offers a scale. The staging
+# version names it as it names every output; the rule's own digest keeps its artifacts apart from the others'.
+SCALED = "84eba29de436d8cd9e7d33745e0c3d8bc512af6b9413ffe941ab45019d14b893"
+
+
+def test_what_a_level_read_from_a_scale_holds(tmp_path, io, server):  # noqa: F811
+    binding, record = write_case(tmp_path / "case", *CASES[0])
+    document = yaml.safe_load(binding.read_text())
+    for entry, kind in ((document["raw"][0], "raw"), (document["labels"][0], "label")):
+        fine = np.load(entry["params"]["path"])
+        halved = fine[:, ::2, ::2]      # the nearest sample for a label, the rounded block mean for a raw
+        if kind == "raw":
+            halved = np.rint(fine.reshape(SHAPE[0], SHAPE[1] // 2, 2, SHAPE[2] // 2, 2).mean(axis=(2, 4))).astype(fine.dtype)
+        path = Path(entry["params"]["path"]).with_name(f"{kind}-half.npy")
+        np.save(path, halved)
+        entry["params"]["scales"] = [{"factors": {"y": 2, "x": 2}, "params": {"path": str(path)}}]
+    binding.write_text(yaml.safe_dump(document))
+    served(server, binding)
+    out = tmp_path / "out"
+    asked = plan_input((1, 2, 4), 64, {"train": 4, "val": 1, "test": 1})
+    asked = dataclasses.replace(asked, rule=dataclasses.replace(asked.rule, use_source_multiscales=True))
+    report = stage(binding, SNAP, record, io, plan=asked, voxel=VOXEL, out=out)
+    assert report["ok"] and "scales_dropped" not in report, report
+    read = {}       # per group and level: the factors of the scale it is (not the scale's file)
+    for group in ("raw", "labels/gt"):
+        scales = zarr.open_group(out / "v0.zarr" / group, mode="r").attrs["mia"]["source_scales"]
+        read[group] = {level: entry["factors"] for level, entry in scales.items()}
+    digest = hashlib.sha256(json.dumps([staged_digest(out), read], sort_keys=True).encode()).hexdigest()
+    assert digest == SCALED, (
+        "what `harness stage` writes under a rule with `use_source_multiscales` changed. Such a volume is identified "
+        f"like any other: if this output should change, STAGE_VERSION changes with it (digest {digest}).")
+
+
 def test_what_stage_writes_for_a_series_is_what_the_staging_version_names(tmp_path, io, server):  # noqa: F811
     """A series is a binding of its own, so it needs no staging version; what is written for one is pinned all the
     same: crops of one frame, crops of several frames, and a movie whose frames are gathered."""

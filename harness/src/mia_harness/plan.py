@@ -15,9 +15,11 @@ from pathlib import Path
 class PlanRule:
     """What to sample: patch size, pyramid levels, sample counts per split, the split, the channel recipe, the
     filters a sample must pass (`{"name", **parameters}` each, in name order; see `filters.py`), the crop's size
-    along the axes other than y and x (`{"t": 8, "z": 32}`; an axis it leaves out is one voxel) and the raws whose
-    crops are gathered on units chosen at random, by their indices: `gather` the raws a read of costs its plane,
-    `gather_frames` those a read of costs its frame."""
+    along the axes other than y and x (`{"t": 8, "z": 32}`; an axis it leaves out is one voxel), the raws whose
+    crops are gathered on units chosen at random, by their indices (`gather` the raws a read of costs its plane,
+    `gather_frames` those a read of costs its frame), and whether a coarse level is taken from a scale the source
+    stores at exactly the level's factors (`use_source_multiscales`; without it the harness reduces every coarse
+    level from the bound array)."""
     seed: int
     patch: int
     levels: tuple[int, ...]
@@ -28,14 +30,15 @@ class PlanRule:
     size: dict[str, int] = field(default_factory=dict)
     gather: tuple[int, ...] = ()
     gather_frames: tuple[int, ...] = ()
+    use_source_multiscales: bool = False
 
     def document(self) -> dict:
-        """The rule as the worker wrote it: `filters`, `size`, `gather` and `gather_frames` are there only when
-        the rule has some."""
+        """The rule as the worker wrote it: `filters`, `size`, `gather`, `gather_frames` and
+        `use_source_multiscales` are there only when the rule has some."""
         document = dataclasses.asdict(self)
         document["filters"], document["gather"] = list(self.filters), list(self.gather)
         document["gather_frames"] = list(self.gather_frames)
-        for key in ("filters", "size", "gather", "gather_frames"):
+        for key in ("filters", "size", "gather", "gather_frames", "use_source_multiscales"):
             if not document[key]:
                 del document[key]
         return document
@@ -58,7 +61,8 @@ class PlanInput:
 
 def load_plan(path: Path) -> PlanInput:
     """Read plan-rule.json: {"artifact_id", "levels_key", "harness_commit"?, "env_digest"?,
-    "rule": {seed, patch, levels, samples, split, channel_recipe, filters?, size?, gather?, gather_frames?}}."""
+    "rule": {seed, patch, levels, samples, split, channel_recipe, filters?, size?, gather?, gather_frames?,
+    use_source_multiscales?}}."""
     document = json.loads(Path(path).read_text())
     rule = dict(document["rule"])
     return PlanInput(rule=PlanRule(**{**rule, "levels": tuple(rule["levels"]),

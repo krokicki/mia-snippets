@@ -419,6 +419,16 @@ def test_a_rule_that_gathers_nothing_documents_no_gather_and_keeps_its_digest():
     assert golden_rule(gather=(0,)).digest() == "830dd7d1617b56c48cfce4b6a0f64088d75641919256389ca766deaddbd83433"
 
 
+def test_a_rule_that_asks_for_no_use_source_multiscales_documents_none_and_keeps_its_digest(tmp_path):
+    assert "use_source_multiscales" not in golden_rule().document()
+    assert golden_rule(use_source_multiscales=False).digest() == golden_rule().digest()
+    asked = golden_rule(use_source_multiscales=True)
+    assert asked.document()["use_source_multiscales"] is True and asked.digest() != golden_rule().digest()
+    path = tmp_path / "plan-rule.json"
+    path.write_text(json.dumps({"artifact_id": "a", "levels_key": "k", "rule": asked.document()}))
+    assert load_plan(path).rule == asked
+
+
 def test_load_plan_reads_gather(tmp_path):
     rule = {"seed": 0, "patch": 64, "levels": [1, 2], "samples": {"train": 1}, "split": {}, "channel_recipe": None}
     path = tmp_path / "plan-rule.json"

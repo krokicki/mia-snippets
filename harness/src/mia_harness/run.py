@@ -16,6 +16,7 @@ from .loader import load_snippet, withdrawn_names
 from .png import content_ok, encode_label, stats, stretch_raw, write_png
 from .pyramid import reads_whole_planes
 from .sample import OVERLAP_MAX, CropSpec, Volume, candidates, capacity, collect, effective_n, overlap_frac
+from .scales import CHECKED, Scales, open_scales
 from .verify import box_of, load_existing
 
 SEARCH_MAX = 1 << 28     # pixels of the largest label plane `crop` reads whole to find an annotation
@@ -75,7 +76,18 @@ def check_binding(binding: Binding, record: dict, raws: list[Array], labels: lis
     return warnings, errors
 
 
+def _plane_box(a: Array, plane: dict, y: int, x: int, edge: int) -> dict[str, tuple[int, int]]:
+    """An edge×edge box of `a` at (y, x) on a plane, half-open per axis but c: what a scale is checked on."""
+    box = {"y": (y, y + edge), "x": (x, x + edge)}
+    for axis in (axis for axis in "tz" if axis in a.axes):
+        box[axis] = (plane.get(axis, 0), plane.get(axis, 0) + 1)
+    return box
+
+
 def smoke(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, size: int = CROP) -> dict:
+    """Open every array of the binding, check them against the record and each other, and read one patch of the
+    first raw and its labels. The scales those arrays offer (SPEC §2) are opened and checked against them on that
+    patch (`scales.py`); one that is not what it declares is a warning."""
     out = {"ok": False, "shapes": {"raw": [], "labels": []}, "warnings": [], "errors": [], "bytes_fetched": 0}
     err = out["errors"].append
     try:
@@ -91,11 +103,14 @@ def smoke(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, size
         #    buffer is the buffer plan's decision (prep-and-buffering spec §12)
         if raws:
             edge = _edge(raws[0], size)
-            for what, a in [("raw 0", raws[0])] + [(f"label {j}", labels[j])
-                                                   for j, lb in enumerate(binding.labels) if lb.pairs_with == 0]:
+            for what, a, bound in [("raw 0", raws[0], binding.raw[0])] + [
+                    (f"label {j}", labels[j], lb) for j, lb in enumerate(binding.labels) if lb.pairs_with == 0]:
                 shape = _patch(a, edge).shape
                 if shape != (edge, edge):
                     err(f"{what}: a {edge}x{edge} patch read back as {list(shape)}")
+                    continue
+                offers = open_scales(a, bound, what.split()[0], what, Path(snapshot), io, out["warnings"])
+                offers.check(_plane_box(a, {}, 0, 0, edge), "the patch at the origin of plane 0")
     except HostNotAllowed as e:
         err(str(e))
         out["host_not_allowed"] = {"host": e.host, "chain": e.chain}
@@ -117,19 +132,29 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
     checks first (check_binding): a label off its raw's grid is the report's error and no crop is made. Every
     other crop, from the first, is placed on an annotation when its raw has labels and the search finds one
     (`aimed`); the rest are where the sampler drew them, and crop.json's `placement` says which. Crops made before
-    a BudgetExceeded, HostNotAllowed or snippet error are kept."""
+    a BudgetExceeded, HostNotAllowed or snippet error are kept.
+
+    The scales the arrays offer (SPEC §2) are opened and, on each of the first CHECKED crops, those of its raw and
+    labels are checked against them (`scales.py`): one that is not what it declares is a warning, and the report's
+    `source_scales` names per raw the factors of those that held for it and for each of its labels, where a raw
+    has some: what a stage of that raw reads at most, whichever array a level is of."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rep = {"requested_n": n, "n": 0, "capacity": 0, "made": 0, "rejected_content": 0, "rejected_overlap": 0,
            "rejected_unlabeled": 0, "bytes_fetched": 0, "source_shapes": {}, "source_access": {}, "warnings": [],
            "errors": []}
     rej = Counter()
+    raw_scales: list[Scales] = []
     try:
         binding = load_binding(binding_path)
         record = yaml.safe_load(Path(record_path).read_text()) or {}
         raws, labels = open_arrays(binding, Path(snapshot), io)
         rep["warnings"], mismatched = check_binding(binding, record, raws, labels)
         rep["errors"] += mismatched
+        raw_scales = [open_scales(a, b, "raw", f"raw {i}", Path(snapshot), io, rep["warnings"])
+                      for i, (a, b) in enumerate(zip(raws, binding.raw))]
+        label_scales = [open_scales(a, b, "label", f"label {b.label_key}", Path(snapshot), io, rep["warnings"])
+                        for a, b in zip(labels, binding.labels)]
         rep["source_shapes"] = {str(i): {"axes": a.axes, "shape": list(a.shape)} for i, a in enumerate(raws)}
         rep["source_access"] = {str(i): a.access for i, a in enumerate(raws)}   # what a read of each raw costs
         vols = [Volume(i, a.axes, tuple(a.shape), a.access) for i, a in enumerate(raws)]
@@ -207,6 +232,11 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
                 "bytes_fetched": io.bytes_fetched, "source_shape": {"axes": a.axes, "shape": list(a.shape)},
             }
             (d / "crop.json").write_text(json.dumps(meta, indent=2) + "\n")
+            if rep["made"] < CHECKED:
+                mine = [raw_scales[c.raw]] + [label_scales[j] for j, lb in enumerate(binding.labels)
+                                              if lb.pairs_with == c.raw]
+                for offers in mine:
+                    offers.check(_plane_box(offers.array, c.plane, c.y, c.x, c.size), f"crop {crop_id}")
             rep["made"] += 1
             return None
 
@@ -288,5 +318,11 @@ def crop(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, n: in
         rep["errors"].append(f"{type(e).__name__}: {e}")
     rep.update(rejected_content=rej["content"], rejected_overlap=rej["overlap"], rejected_unlabeled=rej["unlabeled"],
                bytes_fetched=io.bytes_fetched)
+    held = {str(i): [factors for factors in offers.factors()
+                     if all(factors in label_scales[j].factors()
+                            for j, lb in enumerate(binding.labels) if lb.pairs_with == i)]
+            for i, offers in enumerate(raw_scales)}
+    if any(held.values()):
+        rep["source_scales"] = held
     (out / "report.json").write_text(json.dumps(rep, indent=2) + "\n")
     return rep

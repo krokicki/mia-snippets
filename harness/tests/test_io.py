@@ -817,3 +817,62 @@ def test_a_host_that_rejects_range_is_the_snippets_to_read_whole(server, make_io
             fh.read(10)
     assert refused.value.response.status_code == 400
     assert io.fetch(url).read_bytes() == DATA[:1000]
+
+
+# -- read_many: several reads at once
+
+def test_read_many_answers_in_the_order_asked_and_none_for_a_file_that_is_not_there(server, make_io):
+    server.files["/a.bin"], server.files["/b.bin"] = DATA, b"whole"
+    a, b = server.url("/a.bin"), server.url("/b.bin")
+    io = make_io()
+    got = io.read_many([(a, 2 * BLOCK, 2 * BLOCK + 9), b, server.url("/gone.bin"), (a, 5, 15), (a, len(DATA) - 3, len(DATA) + 50)])
+    assert got == [DATA[2 * BLOCK:2 * BLOCK + 9], b"whole", None, DATA[5:15], DATA[-3:]]
+    with pytest.raises(ValueError, match="zip members"):
+        io.read_many([f"{a}::member"])
+
+
+def test_read_many_fetches_a_cold_block_once_and_a_held_block_costs_nothing(server, make_io):
+    server.files["/d.bin"] = DATA
+    url = server.url("/d.bin")
+    io = make_io()
+    assert io.read_many([(url, 10, 20), (url, 15, 500), (url, BLOCK - 1, BLOCK)]) == [DATA[10:20], DATA[15:500], DATA[BLOCK - 1:BLOCK]]
+    assert len(server.gets()) == 1 and io.bytes_fetched == BLOCK      # three reads in one block: one request
+    assert io.read_many([(url, 0, 100)]) == [DATA[:100]]
+    assert io.open(url).read(100) == DATA[:100]                        # and a single read finds the same block
+    assert len(server.gets()) == 1 and io.bytes_fetched == BLOCK
+
+
+def test_read_many_shares_four_connections_one_budget_and_the_meter(server, make_io, small_pieces, tmp_path):
+    names = [f"/{i}.bin" for i in range(6)]
+    server.files.update(dict.fromkeys(names, DATA))
+    server.delay = 0.02
+    io = make_io(cap=6 * len(DATA))                                    # exactly what the batch fetches
+    assert io.read_many([server.url(name) for name in names]) == [DATA] * 6
+    assert io.bytes_fetched == 6 * len(DATA)
+    host = totals(io, tmp_path)["127.0.0.1"]
+    assert host["requests"] == len(server.requests) == sum(host["answers"].values())
+    assert host["bytes"] == 6 * len(DATA) and 1 < host["peak"] <= 4
+
+
+def test_what_read_many_fetched_ahead_is_read_again_with_no_budget_left(server, make_io):
+    server.files["/d.bin"] = DATA
+    url = server.url("/d.bin")
+    io = make_io(cap=2 * BLOCK)
+    ahead = [(url, 100, 200), (url, BLOCK + 5, BLOCK + 50)]
+    io.read_many(ahead)
+    assert io.bytes_fetched == io.byte_cap                             # the fetch ahead spent the budget
+    assert io.read_many(ahead) == [DATA[100:200], DATA[BLOCK + 5:BLOCK + 50]]   # the write, then the check
+    fh = io.open(url)
+    fh.seek(BLOCK + 5)
+    assert fh.read(45) == DATA[BLOCK + 5:BLOCK + 50] and len(server.gets()) == 1   # two adjacent blocks, one request
+
+
+def test_a_read_many_that_meets_the_cap_stops_cleanly(server, make_io, small_pieces):
+    server.files["/d.bin"] = DATA
+    url = server.url("/d.bin")
+    io = make_io(cap=2 * BLOCK)
+    with pytest.raises(BudgetExceeded):
+        io.read_many([(url, 0, 10), (url, BLOCK, BLOCK + 10), (url, 2 * BLOCK, 2 * BLOCK + 10)])
+    assert len(server.gets()) == 2 and io.bytes_fetched == 2 * BLOCK   # two blocks fit: fetched, counted and kept
+    assert io.read_many([(url, 0, 10), (url, BLOCK, BLOCK + 10)]) == [DATA[:10], DATA[BLOCK:BLOCK + 10]]
+    assert len(server.gets()) == 2

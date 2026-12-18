@@ -503,8 +503,12 @@ def _measure(out: dict, what: str, step) -> None:
 
 
 def _layout(array: Array) -> dict:
+    """What an opened array says of itself, with the scales it offers (SPEC §2) as it declares them, where it
+    offers some."""
+    offered = getattr(array, "scales", None)
     return {"axes": array.axes, "shape": list(array.shape), "dtype": np.dtype(array.dtype).name,
-            "voxel_size_nm": array.voxel_size_nm, "access": array.access}
+            "voxel_size_nm": array.voxel_size_nm, "access": array.access,
+            **({"scales": bound(offered)} if offered else {})}
 
 
 def _planes(array: Array, count: int) -> list[dict]:

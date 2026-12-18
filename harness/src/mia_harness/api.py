@@ -44,6 +44,9 @@ class IO(Protocol):
     def fetch(self, url: str) -> Path: ...        # the whole file, staged once
     def list(self, url: str) -> list[str]: ...    # a zip's members, or an HTTP directory index's names
     def expand(self, url: str) -> list[str]: ...  # a `<zip>::<glob>` or `<dir>/::<glob>` url as its files, sorted
+    # several reads at once, in the order asked: a url (the whole file) or (url, start, end); None for a file that
+    # is not there. A harness pinned before this method has none: ask `getattr(io, "read_many", None)` (SPEC §2)
+    def read_many(self, reads: list[str | tuple[str, int, int]]) -> list[bytes | None]: ...
 
 
 class Array(Protocol):
@@ -52,6 +55,9 @@ class Array(Protocol):
     dtype: np.dtype
     voxel_size_nm: dict[str, float] | None
     access: Literal["chunk", "plane", "frame", "file"]
+    # optional `scales`: the coarser scales the same source stores, each the whole-number factor per axis against
+    # this array and the params that open it through the same snippet (SPEC §2):
+    # [{"factors": {"y": 2, "x": 2}, "params": {"scale": 1}}]. Plain data: a harness pinned before it ignores it.
 
     def read(self, region: dict[str, int | slice]) -> np.ndarray: ...   # `t` is always an index: one frame a read
 

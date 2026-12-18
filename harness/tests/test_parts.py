@@ -15,6 +15,7 @@ from mia_harness.check import check_stage
 from mia_harness.plan import PlanRule, footprint, level_start, stage_plan
 from mia_harness.provenance import VoxelAxis
 from mia_harness.pyramid import NotStaged, block_mean, open_pyramid, write_pyramid
+from mia_harness.scales import Scales
 from mia_harness.stage import _ahead, stage
 
 
@@ -125,7 +126,7 @@ def test_the_write_asks_for_nothing_the_draws_did_not_fetch(tmp_path, access):
     voxel = {"z": 300.0, "y": 8.0, "x": 8.0}
     crops = [crop_at(rule, {"z": 1, "y": y, "x": x}, data.shape, voxel)
              for y, x in ((0, 0), (800, 850), (40, 30), (600, 100))]
-    fetch = _ahead([array], rule)
+    fetch = _ahead([array], rule, [Scales(array, "raw", "raw 0", [])])
     for crop in crops:
         fetch(crop)
     covered = boxes({"train": crops}, rule, data.shape)
