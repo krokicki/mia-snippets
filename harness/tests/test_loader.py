@@ -61,8 +61,10 @@ def test_catalog_hides_withdrawn_and_superseded(tmp_path):
     for n in ("old", "gone"):
         snippet(tmp_path, n)
     snippet(tmp_path, "old-2", supersedes="old")
+    snippet(tmp_path, "older")
+    snippet(tmp_path, "old-3", supersedes=["old-2", "older"])
     (tmp_path / "WITHDRAWN.yaml").write_text("- {name: gone, reason: wrong, at: 2026-10-11, by: me}\n")
-    assert [m["name"] for m in catalog(tmp_path)] == ["old-2"]
+    assert [m["name"] for m in catalog(tmp_path)] == ["old-3"]
     assert "withdrawn-one" not in {m["name"] for m in catalog(SNAP)}
 
 

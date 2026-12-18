@@ -12,7 +12,7 @@ from rangeserver import RangeServer, server  # noqa: F401  (fixture)
 
 import mia_harness.io as io_module
 from mia_harness.cache import DatasetCache
-from mia_harness.io import BLOCK, IO, BudgetExceeded, HostNotAllowed, NeedsFetch, from_env
+from mia_harness.io import BLOCK, DRAIN, IO, BudgetExceeded, HostNotAllowed, NeedsFetch, from_env
 from mia_harness.meter import Meter
 
 DATA = os.urandom(3 * BLOCK + 17)
@@ -876,3 +876,39 @@ def test_a_read_many_that_meets_the_cap_stops_cleanly(server, make_io, small_pie
     assert len(server.gets()) == 2 and io.bytes_fetched == 2 * BLOCK   # two blocks fit: fetched, counted and kept
     assert io.read_many([(url, 0, 10), (url, BLOCK, BLOCK + 10)]) == [DATA[:10], DATA[BLOCK:BLOCK + 10]]
     assert len(server.gets()) == 2
+
+
+# -- connections: an answer is read to its end before it is closed
+
+class _Body(httpx.SyncByteStream):
+    """A response body that counts the pieces read from it."""
+
+    def __init__(self, pieces: list[bytes]):
+        self.pieces, self.read = pieces, 0
+
+    def __iter__(self):
+        for piece in self.pieces:
+            self.read += 1
+            yield piece
+
+
+def test_a_short_unread_body_is_read_to_its_end_and_a_long_one_is_not(tmp_path):
+    """httpx keeps a connection for the next request only when the answer on it was read whole: the body of a
+    refusal is, and a body nobody asked for is left after DRAIN bytes."""
+    bodies: dict[tuple[str, str], _Body] = {}
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        long = request.url.path == "/long"
+        body = bodies[request.method, request.url.path] = _Body([b"x" * DRAIN] * 4 if long else [b"<Error/>"])
+        return httpx.Response(200 if long else 404, stream=body)
+
+    io = IO(DatasetCache(tmp_path / "shared", tmp_path / "private", True), tmp_path / "staging", BLOCK, {"host"},
+            client=httpx.Client(transport=httpx.MockTransport(answer)), meter=Meter(tmp_path / "transfers", timer=False))
+    try:
+        assert io.read_many(["http://host/gone"]) == [None]
+        assert {key: body.read for key, body in bodies.items()} == {("HEAD", "/gone"): 1, ("GET", "/gone"): 1}
+        with io._answer("GET", "http://host/long"):
+            pass
+        assert bodies["GET", "/long"].read == 2
+    finally:
+        io.close()

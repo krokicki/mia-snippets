@@ -31,6 +31,7 @@ BLOCK = 1 << 20          # range reads are aligned to, and cached in, 1 MiB bloc
 PIECE = 8 * BLOCK        # anything longer (a run of missing blocks, a file, a zip member) is asked for in pieces
 PARALLEL = 4             # requests a job has in flight at once: a slow host limits each connection, not the client
 MAX_REDIRECTS = 10
+DRAIN = 1 << 16          # an answer's unread body is read up to this far when it ends, so that its connection is kept
 HEAD_REFUSED = (400, 403, 404, 405)   # what a host answers a HEAD it does not take, though it serves the file to a GET
 GLOB_CHARS = "*?["
 RETRY_WAIT = (1.0, 4.0, 16.0)   # seconds before each further attempt of a request a server dropped
@@ -443,6 +444,7 @@ class IO:
             if not r.is_redirect:
                 return r, host   # `_answer` ends the attempt when its block does
             try:
+                _drain(r)
                 r.close()
             finally:
                 self._ended(host, str(r.status_code))
@@ -452,16 +454,20 @@ class IO:
 
     @contextmanager
     def _answer(self, method: str, url: str, headers: dict | None = None) -> Iterator[tuple[httpx.Response, str]]:
-        """The response of `_send` and its host, closed when the block ends; the meter hears how the attempt ended."""
+        """The response of `_send` and its host, closed when the block ends; the meter hears how the attempt ended.
+        A body the block left unread is read first where it is short (a HEAD's, a refusal's, the one byte asked of
+        a file for its size), unless the block failed on the connection itself."""
         r, host = self._send(method, url, headers)
-        outcome = str(r.status_code)
+        outcome, intact = str(r.status_code), True
         try:
             yield r, host
         except BaseException as error:
-            outcome = _failed_body(error, outcome)
+            outcome, intact = _failed_body(error, outcome), isinstance(error, httpx.HTTPStatusError)
             raise
         finally:
             try:
+                if intact:
+                    _drain(r)
                 r.close()
             finally:
                 self._ended(host, outcome)
@@ -612,6 +618,21 @@ def _unanswered(error: BaseException) -> str:
     if isinstance(error, httpx.TimeoutException):
         return "timeout"
     return "connect" if isinstance(error, httpx.ConnectError) else "dropped"
+
+
+def _drain(r: httpx.Response) -> None:
+    """Read what is left of a short body, DRAIN bytes at most. httpx hands a connection on to the next request
+    only when the answer on it was read to its end; one closed before that is dropped, and the next request to the
+    host pays a new connection and handshake."""
+    if r.is_stream_consumed or r.is_closed:
+        return
+    try:
+        left = DRAIN
+        for piece in r.iter_raw(DRAIN):
+            if (left := left - len(piece)) < 0:
+                break
+    except (httpx.HTTPError, httpx.StreamError):
+        pass   # the connection is gone either way; the close that follows drops it
 
 
 def _failed_body(error: BaseException, status: str) -> str:

@@ -103,7 +103,8 @@ from the fork into this repository meets no name written here; the issue says wh
 an identity and nothing more.
 Nothing is read from its words or its number, and a snippet merged under another name (`tiff-zip-member`,
 `mrc-http-3`) keeps it. A changed snippet is a new directory with a new name, and its `snippet.yaml` sets
-`supersedes: <the one it replaces>`. Bindings keep pointing at the version they were tested with.
+`supersedes: <the one it replaces>`, or a list of names where it replaces several. Bindings keep pointing at
+the version they were tested with.
 
 ## 2 Interface
 

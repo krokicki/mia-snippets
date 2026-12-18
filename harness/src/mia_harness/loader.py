@@ -26,7 +26,8 @@ def catalog(snapshot_dir: Path) -> list[dict]:
     """Every snippet.yaml in the snapshot, minus withdrawn snippets and those another one supersedes."""
     snap = Path(snapshot_dir)
     metas = [_yaml(p) for p in sorted((snap / "snippets").glob("*/snippet.yaml"))]
-    hidden = withdrawn_names(snap) | {m["supersedes"] for m in metas if m.get("supersedes")}
+    superseded = (m.get("supersedes") or [] for m in metas)     # one name, or a list of them
+    hidden = withdrawn_names(snap) | {name for s in superseded for name in ([s] if isinstance(s, str) else s)}
     return [m for m in metas if m["name"] not in hidden]
 
 

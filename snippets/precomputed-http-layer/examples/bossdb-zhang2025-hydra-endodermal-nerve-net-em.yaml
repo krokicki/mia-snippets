@@ -1,0 +1,52 @@
+record: bossdb-zhang2025-hydra-endodermal-nerve-net-em
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 13d798c84ef22b74ffa2b5fd332104f3be3a591b
+raw:
+  - snippet: precomputed-http-layer
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/zhang2025/image/info"]
+    params:
+      scale: "8_8_30"
+labels:
+  - snippet: precomputed-http-layer
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/zhang2025/neurons/info"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: precomputed-http-layer
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/zhang2025/CV_seg/info"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-cv_vesicle-instance
+    segmentation_type: instance
+  - snippet: precomputed-http-layer
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/zhang2025/DCV_seg/info"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-dcv_vesicle-instance
+    segmentation_type: instance
+  - snippet: precomputed-http-layer
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/zhang2025/DCVH_seg/info"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-dcvh_vesicle-instance
+    segmentation_type: instance
+  - snippet: precomputed-http-layer
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/zhang2025/SCV_seg/info"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-scv_vesicle-instance
+    segmentation_type: instance
+  - snippet: precomputed-http-layer
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/zhang2025/SDCV_seg/info"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-sdcv_vesicle-instance
+    segmentation_type: instance
+reasons:
+  - "precomputed-http-layer for all seven arrays: unsharded Neuroglancer precomputed layers in a public S3 bucket read over https (raw encoding, chunk objects gzip-coded), one object per chunk; it fetches the chunks under a box together"
+  - "urls are the layers' info objects: the snippet takes the layer root or its info, and info is an object that exists, so a whole fetch of every binding url gets a file with validators"
+  - "raw scale '8_8_30' (the image's second scale, zyx 1830x69632x90112), not the default 4_4_30: every label layer starts at 8x8x30 nm with exactly that size and offset 0, and a label must match its raw's shape"
+  - "labels at their default scale 0, which is 8_8_30 for each of the six segmentation layers (uint32)"
+  - "axes zyx and voxel size z 30, y 8, x 8 nm come from the info files (x, y, z there, presented reversed); no grid, the sizes and offsets are equal"
+  - "label keys: neurons segments whole neurons, ids are instances -> unknown-cell-instance; the five vesicle layers keep their layer name as the prefix (cv, dcv, dcvh, scv, sdcv), the record defines none of the abbreviations"
