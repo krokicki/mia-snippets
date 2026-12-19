@@ -1,0 +1,104 @@
+record: zenodo-344879-yeast-bright-field
+record_commit: 9a1d1a8d94ceafb4948d5c9755d79fcb558e8198
+snippets_commit: db7570c38a9e76a2567fee820ec50f5e65562c94
+raw:
+- snippet: tiff-series-http
+  urls:
+  - https://zenodo.org/records/344879/files/DS01_01.tif
+  params:
+    last: 15
+labels:
+- snippet: tiff-single-ifd-zip-glob-krokicki-238
+  urls:
+  - https://zenodo.org/records/344879/files/DS01_01_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_02_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_03_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_04_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_05_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_06_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_07_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_08_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_09_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_10_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_11_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_12_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_13_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_14_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_15_gt.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: txt-fractional-points-planes-krokicki-598
+  urls:
+  - https://zenodo.org/records/344879/files/lmk_centers_01.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_02.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_03.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_04.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_05.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_06.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_07.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_08.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_09.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_10.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_11.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_12.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_13.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_14.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_15.txt
+  params:
+    shape: [15, 1024, 1024]
+    columns: xy
+    origin: 1
+  pairs_with: 0
+  label_key: unknown-cell-points
+  segmentation_type: instance
+reasons:
+- 'raw: DS01_01.tif..DS01_15.tif (record layout DS01_{01..15}.tif, path_pattern DS01_??.tif, sample url gives the
+  files/ base), 15 independent 2D images (dimensionality 2D, n_items 15) stacked as zyx (15, 1024, 1024) by
+  tiff-series-http, as in the issue''s draft; last 15 from the record listing. All 15 are 1024x1024 uint8,
+  uncompressed (every header read). The record has no time, so one image per z plane'
+- 'masks: DS01_01_gt.tif..DS01_15_gt.tif, the 15 urls in number order, so plane NN-1 pairs with DS01_NN.tif (record
+  alignment_notes). Changed from the draft, which read them with tiff-series-http (last 15): the files are not of
+  one sample type. DS01_01, 02, 13, 14 and 15 are 1-bit LZW (bool, as the record says of DS01_01), DS01_03..11 are
+  uint8 {0, 255} uncompressed ImageJ files and DS01_12 is uint8 {0, 255} LZW (all 15 headers and pixels read).
+  tiff-series-http opens on the first file and refuses a later file of another dtype, so smoke, which reads plane
+  0, passed, and a read of planes 2..11 raises. tiff-single-ifd-zip-glob-krokicki-238 takes plain urls of one-IFD
+  TIFFs and gives a 1-bit image as its stored 0/1 in uint8, so the array is uint8 with the cells as 1 on five
+  planes and 255 on ten; all 15 planes were read through it and equal the files'' nonzero pixels. params {}: no
+  sample is picked, the files have one sample per pixel'
+- 'label_key unknown-cell-semantic: annotations.source unknown; the masks mark yeast cells (record description);
+  encoding binary. segmentation_type binary: nonzero is cell, which holds for both ways the files store it (1 and
+  255)'
+- 'points: lmk_centers_01.txt..lmk_centers_15.txt (record technical.arrays[2], path_pattern lmk_centers_??.txt) in
+  number order, one table per image, so plane NN-1 is lmk_centers_NN.txt and pairs with DS01_NN.tif; plain urls,
+  the deposit has no listable directory. Read with txt-fractional-points-planes-krokicki-598, written for them:
+  headerless text, CRLF lines, one point per line as two decimal numbers separated by a space (72 to 158 points a
+  file, 1,768 in all, numbers from 5.7474 to 1022.3)'
+- 'shape [15, 1024, 1024]: the raw''s shape as tiff-series-http opens it (15 images of 1024x1024, record shape
+  [1024, 1024]); the tables state no size. One url per image'
+- 'columns xy: neither the files nor the record say. Laid over the same-numbered DS01_NN_gt.tif mask (the masks
+  cover 14 to 26 % of an image), 1,692 of the 1,768 points lie on a cell as (x, y) and 403 as (y, x), which is
+  what chance gives; per image 71 of 72 against 19, 81 of 84 against 19, ... as (x, y) never fewer than 140 of 158'
+- 'origin 1: neither the files nor the record say, the numbers (5.7474 to 1022.3) fit all three conventions and the
+  masks cannot tell half a pixel apart (1,692 points on a cell under each). The numbers themselves do: 1,760 of the
+  1,768 points have BOTH numbers, to the last digit written, at 0.5 + (k + 0.5) * 1024/683 for a whole k (7.2467,
+  8.746, 11.745, ...). Those are the centres of the 683 screen pixels on which the 1024 image pixels were shown
+  when the image reaches from 0.5 to 1024.5, which is MATLAB''s image axes, pixel centres at 1..1024: the points
+  are clicks on a MATLAB figure at 66.7 % zoom. Under an image reaching from 0 to 1024 (origin 0.5) or from -0.5
+  to 1023.5 (origin 0) not one of the 1,760 is on the screen lattice, and 683 is the only screen size from 300 to
+  2048 that fits. The other 8 points (3 files) are whole numbers written with two decimals (553.00 441.00), added
+  some other way; 7 of them are on a cell. The files also look MATLAB-written (at most five significant digits, CRLF), and
+  the sister deposit zenodo-344888 (the same file naming, DS06_NN_gt.tif and lmk_centers_NN.txt) holds MATLAB dot annotations counted from 1. So a number v
+  is pixel floor(v - 0.5) counted from 0: "44.728 58.222" is column 44 and row 57. Against the centroids of the
+  1,541 mask components that hold exactly one point and do not touch the border, the points lie on average 2.1
+  pixels right and 1.4 below under origin 0, 1.1 and 0.4 under origin 1 (standard error 0.07): the clicks are not
+  centred well enough for that to decide, but origin 1 is the nearest'
+- 'label_key unknown-cell-points: annotations.source is unknown -> unknown; the points mark the centres of yeast
+  cells -> cell; record encoding points-table -> points. segmentation_type instance: each point holds its own id,
+  its 1-based line number in its file (ids restart in every plane); the binding schema has no points type. 0 means
+  no centre here. No two points of a file share a pixel, so all 1,768 are in the label'
+- 'voxel size: none; record voxel_size_nm is null. (DS01_NN.tif carry an ImageJ calibration of 9.351037 pixels per
+  micron, 106.94 nm per pixel, which tiff-series-http does not report; the tables state none)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'
