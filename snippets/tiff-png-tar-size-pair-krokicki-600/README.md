@@ -236,6 +236,10 @@ What was checked on the data:
   for the two labels of each, 427,819,008 bytes fetched, 7 min 35 s (the host gave about 1 MB/s that day). Its
   11 warnings are all `dtype uint8 is not the record's ['uint16']`, on the uint8 raws and masks: the record
   measured one ImageXpress image and one mask.
+- **`harness crop --n 4`** (seed 1) of the example binding: 4 crops made, none rejected, 456,130,560 bytes,
+  8 min 16 s; all four lie on plane 0 of the 2960 x 2960 group, and `harness preview` draws the outlines of the
+  nuclei mask on the nuclei of the raw. `harness verify` finds one thing on each crop, `crop.json has no
+  licence`: the record block of the issue names none.
 - On a synthetic tar (TIFFs in strips, tiles, LZW, zlib, big-endian 16 bit, separate planes, RGB; PNGs grey,
   RGB, RGBA; files out of name order; AppleDouble files; GNU and pax long names; a server that ignores Range)
   every region read equals the same region of the arrays the files were written from, and each error above was
