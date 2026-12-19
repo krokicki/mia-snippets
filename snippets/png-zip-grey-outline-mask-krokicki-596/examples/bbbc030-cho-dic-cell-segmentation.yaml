@@ -1,0 +1,47 @@
+record: bbbc030-cho-dic-cell-segmentation
+record_commit: 19f1ef522827ab0ad90512a48e1a5b58b69fba3d
+snippets_commit: 87ec0e8eff4fd9e23532e2d8590363c5bb2001ae
+raw:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC030/images.zip::images/cho*.png
+  params: {}
+labels:
+- snippet: png-zip-grey-outline-mask-krokicki-596
+  urls:
+  - https://data.broadinstitute.org/bbbc/BBBC030/ground_truth.zip::ground_truth/cho*.png
+  params:
+    curve_values: [191, 255]
+    max_gap: 4
+    pair_urls:
+    - https://data.broadinstitute.org/bbbc/BBBC030/images.zip::images/cho*.png
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: png-zip-grey-glob-krokicki-92 reads the 60 RGB PNGs (three equal samples) as zyx (60,1032,1376) uint8; glob
+  anchored at images/ because the zip also holds __MACOSX/._cho*.png sidecars; no voxel size (record voxel_size_nm
+  null)'
+- 'label: the ground-truth PNGs are outlines, not filled masks (issue 596): 8-bit grey, canvas 0, a hand-drawn curve
+  about one pixel wide around each cell, 1224 to 4756 curve pixels a file (0.09 to 0.34 % of the plane). The label
+  wanted is the cells, so png-zip-grey-outline-mask-krokicki-596 fills the curves: uint8 zyx (60,1032,1376), 1 on
+  and inside every curve, 0 outside. Filled, the 60 planes hold 0.0108 to 0.0414 of their pixels as cell, in 6 to 22
+  pieces each (measured on all 60 files); the fill of nine planes was looked at over the DIC images (cho01, 04, 07,
+  08, 19, 36, 42, 45, 46) and covers the cells.'
+- 'curve_values [191, 255]: 59 files store {0, 255} only. cho01.png stores {0: 1417007, 191: 1, 255: 3024}; its one
+  pixel of 191 is at (y 496, x 110) with a 255 pixel above it and one to its right, a pixel of the curve of a cell,
+  so 191 is named as a curve value. canvas is the default 0.'
+- 'max_gap 4: ten of the 60 files hold one curve each that the annotator left open away from the image border,
+  with both ends facing each other across a gap: 1 pixel in cho06, 13, 19, 40, 42, 46, 52, 57 and 4 pixels in
+  cho45 (ends at (858, 934) and (863, 939)) and cho60 ((644, 1307) and (649, 1310)). With the default 0 these ten
+  planes raise; at 4 every one closes and its cell is filled (1435 to 5635 pixels more per file), and no other
+  curve is touched, since only open curves are joined. No file has a wider gap, so nothing is left open.'
+- 'max_spur default 8: after the joins, the curve pixels that enclose nothing are 0 to 19 a file, in pieces of at
+  most 4 pixels (outer pixels of thick corners); the smallest piece of an open curve is 24 pixels.'
+- 'border: in cho01, 04, 07, 36 and 42 the curve of a cell ends on the image border (7 cells, 265 to 1437 enclosed
+  pixels); the snippet closes them with the border. In the other border cells the curve is drawn along the border.'
+- 'pair_urls: the raw urls as bound above. Label plane k is ground_truth/<stem>.png for raw plane k images/<stem>.png
+  (record alignment_notes: same file name in images/ and ground_truth/); the snippet checks that the 60 stems
+  cho01..cho60 pair one to one, same 1032x1376 grid.'
+- 'label_key manual_gt-cell-semantic: annotations.source manual, class cell (record: hand-segmented cell contours),
+  one class filled as a binary mask -> semantic'

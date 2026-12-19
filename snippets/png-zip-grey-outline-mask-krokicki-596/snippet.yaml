@@ -1,0 +1,14 @@
+name: png-zip-grey-outline-mask-krokicki-596
+spec_version: 1
+summary: Hand-drawn object outlines in 8-bit grey PNGs (closed curves about one pixel wide, all in the same stored value, on a canvas of another), one file per z plane from zip members or an HTTP directory chosen by glob, read as a filled binary mask - uint8 zyx, 1 on every curve and on everything a curve encloses, 0 outside. The image border closes a curve it cuts. A curve left open away from the border raises with its ends and the width of each gap, and `max_gap` joins ends by a straight line; a stored value the binding does not name raises with the file's values. Not for outlines in a colour or value per object, nor for filled masks.
+formats: [png]
+containers: [zip, http]
+params:
+  curve_values: {type: list, required: false, doc: "always needed: the stored values (0..255) of the curve pixels, e.g. [255]. Left out or unfit, the open raises with the values the first file stores and their pixel counts. A file holding a value that curve_values and canvas do not name raises at read with its values, where the unnamed ones lie and how many of their pixels touch a curve: a value on a curve belongs here; reason required in binding"}
+  canvas: {type: int, required: false, doc: "the stored value of the pixels no curve is drawn on (the value nearly every pixel has); default 0. Reason required in binding"}
+  max_gap: {type: int, required: false, doc: "the widest gap, in pixels, that is closed by a straight line from the free end of an open curve to the nearest other curve pixel or to the image border; default 0, nothing is joined. A read that meets an open curve raises with its ends and each gap's width, and names the max_gap that joins them. Only curves that are open are touched. Reason required in binding"}
+  max_spur: {type: int, required: false, doc: "the longest connected piece of curve pixels, in pixels, that may enclose nothing (a spur, the outer pixel of a thick corner); default 8. A longer piece is an open curve: its ends are joined within max_gap, or the read raises. Reason required in binding"}
+  pair_urls: {type: list, required: false, doc: "the urls (globs included) of the array this one pairs with, exactly as that array's binding lists them. Plane k is then the file whose stem (name without folders and extension) equals the stem of file k of pair_urls, instead of the k-th file by sorted name, and the open fails unless the stems pair one to one. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [bbbc030-cho-dic-cell-segmentation]
+supersedes: null
