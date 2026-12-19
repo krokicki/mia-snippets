@@ -1,0 +1,123 @@
+record: s-biad2809-micronuclei-fluorescence
+record_commit: 1a38c86f8e8ec66da9195a58ece638a7334e1d34
+snippets_commit: f4d2b49539ed67e9f725f3cc9b8e9285e33bcf3f
+raw:
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # raw 0: ImageXpress, IXMtest_*
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/images/*.tif", start: 317212672, count: 121, size: [520, 696], dtype: uint16, planes: 77}
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # raw 1: 2023-05-31_misc-5 .. misc-11
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/images/*.tif", start: 317212672, count: 121, size: [1024, 1024], dtype: uint8, planes: 7}
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # raw 2: 2022-03-18_RPE1-3 .. 2022-05-27_RPE1-3
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/images/*.tif", start: 317212672, count: 121, size: [768, 869], dtype: uint8, planes: 13}
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # raw 3: 2022-05-27_RPE1-2197 .. 2022-10-14_U2OS-10
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/images/*.tif", start: 317212672, count: 121, size: [768, 869], dtype: uint16, planes: 7}
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # raw 4: 2023-05-31_misc-1 .. misc-3
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/images/*.tif", start: 317212672, count: 121, size: [512, 512], dtype: uint8, planes: 3}
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # raw 5: 20X tiles, *_Tile-<n>
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/images/*.tif", start: 317212672, count: 121, size: [2960, 2960], dtype: uint16, planes: 12}
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # raw 6: C1-20X tiles
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/images/*.tif", start: 317212672, count: 121, size: [2720, 2720], dtype: uint16, planes: 2}
+labels:
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # nuclei_masks of raw 0
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/nuclei_masks/*.tif", start: 1536, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [520, 696], pair_dtype: uint16, planes: 77}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # mn_masks of raw 0
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/mn_masks/*.png", start: 639097344, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [520, 696], pair_dtype: uint16, planes: 77}
+    pairs_with: 0
+    label_key: manual_gt-micronucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # nuclei_masks of raw 1
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/nuclei_masks/*.tif", start: 1536, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [1024, 1024], pair_dtype: uint8, planes: 7}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # mn_masks of raw 1
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/mn_masks/*.png", start: 639097344, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [1024, 1024], pair_dtype: uint8, planes: 7}
+    pairs_with: 1
+    label_key: manual_gt-micronucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # nuclei_masks of raw 2
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/nuclei_masks/*.tif", start: 1536, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [768, 869], pair_dtype: uint8, planes: 13}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # mn_masks of raw 2
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/mn_masks/*.png", start: 639097344, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [768, 869], pair_dtype: uint8, planes: 13}
+    pairs_with: 2
+    label_key: manual_gt-micronucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # nuclei_masks of raw 3
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/nuclei_masks/*.tif", start: 1536, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [768, 869], pair_dtype: uint16, planes: 7}
+    pairs_with: 3
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # mn_masks of raw 3
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/mn_masks/*.png", start: 639097344, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [768, 869], pair_dtype: uint16, planes: 7}
+    pairs_with: 3
+    label_key: manual_gt-micronucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # nuclei_masks of raw 4
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/nuclei_masks/*.tif", start: 1536, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [512, 512], pair_dtype: uint8, planes: 3}
+    pairs_with: 4
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # mn_masks of raw 4
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/mn_masks/*.png", start: 639097344, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [512, 512], pair_dtype: uint8, planes: 3}
+    pairs_with: 4
+    label_key: manual_gt-micronucleus-semantic
+    segmentation_type: binary
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # nuclei_masks of raw 5
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/nuclei_masks/*.tif", start: 1536, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [2960, 2960], pair_dtype: uint16, planes: 12}
+    pairs_with: 5
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # mn_masks of raw 5
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/mn_masks/*.png", start: 639097344, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [2960, 2960], pair_dtype: uint16, planes: 12}
+    pairs_with: 5
+    label_key: manual_gt-micronucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # nuclei_masks of raw 6
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/nuclei_masks/*.tif", start: 1536, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [2720, 2720], pair_dtype: uint16, planes: 2}
+    pairs_with: 6
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  - snippet: tiff-png-tar-size-pair-krokicki-600    # mn_masks of raw 6
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/809/S-BIAD2809/Files/annotated_mn_datasets.tar.gz"]
+    params: {members: "annotated_mn_datasets/train/mn_masks/*.png", start: 639097344, count: 121, pair: "annotated_mn_datasets/train/images/*.tif", pair_start: 317212672, pair_count: 121, pair_size: [2720, 2720], pair_dtype: uint16, planes: 2}
+    pairs_with: 6
+    label_key: manual_gt-micronucleus-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-png-tar-size-pair-krokicki-600: the record's one data URL is a plain, uncompressed tar despite its .tar.gz name (record notes; its first 512 bytes are a tar header). Per split it holds three folders of equally named files, images/<name>.tif (raw), nuclei_masks/<name>.tif and mn_masks/<name>.png, and one folder mixes images of seven sizes and types that no name glob separates. This snippet reads TIFF and PNG members in one plane order, chooses a group by size and dtype, and takes a label's files by the names of its raw's group. tiff-tar-glob-i560 has no size or dtype param and reads no PNG; jpeg-png-tar-size-glob-krokicki-299 reads no TIFF and orders names as text (issue 600, what fails)"
+  - "this example binds the train split whole: the seven groups its images fall into, each with its nuclei mask and its micronucleus mask, 21 arrays. validation and test bind the same way from their own folders (README, 'Example'); they are left out to keep the example at 0.43 GB a job"
+  - "members, start, count: the snippet's listing (the binding without members) gave 'annotated_mn_datasets/train/nuclei_masks/' (121 files: 121 .tif; first header at byte 1536), 'annotated_mn_datasets/train/images/' (121 files: 121 .tif; first header at byte 317212672) and, listed on from byte 639097344, 'annotated_mn_datasets/train/mn_masks/' (121 files: 121 .png; first header at byte 639097344). start is the folder's first header, count its 121 files, so each walk covers exactly one folder; every array of a folder has the same three, so the 21 arrays share three walks"
+  - "size, dtype, planes of the raws: the group list the snippet raises for members annotated_mn_datasets/train/images/*.tif without size: size [520, 696] dtype uint16 planes 77; [768, 869] uint8 13; [2960, 2960] uint16 12; [768, 869] uint16 7; [1024, 1024] uint8 7; [512, 512] uint8 3; [2720, 2720] uint16 2 (121 files). dtype is needed because the 768 x 869 files are of two types; it is given for every array so that each names its group in full. One array per group: files of differing size are not padded into one array"
+  - "pair, pair_start, pair_count, pair_size, pair_dtype of the labels: the raw array's members, start, count, size and dtype. A label's planes are the files of its own folder that carry the names (without folder and extension) of that raw group, in the raw's plane order; the snippet refuses unless the label folder and the image folder hold the same 121 names, which they do. This is what pairs plane k of a label with plane k of its raw: the names have unpadded numbers (2023-05-31_misc-5 .. misc-11, RPE1-3 .. RPE1-2198, Tile-5 .. Tile-150), and the snippet orders them with digit runs as numbers for the TIFF and the PNG folder alike (misc-5 before misc-10)"
+  - "planes: the group's number of files as the group list states it, for the raw and both its labels: a tar that changed raises instead of shifting z"
+  - "the masks' types differ from their raw's and are the files' own (measured on every file of the tar, README): for the uint16 groups 520 x 696, 2960 x 2960 and 2720 x 2720 both masks are uint16 with ids 0..n (nuclei_masks TIFF, mn_masks 16-bit PNG); for the groups 768 x 869 (uint8 and uint16 raw), 1024 x 1024 and 512 x 512 both masks are uint8 with the two values 0 and 255. A label chosen by its own size and dtype could not follow the raw's groups: the uint8 and the uint16 768 x 869 raws both have uint8 masks"
+  - "label keys and segmentation_type: annotations.source manual -> manual_gt. Where the masks hold ids (raws 0, 5, 6) nuclei_masks is manual_gt-nucleus-instance and mn_masks manual_gt-micronucleus-instance, segmentation_type instance (record technical.arrays: consecutive ids; the same holds for the mn_masks PNGs, 0..39 in the 520 x 696 group). Where the masks hold 0 and 255 (raws 1 to 4) they are foreground masks without ids: manual_gt-nucleus-semantic and manual_gt-micronucleus-semantic, segmentation_type binary"
+  - "smoke warns that uint8 arrays are not the record's uint16: the record measured one ImageXpress image and one mask; the folders also hold uint8 images (768 x 869, 1024 x 1024, 512 x 512) and uint8 masks, as the group list and the files show. The record's shape (520, 696) is the first group's and says shape_varies"
+  - "z is the order of the files of a group, a stack of independent 2D fields of view (record dimensionality 2D), not a depth"
+  - "voxel size: none; the record found none (voxel_size_nm null) and the snippet takes none from TIFF or PNG resolution fields"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
