@@ -1,0 +1,48 @@
+record: s-biad1458-pig-rbc-deformability-classes
+record_commit: 1a38c86f8e8ec66da9195a58ece638a7334e1d34
+snippets_commit: f4d2b49539ed67e9f725f3cc9b8e9285e33bcf3f
+raw:
+  # raw 0: data/0-0.3/ (hard), 574 crops, zcyx (574, 3, 61, 48) uint8
+  - snippet: jpeg-tiles-canvas-glob-krokicki-58
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/458/S-BIAD1458/Files/Red%20blood%20cell%20differential%20image%20data/data/0-0.3/::*.jpg"]
+    params: {canvas: [61, 48]}
+  # raw 1: data/0.3-0.6/ (deformable), 929 crops, zcyx (929, 3, 70, 46) uint8
+  - snippet: jpeg-tiles-canvas-glob-krokicki-58
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/458/S-BIAD1458/Files/Red%20blood%20cell%20differential%20image%20data/data/0.3-0.6/::*.jpg"]
+    params: {canvas: [70, 46]}
+  # raw 2: data/0.6-1/ (soft), 506 crops, zcyx (506, 3, 69, 48) uint8
+  - snippet: jpeg-tiles-canvas-glob-krokicki-58
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/458/S-BIAD1458/Files/Red%20blood%20cell%20differential%20image%20data/data/0.6-1/::*.jpg"]
+    params: {canvas: [69, 48]}
+labels:
+  # the class of raw 0: 0-0.3 (hard) = 1 over each crop's own height x width, 0 beyond; zyx (574, 61, 48) uint8
+  - snippet: jpeg-glob-folder-class-canvas-krokicki-601
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/458/S-BIAD1458/Files/Red%20blood%20cell%20differential%20image%20data/data/0-0.3/::*.jpg"]
+    params: {canvas: [61, 48], classes: {"0-0.3": 1, "0.3-0.6": 2, "0.6-1": 3}}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 1: 0.3-0.6 (deformable) = 2; zyx (929, 70, 46) uint8
+  - snippet: jpeg-glob-folder-class-canvas-krokicki-601
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/458/S-BIAD1458/Files/Red%20blood%20cell%20differential%20image%20data/data/0.3-0.6/::*.jpg"]
+    params: {canvas: [70, 46], classes: {"0-0.3": 1, "0.3-0.6": 2, "0.6-1": 3}}
+    pairs_with: 1
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  # the class of raw 2: 0.6-1 (soft) = 3; zyx (506, 69, 48) uint8
+  - snippet: jpeg-glob-folder-class-canvas-krokicki-601
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/458/S-BIAD1458/Files/Red%20blood%20cell%20differential%20image%20data/data/0.6-1/::*.jpg"]
+    params: {canvas: [69, 48], classes: {"0-0.3": 1, "0.3-0.6": 2, "0.6-1": 3}}
+    pairs_with: 2
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-tiles-canvas-glob-krokicki-58 for the raw, as in the issue's draft: the deposit is loose JPEG files in three HTTP directory indexes (harness list: data/0-0.3/, data/0.3-0.6/, data/0.6-1/), and the record says shape_varies (37x27, 42x32, 45x32 in three probes); that snippet reads JPEGs of differing size from a directory glob, one image per z plane, RGB as c, each image unchanged in the centre of a canvas with 0 around it. The stacking readers (jpeg-bmp-tiles-glob, image-tiles-glob-i403) need one shape for all files"
+  - "one raw per class folder, each a glob <dir url>/::*.jpg: a directory glob does not cross folders, and one array per folder keeps the three strain classes apart (0-0.3 hard, 0.3-0.6 deformable, 0.6-1 soft, per the record)"
+  - "canvas per folder, on the raw and on its label alike: the largest height and the largest width among the folder's files, measured from the JPEG frame header of every file. jpeg-tiles-canvas-glob-krokicki-58 stated them in the issue and this snippet, bound without canvas, states the same: 0-0.3: 574 files, heights 26 to 61, widths 21 to 48, canvas [61, 48]; 0.3-0.6: 929 files, heights 29 to 70, widths 22 to 46, canvas [70, 46]; 0.6-1: 506 files, heights 33 to 69, widths 24 to 48, canvas [69, 48]. 574 + 929 + 506 = 2009, the record's n_items"
+  - "jpeg-glob-folder-class-canvas-krokicki-601 for the labels, one per raw, on the raw's url and canvas: the record's only annotation is an image-level class given by the folder name (alignment_notes: 'image-level class label from the parent folder'; sample.description: 'the class is the folder name, there is no label file'). The snippet expands the same glob in the same sorted-name order, so plane k of a label is the file of plane k of its raw, and it holds the folder's id over the image's own height x width, read from the JPEG frame header, at the place the raw's reader puts the image (row (H - h) // 2, column (W - w) // 2) and 0 over the raw's fill"
+  - "classes {'0-0.3': 1, '0.3-0.6': 2, '0.6-1': 3}, the same mapping on the three labels: the folder names in the order of the strain ranges the record gives (0-0.3 hard, 0.3-0.6 deformable, 0.6-1 soft; strain (a-a0)/a0 under dielectrophoretic stretching), ids as the issue proposes. The snippet takes the id of the folder each file lies in, so no label can carry another folder's id"
+  - "label_key unknown-cell-semantic, segmentation_type semantic (as the match agent's report gives them): the record does not say who assigned the classes or how, hence unknown; the label is one class per crop of a single cell, painted over the crop's whole height x width. It is a class of the whole crop, not an outline of the cell: the corners of a crop carry the id too"
+  - "z is a stack of independent single-cell crops in file-name order, not depth; the record is 2D and has no time"
+  - "voxel size: none; the JPEGs carry no calibration and the record's voxel_size_nm is null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"
