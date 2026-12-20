@@ -1,0 +1,80 @@
+record: s-biad2419-klf4-locus-single-locus-tracking
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 22cd121ebec7accef5e941885f749a7e620b079c
+raw:
+- snippet: stk-stream-trackmate-tracks-points-i1420
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/419/S-BIAD2419/Files/Stream_acquisitions/DCONC7_040824_30G_100ms_01.stk
+  params: {}
+- snippet: stk-stream-trackmate-tracks-points-i1420
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/419/S-BIAD2419/Files/Stream_acquisitions/R23G9_070924_30G_100ms_20.stk
+  params: {}
+- snippet: stk-stream-trackmate-tracks-points-i1420
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/419/S-BIAD2419/Files/Stream_acquisitions/EpiLCs_R23G9_160924_30G_100ms_24.stk
+  params: {}
+labels:
+- snippet: stk-stream-trackmate-tracks-points-i1420
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/419/S-BIAD2419/Files/Tracks/DCONC7_040824_30G_100ms_01_Tracks.Gauss.xml
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/419/S-BIAD2419/Files/Stream_acquisitions/DCONC7_040824_30G_100ms_01.stk
+  params: {}
+  pairs_with: 0
+  label_key: unknown-genomic_locus-points
+  segmentation_type: instance
+- snippet: stk-stream-trackmate-tracks-points-i1420
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/419/S-BIAD2419/Files/Tracks/R23G9_070924_30G_100ms_20_Tracks.Gauss.xml
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/419/S-BIAD2419/Files/Stream_acquisitions/R23G9_070924_30G_100ms_20.stk
+  params: {}
+  pairs_with: 1
+  label_key: unknown-genomic_locus-points
+  segmentation_type: instance
+- snippet: stk-stream-trackmate-tracks-points-i1420
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/419/S-BIAD2419/Files/Tracks/EpiLCs_R23G9_160924_30G_100ms_24_Tracks.Gauss.xml
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/419/S-BIAD2419/Files/Stream_acquisitions/EpiLCs_R23G9_160924_30G_100ms_24.stk
+  params: {}
+  pairs_with: 2
+  label_key: unknown-genomic_locus-points
+  segmentation_type: instance
+reasons:
+- 'stk-stream-trackmate-tracks-points-i1420 for raw and label, in place of the draft''s tiff-zip-member-timepoint-dtype-i1147
+  and trackmate-xml-spot-polygons-frame-i1017 with t: 0: the record is 2D+t and is bound whole. Each stream is one
+  tyx array [1000, 512, 512] uint16, frame i being plane i of the .stk, and its track document one tyx uint32
+  label on the same grid. No params: the snippet has none.'
+- 'The planes are frames in the order taken because the file says so, which the snippet checks at open: UIC2Tag
+  gives every plane a z distance of 0 and a creation time 100 or 101 ms after the one before (100,582 ms from
+  plane 0 to plane 999), UIC3Tag one wavelength. The .stk is read by range: 2.44 MB at open (the first block, and
+  the IFD and UIC tags in the last 1.4 MB), then the rows of the plane a box touches; the 525.7 MB file is never
+  fetched whole.'
+- 'Three of the 1,031 acquisitions are bound, one of each kind found: DCONC7_040824_30G_100ms_01, the record''s
+  sample (one particle, 967 detections, t 0..967); R23G9_070924_30G_100ms_20, whose document has 7 particles
+  (t 0..339, 431..491, 521..576, 580..696, 698..766, 768..906, 919..999); EpiLCs_R23G9_160924_30G_100ms_24, an
+  epiblast-like cell stream of the longer file kind (525,689,313 bytes against 525,684,313; one particle, 998
+  detections). The other 1,028 are bound the same way, one raw and one label per stem.'
+- 'pairing by stem: a label''s urls are Tracks/<stem>_Tracks.Gauss.xml and Stream_acquisitions/<stem>.stk (record
+  alignment_notes; the two folders hold the same 1,031 stems), pairs_with the raw of that .stk. The snippet takes
+  the .stk for the grid only (its header) and refuses a document named for another stem, since every stream has
+  the same shape and a wrong pair would pass the shape check.'
+- 'label: frame i holds the detections with t == i, each marking one pixel, column floor(x + 0.5) and row
+  floor(y + 0.5), with the 1-based place of its <particle> in the document; a frame without a detection is
+  empty (the sample has 967 detections on 1000 frames). Measured on the pixels of the three bound streams
+  (snippet README): the spot''s centroid in plane t + k is nearest the detection of t at k = 0 (rms 0.35, 1.05
+  and 0.32 pixel, against 0.68 to 1.69 at k = +-1), with a mean offset below 0.13 pixel, so t is the 0-based
+  plane and a pixel''s centre is at its index; the raw under the marks is brighter with x as the column than
+  with x as the row.'
+- 'segmentation_type instance: a marked pixel holds its particle''s number, the same on every frame the particle
+  is detected on; 0 is no detection. A track that broke has a number per piece (the 7 particles of
+  R23G9_070924_30G_100ms_20 share no frame): the document does not say which pieces are one locus.'
+- 'label_key unknown-genomic_locus-points, kept from the draft: annotations.source mixed -> unknown; class
+  genomic_locus from the record''s description (single ANCHOR3-labelled genomic loci); positions without an
+  extent -> points. The documents say only from="TrackMate v7.13.2" and that the positions are Gaussian-refined
+  (their name); for a human to confirm.'
+- 'voxel size: the snippet reports 64.9 nm, what the files state (UIC1Tag XCalibration and YCalibration 649/10000
+  um, SpatialCalibration on). The record''s 67 nm is from the study''s text ("pixel size = 67 nm").'
+- 'expected smoke warnings: "label N: dtype uint32 is not the record''s [unknown]" for each label. The record
+  describes the documents as tables of unknown dtype; the marked numbers are uint32.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

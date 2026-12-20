@@ -1,0 +1,12 @@
+name: tiff-height-maps-surface-label-i1631
+spec_version: 1
+summary: "Height maps z = h(y, x), one single-plane grey TIFF per surface (float or integer, OME-TIFF or plain; plain URLs or zip members), as one zyx label on the planes of the stack the surfaces were traced in: voxel (z, y, x) is i where surface i (the i-th url, counted from 1) lies in plane z at (y, x), 0 elsewhere, uint8, one voxel thick. The number of z planes is that of another TIFF stack (params.grid, normally the raw the label pairs with, whose y and x sizes are checked) or params.planes. A height v is plane floor(v + 1/2) - base: the nearest plane, a height midway between two planes (27.5) taking the deeper one; base 0 (default) reads a height as a plane index, base 1 as a slice number counted from 1. A height of 0 and NaN are no surface. Where two surfaces fall on one voxel the later url keeps it. A height that is no plane of the stack raises at the read. Only headers are read at open; a read decodes, once, the strips of each map that hold the rows asked for."
+formats: [tiff, ome-tiff]
+containers: [http, zip]
+params:
+  grid: {type: str, required: false, doc: "url (plain, or <zip url>::<member>) of the TIFF z stack the surfaces lie in, normally the raw this label pairs with (the url of that raw in the binding). The array gets that file's number of z planes, and open raises unless the maps have its y and x sizes. Only its header and IFDs are read. One of grid and planes is needed: a height map does not say how deep its stack is, and open raises without them, listing each map's yx size and dtype. Reason required in binding"}
+  planes: {type: int, required: false, doc: "the number of z planes of the stack, where it is not a TIFF that grid can name: the z size smoke reports for the raw this label pairs with. Not together with grid. Reason required in binding"}
+  base: {type: int, required: false, doc: "the height of the first plane of the stack: 0 (default) where a height is the index of a plane (array[z=v]), 1 where planes are counted from 1 as ImageJ numbers its slices (array[z=v-1]). A wrong base puts every surface one plane off; a read raises, with the range of the heights, when a height then falls outside the stack. Reason required in binding when 1"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-6376566-zellige-drosophila-pupa-surface-height-maps]
+supersedes: null

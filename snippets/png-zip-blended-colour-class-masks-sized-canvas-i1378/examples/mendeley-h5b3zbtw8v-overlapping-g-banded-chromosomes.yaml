@@ -1,0 +1,223 @@
+record: mendeley-h5b3zbtw8v-overlapping-g-banded-chromosomes
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: dcafb8f8d05015b1836702d64d5e728a7974a200
+raw:
+- snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/2
+  params:
+    array: pictures
+    glob: Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset_PNG
+      format/Images/[0-9]*.png
+    masks: &id001
+    - /Images/
+    - /Labels/
+    canvas: &id002
+    - 128
+    - 128
+    skip_larger: true
+    count: 61
+    fill: 255
+- snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/2
+  params:
+    array: pictures
+    glob: Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset_PNG
+      format/Images/[0-9]*.png
+    masks: *id001
+    canvas: &id003
+    - 192
+    - 192
+    skip_fitting: &id004
+    - 128
+    - 128
+    skip_larger: true
+    count: 243
+    fill: 255
+- snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/2
+  params:
+    array: pictures
+    glob: Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset_PNG
+      format/Images/[0-9]*.png
+    masks: *id001
+    canvas: &id005
+    - 256
+    - 256
+    skip_fitting: &id006
+    - 192
+    - 192
+    skip_larger: true
+    count: 151
+    fill: 255
+- snippet: png-tiff-jpeg-zip-mask-sized-canvas-i1181
+  urls:
+  - https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/2
+  params:
+    array: pictures
+    glob: Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset_PNG
+      format/Images/[0-9]*.png
+    masks: *id001
+    canvas: &id007
+    - 364
+    - 363
+    skip_fitting: &id008
+    - 256
+    - 256
+    count: 45
+    fill: 255
+labels:
+- snippet: png-zip-blended-colour-class-masks-sized-canvas-i1378
+  urls:
+  - https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/2
+  params:
+    glob: Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset_PNG
+      format/Images/[0-9]*.png
+    masks: *id001
+    canvas: *id002
+    skip_larger: true
+    count: 61
+    colours:
+    - - 255
+      - 0
+      - 0
+    - - 0
+      - 255
+      - 0
+    - - 0
+      - 0
+      - 255
+    background:
+    - 255
+    - 255
+    - 255
+  pairs_with: 0
+  label_key: manual_gt-chromosome-semantic
+  segmentation_type: semantic
+- snippet: png-zip-blended-colour-class-masks-sized-canvas-i1378
+  urls:
+  - https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/2
+  params:
+    glob: Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset_PNG
+      format/Images/[0-9]*.png
+    masks: *id001
+    canvas: *id003
+    skip_fitting: *id004
+    skip_larger: true
+    count: 243
+    colours:
+    - - 255
+      - 0
+      - 0
+    - - 0
+      - 255
+      - 0
+    - - 0
+      - 0
+      - 255
+    background:
+    - 255
+    - 255
+    - 255
+  pairs_with: 1
+  label_key: manual_gt-chromosome-semantic
+  segmentation_type: semantic
+- snippet: png-zip-blended-colour-class-masks-sized-canvas-i1378
+  urls:
+  - https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/2
+  params:
+    glob: Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset_PNG
+      format/Images/[0-9]*.png
+    masks: *id001
+    canvas: *id005
+    skip_fitting: *id006
+    skip_larger: true
+    count: 151
+    colours:
+    - - 255
+      - 0
+      - 0
+    - - 0
+      - 255
+      - 0
+    - - 0
+      - 0
+      - 255
+    background:
+    - 255
+    - 255
+    - 255
+  pairs_with: 2
+  label_key: manual_gt-chromosome-semantic
+  segmentation_type: semantic
+- snippet: png-zip-blended-colour-class-masks-sized-canvas-i1378
+  urls:
+  - https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/2
+  params:
+    glob: Overlapping and touching G banded chromosome dataset/Overlapping and touching G banded chromosome dataset_PNG
+      format/Images/[0-9]*.png
+    masks: *id001
+    canvas: *id007
+    skip_fitting: *id008
+    count: 45
+    colours:
+    - - 255
+      - 0
+      - 0
+    - - 0
+      - 255
+      - 0
+    - - 0
+      - 0
+      - 255
+    background:
+    - 255
+    - 255
+    - 255
+  pairs_with: 3
+  label_key: manual_gt-chromosome-semantic
+  segmentation_type: semantic
+reasons:
+- 'URL: the whole-dataset archive https://data.mendeley.com/public-api/zip/h5b3zbtw8v/download/2 is the match agent''s
+  (the issue''s draft), not from record.yaml, whose data.download_url is the landing page and whose two sample URLs
+  are single files; a record fix is pending. It redirects to a signed S3 address that is valid for 300 s, so every
+  job starts from the data.mendeley.com URL. The harness lists and range-reads it.'
+- 'Raws: png-tiff-jpeg-zip-mask-sized-canvas-i1181, array pictures, as in the issue''s draft (RGBA pictures with
+  R = G = B read as one grey value, zyx uint8; record imaging.channels 1 and the note ''grey crops stored as RGBA''),
+  but as four size classes instead of one [364, 363] canvas, of which 76% would be fill: the 500 pictures are 62
+  to 364 high and 42 to 363 wide (482 different sizes, listed by either snippet''s error when canvas is absent).'
+- 'canvas, skip_larger, skip_fitting: canvas [128, 128] with skip_larger holds the 61 pictures that fit 128x128
+  (34% fill); [192, 192] with skip_fitting [128, 128] and skip_larger the 243 that fit 192x192 and not 128x128 (36%
+  fill); [256, 256] with skip_fitting [192, 192] and skip_larger the 151 that fit 256x256 and not 192x192 (36% fill);
+  [364, 363] with skip_fitting [256, 256] the remaining 45 (47% fill; 364 and 363 are the largest height and width,
+  Images/332.png). Every picture is in exactly one array, and the four counts sum to the record''s data.n_items
+  500.'
+- 'count 61, 243, 151, 45: the planes each class opens with (smoke''s shapes), so a changed zip fails at open instead
+  of shifting z.'
+- 'masks [''/Images/'', ''/Labels/'']: Labels/<n>.png pairs with Images/<n>.png by equal name (record alignment_notes;
+  the zip lists both folders with the same 500 names). Both snippets take the sizes from the Labels headers; the
+  label snippet checks each mask against its picture''s PNG header when it reads it.'
+- 'glob .../Images/[0-9]*.png: the 500 pictures 001.png to 500.png; planes are in the order of the names with digit
+  runs as numbers, in the raw and in its label alike.'
+- 'fill 255 (raws): the pictures'' background is light (record value_range 10-255), so 255 continues it; it is not
+  data.'
+- 'Labels: png-zip-blended-colour-class-masks-sized-canvas-i1378 with the glob, masks, canvas, skip_larger, skip_fitting
+  and count of the raw it pairs with, so plane k of both is one picture, placed alike (centred, 0 around the mask).'
+- 'colours [[255, 0, 0], [0, 255, 0], [0, 0, 255]] and background [255, 255, 255]: record technical.arrays[1].classes:
+  white is background (id 0), red chromosome 1 (id 1), green chromosome 2 (id 2), blue the overlap region (id 3),
+  the order the record''s notes give for the deposit''s preprocessed 0-3 labels. The four colours fill 97.4% of
+  the masks'' pixels.'
+- 'Blended pixels: the masks are anti-aliased (Labels/001.png holds 419 colours); 407,631 of the 15,904,880 mask
+  pixels (2.6%; 0.9% to 15.4% of a mask) are none of the four colours. The deposit does not state how such a pixel
+  falls; the snippet reads it as the nearest of the four (Euclidean over R, G, B), which is this binding''s choice
+  and not the deposit''s. 259 pixels in 134 masks are equally near two or three class colours (greys where red,
+  green and blue meet) and go to the lowest id.'
+- 'far, reach, max_blended: left at the snippet''s defaults (240, 8, 0.5). Measured over all 500 masks outside the
+  snippet: the farthest pixel is 232.7 from its nearest listed colour (dark pixels on the border between two classes),
+  every blended pixel has a pixel of a listed colour within 7 rows and columns (99.9% within 1), no mask holds more
+  than 15.4% blended pixels, and every alpha is 255. So no read of this binding raises, and black or a fifth hue
+  would.'
+- 'label_key manual_gt-chromosome-semantic, segmentation_type semantic: the masks mark chromosomes by hand (two
+  chromosomes and their overlap) as class ids, not instances.'

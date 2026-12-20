@@ -1,0 +1,137 @@
+record: zenodo-8108445-mediterranean-pollen-detection
+record_commit: 1a38c86f8e8ec66da9195a58ece638a7334e1d34
+snippets_commit: e6b68dc5c739014617d6f399d9946730fae34b44
+raw:
+- snippet: png-yolo-boxes-zip-canvas-zero-area-i1668
+  urls: ['https://zenodo.org/records/8108445/files/MediterraneanPollenDataset_test.zip']
+  params:
+    glob: test/images/*.png
+    count: 2937
+    canvas: [3211, 3198]
+- snippet: png-yolo-boxes-zip-canvas-zero-area-i1668
+  urls: ['https://zenodo.org/records/8108445/files/MediterraneanPollenDataset_val.zip']
+  params:
+    glob: val/images/*.png
+    count: 2937
+    canvas: [3103, 3084]
+- snippet: png-yolo-boxes-zip-canvas-zero-area-i1668
+  urls: ['https://zenodo.org/records/8108445/files/MediterraneanPollenDataset_train.zip']
+  params:
+    glob: train/images/*.png
+    count: 13705
+    canvas: [3258, 3212]
+labels:
+- snippet: png-yolo-boxes-zip-canvas-zero-area-i1668
+  urls: ['https://zenodo.org/records/8108445/files/MediterraneanPollenDataset_test.zip']
+  params:
+    glob: test/images/*.png
+    count: 2937
+    canvas: [3211, 3198]
+    boxes: instance
+    classes: [Chenopodiaceae, Cupressaceae, Olea, Pinus, Urticaceae, Casuarina, Palmaceae, Plantago, Platanus, Poaceae,
+      Rumex]
+  pairs_with: 0
+  label_key: unknown-pollen_grain-instance
+  segmentation_type: instance
+- snippet: png-yolo-boxes-zip-canvas-zero-area-i1668
+  urls: ['https://zenodo.org/records/8108445/files/MediterraneanPollenDataset_test.zip']
+  params:
+    glob: test/images/*.png
+    count: 2937
+    canvas: [3211, 3198]
+    boxes: semantic
+    classes: [Chenopodiaceae, Cupressaceae, Olea, Pinus, Urticaceae, Casuarina, Palmaceae, Plantago, Platanus, Poaceae,
+      Rumex]
+  pairs_with: 0
+  label_key: unknown-pollen_grain-semantic
+  segmentation_type: semantic
+- snippet: png-yolo-boxes-zip-canvas-zero-area-i1668
+  urls: ['https://zenodo.org/records/8108445/files/MediterraneanPollenDataset_val.zip']
+  params:
+    glob: val/images/*.png
+    count: 2937
+    canvas: [3103, 3084]
+    boxes: instance
+    classes: [Chenopodiaceae, Cupressaceae, Olea, Pinus, Urticaceae, Casuarina, Palmaceae, Plantago, Platanus, Poaceae,
+      Rumex]
+  pairs_with: 1
+  label_key: unknown-pollen_grain-instance
+  segmentation_type: instance
+- snippet: png-yolo-boxes-zip-canvas-zero-area-i1668
+  urls: ['https://zenodo.org/records/8108445/files/MediterraneanPollenDataset_val.zip']
+  params:
+    glob: val/images/*.png
+    count: 2937
+    canvas: [3103, 3084]
+    boxes: semantic
+    classes: [Chenopodiaceae, Cupressaceae, Olea, Pinus, Urticaceae, Casuarina, Palmaceae, Plantago, Platanus, Poaceae,
+      Rumex]
+  pairs_with: 1
+  label_key: unknown-pollen_grain-semantic
+  segmentation_type: semantic
+- snippet: png-yolo-boxes-zip-canvas-zero-area-i1668
+  urls: ['https://zenodo.org/records/8108445/files/MediterraneanPollenDataset_train.zip']
+  params:
+    glob: train/images/*.png
+    count: 13705
+    canvas: [3258, 3212]
+    boxes: instance
+    classes: [Chenopodiaceae, Cupressaceae, Olea, Pinus, Urticaceae, Casuarina, Palmaceae, Plantago, Platanus, Poaceae,
+      Rumex]
+    zero_area_rows: 1
+  pairs_with: 2
+  label_key: unknown-pollen_grain-instance
+  segmentation_type: instance
+- snippet: png-yolo-boxes-zip-canvas-zero-area-i1668
+  urls: ['https://zenodo.org/records/8108445/files/MediterraneanPollenDataset_train.zip']
+  params:
+    glob: train/images/*.png
+    count: 13705
+    canvas: [3258, 3212]
+    boxes: semantic
+    classes: [Chenopodiaceae, Cupressaceae, Olea, Pinus, Urticaceae, Casuarina, Palmaceae, Plantago, Platanus, Poaceae,
+      Rumex]
+    zero_area_rows: 1
+  pairs_with: 2
+  label_key: unknown-pollen_grain-semantic
+  segmentation_type: semantic
+reasons: ['snippet png-yolo-boxes-zip-canvas-zero-area-i1668 in place of the draft''s png-yolo-boxes-zip-canvas-i562,
+    which it supersedes: each zip holds <split>/images/<stem>.png with <split>/labels/<stem>.txt (record layout
+    tree), the PNGs differ in shape (record shape_varies true; 1,956 shapes among the 2,937 test images, 1,932 among
+    the val ones), and one train table holds a row of width 0, on which i562 refuses to open (the issue''s error).
+    One raw per zip, each zip its own url; z is a stack of independent 2D pictures (record dimensionality 2D), not
+    depth.', 'glob <split>/images/*.png and count 2937 / 2937 / 13705 on every array: the zips'' central directories
+    list that many PNGs under <split>/images/ and as many .txt under <split>/labels/ (record layout tree and n_items
+    19579); the planes are the images in member name order.', 'canvas [3211, 3198] for test, [3103, 3084] for val,
+    [3258, 3212] for train, the same on a raw and its labels: each is the smallest canvas that holds every image
+    of its zip, as this snippet''s open without canvas named it after reading every PNG header on 2026-12-19 (test:
+    ''the 2937 images ... have 1956 shapes ... set params.canvas to [3211, 3198]'', the value the issue gives; val:
+    ''have 1932 shapes ... set params.canvas to [3103, 3084]''; train over three jobs of a 5 GB byte cap, following
+    params.measured [5373, 3195, 3140] and [10720, 3258, 3147]: ''the 13705 images ... are all measured ... set
+    params.canvas to [3258, 3212]''). The draft''s [3211, 3198] for val and train was a placeholder. Each image
+    sits unchanged at the top left of its plane and the plane beyond it is 0 in raw and label: the images are far
+    smaller than the canvas on most planes (the most frequent shapes are 2055x2303, 1943x2247, 1004x652, 1811x1286
+    and 1764x1620; the smallest probed is 441x680), so most of a plane is padding, and a crop drawn evenly over
+    it is often empty and rejected by its content.', 'RGB samples kept as c 0..2 = R, G, B (zcyx, uint8; record
+    axes yxs, channels 3): every header read was 8-bit RGB (a grey one would have raised). Voxel size None: neither
+    the PNGs nor the tables state one (record voxel_size_nm null).', 'the labels take their raw''s glob, count and
+    canvas: the snippet finds each image''s table as <split>/labels/<stem>.txt and refuses to open when one is missing,
+    so plane k of a label is the table of plane k of its raw by construction. Each table is painted on its own image''s
+    grid (the size in that image''s PNG header) and clipped to it.', 'zero_area_rows 1 on the two train labels:
+    the 13,705 train tables hold 109,879 rows, of which exactly one has a width or a height of 0, train/labels/palmaceae_EFI_40x_crop-9-1.txt
+    row 32 (class 6, x_center 0.493992, y_center 0.499743, width 0.0, height 0.000515), as the snippet''s open without
+    the param lists it. It covers no pixel and is left out; the other 35 rows of that table keep their row numbers
+    as ids (1..31, 33..36). The test and val tables hold none (they open with the default 0).', 'classes in id order
+    0 Chenopodiaceae ... 10 Rumex: record technical.arrays[1].classes; the enricher found the taxon prefix of 22
+    test label files in this order, and the tables read while testing agree (platanus 8, pinus 3, palmaceae 6).
+    The zips hold no classes.txt or data.yaml.', 'boxes instance and semantic both bound per raw, as the draft:
+    each row is one box per grain with its taxon id and the deposit does not say which reading is meant, so both
+    are kept (row number as instance id, restarting in every plane; class id + 1 as semantic id). NEEDS A HUMAN
+    DECISION as in the catalog''s other box bindings: the record''s encoding is boxes-table, and the labels are
+    filled rectangles, not grain outlines; where boxes overlap the smaller is on top. A box that reaches past its
+    own image is clipped to it (train/labels/pinus_EFI_40x_crop-10-22.txt row 3 spans x 1215..1701 on its 1620-wide
+    image).', 'label_key unknown-pollen_grain-{instance,semantic}, as the draft: annotations.source is unknown;
+    the boxes mark pollen grains (record description).', 'The smoke warning that a label''s dtype uint16 is not
+    the record''s unknown is expected: the record describes the tables'' text, the array is their boxes painted
+    as ids. The record''s raw shape [441, 680, 3] is its sample''s (shape_varies true); the array''s planes are
+    the canvas.']

@@ -1,0 +1,50 @@
+record: zenodo-20639196-dpcr-droplet-circle-detection
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5473c4e444e9c720a6518b9c8583dbf1e27f713c
+raw:
+# the 50 processed real dPCR images of one archive, zyx (50, 2208, 2752) uint8, in name order
+- snippet: tiff-targz-page-glob-krokicki-128
+  urls:
+  - https://zenodo.org/api/records/20639196/files/dataset_dPCR_processed_origin_zenodo.tar.gz/content
+  params:
+    members: '*.tif'
+labels:
+# the circles of each image's <uuid>.json as discs on its grid, zyx (50, 2208, 2752) uint16, the same planes
+- snippet: json-circles-tiff-targz-discs-i1399
+  urls:
+  - https://zenodo.org/api/records/20639196/files/dataset_dPCR_processed_origin_zenodo.tar.gz/content
+  params:
+    members: '*.tif'
+  pairs_with: 0
+  label_key: unknown-droplet-instance
+  segmentation_type: instance
+reasons:
+- 'raw: unchanged from the draft, which passes smoke. record technical.arrays says each tar.gz holds 50 single-page
+  uint8 2208x2752 TIFFs (*/*.tif); tiff-targz-page-glob-krokicki-128 stacks the members of one archive along z in
+  name order; members ''*.tif'' selects the TIFF members only (the archive also holds one JSON per TIFF).'
+- 'label with json-circles-tiff-targz-discs-i1399, in place of the draft''s placeholder: each <uuid>.json beside a
+  <uuid>.tif lists that image''s circles (centre x, y and radius in domain units; domain 1.0 x 0.8023, camera.resolution
+  [2752, 2208]), and the snippet draws them as discs on the TIFF''s grid, the id being the circle''s place in its
+  file, from 1. The url is the archive''s plain url, the raw''s own, where the draft had ''...content::*.json'': io reads
+  ''::'' as a zip member and a tar.gz has none.'
+- 'members ''*.tif'' for the label too: the glob names the TIFFs, the same value as the raw''s, so both readers take the
+  same 50 members in the same name order and plane i of the label is the JSON of plane i''s TIFF (checked: the two
+  readers give the same member order on this archive).'
+- 'placement, which the record left to the reader (it says only "multiply by 2752"): x from the left edge, y UP from
+  the bottom edge, row = (domain.height - y) * 2752. Measured, not stated by the files: the label as drawn has a Dice
+  of 0.9975 with the bright droplets of the image (grey above the middle of its 5th and 95th percentile) against 0.80 to
+  0.82 mirrored in y, in x or rotated by 180 degrees. DATASETS.md says of the synthetic sets that the circles are laid
+  out "starting from the bottom-left corner".'
+- 'overlaps: the droplets lie pressed together and the annotated circles of neighbours cross by a few pixels (0.7 % of
+  the labelled pixels lie in two discs); the snippet cuts each overlap along the line through the two crossing points,
+  so each droplet keeps its side. Discs that pass the image border are cut there.'
+- 'label_key unknown-droplet-instance, segmentation_type instance: as the match agent proposed (annotations.source
+  unknown; the circles mark dPCR droplets; one disc per circle is an instance). The label dtype warning is expected:
+  the record gives the JSON''s dtype as unknown; the ids are uint16.'
+- 'only dataset_dPCR_processed_origin_zenodo.tar.gz is bound: it is the only archive whose URL the record states
+  (technical.sample.urls). The other nine archives have the same layout and were read with the same params while
+  testing (README); each would be one more raw and one more label entry.'
+- 'cost: the archive is 2.3 MB, inflated by range reads; smoke fetched 2,261,741 bytes for the raw and the label
+  together.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet.'

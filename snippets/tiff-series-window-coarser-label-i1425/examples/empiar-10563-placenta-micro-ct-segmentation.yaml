@@ -1,0 +1,65 @@
+record: empiar-10563-placenta-micro-ct-segmentation
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 7ce99f5fd0490320a28b6c10abd3ec30fa205602
+raw:
+- snippet: tiff-series-window-coarser-label-i1425
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/10563/data/raw_tomogram_data/::tomo_120077_*.tiff
+  params:
+    offset_zyx: [309, 510, 510]
+    size_zyx: [1500, 1500, 1500]
+    count: 2120
+labels:
+- snippet: tiff-series-window-coarser-label-i1425
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/10563/data/segmented_data/sample_120077_segmented_data.tif
+  params:
+    size_zyx: [1500, 1500, 1500]
+    threshold: 128
+  pairs_with: 0
+  label_key: manual_gt-villous_tissue-semantic
+  segmentation_type: binary
+reasons:
+- 'snippet tiff-series-window-coarser-label-i1425 for raw and label: the label (ImageJ 1.52p palette stack, 750
+  pages of 750 x 750 uint8) is a segmentation of the central 1500 x 1500 x 1500 px of the 2120 x 2520 x 2520 scan,
+  down-sampled by 2 (Tun et al. 2021, PMC8169212, Methods 4.2; record alignment_notes). No catalog snippet cuts a
+  series of single-plane files in y and x or repeats a stack onto a finer grid (the issue''s list of what was
+  tried). Raw: the series form, the box size_zyx at offset_zyx. Label: the stack form, each stored voxel 2 x 2 x
+  2 times (1500 / 750), never interpolated. Both are zyx [1500, 1500, 1500].'
+- 'raw urls and count 2120: one float32 2520 x 2520 TIFF per z plane, tomo_120077_00000 .. 02119 (record
+  technical.arrays[0], layout); the snippet orders them by number and refuses a gap, count pins the listing.'
+- 'size_zyx [1500, 1500, 1500] in both sources: the cropped region as the paper gives it, twice the label''s
+  stored 750 along each axis.'
+- 'offset_zyx [309, 510, 510]: measured on the pixels, since no source states it beyond "central region". The
+  centred reading is [310, 510, 510]; y and x are that, z is one plane less (files 309 .. 1808, which are
+  ImageJ''s slices 310 .. 1809 counted from 1). Measure: the mean of the high-passed raw (plane less its
+  Gaussian blur of sigma 4 px, in units of its std) on the boundary pixels of the label (>= 128, repeated 2 x 2),
+  for one raw file against one label page at every place of the window; the label''s outline lies on a dark
+  fringe of the villus surface, so the measure is most negative where it fits. y, x: over all 1021 x 1021 corners
+  the minimum is at (510, 510) for every page away from the label''s faces with a file it lies on, -0.24 to -0.30, with nothing below -0.04
+  more than 12 px away; one pixel off is 0.01 to 0.05 worse, and a parabola through the mean of 23 pairs has its
+  lowest point at (510.3, 509.8). z: page 195 against files 696 .. 705 gives -0.070, -0.145, -0.205, -0.2365,
+  -0.2363, -0.208, -0.153, -0.084, -0.023, 0.013, even about 699.5; page 545 against 1396 .. 1405 gives -0.084,
+  -0.150, -0.208, -0.2375, -0.2391, -0.208, -0.147, -0.071, -0.020, 0.001, even about 1399.5. So page p lies on
+  files 309 + 2p and 310 + 2p (centre 309.5 + 2p), also for pages 2, 194, 196, 197, 377, 544, 546, 547, 745, 746,
+  747 (centres within 0.4 of 309.5 + 2p); at offset 310 the centres would be 310.5 + 2p. The factor 2 holds over
+  the whole depth (pages 2 to 747). README has the tables.'
+- 'label axis order and orientation as stored (ImageJ ZYX), no param: checked on pixels. A texture map of raw
+  files 700, 1060, 1400 and 1700 was correlated with every plane of the label along each of its three axes, in
+  each of the 8 in-plane orientations, at every shift (steps of 4 px): the best of all was the stored order
+  without flip each time, pages 195, 374, 546, 696 at corner (512, 508) or (512, 512), NCC 0.20, 0.22, 0.28,
+  0.39 against 0.16, 0.21, 0.18, 0.20 for the best other orientation. The outline measure above then fits at
+  one place only, in that orientation, in each part of the depth that was read.'
+- 'threshold 128: the label is a binary manual segmentation, 255 = fetal villous tissue, 0 = intervillous space
+  (paper Methods 4.2, Results 2.4: tissue volume fraction 0.65; read here: 64.1 % of voxels are 255, 34.5 % are
+  0). The 1.5 % between (each value rare) lie on soft edges and are not classes, so the stored values are cut at
+  the middle of their range: >= 128 is 1, else 0. Array plane 391 (page 195) is 62.0 % tissue.'
+- 'label_key manual_gt-villous_tissue-semantic: annotations.source manual -> manual_gt; class villous_tissue
+  from the paper (''fetal tissue components''); binary -> semantic. segmentation_type binary.'
+- 'known of the label, not a misalignment: it was segmented as eight subvolumes (paper), and on the two pages
+  next to each z face of a subvolume it repeats a page further in: pages 0 and 1 fit files 312, not 309.5 and
+  311.5; pages 748 and 749 fit 1804.5, not 1805.5 and 1807.5; pages 375 and 376 fit 1062, not 1059.5 and 1061.5,
+  and 374 fits 1056 or lower, not 1057.5. There the outline is up to 3 raw planes (2.4 um) off in z; from the
+  third page on it fits. Seams at array z, y, x = 750 are expected.'
+- 'no voxel size bound: the raw TIFFs carry resolution 1/1 without a unit and the label no calibration; the
+  record''s 810 nm applies to both arrays, which are on the raw''s grid.'

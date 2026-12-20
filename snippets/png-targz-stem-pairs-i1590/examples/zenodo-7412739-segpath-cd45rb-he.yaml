@@ -1,0 +1,33 @@
+record: zenodo-7412739-segpath-cd45rb-he
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 781605cc1023cbde4ae12e90c858d5ac4bafa988
+raw:
+  # the tiles whose _HE.png and _mask.png both lie in the archive's first 200 files: 2 of 49,610
+  - snippet: png-targz-stem-pairs-i1590
+    urls: ["https://zenodo.org/api/records/7412739/files/CD45RB_Leukocyte.tar.gz/content"]
+    params:
+      suffix: "_HE.png"
+      pair_suffix: "_mask.png"
+      scan_members: 200
+      alpha: drop
+labels:
+  - snippet: png-targz-stem-pairs-i1590
+    urls: ["https://zenodo.org/api/records/7412739/files/CD45RB_Leukocyte.tar.gz/content"]
+    params:
+      suffix: "_mask.png"
+      pair_suffix: "_HE.png"
+      scan_members: 200
+    pairs_with: 0
+    label_key: auto_pred-leukocyte-semantic
+    segmentation_type: binary
+reasons:
+  - "png-targz-stem-pairs-i1590 for raw and label instead of the draft's image-targz-glob: the record's arrays are the PNG members CD45RB_Leukocyte/*_HE.png and *_mask.png of one tar.gz of 48,038,556,007 bytes (technical.arrays path_pattern), stored in an order unrelated to their names. image-targz-glob binds a tile only by its full member name (the draft, one array per member) or takes the first N members of each kind, which are different tiles; this snippet scans the start of the archive once, pairs the members by stem and keeps the stems that have both members there, so one raw and one label array hold the same tiles in the same order"
+  - "urls: the archive's plain url (record data.download_url), the same for raw and label; the members are chosen by params"
+  - "suffix and pair_suffix: a tile is <stem>_HE.png and its mask <stem>_mask.png (record technical.arrays[1].alignment_notes: same stem; layout.tree). The raw takes _HE.png with pair _mask.png and the label the two exchanged. The scan's own count agrees: the first 200 files are 100 that end in _HE.png and 100 in _mask.png, and no other file"
+  - "scan_members 200, the same on raw and label: the test the issue asks for. The archive's first 200 files (193,986,560 compressed bytes) hold two complete stems, CD45RB_Leukocyte_135_073728_050176 (files 9 and 108) and CD45RB_Leukocyte_172_125952_010240 (mask at file 31, tile at file 168); they are z 0 and z 1 of both arrays. The other 196 files have their partner further in and are left out. A scan of 531 files (504 MB) completes no third stem, so a wider example would cost every job more bytes for the same two tiles; a binding for production scans as far as the job's byte cap allows (README: about N squared / 198,440 stems for N files)"
+  - "z is the tile, not depth: the two planes are separate 2-D tiles of different tissue cores (record dimensionality 2D), stacked in the order of their stems"
+  - "alpha drop: the tiles are RGB with alpha (record technical.arrays[0]: yxs, 984x984x4, uint8) and alpha is 255 on every pixel of the four tiles decoded (the two bound, and 205_105472_027648 and 036_135168_019456), so it holds nothing and a crop of that plane would be constant. With drop the raw is zcyx with the 3 colour samples, and the snippet checks every tile it reads: one with another alpha raises and names it"
+  - "pairing checked on the data: both planes of raw and label are identical to the members of those names decoded apart from the archive; the masks hold 0 and 1 only (0.4 % and 7.2 % of the pixels are 1); under a tile's own mask the H&E is darker than outside it (mean of the three samples 148 against 199 for 135_073728_050176, 127 against 174 for 172_125952_010240) and under the other tile's mask it is not (199 and 163); in the harness previews the outlines lie on dark round nuclei"
+  - "label_key auto_pred-leukocyte-semantic and segmentation_type binary (from the draft): the masks were made automatically from the anti-CD45RB immunofluorescence of the restained section (record labels_stains: mask source), the one class is leukocytes (record classes: 0 background, 1 leukocytes), and the masks are stored as 0 and 1 (record encoding binary)"
+  - "voxel size: the snippet reports None, since the PNGs hold IHDR, IDAT and IEND chunks only; 220.818 nm in x and y is the record's (imaging.voxel_size_nm)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,44 @@
+record: osf-ysaq2-c2c12-phase-contrast-tracking
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+# raw 0: sequence exp1_F0011 of experiment 090303-C2C12P15 (acfj9), Data component crv4n
+- snippet: tiff-osf-frames-annotation-xml-track-points-i1248
+  urls:
+  - https://osf.io/crv4n/files/osfstorage
+  params:
+    count: 1013
+labels:
+# label 0: 'Human exp1_F0011 Data.xml' of Annotation_Human (3af7y) on the frames of raw 0
+- snippet: tiff-osf-frames-annotation-xml-track-points-i1248
+  urls:
+  - https://osf.io/download/5jdn3/
+  - https://osf.io/crv4n/files/osfstorage
+  params:
+    count: 1013
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: instance
+# label 1: 'Computer exp1_F0011 Data.xml' of Annotation_Computer (g6ntx) on the frames of raw 0
+- snippet: tiff-osf-frames-annotation-xml-track-points-i1248
+  urls:
+  - https://osf.io/download/y5xwc/
+  - https://osf.io/crv4n/files/osfstorage
+  params:
+    count: 1013
+  pairs_with: 0
+  label_key: auto_pred-cell-points
+  segmentation_type: instance
+reasons:
+- "tiff-osf-frames-annotation-xml-track-points-i1248 for the raw instead of the draft's tiff-osf-folder-canvas-krokicki-109, which presents the files as z planes (zyx): the record is 2D+t (imaging.dimensionality), so the sequence is one array t,y,x. The new snippet orders the frames by the number their names end with, read as a number (record alignment_notes: 'the frame number is the time index'; the API lists the files in no useful order, page 1 starts at -00988), and refuses a gap or a repeat in the numbers. Frame t is exp1_F0011-<t+1, 5 digits>.tif; the files' DateTime tags follow that order 5 minutes apart."
+- "raw url https://osf.io/crv4n/files/osfstorage, not the draft's https://api.osf.io/v2/nodes/crv4n/files/osfstorage/?page[size]=100: a binding's urls are on the record's hosts, which are osf.io alone (the worker refused api.osf.io), so the folder is named by the page of its storage, the form of the record's download_url (https://osf.io/ysaq2/files/osfstorage) with the node of the Data component: crv4n (experiment acfj9 090303-C2C12P15, sequence exp1_F0011), a public child node of the record's OSF project ysaq2. The page lists nothing; the snippet reads the node and the storage from it and asks api.osf.io (a host the issue grants the job) for the listing, 100 entries a page, which keeps it to 11 pages instead of 102 (api.osf.io throttles with 429). The frames are fetched from the storage url of their listing entry (files.osf.io, redirected to the Oracle object storage)."
+- "count 1013 on every array: the crv4n listing has 1013 files exp1_F0011-00001.tif..exp1_F0011-01013.tif (the snippet's error without count says so), and open fails on another number, so a changed folder is noticed instead of shifting t. No glob: the folder holds this one sequence and nothing else. The draft's canvas is gone: all frames are 1040 x 1392 uint16 (record arrays[0].shape, shape_varies false; the first frame's header gives the grid and a frame that differs raises when read)."
+- "voxel size: none from the files (the frames' resolution tags are 1/1 without a unit, the documents state none); the record's 1300 nm is from the paper."
+- "labels: the draft bound none, as no catalog snippet reads AnnotationDocument v2.1 XML. Each label is the document's url (https://osf.io/download/<id>/, a record host; 5jdn3 is 'Human exp1_F0011 Data.xml' in Annotation_Human 3af7y, the record's sample; y5xwc is 'Computer exp1_F0011 Data.xml' in Annotation_Computer g6ntx) and the raw's url and count, so the label has the raw's grid, tyx [1013, 1040, 1392]. Both components belong to the same experiment acfj9 as crv4n: every experiment has an exp1_F0011."
+- "label frames: a point's i is its frame counted from 0, the same as t: the Human document has points at i 0..1012 and the folder the files -00001..-01013, so i is the number in the file name minus 1; the snippet refuses a document with a point past the last frame. The Computer document ends at i 1002, so frames 1003..1012 of label 1 are empty."
+- "label values: each cell's `a` id at pixel (floor(y), floor(x)) of its position in the frame, uint16, 0 elsewhere; the id is the track's, the same cell through t (Human ids 1..84, Computer 1..2178; ids are per document, not shared between the two). x is the column and y the row: the raw's standard deviation in 15 x 15 pixels around the Human points of five frames averages 297, against 76 at random pixels and 87 with x and y swapped. The 1,407 Computer entries with x=NaN, y=NaN have no position and are left out; where two cells share a pixel the lower id is kept (2 pixels in Human, 4 in Computer)."
+- "no feature: each of the two documents has one feature, 'Cells'. No interpolated false: the 11,185 interpolated points of the Human document (f=I) are part of the deposited tracks and are marked like the 6,796 set by hand. No radius: the documents state a centre and no size, so a cell is one pixel."
+- "label_key manual_gt-cell-points for the Human document (manual annotation) and auto_pred-cell-points for the Computer one (automatic tracking), as the issue's rule gives them; the record's annotations.source is 'mixed' because it covers both. One class, cell: the state codes `s` (2, 4, 7, 10, 11 in Human; 2, 4, 7, 11, 12, 18 in Computer) and type 101 are explained by no file of the project and are not in the label, and neither is the lineage (the nesting of `a`)."
+- "segmentation_type instance: each point carries its cell's id; the binding schema has no points type. Background 0 means no tracked centre here, not no cell: the Human document follows 4 cells and their descendants (38 in the last frame) among several hundred."
+- "the smoke warnings that a label's dtype uint16 is not the record's 'unknown' are expected: the record describes the XML, the array is its points painted as ids."
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

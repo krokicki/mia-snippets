@@ -1,0 +1,40 @@
+record: zenodo-19373112-gastruloid-euploid-aneuploid-timelapse
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 24f966af6cb8aa53b1289f6859e86a7fcc05f3ea
+raw:
+- snippet: png-zip-series-frames-tzyx-i1431
+  urls:
+  - https://zenodo.org/records/19373112/files/gastruloids.zip::250224_green_array*_*_*.png
+  params: {}
+labels: []
+reasons:
+- "png-zip-series-frames-tzyx-i1431 instead of the draft's png-zip-grey-glob-krokicki-92: the record is 2D+t (9
+  frames over 48 h per gastruloid) and a series is bound whole as one array with a t axis (SPEC 2). The draft's
+  reader presents the 9,252 members as zyx [9252, 128, 128], the frames of all gastruloids as z planes in name
+  order. This snippet presents them as tzyx [9, 1028, 128, 128] uint8: t the time point, z the gastruloid. The
+  url is the draft's."
+- "frame order: a frame's number is the last run of digits of its file name, <t> of
+  250224_green_array<1|2>_<sample>_<t>.png, compared as a number; the record says that number is the time point
+  (alignment_notes, layout tree: t = 0..8, imaged every 6 h for 48 h). All 9,252 member names fit that pattern
+  and every one of the 1,028 (array, sample) groups has exactly the numbers 0..8, once each, so frame t of the
+  array is time point t of every gastruloid. The snippet refuses a group that lacks a number instead of moving
+  its later frames up."
+- "z is the gastruloid, not depth: the name without its frame number (250224_green_array1_002_#.png) is the
+  series, and the series come along z in the order of their names, numbers compared as numbers. z 0..517 are
+  the 518 gastruloids of array1 (euploid) by sample number, z 518..1027 the 510 of array2 (aneuploid); sample
+  numbers have gaps (array1 has no 001 or 004), so z is the position in that order. One array for the whole
+  record, because all frames are 128 x 128 (shape_varies false) and 1,028 separate raws would each be cut into
+  splits along t; here a stage cuts along z, so every time point of a gastruloid is in one split. Crops are
+  planes or runs of frames; a size along z would join different gastruloids."
+- "no params: the snippet has none. The glob chooses the series (250224_green_array1_*.png would be array1
+  alone); the whole record is bound, as in the draft."
+- "values are the stored 8-bit grey samples (colour type 0), the record's uint8; frame t 0, z 0
+  (250224_green_array1_002_0.png, the file the record sampled) has the record's range 2..161. No voxel size:
+  the PNGs state none and the record has none, so the array reports None."
+- "No label array (from the draft): the record's annotation is a per-image condition (array1 euploid / array2
+  aneuploid) in the file name, and technical.arrays lists the raw role only."
+- "the frames are smaller than a 256 crop, so the harness crops them whole (128 x 128). access is plane: a
+  crop costs its frame's member, 3.5 to 9.7 kB, one request each; 7,603 members are stored and 1,649 deflated
+  in the zip, and both are fetched whole."
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet."

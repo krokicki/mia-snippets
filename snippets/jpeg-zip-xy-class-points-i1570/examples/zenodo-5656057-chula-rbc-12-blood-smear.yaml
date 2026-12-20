@@ -1,0 +1,50 @@
+record: zenodo-5656057-chula-rbc-12-blood-smear
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 024e0d2a0a12186d709955da548fa06109d10449
+raw:
+  # the 589 of the 706 images whose points file holds a point
+  - snippet: jpeg-zip-xy-class-points-i1570
+    urls: ["https://zenodo.org/api/records/5656057/files/Chula-PIC-Lab/Chula-RBC-12-Dataset-v1.1.zip/content"]
+    params:
+      images: "Chula-PIC-Lab-Chula-RBC-12-Dataset-1750676/Dataset/*.jpg"
+      tiles: "Chula-PIC-Lab-Chula-RBC-12-Dataset-1750676/Label/*.txt"
+      count: 589
+labels:
+  - snippet: jpeg-zip-xy-class-points-i1570
+    urls: ["https://zenodo.org/api/records/5656057/files/Chula-PIC-Lab/Chula-RBC-12-Dataset-v1.1.zip/content"]
+    params:
+      images: "Chula-PIC-Lab-Chula-RBC-12-Dataset-1750676/Dataset/*.jpg"
+      tiles: "Chula-PIC-Lab-Chula-RBC-12-Dataset-1750676/Label/*.txt"
+      count: 589
+      points: "Chula-PIC-Lab-Chula-RBC-12-Dataset-1750676/Label/*.txt"
+      origin: 0
+      classes:
+        - normal_cell
+        - macrocyte
+        - microcyte
+        - spherocyte
+        - target_cell
+        - stomatocyte
+        - ovalocyte
+        - teardrop
+        - burr_cell
+        - schistocyte
+        - uncategorized
+        - hypochromia
+    pairs_with: 0
+    label_key: manual_gt-cell-points
+    segmentation_type: semantic
+reasons:
+  - "jpeg-zip-xy-class-points-i1570 for raw and label instead of the draft's png-zip-xy-class-points-krokicki-85, which reads the same layout but refuses these images: they are JPEGs (706 baseline 8 bit colour JFIF files of 640x480), not PNGs. This snippet marks each points file's 'x y class' lines on the grid of the image of the same file name and chooses the raw's images by the same names, so plane k of raw and label is the same image"
+  - "urls: the zip in data.download_url, read by range; the patterns for the files inside it go in params, as in the draft"
+  - "tiles Label/*.txt in raw and label: 591 of the 706 images have a points file (record notes), and the raw is restricted to them so that raw and label hold the same planes. Two of the 591 files, Label/53.txt and Label/56.txt, are 0 bytes, and the snippet's tiles passes over empty files: Dataset/53.jpg and Dataset/56.jpg show some 35 cells each, so an empty file is an image nobody annotated, not an image without cells, and an all-zero label plane would say the second"
+  - "count 589, where the draft had 591: the images that have a points file with a point in it (591 files less the two empty ones); stated so that a changed zip is noticed. With 591 the snippet's open fails and names the two empty files"
+  - "points Label/*.txt with classes in id order 0-11 from record.yaml technical.arrays[1].classes (the zip's README.md lists the same twelve): the label is 0 with class id + 1 at each point's pixel (1 normal_cell ... 12 hypochromia), so class 0 'Normal cell' is not the background. All 21,054 lines of the 589 files are three whole numbers and the ids are 0 to 11"
+  - "origin 0: x and y count pixels from 0. The files do not say so; over the 21,054 points x runs from 0 to 637 and y from 1 to 474 on images 640 wide and 480 high, so counted from 0 no point lies outside its image and counted from 1 the two points with x = 0 do (the snippet's error without origin reports these numbers). x is the column and y the row: the cells lie under the points read this way and not with either axis mirrored (snippet README)"
+  - "segmentation_type semantic: every marked pixel holds a class; label_key manual_gt-cell-points as in the draft (annotations.source manual, the points mark red blood cells, encoding points-table). The binding schema has no points type: a cell is one pixel"
+  - "no radius: a point marks exactly its pixel, which is all the files state. A human who wants a visible mark can set radius (a disc in pixels); it is a mark size, not a cell's extent"
+  - "what the label does not say: the points files mark only some of the cells of an image (2 to 139 points a file, 20 in the median; Label/343.txt marks 2 of about a hundred cells), so 0 is 'not marked', never 'no cell' (snippet README, Limits)"
+  - "not bound: the 115 images without a points file and the two with an empty one; jpeg-zip-glob reads them as images without a label if a human wants them"
+  - "voxel size: the snippet reports None (the JPEGs state none; record voxel_size_nm null)"
+  - "smoke's warning \"label 0: dtype uint8 is not the record's ['unknown']\" is expected: the record gives no dtype for the points table; the painted class ids are uint8"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

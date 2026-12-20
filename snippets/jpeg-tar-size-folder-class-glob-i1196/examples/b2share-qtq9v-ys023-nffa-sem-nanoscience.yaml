@@ -1,0 +1,185 @@
+record: b2share-qtq9v-ys023-nffa-sem-nanoscience
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # raw 0: the 947 images of Biological.tar that are 768x1024; zcyx (947, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Biological.tar/content"]
+    params: {members: "Biological/*.jpg", size: [768, 1024], planes: 947}
+  # raw 1: the 6 images of Biological.tar that are 1536x2048; zcyx (6, 3, 1536, 2048) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Biological.tar/content"]
+    params: {members: "Biological/*.jpg", size: [1536, 2048], planes: 6}
+  # raw 2: the 153 images of Fibres.tar, all 768x1024; zcyx (153, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Fibres.tar/content"]
+    params: {members: "Fibres/*.jpg", planes: 153}
+  # raw 3: the 307 images of Films_Coated_Surface.tar that are 768x1024; zcyx (307, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Films_Coated_Surface.tar/content"]
+    params: {members: "Films_Coated_Surface/*.jpg", size: [768, 1024], planes: 307}
+  # raw 4: the 1 images of Films_Coated_Surface.tar that are 767x1023; zcyx (1, 3, 767, 1023) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Films_Coated_Surface.tar/content"]
+    params: {members: "Films_Coated_Surface/*.jpg", size: [767, 1023], planes: 1}
+  # raw 5: the 99 of the first 100 images of MEMS_devices_and_electrodes.tar that are 768x1024; zcyx (99, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/MEMS_devices_and_electrodes.tar/content"]
+    params: {members: "MEMS_devices_and_electrodes/*.jpg", count: 100, size: [768, 1024], planes: 99}
+  # raw 6: the 1 of the first 100 images of MEMS_devices_and_electrodes.tar that are 2304x3072; zcyx (1, 3, 2304, 3072) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/MEMS_devices_and_electrodes.tar/content"]
+    params: {members: "MEMS_devices_and_electrodes/*.jpg", count: 100, size: [2304, 3072], planes: 1}
+  # raw 7: the 100 of the first 100 images of Nanowires.tar, all 768x1024; zcyx (100, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Nanowires.tar/content"]
+    params: {members: "Nanowires/*.jpg", count: 100, planes: 100}
+  # raw 8: the 97 of the first 100 images of Particles.tar that are 768x1024; zcyx (97, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Particles.tar/content"]
+    params: {members: "Particles/*.jpg", count: 100, size: [768, 1024], planes: 97}
+  # raw 9: the 3 of the first 100 images of Particles.tar that are 2304x3072; zcyx (3, 3, 2304, 3072) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Particles.tar/content"]
+    params: {members: "Particles/*.jpg", count: 100, size: [2304, 3072], planes: 3}
+  # raw 10: the 100 of the first 100 images of Patterned_surface.tar, all 768x1024; zcyx (100, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Patterned_surface.tar/content"]
+    params: {members: "Patterned_surface/*.jpg", count: 100, planes: 100}
+  # raw 11: the 171 images of Porous_Sponge.tar, all 768x1024; zcyx (171, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Porous_Sponge.tar/content"]
+    params: {members: "Porous_Sponge/*.jpg", planes: 171}
+  # raw 12: the 94 of the first 100 images of Powder.tar that are 768x1024; zcyx (94, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Powder.tar/content"]
+    params: {members: "Powder/*.jpg", count: 100, size: [768, 1024], planes: 94}
+  # raw 13: the 6 of the first 100 images of Powder.tar that are 2304x3072; zcyx (6, 3, 2304, 3072) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Powder.tar/content"]
+    params: {members: "Powder/*.jpg", count: 100, size: [2304, 3072], planes: 6}
+  # raw 14: the 100 of the first 100 images of Tips.tar, all 768x1024; zcyx (100, 3, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Tips.tar/content"]
+    params: {members: "Tips/*.jpg", count: 100, planes: 100}
+labels:
+  # the class of raw 0: Biological = 1 on every plane; zyx (947, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Biological.tar/content"]
+    params: {members: "Biological/*.jpg", size: [768, 1024], planes: 947, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 0
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 1: Biological = 1 on every plane; zyx (6, 1536, 2048) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Biological.tar/content"]
+    params: {members: "Biological/*.jpg", size: [1536, 2048], planes: 6, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 1
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 2: Fibres = 2 on every plane; zyx (153, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Fibres.tar/content"]
+    params: {members: "Fibres/*.jpg", planes: 153, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 2
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 3: Films_Coated_Surface = 3 on every plane; zyx (307, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Films_Coated_Surface.tar/content"]
+    params: {members: "Films_Coated_Surface/*.jpg", size: [768, 1024], planes: 307, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 3
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 4: Films_Coated_Surface = 3 on every plane; zyx (1, 767, 1023) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Films_Coated_Surface.tar/content"]
+    params: {members: "Films_Coated_Surface/*.jpg", size: [767, 1023], planes: 1, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 4
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 5: MEMS_devices_and_electrodes = 4 on every plane; zyx (99, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/MEMS_devices_and_electrodes.tar/content"]
+    params: {members: "MEMS_devices_and_electrodes/*.jpg", count: 100, size: [768, 1024], planes: 99, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 5
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 6: MEMS_devices_and_electrodes = 4 on every plane; zyx (1, 2304, 3072) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/MEMS_devices_and_electrodes.tar/content"]
+    params: {members: "MEMS_devices_and_electrodes/*.jpg", count: 100, size: [2304, 3072], planes: 1, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 6
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 7: Nanowires = 5 on every plane; zyx (100, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Nanowires.tar/content"]
+    params: {members: "Nanowires/*.jpg", count: 100, planes: 100, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 7
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 8: Particles = 6 on every plane; zyx (97, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Particles.tar/content"]
+    params: {members: "Particles/*.jpg", count: 100, size: [768, 1024], planes: 97, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 8
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 9: Particles = 6 on every plane; zyx (3, 2304, 3072) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Particles.tar/content"]
+    params: {members: "Particles/*.jpg", count: 100, size: [2304, 3072], planes: 3, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 9
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 10: Patterned_surface = 7 on every plane; zyx (100, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Patterned_surface.tar/content"]
+    params: {members: "Patterned_surface/*.jpg", count: 100, planes: 100, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 10
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 11: Porous_Sponge = 8 on every plane; zyx (171, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Porous_Sponge.tar/content"]
+    params: {members: "Porous_Sponge/*.jpg", planes: 171, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 11
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 12: Powder = 9 on every plane; zyx (94, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Powder.tar/content"]
+    params: {members: "Powder/*.jpg", count: 100, size: [768, 1024], planes: 94, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 12
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 13: Powder = 9 on every plane; zyx (6, 2304, 3072) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Powder.tar/content"]
+    params: {members: "Powder/*.jpg", count: 100, size: [2304, 3072], planes: 6, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 13
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+  # the class of raw 14: Tips = 10 on every plane; zyx (100, 768, 1024) uint8
+  - snippet: jpeg-tar-size-folder-class-glob-i1196
+    urls: ["https://b2share.eudat.eu/api/records/qtq9v-ys023/files/Tips.tar/content"]
+    params: {members: "Tips/*.jpg", count: 100, planes: 100, classes: {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}}
+    pairs_with: 14
+    label_key: manual_gt-nanoscience_category-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-tar-size-folder-class-glob-i1196 for every array, instead of the draft's png-jpeg-tar-glob-krokicki-171: the record's data are ten plain tars, one per class, of RGB uint8 JPEGs named <Class>/<hash>.jpg (technical.layout, technical.arrays[0]). The images of one tar are not of one size and the hashed names do not tell the sizes apart, so no glob narrows to one size (krokicki-171 on Biological.tar: 'the 953 files ... are not of one size'), and no tar reader presented the folder's class. This snippet reads every matched image's JPEG frame header during its walk of the tar's headers, holds the images of one size per array (params.size), and with params.classes gives the same planes as a class label"
+  - "raw: one array per tar and image size, one image per z plane sorted by member name, R, G, B as c (zcyx uint8; the record's yxs 768x1024x3 is one image). z is a picture's place in the sorted names, not depth: the pictures are separate 2D micrographs (record dimensionality 2D). members '<Class>/*.jpg' is the one folder each tar holds (the snippet's folder list: 'Biological/' (953 files: 953 .jpg), that is every file of the tar)"
+  - "size: bound without it, the snippet states the sizes of a glob's images: Biological.tar 947 are [768, 1024] and 6 are [1536, 2048]; Films_Coated_Surface.tar 307 are [768, 1024] and 1 is [767, 1023]; of the first 100 images of MEMS_devices_and_electrodes.tar 99 are [768, 1024] and 1 is [2304, 3072], of Particles.tar 97 and 3, of Powder.tar 94 and 6. One array each, with the tar's url, members and count, so one walk serves the sizes of a tar; no size of a walked part is left out. No size is given where the walked images have one size (Fibres.tar, Porous_Sponge.tar, and the first 100 of Nanowires.tar, Patterned_surface.tar and Tips.tar, all [768, 1024])"
+  - "count 100 on six tars (MEMS_devices_and_electrodes, Nanowires, Particles, Patterned_surface, Powder, Tips), for a human to decide: they are bound in part, the first 100 images of each in the tar's stored order (which is not the name order), and Biological, Fibres, Films_Coated_Surface and Porous_Sponge whole. The walk of a tar costs every 1 MiB block that holds a header, and these images are about 0.5 MB each, so a whole tar costs all of its bytes on every job: the ten tars are 12,102,362,112 bytes against a job cap of 5,000,000,000, and b2share.eudat.eu limits requests (it answered the harness HTTP 429 with x-ratelimit-limit 5000, x-ratelimit-remaining 0 and retry-after 999 while this was tested, after which io waits). The four whole tars are 1,100,823,040 bytes and the six parts end 46 to 103 MB into their tars. Bound this way every class has images and smoke fetches 1,595,750,912 bytes (16 minutes here, most of them waiting on the 429s); 2,185 of the record's 18,577 images are read. A binding that reads more raises count, or leaves it out for a whole tar, and adds the arrays of the sizes that then appear"
+  - "the sizes of the whole tars, for whoever raises count (from one streamed pass over each tar with Python's tarfile while the snippet was written, reading the same frame-header fields; Biological.tar and Particles.tar were also walked whole through the snippet, with the same result): MEMS_devices_and_electrodes 4,158 images: 4,070 [768, 1024], 69 [2304, 3072], 17 [767, 1023], 2 [1536, 2048]; Nanowires 3,656: 3,643 [768, 1024], 8 [767, 1023], 5 [1536, 2048]; Particles 3,412: 3,342 [768, 1024], 57 [2304, 3072], 13 [767, 1023]; Patterned_surface 3,310: 3,274 [768, 1024], 22 [1536, 2048], 6 [767, 1023], 4 [766, 1022], 4 [2304, 3072]; Powder 895: 842 [768, 1024], 46 [2304, 3072], 6 [767, 1023], 1 [766, 1022]; Tips 1,561, all [768, 1024]. All 18,577 are baseline 8 bit JPEGs of three components"
+  - "planes: the number of images of each array, from the snippet's statement of sizes, so a changed tar fails at open instead of shifting z"
+  - "labels: one per raw, the same snippet with the raw's url, members, count, size and planes plus classes, so that it holds the same images in the same order; each plane is filled with its image's class id (zyx uint8). The record's only annotation is the image-level class, which is the folder name inside each tar (technical.arrays[0].alignment_notes: 'Image-level class = folder name inside each tar; no label files')"
+  - "classes {Biological: 1, Fibres: 2, Films_Coated_Surface: 3, MEMS_devices_and_electrodes: 4, Nanowires: 5, Particles: 6, Patterned_surface: 7, Porous_Sponge: 8, Powder: 9, Tips: 10}, the same mapping on every label: the names are the ten folders (one per tar, as the snippet's folder lists give them) and the ids follow the order of the record's layout tree, which gives names and no ids. The snippet takes the id of the folder each image lies in, so no label can carry another folder's id"
+  - "label_key manual_gt-nanoscience_category-semantic, segmentation_type semantic: the match agent's report gives the key as manual_gt-<class slug>-semantic and leaves the slug open; nanoscience_category follows the record's title ('classified into 10 nanoscience categories'). The label is one class per picture painted over its whole plane: a class of the picture, not an outline of the structure in it, so the background and the instrument's data bar carry the id too. A reviewer should confirm the slug"
+  - "channels is left at its default (R, G, B): the specimen is grey, but many pictures carry the instrument's data bar burned into their lower rows with a red and green scale bar and red text (seen in Fibres/L9_85ba9459b8ff4f5621fffa232b253bfe.jpg, rows 635 to 700: mean |R-G| 0.57 over the picture, single pixels up to 152 from grey), while others are exactly grey (R = G = B). One sample would drop that colour; the record gives the array as yxs with 3 samples"
+  - "for a human to decide: the data bar (scale bar, EHT, magnification, detector) is part of the pictures as deposited, at differing rows, and the snippet neither crops nor masks it, so a crop can show it"
+  - "voxel size: the arrays report None. The JPEGs state none (JFIF only; a JFIF density is a print size) and the record found none (voxel_size_nm null: it varies with the magnification of each picture, which only the burned-in scale bar shows)"
+  - "smoke warns 'record has no dtype for role label' for each label: the record describes no label array (the class is a folder name); the label arrays are the ids 1 to 10, uint8"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

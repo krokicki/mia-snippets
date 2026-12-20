@@ -1,0 +1,10 @@
+name: tiff-zip-time-series-inflate-i1285
+spec_version: 1
+summary: "A time series kept as multi-page TIFFs that are members of one zip (deflated or stored), as one array with a t axis; the urls are `<zip url>::<member>` or `<zip url>::<glob>`. params.pages says what the pages of a file are: 't', every page a frame (tyx: one file that holds every frame, or several end to end), or 'z', a file per time point whose pages are its planes (tzyx). Several files are ordered by the one number that differs in their names, read as a number. The files are single-channel and uncompressed, their pages one run from the first strip (ImageJ stacks, also those over 4 GB that have one IFD, and tifffile's), which is checked from each file's first IFD. Nothing is staged: opening costs the zip's directory and the first block of one file of each size, and a read inflates its member in place only as far as the rows it wants, with resumable inflater states every few MiB. No voxel size, no channels, no compressed pages, no OME-TIFF."
+formats: [tiff]
+containers: [zip]
+params:
+  pages: {type: str, required: false, doc: "what the pages of a file are: 't', every page is a frame, so the array is tyx (the pages in page order; several files end to end in the order of the number in their names), or 'z', a file is one time point and its pages its planes, so the array is tzyx with a file per frame. Left out, an ImageJ header decides (frames=N: 't'; slices=N or images=N alone: 'z'), and for a file that does not say (a tifffile or plain TIFF) the open raises with what the header says, the page count and both choices. Set it where the header is wrong or silent, from the record's documents; reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [zenodo-8024696-xlfm-zebrafish-2d-3d]
+supersedes: null

@@ -1,0 +1,192 @@
+record: zenodo-19571835-pyropia-cell-tracking
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 2f91eea7dc3c62d4a1f84a733d3e9a3ff10a623d
+raw:
+  # one array per plant: tcyx (2, 3, 2160, 3840) uint8, t 0 = 0 h, t 1 = 24 h; c = R, G, B
+  # plant_1: A2_0808, A2_0809
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_1/img/*.tif"]
+    params: {}
+  # plant_2: A3_0808, A3_0809
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_2/img/*.tif"]
+    params: {}
+  # plant_3: A4_0808, A4_0809
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_3/img/*.tif"]
+    params: {}
+  # plant_4: A6_0808, A6_0809
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_4/img/*.tif"]
+    params: {}
+  # plant_5: B3_0808, B3_0809
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_5/img/*.tif"]
+    params: {}
+  # plant_6: B4_0809, B4_0810
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_6/img/*.tif"]
+    params: {}
+  # plant_7: B5_0808, B5_0809
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_7/img/*.tif"]
+    params: {}
+  # plant_8: B6_0808, B6_0809
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_8/img/*.tif"]
+    params: {}
+  # plant_9: 250102-1-1_T0, 250102-1-1_T24-1
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_9/img/*.tiff"]
+    params: {}
+  # plant_10: 250102-1-2_T0, 250102-1-2_T24
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_10/img/*.tiff"]
+    params: {}
+  # plant_11: 250102-1-3_T0, 250102-1-3_T24
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_11/img/*.tiff"]
+    params: {}
+  # plant_12: 250102-2-1_T0, 250102-2-1_T24
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_12/img/*.tiff"]
+    params: {}
+  # plant_13: 250102-2-2_T0, 250102-2-2_T24
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_13/img/*.tiff"]
+    params: {}
+  # plant_14: 250102-3-1_T0, 250102-3-1_T24
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_14/img/*.tiff"]
+    params: {}
+  # plant_15: 250102-3-3_T0, 250102-3-3_T24
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_15/img/*.tiff"]
+    params: {}
+  # plant_16: 250102-4-1_T0, 250102-4-1_T24
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_16/img/*.tiff"]
+    params: {}
+labels:
+  # the LabelMe cell outlines of the same frames: tyx (2, 2160, 3840) uint16, a cell's id its number in its file
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_1/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_1/img/*.tif"]
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_2/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_2/img/*.tif"]
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_3/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_3/img/*.tif"]
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_4/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_4/img/*.tif"]
+    pairs_with: 3
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_5/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_5/img/*.tif"]
+    pairs_with: 4
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_6/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_6/img/*.tif"]
+    pairs_with: 5
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_7/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_7/img/*.tif"]
+    pairs_with: 6
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_8/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_8/img/*.tif"]
+    pairs_with: 7
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_9/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_9/img/*.tiff"]
+    pairs_with: 8
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_10/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_10/img/*.tiff"]
+    pairs_with: 9
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_11/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_11/img/*.tiff"]
+    pairs_with: 10
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_12/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_12/img/*.tiff"]
+    pairs_with: 11
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_13/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_13/img/*.tiff"]
+    pairs_with: 12
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_14/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_14/img/*.tiff"]
+    pairs_with: 13
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_15/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_15/img/*.tiff"]
+    pairs_with: 14
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-rgb-labelme-frame-files-zip-time-series-i1519
+    urls: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_16/json/*.json"]
+    params:
+      images: ["https://zenodo.org/api/records/19571835/files/data.zip/content::data/plant_16/img/*.tiff"]
+    pairs_with: 15
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-rgb-labelme-frame-files-zip-time-series-i1519: the record is 2D+t, 16 plants each imaged at 0 h and 24 h, one RGB TIFF and one LabelMe JSON per time point, so each plant is one array with a t axis: raw tcyx (2, 3, 2160, 3840) uint8, label tyx (2, 2160, 3840) uint16. The draft's tiff-rgb-zip-sizes-glob-i412 and labelme-json-polygons-rectangles-i545 read the same files but present the two frames as z planes, which SPEC 2 forbids for a record with time."
+  - "All 16 plants are bound, one raw and one label each, not plant_10 alone as in the draft: the record's arrays are data/plant_*/img/*.tif* and data/plant_*/json/*.json, and the zip's listing gives two images and two JSONs in every plant folder. plant_1 holds A2_0808.tif, the file the record's probe could not parse from a partial read (its IFD is at the end of the file; the member is fetched whole and reads like the others)."
+  - "Frame order: the time in each file name, read by the snippet. Plants 9-16 state the hours, <date>-<n>-<n>_T0 and _T24 (plant_9's second file is 250102-1-1_T24-1: its hours are 24, the trailing -1 is not read); plants 1-8 end in the month and day, <well>_0808 then <well>_0809 (plant_6: B4_0809, B4_0810), consecutive days, which is the record's 0 h and 24 h. The data's README says each plant is a pair of 0h/24h images."
+  - "urls: one glob per plant folder; the images are .tif in plants 1-8 and .tiff in plants 9-16."
+  - "images on every label: the urls of its raw. The record says the JSON stem matches the image stem (plant_N/img/X.tif <-> plant_N/json/X.json); the snippet raises unless the two folders hold the same names, so label frame i is raw frame i. Checked on plant_1 A2_0808 and plant_9 250102-1-1_T24-1: the image each JSON embeds (imageData, a PNG) is pixel for pixel its TIFF, and every JSON's imagePath is its image's file name with a space for the underscore."
+  - "ids left at the default, instance: a cell is filled with its 1-based number in its file's shapes list, so every cell of a frame has an id of its own (78 to 150 polygons a file, all shape_type polygon, group_id null). ids lineage was not chosen: it gives a cell the number its label starts with ('12' at 0 h; '12', or the daughters '12-1' and '12-2', at 24 h), the same through time, but the two daughters of a division then share one id, which is not an instance label. That the labels encode the tracking this way is checked against the data's README: over the 32 files they give 3,359 shapes, 1,255 numbers present undivided in both frames and 283 numbers with two daughters, the README's instances, tracking pairs and division events."
+  - "label_key unknown-cell-instance: annotations.source unknown, class cell from the record description (complete cell instances), instance ids."
+  - "No voxel size: the record's voxel_size_nm is null; the TIFFs carry only a print resolution (300 dpi) and a LabelMe file has no pixel size, so the snippet reports None."

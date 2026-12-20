@@ -1,0 +1,121 @@
+record: czcdp-10358-octopi-topcup-particle-picks-cryoet
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: mrc-http-float-ids-i778
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+  - snippet: mrc-http-float-ids-i778
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10431/AQB1tomo001/Reconstructions/VoxelSpacing8.464/Tomograms/101/AQB1tomo001.mrc
+    params: {}
+labels:
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/107/ferritin_complex-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {drop_outside: 1}
+    pairs_with: 0
+    label_key: auto_pred-ferritin_complex_topcup-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/108/beta_amylase-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-beta_amylase_octopi-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/109/beta_amylase-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-beta_amylase_topcup-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/110/beta_galactosidase-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-beta_galactosidase_octopi-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/111/beta_galactosidase-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-beta_galactosidase_topcup-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/112/cytosolic_ribosome-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-cytosolic_ribosome_octopi-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/113/cytosolic_ribosome-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-cytosolic_ribosome_topcup-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/114/thyroglobulin-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-thyroglobulin_octopi-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/115/thyroglobulin-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-thyroglobulin_topcup-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/116/pp7_vlp-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-pp7_vlp_octopi-points
+    segmentation_type: instance
+  - snippet: ndjson-points-drop-outside-mrc-volume-i1225
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Annotations/117/pp7_vlp-1.0_orientedpoint.ndjson
+      - https://files.cryoetdataportal.cziscience.com/10440/TS_69_2/Reconstructions/VoxelSpacing10.012/Tomograms/100/TS_69_2.mrc
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-pp7_vlp_topcup-points
+    segmentation_type: instance
+  - snippet: mrc-http-float-ids-i778
+    urls:
+      - https://files.cryoetdataportal.cziscience.com/10431/AQB1tomo001/Reconstructions/VoxelSpacing8.464/Annotations/100/membrane-1.0_segmentationmask.mrc
+    params: {}
+    pairs_with: 1
+    label_key: auto_pred-membrane-semantic
+    segmentation_type: binary
+reasons:
+  - "Only the record's own file URLs are bound (technical.sample.urls and technical.inspected_urls): the host serves no directory index (harness list gives 404), so the other 1,054 runs cannot be enumerated from the record. Unchanged from the draft"
+  - "Raw 0 is the TS_69_2 tomogram (record: float32 zyx 184x630x630) and carries the 11 pick files of that run; raw 1 is the AQB1tomo001 tomogram (record: float32 390x1440x1022) and carries its membrane mask. Picks and mask are on different runs, so two raws. Unchanged from the draft"
+  - "mrc-http-float-ids-i778 with no params for both tomograms and the int8 mask: the catalog's current plain MRC-over-http reader; without params a float file and an integer mode file are returned as stored. Unchanged from the draft"
+  - "ndjson-points-drop-outside-mrc-volume-i1225 for the 11 *_orientedpoint.ndjson files, urls [ndjson, TS_69_2.mrc]: the record says one JSON line per pick, location in voxels of the run tomogram at the file's VoxelSpacing (10.012, the directory of the tomogram, whose header gives 10.012 A), so the points are in voxels of raw 0. It replaces the draft's ndjson-points-mrc-volume-krokicki-35 on all 11, so that one reader reads the one kind of file: without params it reads a file exactly as that snippet does (plane = nearest section to location.z, row = floor(location.y), column = floor(location.x), id = the point's 1-based number in the file), and the ten labels of folders 108 to 117 were compared voxel for voxel with krokicki-35's (README: identical, 26, 19, 19, 19, 31, 34, 67, 68, 10 and 9 points). They take no params: every point of theirs is inside the volume"
+  - "Label 0 (folder 107, TopCup ferritin_complex) drop_outside 1: 2 of its 61 picks lie outside the 630 x 630 x 184 voxels, point 5 on line 5 (x 630.814, y 232.074, z 89.6218: 0.814 voxel past the last column) and point 41 on line 41 (x 454.346, y 630.057, z 120.38: 0.0568 voxel past the last row). Without the param the file is refused, as krokicki-35 refuses it, and the error lists these two. They are left out, not moved: the label marks the other 59 picks, each with its line number as id (1 to 61 without 5 and 41). The file is of this tomogram, so the two are strays and not a sign of a wrong grid: same run and VoxelSpacing10.012 directory as the tomogram, 10.012 A in the tomogram's header, 59 of 61 inside with z from 62.3 to 132.5 of 184 sections like the ten other pick files of the run, and the sidecar says the TopCup coordinates were refined by subtomogram averaging (py2rely, RELION-5), which moves a pick at a face by a fraction of a voxel. Measured on the raw (snippet README): the 59 kept picks lie on dense blobs as read (-2.95 sd of a blob score against about 0 mirrored in x, y or z), and at the voxels of the volume nearest the two dropped picks the score is -3.87 and -4.72 sd, a particle cut by the face at each. 1 voxel is the bound: a refined pick a fraction of a voxel past a face is dropped, anything further still refuses the file, and so would half the points or more outside"
+  - "radius left at default 0 for every pick label: the files give position and orientation, no particle size. Unchanged from the draft"
+  - "Provenance auto_pred: record annotations.source is automatic; the sidecar JSONs say method_type automated, ground_truth_status false. Unchanged from the draft"
+  - "Picker per folder, from the sidecar JSON beside each pick file (<stem>-1.0.json; fields annotation_software / annotation_ingest_id): 107 ferritin_complex TopCup (apo-ferritin-topcup-1, object_count 61); 108 beta_amylase Octopi (26); 109 beta_amylase TopCup (19); 110 beta_galactosidase Octopi; 111 beta_galactosidase TopCup; 112 cytosolic_ribosome Octopi; 113 cytosolic_ribosome TopCup; 114 thyroglobulin Octopi; 115 thyroglobulin TopCup; 116 pp7_vlp Octopi; 117 pp7_vlp TopCup. Unchanged from the draft"
+  - "Label keys auto_pred-<protein>_<picker>-points: class is the protein from the file name (record: 'Protein = file name'), kind points from encoding points-table. Two pickers picked the same protein on the same tomogram and the plain key auto_pred-<protein>-points is refused by the harness as appearing twice for raw 0, so the picker from the sidecar is added to the class slug to keep both prediction sets. The sample has no Octopi ferritin file; its one file is TopCup and is named so for consistency. Unchanged from the draft"
+  - "Point labels are segmentation_type instance: the snippet paints each pick's 1-based number in the file at its voxel (uint16), one id per particle; the binding schema has no points type. Background 0 means 'no picked centre here'. Unchanged from the draft"
+  - "Membrane mask: label_key auto_pred-membrane-semantic and segmentation_type binary from the record (encoding binary, classes id 1 = membrane, header 0/1, MemBrain-seg predictions). Unchanged from the draft"
+  - "The label dtype warnings are expected: the record gives the ndjson's dtype as 'unknown'; the painted ids are uint16"

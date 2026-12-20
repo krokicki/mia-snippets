@@ -1,0 +1,29 @@
+record: dataverseno-11lltw-h9c2-stable-mito-brightfield
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: mrc-priism-series-zip-member-i1277
+  urls:
+  - https://dataverse.no/api/access/datafile/186595::20210330_H9c2-gluc_mito-mChGFP_LTRDR50nM_1522_dvt-5sTL_005_ALX.dv
+  params: {}
+labels: []
+reasons:
+- 'mrc-priism-series-zip-member-i1277: record technical.sample names this zip member, a DeltaVision .dv (Priism
+  dialect of MRC, int16 -16224 at byte 96) whose 1200 sections are 4 wavelengths x 5 z positions x 60 time points.
+  The record is 3D+t, so the series is one array with a t axis: tczyx (60, 4, 5, 1024, 1024) uint16. The readers
+  of the dialect in the catalog before it (mrc-priism-timepoint-zip-member-i818, mrc-priism-timepoints-zip-member-i812)
+  return one time point per array and no t axis.'
+- 'No params: the header states the time points (60, int16 at byte 180), the wavelengths (4, at 196) and the
+  image sequence (1 = WZT at 182: wavelength fastest, then z, then time), so section w + 4 * (z + 5 * t) is
+  wavelength w of z position z of time point t. The frames are in the order of that index; nothing is taken from
+  the name. c is the wavelengths in the header''s order: 683, 608, 528 and 435 nm (int16 at bytes 198-205); the
+  last is the brightfield channel the record names (c 3: mean 859 on the middle plane of frame 0, against 80, 94
+  and 148 for the three fluorescence channels).'
+- 'Voxel size from the header''s micrometres per pixel: x = y = 80 nm (the record''s 80 nm), z = 500 nm (the
+  record leaves z null: 250 or 500 nm by folder, and the paper''s table gives 8 planes at 250 nm for this series
+  where the header gives 5 at 500 nm).'
+- 'The member is deflated (1,116,342,681 B packed, 2,516,777,984 B inflated) and is not fetched whole: the
+  whole fetch failed three times with 403 Forbidden from the gateway before dataverse.no. The snippet inflates it
+  in place from range reads of the zip and waits where the gateway refuses a request (access file: a read costs
+  the packed bytes up to it).'
+- 'no labels: record annotations are restoration-pairs with no masks (annotations.format: ''No masks'')'

@@ -1,0 +1,110 @@
+record: zenodo-6078462-detecdiv-yeast-lifespan-classes
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 5a5d1ffbc5b538b54635bbe2fad6bda0acee1c8e
+raw:
+  # training set, trap Pos0_1_102: 762 frames, tcyx (762, 3, 60, 59) uint8
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos0_1_102_frame_*.tif"]
+    params: {size: [60, 59]}
+  # training set, trap Pos3_3_1: 998 frames, tcyx (998, 3, 60, 59) uint8
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos3_3_1_frame_*.tif"]
+    params: {size: [60, 59]}
+  # training set, trap Pos7_2_108: 998 frames, tcyx (998, 3, 60, 59) uint8
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos7_2_108_frame_*.tif"]
+    params: {size: [60, 59]}
+  # training set, trap Pos8_4_87: 998 frames, tcyx (998, 3, 60, 59) uint8
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos8_4_87_frame_*.tif"]
+    params: {size: [60, 59]}
+  # training set, trap Pos9_5_89: 998 frames, tcyx (998, 3, 60, 59) uint8
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos9_5_89_frame_*.tif"]
+    params: {size: [60, 59]}
+  # training set, trap Pos20_6_128: 829 frames, tcyx (829, 3, 60, 59) uint8
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos20_6_128_frame_*.tif"]
+    params: {size: [60, 59]}
+  # test set, trap Pos16_7_1: 977 frames, tcyx (977, 3, 60, 59) uint8
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::testdataset/images/*/Pos16_7_1_frame_*.tif"]
+    params: {size: [60, 59]}
+  # test set, trap Pos16_7_15: 697 frames, tcyx (697, 3, 60, 59) uint8
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::testdataset/images/*/Pos16_7_15_frame_*.tif"]
+    params: {size: [60, 59]}
+labels:
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos0_1_102_frame_*.tif"]
+    params:
+      classes: {unbud: 1, small: 2, large: 3, dead: 4, empty: 5, clog: 6}
+      size: [60, 59]
+    pairs_with: 0
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos3_3_1_frame_*.tif"]
+    params:
+      classes: {unbud: 1, small: 2, large: 3, dead: 4, empty: 5, clog: 6}
+      size: [60, 59]
+    pairs_with: 1
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos7_2_108_frame_*.tif"]
+    params:
+      classes: {unbud: 1, small: 2, large: 3, dead: 4, empty: 5, clog: 6}
+      size: [60, 59]
+    pairs_with: 2
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos8_4_87_frame_*.tif"]
+    params:
+      classes: {unbud: 1, small: 2, large: 3, dead: 4, empty: 5, clog: 6}
+      size: [60, 59]
+    pairs_with: 3
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos9_5_89_frame_*.tif"]
+    params:
+      classes: {unbud: 1, small: 2, large: 3, dead: 4, empty: 5, clog: 6}
+      size: [60, 59]
+    pairs_with: 4
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::trainingdataset/images/*/Pos20_6_128_frame_*.tif"]
+    params:
+      classes: {unbud: 1, small: 2, large: 3, dead: 4, empty: 5, clog: 6}
+      size: [60, 59]
+    pairs_with: 5
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::testdataset/images/*/Pos16_7_1_frame_*.tif"]
+    params:
+      classes: {unbud: 1, small: 2, large: 3, dead: 4, empty: 5, clog: 6}
+      size: [60, 59]
+    pairs_with: 6
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-frame-files-zip-class-folders-tcyx-i1601
+    urls: ["https://zenodo.org/records/6078462/files/lifespanAnnotation.zip::testdataset/images/*/Pos16_7_15_frame_*.tif"]
+    params:
+      classes: {unbud: 1, small: 2, large: 3, dead: 4, empty: 5, clog: 6}
+      size: [60, 59]
+    pairs_with: 7
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-rgb-frame-files-zip-class-folders-tcyx-i1601 because the record is 2D+t and the frames of one trap are single-page RGB TIFF members spread over the six class folders of one 3.4 GB zip (<set>/images/<class>/<pos>_frame_<t>.tif): this snippet takes the frames of one <pos> from every class folder, orders them by the number after 'frame_' and gives the folder of each frame as its label. The frame-file readers of the catalog read one folder and one name form (tiff-frame-files-zip-glob-time-series-i1376, png-tiff-frame-files-zip-tyx-i1216) or stage the zip whole (tiff-frame-files-zip-t-runs-i1211), and the folder-class readers stack the files along z in name order (the issue's report)."
+  - "urls: one glob per trap, '<set>/images/*/<pos>_frame_*.tif', the first * standing for the class folder and the second for the frame number; the '/' before <pos> and the '_frame_' after it keep Pos0_1_102 apart from any Pos0_1_1020 or Pos10_1_102. A raw and its label take the same glob, so label frame i is raw frame i by construction: both are the file with the i-th lowest frame number."
+  - "8 of the 250 traps (lifespans): one of each position group of the training set (Pos0_1, Pos3_3, Pos7_2, Pos8_4, Pos9_5, Pos20_6; raw 0 is the trap of the issue's draft) and two of the test set (all of it is Pos16_7). Zenodo answered most requests of this address with 429 while this was written, so the binding holds the traps whose frames could be looked at; the other 242 bind the same way, each with its own glob, and their names are the <pos> of `harness list` of the zip. In the zip's directory every one of the 250 traps has the frame numbers 1..N without a gap and no frame in two folders (N from 266 to 998; 222,168 frames in all, the record's n_items)."
+  - "frame order: the number after 'frame_', the last run of digits of the file name (the snippet's default; the name also holds the digit runs of the position id), read as a number. Frame i of an array is frame number i + 1."
+  - "size [60, 59]: read from the first frame's file of each of the 8 traps by a smoke of this binding without `size` (shapes [N, 3, 60, 59]), and it is what the record states (60x59x3 uint8 RGB, PackBits). With it an array opens from the zip's directory alone, with no request per trap, which matters on a host that limits requests; every frame read is checked against it and a frame of another size raises."
+  - "classes {unbud: 1, small: 2, large: 3, dead: 4, empty: 5, clog: 6}: the six class folders in the order of the record (technical.arrays.1.classes), which gives them no ids; 0 is 'no class' to the harness and is not used, since every frame lies in a class folder. One mapping for every trap: a trap need not have frames in every folder (Pos0_1_102 has none in empty and clog)."
+  - "label_key manual_gt-cell-semantic, as in the issue's draft: the classes were assigned by hand (annotations.source manual) and are states of the mother cell in the trap (unbudded, small bud, large bud, dead, empty trap, clogged trap); class ids are semantic. The id covers the whole frame: the deposit has no outlines, the class is of the frame. The per-trap lstm_labeled_<pos>.mat time series hold the same labels and are not read."
+  - "raw: tcyx with c = R, G, B as the files store them (uint8, as the record says; the three channels differ, they are not one grey image three times). Voxel size: the snippet reports none, the TIFFs carry a print resolution (72 dpi) and no calibration; the record's 325 nm in x and y stands."

@@ -1,0 +1,32 @@
+record: figshare-8223890-phmamm-1-ascidian-embryo-spim
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 1a59cebb8a042e51d836001a5b8def2dbc188bb6
+raw:
+  - snippet: nifti-targz-archives-time-series-i1505
+    urls:
+      - "https://figshare.com/ndownloader/files/53400821"
+      - "https://figshare.com/ndownloader/files/58497757"
+    params:
+      first: 1
+      last: 180
+      pixdim_unit: unknown
+labels:
+  - snippet: nifti-targz-archives-time-series-i1505
+    urls: ["https://figshare.com/ndownloader/files/58497748"]
+    params:
+      first: 1
+      last: 180
+      pixdim_unit: unknown
+      background: 1
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "nifti-targz-archives-time-series-i1505: the record is 3D+t, 180 time points, one NIfTI-1 .nii.gz per time point as members of tar.gz archives, and is presented as one array tzyx 180x707x578x612 uint16 per role. The fused images are split over two archives, so the raw has two urls; nifti-targz-time-series-i1455 presents such a series but takes exactly one archive, and nifti-targz-member-i641 (the draft) reads one time point as zyx with no t axis"
+  - "raw urls: Figshare files 53400821 (Phmamm-1-v2_intrareg_fuse_1.tar.gz, 13,722,995,438 B) and 58497757 (Phmamm-1-v2_intrareg_fuse_2.tar.gz, 13,390,611,373 B) of article 8223890, the two parts of the one fused series; label url: file 58497748 (Phmamm-1-v2_intrareg_post.tar.gz, 523,156,354 B). They are named as files of figshare.com, the host of the record's download_url. The snippet opens each url as it is given; figshare.com gives 0 bytes of it to a client that is no browser, and the snippet then reads file <id> from https://ndownloader.figshare.com/files/<id>, which redirects to 44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com: the job needs these three hosts. The frames are the archives' members, so no member is named"
+  - "first 1, last 180 on both arrays: the frames are ordered by the time point in the member name (..._t001.nii.gz to ..._t180.nii.gz), taken over both fuse archives together, not by archive or archive order (the walk found fuse_1 holding t001-t096 in time order, fuse_2 holding t097-t180 in the order t099, t150, t133, t142, ..., with t097 its 22nd volume and t098 its 53rd, and post starting t163, t063, t100, t071). Frame i is time point i + 1 in both arrays, so label frame i segments raw frame i (record alignment_notes: intrareg_post_t<NNN> segments intrareg_fuse_t<NNN>). The walk found exactly 1-180 in the raw (96 + 84 members, no time point in both archives) and in the label (180 members), so the defaults give the same arrays; the params are set so that an archive that came to hold other time points fails at open instead of pairing other frames"
+  - "members is not set: each archive holds one series (all its .nii.gz names differ in the time point alone, and the two fuse archives name their frames alike, Phmamm-1-v2_intrareg_fuse_t<N>.nii.gz); the AppleDouble ._ records and .DS_Store are no frames and are passed over"
+  - "pixdim_unit unknown on both: the headers state pixdim 0.3 with xyzt_units 2 (mm), and 0.3 mm is implausible for a ~150 um embryo; no source states the fused voxel size (record technical.notes), so the record's voxel_size_nm is null and the arrays report none instead of 300000 nm"
+  - "background 1 on the label: ASTEC stores id 1 outside the embryo and never 0 (the issue's advice: harness describe on label t001 measured fraction_nonzero 1.0 on planes z=117, 353, 589 with id_min 1; t180 plane z=353 min 1, median 1). With it the label's background reads 0 and the cells keep their ids"
+  - "label_key unknown-cell-instance, segmentation_type instance: record encoding instance-ids, one id per cell (whole-cell ASTEC segmentation); annotations.source is unknown"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

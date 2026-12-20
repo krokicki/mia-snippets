@@ -1,0 +1,81 @@
+record: zenodo-3484127-lymphocyte-raji-detection
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: e9022a0e000b84cdd4d2c37e4d5f00ff3891e49f
+raw:
+  # raw 0, test video VID193_A5_4: tcyx (48, 3, 256, 256) uint8, t 0..47 = 00d00h00m..03d22h00m every 2 h,
+  # c 0..2 = phase contrast, GFP, mCherry
+  - snippet: incucyte-channel-folders-voc-zip-time-series-i1536
+    urls: ["https://zenodo.org/api/records/3484127/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/{channel}/VID193_A5_4_*.png"
+      channels: [phase_contrast, GFP_calibrated, mCherry_calibrated]
+      annotations: "zenodo/test/labels/VID193_A5_4/*.xml"
+      count: 48
+  # raw 1, test video VID193_A6_4: tcyx (48, 3, 256, 256) uint8, t 0..47 = 00d00h00m..03d22h00m every 2 h,
+  # c 0..2 = phase contrast, GFP, mCherry
+  - snippet: incucyte-channel-folders-voc-zip-time-series-i1536
+    urls: ["https://zenodo.org/api/records/3484127/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/{channel}/VID193_A6_4_*.png"
+      channels: [phase_contrast, GFP_calibrated, mCherry_calibrated]
+      annotations: "zenodo/test/labels/VID193_A6_4/*.xml"
+      count: 48
+labels:
+  - snippet: incucyte-channel-folders-voc-zip-time-series-i1536
+    urls: ["https://zenodo.org/api/records/3484127/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/{channel}/VID193_A5_4_*.png"
+      channels: [phase_contrast, GFP_calibrated, mCherry_calibrated]
+      annotations: "zenodo/test/labels/VID193_A5_4/*.xml"
+      count: 48
+      boxes: instance
+      classes: [RAJI, Dead]
+    pairs_with: 0
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: incucyte-channel-folders-voc-zip-time-series-i1536
+    urls: ["https://zenodo.org/api/records/3484127/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/{channel}/VID193_A6_4_*.png"
+      channels: [phase_contrast, GFP_calibrated, mCherry_calibrated]
+      annotations: "zenodo/test/labels/VID193_A6_4/*.xml"
+      count: 48
+      boxes: instance
+      classes: [RAJI, Dead]
+    pairs_with: 1
+    label_key: manual_gt-cell-instance
+    segmentation_type: instance
+  - snippet: incucyte-channel-folders-voc-zip-time-series-i1536
+    urls: ["https://zenodo.org/api/records/3484127/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/{channel}/VID193_A5_4_*.png"
+      channels: [phase_contrast, GFP_calibrated, mCherry_calibrated]
+      annotations: "zenodo/test/labels/VID193_A5_4/*.xml"
+      count: 48
+      boxes: semantic
+      classes: [RAJI, Dead]
+    pairs_with: 0
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+  - snippet: incucyte-channel-folders-voc-zip-time-series-i1536
+    urls: ["https://zenodo.org/api/records/3484127/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/{channel}/VID193_A6_4_*.png"
+      channels: [phase_contrast, GFP_calibrated, mCherry_calibrated]
+      annotations: "zenodo/test/labels/VID193_A6_4/*.xml"
+      count: 48
+      boxes: semantic
+      classes: [RAJI, Dead]
+    pairs_with: 1
+    label_key: manual_gt-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "incucyte-channel-folders-voc-zip-time-series-i1536: the record's labelled test set is two time-lapse videos (wells VID193_A5_4 and VID193_A6_4, '2 videos x 48 time points'), so each video is one array with a t axis. png-voc-zip-sizes-i483, the draft's reader, presents the 96 frames of both videos as z planes of one array, which SPEC 2 forbids for a record with time. incucyte-frames-voc-zip-time-series-i1457 reads each video of this zip as tyx (48, 256, 256) too, but one channel folder at a time; the record states 3 channels of one image (imaging.channels 3: phase contrast, GFP_calibrated, mCherry_calibrated), so this snippet is used to give each video as tcyx with its boxes paired to all three channels at once."
+  - "Frame order: the elapsed time in each file name, VID193_<well>_<site>_<DD>d<HH>h<MM>m (the record: 'frame names encode time (00d00h00m, 2-h steps)'; 00d00h00m..03d22h00m), read as days, hours and minutes. The zip stores the members in another order, which is not used."
+  - "images with {channel} and channels [phase_contrast, GFP_calibrated, mCherry_calibrated]: the test PNGs lie in zenodo/test/<channel>/ under the same file names in the three folders (record: 'same file name across the three channel folders'); c is in the order the record names the channels. The three folders hold the PNGs of both wells, so the pattern names the well: one array is one video."
+  - "annotations zenodo/test/labels/<video>/*.xml, given to each raw and to its labels alike with the same images and channels: every array raises unless every frame has a PNG in each channel folder and an XML of the same name, so label frame i is raw frame i."
+  - "count 48: the record gives 48 time points per test video; the snippet's listing of the zip gives 48 frames for each."
+  - "boxes instance and semantic with classes [RAJI, Dead], as in the issue's draft: the record's classes for the VOC label array, ids 1 = RAJI, 2 = Dead in the semantic arrays. In the instance arrays each box holds its object number within its frame's XML; the numbers restart in every frame and are not track ids."
+  - "label_key manual_gt-cell-{instance,semantic}: annotations.source manual; the boxes mark cells (RAJI cells, dead cells). The labels are filled boxes, not outlines."
+  - "No voxel size: the record's voxel_size_nm is null and the PNGs and VOC XMLs state none, so the snippet reports None."
+  - "Not bound, the train video VID193_A1_1 (zenodo/train/<channel>/VID193_A1_1_*.tif, 36 frames): the archive holds no labels for it (record), and its frames are far larger than the labelled videos' (1040 x 1408 against 256 x 256), so it would take nearly every crop of a round. Its phase-contrast TIFFs are uint8 and its GFP and mCherry TIFFs float32, which the snippet does not join along c (it reads values as stored): phase_contrast alone and [GFP_calibrated, mCherry_calibrated] together are two arrays."

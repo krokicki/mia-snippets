@@ -1,0 +1,63 @@
+record: zenodo-7675462-cellphe-phase-tracked-cancer-cells
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: d9585474e5d6578934be62f927b7ed6323b68605
+raw:
+  - snippet: tiff-zip-time-series-i1198
+    urls:
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/25112020_D3_1_imagedata/*.tif
+    params: {}
+  - snippet: tiff-zip-time-series-i1198
+    urls:
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/25112020_A3_4_imagedata/*.tif
+    params: {}
+  - snippet: tiff-zip-time-series-i1198
+    urls:
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/24102019_A3_4_imagedata/*.tif
+    params: {}
+  - snippet: tiff-zip-time-series-i1198
+    urls:
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/05062019_B3_3_imagedata/*.tif
+    params: {}
+labels:
+  - snippet: imagej-roi-frame-id-files-zip-time-series-i1586
+    urls:
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/25112020_D3_1_Phase/*.roi
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/25112020_D3_1_imagedata/*.tif
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+  - snippet: imagej-roi-frame-id-files-zip-time-series-i1586
+    urls:
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/25112020_A3_4_Phase/*.roi
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/25112020_A3_4_imagedata/*.tif
+    params: {}
+    pairs_with: 1
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+  - snippet: imagej-roi-frame-id-files-zip-time-series-i1586
+    urls:
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/24102019_A3_4_Phase/*.roi
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/24102019_A3_4_imagedata/*.tif
+    params: {}
+    pairs_with: 2
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+  - snippet: imagej-roi-frame-id-files-zip-time-series-i1586
+    urls:
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/05062019_B3_3_Phase/*.roi
+      - https://zenodo.org/records/7675462/files/example_data.zip::example_data/data/05062019_B3_3_imagedata/*.tif
+    params: {}
+    pairs_with: 3
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+reasons:
+  - "raw: record says 2D+t, one single-page TIFF per frame (481 per well) in example_data.zip; tiff-zip-time-series-i1198 takes one glob url over a file per frame and orders the frames by the last number in the name (<date>_<well>_Phase-0001.tif .. -0481.tif); smoke gives tyx [481,615,615] for three wells and [481,614,614] for 24102019_A3_4"
+  - "one raw array per well folder (<date>_<well>_imagedata), the four wells of example_data.zip in the record's technical.layout; the three large zips hold nested per-well zips the record did not list and are not bound"
+  - "smoke warning 'raw 3: dtype uint8 is not the record's uint16' is the record's own note: 05062019_B3_3 frames are uint8"
+  - "labels with imagej-roi-frame-id-files-zip-time-series-i1586, no params: each well's label is its folder <date>_<well>_Phase of loose ImageJ .roi files named <frame>-<tracking id>.roi (11,314 to 24,418 per well), one traced cell outline per tracked cell per frame, presented as one tyx instance label whose pixel value is the tracking id, so a cell keeps its id across frames; folder <date>_<well>_Phase pairs with <date>_<well>_imagedata (record alignment_notes)"
+  - "label urls: the well's .roi glob and the same TIFF glob as its raw. The TIFFs tell the label its frames (the last number in each name, the rule the raw reader orders them by) and the first one its grid and voxel size; a .roi goes to the frame whose TIFF has its first number, so label frame i is raw frame i (TIFF number i+1) and both arrays are [481, y, x]. No TIFF pixel is read by the label"
+  - "the record says the .roi stem is not documented; it was confirmed three ways for all 71,452 files of the four wells: each file's own header has the first number as its stack position and the second as the ROI name; the (first, second) pairs are exactly the (Frame, Tracking ID) rows of the well's <date>_<well>_Phase-FullFeatureTable.csv, none missing and none extra; and the filled outline has the pixel count of that row's Area (exactly on 83 to 97 percent of a well's outlines, a few pixels more on the rest, never fewer)"
+  - "label_key auto_pred-cell-instance, segmentation_type instance: the outlines are the automatic Phasefocus Cell Analysis Toolbox segmentation and tracking (record notes), per-cell boundaries of class cell, filled as instance ids"
+  - "smoke warnings 'label N: dtype uint16 is not the record's unknown': the record gives no dtype for ROI files; the label is uint16 because the highest tracking id of a well is 1,212"
+  - "voxel size: the frames of 25112020_D3_1 and 25112020_A3_4 state one (ImageJ calibration, 812.2824 nm, the record's value) and those of the other two wells none; raw and label of each well read it from the same first frame, so they agree"

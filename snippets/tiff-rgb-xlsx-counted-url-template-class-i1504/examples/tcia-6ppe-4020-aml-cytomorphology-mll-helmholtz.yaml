@@ -1,0 +1,85 @@
+record: tcia-6ppe-4020-aml-cytomorphology-mll-helmholtz
+record_commit: 251d2f8097621cb8bedd947d64a00b4ddf925fa1
+snippets_commit: 1a59cebb8a042e51d836001a5b8def2dbc188bb6
+raw:
+- snippet: tiff-rgb-xlsx-counted-url-template-class-i1504
+  urls:
+  - https://www.cancerimagingarchive.net/wp-content/uploads/metadata_with_data_dictionary.xlsx
+  params:
+    sheet: metadata
+    template: "https://pathdb.cancerimagingarchive.net/system/files/wsi/ross/AML_Cytomorphology_MLL/raw/data/{bag_label}/{patient_id}/image_{i}.tif"
+    count_column: instance_count
+    count: 81214
+    plane: [144, 144]
+labels:
+- snippet: tiff-rgb-xlsx-counted-url-template-class-i1504
+  urls:
+  - https://www.cancerimagingarchive.net/wp-content/uploads/metadata_with_data_dictionary.xlsx
+  params:
+    sheet: metadata
+    template: "https://pathdb.cancerimagingarchive.net/system/files/wsi/ross/AML_Cytomorphology_MLL/raw/data/{bag_label}/{patient_id}/image_{i}.tif"
+    count_column: instance_count
+    count: 81214
+    plane: [144, 144]
+    class_column: bag_label
+    classes: {RUNX1_RUNX1T1: 1, control: 2, NPM1: 3, PML_RARA: 4, CBFB_MYH11: 5}
+  pairs_with: 0
+  label_key: unknown-genetic_subtype-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  one raw of all 81,214 files, as the draft intended and could not bind: the pictures are plain HTTPS files on
+  pathdb.cancerimagingarchive.net (not Aspera-only, as record.yaml says), but a GET of a folder is 404, so no
+  glob stands for them, and their numbers are not zero-padded (image_0 ... image_496), which tiff-series-http and
+  tiff-http-numbered refuse. tiff-rgb-xlsx-counted-url-template-class-i1504 takes the list from the clinical
+  workbook: url the workbook, one row per patient, each with its number of files.
+- >-
+  sheet metadata: the workbook has two worksheets, and the snippet's error lists them: 'metadata' (190 filled
+  rows, the first: 'patient_id', 'sex_1f_2m', 'age', 'bag_label', 'instance_count', ...) and 'data dictionary'
+  (21 filled rows of text). metadata is the table: a header row and 189 patient rows, the record's 189 subjects.
+- >-
+  count_column instance_count: the column the data dictionary describes as "number of images available"; the
+  snippet's list of columns gives it as 189 whole numbers, 99 to 500, their sum 81214, which is the record's
+  n_items (81,214 images).
+- >-
+  template .../raw/data/{bag_label}/{patient_id}/image_{i}.tif: the url of the files the match report read
+  (.../RUNX1_RUNX1T1/ABF/image_0.tif, .../control/AEC/image_0.tif), with the folder of the diagnosis written
+  from column bag_label and the folder of the patient from column patient_id. first is left at its default 0:
+  a folder starts at image_0.tif.
+- >-
+  count 81214: the sum the snippet states for instance_count over the 189 rows, and the record's n_items; a
+  workbook that has since changed fails at open.
+- >-
+  plane [144, 144]: what the snippet's error states for the first file (1 page, 144 rows by 144 columns, uint8,
+  photometric RGB, 3 samples a pixel), the record's "single-cell TIFFs of 144x144 pixels". Each read checks it
+  on the file it fetches. The array is zcyx uint8, 81214 x 3 x 144 x 144, R, G, B as c; the record says 2D and
+  no time, so each file is one z plane.
+- >-
+  numbering: the table counts files and lists none. Checked for this binding: of all 189 folders
+  image_<instance_count - 1>.tif answers 200 to a HEAD and image_<instance_count>.tif 404, so every folder ends
+  where the table says; planes 0, 496 (ABF/image_496.tif, the last of the first row), 497 (control/AEC/image_0.tif)
+  and 81213 (PML_RARA/ZZM/image_489.tif) read equal to the files downloaded apart. A gap inside a folder is not
+  ruled out for the others; the snippet raises on a 404, naming the url, and never returns fill. The fallback
+  list is PathDB's listofimages/551?_format=json (pages 0 to 812).
+- >-
+  label: the same url and params as the raw, so that plane k is the same file's row, plus class_column bag_label
+  ("patient diagnosis" in the data dictionary) and classes. zyx uint8, 81214 x 144 x 144, each plane filled
+  with the id of its patient's diagnosis: a per-patient diagnosis applied to every cell picture of that patient
+  (a weak label, no per-cell annotation, as the record's notes say); no file is read for it.
+- >-
+  classes, the five values of bag_label in the order they first appear in the sheet, as the snippet lists them
+  with their rows and files: 1 = RUNX1_RUNX1T1 (AML with RUNX1::RUNX1T1; 32 patients, 14403 files), 2 = control
+  (healthy stem cell donors; 60, 20305), 3 = NPM1 (NPM1-mutated AML; 36, 17710), 4 = PML_RARA (APL, PML::RARA;
+  24, 11584), 5 = CBFB_MYH11 (AML with CBFB::MYH11; 37, 17212); the meanings from the record's sample line.
+  control has an id of its own: 0 is 'no class' to the harness, and every picture has its patient's class.
+- >-
+  label_key unknown-genetic_subtype-semantic, segmentation_type semantic, as the draft gives them and for its
+  reasons: annotations.source is unknown -> 'unknown'; the class is the patient's genetic subtype or diagnosis,
+  slug genetic_subtype; class ids per plane are not objects -> semantic.
+- >-
+  voxel size: the snippet gives none (the TIFFs carry no resolution tag, and none is read at open); the
+  record's 172.9 nm in x and y (paper: 144 px = 24.9 um) stands.
+- >-
+  smoke warns "raw 0: dtype uint8 is not the record's ['unknown']" and "label 0: record has no dtype for role
+  'label'": the record was written without seeing a file (metadata-only) and lists no label array; the files
+  are uint8 RGB, and the label is uint8 because its ids are 1 to 5.

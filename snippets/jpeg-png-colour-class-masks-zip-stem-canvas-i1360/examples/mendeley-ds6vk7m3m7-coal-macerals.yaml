@@ -1,0 +1,68 @@
+record: mendeley-ds6vk7m3m7-coal-macerals
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 518becf4d72c7c72411e43e6fece743aaa6322b5
+raw:
+- snippet: jpeg-png-colour-class-masks-zip-stem-canvas-i1360
+  urls:
+  - https://data.mendeley.com/public-api/zip/ds6vk7m3m7/download/1::Coal macerals/dataset.zip
+  params:
+    glob: dataset/JPEGImages/*
+    only_with: ../SegmentationClassAug/{stem}.*
+    count: 300
+    leave_out:
+    - DZT_gj_059
+    - JZTA_gj_005
+    - JZTA_gj_006
+    - JZTB_gj_029
+    - JZT_gj_027
+    - JZT_gj_029
+    - JZT_gj_031
+    - JZT_gj_048
+    - JZTA_gj_zg_061
+    - JZTB_gj_zg_061
+    - QZT_dj_202
+    - QZT_dj_223
+    orientation: exif
+    canvas: [792, 792]
+labels:
+- snippet: jpeg-png-colour-class-masks-zip-stem-canvas-i1360
+  urls:
+  - https://data.mendeley.com/public-api/zip/ds6vk7m3m7/download/1::Coal macerals/dataset.zip
+  params:
+    glob: dataset/JPEGImages/*
+    masks: ../SegmentationClassAug/{stem}.*
+    count: 300
+    leave_out:
+    - DZT_gj_059
+    - JZTA_gj_005
+    - JZTA_gj_006
+    - JZTB_gj_029
+    - JZT_gj_027
+    - JZT_gj_029
+    - JZT_gj_031
+    - JZT_gj_048
+    - JZTA_gj_zg_061
+    - JZTB_gj_zg_061
+    - QZT_dj_202
+    - QZT_dj_223
+    orientation: exif
+    colours:
+    - [255, 0, 0]
+    - [255, 255, 0]
+    - [0, 0, 255]
+    background: [0, 0, 0]
+    canvas: [792, 792]
+  pairs_with: 0
+  label_key: manual_gt-maceral_group-semantic
+  segmentation_type: semantic
+reasons:
+- "url: as the issue's draft. The record's data.download_url and technical.sample.urls answer 403 (advice.md in the issue, checked 2026-12-17 and 2026-12-18); the same deposit's whole-version archive on the record's host, https://data.mendeley.com/public-api/zip/ds6vk7m3m7/download/1, holds one member 'Coal macerals/dataset.zip', written here as <outer zip>::<inner zip member>. The member is deflated, so the inner zip is staged whole (160,863,982 bytes fetched) and both arrays read it from there. It lists dataset/JPEGImages/ (544 .jpg, 160 .png) and dataset/SegmentationClassAug/ (227 .jpg, 85 .png), as the record's layout says. This url is not in record.yaml; the issue says a record fix to data.download_url is proposed."
+- "glob dataset/JPEGImages/* in both arrays: the record's raw path_pattern, anchored at the pictures' folder; the planes are pictures sorted by member name. What a file is comes from its first bytes: of the 704 pictures 481 are JPEG and 223 PNG files, and 66 of the PNGs are named .jpg and 3 of the JPEGs .png."
+- "masks / only_with '../SegmentationClassAug/{stem}.*': a mask has its picture's file name without the extension, under either extension (record: 'Image and label extensions can differ; pair by stem'). Open counts, with count left out: of the 704 pictures 312 have a mask by it (227 named .jpg, 85 .png) and 392 have none, no picture has two, and the masks' folder holds no file that is no picture's mask. The raw takes the same pattern as only_with, so both arrays are the pictures that have a mask, in the same order; the 392 pictures without a mask are in neither array (not planes of zeros). A HUMAN MAY WANT them as a second raw-only array: this snippet's picture form without only_with gives all 704."
+- "leave_out, 12 pictures in both arrays, and count 300 = 312 - 12. (1) Eight masks are JPEG files by their first bytes (DZT_gj_059, JZTA_gj_005, JZTA_gj_006, JZTB_gj_029, JZT_gj_027, JZT_gj_029, JZT_gj_031, JZT_gj_048): lossy, each decodes to 3,421 to 9,751 colours (DZT_gj_059: 9,749 unlisted colours on 82,261 of 311,892 pixels; in the JZT ones even the plain red is [254, 0, 0]), so they are no table of class colours; the snippet matches colours exactly and raises on them at open, and the issue asks that such a mask is not rounded. The other 304 masks are 8-bit RGB PNG files, 219 of them named .jpg. (2) Four masks do not have their picture's height and width under either orientation (open's report with canvas left out): JZTA_gj_zg_061 and JZTB_gj_zg_061 (pictures 612x792 with EXIF orientation 3, a half turn, masks 792x612), QZT_dj_202 (640x605 as displayed, mask 605x640) and QZT_dj_223 (487x640, no orientation, mask 640x487). A HUMAN MAY PREFER the eight lossy masks read by nearest class colour and the four turned to fit; no snippet does either, and a guessed turn is not checked by a size."
+- "orientation exif: 27 of the 312 pictures with a mask are JPEG files that carry an EXIF orientation other than 1 (14 with 6, 11 with 8, 2 with 3): augmented copies (JZTA_, JZTB_) made by setting the tag, while their masks were turned as pixels. Read as displayed, 308 of the 312 masks have their picture's size; read as stored, 285 (open's report with canvas left out; the 4 that fit neither way are left out, above). Checked beyond sizes on all 304 exact masks: the picture's brightness steps lie on the mask's class borders best with the picture as displayed, against the seven other turns and mirrors, for 299 of them; the others are the four left out and one near tie (JZT_gj_zg_031, no orientation tag). 18 PNG pictures with a mask state orientation 6 or 8 in an eXIf chunk; the snippet reads a PNG as stored whatever that says, and all 18 masks have the stored size and fit the stored picture best by the same check."
+- "canvas [792, 792] in both arrays: the largest height and width among the 300 pictures as they are read (300 to 792 high and 300 to 792 wide, 170 sizes; open's report with canvas left out), 42% of it fill. The draft's [765, 792] was for the pictures as stored; pictures turned by their orientation are up to 792 high. The record says shape_varies."
+- "colours: id 1 vitrinite [255,0,0], id 2 inertinite [255,255,0], id 3 liptinite [0,0,255]; meaning from the record's classes (red vitrinite, yellow inertinite, blue liptinite); the exact yellow, null in the record, is read from the masks: DZT_dj_020 holds [0,0,0] 309086 px, [255,0,0] 171945 px, [255,255,0] 3673 px. All 300 label planes were read: they hold these three colours and black and no other (ids over all planes: 1 on 33,895,312 px, 2 on 17,105,468 px, 3 on 5,370,098 px)."
+- "background [0,0,0]: the record's classes list 0,0,0 as unlabelled (black); read as 0, like the plane around a mask."
+- "label_key manual_gt-maceral_group-semantic, as the draft: annotations.source manual; the masks mark the three maceral groups; colour-coded class ids are semantic (the issue's advice.md measured 36 to 2028 components per id)."
+- "z is a stack of independent 2D micrographs (record dimensionality 2D), not depth; c is R, G, B (record axes yxs). Voxel size None (record voxel_size_nm null; the files state none). The record's shapes ([404, 640, 3]) are its one sampled pair; the arrays' planes are the canvas and the label is one id per pixel instead of the stored colour samples."

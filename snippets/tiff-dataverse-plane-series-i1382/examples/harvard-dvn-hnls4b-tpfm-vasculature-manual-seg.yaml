@@ -1,0 +1,43 @@
+record: harvard-dvn-hnls4b-tpfm-vasculature-manual-seg
+record_commit: cc27792c12eeaf916c54e9bb3988f6f780daab63
+snippets_commit: dcafb8f8d05015b1836702d64d5e728a7974a200
+raw:
+  # the gel-BSA-FITC stack: zcyx (500, 3, 512, 512) uint8, one RGB file per plane
+  - snippet: tiff-dataverse-plane-series-i1382
+    urls: ["https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/MMAGMC"]
+    params: {glob: "gel-BSA-FITC_TPFM*.tif", count: 500}
+  # the lectin stack, the 128 planes that the segmentation lies on (files 0001 to 0128): zcyx (128, 3, 512, 512) uint8
+  - snippet: tiff-dataverse-plane-series-i1382
+    urls: ["https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/JIUYTQ"]
+    params: {glob: "Lectin_TPFM*.tif", count: 287, planes: [1, 128]}
+  # the rest of the lectin stack (files 0129 to 0286), which has no segmentation: zcyx (158, 3, 512, 512) uint8
+  - snippet: tiff-dataverse-plane-series-i1382
+    urls: ["https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/JIUYTQ"]
+    params: {glob: "Lectin_TPFM*.tif", count: 287, planes: [129, 286]}
+labels:
+  # the manual segmentation of the gel-BSA-FITC stack: zyx (500, 512, 512) uint8, stored 0 background / 1 vessel
+  - snippet: tiff-dataverse-plane-series-i1382
+    urls: ["https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/HNLS4B"]
+    params: {glob: "gel-BSA-FITC_manual_segmentation*.tif", count: 500}
+    pairs_with: 0
+    label_key: manual_gt-blood_vessel-labels
+    segmentation_type: binary
+  # the manual segmentation of the lectin stack (files 0000 to 0127): zyx (128, 512, 512) uint8
+  - snippet: tiff-dataverse-plane-series-i1382
+    urls: ["https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/THWOKH"]
+    params: {glob: "Lectin_manual_segmentation*.tif", count: 128}
+    pairs_with: 1
+    label_key: manual_gt-blood_vessel-labels
+    segmentation_type: binary
+reasons:
+  - "tiff-dataverse-plane-series-i1382 for all five arrays because each stack is a flat Harvard Dataverse deposit of one single-page TIFF per z plane, with no zip and no directory index: the files are named only by the deposit's JSON file listing and served under their ids (api/access/datafile/<id>, which redirects to signed links on dvn-cloud-iqss.s3.amazonaws.com). The draft's tiff-http-tree-glob-samples-c-i962 and tiff-palette-stored-values-glob-i902 take a folder index, a path list or plain urls, not a Dataverse listing; tiff-dataverse-folder-class-canvas-lazy-i1281 reads such a listing but grey pages only, in name order, with a folder's class as the label."
+  - "urls: the listing of each deposit's latest version (the four deposits have one version each, 1.0, released 2018-06-20). MMAGMC and JIUYTQ are the raw stacks, HNLS4B and THWOKH their manual segmentations (record technical.layout.tree)."
+  - "glob per deposit ('gel-BSA-FITC_TPFM*.tif', 'gel-BSA-FITC_manual_segmentation*.tif', 'Lectin_TPFM*.tif', 'Lectin_manual_segmentation*.tif'): each deposit holds the files of one series and nothing else, as the snippet's error for a missing glob lists them. The planes are ordered by the 4-digit number in the names, which the listing gives in no order."
+  - "count 500 / 287 / 500 / 128: the number of files each glob matches, from the listings (record technical.layout.tree states the same); it is counted before `planes`, so the two lectin raws both say 287. A changed listing (a new dataset version) then fails at open instead of shifting z."
+  - "raw as zcyx with c = 3: the planes are RGB pages (photometric RGB, 512 x 512 x 3 uint8, uncompressed, ImageJ 1.51n) and every stored sample is kept. In the 12 raw planes whose samples were looked at while testing (gel-BSA 0000, 0137, 0250, 0499; lectin 0000, 0060, 0065, 0127, 0128, 0200, 0208, 0286) only the green sample holds signal; red and blue are 0 throughout, so the files are a green-LUT RGB export of one fluorescence channel (record imaging.channels: 1). The samples are kept as stored because not every plane was read; `sample: 1` would present the green sample alone as zyx."
+  - "labels as stored: PALETTE pages (512 x 512 uint8) whose stored indices are 0 (background) and 1 (vessel) in every plane looked at (12 planes); the colormap (index 0 a grey-blue, index 1 a purple) is not applied. segmentation_type binary from the record's label arrays (encoding: binary, classes 0 background / 1 vessel); label_key manual_gt-blood_vessel-labels as in the issue's draft."
+  - "gel-BSA pair by plane number: label file n lies on raw file n (500 each). Checked on label planes 30, 100, 250, 330, 400 and 470: the correlation of the mask with the green sample of raw planes n-2 .. n+2 is highest at n in all six (e.g. plane 250: 0.619, 0.761, 0.819, 0.759, 0.608)."
+  - "lectin pair, planes [1, 128] of the raw against label files 0000-0127, NOT [0, 127]: the record pairs the two by index and says this is assumed from the names. Measured, label file n lies on raw file n+1. On label planes 3, 20, 40, 60, 80, 95, 110 and 124 the correlation of the mask with the green sample of raw planes n-3 .. n+4 is highest at n+1 in all eight, and symmetric about n+1 (plane 20: 0.292, 0.409, 0.553, 0.679, 0.725, 0.691, 0.562, 0.405; the mean green inside the mask peaks at n+1 as well), where the gel-BSA pair, measured the same way, is symmetric about n. So the lectin segmentation is one plane (2 um) off its file numbers, and the raw is bound from file 0001. A reviewer who prefers the pairing by name sets planes: [0, 127] on raw 1 and [128, 286] on raw 2."
+  - "raw 2, planes [129, 286]: the 158 lectin planes after the segmented ones, bound as a raw volume of their own without a label so that the unsegmented part of the stack is not lost (the harness refuses a label whose z differs from its raw's, so they cannot be part of raw 1). Lectin file 0000, the one plane before the labelled run, is left out."
+  - "voxel size: the snippet reports None. The files carry no calibration (ImageJ unit empty, resolution 1 with no unit); the record states 590 x 590 x 2000 nm from the raw deposits' descriptions."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

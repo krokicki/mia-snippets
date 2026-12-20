@@ -1,0 +1,57 @@
+record: zenodo-7634536-mtfocicounter-3t3-nucleoids
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 024e0d2a0a12186d709955da548fa06109d10449
+raw:
+- snippet: tiff-imagej-hyperstack-axes-range-i1514
+  urls:
+  - https://zenodo.org/api/records/7634536/files/01_03_cell_segmentation.zip/content::01_03_cell_segmentation/20221022_s3_3t3dsRed_wt_DAPI_DNA647/tiff_input20221103/20221022_s3_3t3dsRed_wt_DAPI_DNA647_1.tif
+  params: {}
+- snippet: tiff-imagej-hyperstack-axes-range-i1514
+  urls:
+  - https://zenodo.org/api/records/7634536/files/01_01_no_primary.zip/content::01_01_no_primary/20221022_s2_3t3dsRed_no1_DAPI_DNA647/tiff_input20221102/20221022_s2_3t3dsRed_no1_DAPI_DNA647.tif
+  params: {}
+- snippet: tiff-imagej-hyperstack-axes-range-i1514
+  urls:
+  - https://zenodo.org/api/records/7634536/files/01_02_rho0.zip/content::01_02_rho0/20221223_s1_3t3dsRed_rho0_DAPI_DNA647/tiff_input20221223/20221223_s1_3t3dsRed_rho0_DAPI_DNA647.tif
+  params: {}
+labels:
+- snippet: imagej-roi-zip-composite-tiff-all-slices-i1571
+  urls:
+  - https://zenodo.org/api/records/7634536/files/01_03_cell_segmentation.zip/content::01_03_cell_segmentation/20221022_s3_3t3dsRed_wt_DAPI_DNA647/20221022_s3_3t3dsRed_wt_DAPI_DNA647_seg01/outCells_20221102/20221022_s3_3t3dsRed_wt_DAPI_DNA647_1.tif_rois.zip
+  - https://zenodo.org/api/records/7634536/files/01_03_cell_segmentation.zip/content::01_03_cell_segmentation/20221022_s3_3t3dsRed_wt_DAPI_DNA647/tiff_input20221103/20221022_s3_3t3dsRed_wt_DAPI_DNA647_1.tif
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-cell_seg01-instance
+  segmentation_type: instance
+- snippet: imagej-roi-zip-composite-tiff-all-slices-i1571
+  urls:
+  - https://zenodo.org/api/records/7634536/files/01_03_cell_segmentation.zip/content::01_03_cell_segmentation/20221022_s3_3t3dsRed_wt_DAPI_DNA647/20221022_s3_3t3dsRed_wt_DAPI_DNA647_seg02/outCells_20221103/20221022_s3_3t3dsRed_wt_DAPI_DNA647_1.tif_rois.zip
+  - https://zenodo.org/api/records/7634536/files/01_03_cell_segmentation.zip/content::01_03_cell_segmentation/20221022_s3_3t3dsRed_wt_DAPI_DNA647/tiff_input20221103/20221022_s3_3t3dsRed_wt_DAPI_DNA647_1.tif
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-cell_seg02-instance
+  segmentation_type: instance
+- snippet: imagej-roi-zip-composite-tiff-all-slices-i1571
+  urls:
+  - https://zenodo.org/api/records/7634536/files/01_01_no_primary.zip/content::01_01_no_primary/20221022_s2_3t3dsRed_no1_DAPI_DNA647/outCells_20221102/20221022_s2_3t3dsRed_no1_DAPI_DNA647.tif_rois.zip
+  - https://zenodo.org/api/records/7634536/files/01_01_no_primary.zip/content::01_01_no_primary/20221022_s2_3t3dsRed_no1_DAPI_DNA647/tiff_input20221102/20221022_s2_3t3dsRed_no1_DAPI_DNA647.tif
+  params: {}
+  pairs_with: 1
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: imagej-roi-zip-composite-tiff-all-slices-i1571
+  urls:
+  - https://zenodo.org/api/records/7634536/files/01_02_rho0.zip/content::01_02_rho0/20221223_s1_3t3dsRed_rho0_DAPI_DNA647/outCells_20221223/20221223_s1_3t3dsRed_rho0_DAPI_DNA647.tif_rois.zip
+  - https://zenodo.org/api/records/7634536/files/01_02_rho0.zip/content::01_02_rho0/20221223_s1_3t3dsRed_rho0_DAPI_DNA647/tiff_input20221223/20221223_s1_3t3dsRed_rho0_DAPI_DNA647.tif
+  params: {}
+  pairs_with: 2
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- "raw: three input stacks, one of each of the record's zips (01_03_cell_segmentation, 01_01_no_primary, 01_02_rho0), each an ImageJ hyperstack read with tiff-imagej-hyperstack-axes-range-i1514 with the header's own axes zcyx (12, 8 and 7 slices x 3 channels x 2048 x 2048 uint16; the record's 8 x 3 x 2048 x 2048 with shape_varies); no axes override. The members are deflated, so each is fetched whole (62 to 110 MB deflated). The draft bound one input; the other 441 have the same layout and are bound the same way, an entry per stack."
+- "labels with imagej-roi-zip-composite-tiff-all-slices-i1571, written for this issue: the ROIs are ImageJ composite shapes (a rectangle-type .roi with a shape array), which the draft's imagej-roi-zip-tiff-stack-planes-i872 and every other ROI reader refuse, and i872 would draw each on plane 0 only. The new snippet fills them by the even-odd rule over their sub-paths and draws each outline on every slice: zyx on the raw's grid. urls are the ROI zip (<input>.tif_rois.zip in outCells_<date>) and the input stack it was drawn on, which gives the grid from its header."
+- "labels, every slice: each ROI carries only a stack position on the first slice (1 or 2 of a 3-channel stack: the channel that was shown), and the tool applies the outline to the whole stack: its per-cell output <input>.tif_cell0.tif of raw 0 equals, pixel for pixel in all three channels, the maximum over all 12 slices of the input in the ROI's bounding box. The cell is what lies under the outline in every slice, so no params: ignore_slice stays false because no ROI names a later slice."
+- "label_key manual_gt-cell-instance (raws 1 and 2): the record's notes say the cell ROIs are manual; class cell from the array's classes; one ROI per cell with its position in the zip as id, so instance. Only selected cells are outlined (the record's alignment_notes), so background also holds cells that nobody outlined."
+- "raw 0 has two labels: 01_03 holds two repeated manual segmentations of every input (_seg01, _seg02), kept as two labels of the same raw with the keys manual_gt-cell_seg01-instance and manual_gt-cell_seg02-instance (a raw's label keys must differ). seg01 outlines two cells of this input (ids 1 and 2, 41 pixels of overlap kept by the later one), seg02 one."
+- "the label dtype warning is expected: the record gives the ROI sets' dtype as unknown; the painted ids are uint16."
+- "not bound: the per-cell binary masks (outFoci_*/nucBinary_*, mitoBinary_*, 1stfociBinary_*). They are 2D on the grid of a cell's projected crop, not on the input's zcyx grid, and need a reader of their own."

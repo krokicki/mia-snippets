@@ -1,0 +1,120 @@
+record: kaggle-huseyingunduz-diatom-dataset
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 1a9baa3024c1dd2365efa9587b0381d740c80e9b
+raw:
+- snippet: png-zip-threshold-masks-glob-i440
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/huseyingunduz/diatom-dataset
+  params:
+    glob: images/*.png
+    count: 2197
+labels:
+- snippet: png-zip-threshold-masks-glob-i440
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/huseyingunduz/diatom-dataset
+  params:
+    glob: images/*.png
+    masks:
+    - images/
+    - annotations/
+    threshold: 128
+    count: 2197
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: png-xml-objects-bbox-zip-i1439
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/huseyingunduz/diatom-dataset
+  params:
+    images: images/*.png
+    annotations: xmls/*.xml
+    boxes: instance
+    count: 2197
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: png-xml-objects-bbox-zip-i1439
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/huseyingunduz/diatom-dataset
+  params:
+    images: images/*.png
+    annotations: xmls/*.xml
+    boxes: semantic
+    classes: id
+    count: 2197
+  pairs_with: 0
+  label_key: manual_gt-diatom_species-semantic
+  segmentation_type: semantic
+reasons:
+- 'url: the record names the Kaggle dataset huseyingunduz/diatom-dataset (download_url, download_method api, "served
+  as one archive.zip bundle"); its anonymous archive address is https://www.kaggle.com/api/v1/datasets/download/huseyingunduz/diatom-dataset,
+  one zip of 9,356,771,056 bytes whose directory has 2197 members under each of annotations/, images/ and xmls/
+  (the same 2197 file names in all three), as the record''s layout says. All four arrays take this one url.'
+- 'raw, snippet png-zip-threshold-masks-glob-i440 with glob images/*.png (unchanged from the draft): the 2197 colour
+  microscope images, one independent 2D picture per z plane in member name order, R, G, B as c; smoke opens it
+  as zcyx [2197, 3, 1584, 2112]. It opens with the zip''s directory and the first file only, which matters on
+  a host that limits requests (Kaggle answered 429 for about 40 minutes during the match after per-file reads).'
+- 'label 0 (unchanged from the draft): masks [images/, annotations/] and threshold 128 read annotations/<n>.png,
+  the black and white annotation image of images/<n>.png, as a binary mask on the raw''s planes (zyx [2197, 1584,
+  2112]); key manual_gt-cell-semantic, type binary: annotations.source manual, white marks the diatoms, and a
+  diatom is a single cell.'
+- 'count 2197 on all four arrays: record n_items and the zip''s directory, so a changed archive fails at open
+  instead of shifting z.'
+- 'labels 1 and 2, snippet png-xml-objects-bbox-zip-i1439 instead of the draft''s png-voc-zip-sizes-i483: the
+  XMLs are not Pascal VOC. All 2197 are <annotation> with <filename>, <size>, <segmented> and one <objects> element
+  holding 3027 <object>s in all (0 to 7 per image; 13 images have none), each with <id>, <name> and <bbox> (<xmin>,
+  <xmax>, <ymin>, <ymax>, in that order). The VOC reader looks for <object> under <annotation> and for <bndbox>
+  and finds no object. The new snippet reads this layout and paints each image''s boxes on that image''s plane.'
+- 'images images/*.png, annotations xmls/*.xml: xmls/<n>.xml describes images/<n>.png (the same 2197 file names;
+  every XML''s <filename> is its own name). images is the raw''s glob: the snippet orders its planes by the image
+  member names as strings (images/1.png, images/100.png, images/1001.png, ...), the order png-zip-threshold-masks-glob-i440
+  gives the raw, so plane k of the boxes is the image of plane k of the raw and of the mask. Checked on real
+  data: on the planes read for this test the boxes enclose the mask''s white regions exactly (below).'
+- 'plane size: every one of the 2197 XMLs states <size> 2112 x 1584 (width x height), the raw''s 1584 x 2112
+  planes; the snippet reads no image and takes the size from the XMLs. Labels are zyx [2197, 1584, 2112] uint16.'
+- 'box convention, found from the files and not a param: a <bbox> gives the first and last pixel column and row
+  of its diatom, 0-based and both inside the box, so the snippet fills rows ymin..ymax and columns xmin..xmax
+  inclusive. Evidence: in each of the 682 single-object images among the first 975 annotation PNGs of the zip, the
+  smallest and largest white column and row of annotations/<n>.png are exactly the XML''s xmin, xmax, ymin, ymax
+  (682 of 682, no difference of even one pixel); the 5 images among them without objects have all-black masks.
+  No box of the 3027 reaches past its image or is empty (xmin 2..1983, xmax 119..2110, ymin 1..1488, ymax 101..1581).'
+- 'label 1, boxes instance, key manual_gt-cell-instance, type instance (the draft''s label): each box is filled
+  with its object''s 1-based number in its XML, so one id per diatom on a plane (annotations.source manual; one
+  box per diatom, a single cell). The ids restart on every plane.'
+- 'label 2, boxes semantic with classes id, key manual_gt-diatom_species-semantic, type semantic (added to the
+  draft; the record''s annotations are bounding boxes and a classification into 68 species): each box is filled
+  with the <id> its object has in the XML, the dataset''s own species number. The snippet checked at open that
+  it is a class id: across the 3027 objects there are 68 <id>s and 68 <name>s, each name with one id and each id
+  with one name. The ids are not consecutive (1..143). id: name (objects), as the snippet lists them when classes
+  is left out: 1 Cymbella cantonatii (54), 2 Fragilaria recapitellata (184), 3 Nitzschia linearis (36), 4 Diploneis
+  fontanella (8), 6 Gomphonema olivaceum (386), 7 Meridion circulare (65), 9 Adlafia minuscula (26), 10 Navicula
+  cryptocephala (24), 11 Encyonema silesiacum (182), 12 Encyonema ventricosum (61), 13 Navicula capitatoradiata
+  (15), 14 Navicula trivialis (34), 18 Pantocsekiella ocellata (27), 19 Navicula tripunctata (22), 21 Nitzschia
+  archibaldii (19), 22 Didymosphenia geminata (6), 26 Frustulia vulgaris (12), 29 Cocconeis pseudolineata (49),
+  32 Humidophila perpusilla (35), 33 Planothidium frequentissimum (26), 35 Navicula cryptotenella (272), 36 Navicula
+  reichardtiana (165), 38 Rhoicosphenia abbreviata (77), 43 Sellaphora saugerresii (6), 44 Navicula gregaria (22),
+  49 Planothidium lanceolatum (132), 51 Gomphonema pumilum (11), 55 Gomphonema minutum (15), 56 Diatoma mesodon
+  (53), 58 Gomphonema pumilum var. rigidum (33), 59 Caloneis lancettula (10), 60 Amphora pediculus (22), 62 Navicula
+  lanceolata (9), 64 Sellaphora radiosa (9), 65 Humidophila contenta (53), 69 Navicula novaesiberica (9), 75 Nitzschia
+  palea (6), 77 Achnanthidium biasolettianum (60), 78 Achnanthidium minutissimum (13), 83 Diatoma moniliformis
+  (56), 86 Cymbella excisa (59), 87 Cymbella excisa var. procera (6), 88 Gomphonema tergestinum (85), 91 Halamphora
+  veneta (40), 93 Cymbopleura amphicephala (6), 94 Denticula kuetzingii (14), 95 Navicula cryptotenelloides (77),
+  96 Nitzschia hantzschiana (30), 97 Halamphora paraveneta (33), 98 Hantzschiana abundans (10), 99 Cymbella excisa
+  var. subcapitata (44), 101 Epithemia goeppertiana (7), 105 Luticola nivalis (7), 108 Epithemia argus (17), 111
+  Pinnularia brebissonii (36), 116 Surirella brebissonii var. kuetzingii (64), 118 Gomphonema calcifugum (39),
+  120 Gomphonema supertergestinum (14), 121 Surella minuta (6), 123 Gomphonema exilissimum (8), 128 Navicula upsaliensis
+  (45), 130 Amphora inariensis (6), 131 Navicula moskalii (19), 132 Neidiomorpha binodiformis (6), 133 Stauroneis
+  blazenciciae (7), 134 Nitzschia recta (7), 142 Gomphonema drutelingense (15), 143 Gomphonema micropus (16).
+  The snippet''s other choice, a list of the 68 names, would number them by position (1..68), ids the dataset
+  does not use.'
+- 'FOR A HUMAN, boxes as labels: labels 1 and 2 are filled rectangles, not outlines (the outlines are label 0).
+  A box holds the background between a diatom and its box''s corners, and where two boxes overlap the smaller
+  one is on top (118 pairs of boxes overlap, in 99 of the 2197 images; all 3027 boxes keep pixels of their own).
+  A consumer must not take them for pixel-accurate masks.'
+- 'No voxel size: record voxel_size_nm null; the XMLs state none and the snippet returns None.'
+- 'requests: opening the two box arrays costs nothing beyond the zip''s directory, since the 2197 XMLs (621 KB,
+  deflated) are the zip''s last members and lie in the two 1 MiB blocks that hold the directory. The snippet asks
+  for those in one request (three requests to www.kaggle.com for an open in all: a HEAD, which Kaggle refuses,
+  the one-byte GET that gives the size, and that read) and reads no image.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

@@ -1,0 +1,76 @@
+record: s-biad3895-pancreas-tuft-cell-3dem
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: vast-vsv-vsseg-i1221
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/A7827_bigsquarecropjpeg_SWIFTaligned.vsv"]
+    params: {}
+labels:
+  - snippet: vast-vsv-vsseg-i1221
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/A7827_bigsquarecropjpeg_SWIFTaligned.vsseg"]
+    params:
+      collapse: true
+      segments: [acinar-cell, tuft-cell, mucin1-cell, mucin2-cell, delta-cell]
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+  - snippet: vast-vsv-vsseg-i1221
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/A7827_bigsquarecropjpeg_SWIFTaligned.vsseg"]
+    params:
+      segments: [acinar-nucleus, tuft-nucleus, mucinous 1-nucleus, mucinous 2-nucleus, delta-nucleus]
+    pairs_with: 0
+    label_key: unknown-nucleus-semantic
+    segmentation_type: semantic
+  - snippet: vast-vsv-vsseg-i1221
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/A7827_bigsquarecropjpeg_SWIFTaligned.vsseg"]
+    params:
+      segments: [Basement Membrane]
+    pairs_with: 0
+    label_key: unknown-basement_membrane-binary
+    segmentation_type: binary
+  - snippet: vast-vsv-vsseg-i1221
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/A7827_bigsquarecropjpeg_SWIFTaligned_ADM_nuclei.vsseg"]
+    params:
+      segments: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    pairs_with: 0
+    label_key: unknown-adm_nucleus-instance
+    segmentation_type: instance
+  - snippet: vast-vsv-vsseg-i1221
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/A7827_bigsquarecropjpeg_SWIFTaligned_ADM_second_tuft_nuclei.vsseg"]
+    params:
+      segments: [Nucleus]
+    pairs_with: 0
+    label_key: unknown-second_tuft_nucleus-binary
+    segmentation_type: binary
+  - snippet: vast-vsv-vsseg-i1221
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/A7827_bigsquarecropjpeg_SWIFTaligned_second_tuft_cell.vsseg"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-second_tuft_actin_rootlet-instance
+    segmentation_type: instance
+  - snippet: vast-vsv-vsseg-i1221
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/A7827_bigsquarecropjpeg_SWIFTaligned_tuft_actin_rootlets.vsseg"]
+    params:
+      segments: [Tuft Actin Rootlets]
+    pairs_with: 0
+    label_key: unknown-actin_rootlet-binary
+    segmentation_type: binary
+  - snippet: vast-vsv-vsseg-i1221
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/A7827_bigsquarecropjpeg_SWIFTaligned_tuft_actin_rootlets_indiv.vsseg"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-actin_rootlet-instance
+    segmentation_type: instance
+reasons:
+  - "urls are not the record's: record.data.download_url (.../pub/databases/biostudies/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/) lists empty; the same host serves the seven files under /biostudies/fire/S-BIAD/895/S-BIAD3895/Files/DelGiornoKathy_tuft_cell_3DEM/. The record must carry that url before a binding that uses it can count as matched."
+  - "raw is the .vsv ('VSV2', 8424 x 8232 x 250, 8-bit grey), the deposit's 'Aligned 3D EM volume'; the six .vsseg ('VSS1') are segmentation layers painted on it, each with the same size in its header, so each pairs with it voxel for voxel. No time axis: one 3D volume."
+  - "voxel size is unconfirmed: the headers of all seven files hold (8, 8, 70) for x, y, z with no unit, which the reader reports as nm (VAST's convention, and plausible for serial-section EM); record voxel_size_nm is null and no deposit document states it."
+  - "the 'Full segmentation' layer (SWIFTaligned.vsseg) is bound three times, because its segment table mixes classes: cell types (4 acinar-cell, 8 tuft-cell, 10 mucin2-cell, 11 mucin1-cell, 15 delta-cell), their nuclei as child segments (3 acinar-nucleus, 9 tuft-nucleus, 6 mucinous 1-nucleus, 7 mucinous 2-nucleus, 1 delta-nucleus) and 12 Basement Membrane. Its ids name classes, not objects, so cells and nuclei are semantic and the membrane binary."
+  - "collapse: true on the cell label: a nucleus is painted with its own id inside its cell, as a child segment; collapsed, it reads as its cell, so a cell has no nucleus-shaped hole. segments then keeps the five cell types."
+  - "segments on the Full segmentation leave out 'Segment 5', 'Segment 14' and 'Segment 16': painted but never named, so what they are is not stated."
+  - "_ADM_nuclei: one id per nucleus (names such as 'Nucleus 2', 'Tuft Nucleus 6', 'Next nucleus 1'), so instance. segments 1-15 leave out 16 'is this nucleus?' (the annotator's own doubt) and 17 'Segment 17' (unnamed)."
+  - "_ADM_second_tuft_nuclei: its table has one painted segment, 14 'Nucleus' (the others are unpainted defaults), so binary; segments names it. The deposit calls the file 'Nuclei of ADM cells and the second tuft cell'; label_key follows the file's content, one nucleus."
+  - "_second_tuft_cell: the deposit calls it 'Second tuft cell', but its segment table holds 58 painted segments named 'Actin 1' to 'Actin 58' and no cell, so it is bound as individually labelled actin rootlets of the second tuft cell (instance), not as a cell."
+  - "_tuft_actin_rootlets: one painted segment, 11 'Tuft Actin Rootlets', so binary. _tuft_actin_rootlets_indiv: 'Actin 1' to 'Actin 66', one id per rootlet, so instance; no segments param, every stored id is a rootlet."
+  - "provenance is 'unknown' in every label_key: the record does not say how the layers were made (VAST is a manual painting tool, which no deposit document states for these layers)."
+  - "each layer is a separate label array over the one raw, not merged: the layers overlap by content (nuclei in three files, rootlets in three)."

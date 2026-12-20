@@ -1,0 +1,45 @@
+record: zenodo-8070003-yeast-vacuole-fusion-classes
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 417e3ccc371cad125a2f7e75a0eba3f9b156db38
+raw:
+  # raw 0: the 17,451 ROIs named nikon_*, every one 2 pages of 100 x 100 uint16: zcyx (17451, 2, 100, 100), no fill
+  - snippet: tiff-zip-channel-pages-folder-class-canvas-i1598
+    urls: ["https://zenodo.org/records/8070003/files/fluorescence_vacuole_fusion_training_data.zip"]
+    params: {glob: "fluorescence_vacuole_fusion_training_data/*/nikon_*.tif", count: 17451, canvas: [100, 100]}
+  # raw 1: the 911 ROIs named leica_*, 910 of 50 x 50 and one of 72 x 72: zcyx (911, 2, 72, 72), 0 beyond a 50 x 50 ROI
+  - snippet: tiff-zip-channel-pages-folder-class-canvas-i1598
+    urls: ["https://zenodo.org/records/8070003/files/fluorescence_vacuole_fusion_training_data.zip"]
+    params: {glob: "fluorescence_vacuole_fusion_training_data/*/leica_*.tif", count: 911, canvas: [72, 72]}
+labels:
+  # the fusion class of each ROI: the id of its class folder over the ROI's own height x width, 0 beyond; zyx uint8
+  - snippet: tiff-zip-channel-pages-folder-class-canvas-i1598
+    urls: ["https://zenodo.org/records/8070003/files/fluorescence_vacuole_fusion_training_data.zip"]
+    params:
+      glob: "fluorescence_vacuole_fusion_training_data/*/nikon_*.tif"
+      count: 17451
+      canvas: [100, 100]
+      classes: {fully-fused: 1, partially-fused: 2, rejected: 3}
+    pairs_with: 0
+    label_key: manual_gt-vacuole-semantic
+    segmentation_type: semantic
+  - snippet: tiff-zip-channel-pages-folder-class-canvas-i1598
+    urls: ["https://zenodo.org/records/8070003/files/fluorescence_vacuole_fusion_training_data.zip"]
+    params:
+      glob: "fluorescence_vacuole_fusion_training_data/*/leica_*.tif"
+      count: 911
+      canvas: [72, 72]
+      classes: {fully-fused: 1, partially-fused: 2, rejected: 3}
+    pairs_with: 1
+    label_key: manual_gt-vacuole-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-zip-channel-pages-folder-class-canvas-i1598 for raw and label, instead of the draft's tiff-zip-channel-pages-canvas-krokicki-137 (raw) and tiff-folder-class-zip-canvas-lazy-i1187 (label): krokicki-137 has no label and reads the start of every member at open (the whole 373 MB zip, about 7 minutes a smoke), and i1187 reads single-page files only and fails on these two-page ones; the two also differ in file order and in the place of a file on its canvas, so they could not pair. This snippet gives both arrays from one member list, one header parse and one placement, and opens from the zip's directory and one member."
+  - "pages as channels (axes zcyx, c = 2): every file is a tifffile stack [2, height, width] of uint16 whose first axis tifffile calls Q (unnamed); the record says the two pages are the FM4-64 and BODIPY 493/503 channels (technical.arrays.0 axes cyx, alignment_notes, imaging.channels 2). Which page is which stain is stated nowhere (record: 'page order not stated'); c is the order of the pages. Measured over all files, page 0 is the brighter one (mean 392 against 189 in the nikon_* files, 320 against 141 in the leica_* files); that does not name the stain."
+  - "two raws, split by the name prefix, instead of the draft's one array of 18,362 planes on [100, 100]: the zip's directory has three unpacked lengths, and they follow the prefix. All 17,451 nikon_* files are 40,422 bytes and 2 x 100 x 100; of the 911 leica_* files, 910 are 10,422 bytes and 2 x 50 x 50 and one (rejected/leica_20230417_Myriocin_WT_img_10_roi7.tif) is 21,158 bytes and 2 x 72 x 72 (every file was measured, see the README). On one [100, 100] canvas each 50 x 50 ROI would be a plane that is 75% fill; split, raw 0 has no fill at all and the fill is confined to raw 1. By their names the prefixes are two instruments (leica_* dated 20230417 to 20230419 in the names, nikon_* dated 20230417 to 20230421 and 18042023), whose pixel sizes need not be equal; the record describes the Leica DMIRBE only and does not mention the nikon_* files, which are 95% of the deposit."
+  - "raw 0, glob fluorescence_vacuole_fusion_training_data/*/nikon_*.tif, count 17451, canvas [100, 100]: the nikon_* files of the three class folders (fully-fused 7,200, partially-fused 2,849, rejected 7,402); every one is 100 x 100, so the canvas is the files' own size and nothing is filled."
+  - "raw 1, glob fluorescence_vacuole_fusion_training_data/*/leica_*.tif, count 911, canvas [72, 72]: the leica_* files of the three class folders (fully-fused 138, partially-fused 159, rejected 614); [72, 72] is the smallest canvas that holds the one 72 x 72 file, and the other 910 lie at its top left as 50 x 50 with 0 to the right and below (52% of such a plane is fill, below the content filter's 95%). The fill is not data; the label of raw 1 is nonzero exactly where the ROI lies."
+  - "count on every array (17,451 + 911 = 18,362, the record's n_items): a changed zip then fails at open instead of shifting z. z is the order of the full member names with digit runs as numbers, so the planes of a class folder are consecutive; it is a stack of independent ROIs (record dimensionality 2D), not depth."
+  - "labels: the only annotation is the class folder directly above each file (record alignment_notes: 'The class label is the parent folder name'; notes: 'Classes = folder names (fully-fused, partially-fused, rejected); no label files'). classes fully-fused 1, partially-fused 2, rejected 3, in folder-name order as the draft has them; 0 is kept for 'no class' and marks the canvas beyond a ROI. Each label takes the glob, count and canvas of its raw, so plane k of the label is the class of file k of the raw over that file's own height x width."
+  - "label_key manual_gt-vacuole-semantic, as the issue's draft has it: the classes were assigned by hand (manual_gt); the class is the fusion phenotype of the vacuole in the ROI (record title 'Vacuole fusion in fluorescent images training data') -> vacuole, a slug taken from the title and not from an annotation document; class ids -> semantic. The id covers the whole ROI, not the outline of a vacuole: the deposit has no masks."
+  - "voxel size: none. The record's imaging.voxel_size_nm is null, the files' resolution tags are 1/1 with no unit, and the snippet reports None."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

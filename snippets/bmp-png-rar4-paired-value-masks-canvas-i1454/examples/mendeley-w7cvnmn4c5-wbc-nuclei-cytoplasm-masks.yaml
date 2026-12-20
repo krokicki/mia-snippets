@@ -1,0 +1,85 @@
+record: mendeley-w7cvnmn4c5-wbc-nuclei-cytoplasm-masks
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 075cdf23cdb62979123e7e8b4cc47aee3c18d7e1
+raw:
+- snippet: bmp-png-rar4-paired-value-masks-canvas-i1454
+  urls:
+  - https://data.mendeley.com/public-api/zip/w7cvnmn4c5/download/1::Dataset 1.rar
+  params:
+    members: Dataset 1/*.bmp
+    pair_members: Dataset 1/*.png
+    size: canvas
+- snippet: bmp-png-rar4-paired-value-masks-canvas-i1454
+  urls:
+  - https://data.mendeley.com/public-api/zip/w7cvnmn4c5/download/1::Dataset 2.rar
+  params:
+    members: Dataset 2/*.bmp
+    pair_members: Dataset 2/*.png
+labels:
+- snippet: bmp-png-rar4-paired-value-masks-canvas-i1454
+  urls:
+  - https://data.mendeley.com/public-api/zip/w7cvnmn4c5/download/1::Dataset 1.rar
+  params:
+    members: Dataset 1/*.png
+    pair_members: Dataset 1/*.bmp
+    size: canvas
+    values: [0, 128, 255]
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: bmp-png-rar4-paired-value-masks-canvas-i1454
+  urls:
+  - https://data.mendeley.com/public-api/zip/w7cvnmn4c5/download/1::Dataset 2.rar
+  params:
+    members: Dataset 2/*.png
+    pair_members: Dataset 2/*.bmp
+    values: [0, 2, 3, 7, 9, 24, 25, 37, 42, 44, 45, 50, 128, 255]
+    remap: {2: 0, 3: 0, 7: 0, 9: 0, 24: 0, 25: 0, 37: 0, 42: 0, 44: 0, 45: 0, 50: 0}
+  pairs_with: 1
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- 'urls: as in the draft. The record''s public-files/.../file_downloaded sample URL answers 403 to the harness; the
+  deposit zip https://data.mendeley.com/public-api/zip/w7cvnmn4c5/download/1 on the record''s host is readable (members
+  Result 2.rar, Dataset 1.rar, Result 1.rar, Dataset 2.rar). Each archive is named as <zip>::<member> and taken whole
+  with io.fetch (4,767,232 and 9,778,471 B; a deflated zip member is not read by range and a RAR 4 archive has no
+  directory). The draft''s `staged: true` is dropped: this snippet has no other way to read and declares no such param'
+- 'bmp-png-rar4-paired-value-masks-canvas-i1454 for all four arrays: both archives are RAR 4. Dataset 1.rar holds 600
+  files (300 BMPs packed with method 0x33, 300 PNGs stored), Dataset 2.rar 200 (100 BMPs and 56 PNGs packed with 0x33,
+  44 PNGs stored); all 800 members unpack to the CRC-32 of their headers'
+- 'members / pair_members: the snippet''s listing gives ''Dataset 1/*.bmp'' (300 files), ''Dataset 1/*.png'' (300),
+  ''Dataset 2/*.bmp'' (100), ''Dataset 2/*.png'' (100), as the record''s layout.tree has them. Each array names the
+  other''s glob, so plane k of a label is the mask with the file name of picture k (001.bmp / 001.png, record
+  alignment_notes), in the order of the number in the name. Every file has a partner (no `unpaired`)'
+- 'no `mismatched`, and no pair left out: the record''s alignment_notes say all Dataset 1 images are 120 x 120 and 76
+  masks smaller, inferred from the file sizes without decoding. The BMP headers say otherwise: the 76 pictures are
+  as small as their masks (224 pairs of 120 x 120 and 76 pairs in 29 other sizes, 88 x 88 to 120 x 116), every one
+  of the 300 pairs has one height and width (the snippet compares both headers of every pair at open), and each BMP''s
+  length is its header''s rows. On the pictures the masks'' outlines lie on the cells, in the small pairs as in the
+  others. So the draft''s reason for `size: [120, 120]`, a mask that is not on its image''s grid, does not hold'
+- 'size canvas on Dataset 1 (raw and label alike): the 300 pairs have 30 sizes, 18 of them with a single pair, so one
+  array per size would be 30 raws and 30 labels. canvas takes all 300 on planes of 120 x 120, each file unchanged at
+  the top left with 0 beyond it: 2.9% of the array is fill (pixels no file holds, 0 in the raw and 0, background, in
+  the label). `size: [120, 120]` instead would be the 224 pairs of that size with no fill, leaving 76 pairs out.
+  Dataset 2 needs no `size`: all 100 pairs are 300 x 300'
+- 'raw: 24-bit uncompressed BMPs read as zcyx uint8, c = red, green, blue (brightfield colour pictures of stained
+  smears): (300, 3, 120, 120) and (100, 3, 300, 300). z is one picture per plane, 400 independent 2D pictures: no
+  volume and no time axis (imaging.dimensionality 2D)'
+- 'values, Dataset 1: [0, 128, 255]. The snippet''s listing for `values: []` over all 300 masks (8-bit grey PNGs): 0
+  in 2,884,994 px, 128 in 790,389 px, 255 in 517,177 px, each in all 300 files, and nothing else. They are the record''s
+  classes (technical.arrays[1].classes: 0 background incl. red blood cells, 128 cytoplasm, 255 nucleus), kept as stored'
+- 'values and remap, Dataset 2: the listing over all 100 masks gives 0 (6,951,663 px), 128 (1,138,661 px) and 255
+  (909,372 px) in all 100 files, and eleven more values in five files, 304 px in all: 034.png (2, 7, 25, 42, 44, 45:
+  97 px), 035.png (3: 3 px, the value the record reports), 047.png (7: 179 px), 050.png (9: 22 px), 076.png (24, 37,
+  50: 3 px). The record read 44 of the 100 masks and so saw one of the five. These pixels are thin lines
+  on the outer edge of the cytoplasm: every neighbour of theirs is 0 or 128, and they are all nearer 0 (at most
+  50) than 128. They are no class of the record, so each is listed in `values` and mapped to 0, background, by `remap`;
+  no file is left out and nothing is thresholded (any further value would raise at read)'
+- 'label_key manual_gt-cell-semantic, segmentation_type semantic: as the draft. annotations.source manual -> manual_gt;
+  the mask marks the white blood cell, its nucleus and cytoplasm as two class ids of one mask -> cell; semantic-ids ->
+  semantic'
+- 'Result 1.rar / Result 2.rar not bound: the record''s notes say they are the authors'' own segmentation results, not
+  ground truth'
+- 'voxel size: none. The snippet states none, the BMPs'' pixels-per-metre fields are 0 and the record has none'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet

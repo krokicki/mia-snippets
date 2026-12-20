@@ -1,0 +1,105 @@
+record: hf-pytc-bvem-blood-vessel-segmentation
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 1f3baf7b0eddbb005414c6b36cc83a0ac524feb2
+raw:
+- snippet: hdf5-pair-label-coarser-z-grid-i1352
+  urls:
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/macaque_mpi_176-240nm.h5
+  params:
+    key: main
+- snippet: hdf5-pair-label-coarser-z-grid-i1352
+  urls:
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/mouse_microns-phase2_256-320nm_crop.h5
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/mouse_microns-phase2_256-320nm_crop_bv_v4.h5
+  params:
+    key: main
+    z_step: 4
+    y_shift: -1
+    x_shift: -1
+- snippet: hdf5-pair-label-coarser-z-grid-i1352
+  urls:
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/human_h01_256-264nm_crop.h5
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/human_h01_256-1056nm_bv_gt_crop_cc.h5
+  params:
+    key: main
+    z_step: 4
+labels:
+- snippet: hdf5-pair-label-coarser-z-grid-i1352
+  urls:
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/macaque_mpi_176-240nm_bv_gt_cc.h5
+  params:
+    key: main
+  pairs_with: 0
+  label_key: proofread-blood_vessel-instance
+  segmentation_type: instance
+- snippet: hdf5-pair-label-coarser-z-grid-i1352
+  urls:
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/mouse_microns-phase2_256-320nm_crop_bv_v4.h5
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/mouse_microns-phase2_256-320nm_crop.h5
+  params:
+    key: main
+    z_step: 4
+    y_shift: -1
+    x_shift: -1
+  pairs_with: 1
+  label_key: proofread-blood_vessel-semantic
+  segmentation_type: binary
+- snippet: hdf5-pair-label-coarser-z-grid-i1352
+  urls:
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/human_h01_256-1056nm_bv_gt_crop_cc.h5
+  - https://huggingface.co/datasets/pytc/BvEM/resolve/main/human_h01_256-264nm_crop.h5
+  params:
+    key: main
+    z_step: 4
+  pairs_with: 2
+  label_key: proofread-blood_vessel-instance
+  segmentation_type: instance
+reasons:
+- URLs are the six HDF5 files of the record's layout tree under its inspected resolve/main base (pytc/BvEM); image
+  and label paired per species by file-name prefix (macaque_, mouse_, human_), as the record's notes state.
+- 'key main: the one dataset of each file (the snippet opens it by key and lists a file''s datasets in its error;
+  read here: macaque 450x1271x995 uint8 both, mouse image 2495x3571x5145 uint8 and label 624x3570x5144 uint8, human
+  image 661x7752x13500 uint8 and label 166x7752x13500 uint16). The record gives the mouse image as 2495x3571x2495;
+  the file holds 2495x3571x5145.'
+- 'axes zyx (the snippet''s only reading, storage order): the first stored axis is the one the labels subsample (human
+  166 against 661, mouse 624 against 2495), which the human label''s file name gives as the z step (256-1056nm against
+  256-264nm); the files and the paper state no axes.'
+- 'macaque: one url each, as stored; both files are 450x1271x995.'
+- 'mouse and human, two urls in each source (the file presented, then the other of its pair, header only): the label
+  holds one plane for every 4 of its image, so both arrays are the voxels the two files share, the image cut to the
+  annotated planes. The planes between were not annotated and are in neither array; a label on the image''s grid would
+  hand them on as background.'
+- 'z_step 4 (human): the file names give z 1056 nm for the label against 264 nm for the image, and 661 planes at one
+  in 4 are 166, the label''s count. z_shift left at its default 0: the one shift that keeps all 166 planes (4 * 165
+  = 660, the image''s last plane). Measured (README): the label''s planes repeat in pairs (1,2), (3,4), .. (163,164)
+  (96 to 100 % the same mask), so an annotation spans 8 image planes; the correlation of mask and image brightness
+  is level for image planes 4i-5 .. 4i+8 and lower outside, so 0 lies within what the data can tell and nothing finer
+  can be measured. Image planes 0, 4, .. 660 are presented, shape 166x7752x13500.'
+- 'z_step 4 (mouse): 2495 planes at one in 4 are 624, the label''s count, and the record says the mouse label is annotated
+  on every 4th slice (the label''s file name repeats the image''s 320 nm). z_shift left at its default 0 (624 = ceil(2495
+  / 4); shifts 0, 1 and 2 keep every plane). Measured on 12 label planes, mask against image brightness, label plane
+  i on image plane 4i + o: o -1 0.360, 0 0.357, +1 0.339, +2 0.342, +-4 0.313 / 0.296, +-8 0.240 / 0.205; on the 37
+  tiles where the mask changes most between planes: -1 0.507, 0 0.509, +1 0.516, +2 0.511, +-4 0.448 / 0.484. The
+  peak is at 4i for planes 20 to 620. Image planes 0, 4, .. 2492 are presented.'
+- 'y_shift -1 and x_shift -1 (mouse, in both sources): the label is one row and one column short (3570x5144 against
+  3571x5145) and no file says where it lies. Measured on the same 12 planes, label row y on image row y + dy: dy -2
+  0.3517, -1 0.3516, 0 0.3492, +1 0.3438, +2 0.3351; columns alike: dx -2 0.3514, -1 0.3515, 0 0.3492, +1 0.3442,
+  +2 0.3356; both curves are symmetric about -1.5. The label is made of 4x4 blocks (90 % of its mask edges at rows
+  0 mod 4), a mask drawn on every 4th pixel and repeated, whose blocks sit 1.5 pixels past the pixel they were drawn
+  on. So neither plain reading fits best (origin on origin, 0: 1.5 pixels off; first image row and column unlabelled,
+  +1: 2.5 off); -1 and -2 fit alike (0.5 off) and -1 drops less: label rows 1..3569 on image rows 0..3568, columns
+  1..5143 on 0..5142, both arrays 624x3569x5143. The differences are small beside a 4-pixel block; a reviewer who
+  prefers the plain origin sets 0 in both sources.'
+- label_key provenance proofread from annotations.source; class blood_vessel from the record (blood vessel instance
+  segmentations, *_bv_gt*).
+- 'macaque and human labels instance: record annotations.types is instance-segmentation and the files are named _cc;
+  harness describe --binding (5 planes) found ids 1 and 2 in the macaque label and ids 363..1377, up to 5 in a window,
+  in the human label (whole planes hold 100 to 240 ids, up to 1551); an id is one connected vessel in 3D, so it can
+  be several components in a plane.'
+- 'mouse label (_bv_v4, not _cc) binary: the single id 1 on every plane measured (harness describe --binding, 5 planes),
+  28 to 49 components each.'
+- 'label 2 is uint16 where the record says uint8 (smoke warning): the record probed the macaque label only.'
+- 'voxel size: the files state none; the file names carry it per species (y/x-z nm: mouse 256-320, macaque 176-240,
+  human 256-264). The mouse and human arrays keep one image plane in 4, so their z step is 1280 nm and 1056 nm.'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet

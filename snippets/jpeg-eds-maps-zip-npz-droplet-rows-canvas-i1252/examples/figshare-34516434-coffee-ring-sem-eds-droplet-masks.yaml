@@ -1,0 +1,44 @@
+record: figshare-34516434-coffee-ring-sem-eds-droplet-masks
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # raw 0: the Ca EDS map of 21 droplets of raw_Table_1_Samples_01-05.zip, zcyx [21, 3, 757, 1010] uint8, in the
+  # order T1_S1_R1, R2, R3, T1_S2_R1..R5, T1_S3_R1..R4, T1_S4_R2..R5, T1_S5_R1..R5
+  - snippet: jpeg-eds-maps-zip-npz-droplet-rows-canvas-i1252
+    urls:
+      - https://ndownloader.figshare.com/files/70314291
+      - https://ndownloader.figshare.com/files/70314252::derived/masks_eds.npz
+      - https://ndownloader.figshare.com/files/70314252::derived/phase_maps.npz
+    params: {element: Ca, canvas: [757, 1010], skip_without_row: true, exclude: [T1_S3_R5, T1_S4_R1]}
+labels:
+  # the droplet residue mask of the same 21 droplets, zyx [21, 757, 1010] bool
+  - snippet: jpeg-eds-maps-zip-npz-droplet-rows-canvas-i1252
+    urls:
+      - https://ndownloader.figshare.com/files/70314291
+      - https://ndownloader.figshare.com/files/70314252::derived/masks_eds.npz
+      - https://ndownloader.figshare.com/files/70314252::derived/phase_maps.npz
+    params: {element: Ca, canvas: [757, 1010], skip_without_row: true, exclude: [T1_S3_R5, T1_S4_R1], key: masks}
+    pairs_with: 0
+    label_key: auto_pred-droplet_residue-semantic
+    segmentation_type: binary
+  # the mineral phase of each grain pixel, zyx [21, 757, 1010] int8: 0 background, 1 halite, 2 gypsum,
+  # 3 Mg sulfate, 4 Ca carbonate, 5 Na/Mg carbonate, 6 chloride brine
+  - snippet: jpeg-eds-maps-zip-npz-droplet-rows-canvas-i1252
+    urls:
+      - https://ndownloader.figshare.com/files/70314291
+      - https://ndownloader.figshare.com/files/70314252::derived/masks_eds.npz
+      - https://ndownloader.figshare.com/files/70314252::derived/phase_maps.npz
+    params: {element: Ca, canvas: [757, 1010], skip_without_row: true, exclude: [T1_S3_R5, T1_S4_R1], key: labels, add: 1}
+    pairs_with: 0
+    label_key: auto_pred-mineral_phase-semantic
+    segmentation_type: semantic
+reasons:
+  - "urls, the same three in every array: files/70314291 is raw_Table_1_Samples_01-05.zip, the one raw zip whose url the record gives (25 of the 625 droplets; the other 24 zips are listed only by api.figshare.com, a host the job may not reach, and are added to all three url lists when the record names them). files/70314252 is tables.zip, whose members derived/masks_eds.npz and derived/phase_maps.npz hold the label rows. The raw names the two .npz too, because skip_without_row decides its planes from them; the labels name the raw zip, because their planes are its droplets and each row is put on its droplet's map"
+  - "element Ca: the record's sample map, one of the seven pseudo-colour EDS maps per droplet (C, Ca, Cl, Mg, Na, O, S; the snippet's error without element lists them). The labels pair with EDS maps, not with sem.jpg or image.jpg: the deposit's README puts the masks 'on the 379 x 505 EDS grid', and the origin of the SEM registration scale is not documented. The other six elements bind the same way, each as a raw with these two labels"
+  - "canvas [757, 1010]: the smallest canvas that holds the 21 maps, all 757 x 1010 (the snippet's error without canvas); no pixel of the array is fill. It grows to [786, 1048] when the zips with the larger exports are bound"
+  - "skip_without_row true: T1_S1_R4 and T1_S1_R5 of this zip have no row in phase_maps.npz (619 of the 625 droplets have a grain inventory; the snippet's error without the param names them, with T1_S3_R5 and T1_S4_R1). They are left out of the raw and of both labels, so the three arrays hold the same 21 droplets"
+  - "exclude [T1_S3_R5, T1_S4_R1]: metadata/quality_flags.csv flags both eds_set_duplicated, 'all 7 EDS maps byte-identical between these two droplets; true maps of one droplet missing', so neither map is known to be its droplet's. Both also lack a phase row, but they are named so that they stay out if a binding drops the phase label"
+  - "key masks (masks_eds.npz, bool [625, 379, 505]) and key labels (phase_maps.npz, int8 [619, 379, 505]): the two stacks with one row per droplet_id. Rows are matched by id: T1_S3_R2 is row 91 of masks and row 88 of labels. Checked on T1_S1_R1, T1_S3_R2 and T1_S5_R5: the count of labels == i over the count of true mask pixels equals area_<names[i]> of derived/phase_droplet.csv to 7 digits for all six i (e.g. T1_S1_R1 halite 0.0193106), which holds only if both rows are that droplet's"
+  - "add 1 on labels: the stack stores -1 where there is no grain and i for class names[i] (names = halite, gypsum, Mg sulfate, Ca carbonate, Na/Mg carbonate, chloride brine; fixed by the phase_droplet.csv identity above), so the label is 0 background, 1 halite, 2 gypsum, 3 Mg sulfate, 4 Ca carbonate, 5 Na/Mg carbonate, 6 chloride brine. Without add the first read fails on the -1"
+  - "label on the map's grid: each 379 x 505 row is stretched over its droplet's whole 757 x 1010 map by nearest neighbour (README 'on the 379 x 505 EDS grid', registration.csv 'on the 758 x 1010 EDS grid', one row shape for five map sizes of one 4:3 field). Looked at on pixels: the mask's outline over the Ca map follows the calcium ring of T1_S3_R2 and encloses that of T1_S1_R1. How the authors resampled is not documented, so the placement is exact to within one map pixel"
+  - "label_key: annotations.source automatic -> auto_pred; 'droplet residue' is the record's one class of the binary masks (segmentation_type binary, semantic in the key) and mineral phase its six classes with semantic ids. The mask is read as stored (bool) and the phase stack in its int8, the record's dtypes"

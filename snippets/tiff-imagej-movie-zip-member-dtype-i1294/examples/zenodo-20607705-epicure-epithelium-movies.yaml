@@ -1,0 +1,78 @@
+record: zenodo-20607705-epicure-epithelium-movies
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 637c46c37d1f9405a25f9fb5c8e4eca9027ce6e6
+raw:
+- snippet: tiff-imagej-movie-zip-member-dtype-i1294
+  urls:
+  - https://zenodo.org/records/20607705/files/MovieEpitheliumFigure5.zip::data_generalisations/movie1/raw.tif
+  params: {}
+- snippet: tiff-imagej-movie-zip-member-dtype-i1294
+  urls:
+  - https://zenodo.org/records/20607705/files/MovieEpitheliumFigure5.zip::data_generalisations/movie2/abdomen_maxz_z15-24_t1-60_crop.tif
+  params: {}
+- snippet: tiff-imagej-movie-zip-member-dtype-i1294
+  urls:
+  - https://zenodo.org/records/20607705/files/MovieEpitheliumFigure5.zip::data_generalisations/movie3/moji_merged_3to13_crop.tif
+  params: {}
+labels:
+- snippet: tiff-imagej-movie-zip-member-dtype-i1294
+  urls:
+  - https://zenodo.org/records/20607705/files/MovieEpitheliumFigure5.zip::data_generalisations/movie1/epics_corrected/raw_labels.tif
+  params:
+    dtype: uint16
+  pairs_with: 0
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: tiff-imagej-movie-zip-member-dtype-i1294
+  urls:
+  - https://zenodo.org/records/20607705/files/MovieEpitheliumFigure5.zip::data_generalisations/movie2/epics_corrected/abdomen_maxz_z15-24_t1-60_crop_labels.tif
+  params:
+    dtype: uint16
+  pairs_with: 1
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: tiff-imagej-movie-zip-member-dtype-i1294
+  urls:
+  - https://zenodo.org/records/20607705/files/MovieEpitheliumFigure5.zip::data_generalisations/movie3/epics_corrected/moji_merged_3to13_crop_labels.tif
+  params:
+    dtype: uint16
+  pairs_with: 2
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+reasons:
+- 'tiff-imagej-movie-zip-member-dtype-i1294 for every array: the record is 2D+t and
+  each movie is one ImageJ TIFF that holds all its frames, a deflated member of MovieEpitheliumFigure5.zip.
+  The snippet presents each whole, with a t axis (movie1 raw: ImageJ 1.54p images=30
+  frames=30, tyx (30, 366, 340) uint8), where tiff-zip-member-timepoint-dtype-i1147
+  presents one time point; it inflates the member in place instead of staging it'
+- 'Frame order and pairing: the frames are the pages in file order, as each file''s
+  ImageJ header counts them (frames=30, 30 and 11 in both the raw and the label of
+  movie1, movie2 and movie3), so label frame i is raw frame i. Checked on the data:
+  the cell outlines of label frame i are brightest on raw frame i, of all raw frames,
+  for 30 of 30, 30 of 30 and 11 of 11 frames'
+- 'dtype uint16 on the labels: the files hold whole-number cell ids as float32 (record:
+  0-760 in movie1, encoding instance-ids); every frame was read and checked: ids 0..760
+  (movie1), 0..5318 (movie2), 0..2895 (movie3), which uint8 does not hold and uint16
+  does. smoke warns that uint16 is not the record''s float32: that is this conversion'
+- 'No channel param: movie2 (channels=2) and movie3 (channels=3) keep their c axis
+  (tcyx); the files do not name the channels and the record does not say which one
+  the cells were segmented on. The labels (tyx) pair with every channel of their
+  raw. On the data the outlines follow channel 1 of movie2 and channels 0 and 2 of
+  movie3'
+- 'No axes param: the ImageJ headers give frames (and channels), matching the record''s
+  tyx'
+- 'Pairing by file name: <movie>/<stem>.tif with <movie>/epics_corrected/<stem>_labels.tif
+  (record alignment_notes: same grid, identical shape). epics_init/ holds the uncorrected
+  labels and is not bound'
+- 'label_key proofread-cell-instance: the epics_corrected labels are the curated segmentation,
+  one id per tracked cell (encoding instance-ids); an id is a track, the same in every
+  frame'
+- 'Voxel size: movie1 raw 310.7 nm and movie2 raw 275.0 nm from their ImageJ calibration;
+  movie3 raw states none. The label files of movie1 and movie3 state 1 um a pixel,
+  the default of the tool that wrote them, not a measurement; they are on their raw''s
+  grid'
+- 'Not bound: movie4 (Composite_cropped.tif is one image of 3 channels, cyx (3, 558,
+  869), with a yx label: no time axis, which the snippet reads as it is) and notumMovie.zip::notumMovie/Ecad.tif
+  with epics/Ecad_labels.tif (a 1.03 GB deflated member: its header counts its 178
+  frames as slices, so it needs axes: tyx, and a frame costs the inflating of everything
+  before it; see the snippet''s README)'

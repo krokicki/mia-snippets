@@ -1,0 +1,93 @@
+record: zenodo-4431509-vpr-plankton-dataset-shift
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # one array per set of the deposit, one ROI per z plane in the centre of its canvas: zcyx (files, 3, height, width) uint8
+  - snippet: tiff-rgb-zip-name-class-canvas-i1207
+    urls: ["https://zenodo.org/records/4431509/files/upload_zenodo.zip::upload_zenodo/training_*.tif"]
+    params: {canvas: [1031, 1379]}
+  - snippet: tiff-rgb-zip-name-class-canvas-i1207
+    urls: ["https://zenodo.org/records/4431509/files/upload_zenodo.zip::upload_zenodo/fs446_*.tif"]
+    params: {canvas: [1379, 1379]}
+  - snippet: tiff-rgb-zip-name-class-canvas-i1207
+    urls: ["https://zenodo.org/records/4431509/files/upload_zenodo.zip::upload_zenodo/fs466_*.tif"]
+    params: {canvas: [1379, 1379]}
+  - snippet: tiff-rgb-zip-name-class-canvas-i1207
+    urls: ["https://zenodo.org/records/4431509/files/upload_zenodo.zip::upload_zenodo/fs534_*.tif"]
+    params: {canvas: [1379, 1379]}
+labels:
+  # the class in each file's name, as its id over the ROI's own height x width and 0 around it: zyx uint8
+  - snippet: tiff-rgb-zip-name-class-canvas-i1207
+    urls: ["https://zenodo.org/records/4431509/files/upload_zenodo.zip::upload_zenodo/training_*.tif"]
+    params:
+      canvas: [1031, 1379]
+      pattern: '[^_]+_(?P<class>.+)_roi[0-9]+[.][0-9]+[)]?[.]tif'
+      classes: &classes
+        actinotrocha: 1
+        amphipods: 2
+        appendicularia: 3
+        appendicularia_house: 4
+        bipinnaria: 5
+        blurry: 6
+        copepods: 7
+        diatoms: 8
+        echinodermata: 9
+        eggs: 10
+        larvae: 11
+        malacostraca: 12
+        medusae: 13
+        mnemiopsis: 14
+        noctiluca: 15
+        phaeocystis: 16
+        pilidium: 17
+        pluteus: 18
+        polychaeta: 19
+        pteropods: 20
+        rod: 21
+        snow: 22
+        unknown: 23
+        veliger_larvae: 24
+        worms: 25
+        zoea_larvae: 26
+    pairs_with: 0
+    label_key: unknown-plankton-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-zip-name-class-canvas-i1207
+    urls: ["https://zenodo.org/records/4431509/files/upload_zenodo.zip::upload_zenodo/fs446_*.tif"]
+    params:
+      canvas: [1379, 1379]
+      pattern: '[^_]+_(?P<class>.+)_roi[0-9]+[.][0-9]+[.]tif'
+      classes: *classes
+    pairs_with: 1
+    label_key: unknown-plankton-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-zip-name-class-canvas-i1207
+    urls: ["https://zenodo.org/records/4431509/files/upload_zenodo.zip::upload_zenodo/fs466_*.tif"]
+    params:
+      canvas: [1379, 1379]
+      pattern: '[^_]+_(?P<class>.+)_roi[0-9]+[.][0-9]+[.]tif'
+      classes: *classes
+    pairs_with: 2
+    label_key: unknown-plankton-semantic
+    segmentation_type: semantic
+  - snippet: tiff-rgb-zip-name-class-canvas-i1207
+    urls: ["https://zenodo.org/records/4431509/files/upload_zenodo.zip::upload_zenodo/fs534_*.tif"]
+    params:
+      canvas: [1379, 1379]
+      pattern: '[^_]+_(?P<class>.+)_roi[0-9]+[.][0-9]+[.]tif'
+      classes: *classes
+    pairs_with: 3
+    label_key: unknown-plankton-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-rgb-zip-name-class-canvas-i1207 for raw and label: the deposit is one zip with one flat folder of single-page uint8 RGB TIFFs of differing size, and its only annotation is the class in each file's name (<set>_<class>_roi<k>.<id>.tif; no label files, record alignment_notes). No other catalog snippet takes a class from a file name: the class readers take it from the folder, which is upload_zenodo for every file. One snippet reads both arrays, so the order of the planes and the place of a picture on its plane are the same code for a raw and its label."
+  - "four raw arrays, one per set, each a glob over the member names: the record's sets are a training set and three evaluation sets (fs446, fs466, fs534: the 'data set shift' of the title), kept apart so that a consumer can hold the evaluation sets out. The arrays open with 124,114, 55,302, 7,798 and 31,848 planes, 219,062 together, the record's n_items. The training glob matches one file more than the record's tally of 124,113: training_eggs_roi2.7887807803).tif, the member with the stray bracket, which the tally's expression left out and which is read here like the others."
+  - "raw as zcyx with the files' three samples as c, not one grey channel: the record's sample (fs446_copepods_roi3.2919186500.tif) has R = G = B and so has fs446_blurry_roi1.3151149501.tif, but the two training files read for this binding (training_noctiluca_roi3.3350375600.tif, training_eggs_roi2.7887807803).tif) have samples that differ, so the training pictures are colour pictures and nothing is dropped. The record's imaging.channels 1 describes the evaluation files only."
+  - "canvas [1031, 1379] for training: the pictures are ROIs of differing height and width, and a file's size is in its TIFF header only (a request per member, 124,114 of them), so the canvas comes from a measurement and a check, not from every header. Measured by the snippet's own error (canvas left out): one file of each of the 8 longest lengths and of 8 lengths spaced through the rest, the longest 1031 x 1379 (training_snow_roi3.4699097700.tif), then 1031 x 1201, 995 x 1193, 811 x 1379, 803 x 1379, 967 x 1135, 1031 x 1057, 1007 x 1037: the height stops at 1031 three times and the width at 1379 three times, which is what ROIs cut from a frame of 1031 x 1379 look like. Checked on all 124,114 training members from the zip's directory: each is 213 bytes longer than three times a whole number of pixels (the two files read have that header), the largest pixel count is exactly 1031 * 1379, and every count is a height times a width that fits [1031, 1379]; 686 counts are multiples of 1379 (90 would be by chance). That does not prove that no file is higher than 1031: the snippet raises on such a file by name, with the canvas that holds it, when its plane is read."
+  - "canvas [1379, 1379] for fs446, fs466 and fs534: their files are square. Every one of the 94,948 evaluation members is 140 bytes longer than 3 * n * n for a whole n from 240 to 1379 (zip directory), and the two read are that square: 240 x 240 at 172,940 bytes and 1379 x 1379 at 5,705,063 bytes (fs446_blurry_roi1.3151149501.tif), the longest length, which 26 files have. On a canvas of [1031, 1379] that file raises by name with [1379, 1379]."
+  - "what the canvas costs: 61,618 of the 94,948 evaluation files have the length of a 240 x 240 picture, 3% of their plane, and the median training file (69,228 bytes) holds about 23,000 pixels, 1.6% of its plane; the rest of a plane is 0, which the files do not hold. The label is 0 there too, so it says where the picture lies, and the crop job aims every other crop at it. In a test of 4 crops the job's content test rejected 19 draws (a box that one value fills, here the 0 around a picture)."
+  - "pattern '[^_]+_(?P<class>.+)_roi[0-9]+[.][0-9]+[.]tif': the class is what stands between the first _ (after the set) and the last _roi, not one _-separated token, since appendicularia_house, zoea_larvae and veliger_larvae hold an underscore. The pattern must match a whole file name. For training it also takes one ) before .tif ('[)]?'): with the plain pattern the snippet raises at open on training_eggs_roi2.7887807803).tif by name, the one member of 219,062 it does not match; that file is a 203 x 149 picture like the others and its class is eggs. The evaluation sets keep the plain pattern, so an odd name there would still raise."
+  - "classes: the 26 names the pattern captures, as the snippet's error lists them with their files over all four sets (snow 143,295, pluteus 28,974, diatoms 11,887, copepods 5,692, noctiluca 5,059, worms 4,165, blurry 3,844, rod 3,185, appendicularia_house 2,372, unknown 1,750, polychaeta 1,358, mnemiopsis 1,034, appendicularia 1,023, medusae 714, pteropods 701, bipinnaria 663, malacostraca 601, eggs 501, zoea_larvae 386, veliger_larvae 378, larvae 298, amphipods 288, phaeocystis 267, actinotrocha 264, pilidium 244, echinodermata 119; the record's tally), numbered 1 to 26 in the order of their names; 0 is the canvas around a picture. One mapping for the four arrays, so an id means the same class in every set. blurry, snow and unknown are classes of the deposit and keep an id: they are not left out as 'no class'."
+  - "the label is the class of the whole ROI over the ROI's own height x width, not the outline of the organism: the deposit has no masks. Semantic, since an id is a class and not an object."
+  - "label_key unknown-plankton-semantic, as the issue's draft has it: who labelled the ROIs is not stated in anything readable (record notes) -> unknown; the label marks the plankton class of each ROI -> plankton; class ids -> semantic. The class slug is the match agent's reading and is open to review."
+  - "voxel size: none. The record states none (imaging.voxel_size_nm null), the files carry no resolution tags (four read), and the snippet reports None."

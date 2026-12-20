@@ -1,0 +1,52 @@
+record: zenodo-2546921-patchcamelyon-lymph-node-metastasis
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 9d2ef08b96a8bc64aee8a992319db6f74461de9d
+raw:
+- snippet: hdf5-gzip-patch-stack-class-vector-i1427
+  urls:
+  - https://zenodo.org/api/records/2546921/files/camelyonpatch_level_2_split_valid_x.h5.gz/content
+  params:
+    key: x
+    axes: zyxc
+labels:
+- snippet: hdf5-gzip-patch-stack-class-vector-i1427
+  urls:
+  - https://zenodo.org/api/records/2546921/files/camelyonpatch_level_2_split_valid_x.h5.gz/content
+  - https://zenodo.org/api/records/2546921/files/camelyonpatch_level_2_split_valid_y.h5.gz/content
+  params:
+    key: y
+    patches: x
+    axes: zyxc
+    classes: [0, 1]
+  pairs_with: 0
+  label_key: manual_gt-tumor-semantic
+  segmentation_type: semantic
+reasons:
+- 'snippet hdf5-gzip-patch-stack-class-vector-i1427 for both arrays: each file is a bare gzip stream around one
+  HDF5 file (.h5.gz, no tar inside), which the plain HDF5 readers and hdf5-targz-member-i799 refuse; this
+  snippet inflates the stream by range reads and lets h5py read the file in it'
+- 'raw key x: the only dataset of camelyonpatch_level_2_split_valid_x.h5.gz, as the snippet''s error lists it
+  when key is left out: x (uint8 [32768, 96, 96, 3], chunks [32, 96, 96, 3])'
+- 'raw axes zyxc: the dataset is rank 4, so the snippet needs an order. The first stored dimension is 32768,
+  the valid split''s number of patches (record), presented as z, the patch index; the last is 3, the record''s
+  imaging.channels 3 (README: colour images), so it is c; the two dimensions of 96 are taken as y then x in
+  stored order. Neither the file (no attributes) nor the README states y before x (the record leaves axes
+  null); the patches are square, so the other order would be each patch transposed. Smoke shape
+  [3, 32768, 96, 96], czyx'
+- 'label urls: both files of the split. key y is the class vector, the only dataset of
+  camelyonpatch_level_2_split_valid_y.h5.gz (uint8 [32768, 1, 1, 1], contiguous), one number per patch; patches
+  x is the stack it annotates, in the other file, which the label asks for its shape only (record: row k of y
+  labels patch k of x in the same split). The snippet finds each dataset by name, whatever the order of the urls'
+- 'label axes zyxc: the raw''s axes, copied; z (the patch) is stored dimension 0 of x, which is as long as y
+  (32768). The label is zyx [32768, 96, 96], plane k filled with the class id of patch k'
+- 'classes [0, 1]: what y holds, as the snippet''s error lists it when classes is left out: 0 (x16399),
+  1 (x16369). The label id is the 1-based position in this list: stored 0 (record: no tumor in the central
+  32x32 px region) is id 1 and stored 1 (at least one tumor pixel in the central 32x32 px region) is id 2,
+  because 0 is "no class" to the harness and both classes are to be marked; hence segmentation_type semantic.
+  The class is per patch and about its centre: the whole 96x96 plane carries it, it is not a tumor mask'
+- 'label_key manual_gt-tumor-semantic: the issue''s draft binding, kept: annotations.source manual -> manual_gt;
+  class tumor (record classes: tumor pixel in the central 32x32 px); one class id per patch, no value is
+  background -> semantic'
+- 'only the valid split is bound: its two URLs are the only file URLs record.yaml gives. The test split is the
+  same format and size; the train split (6.4 GB gzipped) is the same format and would not fit a job''s 5 GB
+  cap, since a patch costs the gzip stream from its start up to it'

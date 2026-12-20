@@ -1,0 +1,229 @@
+record: zenodo-21267607-bmgd-mammary-organoid-dapi-nuclei
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # 0: 250 Pa, the 240 images that fit 300x303 (8 sizes, 258x270 to 300x293)
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/250 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [300, 303]
+      skip_larger: true
+  # 1: 250 Pa, the other 213 images (6 sizes, 282x329 to 345x382)
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/250 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [345, 388]
+      skip_fitting: [300, 303]
+  # 2: 950 Pa, the 28 images of 189x200
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/950 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [189, 200]
+      skip_larger: true
+  # 3: 950 Pa, the 26 images of 220x231
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/950 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [220, 231]
+      skip_fitting: [189, 200]
+  # 4: 1200 Pa, the 108 images that fit 355x361 (336x303, 342x361, 355x329)
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1200 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [355, 361]
+      skip_larger: true
+  # 5: 1200 Pa, the 6 images of 428x416
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1200 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [428, 416]
+      skip_fitting: [355, 361]
+  # 6: 1800 Pa, the 63 images of 370x329
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1800 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [370, 329]
+      skip_larger: true
+  # 7: 1800 Pa, the 30 images of 435x454
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1800 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [435, 454]
+      skip_larger: true
+      skip_fitting: [370, 329]
+  # 8: 1800 Pa, the 79 images of 618x545
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1800 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [618, 545]
+      skip_larger: true
+      skip_fitting: [435, 454]
+  # 9: 1800 Pa, the 26 images of 848x848
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1800 Pa.7z"
+    params:
+      members: "*/image/*.tif"
+      pairs: "*/mask/*.tif"
+      canvas: [848, 848]
+      skip_fitting: [618, 545]
+labels:
+  # 0: 250 Pa, the 240 images that fit 300x303 (8 sizes, 258x270 to 300x293)
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/250 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [300, 303]
+      skip_larger: true
+    pairs_with: 0
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # 1: 250 Pa, the other 213 images (6 sizes, 282x329 to 345x382)
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/250 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [345, 388]
+      skip_fitting: [300, 303]
+    pairs_with: 1
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # 2: 950 Pa, the 28 images of 189x200
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/950 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [189, 200]
+      skip_larger: true
+    pairs_with: 2
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # 3: 950 Pa, the 26 images of 220x231
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/950 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [220, 231]
+      skip_fitting: [189, 200]
+    pairs_with: 3
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # 4: 1200 Pa, the 108 images that fit 355x361 (336x303, 342x361, 355x329)
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1200 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [355, 361]
+      skip_larger: true
+    pairs_with: 4
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # 5: 1200 Pa, the 6 images of 428x416
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1200 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [428, 416]
+      skip_fitting: [355, 361]
+    pairs_with: 5
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # 6: 1800 Pa, the 63 images of 370x329
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1800 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [370, 329]
+      skip_larger: true
+    pairs_with: 6
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # 7: 1800 Pa, the 30 images of 435x454
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1800 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [435, 454]
+      skip_larger: true
+      skip_fitting: [370, 329]
+    pairs_with: 7
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # 8: 1800 Pa, the 79 images of 618x545
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1800 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [618, 545]
+      skip_larger: true
+      skip_fitting: [435, 454]
+    pairs_with: 8
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+  # 9: 1800 Pa, the 26 images of 848x848
+  - snippet: tiff-7z-in-zip-paired-canvas-glob-i1227
+    urls:
+      - "https://zenodo.org/api/records/21267607/files/zt089/Breast-Mammary-Gland-Dataset-BMGD-v1.0.zip/content::zt089-Breast-Mammary-Gland-Dataset-BMGD-bcb15ec/1800 Pa.7z"
+    params:
+      members: "*/mask/*.tif"
+      pairs: "*/image/*.tif"
+      canvas: [848, 848]
+      skip_fitting: [618, 545]
+    pairs_with: 9
+    label_key: manual_gt-nucleus-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-7z-in-zip-paired-canvas-glob-i1227 for raw and label: the record's one file is a zip whose members '250 Pa.7z', '950 Pa.7z', '1200 Pa.7z' and '1800 Pa.7z' are 7z archives (each one solid LZMA folder) of single-page grey TIFFs, and every other 7z reader of the catalog refuses a <zip url>::<member> address (the issue's two smoke errors)"
+  - "urls: one 7z archive per array, addressed as <zip url>::<the 7z member's full name>; the TIFFs in it are chosen by params.members"
+  - "members */image/*.tif (raw) and */mask/*.tif (label): the record's path_pattern; they match the 453, 54, 114 and 198 images and as many masks of the four archives, which hold nothing else (all 1638 member names read from the 7z headers)"
+  - "pairs: each raw names its label's glob and each label its raw's, so a plane is one image and the mask of the same name (image/img (1).tif with mask/img (1).tif), paired by the text the wildcards stand for and not by position; open fails if a member has no counterpart or a pair differs in size. All 819 pairs are complete and of equal size. The stray backslash path the record notes in 1800 Pa.7z is not in the archive's header as this reader parses it: its 399 entries are 198 names under '1800 Pa/image/', 198 under '1800 Pa/mask/' and the three directories"
+  - "canvas, skip_larger, skip_fitting: the images of an archive differ in size (record: shape_varies true; the snippet's error lists the sizes: 14 in 250 Pa, 2 in 950 Pa, 4 in 1200 Pa, 4 in 1800 Pa), so each archive is bound in size classes that hold every image once: 250 Pa as 300x303 (240 images) and 345x388 (213); 950 Pa as 189x200 (28) and 220x231 (26); 1200 Pa as 355x361 (108) and 428x416 (6); 1800 Pa as 370x329 (63), 435x454 (30), 618x545 (79) and 848x848 (26). An image sits unchanged in the centre of its plane. The classes of 950 Pa and 1800 Pa and the last of 1200 Pa are one size each and add no pixel; in the two of 250 Pa and the first of 1200 Pa at most 24%, 31% and 21% of a plane is fill (15%, 12% and 11% on average)"
+  - "fill left at 0: the images' background is 0 to 4 (median of the outermost rows and columns of every image), so 0 continues it, and 0 is the masks' background"
+  - "labels take their raw's canvas, skip_larger and skip_fitting, so label j has the planes of raw j at the same places (pairs_with j)"
+  - "z is a stack of independent 2D images in the order of their names as text (img (1), img (10), img (100), ...), not a volume; no voxel size is read from the files (the images carry none, and the masks' ImageJ header says 1 pixel per micron where the record has 250 nm from the paper)"
+  - "label_key manual_gt-nucleus-semantic: annotations.source manual -> manual_gt, record classes id 255 nucleus, encoding binary -> semantic (the draft's key); segmentation_type binary: every mask holds exactly the values 0 and 255 (all 819 read), touching nuclei not separated by ids"

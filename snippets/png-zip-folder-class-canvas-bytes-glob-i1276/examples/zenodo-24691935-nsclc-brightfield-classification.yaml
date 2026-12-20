@@ -1,0 +1,361 @@
+record: zenodo-24691935-nsclc-brightfield-classification
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+# raw 0: the 500x500 RGB tiles of the 6 h efficacy set, one per z plane
+- snippet: jpeg-png-zip-rgb-glob
+  urls: ["https://zenodo.org/records/24691935/files/Efficacy_6h.zip"]
+  params: {glob: "data_6h/*/*/*/*.png"}
+# raw 1: the 500x500 RGB tiles of the 12 h efficacy set, one per z plane
+- snippet: jpeg-png-zip-rgb-glob
+  urls: ["https://zenodo.org/records/24691935/files/Efficacy_12h.zip"]
+  params: {glob: "data_12h/*/*/*/*.png"}
+# raw 2: the 500x500 RGB tiles of the 24 h efficacy set, one per z plane
+- snippet: jpeg-png-zip-rgb-glob
+  urls: ["https://zenodo.org/records/24691935/files/Efficacy_24h.zip"]
+  params: {glob: "data_24h/*/*/*/*.png"}
+# raw 3: the 500x500 RGB tiles of the 48 h efficacy set, one per z plane
+- snippet: jpeg-png-zip-rgb-glob
+  urls: ["https://zenodo.org/records/24691935/files/Efficacy_48h.zip"]
+  params: {glob: "data_48h/*/*/*/*.png"}
+# raw 4: the 57 subtype crops under 1562 bytes, each in the centre of a 46 x 48 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", max_bytes: 1562, canvas: [46, 48], count: 57}
+# raw 5: the 576 subtype crops of 1562 to under 3124 bytes, each in the centre of a 71 x 71 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 1562, max_bytes: 3124, canvas: [71, 71], count: 576}
+# raw 6: the 482 subtype crops of 3124 to under 6248 bytes, each in the centre of a 97 x 98 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 3124, max_bytes: 6248, canvas: [97, 98], count: 482}
+# raw 7: the 388 subtype crops of 6248 to under 12496 bytes, each in the centre of a 135 x 136 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 6248, max_bytes: 12496, canvas: [135, 136], count: 388}
+# raw 8: the 295 subtype crops of 12496 to under 24992 bytes, each in the centre of a 176 x 201 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 12496, max_bytes: 24992, canvas: [176, 201], count: 295}
+# raw 9: the 95 subtype crops of 24992 to under 49984 bytes, each in the centre of a 248 x 288 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 24992, max_bytes: 49984, canvas: [248, 288], count: 95}
+# raw 10: the 43 subtype crops of 49984 to under 99968 bytes, each in the centre of a 346 x 380 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 49984, max_bytes: 99968, canvas: [346, 380], count: 43}
+# raw 11: the 14 subtype crops of 99968 to under 199936 bytes, each in the centre of a 509 x 567 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 99968, max_bytes: 199936, canvas: [509, 567], count: 14}
+# raw 12: the 4 subtype crops of 199936 to under 399872 bytes, each in the centre of a 638 x 709 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 199936, max_bytes: 399872, canvas: [638, 709], count: 4}
+# raw 13: the 2 subtype crops of 399872 bytes or more, each in the centre of a 972 x 1055 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 399872, canvas: [972, 1055], count: 2}
+# raw 14: the 43 live/dead crops under 1562 bytes, each in the centre of a 46 x 52 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", max_bytes: 1562, canvas: [46, 52], count: 43}
+# raw 15: the 658 live/dead crops of 1562 to under 3124 bytes, each in the centre of a 68 x 70 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 1562, max_bytes: 3124, canvas: [68, 70], count: 658}
+# raw 16: the 1026 live/dead crops of 3124 to under 6248 bytes, each in the centre of a 96 x 97 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 3124, max_bytes: 6248, canvas: [96, 97], count: 1026}
+# raw 17: the 867 live/dead crops of 6248 to under 12496 bytes, each in the centre of a 136 x 136 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 6248, max_bytes: 12496, canvas: [136, 136], count: 867}
+# raw 18: the 410 live/dead crops of 12496 to under 24992 bytes, each in the centre of a 176 x 193 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 12496, max_bytes: 24992, canvas: [176, 193], count: 410}
+# raw 19: the 79 live/dead crops of 24992 to under 49984 bytes, each in the centre of a 245 x 288 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 24992, max_bytes: 49984, canvas: [245, 288], count: 79}
+# raw 20: the 12 live/dead crops of 49984 to under 99968 bytes, each in the centre of a 343 x 366 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 49984, max_bytes: 99968, canvas: [343, 366], count: 12}
+# raw 21: the 8 live/dead crops of 99968 bytes or more, each in the centre of a 488 x 567 plane
+- snippet: png-rgba-palette-zip-canvas-glob-i1041
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 99968, canvas: [488, 567], count: 8}
+labels:
+# label 0: Efficient or Inefficient, the folder of each tile of raw 0
+- snippet: jpeg-png-zip-folder-class-glob-i945
+  urls: ["https://zenodo.org/records/24691935/files/Efficacy_6h.zip"]
+  params: {glob: "data_6h/*/*/*/*.png", classes: {Efficient: 1, Inefficient: 2}}
+  pairs_with: 0
+  label_key: unknown-drug_efficacy-semantic
+  segmentation_type: semantic
+# label 1: Efficient or Inefficient, the folder of each tile of raw 1
+- snippet: jpeg-png-zip-folder-class-glob-i945
+  urls: ["https://zenodo.org/records/24691935/files/Efficacy_12h.zip"]
+  params: {glob: "data_12h/*/*/*/*.png", classes: {Efficient: 1, Inefficient: 2}}
+  pairs_with: 1
+  label_key: unknown-drug_efficacy-semantic
+  segmentation_type: semantic
+# label 2: Efficient or Inefficient, the folder of each tile of raw 2
+- snippet: jpeg-png-zip-folder-class-glob-i945
+  urls: ["https://zenodo.org/records/24691935/files/Efficacy_24h.zip"]
+  params: {glob: "data_24h/*/*/*/*.png", classes: {Efficient: 1, Inefficient: 2}}
+  pairs_with: 2
+  label_key: unknown-drug_efficacy-semantic
+  segmentation_type: semantic
+# label 3: Efficient or Inefficient, the folder of each tile of raw 3
+- snippet: jpeg-png-zip-folder-class-glob-i945
+  urls: ["https://zenodo.org/records/24691935/files/Efficacy_48h.zip"]
+  params: {glob: "data_48h/*/*/*/*.png", classes: {Efficient: 1, Inefficient: 2}}
+  pairs_with: 3
+  label_key: unknown-drug_efficacy-semantic
+  segmentation_type: semantic
+# label 4: the subtype of each crop of raw 4, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", max_bytes: 1562, canvas: [46, 48], count: 57, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 4
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 5: the subtype of each crop of raw 5, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 1562, max_bytes: 3124, canvas: [71, 71], count: 576, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 5
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 6: the subtype of each crop of raw 6, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 3124, max_bytes: 6248, canvas: [97, 98], count: 482, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 6
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 7: the subtype of each crop of raw 7, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 6248, max_bytes: 12496, canvas: [135, 136], count: 388, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 7
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 8: the subtype of each crop of raw 8, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 12496, max_bytes: 24992, canvas: [176, 201], count: 295, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 8
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 9: the subtype of each crop of raw 9, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 24992, max_bytes: 49984, canvas: [248, 288], count: 95, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 9
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 10: the subtype of each crop of raw 10, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 49984, max_bytes: 99968, canvas: [346, 380], count: 43, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 10
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 11: the subtype of each crop of raw 11, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 99968, max_bytes: 199936, canvas: [509, 567], count: 14, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 11
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 12: the subtype of each crop of raw 12, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 199936, max_bytes: 399872, canvas: [638, 709], count: 4, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 12
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 13: the subtype of each crop of raw 13, the folder that holds it
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/classified_data.zip"]
+  params: {glob: "lung_cancer_data/*/*/*.png", min_bytes: 399872, canvas: [972, 1055], count: 2, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 13
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 14: Live or Dead, the folder that holds each crop of raw 14
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", max_bytes: 1562, canvas: [46, 52], count: 43, classes: {Live: 1, Dead: 2}}
+  pairs_with: 14
+  label_key: unknown-organoid_viability-semantic
+  segmentation_type: semantic
+# label 15: Live or Dead, the folder that holds each crop of raw 15
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 1562, max_bytes: 3124, canvas: [68, 70], count: 658, classes: {Live: 1, Dead: 2}}
+  pairs_with: 15
+  label_key: unknown-organoid_viability-semantic
+  segmentation_type: semantic
+# label 16: Live or Dead, the folder that holds each crop of raw 16
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 3124, max_bytes: 6248, canvas: [96, 97], count: 1026, classes: {Live: 1, Dead: 2}}
+  pairs_with: 16
+  label_key: unknown-organoid_viability-semantic
+  segmentation_type: semantic
+# label 17: Live or Dead, the folder that holds each crop of raw 17
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 6248, max_bytes: 12496, canvas: [136, 136], count: 867, classes: {Live: 1, Dead: 2}}
+  pairs_with: 17
+  label_key: unknown-organoid_viability-semantic
+  segmentation_type: semantic
+# label 18: Live or Dead, the folder that holds each crop of raw 18
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 12496, max_bytes: 24992, canvas: [176, 193], count: 410, classes: {Live: 1, Dead: 2}}
+  pairs_with: 18
+  label_key: unknown-organoid_viability-semantic
+  segmentation_type: semantic
+# label 19: Live or Dead, the folder that holds each crop of raw 19
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 24992, max_bytes: 49984, canvas: [245, 288], count: 79, classes: {Live: 1, Dead: 2}}
+  pairs_with: 19
+  label_key: unknown-organoid_viability-semantic
+  segmentation_type: semantic
+# label 20: Live or Dead, the folder that holds each crop of raw 20
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 49984, max_bytes: 99968, canvas: [343, 366], count: 12, classes: {Live: 1, Dead: 2}}
+  pairs_with: 20
+  label_key: unknown-organoid_viability-semantic
+  segmentation_type: semantic
+# label 21: Live or Dead, the folder that holds each crop of raw 21
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 99968, canvas: [488, 567], count: 8, classes: {Live: 1, Dead: 2}}
+  pairs_with: 21
+  label_key: unknown-organoid_viability-semantic
+  segmentation_type: semantic
+# label 22: the subtype of each crop of raw 14, the folder above its Live or Dead folder
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", max_bytes: 1562, canvas: [46, 52], count: 43, folder: 2, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 14
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 23: the subtype of each crop of raw 15, the folder above its Live or Dead folder
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 1562, max_bytes: 3124, canvas: [68, 70], count: 658, folder: 2, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 15
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 24: the subtype of each crop of raw 16, the folder above its Live or Dead folder
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 3124, max_bytes: 6248, canvas: [96, 97], count: 1026, folder: 2, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 16
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 25: the subtype of each crop of raw 17, the folder above its Live or Dead folder
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 6248, max_bytes: 12496, canvas: [136, 136], count: 867, folder: 2, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 17
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 26: the subtype of each crop of raw 18, the folder above its Live or Dead folder
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 12496, max_bytes: 24992, canvas: [176, 193], count: 410, folder: 2, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 18
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 27: the subtype of each crop of raw 19, the folder above its Live or Dead folder
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 24992, max_bytes: 49984, canvas: [245, 288], count: 79, folder: 2, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 19
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 28: the subtype of each crop of raw 20, the folder above its Live or Dead folder
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 49984, max_bytes: 99968, canvas: [343, 366], count: 12, folder: 2, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 20
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+# label 29: the subtype of each crop of raw 21, the folder above its Live or Dead folder
+- snippet: png-zip-folder-class-canvas-bytes-glob-i1276
+  urls: ["https://zenodo.org/records/24691935/files/livedead_data.zip"]
+  params: {glob: "livedead_data/*/*/*/*.png", min_bytes: 99968, canvas: [488, 567], count: 8, folder: 2, classes: {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}}
+  pairs_with: 21
+  label_key: unknown-organoid_subtype-semantic
+  segmentation_type: semantic
+reasons:
+- 'raws 0 to 3 and labels 0 to 3 (unchanged from the draft): the Efficacy tiles (500x500 RGB PNG, record
+  technical.arrays) are read with jpeg-png-zip-rgb-glob, one array per time-point zip (6, 12, 24 and 48 h are
+  separate sets in the record, dimensionality 2D), and their class with jpeg-png-zip-folder-class-glob-i945, which
+  takes the same glob and order. classes {Efficient: 1, Inefficient: 2}: the names of the folders that hold the
+  tiles, ids in the record''s order from 1'
+- 'raws 4 to 21, png-rgba-palette-zip-canvas-glob-i1041: the subtype and live/dead crops are 8 bit RGB with alpha
+  PNGs (colour type 6 in the header of every one of the 1956 + 3103 files), which png-zip-canvas-glob-krokicki-73
+  refuses and i1041 reads as R, G, B on a canvas. urls: the zip itself, with the pattern in params.glob. glob
+  lung_cancer_data/*/*/*.png and livedead_data/*/*/*/*.png: the record''s path patterns, anchored at the top folder
+  so that the __MACOSX members are not matched; neither zip has a sidecar inside its picture folders'
+- 'raws 4 to 21 min_bytes, max_bytes, instead of the draft''s one array per zip: the crops are 27 to 972 pixels high
+  and 23 to 1055 wide (half up to 74 x 73), so on one canvas of [972, 1055] 99% of the array is fill (i1041''s
+  error) and crops drawn from it hold no picture. i1041 divides the files of a glob by their length in bytes, which
+  the zip''s directory gives: one array per class of its error''s ladder (781, 1562, 3124, ... bytes, each double
+  the last), the first with max_bytes only, the last with min_bytes only, each min_bytes <= length < max_bytes, so
+  every file is in exactly one array. No classes were joined: each array is 20% to 54% fill'
+- 'raws 4 to 21 canvas: the smallest canvas that holds each class''s files, as the error of i1041 and of the label
+  snippet without canvas state it for the glob ("By length: 781 to under 1562 bytes: 57 files, canvas [46, 48], 41%
+  fill; ..."), checked against the PNG header of every file. classified_data: [46, 48], [71, 71], [97, 98], [135,
+  136], [176, 201], [248, 288], [346, 380], [509, 567], [638, 709], [972, 1055]; livedead_data: [46, 52], [68, 70],
+  [96, 97], [136, 136], [176, 193], [245, 288], [343, 366], [488, 567]. A picture sits unchanged in the centre of
+  its plane and the rest is fill 0, which is not data'
+- 'count on raws 4 to 21 and on their labels: 57 + 576 + 482 + 388 + 295 + 95 + 43 + 14 + 4 + 2 = 1956, the files
+  lung_cancer_data/*/*/*.png matches, and 43 + 658 + 1026 + 867 + 410 + 79 + 12 + 8 = 3103, the files
+  livedead_data/*/*/*/*.png matches; pinned so that a changed zip fails at open instead of shifting z'
+- 'no transparent on raws 4 to 21: alpha is 255 at every pixel of all 5059 crops (each decoded once to check), so
+  i1041 reads the stored R, G, B and never asks. The three samples are equal in every crop (grey stored as RGB);
+  i1041 has no param that reads them as one channel, so the raws stay zcyx with three equal channels'
+- 'labels 4 to 29, png-zip-folder-class-canvas-bytes-glob-i1276, instead of the draft''s
+  csv-folder-class-png-zip-canvas-glob-i1095: i1095 divides a glob only by height and width (skip_larger,
+  skip_fitting) and so pairs with i1041 only on one canvas for all files. This snippet takes its raw''s urls, glob,
+  min_bytes, max_bytes, canvas and count and chooses, orders (names as strings) and places the pictures as i1041
+  does, so plane k of a label is the class of plane k of its raw: the class id on the h x w rectangle the picture
+  occupies in the centre of its plane, 0 on the fill'
+- 'labels 4 to 13 classes {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}: the names of the folders that
+  hold the crops of classified_data.zip (1078 and 878 files, the snippet''s error without classes), ids in the
+  record''s class order from 1. Every label of the glob takes the whole mapping, also the three longest classes,
+  which hold adenocarcinoma only'
+- 'labels 14 to 21 classes {Live: 1, Dead: 2}: the names of the folders that hold the crops of livedead_data.zip
+  (1616 and 1487 files), in the record''s order (Live, Dead) from 1'
+- 'labels 22 to 29 folder 2 with classes {Lung adenocarcinoma: 1, lung squamous cell carcinomas: 2}: a live/dead
+  crop lies in livedead_data/<split>/<subtype>/<Live|Dead>/ (record layout), so the folder above its Live or Dead
+  folder names its subtype (1639 and 1464 files), with the ids of labels 4 to 13. It is a second label of the same
+  raws: 1948 of the 3103 live/dead crops are not among the subtype crops of classified_data.zip (by the CRCs in the
+  zips'' directories), so their subtype is stated nowhere else. Folder 3 (train, val, test) is the deposit''s split
+  and no class'
+- 'classified_patient_level.zip is not bound: its 1956 PNGs are the files of classified_data.zip (the same 1956
+  CRCs in the two zips'' directories), sorted into patient folders, so they would be the same crops twice. Its glob
+  would be classified_patient_level/*/*/*/[!.]*.png: macOS sidecars (._7_6_384.png) lie beside its pictures'
+- 'label_key: annotations.source is unknown; the class slugs name what the folder classes mark (drug efficacy,
+  organoid subtype, organoid viability); one class id for a whole picture is semantic. A label here says which class
+  a picture is, not where the organoid is in it: every pixel of a crop has the crop''s id'
+- 'the LCO_mask_*.csv feature tables (role other) are not bound; the class is taken from the folders'
+- 'each raw is a z stack of independent pictures in member-name order, not a 3D volume (record dimensionality 2D).
+  Voxel size: the snippets report None, and the record''s voxel_size_nm is null'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

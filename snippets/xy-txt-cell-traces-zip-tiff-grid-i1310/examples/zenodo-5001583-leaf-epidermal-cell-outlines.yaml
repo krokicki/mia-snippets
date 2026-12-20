@@ -1,0 +1,90 @@
+record: zenodo-5001583-leaf-epidermal-cell-outlines
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 0a058f13406264ba340db7687637e9cb8be978cd
+raw:
+- snippet: tiff-grey-rgb-fei-scan-zip-glob-i1079
+  urls:
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH01-003-ab.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH01-003-ad.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-003_ab.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-003_ad.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-004_ab_02.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-004_ad.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-006_ab_01.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-006_ad_01.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-008_ab_02.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-008_ad.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-010_ab.tif
+  - https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-010_ad_02.tif
+  params: {}
+labels:
+- snippet: xy-txt-cell-traces-zip-tiff-grid-i1310
+  urls:
+  - https://zenodo.org/records/5001583/files/CellCoordinates.zip
+  params:
+    pairs:
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH01-003-ab.tif
+      outlines: CellCoordinates/JH01-003-ab-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH01-003-ad.tif
+      outlines: CellCoordinates/JH01-003-ad-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-003_ab.tif
+      outlines: CellCoordinates/JH15-003-ab-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-003_ad.tif
+      outlines: CellCoordinates/JH15-003-ad-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-004_ab_02.tif
+      outlines: CellCoordinates/JH15-004-ab-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-004_ad.tif
+      outlines: CellCoordinates/JH15-004-ad-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-006_ab_01.tif
+      outlines: CellCoordinates/JH15-006-ab-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-006_ad_01.tif
+      outlines: CellCoordinates/JH15-006-ad-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-008_ab_02.tif
+      outlines: CellCoordinates/JH15-008-ab-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-008_ad.tif
+      outlines: CellCoordinates/JH15-008-ad-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-010_ab.tif
+      outlines: CellCoordinates/JH15-010-ab-
+    - image: https://zenodo.org/records/5001583/files/CellImages.zip::CellImages/JH15-010_ad_02.tif
+      outlines: CellCoordinates/JH15-010-ad-
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw: unchanged from the issue''s draft. The 12 JH images whose sample and leaf side have exactly
+  one image in CellImages.zip (JH01-003 and JH15-003/-004/-006/-008/-010, each with one ab and one
+  ad image), so that the outline files of a sample and side can belong to no other image.
+  tiff-grey-rgb-fei-scan-zip-glob-i1079 reads them one per z plane in name order, which is the order
+  of the urls.'
+- 'raw: the numeric-convention images (3.* to 8.*) are left out: their outline files hold
+  cell-centred fractions with negative values, which lie on no image''s pixels (the label snippet
+  raises on them). The gp15/gp17 samples with one image can be added as further pairs.'
+- 'label: CellCoordinates.zip read by xy-txt-cell-traces-zip-tiff-grid-i1310, which fills each
+  <prefix><n>.txt (header x<TAB>y, then the pixels of one cell''s closed boundary) as one instance
+  on the grid of the image it is paired with. The zip (19.6 MB) is fetched whole once: Zenodo
+  limits requests, not bytes, and single members of these zips took 40-70 s
+  each (319 outline files for these 12 planes).'
+- 'pairs: one {image, outlines} per raw url, in the raw''s order, so that plane k of the label is
+  plane k of the raw. The image names follow no rule (JH01-003-ab.tif, JH15-004_ab_02.tif,
+  JH15-010_ad_02.tif) while the outline files are <sample>-<ab|ad>-<n>.txt, so each prefix is
+  written out: CellCoordinates/<sample>-<side>-. They hold 30, 30, 20, 20, 30, 30, 20, 20, 30, 30,
+  30 and 29 outlines (JH15-010-ad has no -6.txt; ids are the rank of <n>, 1..29).'
+- 'origin left at its default, bottom-left (row = height - 1 - y, column = x - 1): checked on
+  pixels. On JH01-003-ab, JH01-003-ad and JH15-004_ab_02 (and gp15-072_001) the traces lie on the
+  cell walls with y counted from the bottom (mean grey on the trace 122.9, 100.7 and 158.8 against
+  image means 154.0, 131.1 and 123.6, the extremum within a pixel of this placement) and on nothing
+  with y counted from the top (158.5 against 154.0 on JH01-003-ab, flat over +-4 pixels); overlays
+  on JH01-003-ab and JH15-004_ab_02 follow the walls. The issue''s draft proposed top-left as the
+  reading to try first; it is the wrong one for these files.'
+- 'label_key manual_gt-cell-instance, segmentation_type instance, pairs_with 0: outlines traced by
+  hand in GIMP (record: annotations manual; class pavement cell outline -> cell), one filled
+  outline per cell, ids 1..N per plane.'
+- 'coverage is partial: 20 to 30 cells per image were traced (45 to 60 % of the pixels on the three
+  planes drawn in full), so 0 means not annotated, not background. Neighbouring cells'' traces run
+  along the same wall and overlap by a few pixels (0.7 to 2.0 % of the labelled pixels lie in two
+  cells); a pixel holds one id, the smaller cell''s.'
+- 'smoke warns that the label is uint16 where the record says float64: the record''s dtype is that
+  of the coordinate files, the label is the raster of ids drawn from them. Its shape (12, 1200,
+  1600) is the raw''s, not the record''s 377 x 2 of one coordinate file.'
+- 'No voxel size: the record has voxel_size_nm null (TIFF headers carry no calibration) and the
+  outline files state none.'

@@ -1,0 +1,43 @@
+record: dandi-000541-celegans-neuropal-microfluidic-gcamp
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: nwb-volume-series-voxel-mask-i1232
+    urls: [https://dandiarchive.s3.amazonaws.com/blobs/a68/6da/a686daf2-28d3-452c-9375-54d91fe4994d]
+    params: {key: acquisition/CalciumImageSeries/data}
+  - snippet: nwb-volume-series-voxel-mask-i1232
+    urls: [https://dandiarchive.s3.amazonaws.com/blobs/a68/6da/a686daf2-28d3-452c-9375-54d91fe4994d]
+    params: {key: acquisition/NeuroPALImageRaw/data}
+labels:
+  - snippet: nwb-volume-series-voxel-mask-i1232
+    urls: [https://dandiarchive.s3.amazonaws.com/blobs/a68/6da/a686daf2-28d3-452c-9375-54d91fe4994d]
+    params:
+      key: acquisition/CalciumImageSeries/data
+      voxel_mask: processing/CalciumActivity/CalciumSeriesSegmentation/Seg_tpoint_*/voxel_mask
+      frame_shift: 1
+      outside: drop
+    pairs_with: 0
+    label_key: unknown-neuron-points
+    segmentation_type: instance
+  - snippet: nwb-volume-series-voxel-mask-i1232
+    urls: [https://dandiarchive.s3.amazonaws.com/blobs/a68/6da/a686daf2-28d3-452c-9375-54d91fe4994d]
+    params:
+      key: acquisition/NeuroPALImageRaw/data
+      voxel_mask: processing/NeuroPAL/NeuroPALSegmentation/NeuroPALNeurons/voxel_mask
+    pairs_with: 1
+    label_key: unknown-neuron-points
+    segmentation_type: instance
+reasons:
+  - "url: the record's technical.sample.urls entry (sub-20190924-01), the only data file URL the record gives; dandiarchive.s3.amazonaws.com serves ranges"
+  - "snippet nwb-volume-series-voxel-mask-i1232 for all four arrays: it reads an NWB volume series as one array with t and paints the voxel_mask table of each frame on it, which no other snippet does (nwb-volume-voxel-mask-krokicki-86, which it supersedes, reads no time axis: the issue's errors). The NeuroPAL volume and its label, which the draft bound to that snippet, open through this one as the same arrays (czyx (5, 21, 256, 512) uint64 and zyx (21, 256, 512) uint16, compared read by read)"
+  - "raw 0 key acquisition/CalciumImageSeries/data: record arrays[0], stored (962, 256, 128, 21) uint16. No axes param: the group is a MultiChannelVolumeSeries, whose data the ndx-multichannel-volume 0.1.12 schema cached in the file defines as frame, x, y, z (the record's txyz). It opens as tzyx (962, 21, 128, 256), every frame, planes as (y, x), frames in the order of the dataset's first axis (starting_time 0, rate 4 Hz)"
+  - "raw 1 key acquisition/NeuroPALImageRaw/data: record arrays[1]; no axes param, the group is a MultiChannelVolume, which the schema defines as x, y, z, channel; it opens as czyx (5, 21, 256, 512)"
+  - "label 0 voxel_mask processing/CalciumActivity/CalciumSeriesSegmentation/Seg_tpoint_*/voxel_mask on the grid of raw 0: record arrays[3], the 961 tables Seg_tpoint_0 .. Seg_tpoint_960, 181 rows of (x, y, z, weight) each, one voxel per neuron; taken by their number, not by the order of their names. The dNMF variant (CalciumSeriesSegmentationdNMF/Seg_tpoint_*/voxel_mask) is the same neurons placed by another method and is not bound"
+  - "frame_shift 1: there are 961 tables for 962 frames, so the names do not say which frame has none, and the snippet asks. Measured on the file (snippet README): table n describes frame n + 1, not frame n as the issue assumed. The file's own fluorescence traces (961 rows) follow the pixels under table n best in frame n + 1 (mean correlation 0.41 there, 0.29 to 0.31 at n - 2, n - 1, n and n + 2); where a table's position steps by a voxel from n to n + 1 the image moves that way from frame n + 1 to n + 2 and at no other lag (4.3 standard errors); and frame 0 is another scene (displaced 3 voxels in x from frame 1, correlation 0.66, where later neighbours have 0.995) that table 0 does not fit (mean z-score 2.6 at its marks against 6.05 on frame 1). Frame 0 therefore has no table and holds no ROI"
+  - "outside drop: 640 of the 173,941 rows (ROIs 13 and 140, in 353 tables) are positions past the volume's edge, x 256 or 257 of 256 and z 21 to 23 of 21: two tracked neurons that leave the imaged volume. They mark no voxel. The other rows are on their neurons (mean z-score 6.1 at the marks, about 0 with x and y swapped), so the tables are in voxels of this series"
+  - "label 1 voxel_mask processing/NeuroPAL/NeuroPALSegmentation/NeuroPALNeurons/voxel_mask on the grid of raw 1: record arrays[2], alignment same-grid, coordinates in the NeuroPAL volume grid (x up to 500 of 512, y up to 240 of 256); one table, no frame_shift"
+  - "each ROI is one voxel, a neuron's position, so a label is 181 marked voxels a frame or volume, not the neurons' extents, and background 0 means 'no marked position here'. The value is the ROI's 1-based row number, the same neuron in every frame (row k - 1 of NeuronIDs/labels: 1 AVBR, 2 AWCR, 3 ASEL); where two neurons share a voxel the lower number is kept (332 times in the series)"
+  - "voxel size: from the file, grid_spacing [0.26667, 0.26667, 1.5] micrometers (x, y, z) of the imaging volume each image links to: z 1500, y 266.67, x 266.67 nm, the record's imaging.voxel_size_nm. The NeuroPAL volume states the same spacing with twice the voxels in x and y, which the record leaves unresolved; the snippet reports what the file says"
+  - "label_key unknown-neuron-points: annotations.source mixed -> unknown; the ROIs are neurons (record: one voxel per neuron, names in ID_labels); encoding points-table / tracks-table -> points (unchanged from the draft)"
+  - "segmentation_type instance: one ROI number per neuron; the binding schema has no points type"
+  - "the label dtype warning is expected: the record gives 'unknown' for the tables; the painted ROI numbers are uint16"

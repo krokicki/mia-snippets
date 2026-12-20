@@ -1,0 +1,9 @@
+name: tiff-imagej-zstack-range-retry-i1664
+spec_version: 1
+summary: "One ImageJ z stack in one plain multi-page TIFF at an http URL (ImageJ header images=502, slices=502; every page one z plane, grey, stored raw in strips; classic or BigTIFF, either byte order), as zyx in the file's own dtype, read by range and never staged, on a host that drops requests. Open costs the first block and the end of the file (about 2 MiB of a 1.7 GB stack): the first IFD and the other pages' IFDs, which ImageJ leaves together behind the pixels, each compared with page 0 and their number with the header's images=N and with what the file's size holds; a walk that disagrees is made again before it is an error, so a request lost in the IFD walk cannot come back as a file of 1 page. z is counted on the file and stated by the ImageJ header of page 0's description, never by the Info text of the IJMetadata tag (which may quote an older header, images=511 for a file of 502 pages) and never by a param. A read fetches the rows it covers of the planes it names, at the offsets each page's own IFD gives, never a whole page (access chunk). Every step that makes requests (the size request, the header and IFDs, each read of rows) is tried again when it fails in transit (ProxyError 502, RemoteProtocolError, timeouts, 5xx/429/408, a body of the wrong length): 8 tries over more than three minutes on top of io's own, and an error that stays names the url. Voxel size from ImageJ's unit, X/YResolution and spacing where the unit is a length (nm, micron, mm...): 6.745 x 6.745 x 10 nm for unit=nm, spacing=10.0, 0.148262 px/nm; None where the header says inch or states no spacing. Channels, frames, palette, RGB, compressed or tiled pages, zip members and files without an ImageJ header raise with what the file is."
+formats: [tiff]
+containers: [http]
+params: {}
+requires: [numpy]
+tested_on: [empiar-11695-cal51-organelle-fib-sem]
+supersedes: null

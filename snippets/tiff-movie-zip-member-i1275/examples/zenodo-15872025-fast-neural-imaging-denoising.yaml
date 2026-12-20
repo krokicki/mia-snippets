@@ -1,0 +1,78 @@
+record: zenodo-15872025-fast-neural-imaging-denoising
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-movie-zip-member-i1275
+  urls:
+  - https://zenodo.org/api/records/15872025/files/1-Calcium_Neuronal_Population.tif/content
+  params:
+    axes: tyx
+- snippet: tiff-movie-zip-member-i1275
+  urls:
+  - https://zenodo.org/api/records/15872025/files/4-Voltage_Zebrafish.tif/content
+  params:
+    axes: tyx
+    ignore_voxel_size: true
+- snippet: tiff-movie-zip-member-i1275
+  urls:
+  - https://zenodo.org/api/records/15872025/files/5-Calcium_Astrocyte_Volume.tif/content
+  params: {}
+- snippet: tiff-movie-zip-member-i1275
+  urls:
+  - https://zenodo.org/api/records/15872025/files/3-Voltage_Single_Cell.zip/content::dat.tif
+  params:
+    axes: tyx
+- snippet: tiff-movie-zip-member-i1275
+  urls:
+  - https://zenodo.org/api/records/15872025/files/2-Voltage_Simulated_Fast_Dynamics.zip/content::fast_spike_2ms/2ms_spike_mov_00001.tif
+  params:
+    axes: tyx
+- snippet: tiff-movie-zip-member-i1275
+  urls:
+  - https://zenodo.org/api/records/15872025/files/2-Voltage_Simulated_Fast_Dynamics.zip/content::fast_spike_4ms/4ms_spike_mov_00001.tif
+  params:
+    axes: tyx
+- snippet: tiff-movie-zip-member-i1275
+  urls:
+  - https://zenodo.org/api/records/15872025/files/2-Voltage_Simulated_Fast_Dynamics.zip/content::fast_spike_6ms/6ms_spike_mov_00001.tif
+  params:
+    axes: tyx
+- snippet: tiff-movie-zip-member-i1275
+  urls:
+  - https://zenodo.org/api/records/15872025/files/2-Voltage_Simulated_Fast_Dynamics.zip/content::fast_spike_8ms/8ms_spike_mov_00001.tif
+  params:
+    axes: tyx
+labels: []
+reasons:
+- 'tiff-movie-zip-member-i1275 for every array: the record is 2D+t (and one 3D+t file),
+  and each movie is one TIFF that holds every frame, so each is presented whole as
+  one array with a t axis. Frame i is the i-th page of the file (the i-th run of 27
+  pages for the astrocyte volume): the order the file itself stores.'
+- 'axes tyx for 1-Calcium_Neuronal_Population.tif and 4-Voltage_Zebrafish.tif: their
+  ImageJ headers say images=8000 slices=8000 and images=25000 slices=25000 with no
+  frames, which reads as zyx. The dataset README says they are time series (two-photon
+  calcium imaging at 8 Hz; light-sheet voltage imaging at 1,000 Hz) and record.yaml
+  technical.arrays gives tyx, so the page axis is t.'
+- 'ignore_voxel_size on 4-Voltage_Zebrafish.tif: its ImageJ header gives unit micron
+  at 1 pixel per unit (1000 nm). record.yaml technical.arrays calls that the ImageJ
+  default, to be ignored, and no pixel size was found for the collection (voxel_size_nm
+  null), so the array reports none. The other files state none.'
+- '5-Calcium_Astrocyte_Volume.tif: no axes param. Its ImageJ header is a hyperstack,
+  images=9072 frames=336 slices=27, which the snippet presents as tzyx 336 x 27 x
+  512 x 512, the record''s shape; z is the fast axis, as ImageJ stores it.'
+- 'axes tyx for dat.tif and the four fast_spike_<N>ms/<N>ms_spike_mov_00001.tif: plain
+  multi-page TIFFs (dat.tif 4982 pages of 144 x 184 uint16; the simulated movies 1000
+  pages of 490 x 490 float32, written by MATLAB), which name no axis: the snippet
+  refuses them without axes and offers tyx or zyx. The README says dat.tif is epifluorescence
+  voltage imaging at 1,000 Hz and the others simulated voltage movies, and record.yaml
+  gives tyx, so the pages are frames.'
+- 'The zip members are deflated. The snippet inflates each in place over range reads
+  of the zip (access file: a read of frame k fetches the member''s packed bytes up
+  to that frame, at most 148 MB for dat.tif and 589 MB for a simulated movie), so
+  neither the 17.7 GB zip nor a member is staged.'
+- 'No labels: annotations are restoration pairs only. The clean simulated movies (*_movClean_*.tif)
+  are denoising targets (role: target, float32), not segmentations, so they are not
+  bound as labels; the .mat files are spike signals and a patch-clamp trace, not images.'
+- 'URLs: the record''s sample URLs give the Zenodo API form https://zenodo.org/api/records/15872025/files/<name>/content;
+  the other files use the names of technical.layout.tree in the same form, and the
+  member names are the zips'' own directory entries.'

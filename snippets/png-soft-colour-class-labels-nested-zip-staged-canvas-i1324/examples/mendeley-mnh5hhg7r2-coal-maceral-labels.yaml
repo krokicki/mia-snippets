@@ -1,0 +1,84 @@
+record: mendeley-mnh5hhg7r2-coal-maceral-labels
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 78b479e2d70189248ef5c62d14459fcb7a7b74bd
+raw:
+# the 315 pictures of data_aug/ that have a label of their own size, on one canvas
+- snippet: png-soft-colour-class-labels-nested-zip-staged-canvas-i1324
+  urls:
+  - "https://data.mendeley.com/public-api/zip/mnh5hhg7r2/download/1::A coal maceral dataset with corresponding labels/coal maceral dataset.zip"
+  params:
+    glob: data_aug/*.png
+    partner: label_aug/*.png
+    key: ^(.*)-\d+-new\.png$
+    canvas: [1584, 1584]
+    skip: [JZTA_gj_zg_061, JZTB_gj_zg_061, QZT_dj_202, QZT_dj_223]
+labels:
+- snippet: png-soft-colour-class-labels-nested-zip-staged-canvas-i1324
+  urls:
+  - "https://data.mendeley.com/public-api/zip/mnh5hhg7r2/download/1::A coal maceral dataset with corresponding labels/coal maceral dataset.zip"
+  params:
+    glob: label_aug/*.png
+    partner: data_aug/*.png
+    key: ^(.*)-\d+-new\.png$
+    mask: true
+    colours: [[255, 0, 0], [255, 255, 0], [0, 0, 255]]
+    background: [0, 0, 0]
+    canvas: [1584, 1584]
+    skip: [JZTA_gj_zg_061, JZTB_gj_zg_061, QZT_dj_202, QZT_dj_223]
+  pairs_with: 0
+  label_key: manual_gt-maceral-semantic
+  segmentation_type: semantic
+reasons:
+- 'url: the record''s data.download_url answers 403 to the harness; the Mendeley whole-dataset zip
+  (public-api/zip/mnh5hhg7r2/download/1, 1,488,170,480 bytes) holds the same inner zip, deflated, as the member
+  ''A coal maceral dataset with corresponding labels/coal maceral dataset.zip'' (1,487,772,370 bytes), beside
+  ''vitrinite reflectance.xlsx''. The inner zip is reached only by staging the outer one whole, which the snippet
+  does with io.fetch; it then lists data_aug/ 697 .png and label_aug/ 319 .png, all 8-bit RGB, not interlaced.'
+- 'glob and partner: the raw array names the pictures (data_aug/*.png) and is paired with the labels
+  (label_aug/*.png); the label array names them the other way round. The planes of both are the pictures that have
+  a label: 319 of the 697 (record: 378 raw images have no label), less the 4 of skip, 315.'
+- 'key ^(.*)-\d+-new\.png$: a label label_aug/<stem>-<m>-new.png belongs to data_aug/<stem>-<n>-new.png with the
+  same <stem>; the trailing number differs (record alignment_notes; DZT_dj_037-71-new.png and DZT_dj_037-88-new.png).
+  The stems are unique in each folder and every label stem is a picture stem (the snippet raises otherwise). Planes
+  are ordered by stem, digit runs as numbers; z is a file index, not a depth (record dimensionality 2D).'
+- 'mask true on the label: the labels are RGB pictures, and a label array has no c axis; the snippet reads them as
+  class ids.'
+- 'colours [255,0,0], [255,255,0], [0,0,255] and background [0,0,0]: id 1 vitrinite (red), 2 inertinite (yellow),
+  3 liptinite (blue), 0 background (black), as the record''s classes name them. The colours are soft: over all 319
+  label files 51.2 percent of the pixels are exactly a pure colour (every sample 0 or 255), 89.0 percent within 8 of
+  one (largest sample difference), 97.1 percent within 32, and 1.4 percent farther than 64. The far ones are the blends along the edges
+  of the regions (the pictures were upscaled or "enhanced", record notes): farther than 96 (Euclidean) from all
+  four are 0.6 percent of a label''s pixels at the median and 5.2 percent at most, in lines; the thickest such
+  blob in any label holds a 9 x 9 square and no 11 x 11 one, where the snippet raises at 17 x 17. No fifth colour
+  occurs: the pixels nearest to green, cyan, magenta or white are 0.017 percent of all (79,245 of 459.6 million, at
+  most 4,726 in one label, scattered along edges and as pale halo pixels of yellow, e.g. [252, 226, 152]). So each pixel takes the id of the nearest of the
+  four colours. Inside the 315 bound pictures: background 47.6 percent, vitrinite 32.2, inertinite 15.2,
+  liptinite 4.9; vitrinite is in 260 of the 319 labels, inertinite in 236, liptinite in 135.'
+- 'canvas [1584, 1584]: the 315 pairs have 181 different sizes (600 to 1584 high and wide; [1224, 1584] 77 pairs,
+  [960, 1280] 15, nearly all others 1 to 3), and an array has one shape. Each picture and its label start at row 0,
+  column 0 of their plane; the rest is 0 in both (43 percent of the canvas over all planes), so a crop there is
+  black with label 0. Nothing is resampled.'
+- 'skip JZTA_gj_zg_061, JZTB_gj_zg_061, QZT_dj_202, QZT_dj_223: the four pairs whose label has the height and width
+  of its picture swapped (pictures [1224,1584], [1224,1584], [1280,1210], [974,1280]; labels [1584,1224],
+  [1584,1224], [1210,1280], [1280,974]). The issue names the first two; the snippet''s size check, which covers every
+  pair and not one size class, finds the other two as well. The deposit does not say which way they are turned, so
+  they are left out. Measured, for a human who wants them: the label''s region boundaries lie on the picture''s
+  edges when the label is turned by 90 degrees clockwise for JZTA_gj_zg_061 and QZT_dj_202 and counter-clockwise
+  for JZTB_gj_zg_061 and QZT_dj_223 (mean picture gradient on the boundaries 3.5 to 6.2 times that elsewhere,
+  against 0.9 to 1.3 for the other three ways of fitting the sizes); the snippet does not turn them.'
+- 'checked that same-size pairs are not turned or mirrored against each other (a rotation by 180 degrees or a flip
+  keeps the size): for each of the 315 pairs the picture''s gradient on the label''s region boundaries was compared
+  for the label as stored, rotated by 180 degrees and flipped either way; as stored is the best for all 315 (one,
+  JZT_gj_zg_031, ties with the vertical flip).'
+- 'label_key manual_gt-maceral-semantic, segmentation_type semantic: as the draft; the label marks the three maceral
+  groups by colour (record encoding rgb-colors, classes vitrinite, inertinite, liptinite).'
+- 'for the reviewer, seen in the files: many pictures are figure pages, not bare micrographs. They carry a burnt-in
+  scale bar (20, 25, 50, 100 micron: the pixel size differs from picture to picture and no file states it, so
+  voxel_size_nm is None), some a white margin with a caption (''Coal sample CN 85 04 photograph 10 - inertinite'')
+  or maceral names written on the picture (''Fusinite''), which the label repeats as black letters (background) on
+  the class colour; the white margin is background in the label.'
+- 'stems with A/B (JZTA_, JZTB_, DZTA_, ...) look like turned copies of the base stems (JZT_gj_002 is [600,1280],
+  JZTA_/JZTB_gj_002 are [1280,600]); the deposit does not say so, so crops of twins may not be independent (as the
+  draft says).'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

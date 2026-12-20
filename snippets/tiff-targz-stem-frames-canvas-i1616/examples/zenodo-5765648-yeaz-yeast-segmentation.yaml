@@ -1,0 +1,253 @@
+record: zenodo-5765648-yeaz-yeast-segmentation
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+raw:
+# 0: the phase contrast images of 1 frame, 22 scenes: tzyx (1, 22, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_im.tif
+    pair: gold-standard-PhC-plus-2/*_mask.tif
+    frames: 1
+    count: 22
+# 1: the phase contrast images of 5 frames, 9 scenes: tzyx (5, 9, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_im.tif
+    pair: gold-standard-PhC-plus-2/*_mask.tif
+    frames: 5
+    count: 9
+# 2: the phase contrast images of 2 frames, 2 scenes: tzyx (2, 2, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_im.tif
+    pair: gold-standard-PhC-plus-2/*_mask.tif
+    frames: 2
+    count: 2
+# 3: the phase contrast images of 4 frames, 1 scene: tzyx (4, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_im.tif
+    pair: gold-standard-PhC-plus-2/*_mask.tif
+    frames: 4
+    count: 1
+# 4: the phase contrast images of 18 frames, 1 scene: tzyx (18, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_im.tif
+    pair: gold-standard-PhC-plus-2/*_mask.tif
+    frames: 18
+    count: 1
+# 5: the phase contrast images of 30 frames, 5 scenes: tzyx (30, 5, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_im.tif
+    pair: gold-standard-PhC-plus-2/*_mask.tif
+    frames: 30
+    count: 5
+# 6: the phase contrast images of 41 frames, 1 scene: tzyx (41, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_im.tif
+    pair: gold-standard-PhC-plus-2/*_mask.tif
+    frames: 41
+    count: 1
+# 7: the phase contrast images of 42 frames, 1 scene: tzyx (42, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_im.tif
+    pair: gold-standard-PhC-plus-2/*_mask.tif
+    frames: 42
+    count: 1
+# 8: the phase contrast images of 75 frames, 1 scene: tzyx (75, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_im.tif
+    pair: gold-standard-PhC-plus-2/*_mask.tif
+    frames: 75
+    count: 1
+# 9: the bright field images of 1 frame, 306 scenes: tzyx (1, 306, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-BF-V-1.tar.gz
+  params:
+    members: gold-standard-BF-V-1/*_im.tif
+    pair: gold-standard-BF-V-1/*_mask.tif
+    frames: 1
+    count: 306
+labels:
+# 0: the phase contrast masks of 1 frame, 22 scenes: tzyx (1, 22, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_mask.tif
+    pair: gold-standard-PhC-plus-2/*_im.tif
+    frames: 1
+    count: 22
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# 1: the phase contrast masks of 5 frames, 9 scenes: tzyx (5, 9, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_mask.tif
+    pair: gold-standard-PhC-plus-2/*_im.tif
+    frames: 5
+    count: 9
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# 2: the phase contrast masks of 2 frames, 2 scenes: tzyx (2, 2, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_mask.tif
+    pair: gold-standard-PhC-plus-2/*_im.tif
+    frames: 2
+    count: 2
+  pairs_with: 2
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# 3: the phase contrast masks of 4 frames, 1 scene: tzyx (4, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_mask.tif
+    pair: gold-standard-PhC-plus-2/*_im.tif
+    frames: 4
+    count: 1
+  pairs_with: 3
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# 4: the phase contrast masks of 18 frames, 1 scene: tzyx (18, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_mask.tif
+    pair: gold-standard-PhC-plus-2/*_im.tif
+    frames: 18
+    count: 1
+  pairs_with: 4
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# 5: the phase contrast masks of 30 frames, 5 scenes: tzyx (30, 5, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_mask.tif
+    pair: gold-standard-PhC-plus-2/*_im.tif
+    frames: 30
+    count: 5
+  pairs_with: 5
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# 6: the phase contrast masks of 41 frames, 1 scene: tzyx (41, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_mask.tif
+    pair: gold-standard-PhC-plus-2/*_im.tif
+    frames: 41
+    count: 1
+  pairs_with: 6
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# 7: the phase contrast masks of 42 frames, 1 scene: tzyx (42, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_mask.tif
+    pair: gold-standard-PhC-plus-2/*_im.tif
+    frames: 42
+    count: 1
+  pairs_with: 7
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# 8: the phase contrast masks of 75 frames, 1 scene: tzyx (75, 1, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-PhC-plus-2.tar.gz
+  params:
+    members: gold-standard-PhC-plus-2/*_mask.tif
+    pair: gold-standard-PhC-plus-2/*_im.tif
+    frames: 75
+    count: 1
+  pairs_with: 8
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+# 9: the bright field masks of 1 frame, 306 scenes: tzyx (1, 306, canvas)
+- snippet: tiff-targz-stem-frames-canvas-i1616
+  urls:
+  - https://zenodo.org/records/5765648/files/gold-standard-BF-V-1.tar.gz
+  params:
+    members: gold-standard-BF-V-1/*_mask.tif
+    pair: gold-standard-BF-V-1/*_im.tif
+    frames: 1
+    count: 306
+  pairs_with: 9
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'tiff-targz-stem-frames-canvas-i1616 for every array: each archive is a tar.gz of scenes, one TIFF member per
+  scene for the image (<stem>_im.tif) and one for its instance mask (<stem>_mask.tif), which differ in height,
+  width and number of pages. The snippet reads them as tzyx: t is a member''s pages in page order (record arrays[2]
+  and arrays[3]: the PhC pages are time points, the mask keeps cell ids across pages), z counts the scenes in the
+  order of their stems, and y and x are a canvas of the largest member with each member''s pixels unchanged in
+  its centre and 0 around them. The archive''s plain URL is bound and the members are named by params, because io reads
+  ''::'' as a zip member and a tar.gz cannot be listed'
+- 'members and pair: the snippet''s error for a missing members lists the PhC archive as 86 files in
+  gold-standard-PhC-plus-2/ whose names end in ''_im.tif'' (43) and ''_mask.tif'' (43); the bright field archive
+  has the same two endings in gold-standard-BF-V-1/ (306 each) and a Thumbs.db that neither pattern matches. A raw
+  takes the _im pattern as members and the _mask pattern as pair, its label the two exchanged, so both hold the
+  stems that have both members, in the order of the stems, and the snippet checked at open that the two members of
+  every stem have the same pages, height and width (record alignment_notes: pairs by stem, same shape)'
+- 'frames, one raw and one label per number of pages: nothing is added along t, so an array holds the scenes of
+  one number of frames. The snippet''s error for a missing frames lists the 43 PhC scenes as frames 1: 22 members,
+  canvas [2000, 1988]; frames 2: 2, canvas [844, 948]; frames 4: 1, canvas [550, 550]; frames 5: 9, canvas
+  [1000, 950]; frames 18: 1, canvas [800, 800]; frames 30: 5, canvas [570, 520]; frames 41: 1, canvas [256, 256];
+  frames 42: 1, canvas [545, 461]; frames 75: 1, canvas [600, 600] (401 frames in all). All 306 bright field
+  scenes have one page: tzyx (1, 306, 1311, 1463). The one-frame arrays keep t with a length of 1: a one-page member is a
+  series of one frame'
+- 'count on every array: the number of scenes the binding was tested with, from the same list (22 + 2 + 1 + 9 + 1
+  + 5 + 1 + 1 + 1 = 43 PhC, 306 bright field), so an archive that changes raises instead of shifting z'
+- 'order of the raws: the one-frame PhC scenes first and the five-frame ones second, so that a multi-page member
+  (Ahmad_frame_19_crop_3_im.tif, 5 pages, raw 1 z 8) is read after ordinary one-page members, as the issue asks'
+- 'frame order and pairing along t: the page index inside each TIFF (tifffile-written plain multi-page files,
+  no ImageJ or OME metadata), the same index in <stem>_mask.tif as in <stem>_im.tif; no name is sorted for it'
+- 'label_key unknown-cell-instance, segmentation_type instance (from the draft), the same on all ten labels:
+  annotations.source is mixed -> unknown; the masks mark yeast cells (pixel values are cell ids, background 0) ->
+  cell; encoding instance-ids -> instance. The fill of the canvas is 0, the background'
+- 'pairs_with i for label i: raw i and label i name the same archive, the same two patterns exchanged, the same
+  frames and count'
+- 'voxel size: the files state none (XResolution and YResolution 1/1 without a unit), so the arrays report None,
+  as the record does'
+- 'no supersedes: tiff-targz-members and tiff-targz-page-glob-krokicki-128 read other layouts (one member with
+  channels and z; one page of each member) that this snippet refuses, so they stay'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

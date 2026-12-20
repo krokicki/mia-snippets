@@ -1,0 +1,73 @@
+record: zenodo-6395303-comet-assay-annotations
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+raw:
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/6395303/files/deep_comet_annotation(VGG).zip
+  params:
+    glob: deep_comet_annotation(VGG)/image_and_annotation(VGG)/*_DATA/images_jpg/*.jpg
+    count: 1037
+labels:
+- snippet: via-csv-polylines-circles-zip-images-i1610
+  urls:
+  - https://zenodo.org/records/6395303/files/deep_comet_annotation(VGG).zip
+  params:
+    glob: deep_comet_annotation(VGG)/image_and_annotation(VGG)/*_DATA/images_jpg/*.jpg
+    table: deep_comet_annotation(VGG)/image_and_annotation(VGG)/via_export_csv_191129_drop_duplicates.csv
+    polyline: fill_with_head_disc
+    overhang: 51
+    count: 1037
+  pairs_with: 0
+  label_key: manual_gt-comet-instance
+  segmentation_type: instance
+reasons:
+- 'raw (from the draft, unchanged): record technical.arrays says RGB JPEGs (yxs, 2048x2880x3 uint8) in *_DATA/images_jpg
+  of the one zip; jpeg-png-zip-rgb-glob reads zip JPEG members by glob as zcyx, shape [1037, 3, 2048, 2880]. The
+  glob is anchored at the two image folders TEST_DATA (200 files) and TRAIN_DATA (837); count 1037 from the record''s
+  complete listing'
+- 'label: via-csv-polylines-circles-zip-images-i1610 instead of the draft''s via-csv-boxes-png-grid, which reads rect
+  regions of one CSV per image beside one PNG (its error is in the issue). This table is one VIA export for all
+  1037 images: 8271 rows under the header ,filename,file_size,file_attributes,region_shape_attributes,region_attributes
+  (a pandas export: an unnamed row index, no region_count or region_id), 6332 polyline and 1939 circle regions,
+  1 to 31 per image'
+- 'label url and params glob and count: the zip, glob and count of the raw, copied, instead of the draft''s CSV member
+  url, so that the label''s planes are the raw''s files in the raw''s order: both readers sort the glob''s matches
+  by member name as strings (TEST_DATA/images_jpg before TRAIN_DATA/images_jpg), and the zip is one url for both
+  arrays. table names the CSV member'
+- 'pairing by stem: the filename column names the .tif originals (CC036_H0_01.tif), which the zip does not hold;
+  a row belongs to the .jpg with the same stem. Compared here: the table names 1037 distinct files and their stems
+  are exactly the stems of the 1037 .jpg members (none without a row, no row without an image, no stem twice),
+  so unlisted is not needed'
+- 'polyline: fill_with_head_disc, from the Zenodo record''s description of the annotation: "comets with a tail and
+  DNA damage were annotated with a polyline tool, where the first dot was marked at the center of a comet head,
+  and the second dot was marked at the bottom of the comet head. These two points were used to identify the head
+  of a comet. Subsequently, dots were marked along the boundary of the comet tail counterclockwise from the second
+  dot", and "each dotted contour was filled up to give mask images". So a polyline is not the closed outline of
+  head and tail that the issue took it for: joined end to start it runs through the head''s centre and leaves out
+  the half of the head away from the tail (polyline: fill gives that). The head is the disc about the first point
+  through the second, and the comet is that disc with the filled outline. The table bears the protocol out: the
+  second point lies below the first within 30 degrees in 6269 of the 6332 polylines (the rest are comets lying
+  in another direction), the distance between them is 8 to 64 px, 41 at the median, for Non-Ghost comets (the
+  circles of tail-less heads have r 28 to 68) and 3 to 59 px, 13 at the median, for Ghost comets, whose heads are
+  small. Laid over their photographs (CC036_H0_01, seq0735, seq0783, seq1118, CN003_ACD_H0_32) the discs sit on the
+  heads and the outlines on the tails; a circle region is an intact head without a tail and is filled as it is'
+- 'ids instance (the default): one id per region, its 1-based number among its image''s rows, since every row is
+  one comet (record: one row per comet). ids: class with class_key head_status and classes [Non-Ghost, Ghost]
+  (5787 and 2484 regions) is available from the same snippet for a semantic label and opens on this table'
+- 'overhang 51: 46 of the 8271 regions reach beyond the 2880x2048 image, 16 circles and the head discs of 30 polylines,
+  the furthest by 50.01 px (line 3182, a comet on CN003_ACD_H0_32 tagged Cut whose head lies on the edge); they
+  are comets cut by the image''s edge and are cut there. No polyline point lies more than 1 px outside (x 0 to
+  2880, y -1 to 2048)'
+- 'the grid: every plane is on its image''s own grid, read from the JPEG frame header (all 1037 headers read here:
+  2048x2880, 8 bit, 3 components). That the table''s coordinates are pixels of that grid, which the record assumed
+  from equal names, shows in the table: the polyline points span x 0 to 2880 and y -1 to 2048, the edges of a
+  2880x2048 image, and the regions lie on the comets in the overlays named above'
+- 'overlap: comets tagged Overlap do overlap. With head discs 254 planes have pixels claimed by two regions, 2.27
+  million of the 171.9 million labelled pixels (1.3%); such a pixel carries the id of the region that covers fewer
+  pixels. Every one of the 8271 regions keeps pixels of its own (no id is hidden entirely) and none is empty'
+- 'label_key manual_gt-comet-instance and segmentation_type instance (from the draft): annotations.source manual
+  (two researchers with VIA), each region one comet'
+- 'voxel size: none; a VIA CSV states none and the record''s voxel_size_nm is null'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

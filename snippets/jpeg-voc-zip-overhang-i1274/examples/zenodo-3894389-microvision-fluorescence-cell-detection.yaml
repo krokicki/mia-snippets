@@ -1,0 +1,324 @@
+record: zenodo-3894389-microvision-fluorescence-cell-detection
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/c127_dapi_class/*/JPEGImages/*.jpg
+    annotations: microvision/c127_dapi_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/cos7_nucleopore_class/*/JPEGImages/*.jpg
+    annotations: microvision/cos7_nucleopore_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/cos7_nucleopore_scale_10x_class/*/JPEGImages/*.jpg
+    annotations: microvision/cos7_nucleopore_scale_10x_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/cos7_nucleopore_scale_40x_class/*/JPEGImages/*.jpg
+    annotations: microvision/cos7_nucleopore_scale_40x_class/*/Annotations/*.xml
+    unpaired: drop
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/erythroblast_dapi_class/*/JPEGImages/*.jpg
+    annotations: microvision/erythroblast_dapi_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/erythroblast_dapi_glycophorinA_class/*/JPEGImages/*.jpg
+    annotations: microvision/erythroblast_dapi_glycophorinA_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/erythroblast_dapi_glycophorinA_FOXO3_class/*/JPEGImages/*.jpg
+    annotations: microvision/erythroblast_dapi_glycophorinA_FOXO3_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/erythroid_dapi_all_class/*/JPEGImages/*.jpg
+    annotations: microvision/erythroid_dapi_all_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/eukaryote_dapi_class/*/JPEGImages/*.jpg
+    annotations: microvision/eukaryote_dapi_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/fibroblast_nucleopore_class/*/JPEGImages/*.jpg
+    annotations: microvision/fibroblast_nucleopore_class/*/Annotations/*.xml
+    unpaired: drop
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/hek_peroxisome_all_class/*/JPEGImages/*.jpg
+    annotations: microvision/hek_peroxisome_all_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/neuroblastoma_phal_class/*/JPEGImages/*.jpg
+    annotations: microvision/neuroblastoma_phal_class/*/Annotations/*.xml
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/neuroblastoma_phal_dapi_class/*/JPEGImages/*.jpg
+    annotations: microvision/neuroblastoma_phal_dapi_class/*/Annotations/*.xml
+labels:
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/c127_dapi_class/*/JPEGImages/*.jpg
+    annotations: microvision/c127_dapi_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - c127 dapi
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/cos7_nucleopore_class/*/JPEGImages/*.jpg
+    annotations: microvision/cos7_nucleopore_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - cos7 nucleopore
+    overhang: 1
+  pairs_with: 1
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/cos7_nucleopore_scale_10x_class/*/JPEGImages/*.jpg
+    annotations: microvision/cos7_nucleopore_scale_10x_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - cos7 nucleopore
+    overhang: 12
+    empty_boxes: 8
+  pairs_with: 2
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/cos7_nucleopore_scale_40x_class/*/JPEGImages/*.jpg
+    annotations: microvision/cos7_nucleopore_scale_40x_class/*/Annotations/*.xml
+    unpaired: drop
+    boxes: instance
+    classes:
+    - cell - cos7 nucleopore
+    overhang: 1
+  pairs_with: 3
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/erythroblast_dapi_class/*/JPEGImages/*.jpg
+    annotations: microvision/erythroblast_dapi_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - erythroblast dapi
+  pairs_with: 4
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/erythroblast_dapi_glycophorinA_class/*/JPEGImages/*.jpg
+    annotations: microvision/erythroblast_dapi_glycophorinA_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - erythroblast dapi glycophorinA
+  pairs_with: 5
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/erythroblast_dapi_glycophorinA_FOXO3_class/*/JPEGImages/*.jpg
+    annotations: microvision/erythroblast_dapi_glycophorinA_FOXO3_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - celltype glycophorinA dapi FOXO3
+  pairs_with: 6
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/erythroid_dapi_all_class/*/JPEGImages/*.jpg
+    annotations: microvision/erythroid_dapi_all_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - erythroid dapi all
+    overhang: 1
+  pairs_with: 7
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/eukaryote_dapi_class/*/JPEGImages/*.jpg
+    annotations: microvision/eukaryote_dapi_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - eukaryote dapi
+  pairs_with: 8
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/fibroblast_nucleopore_class/*/JPEGImages/*.jpg
+    annotations: microvision/fibroblast_nucleopore_class/*/Annotations/*.xml
+    unpaired: drop
+    boxes: instance
+    classes:
+    - cell - fibroblast nucleopore
+  pairs_with: 9
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/hek_peroxisome_all_class/*/JPEGImages/*.jpg
+    annotations: microvision/hek_peroxisome_all_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - hek peroxisome all
+  pairs_with: 10
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/neuroblastoma_phal_class/*/JPEGImages/*.jpg
+    annotations: microvision/neuroblastoma_phal_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - neuroblastoma phalloidin
+  pairs_with: 11
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-zip-overhang-i1274
+  urls:
+  - https://zenodo.org/records/3894389/files/microvision.zip
+  params:
+    images: microvision/neuroblastoma_phal_dapi_class/*/JPEGImages/*.jpg
+    annotations: microvision/neuroblastoma_phal_dapi_class/*/Annotations/*.xml
+    boxes: instance
+    classes:
+    - cell - neuroblastoma phalloidin dapi
+  pairs_with: 12
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- 'jpeg-voc-zip-overhang-i1274 for every array instead of the draft''s jpeg-voc-zip-fractional-boxes-i446: JPEGImages/<id>.jpg
+  and Annotations/<id>.xml are two folders of one zip paired by file name, which both read, but i446 raises at open
+  on a box that keeps no pixel of its image, and cos7_nucleopore_scale_10x_class has 8 (001210.xml object 30: x
+  45..54, y 125..135 on 125x125). This snippet leaves such a box out and cuts one that overhangs, and the binding
+  declares how many and how far (empty_boxes, overhang), which open checks'
+- 'urls: the zip itself, with the folders in params.images and params.annotations (the snippet pairs both folders
+  of an array and refuses a `::<glob>` url); the year folder (2018 or 2019) is matched with *. Every member of the
+  zip is deflated; the zip is read by range, its directory and an array''s XMLs at open, an image when it is read'
+- 'one raw per folder microvision/<subset>/<year>/ whose images are in no other bound folder: 13 of the record''s
+  18 subsets. Shapes and samples differ between them (the snippet''s open: c127 65x532x532 grey, cos7 100x3x512x512
+  RGB, cos7 10x 20x3x125x125, cos7 40x 11x3x501x502, the erythroblast folders 169x440x440 grey and 169x3x440x440
+  RGB, erythroid 101x512x512, eukaryote 80x264x264, fibroblast 46x532x532, hek 110x532x532, neuroblastoma 360x512x512
+  grey and 360x3x512x512 RGB). The planes are separate photographs, not a volume (record dimensionality 2D). A colour
+  JPEG''s samples are kept as c (R, G, B); the record''s channels: 1 is its sampled c127 file, which is grey'
+- 'NEEDS A HUMAN DECISION, five subsets are not bound because their JPEGs are byte-for-byte those of bound folders
+  (same file names and zip CRCs, all 4,127 compared): mixed_hetero and mixed_homo (816 each, the same 816 files)
+  are c127 (60 of 65), erythroblast_dapi (160 of 169), eukaryote_dapi (80), fibroblast_nucleopore (46), hek_peroxisome_all
+  (110) and neuroblastoma_phal (360) with the same boxes, in mixed_homo under the one name ''cell - multiple types'';
+  mixed_col (520) is erythroblast_dapi_glycophorinA (160 of 169) and neuroblastoma_phal_dapi (360) with the same
+  boxes; erythroid_dapi_class (101) and hek_peroxisome_class (110) are the images of erythroid_dapi_all_class and
+  hek_peroxisome_all_class. Binding them would draw the same image up to four times. So 1,760 of the 4,127 JPEGs
+  are bound (1,764 distinct ones exist; 4 fibroblast images have no XML). The snippet reads all 18 folders (every
+  plane was compared while testing); the mixed folders hold several image sizes and take one array per size (params.size,
+  which the open error lists)'
+- 'NEEDS A HUMAN DECISION, of two box sets drawn on the same images the larger is bound: erythroid_dapi_all_class
+  (2,158 boxes; in all 101 files the 1,197 boxes of erythroid_dapi_class are among them) and hek_peroxisome_all_class
+  (872 boxes against 424 in hek_peroxisome_class; in 74 of 110 files the smaller set is among the larger). The folder
+  names say the `_all` sets mark every cell and the others a part of them; what part, the files do not say. The
+  label key is a cell instance, so the set that marks all cells is used and the narrower one is left unbound'
+- 'the three erythroblast folders (169 files each, the same file names and the same 765 boxes) and the two neuroblastoma
+  folders (360 each, the same 4,222 boxes) are each bound: their JPEGs differ (no CRC shared), a grey DAPI or phalloidin
+  image and RGB renderings of the same fields with further stains (record labels_stains), so they are different
+  pictures of the same cells, not copies. A consumer that splits by field of view must keep the files of one name
+  together'
+- 'unpaired: drop on cos7_nucleopore_scale_40x_class (raw 3 and its label): the snippet''s open says ''0 of 11 images
+  have no XML (none) and 11 of 22 XMLs have no image (001200, ..., 001210); 11 names have both''. The 11 lone XMLs
+  carry the file names of the 10x folder and have no image here'
+- 'unpaired: drop on fibroblast_nucleopore_class (raw 9 and its label): ''4 of 50 images have no XML (010037, 010038,
+  010039, 010040) and 0 of 46 XMLs have no image''; images nobody annotated are left out, since a plane without
+  boxes would read as an image without cells'
+- 'labels: every raw has the boxes of its own folder''s XMLs, with the same images, annotations and unpaired, so
+  plane k of a label is the XML of plane k of its raw (planes in file-name order). classes is each folder''s one
+  <name>, which the snippet lists with its object count when opened without classes: c127 460, cos7 1,320, cos7
+  10x 492, cos7 40x 348, the erythroblast folders 765 each, erythroid all 2,158, eukaryote 715, fibroblast 219,
+  hek all 872, the neuroblastoma folders 4,222 each. No file is without <object>'
+- 'label_key manual_gt-cell-instance, boxes instance, segmentation_type instance: annotations.source manual, a box
+  is drawn around each cell (record description) and filled with its object number in its file, which keeps the
+  boxes apart; with one class per folder a semantic copy adds nothing. NEEDS A HUMAN DECISION, boxes as labels:
+  the record''s encoding is boxes-table, so the masks are filled rectangles, not cell outlines, and where boxes
+  overlap the smaller one is on top'
+- 'empty_boxes 8 and overhang 12 on the cos7_nucleopore_scale_10x_class label (125x125 images, 492 boxes): the snippet''s
+  open lists 8 boxes wholly outside their image, each starting at x = 125 or y = 125, the first pixel edge past
+  it (001205 object 41, 001208 object 49, 001210 objects 30, 33 and 59, 001211 objects 56 and 65, 001219 object
+  5); they are left out and the other objects keep their numbers, so 484 boxes are painted. 45 further boxes in
+  16 files reach past the image by 1 to 12 px (001209 object 35: x 124..137) and are cut to it. The boxes of this
+  folder were not clamped to the image by whatever wrote them'
+- 'overhang 1 on the labels of cos7_nucleopore_class (192 of 1,320 boxes), cos7_nucleopore_scale_40x_class (40 of
+  348) and erythroid_dapi_all_class (164 of 2,158): their boxes at the right or bottom border end at width + 1 or
+  height + 1 (cos7 172962.xml object 8: xmax 513 on 512) and are cut to the image. The other nine labels have no
+  box past its image and none without a pixel, which open checks (no overhang, no empty_boxes)'
+- 'the corners are taken as the files give them, as pixel edges counted from 0 (xmin..xmax covers columns xmin to
+  xmax - 1). No corner of the 18 folders'' boxes is 0 and many are 1, so the tools that wrote them (labelImg''s
+  layout: pose, truncated, difficult) do not let a box start at the first row or column; a box that ends at the
+  border ends at width - 1, width or width + 1 depending on the folder. A painted box may therefore be a pixel off
+  the box its author drew, which the files do not let one correct'
+- 'labels/*.txt (YOLO) not bound: they repeat the boxes of the VOC XMLs (record annotations.format). ImageSets/Main/*.txt
+  (train/test lists) are not read: the binding holds every paired file of a folder'
+- 'tested on every file: all 4,123 paired image planes and their label planes (instance and semantic) of the 18
+  folders, read through the snippet, equal a separate reading of a downloaded copy of the zip, among them c127_dapi_class
+  108650.xml (plane 18 of raw 0, 10 boxes on 532x532) and then cos7_nucleopore_scale_10x_class 001210.xml (plane
+  10 of raw 2: 65 objects, 62 painted, objects 30, 33 and 59 left out)'
+- 'no voxel size: the snippet reports None (JPEG and VOC XML carry no pixel size) and the record''s voxel_size_nm
+  is null'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet

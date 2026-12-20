@@ -1,0 +1,597 @@
+record: zenodo-24694835-vero-e6-culture-images
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: dffb0d367f9c5dfa50f670f1a86c13c907ace92a
+raw:
+# raw 0: the 99 experiment-stage images that have a row in the checklists, one per z plane, zcyx (99, 3, 1536, 2048)
+# uint8, in member name order: path 2 day 1 ('Vero Cells', a capital C), path 1 days 1 to 5, then path 2 day 3
+# (the retry files), days 2, 4 and 5
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+labels:
+# labels 0 to 29: one checklist column of one observer each (IR1, IR2, IR3v x 10 features), the class id of the
+# image's answer on its whole plane, zyx (99, 1536, 2048) uint8
+# IR2 and IR3v: 1 = No, 2 = Mild, 3 = Partial, 4 = Yes
+# IR1: 1 = No, 2 = Not apparent, 3 = No/Minimal, 4 = Minimal, 5 = Mild/partial, 6 = Partial, 7 = Yes
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 1. Healthy overall
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-healthy_overall_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 2. Nuclei well defined
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-nuclei_well_defined_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 3. Cytoplasmic extensions
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-cytoplasmic_extensions_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 4. Vacuolation
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-vacuolation_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 5. Granularity
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-granularity_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 6. Ballooned / enlarged
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-ballooned_enlarged_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 7. Syncytia
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-syncytia_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 8. Cytoplasmic strands
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-cytoplasmic_strands_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 9. Cell death
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-cell_death_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR1_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 10. Nonspecific degeneration
+    classes: ['No', Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-nonspecific_degeneration_ir1-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 1. Healthy overall
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-healthy_overall_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 2. Nuclei well defined
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-nuclei_well_defined_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 3. Cytoplasmic extensions
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-cytoplasmic_extensions_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 4. Vacuolation
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-vacuolation_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 5. Granularity
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-granularity_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 6. Ballooned / enlarged
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-ballooned_enlarged_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 7. Syncytia
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-syncytia_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 8. Cytoplasmic strands
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-cytoplasmic_strands_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 9. Cell death
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-cell_death_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR2_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 10. Nonspecific degeneration
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-nonspecific_degeneration_ir2-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 1. Healthy overall
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-healthy_overall_ir3v-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 2. Nuclei well defined
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-nuclei_well_defined_ir3v-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 3. Cytoplasmic extensions
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-cytoplasmic_extensions_ir3v-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 4. Vacuolation
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-vacuolation_ir3v-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 5. Granularity
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-granularity_ir3v-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 6. Ballooned / enlarged
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-ballooned_enlarged_ir3v-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 7. Syncytia
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-syncytia_ir3v-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 8. Cytoplasmic strands
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-cytoplasmic_strands_ir3v-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 9. Cell death
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-cell_death_ir3v-semantic
+  segmentation_type: semantic
+- snippet: tiff-rgb-zip-csv-class-row-rules-i1416
+  urls:
+  - https://zenodo.org/records/24694835/files/EXP%20stage.zip::EXP stage/*/EXP_path*_passage4_*.tif
+  - https://zenodo.org/api/records/24694835/files/IR3v_checklist.csv/content
+  params:
+    canvas: [1536, 2048]
+    image_column: image_name
+    row_rules:
+    - {member: '.*/EXP_path1_passage4_(\d)(\d\d)\.tif', row: 'CultureA_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(3)(\d\d)a\.tif', row: 'CultureB_day{1}_{2}'}
+    - {member: '.*/EXP_path2_passage4_(\d)(\d\d)\.tif', row: 'CultureB_day{1}_{2}'}
+    no_row: leave_out
+    class_column: 10. Nonspecific degeneration
+    classes: ['No', Mild, Partial, 'Yes']
+  pairs_with: 0
+  label_key: manual_gt-nonspecific_degeneration_ir3v-semantic
+  segmentation_type: semantic
+reasons:
+- 'tiff-rgb-zip-csv-class-row-rules-i1416 for the raw and every label, in place of the draft''s
+  tiff-rgb-zip-csv-image-class-canvas-i1143: the checklists name an image by the alias the raters saw
+  (image_name CultureA_day5_01), not by its file name, and i1143 finds a row by file name only. This snippet finds
+  it by the binding''s row_rules. One snippet reads all 31 arrays from the same glob with the same canvas,
+  image_column, row_rules and no_row, so they have the same 99 planes: the members with a row, sorted by member
+  name'
+- 'urls: the glob EXP stage/*/EXP_path*_passage4_*.tif matches all 111 TIFFs of EXP stage.zip, the retry subfolder
+  included (fnmatch * crosses /). The raw takes IR2_checklist.csv to choose its planes; IR1, IR2 and IR3v hold the
+  same 99 image_name values in the same order (compared while the snippet was written), so each label, bound with
+  its own observer''s table, has the raw''s planes'
+- 'canvas [1536, 2048]: the record gives every EXP TIFF as [1536, 2048, 3] uint8, shape_varies false, and the
+  snippet''s error without canvas says the first image is 1536x2048 in 9,450,750 bytes, uncompressed, and the 99
+  members are 9,450,732 to 9,450,776 bytes, the same number of pixels. Every image fills its plane, so no plane
+  has fill; the two members read whole (501 and 305a) are 1536 x 2048'
+- 'image_column image_name: the first column of each checklist, 99 distinct values for 99 rows (the snippet''s
+  error without image_column lists the columns)'
+- 'row_rules, the pairing rule: CultureA = path 1 and CultureB = path 2 (the head of IR1/IR2/IR3v_free_text.md:
+  "CultureA = path1 (10% FBS); CultureB = path2 (2% FBS)"; the record cites image_labeling_protocol.pdf section 3),
+  and CultureX_dayN_NN = EXP_path<X>_passage4_<N><NN>.tif. Rule 1 gives path 1 its rows. Rule 2 gives the rows
+  CultureB_day3_NN to the retry files EXP_path2_passage4_3<NN>a.tif (folder Vero cells EXP P4 path 2 Day 3/Vero
+  path 2 day 3 retry/), and rule 3 the other path 2 rows to EXP_path2_passage4_<N><NN>.tif. The rules match the
+  file name in any folder (.*/), since folder names differ in case (Vero Cells ... path 2 day 1, ... path 2 Day 3)
+  and the retry files sit one folder deeper'
+- 'row_rules, day 3 of path 2: that the ten day-3 rows are the retry files is an inference from names and counts,
+  not a sentence of the deposit: the folder holds the originals 301-304 and 306-310 (no 305) and the retry
+  subfolder 301a-310a, so only the retry set gives CultureB_day3_05 a file and all ten rows one set. The retry
+  rule comes before the general one, so the nine originals, which rule 3 would give the same rows, have none (a
+  row is the member''s of the earliest rule). For a reviewer to confirm'
+- 'no_row leave_out: 12 of the 111 members have no row, and an image without a row has no answers, so it is left
+  out of the raw and of every label: the nine day-3 originals (above), EXP_path2_passage4_212.tif and _213.tif
+  (the rows of path 2 day 2 stop at CultureB_day2_10, and there is no _211) and EXP_path2_passage4_408.tif
+  (IR3v_clarifications.md Q5: CultureB_day4_08 is byte-identical to CultureB_day4_07, and the free-text heads say
+  duplicate frames are omitted from the exported set). 111 - 12 = 99 = the rows of each checklist; the snippet''s
+  error without no_row names the twelve with the cause of each'
+- 'labels: one semantic class-id label per observer and checklist column (3 x 10), not merged, because the deposit
+  holds no consensus checklist and the observers disagree (column 1 is Yes x99 for IR1; No x20, Partial x29, Yes
+  x50 for IR2; No x35, Mild x25, Partial x19, Yes x20 for IR3v). A label is the answer for the whole image: every
+  pixel of a plane has the same id, and no plane is 0'
+- 'classes for IR2 and IR3v, [No, Mild, Partial, Yes]: the four answers these two observers give, in all ten
+  columns, in the order of the grade, assuming Mild < Partial (the scale''s definition is in
+  image_labeling_protocol.pdf, which this round did not read). The same list on all ten columns of both, so an id
+  means the same answer in each of the 20 labels; a column that lacks an answer (IR2 column 2 has only Yes and
+  Partial) keeps the ids'
+- 'classes for IR1, [No, Not apparent, [No/Minimal, No/minimal], Minimal, Mild/partial, [Partial, partial], Yes]:
+  IR1''s answers as written, which are not those of the other two (Not apparent x5 in column 4, Mild/partial x7 in
+  column 5, Minimal x3 and No/Minimal x4 in column 9, No/minimal x10 in column 10, one lower-case partial in column
+  8). Only spellings that differ in capitals are made one class (partial with Partial, No/minimal with
+  No/Minimal); no answer of IR1 is translated into the four-grade scale, so IR1''s ids are its own and differ
+  from IR2''s and IR3v''s (IR1 Yes = 7, IR2 Yes = 4). The order, from none to yes, is this binding''s reading of
+  the words; for a reviewer to confirm'
+- 'label_key manual_gt-<feature>_<observer>-semantic, segmentation_type semantic: annotations.source manual, a
+  class id per image; the class slug is the checklist feature (the record''s classes: Healthy overall, ...) with
+  the observer appended so that the 30 keys differ'
+- 'voxel size: the arrays report none, as the record (voxel_size_nm null). The files carry no TIFF resolution
+  tags; their EVOS ImageDescription states a pixel size per image (AA_Image_MicronsPerPixel="0.9023" at
+  AA_Image_Magnification="10x" in EXP_path1_passage4_501.tif and in EXP_path2_passage4_305a.tif), and the images are not all of one magnification
+  (the protocol: 10x or 20x; IR3v_free_text.md notes a 400 um scale bar on some images and 200 um on others,
+  alternating through path 2 day 3), so one array of them has no one voxel size'
+- 'PREP stage.zip (159 unlabelled TIFFs) and the two TEM zips (greyscale, sizes vary, unlabelled) are not bound:
+  no table names their images, and this snippet reads RGB only'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

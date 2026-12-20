@@ -1,0 +1,10 @@
+name: png-grey-mixed-depth-masks-i1201
+spec_version: 1
+summary: "Binary masks kept as grey PNGs (colour type 0) of bit depth 1, 2, 4, 8 or 16, one file per z plane, from plain URLs, zip members or files chosen by glob, stacked along z in binding order (zyx, yx for one file; access plane), where the bit depth may differ from file to file: a writer that stores each image at the smallest depth holding its values (ImageMagick) leaves a 1-bit file with samples 0/1 for a section that is pure black and white, and an 8-bit file with 0/255 and a few values in between for the next. Each file is read against its own full scale: a pixel is 1 where its sample is at least `threshold` of full scale (half by default: 1 of 1, 128 of 255, 32768 of 65535), else 0, uint8. A 1-bit file therefore comes as its stored samples 0/1, which the 8- and 16-bit readers (png-series-glob-i677, image-tiles-glob-i403, png-antialiased-masks-i430) refuse and png-image reads one yx file at a time. The samples are the stored ones: ancillary chunks (transparency, gamma, background) are not applied."
+formats: [png]
+containers: [http, zip]
+params:
+  threshold: {type: float, required: false, doc: "above 0 and at most 1, default 0.5: the share of a file's full scale (1, 3, 15, 255 or 65535 by its bit depth) from which a pixel is 1, so 0.5 is 1 of a 1-bit file, 128 of 255 and 32768 of 65535. It changes nothing in a 1-bit file, whose samples are 0 and full scale. Leave it out for masks that are black and white with stray or edge pixels in between; another value needs a statement by the dataset of which greys belong to the mask; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [github-gerhard2013-vnc-sstem-membranes-mito-synapses]
+supersedes: null

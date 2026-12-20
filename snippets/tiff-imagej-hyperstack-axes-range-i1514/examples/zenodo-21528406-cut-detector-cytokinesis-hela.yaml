@@ -1,0 +1,24 @@
+record: zenodo-21528406-cut-detector-cytokinesis-hela
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-imagej-hyperstack-axes-range-i1514
+  params:
+    axes: tcyx
+  urls:
+  - https://zenodo.org/api/records/21528406/files/test_data.tif/content
+labels: []
+reasons:
+- 'raw: test_data.tif is the record''s one image array (technical.arrays: role raw, path_pattern test_data.tif,
+  axes tcyx, shape [264, 3, 1100, 1600], uint16, uncompressed), bound whole as one array with a t axis: the record
+  is 2D+t and a series is not bound as one time point.'
+- 'axes tcyx renames the file''s own zcyx: the ImageJ header of page 0 says images=792, channels=3, slices=264,
+  hyperstack=true and names no frames (the snippet''s open error gives these counts and the axes z=264, c=3), and
+  the record says the 264 planes are time points, one every 10 minutes (imaging.dimensionality 2D+t; technical.arrays
+  axes tcyx, "the planes are time points ..., so t, not z"). The param renames the slice axis and reorders nothing:
+  frame t is the file''s slice t, pages 3t to 3t+2 being its three channels (ImageJ hyperstack order, channels
+  fastest), which is the order the file keeps its time points in.'
+- 'no voxel size from the file: it states no unit and no X/YResolution, so the array''s voxel_size_nm is None; the
+  record''s 225 nm is from the paper''s Methods.'
+- 'no labels bound: the record''s annotations are class labels of crops in the two .7z training archives (train_data_cell_division_detection.7z,
+  train_data_microtubule_cut_detection.7z), not of test_data.tif, and the archives are not bound here.'

@@ -1,0 +1,47 @@
+record: zenodo-884626-sperm-flagellum-darkfield-centerlines
+record_commit: 9a1d1a8d94ceafb4948d5c9755d79fcb558e8198
+snippets_commit: cad0efeca93b3afe6fafa6e8cdf21e1ab010d12a
+raw:
+- snippet: tiff-zip-member-inflate-movie-i1644
+  urls:
+  - "https://zenodo.org/records/884626/files/collected_data.zip?download=1::collected_data/Hyperactive vs Non Hyperactive/Hyperactive/Cell3/Movie.tif"
+  params: {}
+- snippet: tiff-zip-member-inflate-movie-i1644
+  urls:
+  - "https://zenodo.org/records/884626/files/collected_data.zip?download=1::collected_data/Other/Cell1/Movie.tif"
+  params: {}
+- snippet: tiff-zip-member-inflate-movie-i1644
+  urls:
+  - "https://zenodo.org/records/884626/files/collected_data.zip?download=1::collected_data/Progesterone Release/Donor#1/Cell1/Movie.tif"
+  params: {}
+labels: []
+reasons:
+- 'snippet tiff-zip-member-inflate-movie-i1644 for every movie: the record says imaging.dimensionality 2D+t and
+  technical.arrays gives the raw axes as tyx (pages are movie frames at 500 fps per the paper and Settings.mat
+  Frequency 500). The snippet presents each Movie.tif whole as one tyx array, frame i the file''s i-th page, the
+  order the frames were taken, and needs no param for that. Every Movie.tif is a deflated member of the 24.7 GB
+  zip (the zip''s directory: method 8 for all 44); the snippet inflates a member in place only as far as the
+  frame a read wants.'
+- 'One array per Movie.tif: each movie is a different cell with its own frame count and frame size (record:
+  shape_varies true), and the snippet takes one file per array.'
+- 'Three movies are bound, one of each kind of file the record holds, in the order the issue asks for the test.
+  Hyperactive/Cell3 stands for the 12 Hyperactive vs Non Hyperactive movies: big-endian uncompressed pages in
+  one run from byte 203, the other IFDs behind the pixels; its first IFD names the second at byte 121,153,235,
+  which is 1001 pages of 121,032 bytes on, so [1001, 246, 246] uint16 as the record says. Other/Cell1 stands
+  for Other/Cell1..6 and Progesterone Release/Donor#1/Cell1 for the 26 Progesterone Release movies: PackBits
+  strips (TIFF compression 32773; 7 strips of 35 rows of 231x231 pages, 10 strips of 30 rows of 273x273 pages),
+  each page followed by its IFD, in members of 0.9 and 0.7 GB as stored. The other 41 movies are bound the same
+  way, with no param.'
+- 'No frames param: the two PackBits movies are too large to count by inflating them (903,693,747 and
+  694,322,906 stored bytes), and the snippet takes their frame counts from their sizes over the spacing of their
+  first IFDs: 2,657,916,826 bytes at 107,892 a page is 24,635 frames, 2,320,083,690 bytes at 150,694 a page is
+  15,396 frames. Both counts were confirmed by following each file''s whole IFD chain once (snippet README,
+  Tested). A read checks the count as far as it goes.'
+- 'labels: [] because no label can be placed on the movie grid. trajectory.xyz holds the centerline in
+  micrometres about the tether point (values about -25 to +25, neighbours about 0.9 apart, matching the paper''s
+  0.9 um arclength sampling and dx=0.9 in analysis_scripts/curvature.py; z always 0), not in pixels. Drawing it
+  needs the pixel size, the pixel position of (0,0) and the direction of y; none is stated (record voxel_size_nm
+  null; Settings.mat PixelSize 11 has no unit and the 12 Hyperactive vs Non Hyperactive cells have no
+  Settings.mat; the record''s curator read README.txt and reports that it gives no pixel size).'
+- 'curvature.npy is not bound: it is frames x 30 curvature values along the arclength, a derived measurement with
+  no position in the image.'

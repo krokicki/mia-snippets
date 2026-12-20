@@ -1,0 +1,10 @@
+name: tiff-zip-sem-mask-window-table-i1401
+spec_version: 1
+summary: "The FIB-SEM slices and two HR-SEM cross-sections of Zenodo 8350566 (NVP/C sodium-ion battery particles, ResearchData.zip) with their segmentations, each pair on one grid. A segmentation is a window of its image at a place no file states; the snippet holds what was measured on the pixels. The 200 slice members (884 x 1024 uint8) are presented as zyx (200, 576, 865), each cut to where its mask plane lies: the slices' bottom-right 578 x 866 corner, moved per plane by a held table of up to 2 rows and 1 column (the slices jitter, the mask does not). The float32 0 / 127.5 / 255 mask stack is presented as uint8, 1 where it holds 255 (NVP). An HR-SEM image (grey saved as RGB, data bar below) is presented as one sample cut to its segmentation's window, and its 255 / 128 / 0 segmentation as the 0 / 1 mask of the class `class` names. The zip is staged whole with io.fetch(<zip url>); any other member, or one of another shape, is refused with what the snippet reads."
+formats: [tiff]
+containers: [zip]
+params:
+  class: {type: str, required: false, doc: "for an HR-SEM segmentation (FinalSegmentation/NVP2_6500VSz_007_segmented.tif or _008_segmented.tif), and required there: which of its three classes the array is the mask of - 'nvp' (the pixels of value 255), 'pores' (128) or 'carbon' (0), as FinalSegmentation/Readme.txt names them. The array is 1 in that class and 0 elsewhere; bind one label entry per class. Without it, or with another word, the open fails and lists the three. Not for the images or the FIB-SEM slices; the FIB-SEM mask has the one class 'nvp' and needs no param; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-8350566-nvp-c-sodium-ion-fib-sem]
+supersedes: null

@@ -1,0 +1,28 @@
+record: zenodo-20352173-protlocnet-hpa-opencell-single-cell
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # raw 0: samples 0 (protein) and 1 (nucleus) of the 21 crops of the archive's first gene folder, each in the
+  # centre of an 840x1043 plane
+  - snippet: png-rgb-targz-canvas-channels-glob-i1214
+    urls: ["https://zenodo.org/api/records/20352173/files/ProtLocNetData.tar.gz/content"]
+    params: {members: "HPACustom/test/ENSG00000003249/*.png", count: 21, canvas: [840, 1043], channels: [0, 1], planes: 21}
+labels:
+  # label 0: sample 2 (the cell mask, 0 and 255) of the same 21 crops, on the same canvas in the same planes
+  - snippet: png-rgb-targz-canvas-channels-glob-i1214
+    urls: ["https://zenodo.org/api/records/20352173/files/ProtLocNetData.tar.gz/content"]
+    params: {members: "HPACustom/test/ENSG00000003249/*.png", count: 21, canvas: [840, 1043], channels: [2], threshold: 255, planes: 21}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: binary
+reasons:
+  - "png-rgb-targz-canvas-channels-glob-i1214 instead of the draft's png-targz-size-pairs-glob-krokicki-266: ProtLocNetData.tar.gz is a gzip tar of 8 bit RGB PNG single-cell crops that all differ in height and width (the 21 of HPACustom/test/ENSG00000003249 have 21 sizes, 326 to 840 pixels high and 326 to 1043 wide), and whose three samples are not a colour (record: c0 protein fluorescence, c1 nucleus, c2 cell segmentation mask). The draft's snippet holds one size per array (21 arrays of one image) and picks no sample; this one puts each image unchanged in the centre of a z plane of one canvas and reads the samples the binding names"
+  - "the planes are padded: each crop's pixels are unchanged in the centre of a plane of params.canvas, at row (840 - h) // 2 and column (1043 - w) // 2, and the rest of the plane is fill (0, the default), which is not data. On average 51% of a plane is fill (11% to 83%). The crops are themselves 0 outside the cell in both raw samples (no pixel of samples 0 and 1 outside the mask is nonzero in any of the 21), so the fill continues the files' own background. Nothing is cropped or resampled"
+  - "members HPACustom/test/ENSG00000003249/*.png, count 21 (as the draft): the archive's first gene folder holds 21 PNGs (record technical.layout) and count stops the scan of the 21 GB gzip stream at the last of them, 7.3 MB in. The archive cannot be read to its end within a job's 5 GB, so only a part at its start can be bound; the train split and the OpenCell part lie further in and were not reached"
+  - "canvas [840, 1043]: the largest height and the largest width of the 21 crops, from the snippet's error when canvas is missing (the 21 images are 326 to 840 pixels high and 326 to 1043 wide), so every crop fits and none is left out"
+  - "raw channels [0, 1]: the record says c0 = protein fluorescence and c1 = nucleus (Zenodo description); sample 2 is the cell mask and is left out of the raw, so the raw is zcyx with 2 channels although the record counts 3 for the PNG. The files do not name their samples"
+  - "label channels [2], threshold 255: the record says c2 is a binary cell segmentation mask, 0 = background and 255 = cell. Sample 2 holds only the values 0 and 255 in all 21 crops (decoded separately), so the threshold 255 reads it as 0 and 1 with no value between. The label names the raw's members, count, canvas and planes, so plane k of both is the same file at the same place (zyx against the raw's zcyx)"
+  - "planes 21: the number of images both arrays hold, so a changed archive fails at open instead of shifting z. z is the order of the member names as strings (the crops' uuids), not depth: a stack of independent 2D images (record dimensionality 2D)"
+  - "label_key unknown-cell-semantic, segmentation_type binary (as the draft): annotations.source unknown, class cell (record classes 255 = cell), encoding binary. The label is 0 (background) and 1 (cell); some masks have two or three separate parts, so it is not an instance label"
+  - "voxel size: the snippet reports None (nothing in a PNG is read as a pixel size); the record has none either"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

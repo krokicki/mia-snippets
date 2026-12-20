@@ -1,0 +1,55 @@
+labels:
+- label_key: manual_gt-surface-semantic
+  pairs_with: 0
+  params:
+    grid: https://zenodo.org/records/6376566/files/Fly_c01_f0001_p013.tif
+  segmentation_type: semantic
+  snippet: tiff-height-maps-surface-label-i1631
+  urls:
+  - https://zenodo.org/records/6376566/files/Surface1_Ground_truth_Height_map.tif
+  - https://zenodo.org/records/6376566/files/Surface2_Ground_truth_Height_map.tif
+  - https://zenodo.org/records/6376566/files/Surface3_Ground_truth_Height_map.tif
+  - https://zenodo.org/records/6376566/files/Surface4_Ground_truth_Height_map.tif
+raw:
+- params: {}
+  snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/6376566/files/Fly_c01_f0001_p013.tif
+reasons:
+- 'raw, as drafted: plain-URL ImageJ stack, zyx [51,1200,1200] uint16 per record (technical.arrays.0)
+  and smoke; tiff-zip-member-box-i733 reads plain URLs, no params'
+- 'label: tiff-height-maps-surface-label-i1631 instead of the draft''s tiff-zip-member-box-i733.
+  The four ground-truth files are height maps, yx float32 [1200,1200], each pixel the z plane
+  of one surface (record technical.arrays.1), so the draft failed smoke with ''dtype float32 is
+  not an integer type'' and ''label 0 yx [1200, 1200] does not match raw 0 zyx [51, 1200, 1200]
+  outside c''. This snippet presents them as one zyx uint8 label [51,1200,1200]: voxel (z,y,x)
+  = i where surface i lies in plane z at (y,x), one voxel thick, 0 elsewhere'
+- urls in the order Surface1..4, so that the ids 1..4 are the record's classes (1 abdomen cuticle,
+  2 abdomen epithelium, 3 wing cuticle, 4 wing epithelium); the snippet numbers the surfaces
+  by their place in urls
+- 'grid = the url of the raw: the maps do not state the depth of their stack; the snippet takes
+  the 51 planes from the raw''s header and checks that the maps have its 1200 x 1200 pixels'
+- 'base left at 0, a height v is the plane index (array[z=v]), measured on the raw through this
+  snippet, not only inferred from the Zenodo note (subtract 1 from the Zellige maps; Zellige
+  minus ground truth of Surface1 has median +1.0): over the voxels labelled from whole-number
+  heights the raw''s mean is highest in the labelled plane for ids 1, 2 and 3 (one plane above
+  / labelled / one below: 108.9 / 111.1 / 109.6, 112.7 / 115.0 / 113.2, 107.3 / 107.7 / 106.4)
+  and for id 4 it is 109.0 / 110.8 / 111.2; with base 1 every label would lie in the plane above,
+  the dimmer one for all four. With base 0 the heights 8.5..50 fit the planes 0..50'
+- 'fractional heights: 52 to 68% of the heights of a map are not whole numbers (48 to 54% are
+  x.5); the snippet takes the nearest plane, a height midway between two planes the deeper one
+  (27.5 -> plane 28). No param: for the x.5 heights the raw is as bright in the plane above
+  as in the labelled one (110.7 / 110.9, 114.8 / 114.8, 108.5 / 106.9, 110.7 / 111.8 for ids
+  1..4), so the files do not favour one neighbour'
+- 'a height of 0 is no surface (35%, 39%, 79% and 94% of the pixels of Surface1..4, as the record
+  says for 1 and 4); no two surfaces share a voxel in these files (where two maps both have
+  a surface they are at least one plane apart), so the snippet''s rule for that, the later url
+  keeps it, is not used here'
+- 'smoke warns ''label 0: dtype uint8 is not the record''s [float32]'': the record gives the
+  dtype of the stored heights; a label is of an integer type (SPEC 2) and the ids are 1..4'
+- 'label_key: annotations.source manual -> manual_gt; class surface (the record''s four classes
+  are all tissue surfaces); class ids -> semantic'
+- 'Zellige height maps are not bound: the record calls them predictions, not ground truth'
+record: zenodo-6376566-zellige-drosophila-pupa-surface-height-maps
+record_commit: 9a1d1a8d94ceafb4948d5c9755d79fcb558e8198
+snippets_commit: 6441fd26cd2dcebf223a650a247932c398e91530

@@ -1,0 +1,132 @@
+record: zenodo-10443995-wse2-stm-defects
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 585434568a424452c849b7100959f4e4fcabcec6
+raw:
+- snippet: npy-volume-i633
+  urls:
+  - https://zenodo.org/api/records/10443995/files/WSe2-Defect-Training-Images_2023-05-01.npy/content
+  params: {}
+- snippet: jpeg-zip-csv-xywh-boxes-npy-float-ids-i1517
+  urls:
+  - https://zenodo.org/api/records/10443995/files/STM_images.zip/content
+  - https://zenodo.org/api/records/10443995/files/annotations.csv/content
+  params:
+    glob: STM_images/*.jpg
+    planes: named
+    canvas: [2050, 2050]
+- snippet: jpeg-zip-csv-xywh-boxes-npy-float-ids-i1517
+  urls:
+  - https://zenodo.org/api/records/10443995/files/STM_images.zip/content
+  - https://zenodo.org/api/records/10443995/files/annotations.csv/content
+  params:
+    glob: STM_images/*.jpg
+    planes: unnamed
+    canvas: [1026, 1026]
+labels:
+- snippet: jpeg-zip-csv-xywh-boxes-npy-float-ids-i1517
+  urls:
+  - https://zenodo.org/api/records/10443995/files/WSe2-Defect-Training-Labels_2023-05-01.npy/content
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-defect-semantic
+  segmentation_type: semantic
+- snippet: jpeg-zip-csv-xywh-boxes-npy-float-ids-i1517
+  urls:
+  - https://zenodo.org/api/records/10443995/files/STM_images.zip/content
+  - https://zenodo.org/api/records/10443995/files/annotations.csv/content
+  params:
+    glob: STM_images/*.jpg
+    planes: named
+    canvas: [2050, 2050]
+    boxes: instance
+  pairs_with: 1
+  label_key: manual_gt-defect-instance
+  segmentation_type: instance
+- snippet: jpeg-zip-csv-xywh-boxes-npy-float-ids-i1517
+  urls:
+  - https://zenodo.org/api/records/10443995/files/STM_images.zip/content
+  - https://zenodo.org/api/records/10443995/files/annotations.csv/content
+  params:
+    glob: STM_images/*.jpg
+    planes: named
+    canvas: [2050, 2050]
+    boxes: semantic
+    classes: [Small Bright Trough, Large Dim Peak, Large Bright Peak, Small Dim Trough, Small Dim Peak, Large Bright Trough, Large Dim Trough, Small Bright Peak]
+  pairs_with: 1
+  label_key: manual_gt-defect-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  raw 0 / label 0: the two .npy files are (2280, 256, 256) per record.yaml technical.arrays and smoke; both
+  readers present a 3-D file as zyx by default, the first axis being the crop index (record: 'first axis = crop
+  index'), mask i belongs to image crop i. raw 0 stays with npy-volume-i633 (the draft's), which returns the
+  float32 values as stored
+- >-
+  label 0, jpeg-zip-csv-xywh-boxes-npy-float-ids-i1517 with one url instead of the draft's npy-volume-i633: the
+  labels file is float64, which npy-volume-i633 returns as stored and smoke refuses ('dtype float64 is not an
+  integer type'). This snippet presents a float .npy as uint32 and checks every value it reads to be a whole
+  number from 0 to 2**32 - 1, raising on any other; the record's ids are 0 background, 1 trough, 2 peak
+  (semantic-ids). No params: zyx is the default
+- >-
+  raw 1 and labels 1, 2, jpeg-zip-csv-xywh-boxes-npy-float-ids-i1517 with two urls (the zip, then
+  annotations.csv) instead of the draft's jpeg-zip-grey-canvas-glob-krokicki-91 and
+  jpeg-zip-csv-box-rows-krokicki-29: the table's header is label,x,y,width,height,filename,resX,resY, which no
+  catalog snippet reads. glob 'STM_images/*.jpg' from record.yaml path_pattern (the zip's only folder, 236
+  JPEGs); the same glob, planes and canvas on the three arrays make plane k of each label the boxes of plane k
+  of raw 1
+- >-
+  planes named on raw 1 and its labels, not the draft's all 236 images: annotations.csv has rows for 107 of the
+  236 JPEGs (the snippet's own error for a missing planes says so: 2733 rows, 129 images without one), and
+  nothing says that the other 129 were annotated and found empty. Looked at, they are not empty: e.g.
+  WSe2-SL445_211121_-1.4V_50x50_Z_123.jpg shows some twenty dark and bright defects of the kind the table boxes
+  elsewhere, and annotations.json gives boxes to 29 of them. A plane of zeros for them would be a label that
+  says 'no defect' over defects, so they are left out of the labelled array: raw 1 and labels 1, 2 are
+  (107, 2050, 2050), in member name order
+- >-
+  raw 2, planes unnamed, added to the draft: the 129 JPEGs without a row, as images with no label, so that the
+  binding still holds all 236 images as the draft's raw 1 did. canvas [1026, 1026] is the smallest that holds
+  them, from the snippet's error for a missing canvas (512 to 1026 pixels high and wide). Whether unlabelled
+  images are wanted is a human's decision; dropping raw 2 changes nothing else
+- >-
+  canvas [2050, 2050] on raw 1 and its labels: the smallest canvas that holds the 107 named images, from the
+  snippet's error for a missing canvas (256 to 2050 pixels high and wide; the draft's value). The images are 2
+  of 256x256, 18 of 512x512, 47 of 514x514, 37 of 1024x1024 and one each of 1026x1026, 2048x2048 and
+  2050x2050, so the image pixels are 15% of the array and the rest is fill (0). Each image sits unchanged in
+  the centre of its plane and its boxes are moved by the same offset
+- >-
+  the JPEGs are grey stored as RGB (record: 3 identical samples; all 236 have three components): the snippet
+  reads such a file as the one plane its samples are copies of and raises at read on a pixel whose samples
+  differ, so raw 1 and raw 2 are zyx uint8 with no c axis (record channels 1)
+- >-
+  box geometry, established from the files: x, y is the top left corner of a box and width, height its extent,
+  in pixels of the JPEG, from 0 at the top left. On the numbers: x + width never passes resX and equals it in
+  64 rows, y + height equals resY in 48, x is 0 in 39 rows and y in 61, which a centre would not be; read as
+  centres 107 boxes would start left of their image. On the pixels: the mean grey inside a box differs from
+  the 4 pixel ring around it by 14.7 grey levels on average with x, y as the corner and by 5.0 as the centre,
+  and boxes drawn on WSe2-SL445_211118_-1.4V_100x100_Z_030.jpg enclose its dark and bright spots.
+  annotations.json (VIA 'rect' regions, whose x, y is the top left corner) uses the same convention. resX,
+  resY equal each JPEG's own width and height in all 2733 rows; the snippet checks this at open against the
+  frame header of every named image and raises on a difference
+- >-
+  label 1, boxes instance: each box filled with its 1-based number among its image's rows in table order (1 to
+  157 boxes per image). label 2, boxes semantic, added to the draft: the table's label column is the class of
+  each defect, which is what the record lists 8 classes for; classes is the record's 8 class names in the
+  record's order (the record gives them no ids, so id = position: 1 Small Bright Trough ... 8 Small Bright
+  Peak), and the table uses exactly these 8 values. Where boxes overlap the smaller one is on top; no box of
+  the table is hidden whole by others. Whether the catalog wants this second label is a human's decision
+- >-
+  label keys: annotations.source is manual -> manual_gt; the masks and boxes mark atomic defects (record
+  description: 'defect masks', peak/trough defect classes) -> class defect; npy mask encoding semantic-ids (0
+  background, 1 trough, 2 peak) -> semantic; boxes one id per box -> instance, boxes filled with the class id
+  -> semantic. These are boxes, not defect outlines
+- >-
+  annotations.json is not bound and is not 'the same annotations' as the record's alignment_notes say: it
+  holds 3903 rect regions on 136 of the 236 files, annotations.csv 2733 rows on 107 (all among the 136); 64 of
+  the 107 files have the same number of boxes in both. The issue asks for the CSV; which of the two the
+  authors consider final is not stated in the files
+- >-
+  voxel size: none. The snippet reports None for every array; the record's voxel_size_nm is null and its
+  notes say the pixel size varies with the scan (0.049 and 0.098 nm per pixel, paper Methods)
+- >-
+  STM_data.zip (678 Nanonis .sxm scans) is not bound: no snippet in the catalog reads .sxm, and the record
+  lists no labels on those files

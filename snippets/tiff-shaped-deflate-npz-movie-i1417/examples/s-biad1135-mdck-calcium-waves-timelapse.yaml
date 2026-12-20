@@ -1,0 +1,33 @@
+record: s-biad1135-mdck-calcium-waves-timelapse
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: dffb0d367f9c5dfa50f670f1a86c13c907ace92a
+raw:
+- snippet: tiff-shaped-deflate-npz-movie-i1417
+  params:
+    axes: tyx
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/135/S-BIAD1135/Files/calcium_waves.tif
+labels:
+- snippet: tiff-shaped-deflate-npz-movie-i1417
+  params:
+    axes: tyx
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/135/S-BIAD1135/Files/segmentation.npz
+  pairs_with: 0
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'axes tyx, raw: calcium_waves.tif is a tifffile shaped stack whose description states {"shape": [300, 1024, 1024]}
+  and names no axes; the record gives them as tyx (technical.arrays[0]: axes tyx, shape [300, 1024, 1024]; imaging.dimensionality
+  2D+t; alignment_notes: 300 frames, 1024x1024, 5 s/frame). The record has time, so the movie is one array with
+  a t axis, every frame in it: frame i is page i of the file, the first axis of the stated shape.'
+- 'axes tyx, label: segmentation.npz holds one array a, uint32 [300, 1024, 1024], which names no axes; the record
+  gives it the raw''s shape on the raw''s grid (technical.arrays[2]: alignment same-grid, "Same 300x1024x1024 shape
+  as calcium_waves.tif"). Frame i of the label is index i along the array''s first axis and frame i of the raw:
+  properties.csv carries label and frame for these objects. No key: the .npz holds one array.'
+- 'label_key unknown-nucleus-instance, segmentation_type instance: annotations.source is mixed -> unknown; the
+  record''s layout says segmentation.npz holds nuclei instance labels (Convpaint + napari-assistant), encoding instance-ids,
+  0 as background.'
+- 'annotations.npz is left out: 80 planes against 300 raw frames, and neither which raw frames they are nor the
+  meaning of the values 1 and 2 is documented (record alignment unknown, classes null). The snippet would open
+  it, and nothing says where its planes belong.'

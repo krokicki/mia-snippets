@@ -1,0 +1,101 @@
+record: zenodo-14330011-synapsenet-training-tem-tomograms
+record_commit: 7232f563dd63143487a447710df00103a816bd3d
+snippets_commit: 1059556327e7c173dbb4c0a6b78da49d6415905c
+raw:
+- snippet: hdf5-volumes-z-run-canvas-zip-glob-i1443
+  urls:
+  - https://zenodo.org/records/14330011/files/synapse-net.zip::vesicles/*/*/*.h5
+  params:
+    key: raw
+    unsigned:
+    - vesicles/train/single_axis_tem/tomogram-000.h5
+    - vesicles/train/single_axis_tem/tomogram-001.h5
+    - vesicles/train/single_axis_tem/tomogram-002.h5
+    - vesicles/train/single_axis_tem/tomogram-003.h5
+    - vesicles/train/single_axis_tem/tomogram-004.h5
+    - vesicles/train/single_axis_tem/tomogram-005.h5
+    - vesicles/train/single_axis_tem/tomogram-064.h5
+    - vesicles/train/single_axis_tem/tomogram-065.h5
+    - vesicles/train/single_axis_tem/tomogram-066.h5
+- snippet: hdf5-volumes-z-run-canvas-zip-glob-i1443
+  urls:
+  - https://zenodo.org/records/14330011/files/synapse-net.zip::active_zones/*/*/*.h5
+  params:
+    key: raw
+    unsigned:
+    - active_zones/test/single_axis_tem/WT_Unt_SC_05646_D4_02_DIV16_mtk_02.h5
+    - active_zones/train/single_axis_tem/WT_Unt_05646_D1_3.1_DIV16_3.1.h5
+    - active_zones/train/single_axis_tem/WT_Unt_05646_D1_4.1_DIV16_4.1.h5
+    - active_zones/train/single_axis_tem/WT_Unt_05646_D1_5.2_DIV16_5.2.h5
+    - active_zones/train/single_axis_tem/WT_Unt_SC_05646_D4_01_DIV16_mtk_01.h5
+    - active_zones/train/single_axis_tem/WT_Unt_SC_05646_D4_04_DIV16_mtk_04.h5
+    - active_zones/train/single_axis_tem/WT_Unt_SC_05646_D4_05_DIV16_mtk_05.h5
+    - active_zones/train/single_axis_tem/WT_Unt_SC_05646_D4_07_DIV16_mtk_07.h5
+    - active_zones/train/single_axis_tem/WT_Unt_SC_05646_D4_08_DIV16_mtk_08.h5
+labels:
+- snippet: hdf5-volumes-z-run-canvas-zip-glob-i1443
+  urls:
+  - https://zenodo.org/records/14330011/files/synapse-net.zip::vesicles/*/*/*.h5
+  params:
+    key: labels/vesicles
+    layout_key: raw
+    dtype: uint32
+  pairs_with: 0
+  label_key: manual_gt-vesicle-instance
+  segmentation_type: instance
+- snippet: hdf5-volumes-z-run-canvas-zip-glob-i1443
+  urls:
+  - https://zenodo.org/records/14330011/files/synapse-net.zip::active_zones/*/*/*.h5
+  params:
+    key: labels/AZ
+    layout_key: raw
+    dtype: int16
+  pairs_with: 1
+  label_key: manual_gt-active_zone-semantic
+  segmentation_type: binary
+reasons:
+- 'hdf5-volumes-z-run-canvas-zip-glob-i1443 for all four arrays: the record is 351 independent 3-D HDF5 volumes
+  of unlike shape and dtype in one zip. Each glob is one zyx array, the files end to end along z in the order of
+  their member paths, each file''s planes at the origin of a 446 x 446 canvas and 0 beyond its own height and
+  width (the files measured are 446 x 446 down to 358 x 247). A plane never joins two files; a file''s z is real
+  only inside its own run of planes.'
+- 'One glob per top folder: the zip lists 351 .h5 members, 175 under vesicles/ (raw, labels/vesicles) and 176
+  under active_zones/ (raw, labels/AZ). The record says a tomogram can sit in both folders under different names
+  with no mapping, so the folders are not merged. The arrays open as zyx [17220, 446, 446] (vesicles) and
+  [17826, 446, 446] (active zones).'
+- 'Each label names the same glob as its raw, so both arrays hold the same files in the same order and layout:
+  file k''s label voxel (p, y, x) and raw voxel (p, y, x) are the same array voxel.'
+- 'layout_key raw on both labels: HDF5 wrote the header of labels/... behind raw''s chunks (byte 9111564 of
+  9889258 in vesicles/test/chemical_fixation/tomogram-004.h5, raw''s at byte 800), so the label shapes cannot be
+  read at open without fetching every deflated member nearly whole. The files are laid out by raw''s shapes, and
+  each file''s label is checked against its place when it is read (the first file at open).'
+- 'dtype uint32 for labels/vesicles: the record''s dtype, and that of the file read whole (239 values, 0 to
+  238). dtype int16 for labels/AZ: it is int8 in most files and int16 in at least two
+  (active_zones/train/single_axis_tem/20190524_09204_F4_SC_05_SP.h5 and
+  active_zones/test/single_axis_tem/20190524_09204_F4_SC_07_SP.h5, read whole: values 0 and 8), and int16 holds
+  both unchanged. A file whose values did not fit would raise when read.'
+- 'unsigned on both raws, nine files each: 18 of the 293 int8 raws hold unsigned bytes (grey values 0..255
+  declared as int8) and read as int8 wrap into black and white speckle with p1 -128 and p99 127, which a crop
+  reviewer rejected on a vesicle crop. Measured on the first 1.5 to 1.75 million raw voxels of every one of the
+  351 files (the snippet README has the table): in these 18 the histogram peak is at byte 121 to 150 and
+  234,016 to 404,132 pairs of x neighbours differ by 128 or more as int8 against 18 to 5,427 as uint8; in the
+  other 275 int8 files it is 0 to 2,632 pairs as int8 against 95,896 or more as uint8, so they stay as
+  declared. The 18 are the vesicle files train/single_axis_tem/tomogram-000 to -005 and -064 to -066 and the nine
+  active-zone files with 05646 in their names (one of them under test/). vesicles/train/single_axis_tem/tomogram-001.h5
+  read whole: 2,368,517 such pairs as int8, 105 as uint8 (p1 67, p50 143, p99 205), and its membranes are dark
+  as in TEM. The labels are not touched.'
+- 'No dtype on the raws: the snippet reads every file''s raw header and gives the type that holds all of them
+  unchanged, int16 in both folders (int8 files, the int8 files read as uint8 and int16 files share a folder),
+  which is why smoke warns that int16 is not the record''s int8. Values are as stored: a signed int8 file keeps
+  -128..127 (in three of them measured in an earlier round the middle plane has p1 -54..-62, p50 13..18,
+  p99 67..69, one smooth mode), an unsigned one reads 0..255, and the int16 file read whole holds -825 to 1880.
+  The three kinds are on unlike scales; nothing is rescaled.'
+- 'Vesicles: label_key manual_gt-vesicle-instance, segmentation_type instance. Record: labels/vesicles are
+  instance masks, encoding instance-ids. The ids start again in every file, so an id is an object only within
+  one file''s planes.'
+- 'Active zones: label_key manual_gt-active_zone-semantic, segmentation_type binary. Record: binary active zone
+  masks. Each file has one nonzero value, 2 in some files (20171006_05_MS) and 8 in others
+  (20190524_09204_F4_SC_07_SP); nonzero is active zone and the values are not classes.'
+- 'No voxel size: record voxel_size_nm is null and the files carry no attributes.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

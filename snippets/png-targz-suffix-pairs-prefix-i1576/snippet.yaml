@@ -1,0 +1,14 @@
+name: png-targz-suffix-pairs-prefix-i1576
+spec_version: 1
+summary: PNG tiles of one tar.gz that stores a tile as two members whose names differ in their ending (<stem>_HE.png, <stem>_mask.png) and does not keep the two together. The array holds the members with one ending, one per z plane in stem order, and only those whose partner lies in the same prefix of the archive (scan_mib), so the array bound with the endings exchanged holds the partners plane for plane; the prefix is inflated once by range reads and nothing behind it is fetched. Colour samples are a c axis, of which channels chooses (RGB without an opaque alpha).
+formats: [png]
+containers: [http, s3]
+params:
+  suffix: {type: str, required: true, doc: "the ending of the member names this array holds, e.g. _HE.png for the images or _mask.png for the masks. Compared with the end of the full member name, case kept; what stands before it is the tile's stem (folders included)"}
+  pair_suffix: {type: str, required: true, doc: "the ending of the partner's name, e.g. _mask.png on the image array and _HE.png on the mask array: a member is a plane only when the member named stem + pair_suffix lies in the prefix too. The paired array is bound with suffix and pair_suffix exchanged and everything else the same. Neither ending may be the ending of the other"}
+  scan_mib: {type: int, required: true, doc: "how much of the archive is read: its first scan_mib MiB of compressed bytes (the whole archive when it is shorter). Open inflates exactly that prefix, on every job, and fetches nothing behind it; a member counts when all of its bytes lie in the prefix. The same on both arrays. The number of tiles grows faster than the prefix where the archive stores its members in no order (about with its square); reason required in binding"}
+  pairs: {type: int, required: false, doc: "the number of tiles (members with both endings) the prefix holds, the array's z extent. Always needed (not marked required so that the snippet's own error can say what the prefix holds): missing or another number than the scan finds, open raises with the number of members of each ending, how many have both, how many are left out without a partner, and the stems of the tiles in z order. Take the number from that error; the same on both arrays; reason required in binding"}
+  channels: {type: list, required: false, doc: "0-based indices of the stored samples of a colour member that become the c axis, in this order, e.g. [0, 1, 2] for the colours of an RGBA tile whose alpha is 255 everywhere. Without it the c axis holds every stored sample (4 for RGBA). Leaving alpha out is checked on each tile read: one whose alpha is not fully opaque raises. An index the members do not have raises with the samples they store; grey members have no c axis and take no channels; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-7412529-segpath-cd3cd20-he]
+supersedes: null

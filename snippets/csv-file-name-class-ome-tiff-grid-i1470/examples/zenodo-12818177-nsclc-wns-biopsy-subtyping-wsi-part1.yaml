@@ -1,0 +1,64 @@
+record: zenodo-12818177-nsclc-wns-biopsy-subtyping-wsi-part1
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-tiled-http
+  urls:
+  - https://zenodo.org/api/records/12818177/files/2b40bd.ome.tiff/content
+  params: {}
+labels:
+- snippet: csv-file-name-class-ome-tiff-grid-i1470
+  urls:
+  - https://zenodo.org/api/records/12818177/files/OWN_WNS_BX_v1_anon_PARTS_1_AND_2.csv/content
+  - https://zenodo.org/api/records/12818177/files/2b40bd.ome.tiff/content
+  params:
+    image_column: file_name
+    class_column: GT
+    classes: [luad, lusc]
+  pairs_with: 0
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  raw, unchanged from the draft: tiff-tiled-http reads one tiled JPEG/YCbCr OME-TIFF at a plain URL as cyx, which
+  is what record.yaml technical.arrays states for *.ome.tiff (cyx, uint8, 512x512 JPEG tiles, 1 top-level page);
+  smoke passes with shape [3, 18045, 20837], the record's.
+- >-
+  only 2b40bd.ome.tiff is bound, as in the draft: it is the one slide URL record.yaml names
+  (technical.sample.urls); the other 70 slides are named only as <6-hex>.ome.tiff and the Zenodo files URL is not
+  a listable directory (the draft: harness list answers 404). Each further slide is one more raw and one more label of the same
+  form, once the record lists its URL; slides differ in shape (record: shape_varies true), so each is its own
+  array.
+- >-
+  label, added to the draft, which bound none: the annotation is OWN_WNS_BX_v1_anon_PARTS_1_AND_2.csv, one
+  slide-level subtype per file and no coordinates (record: "Slide-level labels, no coordinates; a slide pairs
+  with the row whose file_name is its name"). csv-file-name-class-ome-tiff-grid-i1470 presents it as one yx uint8
+  array on the slide's full-resolution grid, every pixel the id of the slide's class. The label has the urls of
+  the table and of the slide of raw 0 and pairs_with 0. Of the slide only headers are read (level 0 of the first
+  series, the page tiff-tiled-http reads, and the OME pixel size), so the label has its raw's shape outside c
+  (smoke: label [18045, 20837] on raw [3, 18045, 20837]) and its voxel size (y and x 230.4732 nm).
+- >-
+  image_column file_name and class_column GT: the table's two columns, as the snippet's error lists them when a
+  column param is left out ('GT': 'luad' (x89), 'lusc' (x52); 'file_name': 141 distinct values, e.g.
+  '039f5f.ome.tiff', ...). The record says the same: "Columns GT (luad / lusc, lower case), file_name
+  (<hash>.ome.tiff)".
+- >-
+  image left out: the slide's row is found by its file name, 2b40bd.ome.tiff, the path part before /content of
+  the Zenodo API url; it is line 124 of the table, GT lusc. The table's other 140 rows (the rest of this deposit
+  and the slides of its sibling Zenodo 12818228) are rows of slides not bound here and are not read for this
+  array.
+- >-
+  classes [luad, lusc], spelled in lower case as the table writes them, in the order of the record's classes
+  (LUAD, LUSC). A label id is the 1-based position in the list: id 1 = luad, lung adenocarcinoma; id 2 = lusc,
+  lung squamous cell carcinoma (names from the record's classes). 2b40bd.ome.tiff is lusc, so its label is 2 on
+  every pixel. Id 0 does not occur: the class is the slide's, not a region's, so it lies on glass as on tissue.
+  Every slide of this dataset is to get the same list.
+- >-
+  label_key manual_gt-nsclc_subtype-semantic, segmentation_type semantic: manual_gt as the match report gives the
+  key's form (manual_gt-<class>-semantic), the table being the deposit's ground truth (its column is GT); class nsclc_subtype from the record's title and classes (the two NSCLC
+  subtypes; the match report: "the NSCLC subtype of the slide"), the key the sibling record
+  zenodo-12809470-nsclc-challenging-resection-subtyping-wsi is bound with; a slide-level class painted over the
+  slide's grid is class ids, not objects -> semantic.
+- >-
+  smoke warns "label 0: dtype uint8 is not the record's ['unknown']": the record gives the CSV's dtype as unknown
+  (a table of words); the label is uint8 because its ids are 1 and 2.

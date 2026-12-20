@@ -1,0 +1,27 @@
+record: zenodo-2535675-u373-phase-contrast-tracking
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: jpeg-zip-time-series-points-csv-i1209
+    urls: ["https://zenodo.org/records/2535675/files/u3ct3_ULB.zip"]
+    params: {glob: "exp[0-9][0-9][0-9][0-9].jpg"}
+labels:
+  - snippet: jpeg-zip-time-series-points-csv-i1209
+    urls:
+      - "https://zenodo.org/records/2535675/files/u3ct3_ULB.zip"
+      - "https://zenodo.org/records/2535675/files/annotations_u3_ULB.zip"
+    params: {glob: "exp[0-9][0-9][0-9][0-9].jpg", tables: "cells[0-9][0-9][0-9][0-9].csv", radius: 3}
+    pairs_with: 0
+    label_key: unknown-cell-points
+    segmentation_type: instance
+reasons:
+  - "jpeg-zip-time-series-points-csv-i1209 instead of the draft's jpeg-zip-glob: the record is 2D+t (540 frames, one every 4 min), and jpeg-zip-glob presents the members as z planes. This snippet presents them as one array with a t axis, tyx uint8 (540, 500, 700), and orders the frames by the number in their names (exp<NNNN>.jpg), which it checks: 540 names alike apart from the number, numbered 1..540 without a gap, so frame t is exp<t+1>.jpg. All 540 frames were decoded while testing: each is a grey 8-bit JPEG of 500 x 700."
+  - "glob exp[0-9][0-9][0-9][0-9].jpg: the record's path_pattern for the raw, unchanged from the draft; it matches all 540 members of u3ct3_ULB.zip (the zip holds nothing else)."
+  - "label added (the draft had none: no catalog snippet read these tables): the same snippet with the same glob, so the label has its raw's frames, plus tables cells[0-9][0-9][0-9][0-9].csv, the record's path_pattern for the label, which matches the five members of annotations_u3_ULB.zip. Its urls are the frames' zip (for the t grid and the frame size; only its directory and the first frame's header are read) and the tables' zip."
+  - "which label frame is which raw frame: each row's `frame` column is the number in the name of its image (frame 100.0 is exp0100.jpg, t 99). All five tables were read whole while testing: header ',frame,x,y', 32/35/47/58/89 rows with frame 1.0/100.0/200.0/300.0/540.0 throughout, the same number as in the table's own name, the index column 0..n-1 in each. So the label has points on t 0, 99, 199, 299 and 539."
+  - "x across, y down, in pixels of the frame: on the five annotated frames every point lies inside 700 x 500 (x 19.9..680.3, y 7.2..494.5) and, drawn over the raw, on a cell body (frames 1 and 540 looked at whole; the raw under the marks averages 77 to 88 against 92 to 94 over the frame, the cell bodies being darker than the dish in phase contrast). A point marks the pixel nearest to it; whether a whole-number coordinate is a pixel's centre or its corner is not stated (at most one pixel)."
+  - "radius 3: a table gives a cell's centre and no extent, so each point is a disc 7 pixels across (29 pixels), a marker and not a cell mask. It stays inside the cell body (the cells are tens of pixels across at 0.92 um/pixel) and no two discs touch: the closest two points of any annotated frame are 15.5 pixels apart. The default, one pixel, is hard to see in a 256-pixel crop and is lost where a label is reduced to a coarser level."
+  - "label_key unknown-cell-points and segmentation_type instance, as the match agent's report gives them (annotations.source unknown, cell centres, points-table): a disc holds its row's index + 1 (1..32, 1..35, 1..47, 1..58, 1..89). The ids start again on every annotated frame and do not link cells between frames."
+  - "NEEDS A HUMAN LOOK, sparse annotation: only 5 of the 540 frames have a table. The other 535 label frames are 0 throughout, which says not annotated, not no cell (the cells are in the raw). A crop drawn at random lands on an annotated frame about once in 108, so most test crops show an empty label; that is the dataset, not a failed read."
+  - "voxel size: the snippet reports None (the JPEGs carry no calibration: the JFIF header of exp0001.jpg gives a density of 0 x 0); the record's 920 nm is from the Zenodo description."
+  - "the label dtype warning in smoke is expected: the record gives the table's dtype (float64, its columns); the painted ids are uint16."

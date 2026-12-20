@@ -1,0 +1,43 @@
+record: zenodo-21711396-rpe-autofluorescence-cell-masks
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: ba7c178ab4423d767f97e50b7f9e4f62a73b72ee
+raw:
+  # raw 0: the 341 images, one .mat file per z plane: zcyx [341, 34, 1024, 1024] float64
+  - snippet: mat5-struct-field-png-masks-zip-glob-i1473
+    urls:
+    - "https://zenodo.org/records/21711396/files/1%20IAA.zip::1 IAA/*.mat"
+    - "https://zenodo.org/records/21711396/files/2%20Rotenone.zip::2 Rotenone/*.mat"
+    - "https://zenodo.org/records/21711396/files/3%20Thapsigargin.zip::3 Thapsigargin/*.mat"
+    - "https://zenodo.org/records/21711396/files/4%20H2O2.zip::4 H2O2/*.mat"
+    - "https://zenodo.org/records/21711396/files/5%20NMDA.zip::5 NMDA/*.mat"
+    params: {path: HAC_Image.imageStruct.data}
+labels:
+  # label 0: the mask of each of those .mat files, zyx [341, 1024, 1024] bool, True on the marked cells
+  - snippet: mat5-struct-field-png-masks-zip-glob-i1473
+    urls:
+    - "https://zenodo.org/records/21711396/files/1%20IAA.zip::1 IAA/*.mat"
+    - "https://zenodo.org/records/21711396/files/2%20Rotenone.zip::2 Rotenone/*.mat"
+    - "https://zenodo.org/records/21711396/files/3%20Thapsigargin.zip::3 Thapsigargin/*.mat"
+    - "https://zenodo.org/records/21711396/files/4%20H2O2.zip::4 H2O2/*.mat"
+    - "https://zenodo.org/records/21711396/files/5%20NMDA.zip::5 NMDA/*.mat"
+    - "https://zenodo.org/records/21711396/files/1%20IAA.zip::1 IAA/*/mask/*.png"
+    - "https://zenodo.org/records/21711396/files/2%20Rotenone.zip::2 Rotenone/*/mask/*.png"
+    - "https://zenodo.org/records/21711396/files/3%20Thapsigargin.zip::3 Thapsigargin/*/mask/*.png"
+    - "https://zenodo.org/records/21711396/files/4%20H2O2.zip::4 H2O2/*/mask/*.png"
+    - "https://zenodo.org/records/21711396/files/5%20NMDA.zip::5 NMDA/*/mask/*.png"
+    params: {masks: "mask/{stem}.png"}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: binary
+reasons:
+  - "snippet: mat5-struct-field-png-masks-zip-glob-i1473 for the raw and the label, instead of the draft's mat5-samples-variable-zip-glob-krokicki-110 and png-zip-grey-glob-krokicki-92. The .mat files are 'MATLAB 5.0 MAT-file's whose only named variable is the struct HAC_Image, which the first refuses (the issue's smoke error), and the masks are 1-bit grey and 8-bit RGBA PNGs, of which the second reads neither as a mask. This snippet reads an array at a field path inside a struct, and the mask beside each .mat file"
+  - "urls: the five zips of the record's layout that hold image and mask pairs (1 IAA, 2 Rotenone, 3 Thapsigargin, 4 H2O2, 5 NMDA; '6 Other.zip' holds two protocol files and no image), each as one glob '<n> <Treatment>/*.mat', where * also crosses '/', so it takes the Control and the Treated folder: 55 + 52 + 103 + 52 + 79 = 341 .mat files (the zips' directories), the record's n_items, sorted by name within a zip, one field of view per z plane. The record's dimensionality is 2D and the fields are unrelated views, so z only counts files: zcyx [341, 34, 1024, 1024] float64"
+  - "path HAC_Image.imageStruct.data: the record's alignment_notes name the field imageStruct.data of the variable HAC_Image (double 1024 x 1024 x 34). Opened without path, the snippet lists it as by far the largest array of the first file: 'HAC_Image.imageStruct.data' (double [1024, 1024, 34]); the next largest are filter response curves of [5001, 2]. The array's header was read in 13 files of all five zips (the first file, two files read whole, and the smallest and the last .mat member of each zip): double [1024, 1024, 34] in each; the other 328 were not opened, and a file that differs raises at read of its plane"
+  - "axes: MATLAB (rows, columns, 34) read as y, x, c; c is the 34 excitation/emission channels of the protocol (record: 34 channels), in file order. The values are the stored ones, unnormalised: 1198 .. 19121 in 4 H2O2/Control/CONTROL_H2O2_1.mat, the record's value_range"
+  - "label urls: the same five .mat globs as the raw, which give the label its planes and their order (no .mat file is read for it), and the five mask globs '<n> <Treatment>/*/mask/*.png', the files it reads"
+  - "masks 'mask/{stem}.png': the record's layout and alignment_notes say mask/<name>.png pairs with <name>.mat in the parent folder by name. The snippet takes each .mat file's mask by that name and raises unless every .mat file has one and no .png is left over; it opens, so all 341 pair (the zips' directories show the same). Plane k of the label is therefore the mask of plane k of the raw by name, not by two listings sorting alike"
+  - "orientation, which the record left unchecked: read through this snippet, the mask of 4 H2O2/Treated/H2O2_300 UM_1 (258,089 pixels) correlates with its image's mean over the channels at +0.34 as read and at +0.24 or less in the seven other orientations (transposed, flipped, rotated), and its outlines drawn over channel 13 follow the cells' borders; the one-cell mask of 4 H2O2/Control/CONTROL_H2O2_1 lies on a cell as read. Mask rows are the image's rows: same grid, no flip"
+  - "segmentation_type binary: the record gives encoding binary; all 341 masks were read and hold two values only (0 and 255: 297 files 1-bit grey, 1 file 8-bit grey, 43 files 8-bit RGBA with equal colour samples and opaque alpha), which the snippet returns as bool, True where not 0. No mask is empty; a mask marks some of the cells of its field (0.6% to 32% of the pixels, 13% in the median), so unmarked pixels are not all background"
+  - "label_key unknown-cell-semantic: annotations.source is unknown, the record calls the PNGs binary cell masks, and a binary mask is semantic"
+  - "voxel size: none; the record's voxel_size_nm is null (objective and camera are named in the MAT metadata, no pixel size) and the snippet reads no calibration"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

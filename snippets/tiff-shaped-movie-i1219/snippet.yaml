@@ -1,0 +1,10 @@
+name: tiff-shaped-movie-i1219
+spec_version: 1
+summary: "One plain multi-page TIFF at an http URL, written by tifffile with a shaped description that names no axes ({\"shape\": [266, 705, 753]}) and uncompressed grey pages: a time-lapse movie, presented as one array with a t axis (tyx), every frame in it. The binding names the axes of the stated shape (axes: tyx; also tzyx, tcyx, zyx and the like); frame i is page i of the file, the order the pages have in it. A file of one page that states [y, x] is a movie of one frame under axes tyx. Open costs the file's first block (the first IFD and its description) and walks no IFD; a read asks for the rows it covers by range, at the offsets the page's own IFD gives, and the file is never staged, whatever its size (2 GB movies of 2044x2048 frames). The IFDs that tifffile writes behind the pixels are one request for the end of the file, made before the first pixel is returned, and the pages are counted against the stated shape then. One file is one array: each position of a multi-position deposit is its own raw, and its label file its own label. Compressed, tiled or colour pages raise with what the page is."
+formats: [tiff]
+containers: [http]
+params:
+  axes: {type: str, required: false, doc: "the axes of the shape the description states, one letter of tczyx per number, y and x last (the page): tyx for a movie whose pages are frames, tzyx, tcyx, zyx. A file of one page that states [y, x] also takes leading axes of length 1 (tyx: a movie of one frame). Needed unless the stated shape is [y, x] or the description names its axes; a wrong or missing value raises an error with the stated shape, page 0 and the values that fit. Which it is comes from the record; reason required in binding"}
+requires: [numpy]
+tested_on: [s-biad3227-sa-pa-biofilm-phase-contrast-stardist]
+supersedes: null

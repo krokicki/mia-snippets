@@ -1,0 +1,139 @@
+record: github-mohamad-abouali-oi-pbc-blood-cell-boxes
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 637c46c37d1f9405a25f9fb5c8e4eca9027ce6e6
+raw:
+- snippet: jpeg-yolo-boxes-zip-not-tables-i1300
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/mohamadabouali1/oi-pbc-dataset-298850-blood-cells-and-12-classes
+  params:
+    images: Dataset/PBC-YOLO-721/images/*.jpg
+    tables: Dataset/PBC-YOLO-721/labels/*.txt
+    not_tables: 1415
+    canvas:
+    - 369
+    - 366
+    count: 15458
+labels:
+- snippet: jpeg-yolo-boxes-zip-not-tables-i1300
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/mohamadabouali1/oi-pbc-dataset-298850-blood-cells-and-12-classes
+  params:
+    images: Dataset/PBC-YOLO-721/images/*.jpg
+    tables: Dataset/PBC-YOLO-721/labels/*.txt
+    not_tables: 1415
+    canvas:
+    - 369
+    - 366
+    count: 15458
+    boxes: instance
+    classes:
+    - BA
+    - BNE
+    - EO
+    - ERB
+    - LY
+    - MMY
+    - MO
+    - MY
+    - PLT
+    - PMY
+    - RBC
+    - SNE
+    zero_area_rows: 37
+    outside_rows: 1
+    overhang: 4
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-zip-not-tables-i1300
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/mohamadabouali1/oi-pbc-dataset-298850-blood-cells-and-12-classes
+  params:
+    images: Dataset/PBC-YOLO-721/images/*.jpg
+    tables: Dataset/PBC-YOLO-721/labels/*.txt
+    not_tables: 1415
+    canvas:
+    - 369
+    - 366
+    count: 15458
+    boxes: semantic
+    classes:
+    - BA
+    - BNE
+    - EO
+    - ERB
+    - LY
+    - MMY
+    - MO
+    - MY
+    - PLT
+    - PMY
+    - RBC
+    - SNE
+    zero_area_rows: 37
+    outside_rows: 1
+    overhang: 4
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- 'jpeg-yolo-boxes-zip-not-tables-i1300 for the raw and both labels, instead of the draft''s
+  jpeg-yolo-boxes-zip-grey-rgb-i520: 1,415 of the 16,873 members under Dataset/PBC-YOLO-721/labels/ are not box
+  tables but a saved 143-byte message ("429: This request was rate-limited due to too many requests from your
+  network subnet. ..."), on which every catalog snippet raises at the first one. This snippet reads every table
+  and the header of every image at open, reports all of them at once and gives them and their images no plane.
+  One snippet for raw and labels gives both the same planes in the same order: the images that are left, sorted
+  by member name'
+- 'url: the record''s one data URL (data.download_url, the Kaggle API zip, which redirects to
+  storage.googleapis.com), with the folders in params.images and params.tables. Open fetches 290.8 MB of the
+  554 MB zip: its directory, the blocks that hold the 16,873 tables (7 MB) and those that hold the starts of the
+  16,873 images, which lie 16 KB apart, so that is every block of the image folders'
+- 'images Dataset/PBC-YOLO-721/images/*.jpg and tables Dataset/PBC-YOLO-721/labels/*.txt (`*` crosses `/`, so
+  the train, val and test folders are one array; the labels/*.cache pickles do not match). PBC-YOLO-721 rather
+  than PBC-YOLO-811, which holds the same 16,873 file name stems split 8:1:1: all 16,873 images of 721 are JPEGs,
+  while by size and CRC in the zip''s directory 1,426 of the images of 811 are the saved message, 81 of its test
+  tables too, and its val folder has 1,109 tables for 1,687 images (record)'
+- 'not_tables 1415: counted at open, 366 under labels/train (316 EO_*, 50 ERB_*) and 1,049 under labels/val; the
+  first is labels/train/EO_375178.txt, the one the issue found. Each holds no boxes for its image, so the table
+  and the image of its stem get no plane, on the raw and on both labels. NEEDS A HUMAN DECISION: this leaves out
+  8.4 % of the images. 1,127 of the 1,415 stems have an intact table under PBC-YOLO-811/labels (wherever both
+  copies are intact, 15,087 tables, they are equal byte for byte by size and CRC), which this binding does not
+  use: a table is paired with the image of its own folder; 288 stems have no intact table anywhere'
+- 'count 15458: the 16,873 members the images pattern matches in the complete listing (record
+  layout.listing_complete) less the 1,415 without a table; no image is left out for another reason (not_images
+  unset: every one starts as a JPEG)'
+- 'canvas [369, 366]: the images come in four stored shapes under names that do not tell them, read from every
+  header at open; of the 15,458 with a plane [363, 360] 15,225, [369, 366] 188, [360, 360] 44 and [360, 362] 1
+  (the record''s shape is the first). The canvas holds the tallest and the widest; a smaller image and its boxes
+  sit at the top left and the plane is 0 beyond it, on the raw and on the labels alike. All are 8-bit JPEGs of
+  three components without Exif, so the raw is zcyx with c = R, G, B (record axes yxs, 3 channels)'
+- 'classes BA BNE EO ERB LY MMY MO MY PLT PMY RBC SNE: ids 0..11 from record technical.arrays[1].classes
+  (data.yaml names). Rows per id in the 15,458 tables, read at open: 1,170 / 1,691 / 2,754 / 1,654 / 1,059 / 890
+  / 1,279 / 1,058 / 13,375 / 549 / 245,668 / 1,530 (272,677 rows); no other id occurs'
+- 'zero_area_rows 37: rows whose width or height is 0, counted at open (test 5, the ones the issue lists, train
+  28, val 4), e.g. labels/test/EO_76111.txt box 15 "10 0.055556 0.991736 0.111111 0.000000". 35 are class 10
+  (RBC), one class 3 (ERB) and one class 8 (PLT). Such a row covers no pixel and is left out; the other rows keep their row
+  numbers, so EO_76111 has ids 1..14 and 16..19'
+- 'outside_rows 1: labels/val/LY_4757.txt box 15 (class 10, "0.726389 1.005510 0.008333 0.011019") is x 260..263,
+  y 363..367 on an image 363 high: a 3 x 4 px box wholly below its image. It covers no pixel of it and is left
+  out; the other rows keep their numbers'
+- 'overhang 4: two boxes reach past their image and are clipped to it: labels/train/MMY_388876.txt box 17
+  (x 295..364 on an image 360 wide, 4 px) and labels/train/PLATELET_545289.txt box 29 (y 310..365 on an image 363
+  high, 2 px). The 1,944 boxes "1 px past the edge" that jpeg-yolo-boxes-zip-shape-i481 counted in the test folder
+  are not past it: every number of every table has six decimals, and every edge of every box is a whole pixel
+  within that rounding (0.0003 px), which this snippet takes for the pixel boundary'
+- 'label_key manual_gt-cell-instance and manual_gt-cell-semantic, segmentation_type from the mode: as in the
+  draft. Every row frames one blood cell of one of 12 types (record encoding boxes-table): instance planes hold
+  a table''s 1-based row numbers (ids restart in every plane), semantic planes class id + 1 (1 BA .. 12 SNE).
+  They are filled rectangles around cells, not outlines; where boxes overlap the smaller one is on top'
+- 'tested on all files: both label arrays, 15,458 planes each (272,639 boxes painted, 38 rows left out, 2
+  clipped), equal a separately written rasteriser, and 648 image planes (every one of the 233 images of the three
+  rarer shapes, every 37th of the rest) equal a separate decode of the same member, with 0 beyond the image.
+  labels/train/EO_375178.txt is read right after the ordinary table labels/train/EO_375162.txt, in name order
+  (the issue''s EO_375067.txt is not in the zip). Plane of images/train/EO_201647.jpg: values 3..255, mean 198, as
+  the record measured'
+- 'voxel size unset: record voxel_size_nm is null, and JPEGs and YOLO tables carry none'
+- 'not bound: Dataset/PBC-YOLO-811 (see above), both data.yaml (the class names, used for `classes`; the one of
+  811 is itself the saved message), labels/*.cache and the Colab notebooks'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

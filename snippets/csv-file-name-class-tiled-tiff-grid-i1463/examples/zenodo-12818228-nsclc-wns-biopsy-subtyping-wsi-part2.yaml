@@ -1,0 +1,87 @@
+record: zenodo-12818228-nsclc-wns-biopsy-subtyping-wsi-part2
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: ee4a42afcea1a5eb039fee81195e0256d24809e2
+raw:
+# raw 0: a155cf.ome.tiff, the record's sample slide (luad)
+- snippet: tiff-tiled-http
+  urls:
+  - https://zenodo.org/api/records/12818228/files/a155cf.ome.tiff/content
+  params: {}
+# raw 1: f259c6.ome.tiff, a slide of the other class (lusc), named by the table
+- snippet: tiff-tiled-http
+  urls:
+  - https://zenodo.org/api/records/12818228/files/f259c6.ome.tiff/content
+  params: {}
+labels:
+# label 0: the class of a155cf.ome.tiff on its grid: 1 (luad) on every pixel
+- snippet: csv-file-name-class-tiled-tiff-grid-i1463
+  urls:
+  - https://zenodo.org/api/records/12818228/files/OWN_WNS_BX_v1_anon_PARTS_1_AND_2.csv/content
+  - https://zenodo.org/api/records/12818228/files/a155cf.ome.tiff/content
+  params:
+    image_column: file_name
+    class_column: GT
+    classes: [luad, lusc]
+  pairs_with: 0
+  label_key: manual_gt-tumor_subtype-semantic
+  segmentation_type: semantic
+# label 1: the class of f259c6.ome.tiff on its grid: 2 (lusc) on every pixel
+- snippet: csv-file-name-class-tiled-tiff-grid-i1463
+  urls:
+  - https://zenodo.org/api/records/12818228/files/OWN_WNS_BX_v1_anon_PARTS_1_AND_2.csv/content
+  - https://zenodo.org/api/records/12818228/files/f259c6.ome.tiff/content
+  params:
+    image_column: file_name
+    class_column: GT
+    classes: [luad, lusc]
+  pairs_with: 1
+  label_key: manual_gt-tumor_subtype-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  raw, as in the draft: tiff-tiled-http reads level 0 of series 0 of a tiled JPEG/YCbCr OME-TIFF by range;
+  record.technical.arrays says ome-tiff, cyx, uint8, 512x512 JPEG tiles. Smoke shape of a155cf.ome.tiff
+  [3, 25116, 30452], as the record states for it.
+- >-
+  one raw array per slide, because the slides differ in shape (record: shape_varies true). Raw 0 is
+  a155cf.ome.tiff, the one slide URL record.yaml names (technical.sample.urls). Raw 1, f259c6.ome.tiff, is added
+  to the draft so that the binding holds a slide of each class: its name is a row of the table's file_name column
+  (lusc), on the URL form of the record's sample URL, and this deposit serves it (112,572,549 B). The other 68
+  slides are not bound: their names are only in the table, which also lists the slides of the sibling deposit
+  (Zenodo 12818177; 039f5f.ome.tiff, a row of the table, answers 404 here), and Zenodo's files endpoint is not
+  listable by the harness, so the record does not say which of the 141 names are this deposit's.
+- >-
+  labels: csv-file-name-class-tiled-tiff-grid-i1463 in place of the draft's
+  csv-image-class-tiff-zip-canvas-glob-i1071, which reads its images from a zip and refuses a slide at a plain
+  URL. The annotation is OWN_WNS_BX_v1_anon_PARTS_1_AND_2.csv, one slide-level subtype per slide and no
+  coordinates (record: "Slide-level labels, no coordinates; a slide pairs with the row whose file_name is its
+  name"). The snippet presents it as one yx uint8 array per slide on that slide's full-resolution grid, every
+  pixel the id of the slide's class. Label i has the urls of the table and of the slide of raw i and pairs_with
+  i. Of the slide only the header, the first IFD and the OME-XML are read (height, width, pixel size), for the
+  page tiff-tiled-http reads, so each label has its raw's shape outside c.
+- >-
+  the draft's param glob is dropped: the new snippet takes the slide as a url, not as a member of a zip, and
+  finds its row by the file name in that url (the path part before /content of the Zenodo API url).
+- >-
+  image_column file_name and class_column GT: the table's two columns, as the snippet's error lists them when a
+  column param is left out ('GT': 'luad' (x89), 'lusc' (x52); 'file_name': 141 distinct values, e.g.
+  'd3aa76.ome.tiff', 'c84957.ome.tiff', '6191d4.ome.tiff'). The record says the same: "Columns GT (luad / lusc,
+  lower case), file_name (<hash>.ome.tiff)".
+- >-
+  classes [luad, lusc], the same list on both labels: the two values of GT as the table spells them (lower
+  case), in the order of the record's classes. A label id is the 1-based position in the list: id 1 = luad, lung
+  adenocarcinoma (a155cf.ome.tiff, line 50 of the table); id 2 = lusc, lung squamous cell carcinoma
+  (f259c6.ome.tiff); names from the record's classes. Id 0 does not occur: every bound slide has a class, and
+  the class is the slide's, not a region's, so it lies on glass as on tissue.
+- >-
+  name left out: each slide's url ends in the file name the table knows it by.
+- >-
+  label_key manual_gt-tumor_subtype-semantic, segmentation_type semantic, as in the draft: annotations.source
+  manual -> manual_gt; class slug tumor_subtype from the record's slide-level subtype ground truth (LUAD /
+  LUSC); a slide-level class painted over the slide's grid is class ids, not objects -> semantic.
+- >-
+  smoke warns "label N: dtype uint8 is not the record's ['unknown']" for each label: the record gives the CSV's
+  dtype as unknown (a table of words); the label is uint8 because its ids are 1 and 2.
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.

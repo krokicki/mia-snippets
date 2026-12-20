@@ -1,0 +1,208 @@
+record: zenodo-7888072-bacteria-species-phase-contrast-traps
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 417e3ccc371cad125a2f7e75a0eba3f9b156db38
+raw:
+# one array per experiment (the folder of its five selection lists): tzyx, t the frame number of phase-NN.png,
+# z the trap (one time-lapse each, in the order of the listed paths; not depth), every plane a 1500 x 54 canvas
+# with the frame at its top left
+# raw 0: EXP-20-BV6126 AST FISH 201116, 601 traps of 34 frames: tzyx (34, 601, 1500, 54) uint16
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6126 AST FISH 201116/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 230
+# raw 1: EXP-20-BV6127 AST FISH 201117, 437 traps of 32 frames: tzyx (32, 437, 1500, 54) uint16
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6127 AST FISH 201117/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 290
+    conflicting: 1
+# raw 2: EXP-20-BV6128 AST FISH 201117, 483 traps of 30 frames: tzyx (30, 483, 1500, 54) uint16
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6128 AST FISH 201117/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 309
+# raw 3: EXP-20-BV6129 AST FISH 201117, 555 traps of 31 frames: tzyx (31, 555, 1500, 54) uint16
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6129 AST FISH 201117/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 308
+# raw 4: EXP-20-BV6131 AST FISH 201124, 403 traps of 31 frames: tzyx (31, 403, 1500, 54) uint16
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6131 AST FISH 201124/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 31
+# raw 5: EXP-20-BV6133 AST FISH 201125, 139 traps of 35 frames: tzyx (35, 139, 1500, 54) uint16
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6133 AST FISH 201125/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 51
+# raw 6: EXP-20-BV6134 AST FISH 201126, 778 traps of 30 frames: tzyx (30, 778, 1500, 54) uint16
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6134 AST FISH 201126/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 2
+labels:
+# label i: the list that names each trap of raw i, on the same (t, z) planes over the height x width of each
+# frame and 0 beyond: 1 = single_species_loc_488, 2 = single_species_loc_CY3, 3 = single_species_loc_cy5,
+# 4 = single_species_loc_txr; 5 = single_species_loc_empty is on no plane (see reasons)
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6126 AST FISH 201116/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 230
+    classes: {single_species_loc_488: 1, single_species_loc_CY3: 2, single_species_loc_cy5: 3, single_species_loc_txr: 4, single_species_loc_empty: 5}
+  pairs_with: 0
+  label_key: auto_pred-bacterial_species-semantic
+  segmentation_type: semantic
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6127 AST FISH 201117/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 290
+    conflicting: 1
+    classes: {single_species_loc_488: 1, single_species_loc_CY3: 2, single_species_loc_cy5: 3, single_species_loc_txr: 4, single_species_loc_empty: 5}
+  pairs_with: 1
+  label_key: auto_pred-bacterial_species-semantic
+  segmentation_type: semantic
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6128 AST FISH 201117/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 309
+    classes: {single_species_loc_488: 1, single_species_loc_CY3: 2, single_species_loc_cy5: 3, single_species_loc_txr: 4, single_species_loc_empty: 5}
+  pairs_with: 2
+  label_key: auto_pred-bacterial_species-semantic
+  segmentation_type: semantic
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6129 AST FISH 201117/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 308
+    classes: {single_species_loc_488: 1, single_species_loc_CY3: 2, single_species_loc_cy5: 3, single_species_loc_txr: 4, single_species_loc_empty: 5}
+  pairs_with: 3
+  label_key: auto_pred-bacterial_species-semantic
+  segmentation_type: semantic
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6131 AST FISH 201124/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 31
+    classes: {single_species_loc_488: 1, single_species_loc_CY3: 2, single_species_loc_cy5: 3, single_species_loc_txr: 4, single_species_loc_empty: 5}
+  pairs_with: 4
+  label_key: auto_pred-bacterial_species-semantic
+  segmentation_type: semantic
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6133 AST FISH 201125/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 51
+    classes: {single_species_loc_488: 1, single_species_loc_CY3: 2, single_species_loc_cy5: 3, single_species_loc_txr: 4, single_species_loc_empty: 5}
+  pairs_with: 5
+  label_key: auto_pred-bacterial_species-semantic
+  segmentation_type: semantic
+- snippet: png-zip-folder-lists-series-class-canvas-tzyx-i1591
+  urls:
+  - https://zenodo.org/records/7888072/files/replication_package.zip::replication_package/data/img/selections/selected_traps_EXP-20-BV6134 AST FISH 201126/single_species_loc_*
+  params:
+    frames: phase-[0-9][0-9].png
+    canvas: [1500, 54]
+    absent: 2
+    classes: {single_species_loc_488: 1, single_species_loc_CY3: 2, single_species_loc_cy5: 3, single_species_loc_txr: 4, single_species_loc_empty: 5}
+  pairs_with: 6
+  label_key: auto_pred-bacterial_species-semantic
+  segmentation_type: semantic
+reasons:
+- 'png-zip-folder-lists-series-class-canvas-tzyx-i1591 for raw and label: the record is 2D+t, each trap folder
+  (data/img/Cropped-png-<exp>/Pos###/trap-##_id-###-##/) one phase-contrast time-lapse of 16-bit grey frames
+  phase-NN.png, and a series is bound whole as an array with a t axis (SPEC 2). The snippet presents the traps
+  that the selection lists name as tzyx: t the frame, z the trap. The draft''s reader
+  (png-zip-folder-lists-class-canvas-i1110) reads the same lists and frames as zyx, every frame of every trap a
+  z plane; png-zip-series-frames-tzyx-i1431 refuses these files (series of different lengths, frames of different
+  sizes) and makes no label'
+- 'one raw and one label per experiment, seven of each: the series are not equally long, and the snippet does not
+  let series of different frames share an array (nothing is padded along t and no frame is moved up). Its answer
+  to one url over all 35 lists: ''30 frames (numbers 0..29): 1261 folders, named by selected_traps_EXP-20-BV6128
+  AST FISH 201117/* (483), selected_traps_EXP-20-BV6134 AST FISH 201126/* (778); 31 frames (numbers 0..30): 958
+  folders, named by ...BV6129.../* (555), ...BV6131.../* (403); 32 frames (numbers 0..31): 437 folders,
+  ...BV6127.../*; 34 frames (numbers 0..33): 601 folders, ...BV6126.../*; 35 frames (numbers 0..34): 139 folders,
+  ...BV6133.../*''. Every trap of one experiment has the same frames, so each array takes the five lists of one
+  selected_traps_<exp> folder (the draft''s glob, narrowed to one folder). The record''s ''34 phase frames
+  (00..33)'' holds for EXP-20-BV6126, the experiment it sampled'
+- 'frame order: t is the number NN of phase-NN.png (the last run of digits of the file name), compared as a
+  number; in every trap of an array the numbers are the run 0..N-1 without a gap, so frame i of the array is
+  phase-i of every trap. The record gives the frames as phase-00.. of a 2D+t time-lapse; nothing else in the zip
+  orders them'
+- 'z is the trap, not depth: the listed folders with frames, in the order of their paths with numbers compared
+  as numbers (Pos, trap and id). One array holds all traps of an experiment so that a stage cuts its splits along
+  z and every frame of a trap falls into one split; crops are planes or runs of frames'
+- 'frames phase-[0-9][0-9].png: the record''s raw path_pattern (phase-##.png); it leaves out the five fluor-*.png
+  of each folder (role other: end-point FISH images and fluor-phaseFast.png, not frames of the time-lapse)'
+- 'canvas [1500, 54] on every array: the frames differ in size between traps and an array has one shape. Measured
+  here: the first and last frame of six traps of each experiment and all 35 frames of one trap (117 frames) are
+  1410 to 1489 high and 50, 52 or 54 wide (one width per experiment in these), the first and last frame of a
+  trap of one size; the snippet''s answer without canvas for EXP-20-BV6133: ''canvas [1483, 54] holds the first
+  frame of 24 of the 139 series (every 6th along z): heights 1420 to 1483, widths 54 to 54''; the match agent''s
+  smoke measured the first frame of 48 folders at heights 1410 to 1493, widths 50 to 54; the record''s sample is
+  1478 x 50. The sizes are not measured over all 106,811 frames (a header per frame is a request per frame, and
+  the host answers about five a minute). 54 is the widest frame found and 1500 leaves 7 rows over the highest;
+  the binding of the later revision of this package (zenodo-10069635, png-zip-folder-lists-class-canvas-i1110)
+  has the same canvas from its record''s note that the crops are 50-54 px wide and 1400-1500 px high. A frame
+  sits at the top left of its plane, so the rows and columns beyond it are 0 and no pixel is moved; a frame
+  larger than the canvas raises with its size when its plane is read'
+- 'absent 230, 290, 309, 308, 31, 51, 2 (raw and label 0 to 6; 1,221 in all): the listed folders of each
+  experiment that hold no frame. All of them are named by single_species_loc_empty lists and by no other list:
+  the deposit holds no folder for the traps selected as empty. They have no series'
+- 'conflicting 1 (raw 1 and label 1, EXP-20-BV6127): the trap folder
+  Cropped-png-EXP-20-BV6127 AST FISH 201117/Pos121/trap-01_id-1635-01
+  (32 frames) is named by single_species_loc_488 and by single_species_loc_empty of that experiment. The lists do not say which holds, so the trap is left out of raw and label alike (437 of the 438
+  trap folders of the experiment are read); the other six experiments have no such folder'
+- 'classes: an id per list file name in the order 488, CY3, cy5, txr, empty, the same mapping on all seven
+  labels (the draft''s). The record does not say which FISH channel is which of the four species
+  (alignment_notes: ''Which channel corresponds to which species is not stated in Readme.md''), so the ids are
+  named by channel only. The snippet asks an id for every list among the urls, so single_species_loc_empty has
+  5, but no plane carries it: the empty traps have no frames in the zip (absent) and the one that has is
+  conflicting. 0 is the plane beyond a frame'
+- 'labels: label i pairs with raw i and has the same urls and params plus classes, so both are built from the
+  same lists, folders and frame numbers and plane (t, z) of the label is plane (t, z) of the raw; the id covers
+  the height x width of that frame. label_key auto_pred-bacterial_species-semantic and segmentation_type
+  semantic are the draft''s: annotations.source automatic, and the label is the class of a trap spread over its
+  frames (encoding other, a class per trap), so ids are classes, not instances'
+- 'smoke warns ''label N: dtype uint8 is not the record''s [unknown]'' for each label: the record''s label array
+  is text lists (dtype unknown), which the snippet presents as uint8 class ids'
+- 'voxel size: the PNGs state none that the snippet reads, so the arrays report None; the record gives 30 nm in
+  x and y'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

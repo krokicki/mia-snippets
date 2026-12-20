@@ -1,0 +1,76 @@
+record: zenodo-20052262-tricare-otls-prostate-esophagus
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 56d0ed32ebd7916ace218eccbd5c80ce3aa941b7
+raw:
+# raw 0: the 12 labelled depth levels of prostate_development_cohort_part_005.zip (13 members have a row, one of
+# them a byte copy of another), one per z plane in the centre of a 16691 x 1046 canvas, zcyx (12, 3, 16691, 1046)
+# uint8
+- snippet: tiff-rgb-zip-csv-stem-class-canvas-i1483
+  urls:
+  - https://zenodo.org/api/records/20052262/files/prostate_development_cohort_part_005.zip/content::*.tiff
+  - https://zenodo.org/api/records/20052262/files/prostate_development_cohort.csv/content
+  params:
+    image_column: slide_id
+    no_row: leave_out
+    duplicates: first
+    canvas: [16691, 1046]
+labels:
+# label 0: the class of each level on the pixels its image occupies, 0 on the fill, zyx (12, 16691, 1046) uint8
+# 1 = normal_tissue, 2 = tumor_tissue
+- snippet: tiff-rgb-zip-csv-stem-class-canvas-i1483
+  urls:
+  - https://zenodo.org/api/records/20052262/files/prostate_development_cohort_part_005.zip/content::*.tiff
+  - https://zenodo.org/api/records/20052262/files/prostate_development_cohort.csv/content
+  params:
+    image_column: slide_id
+    no_row: leave_out
+    duplicates: first
+    canvas: [16691, 1046]
+    class_column: label
+    classes:
+    - normal_tissue
+    - tumor_tissue
+  pairs_with: 0
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+reasons:
+- 'tiff-rgb-zip-csv-stem-class-canvas-i1483 for the raw and the label, in place of the draft''s
+  tiff-rgb-zip-csv-image-class-canvas-i1143: the table names an image without its extension (slide_id
+  PRD_P025_D1_351 for the member PRD_P025_D1_351.tiff), and i1143 finds a row by the file name with it, so none of
+  the 400 members had a row there. This snippet finds a row by the member''s file name without folders and without
+  its extension. One snippet reads both arrays from the same urls with the same image_column, no_row, duplicates
+  and canvas, so they have the same planes'
+- 'urls: the glob *.tiff matches all 400 members of prostate_development_cohort_part_005.zip (its directory holds
+  nothing else), and the table is the record''s prostate_development_cohort.csv under its /content url. Only part_005
+  is bound, as in the draft: it is the zip the record lists, and the 13 of its members that have a row are 173 MB.
+  The table''s other 108 rows name members of the other nine zips and are ignored. The whole prostate development
+  cohort is the same binding with all ten zips as image urls (3,993 members, every one of the 121 rows a member; the
+  121 labelled members are 2.06 GB) and a canvas measured for them; the esophagus zips with
+  esophagus_development_cohort.csv are a raw of their own, since their pixel size differs'
+- 'image_column slide_id: the column whose cell is a member''s file name without .tiff, 121 distinct values for 121
+  rows, as the snippet''s error without image_column lists the columns (case_id has 54 values, label 2)'
+- 'no_row leave_out: 387 of the 400 members have no row (the snippet''s error without no_row counts them). A biopsy
+  is 33 depth levels and the table names one of them, the central level the pathologist''s label is about; the 32
+  others are context without a class of their own, and kept with a label of 0 they would be tissue that the label
+  calls background. They are left out of both arrays'
+- 'duplicates first: PRD_P025_D2_351.tiff holds the same bytes as PRD_P025_D1_351.tiff (one CRC-32 and one size,
+  9,565,048 bytes, in the zip''s directory), and both have a row, both normal_tissue of Patient_25: the biopsy
+  PRD_P025_D1 is in the zips a second time as PRD_P025_D2, all 33 levels (7 biopsies of the ten zips are, 197 pairs
+  of members). The same picture twice would give two identical crops, so the second is left out: 12 planes'
+- 'canvas [16691, 1046]: the images differ in size and no directory states a height or width (a member''s TIFF
+  directory is at the end of the deflated member). Bound without canvas, the snippet measured all 12 images
+  (164,026,111 bytes of members): heights 7034 to 16691 (median 10163), widths 1025 to 1046; the tallest is
+  PRD_P028_E_360.tiff (16691x1045), the widest PRD_P026_B1_340.tiff (10343x1046); the smallest canvas that holds
+  them all is [16691, 1046]. Every image fits, so larger stays at its default (error) and no plane is left empty.
+  The record''s sample PRD_P025_D1_351.tiff is 8868x1025, as the record says'
+- 'class_column label, classes [normal_tissue, tumor_tissue]: the record names these two classes in this order and
+  they are all the values the column holds (53 and 68 of the 121 rows; on the 13 rows of this zip''s members 9 and
+  4, as the snippet''s error without classes lists them). The label holds 1 = normal_tissue (8 planes, the copy
+  left out) and 2 = tumor_tissue (4 planes) on the rectangle the image occupies and 0 on the fill'
+- 'label_key manual_gt-tissue-semantic, segmentation_type semantic (the draft''s): annotations.source is manual, the
+  classes are normal and tumor tissue, and a class id per image is semantic. The label is the class of the whole
+  level, not an outline of the tumor: the white background around the tissue inside the image carries the id too'
+- 'voxel size: the arrays report none, as the record has it. The files carry no resolution tags; the record quotes
+  about 1 um for prostate from the preprint, which a reviewer may set'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

@@ -1,0 +1,107 @@
+record: zenodo-20763900-breast-fnac-cytology-c1-c5
+record_commit: 7232f563dd63143487a447710df00103a816bd3d
+snippets_commit: 24f966af6cb8aa53b1289f6859e86a7fcc05f3ea
+raw:
+  # raw 0: the 57 patches of longer side under 256 pixels, zcyx (57, 3, 252, 255) uint8, 37% fill
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: image, glob: "patches/*/*/*.png", max_side: 256, canvas: [252, 255], count: 57, geojson_for: {"11B2235241P": "11B2235251P"}}
+  # raw 1: the 1512 patches of longer side 256 to under 512 pixels, zcyx (1512, 3, 510, 511) uint8, 41% fill; patches/07BL066241P/II/07BL066241P_21294_43242.png (387x460), the record's sample, is plane 935
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: image, glob: "patches/*/*/*.png", min_side: 256, max_side: 512, canvas: [510, 511], count: 1512, geojson_for: {"11B2235241P": "11B2235251P"}}
+  # raw 2: the 3495 patches of longer side 512 to under 1024 pixels, zcyx (3495, 3, 1023, 1023) uint8, 59% fill
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: image, glob: "patches/*/*/*.png", min_side: 512, max_side: 1024, canvas: [1023, 1023], count: 3495, geojson_for: {"11B2235241P": "11B2235251P"}}
+  # raw 3: the 1890 patches of longer side 1024 to under 2048 pixels, zcyx (1890, 3, 2023, 2046) uint8, 66% fill
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: image, glob: "patches/*/*/*.png", min_side: 1024, max_side: 2048, canvas: [2023, 2046], count: 1890, geojson_for: {"11B2235241P": "11B2235251P"}}
+  # raw 4: the 410 patches of longer side 2048 to under 4096 pixels, zcyx (410, 3, 3522, 4075) uint8, 70% fill
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: image, glob: "patches/*/*/*.png", min_side: 2048, max_side: 4096, canvas: [3522, 4075], count: 410, geojson_for: {"11B2235241P": "11B2235251P"}}
+  # raw 5: the 34 patches of longer side 4096 and more pixels, zcyx (34, 3, 5187, 7755) uint8, 65% fill
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: image, glob: "patches/*/*/*.png", min_side: 4096, canvas: [5187, 7755], count: 34, geojson_for: {"11B2235241P": "11B2235251P"}}
+labels:
+  # label 0: the class of each patch of raw 0 on the rectangle the patch occupies in its plane, 0 around it, zyx (57, 252, 255) uint8
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: class, glob: "patches/*/*/*.png", max_side: 256, canvas: [252, 255], count: 57, geojson_for: {"11B2235241P": "11B2235251P"}, classes: {I: 1, II: 2, III: 3, IV: 4, V: 5}}
+    pairs_with: 0
+    label_key: manual_gt-fnac_reporting_category-semantic
+    segmentation_type: semantic
+  # label 1: the class of each patch of raw 1 on the rectangle the patch occupies in its plane, 0 around it, zyx (1512, 510, 511) uint8
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: class, glob: "patches/*/*/*.png", min_side: 256, max_side: 512, canvas: [510, 511], count: 1512, geojson_for: {"11B2235241P": "11B2235251P"}, classes: {I: 1, II: 2, III: 3, IV: 4, V: 5}}
+    pairs_with: 1
+    label_key: manual_gt-fnac_reporting_category-semantic
+    segmentation_type: semantic
+  # label 2: the class of each patch of raw 2 on the rectangle the patch occupies in its plane, 0 around it, zyx (3495, 1023, 1023) uint8
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: class, glob: "patches/*/*/*.png", min_side: 512, max_side: 1024, canvas: [1023, 1023], count: 3495, geojson_for: {"11B2235241P": "11B2235251P"}, classes: {I: 1, II: 2, III: 3, IV: 4, V: 5}}
+    pairs_with: 2
+    label_key: manual_gt-fnac_reporting_category-semantic
+    segmentation_type: semantic
+  # label 3: the class of each patch of raw 3 on the rectangle the patch occupies in its plane, 0 around it, zyx (1890, 2023, 2046) uint8
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: class, glob: "patches/*/*/*.png", min_side: 1024, max_side: 2048, canvas: [2023, 2046], count: 1890, geojson_for: {"11B2235241P": "11B2235251P"}, classes: {I: 1, II: 2, III: 3, IV: 4, V: 5}}
+    pairs_with: 3
+    label_key: manual_gt-fnac_reporting_category-semantic
+    segmentation_type: semantic
+  # label 4: the class of each patch of raw 4 on the rectangle the patch occupies in its plane, 0 around it, zyx (410, 3522, 4075) uint8
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: class, glob: "patches/*/*/*.png", min_side: 2048, max_side: 4096, canvas: [3522, 4075], count: 410, geojson_for: {"11B2235241P": "11B2235251P"}, classes: {I: 1, II: 2, III: 3, IV: 4, V: 5}}
+    pairs_with: 4
+    label_key: manual_gt-fnac_reporting_category-semantic
+    segmentation_type: semantic
+  # label 5: the class of each patch of raw 5 on the rectangle the patch occupies in its plane, 0 around it, zyx (34, 5187, 7755) uint8
+  - snippet: png-patch-zip-geojson-box-class-canvas-i1432
+    urls:
+      - https://zenodo.org/records/20763900/files/patches.zip
+      - https://zenodo.org/records/20763900/files/geojson.zip
+    params: {read: class, glob: "patches/*/*/*.png", min_side: 4096, canvas: [5187, 7755], count: 34, geojson_for: {"11B2235241P": "11B2235251P"}, classes: {I: 1, II: 2, III: 3, IV: 4, V: 5}}
+    pairs_with: 5
+    label_key: manual_gt-fnac_reporting_category-semantic
+    segmentation_type: semantic
+reasons:
+  - "png-patch-zip-geojson-box-class-canvas-i1432 for the raws and the labels instead of the draft's png-rgba-palette-zip-canvas-glob-i1041 + csv-folder-class-png-zip-canvas-glob-i1095: the 7,398 PNGs differ in size (97x110 to 5187x7755 among them), so their planes need a canvas, and those two snippets learn the sizes from a PNG header per file, at every open (i1095) or to choose the canvas (i1041), on a host that serves 1-4 range requests a minute. This snippet takes each patch's height and width from its rectangle in geojson.zip, so every array opens from the directory of patches.zip (1.7 MB) and geojson.zip whole (0.6 MB), and a read checks the PNG's own header against the rectangle"
+  - "urls: the two zips themselves, patches.zip and geojson.zip, for every array (the snippet tells them apart by their members); the pattern for the patches is params.glob, not a `<zip>::<glob>` url"
+  - "glob patches/*/*/*.png: the record's layout patches/<WSI id>/<I|II|III|IV|V>/<WSI id>_<x>_<y>.png; it matches all 7,398 PNG members"
+  - "6 raws divided by the longer side of the patch (min_side, max_side at 256, 512, 1024, 2048, 4096) instead of one array: one canvas for all would be [5187, 7755] with 98% fill. The classes, their canvases and their counts are the ones the snippet's error for a binding without canvas states, computed from the rectangles: 57 + 1512 + 3495 + 1890 + 410 + 34 = 7,398 patches, every one in exactly one array, with 37%, 41%, 59%, 66%, 70% and 65% fill (the patches are hand-drawn rectangles of every aspect ratio, about 0.4 to 1.9 wide per high and beyond, so a class of one longer side still mixes shapes)"
+  - "canvas per raw ([252, 255], [510, 511], [1023, 1023], [2023, 2046], [3522, 4075], [5187, 7755]): the smallest that holds every patch of the class, from the same error; a patch is unchanged in the centre of its plane"
+  - "count per array: pins the planes of each class, so a changed zip is noticed instead of shifting z; the label arrays carry the same glob, min_side, max_side, canvas, count and geojson_for as their raws, so label k has the planes of raw k"
+  - "geojson_for {11B2235241P: 11B2235251P}: the folder patches/11B2235241P/ (5 patches) has no geojson/11B2235241P.geojson, and geojson/11B2235251P.geojson, which no folder of patches is named after, holds exactly 5 rectangles, one at the (x, y) of each of those 5 patches and each with the patch's class folder as classification.name (4 IV, 1 V): one slide written with two names (this is the record's 447 folders against 446 WSIs with patches). With it all 7,398 patches have a rectangle and all 7,398 rectangles a patch (patches_without_box and boxes_without_patch stay 0), and every patch's class folder equals its rectangle's classification.name"
+  - "transparent and fill left out: the PNGs are 8 bit RGB with alpha, and in the 9 patches read while this snippet was written (among them the record's sample) alpha is 255 throughout; a patch with a pixel of alpha under 255 raises when read, saying how many, instead of being read one way silently. fill stays 0, which the class label marks as 0 too"
+  - "classes I=1 .. V=5: the record's class order (I=C1 insufficient or inadequate, II=C2 benign, III=C3 atypical, IV=C4 suspicious for malignancy, V=C5 malignant); the patch's label is its class folder, which equals its rectangle's classification.name for all 7,398, drawn on the pixels the patch occupies (one class per patch, no pixel-level mask) and 0 on the fill"
+  - "label_key manual_gt-fnac_reporting_category-semantic: annotations.source manual -> manual_gt; the mask marks the FNAC reporting category C1-C5; class ids -> semantic"
+  - "No t axis: record dimensionality is 2D; z is a stack of independent patches in member name order"

@@ -1,0 +1,66 @@
+record: zenodo-11282716-celltrackscolab-breast-cancer-migration
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: e6a510fd349aeaf40f0f78ba37a4f5c3d9bafbc9
+raw:
+- snippet: tiff-movie-trackmate-spots-csv-tyx-i1469
+  urls:
+  - https://zenodo.org/api/records/11282716/files/Raw_CTRL_R1.zip/content::Raw_CTRL_R1/R1_cell migration R1 - Position 79_XY1562686175_Z0_T00_C1.tif
+  params: {}
+labels:
+- snippet: tiff-movie-trackmate-spots-csv-tyx-i1469
+  urls:
+  - https://zenodo.org/api/records/11282716/files/Tracks.zip/content::Tracks/shCTRL/R1/R1_cell migration R1 - Position 79_XY1562686175_Z0_T00_C1-spots.csv
+  - https://zenodo.org/api/records/11282716/files/Raw_CTRL_R1.zip/content::Raw_CTRL_R1/R1_cell migration R1 - Position 79_XY1562686175_Z0_T00_C1.tif
+  params:
+    unit: um
+  pairs_with: 0
+  label_key: auto_pred-nucleus-points
+  segmentation_type: instance
+- snippet: tiff-movie-trackmate-spots-csv-tyx-i1469
+  urls:
+  - https://zenodo.org/api/records/11282716/files/Monolayer_edges.zip/content::Monolayer_edges/R1_cell migration R1 - Position 79_XY1562686175_Z0_T00_C1_edge.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-monolayer_edge-semantic
+  segmentation_type: binary
+reasons:
+- 'tiff-movie-trackmate-spots-csv-tyx-i1469 for every array, in place of the draft''s
+  trackmate-spots-csv-tiff-movie-frame-i1035: the record is 2D+t and each array is bound whole, with its t axis.
+  The raw is tyx [86, 1024, 1024] uint16, frame i being page i of the ImageJ movie (header images=86 frames=86,
+  finterval 10 min); both labels are tyx on the same 86 frames and grid.'
+- 'unit um on the spots label: the table''s units line says (pixels) for POSITION_X, POSITION_Y and RADIUS, and
+  the record repeats it, but the values are µm. POSITION_X spans -0.82..649.13, and the frame is 1024 pixels =
+  648.95 µm wide. Measured on the pixels (snippet README): the mean of the raw within each spot''s disc equals the
+  table''s own MEAN_INTENSITY_CH1 when the positions are divided by the movie''s 0.6337 µm pixel (r 0.998, mean
+  difference 9 counts over 1017 spots) and not when they are taken as pixels (r 0.53, 280 counts). The snippet
+  refuses the table without this param, because both readings fit inside the frame.'
+- 'frames: a label''s frame is the table''s FRAME column, 0-based, 0..85 on all 20,767 rows; the same measurement
+  with the spots of frame t put on frame t + 1 or t - 1 gives a mean difference of 47 and 48 counts against 9.
+  Every frame has spots here (144 to 285); a frame without one would be empty, not refused.'
+- 'label 0 values: TRACK_ID + 1 at the one pixel each position rounds to (mark point, the default), uint16; 297
+  tracks, TRACK_ID 0..431, none empty, no track twice on a frame. 127 of the 20,767 spots (0.6 %) have their
+  centre up to 1.3 pixels outside the frame (nuclei cut by its edge) and mark nothing; the snippet accepts a
+  centre no further outside than the spot''s RADIUS.'
+- 'label_key auto_pred-nucleus-points, kept from the draft: annotations.source automatic; the spots are StarDist
+  nuclear detections (SiR-DNA) linked by TrackMate; a table of positions marks points. segmentation_type instance:
+  a mark holds its track''s id, the same on every frame of the movie.'
+- 'label 1, the monolayer edge mask <stem>_edge.tif: an ImageJ movie of the same 86 frames (images=86 frames=86),
+  uint8 with the values 0 and 255, bound as it is stored and binary. It is a line, the front of the cell sheet
+  (0.3 % of a frame is 255 on frames 0, 43 and 85), not a filled region, hence the class monolayer_edge. label_key
+  unknown-monolayer_edge-semantic: the record does not say how the mask was made; for a human to confirm. Only
+  116 of the 233 movies have one.'
+- 'the _C1 movie only: each raw zip holds two movies per position, ..._C1.tif and ..._C0.tif (both ImageJ, 86
+  frames, 1024 x 1024 uint16). The record describes one channel, the tables and edge masks are named after the
+  _C1 stem, and the tables'' MEAN_INTENSITY_CH1 is the _C1 movie''s intensity, so _C1 is the nuclear channel that
+  was tracked. _C0 is not described in the record and is not bound; the snippet reads it the same way.'
+- 'one of the movies is bound, the record''s sample (shCTRL R1, position 79). The others bind alike: raw
+  Raw_<cond>_R<n>.zip::Raw_<cond>_R<n>/<stem>.tif; for the 117 movies with tracks, Tracks.zip::Tracks/<shCTRL|
+  shCTRL_Collagen|shMYO10|shMYO10_Collagen>/R<n>/<stem>-spots.csv with that movie and unit um; for the 116 with
+  an edge mask, Monolayer_edges.zip::Monolayer_edges/<stem>_edge.tif. The snippet refuses a table that is not
+  named after its movie.'
+- 'voxel size: the snippet reports y and x 633.74 nm, the movies'' own calibration (ImageJ unit µm, XResolution
+  1577923/1000000 pixels per µm); the record says 633.7.'
+- 'expected smoke warning: "label 0: dtype uint16 is not the record''s [''uint8'', ''unknown'']". The record
+  describes the table as of unknown dtype; the marked ids are uint16.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

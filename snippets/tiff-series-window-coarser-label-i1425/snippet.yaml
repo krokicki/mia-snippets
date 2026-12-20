@@ -1,0 +1,13 @@
+name: tiff-series-window-coarser-label-i1425
+spec_version: 1
+summary: A window of a volume kept as one single-plane grey TIFF file per z plane over HTTP, and the coarser TIFF stack that labels that window, on the window's grid. What the urls stand for chooses the form. Two or more files (plain urls or `<dir>/::<glob>` globs, z by the numbers in the names, which must count up one by one) - the box `size_zyx` at `offset_zyx` of the series, zyx, rows read by byte range. One url, a TIFF with a page per plane - that stack with each stored voxel repeated a whole number of times per axis (size_zyx / the stored shape; 750^3 on a 1500^3 window is 2, 2, 2), never interpolated, and with `threshold` as 1 where the stored value reaches it and 0 elsewhere. A raw bound as the series and its label as the stack with one size_zyx have one shape. Where the window lies in the series is the binding's to give and to measure.
+formats: [tiff]
+containers: [http]
+params:
+  size_zyx: {type: list, required: false, doc: "[z, y, x], the window's size in voxels of the series, the same in the raw's and the label's source. Series - the size of the box cut out; default the whole series. Stack - the size the stack is presented at, a whole multiple of its stored shape along each axis (the error lists the stored shape and the sizes that fit); default the stored shape. From what the record's documents say of the labelled region; reason required in binding"}
+  offset_zyx: {type: list, required: false, doc: "series only: [z, y, x], the window's first voxel in the series, z counted in files from the first (file number less the first file's number), y and x in pixels of a plane. Default (extent - size_zyx) // 2 along each axis, the window centred. No file states where a label's window lies, so measure it on the pixels (README) and give the numbers as the reason; the error for a window that leaves the series gives the range that fits. Refused on a stack, which has no place of its own"}
+  count: {type: int, required: false, doc: "series only: the number of files the urls must stand for, from a complete listing, so that a changed listing fails at open instead of moving the window. Without it the count is whatever the urls match; reason required in binding"}
+  threshold: {type: int, required: false, doc: "stack only: the array is 1 where the stored value is at least this and 0 elsewhere (uint8), for a mask stored with soft edges (0, 255 and a few values between). Without it the stored values are presented as they are. Choose it from what the record says of the values; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [empiar-10563-placenta-micro-ct-segmentation]
+supersedes: null

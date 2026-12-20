@@ -1,0 +1,9 @@
+name: tiff-movie-pages-i1245
+spec_version: 1
+summary: "A multi-page TIFF or BigTIFF movie as one array with a t axis (tyx; tyxc for pages with samples): every page of the one file (a plain URL or a zip member) is one frame, in page order, in the file's dtype. A file of uncompressed pages whose IFDs are evenly spaced (what ScanImage and other recording software write) is read by range and never whole: four IFDs give the frame count, and a read fetches the rows it asks for of the one frame it names, each frame's IFD checked against the spacing, the first page's layout and, in a ScanImage file, its frame number. Any other file (compressed pages, uneven IFDs, a deflated zip member) is staged whole with io.fetch and read locally. Refuses a file that says its pages are channels or z planes (ImageJ, OME, tifffile shape, ScanImage channelSave / numSlices). Voxel size from OME, ImageJ or ScanImage's resolution tags. No params."
+formats: [tiff]
+containers: [http, zip]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [figshare-27854442-cellpose3-two-photon-denoising]
+supersedes: tiff-pages-staged-frame-i853

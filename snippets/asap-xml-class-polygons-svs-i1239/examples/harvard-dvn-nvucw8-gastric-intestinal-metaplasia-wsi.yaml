@@ -1,0 +1,57 @@
+record: harvard-dvn-nvucw8-gastric-intestinal-metaplasia-wsi
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: wsi-czi-svs-rgb
+  urls:
+  - https://dataverse.harvard.edu/api/access/datafile/11787595
+  params: {}
+labels:
+- snippet: asap-xml-class-polygons-svs-i1239
+  urls:
+  - https://dataverse.harvard.edu/api/access/datafile/11787595
+  - https://dataverse.harvard.edu/api/access/datafile/11800015
+  params:
+    classes: [1, 2, 3, 4, 5, IM]
+  pairs_with: 0
+  label_key: manual_gt-intestinal_metaplasia-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  raw, the draft's: U140.svs (record technical.sample.urls[0]) is an Aperio SVS, page 0 29416x41740x3 uint8 in
+  256x256 JPEG 2000 tiles; wsi-czi-svs-rgb reads it as cyx uint8 [3, 29416, 41740], 265.018 nm from the
+  header's MPP = 0.265018 (the record keeps voxel_size_nm null because the documented 0.255 um does not fit
+  every slide's header)
+- >-
+  label with asap-xml-class-polygons-svs-i1239 instead of the draft's aperio-xml-class-regions-svs-i722, which
+  reads Aperio ImageScope XML and refuses this file (root <ASAP_Annotations>). urls are the slide and its
+  annotation file U140.xml (sample.urls[1], paired by stem as the dataset documents): the XML states no image
+  size, so the snippet reads the first page's tags of the SVS for the grid and the MPP and never a pixel. The
+  label is yx uint8 [29416, 41740], the raw's grid, 265.018 nm as the raw
+- >-
+  classes [1, 2, 3, 4, 5, IM] in place of the draft's [IM], which does not open: every Name the file has must
+  be listed, and U140.xml has '1' (1 polygon), '2' (1), '3' (1), '4' (2), '5' (1) and 'IM' (5), all Type
+  Polygon with PartOfGroup None. The dataset's description gives their meaning: 1 to 5 outline the glandular
+  tissue of the five biopsies by stomach site (1 lesser curvature of the antrum, 2 greater curvature of the
+  antrum, 3 incisura angularis, 4 lesser curvature of the body, 5 greater curvature of the body) and IM marks
+  the regions annotated as intestinal metaplasia. So ids 1 to 5 are the site of annotated tissue without
+  metaplasia, id 6 is intestinal metaplasia, and 0 is everything outside the outlines (glass and the tissue
+  that was not outlined). The 165 annotation files read of the dataset's 261 use these six names and no other,
+  so this list binds them unchanged
+- >-
+  overlap: the IM polygons are drawn inside the numbered ones (U140: 99.8% of the IM pixels lie in region 3 or
+  4), and the later entry of classes keeps the pixel, so IM is listed last and is not painted over by the
+  region it lies in. [[1, 2, 3, 4, 5], IM] would give 1 = outlined tissue without metaplasia and 2 =
+  metaplasia; the six ids are kept because the dataset sorts its own patches by region as well
+- >-
+  checked on the slide: full-resolution pixels per id 1 to 6 are 24,467,951, 28,820,456, 18,140,539,
+  17,650,443, 12,053,137 and 13,929,810 (9.37% of the slide labelled), and each name's filled union equals the
+  sum of its polygons' areas to within 0.003%. Against the slide's own 1/16 page, 17.9% of the labelled pixels
+  are glass and 96.4% of the unlabelled ones; with the label mirrored in x, in y or in both, 83.2%, 64.4% and
+  73.2% of the labelled pixels are glass. Drawn over that page, outlines 1 to 5 follow the mucosa of the five
+  biopsies in reading order and the IM outlines lie inside biopsies 3 and 4
+- >-
+  label_key manual_gt-intestinal_metaplasia-semantic and segmentation_type semantic, the draft's: the outlines
+  were drawn by hand by a pathologist in ASAP (annotations.source manual) and are filled as class ids. The
+  label is as coarse as the outlines: the dataset says the IM regions hold stroma and surrounding tissue as
+  well as metaplastic glands

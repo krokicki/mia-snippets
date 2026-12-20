@@ -1,0 +1,51 @@
+record: kaggle-lithos-petrography-thin-section-grains
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # raw 0: the 105,802 plane-polarized patches, zcyx (105802, 3, 256, 256) uint8, one patch per z plane in member-name order
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/paolaruizpuentes/lithos-dataset"]
+    params: {glob: "LITHOS_DATASET_P/LITHOS_DATASET/GMAS_LOTE*/*/*/ppl-0.png", count: 105802}
+  # raw 1: the cross-polarized patches of the same 105,802 folders, in the same order
+  - snippet: jpeg-png-zip-rgb-glob
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/paolaruizpuentes/lithos-dataset"]
+    params: {glob: "LITHOS_DATASET_P/LITHOS_DATASET/GMAS_LOTE*/*/*/xpl-0.png", count: 105802}
+labels:
+  # the class of the grain each patch of raw 0 is centred on: zyx (105802, 256, 256) uint8, plane k filled with the id
+  # of the Multiclass_label_name in the center_component.csv of patch k's folder
+  - snippet: csv-sidecar-class-jpeg-png-zip-glob-i1267
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/paolaruizpuentes/lithos-dataset"]
+    params:
+      glob: "LITHOS_DATASET_P/LITHOS_DATASET/GMAS_LOTE*/*/*/ppl-0.png"
+      count: 105802
+      sidecar: center_component.csv
+      class_column: Multiclass_label_name
+      classes: {Monocrystalline: 1, Rock fragment: 2, Polycrystalline: 3, Feldspar: 4, Orthoclase: 5, Quartz: 6, Plagioclase: 7, Foraminifer: 8, Fossil fragment: 9, Opaque: 10, Amphibole: 11, Calcareous fossil: 12, Red algae: 13, Mica: 14, Calcite: 15, Muscovite: 16, Heavy mineral: 17, Coral: 18, Hornblende: 19, Microcline: 20, Pyroxene: 21, Biotite: 22, Dolomite: 23, Echinoderm: 24, Sanidine: 25, Olivine: 26, Intraclast: 27, Crystalline mosaic: 28, Other: 29}
+    pairs_with: 0
+    label_key: manual_gt-mineral_grain-semantic
+    segmentation_type: semantic
+  # the same class over raw 1: a folder's table is the grain of both of its pictures
+  - snippet: csv-sidecar-class-jpeg-png-zip-glob-i1267
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/paolaruizpuentes/lithos-dataset"]
+    params:
+      glob: "LITHOS_DATASET_P/LITHOS_DATASET/GMAS_LOTE*/*/*/xpl-0.png"
+      count: 105802
+      sidecar: center_component.csv
+      class_column: Multiclass_label_name
+      classes: {Monocrystalline: 1, Rock fragment: 2, Polycrystalline: 3, Feldspar: 4, Orthoclase: 5, Quartz: 6, Plagioclase: 7, Foraminifer: 8, Fossil fragment: 9, Opaque: 10, Amphibole: 11, Calcareous fossil: 12, Red algae: 13, Mica: 14, Calcite: 15, Muscovite: 16, Heavy mineral: 17, Coral: 18, Hornblende: 19, Microcline: 20, Pyroxene: 21, Biotite: 22, Dolomite: 23, Echinoderm: 24, Sanidine: 25, Olivine: 26, Intraclast: 27, Crystalline mosaic: 28, Other: 29}
+    pairs_with: 1
+    label_key: manual_gt-mineral_grain-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (unchanged from the draft, which passes smoke): glob per polarization from the record's path_pattern; count 105802 from the zip's directory, which holds 317,408 files: 105,802 ppl-0.png, 105,802 xpl-0.png and 105,802 center_component.csv in 105,802 folders LITHOS_DATASET_P/LITHOS_DATASET/GMAS_LOTE/<section>/<patch>/ (61,317) and .../GMAS_LOTE2/<section>/<patch>/ (44,485), 580 sections, plus the two Fold tables at the root. Every folder holds exactly these three files. R, G, B as the c axis: record axes yxs, 256x256x3 uint8; z is a patch's place among the member names sorted as strings, not a depth (record dimensionality 2D). The headers of all 211,604 PNGs were read from a download of the zip: every one is 256x256, 8 bit, colour type 2 (RGB), not interlaced"
+  - "label: csv-sidecar-class-jpeg-png-zip-glob-i1267 instead of the draft's jpeg-png-zip-folder-class-glob-i945, which takes the class from the name of a picture's folder; here the folder's name is the patch number and the class is in the one-row center_component.csv of the folder. The label takes the raw's url, glob and count, so plane k is the class of picture k"
+  - "sidecar center_component.csv: the one table each patch folder holds (beside the 105,802 ppl-0.png, their folders hold 'center_component.csv' (105802 pictures) and 'xpl-0.png' (105802 pictures)). All 105,802 were read from the download: each has the header Multiclass_label_name, Multiclass_label, Binary_label_name, Binary_label, major-axis, minor-axis, x_annot, y_annot, x_inter, y_inter, path_1, path_2 and exactly one row"
+  - "class_column Multiclass_label_name: the finest class the tables hold, which the record's label array describes. Binary_label_name (Quartz / Non-Quartz) is not bound: it is a function of this class (Quartz = Monocrystalline, Polycrystalline and Quartz, 54,867 patches; Non-Quartz = the 26 others, 50,935), so it says nothing more"
+  - "classes: the 29 names the 105,802 tables hold, each with the table's own Multiclass_label plus 1, because the deposit numbers Monocrystalline 0 and 0 is 'no class' to the harness (the issue's Olivine: 25 is the deposit's number; it is 26 here). Name and number agree in every table: one number per name, 0 to 28. The record says 25 minerals; the files hold 29 classes, among them fossils, rock fragments and 'Other'. Patches per id (the same for both labels): 1 Monocrystalline 29,879; 2 Rock fragment 23,131; 3 Polycrystalline 17,702; 4 Feldspar 10,198; 5 Orthoclase 203; 6 Quartz 7,286; 7 Plagioclase 3,488; 8 Foraminifer 2,618; 9 Fossil fragment 1,569; 10 Opaque 216; 11 Amphibole 1,160; 12 Calcareous fossil 1,018; 13 Red algae 1,001; 14 Mica 793; 15 Calcite 667; 16 Muscovite 303; 17 Heavy mineral 563; 18 Coral 543; 19 Hornblende 311; 20 Microcline 219; 21 Pyroxene 440; 22 Biotite 203; 23 Dolomite 376; 24 Echinoderm 251; 25 Sanidine 206; 26 Olivine 190; 27 Intraclast 156; 28 Crystalline mosaic 253; 29 Other 859. The mapping is complete, so no plane raises for a name without an id: every plane of both labels was read through the snippet from the download and holds its table's number plus 1"
+  - "a second label, for raw 1 (not in the draft): the table of a folder describes the grain that both the folder's ppl-0.png and its xpl-0.png are centred on, so the cross-polarized patches have the same class, read with their own glob so that plane k of the label is picture k of raw 1. Without it half of the crops would have no label"
+  - "the label is one class of the whole patch, painted over all of its 256x256 pixels; it outlines nothing. The tables' points and paths cannot be placed: x_annot / y_annot and x_inter / y_inter are in pixels of the whole thin-section image (e.g. 4354.8, 3407.9), which is not in the release, and path_1 / path_2 are vector paths in normalized coordinates (e.g. M0.1676,0.1686L0.1740,0.1311), not patch pixels"
+  - "label_key manual_gt-mineral_grain-semantic, as in the draft: annotations.source manual; class from the record's 'expert-annotated mineral grains'; semantic because class ids are painted over the patch"
+  - "Fold1_complete_info_allclasses.csv and Fold2_complete_info_allclasses.csv are not read: each has the one column Sec_patch (52,792 and 53,010 rows, e.g. GMAS_LOTE/10/1/ppl-0.png) and no class, contrary to the record's layout; together they name each of the 105,802 patches once, the authors' two folds. Both folds are in each raw"
+  - "voxel size: all arrays report None (the PNGs carry no pixel size); the record states 3500 nm, the files state none"
+  - "smoke warns 'label 0/1: dtype uint8 is not the record's [unknown]': the record describes the label as a CSV with dtype unknown; the snippet presents the class as uint8 ids"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

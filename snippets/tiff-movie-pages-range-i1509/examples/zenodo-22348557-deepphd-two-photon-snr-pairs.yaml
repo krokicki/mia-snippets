@@ -1,0 +1,62 @@
+record: zenodo-22348557-deepphd-two-photon-snr-pairs
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: c45ad3513ff14748d2c8252e7767d1ce4310463e
+raw:
+- snippet: tiff-movie-pages-range-i1509
+  params: {}
+  urls:
+  - https://zenodo.org/api/records/22348557/files/Neutrophil-04_0.30power_zoom3.0_10Hz_lowSNR.tif/content
+- snippet: tiff-movie-pages-range-i1509
+  params: {}
+  urls:
+  - https://zenodo.org/api/records/22348557/files/Neutrophil-04_0.30power_zoom3.0_10Hz_highSNR.tif/content
+- snippet: tiff-movie-pages-range-i1509
+  params: {}
+  urls:
+  - https://zenodo.org/api/records/22348557/files/Neuropil-01_GCaMP6f_500umFOV_66mWpower_40umdepth_30Hz_lowSNR_MCRound1.tif/content
+- snippet: tiff-movie-pages-range-i1509
+  params: {}
+  urls:
+  - https://zenodo.org/api/records/22348557/files/Neuropil-01_GCaMP6f_500umFOV_66mWpower_40umdepth_30Hz_highSNR_MCRound1.tif/content
+- snippet: tiff-movie-pages-range-i1509
+  params: {}
+  urls:
+  - https://zenodo.org/api/records/22348557/files/Spine-4_GCaMP6f_zoom4.5_115mWpower_40umdepth_30Hz_1024x512_ref_lowSNR.tif/content
+- snippet: tiff-movie-pages-range-i1509
+  params: {}
+  urls:
+  - https://zenodo.org/api/records/22348557/files/Spine-4_GCaMP6f_zoom4.5_115mWpower_40umdepth_30Hz_1024x512_ref_highSNR.tif/content
+- snippet: tiff-movie-pages-range-i1509
+  params: {}
+  urls:
+  - https://zenodo.org/api/records/22348557/files/Zebrafish-02-zoom1.6_40%25power_global_lowSNR_MCRound1.tif/content
+- snippet: tiff-movie-pages-range-i1509
+  params: {}
+  urls:
+  - https://zenodo.org/api/records/22348557/files/Zebrafish-02-zoom1.6_40%25power_global_highSNR_MCRound1.tif/content
+labels: []
+reasons:
+- 'snippet tiff-movie-pages-range-i1509: the record is 2D+t (imaging.dimensionality; technical.arrays axes tyx)
+  and each file is one multi-page TIFF movie with one frame per page, so each is bound whole as one array with
+  a t axis (tyx), every frame in it, frame i being page i of the file. The draft''s tiff-timelapse-stacks-http-glob-i938
+  presented the frames as z planes (zyx). The pages are uncompressed and each file is 1.5 to 5.3 GB, so the
+  snippet reads by range and stages nothing.'
+- 'no params: the snippet has none. The Neutrophil files are ImageJ stacks whose header names the pages frames
+  (ImageJ=1.53c, images=2960, frames=2960) and whose page labels count the times up with the pages (t:31/3020
+  ... t:2990/3020, the same in the lowSNR and the highSNR file). The Neuropil, Spine and Zebrafish files are
+  plain TIFFs without a description; that their pages are frames is the record''s statement (axes tyx, 30 Hz in
+  the names, MCRound1: motion corrected movies).'
+- 'no labels: the record has no masks. The pairs are restoration pairs, so the lowSNR movie (role raw) and its
+  highSNR counterpart (role target) are both listed under raw, the two files of a pair one after the other:
+  raw 0/1 Neutrophil-04, 2/3 Neuropil-01 66 mW, 4/5 Spine-4, 6/7 Zebrafish-02. The two files of a pair share
+  their name but for lowSNR/highSNR and have the same number of pages of the same size (2960 x 512 x 512,
+  6500 x 490 x 490, 6500 x 432 x 944, 9800 x 400 x 479), frame i of one being frame i of the other.'
+- 'urls: one pair of each of the four subsets, eight of the deposit''s 30 movies (15 pairs). The record gives
+  exact URLs for the Neutrophil-04 pair only and the pattern https://zenodo.org/api/records/22348557/files/<name>/content
+  for the rest; the other names are those of the Zenodo file listing of record 22348557 (https://zenodo.org/api/records/22348557,
+  36 files, as the record''s layout tree counts them). The remaining 11 pairs (Neuropil-01 82 mW, -03, -04, -05,
+  -06 50 mW and 66 mW, -07 66 mW and 82 mW, -08 82 mW and 99 mW, Neutrophil-01) are bound the same way.'
+- 'Zebrafish urls: the file name holds a percent sign (..._40%power_global_...), written %25 in the url; zenodo.org
+  answers 400 to the bare name.'
+- 'dtype: the Zebrafish movies are int16 (SampleFormat 2), as the record''s notes say, where its arrays give
+  uint16 for the Neutrophil-04 sample; the snippet presents each file''s own dtype.'

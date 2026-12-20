@@ -1,0 +1,9 @@
+name: tiff-movie-pages-range-i1509
+spec_version: 1
+summary: "One multi-page TIFF movie at a plain http URL (any name: Zenodo's .../files/<name>/content) as one array with a t axis (tyx), every page a frame, in page order, in the file's dtype, read by range and never staged (1.5 to 5.3 GB movies of 2,960 to 9,800 pages). Classic TIFF or BigTIFF, either byte order, grey pages stored raw in strips; a last strip padded to the others' length is read. Two layouts, told apart by the second and third IFD: IFDs that lie together behind the pixels (an ImageJ stack) are all read at open and the pages counted against the header (images=N, frames=N; page labels t:31/3020 ... must count up); IFDs that lie beside their pages, evenly spaced (plain files of MATLAB pipelines: strips, IFD, strip tables, ...), are not walked: the spacing and the file's length give the page count, the IFD put last must be there and end the chain, and each read checks its frame's IFD (layout, link to the next) before it takes the rows from the offsets that IFD gives. A read asks for the rows it covers (access chunk). Pixel size from ImageJ's unit and resolution tags, else none. No params: that the pages of a file without a description are frames is the binding's statement, from the record. Refuses, with what the file is: ImageJ z or channel stacks and one-IFD stacks over 4 GB, OME-TIFF, tifffile shapes with other axes, compressed, tiled or colour pages, pages that differ, IFDs neither together nor evenly spaced, zip members, several urls."
+formats: [tiff]
+containers: [http]
+params: {}
+requires: [numpy]
+tested_on: [zenodo-22348557-deepphd-two-photon-snr-pairs]
+supersedes: tiff-pages-staged-frame-i853

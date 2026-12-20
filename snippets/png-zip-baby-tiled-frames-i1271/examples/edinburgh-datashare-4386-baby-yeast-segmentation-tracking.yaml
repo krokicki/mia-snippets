@@ -1,0 +1,50 @@
+record: edinburgh-datashare-4386-baby-yeast-segmentation-tracking
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: png-zip-baby-tiled-frames-i1271
+  urls:
+  - https://datashare.ed.ac.uk/server/api/core/bitstreams/191fa7e2-f9f3-4fa3-8575-33c111325f67/content::cnn_training_data/testing/images/Julian_evolve_high_quality_pos016_trap023_tp*.png
+  params: {}
+labels:
+- snippet: png-zip-baby-tiled-frames-i1271
+  urls:
+  - https://datashare.ed.ac.uk/server/api/core/bitstreams/191fa7e2-f9f3-4fa3-8575-33c111325f67/content::cnn_training_data/testing/labels/Julian_evolve_high_quality_pos016_trap023_tp*.png
+  params:
+    images:
+    - https://datashare.ed.ac.uk/server/api/core/bitstreams/191fa7e2-f9f3-4fa3-8575-33c111325f67/content::cnn_training_data/testing/images/Julian_evolve_high_quality_pos016_trap023_tp*.png
+  pairs_with: 0
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+reasons:
+- 'snippet png-zip-baby-tiled-frames-i1271 for raw and label, replacing the draft''s png-zip-canvas-glob-krokicki-73:
+  that reader presents the 5 time points as z planes with each file''s Z-section tiles left side by side (81x405)
+  and cannot place the 81x162 label files. This one unpacks each file''s tiles with the JSON in its PNG Description
+  text chunk (tilesize, ntiles, layout), read from every file, so canvas and count are no longer params.'
+- 'urls: the glob cnn_training_data/testing/images/Julian_evolve_high_quality_pos016_trap023_tp*.png (from the
+  draft) matches the 5 members tp0107..tp0111 of one trap, the trap of the record''s sample file. The snippet
+  orders the frames by the number after _tp in the member name and refuses a glob that matches more than one trap.
+  The label''s glob is the same with labels/ for images/: the record pairs an image and its outlines by the same
+  file name in the two folders.'
+- 'raw: tzyx [5, 5, 81, 81] uint16: t = the 5 time points, z = the 5 bright-field Z-section tiles of each file
+  (Description: tilesize [81, 81], ntiles 5, layout [1, 5]; file 81x405, as the record says), stored values.
+  Voxel size y, x 263 nm from the Description''s pixel_size 0.263 um; the files state no z spacing.'
+- 'label, params.images = the raw''s urls: the outline files hold one tile per cell and are drawn once per frame,
+  so they do not say how many Z-sections a frame has. The snippet takes that from the image series, checks from
+  the names that outlines and images are the same trap and time points (tp 107..111 on both sides), and presents
+  the frame''s plane of ids at each of the 5 sections: tzyx [5, 5, 81, 81], the raw''s grid, as a label must be.
+  The same ids at every z are the 2D annotation repeated, not a 3D segmentation.'
+- 'label values: each file has 2 tiles with cellLabels [1, 12] in all five frames (buds [12, 0]: cell 12 is the
+  bud of cell 1); the snippet fills each outline and writes the cellLabels entry as the id, so a plane holds 0, 1
+  and 12. harness describe --binding on frame 2: 2 ids (1 and 12) at every z, one connected component each,
+  fraction_nonzero 0.053.'
+- 'overlap left at the default (smallest): where filled cells share pixels the smaller cell gets them, so a bud
+  lying on its mother keeps its pixels. The files do not say which cell is on top.'
+- 'smoke warns ''label 0: dtype uint16 is not the record''s [uint8]'': the record describes the stored 0/255
+  outline tiles, the snippet returns instance ids and always uses uint16.'
+- 'label_key proofread-cell-instance (from the draft): annotations.source proofread; the masks mark yeast cells,
+  one outline tile per cell instance (record technical.arrays); merged to instance ids, so segmentation_type
+  instance.'
+- 'one trap of 145: the zip holds 145 traps (1,028 frames) in training/, validation/ and testing/, with tiles of
+  81x81 or 117x117; each is a further raw and label of the same form with its own glob. This binding is the
+  trap the record sampled.'

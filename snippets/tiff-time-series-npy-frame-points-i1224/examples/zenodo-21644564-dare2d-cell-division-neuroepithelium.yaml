@@ -1,0 +1,117 @@
+record: zenodo-21644564-dare2d-cell-division-neuroepithelium
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls: ["https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_1/MAX_Image_2_pos1_1_celldivisionlevel.tiff"]
+    params: {axes: tyx}
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls: ["https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_2/Image_3_t1-100-Z9_contrast_bis.tiff"]
+    params: {axes: tyx}
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls: ["https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_3/Image_1-Z9_contrast.tiff"]
+    params: {axes: tyx}
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls: ["https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_4/Image_2_3_4-pos2-1.tiff"]
+    params: {axes: tyx}
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls: ["https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_5/Image_6_pos1-ant-z8.tiff"]
+    params: {axes: tyx}
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls: ["https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_6/Image_6_pos2-post-z8.tiff"]
+    params: {axes: tyx}
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls: ["https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_7/siractinE2_14-03-23_1_ant_z9-celldivisionlevel.tiff"]
+    params: {axes: tyx}
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls: ["https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_8/siractinE2_14-03-23_1_post_z9-celldivisionlevel.tiff"]
+    params: {axes: tyx}
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls: ["https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_test/movie_M-z5.tif"]
+    params: {}
+labels:
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls:
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_1/division_position*.npy"
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_1/MAX_Image_2_pos1_1_celldivisionlevel.tiff"
+    params: {axes: tyx, outside: drop}
+    pairs_with: 0
+    label_key: manual_gt-cell_division-points
+    segmentation_type: instance
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls:
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_2/division_position*.npy"
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_2/Image_3_t1-100-Z9_contrast_bis.tiff"
+    params: {axes: tyx, outside: drop}
+    pairs_with: 1
+    label_key: manual_gt-cell_division-points
+    segmentation_type: instance
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls:
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_3/division_position*.npy"
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_3/Image_1-Z9_contrast.tiff"
+    params: {axes: tyx, outside: drop}
+    pairs_with: 2
+    label_key: manual_gt-cell_division-points
+    segmentation_type: instance
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls:
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_4/division_position*.npy"
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_4/Image_2_3_4-pos2-1.tiff"
+    params: {axes: tyx, outside: drop}
+    pairs_with: 3
+    label_key: manual_gt-cell_division-points
+    segmentation_type: instance
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls:
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_5/division_position*.npy"
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_5/Image_6_pos1-ant-z8.tiff"
+    params: {axes: tyx, outside: drop}
+    pairs_with: 4
+    label_key: manual_gt-cell_division-points
+    segmentation_type: instance
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls:
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_6/division_position*.npy"
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_6/Image_6_pos2-post-z8.tiff"
+    params: {axes: tyx, outside: drop}
+    pairs_with: 5
+    label_key: manual_gt-cell_division-points
+    segmentation_type: instance
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls:
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_7/division_position*.npy"
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_7/siractinE2_14-03-23_1_ant_z9-celldivisionlevel.tiff"
+    params: {axes: tyx, outside: drop}
+    pairs_with: 6
+    label_key: manual_gt-cell_division-points
+    segmentation_type: instance
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls:
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_8/division_position*.npy"
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_8/siractinE2_14-03-23_1_post_z9-celldivisionlevel.tiff"
+    params: {axes: tyx, missing: empty, outside: drop}
+    pairs_with: 7
+    label_key: manual_gt-cell_division-points
+    segmentation_type: instance
+  - snippet: tiff-time-series-npy-frame-points-i1224
+    urls:
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_test/division_position*.npy"
+      - "https://zenodo.org/records/21644564/files/data.zip::data/demo/neuroepithelium/set_test/movie_M-z5.tif"
+    params: {}
+    pairs_with: 8
+    label_key: manual_gt-cell_division-points
+    segmentation_type: instance
+reasons:
+  - "the record is 2D+t (imaging.dimensionality): each set's movie is one raw with a t axis and its per-frame point files one label with the same t, both by tiff-time-series-npy-frame-points-i1224, written for this issue; the draft's tiff-zip-member-timepoint-dtype-i1147 presents one time point and image-npy-zip-member reads a point file as an image."
+  - "one raw per set folder (set_1..set_8, set_test), each paired with that folder's division_position*.npy, as in the draft; the top-level test_siractinE2_14-03-23_1_post_z9-celldivisionlevel.tiff has no point files and is byte for byte set_8's movie (the zip's directory gives both 58,729,642 bytes and CRC 738f75e7), so it is left unbound."
+  - "raw axes tyx for set_1..set_8: these eight TIFFs are plain multi-page stacks written by tifffile (description {\"shape\": [33, 768, 768]}, tifffile axes QYX), which name no axis for their pages. They are frames: the record says 2D+t, each folder has one point file per page numbered by frame (33 files for set_1's 33 pages, 100, 84, 100, 186, 186, 56; set_8 has 55 for 56), and the points of file N lie on dividing cells in page N (below). set_test/movie_M-z5.tif is an ImageJ stack with frames=11 (tifffile TYX), so it needs no param."
+  - "label urls: the folder's glob and the movie the raw reads, whose header gives the label its frames, rows and columns. The label's axes param is its raw's."
+  - "frame order: a file's frame is the number in its name (0-based), not the glob's order (division_position0, 1, 10, 11, ..., 2). Checked: in all 811 files the third column equals that number, and on the pixels the 15 x 15 neighbourhood of the points is flattest on page N (standard deviation 8.6 on N against 11.7 on N - 1 and 9.2 on N + 1 for set_8; N is the lowest in eight of the nine sets, and set_2 does not tell N from N - 1, 21.4 on both)."
+  - "columns: a row is [row, column, frame] (y first). Settled on the pixels: the deposit's convertomask3.m reads column 1 as x and column 2 as y and then transposes the mask, which puts column 1 on the rows. With column 1 as the row the points lie in the dark interior of rounded dividing cells, in pairs, one in each daughter cell: the 15 x 15 mean around them is a quarter to a half of that at random places in every one of the nine sets (set_1: 15.8 against 33.8); with the columns swapped it is that of random places (set_1: 34.7). In set_3 and set_4 no first column falls in the first eighth of the range, where the first rows of those movies hold no tissue."
+  - "missing empty for set_8: its files are numbered 1..55 and the movie has 56 frames, so frame 0 has no file. In set_1..set_7 the file of frame 0 exists and is empty (no division is marked on a first frame), and set_8's other empty frames (25, 36) have empty files; frame 0 is presented without points. The files are not shifted down a frame: see frame order."
+  - "outside drop for set_1..set_8: 103 of the 10,364 points lie up to 20 pixels past a border of their frame (13, 4, 3, 9, 39, 20, 9 and 6 in set_1..set_8; none in set_test), clicks on cells cut by the edge. They are on no pixel and are left unmarked, as convertomask3.m leaves them out; the other points keep their row numbers."
+  - "label_key manual_gt-cell_division-points, unchanged from the draft: annotations.source manual; the points mark cell divisions; encoding points-table -> points. segmentation_type instance: a marked pixel holds the 1-based row number of its point in its frame's file (the files carry no ids, and the numbers start again on every frame)."
+  - "a point marks one pixel: the files give positions and no extent (convertomask3.m draws a disc of radius 7 pixels around each for the deposit's own masks). Coordinates are taken as 0-based pixel indices, as numpy wrote them; whether the annotation tool counted from 1 cannot be told from the files (values of 0 and of the frame's size both occur) and is one pixel either way."
+  - "voxel size: the TIFFs state none (set_1..set_8 have no unit, set_test's ImageJ header none), so the arrays report None and the record's 1200 nm stands."
+  - "the label dtype warning is expected: the record gives the point files' dtype (int64, the table's columns); the painted ids are uint16."

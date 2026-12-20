@@ -1,0 +1,101 @@
+record: empiar-11695-cal51-organelle-fib-sem
+record_commit: 1a38c86f8e8ec66da9195a58ece638a7334e1d34
+snippets_commit: 417e3ccc371cad125a2f7e75a0eba3f9b156db38
+raw:
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleA_Cal51_wt/2_PreprocessedAIVEinputs/A1_CLAHE_PREPROC.tif
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleB_Cal51_PEX26ko/2_PreprocessedAIVEinputs/B1_CLAHE_PREPROC.tif
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleC_Cal51_GOLGA5KO/2_PreprocessedAIVEinputs/C1_CLAHE_PREPROC.tif
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleD_Cal51_GOLGA8MKO/2_PreprocessedAIVEinputs/D1_CLAHE_PREPROC.tif
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleE_Cal51_SEC61A2KO/2_PreprocessedAIVEinputs/E1_CLAHE_PREPROC.tif
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleF_Cal51_SEC62KO/2_PreprocessedAIVEinputs/F1_CLAHE_PREPROC.tif
+labels:
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleA_Cal51_wt/2_PreprocessedAIVEinputs/A1_ClassIDLabels_Final.tif
+  pairs_with: 0
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleB_Cal51_PEX26ko/2_PreprocessedAIVEinputs/B1_ClassIDLabels_Final.tif
+  pairs_with: 1
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleC_Cal51_GOLGA5KO/2_PreprocessedAIVEinputs/C1_ClassIDLabels_Final.tif
+  pairs_with: 2
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleD_Cal51_GOLGA8MKO/2_PreprocessedAIVEinputs/D1_ClassIDLabels_Final.tif
+  pairs_with: 3
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleE_Cal51_SEC61A2KO/2_PreprocessedAIVEinputs/E1_ClassIDLabels_Final.tif
+  pairs_with: 4
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-retry-i1664
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleF_Cal51_SEC62KO/2_PreprocessedAIVEinputs/F1_ClassIDLabels_Final.tif
+  pairs_with: 5
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+reasons:
+- 'Raw is the record''s second raw array, Sample*/2_PreprocessedAIVEinputs/*1_CLAHE_PREPROC.tif (zyx uint8, one
+  array per sample A-F); each label *1_ClassIDLabels_Final.tif pairs with the raw of its own sample (record: same-grid;
+  the shapes are equal in smoke).'
+- 'label_key auto_pred-organelle-semantic: annotations.source automatic, encoding semantic-ids, the masks mark organelle
+  classes (annotations.types organelle); segmentation_type semantic.'
+- 'tiff-imagej-zstack-range-retry-i1664 for all twelve arrays, in place of the draft''s tiff-series-glob: each url
+  is one ImageJ z stack (classic big-endian TIFF, uint8, uncompressed, one strip a page, 1.6-2.4 GB), on ftp.ebi.ac.uk,
+  which ended a stage job on the earlier binding with ''ProxyError: 502 Bad Gateway'' after 935 s. tiff-series-glob
+  gives up after 4 tries and decodes a whole 3.4-3.9 MB page for every patch; this snippet reads only the rows a
+  read covers and tries each step that makes requests 8 times over more than three minutes.'
+- 'No params: the snippet has none. z is the ImageJ header''s images=N / slices=N of page 0''s description, counted
+  against the file''s IFDs and its size at open (A 598, B 520, C 527, D 502, E 528, F 654 pages); the record gives
+  the page count for sample A only (598).'
+- 'Labels of D, E, F: D1_ClassIDLabels_Final.tif has 502 pages (ImageJ images=502, size 1,698,687,139 = 502 x 1158
+  x 2922 + 81,787 bytes of header and IFDs). The earlier ''tifffile axes ZYX (502, 1158, 2922), 1 pages in 1 series''
+  was a request lost in the IFD walk of a reader that let tifffile end the page list there; this snippet walks the
+  IFDs itself, retries the request, and compares the number of pages with the header''s and the file''s size, walking
+  again when they differ. The label''s Info text (IJMetadata tag) quotes an older header, images=511 slices=511
+  unit=nm spacing=10.0; it is not read.'
+- 'Not bound: 1_RawUnprocessedFrames (another grid, 3.372 nm, crop offset not stored, no label on it); *.Mitos.tif_FILLED.tif
+  (encoding unknown in the record); MATTER/MEMBS_MLpredictions and RegisteredScaledInvertedCropped (not in the record''s
+  arrays).'
+- 'Class ids are not comparable across samples: the id outside the cell is 7 in D, 8 in E, 11 in F, each sample''s
+  ClassIDs.txt orders names differently and the record leaves classes null; one label_key joins ids that do not
+  mean the same structure.'
+- 'Voxel size of the bound arrays is 6.745 x 6.745 x 10 nm, which the snippet reports for each raw from its ImageJ
+  calibration (unit=nm, spacing=10.0, XResolution 0.148262 px/nm), not the record''s imaging.voxel_size_nm 3.372,
+  which describes the unbound raw frames. The labels state unit=inch (XResolution 0.003765) and no spacing, so the
+  snippet reports None for them; they lie on their raw''s grid (record: same-grid).'

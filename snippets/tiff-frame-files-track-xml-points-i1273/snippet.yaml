@@ -1,0 +1,9 @@
+name: tiff-frame-files-track-xml-points-i1273
+spec_version: 1
+summary: "A 2D time series kept as one single-page grey TIFF per frame (plain or OME-TIFF, zip members or an HTTP directory chosen by glob, or plain urls) as ONE array with a t axis, tyx, and the particle tracks of such a series as points on the same tyx grid. The urls decide what is read. The frame files alone: the raw, frame i being the file with the i-th lowest number in its name, compared as a number - the names of one series differ in exactly one run of digits (frame0051.tif, image_020.tif, '<S> snr 7 density low t000 z0.tif'), a first number other than 0 and gaps are kept in order, and names of several patterns, with several changing numbers or with one number twice raise. The frames have one height, width and dtype, read as stored; access is plane, one file a frame. One track .xml and the frame files: the label, uint32 tyx on the frames' grid, every <detection t x y z/> marking the pixel nearest its position (a pixel's centre is at its index) with its track's id, the 1-based place of its <particle> in the document. Two documents are read, told apart by the root element: <root><TrackContestISBI2012> (ISBI 2012 Particle Tracking Challenge ground truth), whose t is the number in a frame's file name, and <Tracks> (TrackMate's track export), whose t counts the frames from 0 whatever number the first file has, and whose positions count pixels where the frames state no calibration (resolution 1 or 0; spaceUnits blank or, on such frames, 'cm'). No params."
+formats: [tiff, ome-tiff, other]
+containers: [zip, http]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-14043236-subvfi-subcellular-timelapse]
+supersedes: null

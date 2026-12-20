@@ -1,0 +1,81 @@
+record: s-biad4129-nmibc-nerve-vessel-multiplex-if
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 6d5696ff9be7cf3223a38d220c62eb0f67659662
+raw:
+- snippet: qptiff-channels-canvas-range-glob-i1370
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/129/S-BIAD4129/Files/unmixed_multicomponent_images/::*_component_data.tif
+  params:
+    canvas:
+    - 2416
+    - 2416
+    suffix: _component_data.tif
+labels:
+- snippet: tiff-zip-channel-canvas-glob-i479
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/129/S-BIAD4129/Files/segmentation_masks/nerve_analysis/::*_binary_seg_maps.tif
+  params:
+    canvas:
+    - 2416
+    - 2416
+    channel: 1
+    suffix: _binary_seg_maps.tif
+  pairs_with: 0
+  label_key: auto_pred-nerve-instance
+  segmentation_type: instance
+- snippet: tiff-zip-channel-canvas-glob-i479
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/129/S-BIAD4129/Files/segmentation_masks/vessel_analysis/::*_binary_seg_maps.tif
+  params:
+    canvas:
+    - 2416
+    - 2416
+    channel: 1
+    suffix: _binary_seg_maps.tif
+  pairs_with: 0
+  label_key: auto_pred-blood_vessel-instance
+  segmentation_type: instance
+reasons:
+- 'Raw by qptiff-channels-canvas-range-glob-i1370: the 778 component files are QPTIFFs
+  of three sizes (58 of 2008x2008, 130 of 2216x2216, 590 of 2416x2416), each with
+  its 10 FullResolution channel pages, an RGB thumbnail and, in the two larger sizes,
+  10 ReducedResolution pages. tiff-channels-glob needs one shape per array and tiff-zip-channel-canvas-glob-i479
+  refuses a file of two tifffile series; this snippet reads the FullResolution pages
+  on a canvas, by range (a file is 100 to 260 MB).'
+- 'canvas [2416, 2416] on all three arrays: measured by opening the raw with this
+  snippet without canvas, which reads the header of every file (shape (778, 10, 2416,
+  2416), 816 MB, 138 s), and the same for both mask folders (the first IFD of all
+  778 files of each). One canvas for the three arrays centres a mask as its image:
+  both snippets put a file at row (2416 - h) // 2 and column (2416 - w) // 2.'
+- 'One array, not one per size: TMA01 holds 58 files of 2008x2008 and 17 of 2416x2416,
+  so no glob over the names splits it by shape (TMA02 is 2216x2216 throughout, TMA03,
+  05, 07, 11 and 16 are 2416x2416). The fill is 5% of the array.'
+- 'channel 1 on both labels: each mask TIFF has 2 pages (uint32, IYX; all 778 files
+  of both folders); the record says page 1 is the inForm tissue class map and page
+  2 the object ids, so the 0-based page 1 is the object segmentation.'
+- 'The tissue class map (page 0) is not bound: the record says its class names, order
+  and number vary per file (named in each page''s XML), so its values are not one
+  set of class ids across files.'
+- 'segmentation_type instance and label keys: annotations.source automatic -> auto_pred;
+  classes from the record (''PGP9.5+/SYP+ object (putative nerve)'' -> nerve, ''CD31+
+  object (putative vessel)'' -> blood_vessel); page 2 holds object ids -> instance.
+  harness describe --binding on 5 planes of each: 16 to 1120 nerve ids a plane with
+  a median of 1 component per id on every plane, 66 to 212 vessel ids with a median
+  of 1, 1, 1.5, 2 and 1 (some vessel objects are in several pieces).'
+- 'suffix on every array orders the planes by the core stem. The three listings hold
+  the same 778 stems, and sorted by the name without the suffix they are in the same
+  order, plane for plane (all 778 compared). pairs_suffix is not set: the raw lies
+  in another folder than the masks, so tiff-zip-channel-canvas-glob-i479 cannot derive
+  its urls.'
+- 'A mask has its raw''s height and width in all 778 files of both folders (first
+  IFD of every mask against its raw''s header, by stem), so a mask and its image are
+  centred alike. Checked on pixels on planes 0 (2008), 77 (2216) and 389 (2416): the
+  mean of CD31 inside the vessel objects (5.9, 2.8, 2.9 against 0.1 to 0.3 outside)
+  is highest with the label unshifted, among shifts of up to 8 pixels.'
+- 'The files have 10 channels against the record''s channels: 8: the 8 markers plus
+  DAPI and autofluorescence. Every file names them alike, in this order: PGP9.5 (Opal
+  480), CD31 (Opal 520), VACHT (Opal 540), VGLUT1 (Opal 570), TH (Opal 620), SYP (Opal
+  650), SP (Opal 690), panCK (Opal 780), DAPI, Autofluorescence.'
+- 'Pixel size 496.467 nm in y and x, from the files'' X/YResolution (4294967295/213231
+  pixels per cm, the same in all 778 files), against the record''s 500 nm. z is a
+  stack of independent cores and has no size.'

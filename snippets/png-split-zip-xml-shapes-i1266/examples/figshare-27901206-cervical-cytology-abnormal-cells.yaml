@@ -1,0 +1,45 @@
+record: figshare-27901206-cervical-cytology-abnormal-cells
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # the 8,037 images, (8037, 3, 2048, 2048) uint8
+  - snippet: png-split-zip-xml-shapes-i1266
+    urls: &urls      # JPEGImages.z01 .. .z15 in part order, then JPEGImages.zip, then Annotations.zip
+      - https://ndownloader.figshare.com/files/50860002
+      - https://ndownloader.figshare.com/files/50860473
+      - https://ndownloader.figshare.com/files/50860620
+      - https://ndownloader.figshare.com/files/50861133
+      - https://ndownloader.figshare.com/files/50861139
+      - https://ndownloader.figshare.com/files/50861379
+      - https://ndownloader.figshare.com/files/50861145
+      - https://ndownloader.figshare.com/files/50861148
+      - https://ndownloader.figshare.com/files/50861412
+      - https://ndownloader.figshare.com/files/50861409
+      - https://ndownloader.figshare.com/files/50862234
+      - https://ndownloader.figshare.com/files/50862237
+      - https://ndownloader.figshare.com/files/50863353
+      - https://ndownloader.figshare.com/files/50863356
+      - https://ndownloader.figshare.com/files/50863779
+      - https://ndownloader.figshare.com/files/50859939
+      - https://ndownloader.figshare.com/files/51322541
+    params: {read: image, images: "JPEGImages/*.png", annotations: "anno_copy/*.xml"}
+labels:
+  # the shapes named abnormal, (8037, 2048, 2048) uint16
+  - snippet: png-split-zip-xml-shapes-i1266
+    urls: *urls
+    params: {read: label, images: "JPEGImages/*.png", annotations: "anno_copy/*.xml", classes: ["异常", "异常，菌群失调"]}
+    pairs_with: 0
+    label_key: manual_gt-abnormal_cell-instance
+    segmentation_type: instance
+reasons:
+  - "png-split-zip-xml-shapes-i1266 instead of the draft's jpeg-split-zip-mask-pairs-krokicki-277: the same split-zip transport, but the members are 8-bit RGB PNGs (277 decodes JPEG) and the labels are shapes in <doc> XMLs, not mask pictures. params.masks of the draft is params.annotations here, read mask is read label"
+  - "urls: the 15 parts .z01-.z15 in part order, then JPEGImages.zip (holds the directory), then Annotations.zip, as in the draft; names and ids checked again against the files list of https://api.figshare.com/v2/articles/27901206. Figshare ids are not in part order (z06 = 50861379 comes after z08 = 50861148; z09 = 50861412 after z10 = 50861409). The directory says 16 parts and members were read from parts 1, 2, 8 and 9"
+  - "images JPEGImages/*.png and annotations anno_copy/*.xml: the one folder of each zip, as the snippet's errors list them; the 8,037 PNGs and 8,037 XMLs pair by file stem with none left over, and every XML's <path> (<slide>\\<NNNN>.png) agrees with its name. Planes in the natural order of the stem, which for these names is also their order as text"
+  - "raw zcyx uint8, c = red, green, blue: the PNGs are 2048x2048 8-bit RGB (colour type 2, no alpha), read from the first file's header at open and checked on every file read; every XML's <size> says 2048x2048x3. z counts independent patches (record 2D), no time axis"
+  - "classes [异常, 异常，菌群失调]: THE XMLS HOLD SIX ITEM NAMES, not the one the record and the issue give. 异常 (abnormal) has 12,991 items in 7,506 files (98 of them written with a leading blank, which the snippet drops), and 3 items in 3 files are named 异常，菌群失调 (abnormal, flora imbalance): both are abnormal cells, the record's one class. Not drawn in this label: 滴虫 (trichomonas, 1,428 items in 405 files), 菌群失调 (flora imbalance, 1,309 in 183), 放线菌 (actinomyces, 32 in 28), 念珠菌 (candida, 30 in 20). NEEDS A HUMAN DECISION: whether those four are bound as further labels (one more label array each with its own classes and label_key); the deposit's description speaks of abnormal cells only, and the English names are the snippet author's reading of the Chinese"
+  - "label_key manual_gt-abnormal_cell-instance, segmentation_type instance, as in the draft: annotations.source manual; each <item> is one annotated cell or cell group, filled with its item number in its file (ids 1 to 23, 0 background). The shapes are not all boxes: of the 12,994 items drawn 11,942 are boxes, 1,026 polygons and 26 closed bezier curves, each filled as its own outline; the record's encoding boxes-table has no segmentation_type, so the filled shapes are instance ids by the draft's reasoning"
+  - "7,508 of the 8,037 label planes hold a shape; 529 are all 0 (files whose items are all of the other four names). 32 of the 12,994 items cover no pixel and draw nothing: 27 polygons of one or two corners, 3 boxes without height, 2 curves whose anchors coincide. Shapes overlap on 306 planes, where the smaller is on top; none is hidden whole. 752 of its boxes reach beyond the image, by up to 60 pixels, and are cut at its edge"
+  - "the XMLs hold 15,793 items in all; the record's 15,761 boxes is 32 fewer, and which 32 it leaves out could not be told"
+  - "voxel size: none. The snippet reports None (the PNGs' pHYs is 11,811 pixels per metre, 300 dpi, a print density) and the record's voxel_size_nm is null"
+  - "tested: harness smoke ok (11.7 MB); harness crop --n 4 made 4 crops (21.2 MB) whose previews show the boxes about cells; four images, 1654bj005_0021 after an ordinary one and two that cross a part's end among them, equal a PNG decoding written for the test; all 8,037 label planes equal a rasterisation written another way"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

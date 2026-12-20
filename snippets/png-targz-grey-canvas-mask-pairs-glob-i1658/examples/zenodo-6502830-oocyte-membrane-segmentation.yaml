@@ -1,0 +1,40 @@
+record: zenodo-6502830-oocyte-membrane-segmentation
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 8484a1255caaea56ce6cc39de73c741d87740bc0
+raw:
+  # raw 0: the 5,503 images that fit 512x512, each in the centre of a 512x512 plane; zyx (5503, 512, 512) uint8
+  - snippet: png-targz-grey-canvas-mask-pairs-glob-i1658
+    urls: ["https://zenodo.org/api/records/6502830/files/SegmentationCortex.tar.gz/content"]
+    params: {members: "SegmentationCortex/*/*/input/*.png", pair: ["/input/", "/mask/"], skip_unpaired: true, skip_not_grey: true, canvas: [512, 512], skip_larger: true, planes: 5503}
+  # raw 1: the 2,886 images that fit 768x768 but not 512x512, each in the centre of a 768x768 plane; zyx (2886, 768, 768) uint8
+  - snippet: png-targz-grey-canvas-mask-pairs-glob-i1658
+    urls: ["https://zenodo.org/api/records/6502830/files/SegmentationCortex.tar.gz/content"]
+    params: {members: "SegmentationCortex/*/*/input/*.png", pair: ["/input/", "/mask/"], skip_unpaired: true, skip_not_grey: true, canvas: [768, 768], skip_fitting: [512, 512], skip_larger: true, planes: 2886}
+labels:
+  # label 0: the masks of raw 0's images (the same path with /input/ replaced by /mask/), 0 and 1, each at its image's place; zyx (5503, 512, 512) uint8
+  - snippet: png-targz-grey-canvas-mask-pairs-glob-i1658
+    urls: ["https://zenodo.org/api/records/6502830/files/SegmentationCortex.tar.gz/content"]
+    params: {members: "SegmentationCortex/*/*/input/*.png", pair: ["/input/", "/mask/"], skip_unpaired: true, skip_not_grey: true, canvas: [512, 512], skip_larger: true, planes: 5503, threshold: 39}
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: binary
+  # label 1: the masks of raw 1's images, 0 and 1, each at its image's place; zyx (2886, 768, 768) uint8
+  - snippet: png-targz-grey-canvas-mask-pairs-glob-i1658
+    urls: ["https://zenodo.org/api/records/6502830/files/SegmentationCortex.tar.gz/content"]
+    params: {members: "SegmentationCortex/*/*/input/*.png", pair: ["/input/", "/mask/"], skip_unpaired: true, skip_not_grey: true, canvas: [768, 768], skip_fitting: [512, 512], skip_larger: true, planes: 2886, threshold: 39}
+    pairs_with: 1
+    label_key: unknown-cell-semantic
+    segmentation_type: binary
+reasons:
+  - "png-targz-grey-canvas-mask-pairs-glob-i1658 for the images and for their label, instead of the draft's png-targz-size-pairs-glob-krokicki-266: SegmentationCortex.tar.gz is one gzip tar (1,205,253,909 bytes) of 8,451 images as SegmentationCortex/<species>/<experiment>/input/<name>.png and 8,613 masks as .../mask/<name>.png in 20 folders, the images in 678 heights x widths. krokicki-266 gives one array per size, and png-targz-canvas-glob-krokicki-200 takes every match of a glob in name order, so its label gets the 164 masks that have no image. This snippet puts the images of differing size on one canvas and takes for the label the mask of each of the raw's images, in the raw's order, at the same place"
+  - "members SegmentationCortex/*/*/input/*.png and no count: the images of all 20 folders, the whole archive, instead of the draft's first folder (322 images). All arrays share one pass over the archive (1,205,253,909 bytes of the job's 5 GB, once per job)"
+  - "pair ['/input/', '/mask/']: an image's mask is the member of the same path with /input/ replaced by /mask/ (record alignment_notes). The whole path pairs them, so the 16 file names that occur in two folders are no ambiguity. Every image has a mask of its name; the 164 masks without an image (68 in mouse/exp2, 51 in human/clin2, 24 in mouse/exp2_test, 19 in sea_urchin/train, 1 each in human/clin1 and human/clin1_test) and the two .txt files in mask folders are in no array"
+  - "skip_unpaired true: 4 images of sea_urchin/train have a mask of another height x width than their own (e.g. the image 20x_PBS_01_1_MMStack_Pos0.ome-1.png is 367x367 and its mask 481x481), so the mask is not on the image's grid; nothing is resampled, and these 4 are left out of the raw and the label. A human should decide whether that is wanted"
+  - "skip_not_grey true: 55 images of human/clin1_test (ovo_40_t*.png) are 8 bit RGB whose samples differ on 0.16% of their pixels (a mark in colour on a grey image), and the snippet converts no colour, so they are left out of the raw and the label. The other 8,392 are read as one grey channel (record channels 1): 8,325 grey 8 bit PNGs as stored, and 67 palette PNGs of sea_urchin whose palettes are grey (a rising ramp from 0 to 204, or to 102 in 10 of the archive's 68) as the grey value the palette gives each pixel, which is what a PNG decoder shows, not the stored index"
+  - "two size classes instead of one array per size: raw 0 the 5,503 images that fit 512x512 (canvas [512, 512], skip_larger true), raw 1 the 2,886 that fit 768x768 but not 512x512 (canvas [768, 768], skip_fitting [512, 512], skip_larger true). The images are 136 to 1016 pixels high and 136 to 1264 wide (median 486x483). One canvas of 768x768 for all would be 60% fill; in the two classes 27% and 44% of the arrays is fill. Not bound: 3 images of human/clin1 larger than 768x768 (eovo_267_t1 772x823, eovo_88_t1 752x780, eovo_343_t1 1016x1264)"
+  - "the planes are padded: each image's pixels are unchanged in the centre of a plane of params.canvas, at row (H - h) // 2 and column (W - w) // 2, and the rest of the plane is fill 0 (the default), which is not data; the label is 0 there. A crop is a 256x256 window of a plane and may hold fill at its edge. A human should decide whether crops of this kind are wanted; nothing is cropped or resampled"
+  - "threshold 39 instead of the draft's 128: of the 8,613 masks, decoded from the downloaded archive, 8,325 hold 0 and 255, 46 hold 0 and 77 (42 in human/clin2, 2 in mouse/exp1, 2 in human/clin2_test), which a threshold of 128 would read as empty, and 242 (mouse/exp1) hold 0, 255 and values between along the outline (0.6% of their pixels). 39 is half of the lowest marking value, 77; against 128 it changes 0.11% of the pixels of the 242 smoothed masks and nothing else. The snippet raises at read on a mask whose values all lie below the threshold"
+  - "planes 5503 and 2886: the number of images each array holds, from the snippet's header scan and equal to a separate listing of the archive, so a changed archive fails at open instead of shifting z. z is the order of the member names as strings (species, experiment, file name), not depth and not time: each array is a stack of independent 2D images (record dimensionality 2D), so no t axis is presented, though many names carry a movie and frame number (movo_06_t133)"
+  - "label_key unknown-cell-semantic and segmentation_type binary (the draft's): annotations.source is mixed -> unknown; the masks are the filled oocyte, one component per plane, class cell; record encoding binary"
+  - "voxel size: the snippet reports None (the PNGs carry no calibration); the record gives 161.3 nm in x and y from the paper, for images of three species and several microscopes, so it may not hold for every folder"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,82 @@
+record: s-biad2275-mcf10a-optofgfr-erk-nuclei-tracking
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15RepStagePos1_Nuclei.tif
+  params: {}
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15RepStagePos2_Nuclei.tif
+  params: {}
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main20RepStagePos1_Nuclei.tif
+  params: {pages_are_frames: true}
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15RepStagePos1_ERK.tif
+  params: {}
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15RepStagePos2_ERK.tif
+  params: {}
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15RepStagePos1_OptoFGFR.tif
+  params: {pages_are_frames: true}
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15RepStagePos2_OptoFGFR.tif
+  params: {pages_are_frames: true}
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main20RepStagePos1_OptoFGFR.tif
+  params: {pages_are_frames: true}
+labels:
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15Rep_StagePos1_NucleiIDs.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15RepStagePos1_Nuclei.tif
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-nucleus-points
+  segmentation_type: instance
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15Rep_StagePos2_NucleiIDs.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main15RepStagePos2_Nuclei.tif
+  params: {}
+  pairs_with: 1
+  label_key: auto_pred-nucleus-points
+  segmentation_type: instance
+- snippet: tiff-imagej-movie-ilastik-track-points-i1257
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main20Rep_StagePos1_NucleiIDs.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/275/S-BIAD2275/Files/Main20RepStagePos1_Nuclei.tif
+  params: {}
+  pairs_with: 2
+  label_key: auto_pred-nucleus-points
+  segmentation_type: instance
+reasons:
+- 'The record is 2D+t: every movie is bound whole as one tyx array, frame i being page i of its file. The Main15Rep
+  Nuclei and ERK stacks say so themselves (ImageJ frames=1700, page labels t:1/1700 .. t:1700/1700 in page order),
+  so they need no param.'
+- 'pages_are_frames: true on the OptoFGFR stacks: their ImageJ header calls the pages slices (images=105, slices=105,
+  page labels slice:2, slice:8, ... in increasing order), but the study page describes every raw stack as a time-lapse
+  (record alignment_notes), so the pages are frames in page order. They are separate raws: 105 or 140 frames against
+  1700 or 2516 of the Nuclei stacks, with no documented frame mapping.'
+- 'pages_are_frames: true on the Main20Rep stacks: they carry no ImageJ header (little-endian, PackBits strips, an IFD
+  after every page), so nothing in the file says what a page is; the record and the study say time-lapse, and the
+  tracking table of Main20Rep StagePos1 has one frame per page (2516) and matches the pixels page by page (snippet
+  README).'
+- 'Each NucleiIDs.csv is bound with, and pairs with, the Nuclei.tif of the same experiment and stage position (record
+  alignment_notes): frame i of the label is the rows with frame == i, marked at column Center_of_the_object_0, row
+  Center_of_the_object_1 with their trackId.'
+- 'label_key auto_pred-nucleus-points: the tables are an automatic ilastik tracking of the H2B-iRFP713 nuclei, and a
+  table of object centres is points; segmentation_type instance because each point carries its trackId.'
+- 'Not bound: Main20RepStagePos2 and 3 (Nuclei, their tables, OptoFGFR) and the three Main20Rep ERKKTR stacks. A
+  Main20Rep Nuclei or ERKKTR stack cannot be read in part and is fetched whole, 1.33 GB each: the nine Main20Rep
+  stacks are 8.2 GB, more than one job''s 5 GB, so this binding takes one Main20Rep position (Nuclei, table and
+  OptoFGFR, 1.4 GB). The snippet reads the others the same way in a binding of their own.'

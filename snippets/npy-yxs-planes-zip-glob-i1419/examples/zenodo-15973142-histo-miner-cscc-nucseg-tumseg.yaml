@@ -1,0 +1,69 @@
+record: zenodo-15973142-histo-miner-cscc-nucseg-tumseg
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: cbdd3ea0a4c5c603d9400c842f5d36ca62c08d00
+raw:
+# NucSeg_OriginalFormat RGB patches, one (256, 256, 3) uint8 .npy per z plane, Train then Val
+- snippet: npy-yxs-planes-zip-glob-i1419
+  urls:
+  - https://zenodo.org/records/15973142/files/NucSeg_OriginalFormat.zip::NucSeg_OriginalFormat/*/RawImages/*.npy
+  params: {}
+labels:
+- snippet: npy-yxs-planes-zip-glob-i1419
+  urls:
+  - https://zenodo.org/records/15973142/files/NucSeg_OriginalFormat.zip::NucSeg_OriginalFormat/*/InstanceMaps/*.npy
+  params:
+    same_names_as:
+    - https://zenodo.org/records/15973142/files/NucSeg_OriginalFormat.zip::NucSeg_OriginalFormat/*/RawImages/*.npy
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: npy-yxs-planes-zip-glob-i1419
+  urls:
+  - https://zenodo.org/records/15973142/files/NucSeg_OriginalFormat.zip::NucSeg_OriginalFormat/*/ClassMaps/*.npy
+  params:
+    dtype: int32
+    same_names_as:
+    - https://zenodo.org/records/15973142/files/NucSeg_OriginalFormat.zip::NucSeg_OriginalFormat/*/RawImages/*.npy
+  pairs_with: 0
+  label_key: manual_gt-nucleus-semantic
+  segmentation_type: semantic
+reasons:
+- 'NucSeg raw: RawImages/*.npy are (256, 256, 3) uint8, the samples last (record: axes yxs), which no catalog
+  snippet read as planes; npy-yxs-planes-zip-glob-i1419 reads each file as one z plane with the samples as c
+  (zcyx, 1706 x 3 x 256 x 256). One glob over Train and Val: 1494 + 212 files, sorted by member name, so Train
+  comes first.'
+- 'NucSeg labels through the same snippet instead of the draft''s npy-planes-zip-glob-krokicki-179: it reads the
+  2-D maps as zyx in the same sorted order, and two of the 1494 Train class maps are not int32 (next reason),
+  which the draft''s snippet raises on when their planes are read.'
+- 'dtype int32 on ClassMaps: all 3,412 label maps were inflated from the zip and read. Every InstanceMaps file
+  and 1,704 ClassMaps files are int32 (256, 256); Train/ClassMaps/nucseg_2_Region1_tile1.npy and
+  Train/ClassMaps/nucseg_6_Region1_tile32.npy are float64 (256, 256) holding whole numbers (0..4 and 0..5). With
+  dtype the snippet converts them and raises on a value int32 does not hold exactly, so the two tiles keep their
+  labels instead of being skipped in all three arrays. The record''s dtype for these maps is int32.'
+- 'same_names_as on both labels: the record''s pairing rule is the same file name in RawImages/, InstanceMaps/
+  and ClassMaps/. The zip''s directory gives the three folders the same 1,706 base names in the same sorted
+  order (no name occurs in both Train and Val); with the param the snippet checks that at every open, from the
+  directory alone.'
+- 'No skip: every .npy of the three folders has the size of its folder''s first file in the zip''s directory
+  (RawImages 196,736 bytes; maps 262,272 bytes, the two float64 maps 524,416), and all maps read as (256, 256).'
+- 'label_key manual_gt-nucleus-instance: annotations.source manual, record says manual nuclear instance masks,
+  encoding instance-ids. Ids run to 3,030 over all files (the record''s 0..165 is one sampled file).'
+- 'label_key manual_gt-nucleus-semantic: ClassMaps mark the nuclei by type, encoding semantic-ids; the files hold
+  0..5 (0 in every file; 1 in 247, 2 in 713, 3 in 241, 4 in 1,062, 5 in 977 files). The record names five types
+  but not which id is which. In 55 of the 1,706 tiles a few nuclei have an instance id and class 0 (up to 637
+  pixels of a tile, int32 and float64 files alike): nuclei the source left without a type, read as stored.'
+- 'Voxel size: none from the files (.npy carries no calibration), and the patches mix 40x and 20x slides.'
+- 'TumSeg (the draft''s other raw and label) is left out of this example, which binds what this snippet reads;
+  it is read by tiff-png-zip-canvas-mask-values-i721 and was smoked and cropped beside these arrays. Raw:
+  TumSeg.zip, glob TumSeg/*/images/tumseg_*.tif, canvas [3312, 6720]. Label manual_gt-tumor-semantic (binary):
+  glob TumSeg/*/annotations/tumseg_*.png, pictures TumSeg/*/images/tumseg_*.tif, canvas [3312, 6720], values
+  [0, 1]. The canvas has to be given: every member of TumSeg.zip is deflated, so a header costs its member and
+  a request, and measuring the canvas at open did not finish from zenodo.org (the match agent''s report). It was
+  measured from the masks: the 144 annotation PNGs lie in two runs of the zip (2.4 MB), were read by range and
+  inflated, and their headers give heights 504..3312 and widths 600..6720 (8-bit grey; 127 hold {0, 1}, 17
+  only 0). Each picture has its mask''s size: for all 144 pairs the directory''s size of the uncompressed TIFF
+  is its mask''s height x width x 3 + 140 bytes. Numbers 1..144 occur once each in images/ and annotations/.'
+- 'NucSeg.zip and UncuratedSCC.zip (540x540x5 Hovernet .npy) are not bound: the record lists no arrays for them
+  and UncuratedSCC is pretraining only.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

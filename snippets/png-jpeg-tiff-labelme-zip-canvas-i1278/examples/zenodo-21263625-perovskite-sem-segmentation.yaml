@@ -1,0 +1,45 @@
+record: zenodo-21263625-perovskite-sem-segmentation
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # raw 0: the 9 pictures that fit 310x449
+  - snippet: png-jpeg-tiff-labelme-zip-canvas-i1278
+    urls: ["https://zenodo.org/api/records/21263625/files/seg6/content"]
+    params: {read: image, glob: "raw/addtrain/*", canvas: [310, 449], skip_larger: true, count: 9, staged: true}
+  # raw 1: the 64 pictures that fit 768x1024 and not 310x449 (53 of them are 768x1024)
+  - snippet: png-jpeg-tiff-labelme-zip-canvas-i1278
+    urls: ["https://zenodo.org/api/records/21263625/files/seg6/content"]
+    params: {read: image, glob: "raw/addtrain/*", canvas: [768, 1024], skip_fitting: [[310, 449]], skip_larger: true, count: 64, staged: true}
+  # raw 2: the 13 pictures that do not fit 768x1024, on the canvas of the tallest (974) and the widest (1260)
+  - snippet: png-jpeg-tiff-labelme-zip-canvas-i1278
+    urls: ["https://zenodo.org/api/records/21263625/files/seg6/content"]
+    params: {read: image, glob: "raw/addtrain/*", canvas: [974, 1260], skip_fitting: [[768, 1024]], count: 13, staged: true}
+labels:
+  - snippet: png-jpeg-tiff-labelme-zip-canvas-i1278
+    urls: ["https://zenodo.org/api/records/21263625/files/seg6/content"]
+    params: {read: semantic, classes: [["ABO\u2083", "ABX3"], ["PbI\u2082", "PBI2"], "defect"], rescale: true, glob: "raw/addtrain/*", canvas: [310, 449], skip_larger: true, count: 9, staged: true}
+    pairs_with: 0
+    label_key: unknown-perovskite-semantic
+    segmentation_type: semantic
+  - snippet: png-jpeg-tiff-labelme-zip-canvas-i1278
+    urls: ["https://zenodo.org/api/records/21263625/files/seg6/content"]
+    params: {read: semantic, classes: [["ABO\u2083", "ABX3"], ["PbI\u2082", "PBI2"], "defect"], rescale: true, glob: "raw/addtrain/*", canvas: [768, 1024], skip_fitting: [[310, 449]], skip_larger: true, count: 64, staged: true}
+    pairs_with: 1
+    label_key: unknown-perovskite-semantic
+    segmentation_type: semantic
+  - snippet: png-jpeg-tiff-labelme-zip-canvas-i1278
+    urls: ["https://zenodo.org/api/records/21263625/files/seg6/content"]
+    params: {read: semantic, classes: [["ABO\u2083", "ABX3"], ["PbI\u2082", "PBI2"], "defect"], rescale: true, glob: "raw/addtrain/*", canvas: [974, 1260], skip_fitting: [[768, 1024]], count: 13, staged: true}
+    pairs_with: 2
+    label_key: unknown-perovskite-semantic
+    segmentation_type: semantic
+reasons:
+  - "one snippet for both sides: the 86 pictures of raw/addtrain/ are, by their first bytes, 58 PNG (46 RGB, 6 RGB with alpha, 6 grey: 47, 48, 49, 50, 52, 53.png), 27 JPEG (25 named .jpg, 54.png and 55.png) and 1 TIFF (85.png, RGB with alpha, LZW), in 34 different sizes from 203x290 to 974x1260; each has a LabelMe JSON of the same name beside it (01.png with 01.json, 51.jpg with 51.json), and the raw and the label arrays choose and place their planes by the same glob and size params, so plane k of a label is the JSON of plane k's picture"
+  - "glob raw/addtrain/*: every member of the zip's one folder; the 86 .json it matches are annotations and never planes, the other 86 are the pictures, ordered 01 to 86"
+  - "read image gives R, G, B (c = 3) although the record counts one channel: 80 files store three colour samples, 13 of them not identical ones (JPEGs and PNGs where up to 2.6% of the pixels have samples that differ, by a few grey levels), so the stored samples are given as they are and the 6 grey PNGs as R = G = B; the alpha of the 6 RGBA PNGs and of the TIFF is 255 on every pixel and is left out"
+  - "canvas, skip_fitting, skip_larger: one canvas of 974x1260 for all 86 would be 43% empty (the snippet's error without canvas), so the pictures are bound as three size classes, every picture in exactly one: 9 fit 310x449 (203 to 310 high, 290 to 449 wide; 25% of that array is outside the pictures), 64 more fit 768x1024 (the 53 pictures of exactly 768x1024 and 11 that are 476 to 712 high and 553 to 952 wide; 7%), and the last 13 (755 to 974 high, 1073 to 1260 wide) are on 974x1260 (24%), which takes no skip_larger so that a larger picture would fail the open"
+  - "count: the planes of each class as measured at open on all 86 files (9 + 64 + 13 = 86), so that a changed zip fails the open"
+  - "staged true: the label arrays read all 86 JSONs at open (71 MB inflated; 78 of them embed their picture), which with the pictures is nearly the whole 77 MB zip, so one download serves all six arrays; read by range the same bytes came as requests of 1 MiB and took 15 minutes from Zenodo, which limits requests, against seconds for the one download"
+  - "rescale true: 6 JSONs declare a larger grid than their 768x1024 picture has (47.json 1920x2560; 48, 49, 50.json 7680x10240; 52, 53.json 5100x7680) and their outlines span that grid (x up to 10228 of 10240 in 48.json). The pictures are resampled copies of the annotated ones: 52.json and 53.json embed the annotated 5100x7680 TIFF as imageData, and that picture averaged down to 768x1024 (by 6.64 along y and 7.5 along x) correlates 0.9994 and 0.9992 with the zip's 52.png and 53.png (a 768x1024 part of it: 0.20 and -0.10); 47 to 50.json embed nothing, and their outlines scaled by 0.4 and 0.1 were looked at over 47.png and 50.png and lie on the grain boundaries, as those of 52.json do. The other 80 JSONs declare their picture's size and are read as they are"
+  - "read semantic with classes [[ABO3 (subscript 3), ABX3], [PbI2 (subscript 2), PBI2], defect]: the 86 JSONs hold 12,071 shapes (12,032 polygons, 39 circles) with five label strings in two vocabularies that no file mixes: 'ABO\u2083' (5,805 shapes in 52 files), 'PbI\u2082' (3,566 in 44) and 'defect' (53 in 24) in 01 to 50, 52 and 53.json, and 'ABX3' (2,158 in 34) and 'PBI2' (489 in 19) in 51 and 54 to 86.json. PbI\u2082 and PBI2 are the same compound spelled twice. ABO\u2083 and ABX3 are bound as one class, the perovskite grains: both are the general formula of a perovskite, each is the main phase of its files with lead iodide as the second one, and the record documents no class list (classes: null). That they are one class is this binding's reading, not something the files state: ids are 1 perovskite grain, 2 lead iodide, 3 defect"
+  - "label_key and segmentation_type as in the draft, still provisional: the record does not say who drew the annotations (source unknown), and the class slug 'perovskite' is taken from the record's sample text. The polygons are one per grain, so read instance would give instance ids as well; the draft's semantic reading is kept"

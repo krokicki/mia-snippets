@@ -1,0 +1,45 @@
+record: zenodo-5864646-breast-cancer-collective-migration-tracking
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 024e0d2a0a12186d709955da548fa06109d10449
+raw:
+- snippet: tiff-imagej-hyperstack-palette-range-i1652
+  params: {}
+  urls:
+  - https://zenodo.org/records/5864646/files/BreastCancerCells_multiC.tif
+labels:
+- snippet: tiff-imagej-movie-trackmate-xml-polygons-i1400
+  params: {}
+  urls:
+  - https://zenodo.org/records/5864646/files/BreastCancerCells_multiC.xml
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw snippet: tiff-imagej-hyperstack-palette-range-i1652 replaces the draft''s tiff-imagej-hyperstack-axes-range-i1514,
+  which refuses the file: its 276 pages are photometric PALETTE (ImageJ 1.53f, mode=composite, 8 bit), each pointing
+  at one ColorMap, a ramp from black to red (stored 0 shown as rgb (0, 0, 0), stored 255 as rgb (255, 0, 0)): the
+  display LUT of a composite image, not class colours. The stored values are returned and the ColorMap is never
+  applied.'
+- 'raw, no params: the ImageJ header states images=276 channels=3 frames=92 hyperstack=true, so the file''s own axes
+  are tcyx (92, 3, 1024, 1024) uint8, the record''s; no axes rename, and no colormap_is_lut since the ColorMap is
+  one ramp. The series is one array with every frame; frame t, channel c is page 3t + c of the file (ImageJ
+  hyperstack order, channels fastest), the order the file keeps its time points in (finterval=10, tunit=min).'
+- 'frame and channel order, measured against the TrackMate document on frames 0, 1, 46 and 91: over the pixels the
+  label paints for each spot (161, 163, 229 and 308 spots), the mean of this raw at frame t, channel 0 equals the
+  spot''s MEAN_INTENSITY_CH1 and channel 1 its MEAN_INTENSITY_CH2 for every spot, and for none at frame t - 1 or
+  t + 1 or with the channels exchanged. So the stored palette indices are the intensities TrackMate measured,
+  channel c is TrackMate''s channel c + 1 and frame t is <SpotsInFrame frame="t">.'
+- 'voxel size from the file: ImageJ unit micron (\u00B5m) and X/YResolution 1577922/1000000 pixels per unit, 633.745
+  nm in y and x, the record''s 633.7449; the header''s spacing is not used (no z axis).'
+- 'For the reviewer: channel 2 holds only zeros (record: blue, empty per the tutorial; every spot of the document has
+  MAX_INTENSITY_CH3 0, and frames 0, 30, 60 and 91 read whole are 0 there), so a crop of that channel is black and
+  the content filter rejects it.'
+- 'label: the TrackMate XML is bound alone, so its grid is the document''s ImageData (width 1024, height 1024, nframes
+  92, pixelwidth 0.633744887 micron: the same 633.745 nm), since the label snippet refuses a multi-channel hyperstack
+  as its movie. It is tyx (92, 1024, 1024) and pairs with the tcyx raw on t, y and x. Default params: ids spot, spots
+  visible; all 20,857 spots have an outline and VISIBILITY 1, so no_outline is not needed.'
+- 'label_key auto_pred-cell-instance, segmentation_type instance: the outlines are automatic (CELLPOSE_DETECTOR, model
+  CYTO on TrackMate channel 2, the green cytoplasm, with channel 1 as the nuclei; nothing in the record says they
+  were corrected), class cell (record arrays classes), each spot''s outline painted with its own id.'
+- 'The label dtype warning of smoke is expected: the record gives the label''s dtype as unknown, and the painted ids
+  are uint32.'

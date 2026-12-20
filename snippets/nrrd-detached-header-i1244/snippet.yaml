@@ -1,0 +1,10 @@
+name: nrrd-detached-header-i1244
+spec_version: 1
+summary: "One 3D NRRD volume with a detached header (.nhdr): the header's `data file` is another file, found beside the header on an HTTP host or in a zip, or given as a second url. Integers of 8 to 64 bits, float or double, either endian, as zyx on the stored index grid (sizes `nx ny nz` are shape nz, ny, nx). The header is parsed by the snippet. Raw encoding is read by range requests, the rows asked for of each plane, so a data file of gigabytes costs what its crops cover; a gzip data file is fetched whole and inflated once. Voxel size from the header's spacings or space directions in the unit it names, or in the unit `spacing_unit` states where it names none."
+formats: [other]
+containers: [http, zip]
+params:
+  spacing_unit: {type: str, required: false, doc: "nm, um or mm: the unit of the header's `spacings` (or `space directions`) when the header names none (no `units` / `space units`), so that voxel_size_nm is the header's steps in that unit instead of None. NRRD defines no default unit; ITK and 3D Slicer mean millimetres. The binding's claim, from evidence outside the header (the record's imaging.voxel_size_nm, the deposit's description): 0.0025 with mm is the record's 2500 nm. Refused, with the header's steps and units, when it is not one of the three, when the header states no steps, or when the header names another unit. Absent: the header's own unit, and no voxel size where it names none. Reason required in binding"}
+requires: [numpy]
+tested_on: [s-biad4310-salicornia-stem-microct-central-cylinder]
+supersedes: null

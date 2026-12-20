@@ -1,0 +1,54 @@
+record: nist-mds2-2960-ipsc-phase-contrast-nuclei
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: dcafb8f8d05015b1836702d64d5e728a7974a200
+raw:
+- snippet: tiff-zip-frame-files-tyx-i1383
+  urls:
+  - https://data.nist.gov/od/ds/mds2-2960/training_3DUNET.zip::3DUNET_training/phase/image-*.tif
+  params: {}
+labels:
+- snippet: tiff-zip-frame-files-tyx-i1383
+  urls:
+  - https://data.nist.gov/od/ds/mds2-2960/training_3DUNET.zip::3DUNET_training/fluorescence_segmented/image-*.tif
+  params:
+    frames_of: https://data.nist.gov/od/ds/mds2-2960/training_3DUNET.zip::3DUNET_training/phase/image-*.tif
+  pairs_with: 0
+  label_key: auto_pred-nucleus-instance
+  segmentation_type: instance
+reasons:
+- "tiff-zip-frame-files-tyx-i1383 instead of the draft's tiff-timelapse-stacks-http-glob-i938: the record is 2D+t
+  (one stitched frame every 2 min, one single-page TIFF per time point, image-NNNN.tif) and a series is bound
+  whole as one array with a t axis (SPEC 2). The draft's snippet presents the 720 files as z planes (zyx). This
+  snippet presents them as tyx [720, 3800, 3799] uint16, raw and label alike: the record's shape and dtype per
+  frame. The urls are the draft's."
+- "frame order: the glob image-*.tif matches the 720 members image-0000.tif ... image-0719.tif of its folder, and
+  the snippet orders them by the one number in which the names differ, which runs 0..719 without a gap, so frame
+  t is image-<t>.tif. The record says that number is the time point (path_pattern, alignment_notes)."
+- "frames_of on the label: the raw's url. The label then presents exactly the frames whose numbers the raw has,
+  in the raw's order, so label frame i is the file of the same number as raw frame i. That equal numbers are the
+  same time point is the record's pairing rule (same zip, same folder level, same file name image-NNNN.tif across
+  phase/, fluorescence/, *_segmented/ and *_inferenced/). Here both folders hold the numbers 0..719 and no file
+  is left out. Checked on the data (rows and columns 1000..3000): the phase image is 1.11, 1.07 and 1.08 times
+  brighter inside the nuclei of the mask of its own number than outside at frames 0, 360 and 719, against
+  1.01-1.05 for the masks of the other two frames; the GFP image of the same number (fluorescence/, not bound)
+  1.49, 1.75 and 1.60 against 1.03-1.19."
+- "pairs_with 0: the record's pairing rule, as above; the mask is on the raw's grid (alignment same-grid, both
+  3800 x 3799)."
+- "label_key auto_pred-nucleus-instance, segmentation_type instance (as the draft): annotations.source automatic;
+  fluorescence_segmented holds uint16 nuclei instance ids segmented from the GFP image (frame 0: 4140 distinct
+  values, max 4173; 8.8% of the pixels labelled)."
+- "phase_inferenced is not bound: it is also an automatic nuclei instance mask and composes the same key
+  auto_pred-nucleus-instance, and a raw takes a label_key once. Of the two, fluorescence_segmented is the
+  reference the record names (nuclei segmented from the GFP reporter), and phase_inferenced the output of the
+  model (2D U-Net + FogBank) that was trained on it, predicted from the bound raw itself."
+- "only training_3DUNET.zip is bound, as in the draft: it is the set whose raw and reference mask the record
+  sampled. The exp*.zip sets have the same layout and open through this snippet with the same params (checked:
+  exp1, exp3-5, exp6-0, exp7); their page sizes differ per set, so each is its own raw."
+- "no voxel size from the files: they state a resolution of 1/1 without a unit, so the snippet reports none. The
+  record's 637 nm in x and y is from the paper."
+- "the members are deflated in the zip (compress_type 8, e.g. phase/image-0000.tif 28.9 MB as 24.7 MB), not
+  stored as the record's sample description says; the TIFF inside is uncompressed. A deflate stream has no
+  index, so a frame is fetched whole and the arrays report access plane: a crop of the raw costs its frame's
+  24-27 MB, of the label 0.4-0.9 MB."
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet."

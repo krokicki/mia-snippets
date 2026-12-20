@@ -1,0 +1,181 @@
+record: kaggle-nucfuserank-nuclei-instance-segmentation
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: a69114c1b5eb27eb57f79befd6562c38939234f0
+# The unified test set NuFuse-test/NuFuse-test/ whole: 140 pictures (.tif) and their masks (.npy of the same
+# stem), ten sources of 14 files each. One raw and one label array per source and size; label i pairs with raw i
+# and has its params.
+raw:
+  # raw 0: CoNSeP, 14 files of 1000x1000
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/consep_*.tif"]
+    params: {size: [1000, 1000]}
+  # raw 1: CPM17, the 11 files of 500x500
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/cpm17_*.tif"]
+    params: {size: [500, 500], skip: [cpm17_3.tif, cpm17_4.tif, cpm17_5.tif]}
+  # raw 2: CPM17, the 3 files of 600x600
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/cpm17_[345].tif"]
+    params: {size: [600, 600]}
+  # raw 3: CryoNuSeg, 14 files of 512x512
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/cryonuseg_*.tif"]
+    params: {size: [512, 512]}
+  # raw 4: DSB, 14 files of 256x320
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/data science bowl_*.tif"]
+    params: {size: [256, 320]}
+  # raw 5: MoNuSAC, 14 files of 14 sizes, each in the centre of a 1500x1872 plane
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/monusac_*.tif"]
+    params: {canvas: [1500, 1872]}
+  # raw 6: MoNuSeg, 14 files of 1000x1000
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/monuseg_*.tif"]
+    params: {size: [1000, 1000]}
+  # raw 7: NuInsSeg, 14 files of 512x512
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/nuinsseg_*.tif"]
+    params: {size: [512, 512]}
+  # raw 8: PCNS, 14 files of 256x256
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/pan-cancer-nuclei-seg_*.tif"]
+    params: {size: [256, 256]}
+  # raw 9: PUMA, 14 files of 1024x1024
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/puma_*.tif"]
+    params: {size: [1024, 1024]}
+  # raw 10: TNBC, 14 files of 512x512
+  - snippet: tiff-rgb-zip-sizes-glob-i412
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/tnbc_*.tif"]
+    params: {size: [512, 512]}
+labels:
+  # label 0: the masks of raw 0
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/consep_*.npy"]
+    params: {size: [1000, 1000]}
+    pairs_with: 0
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 1: the masks of raw 1
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/cpm17_*.npy"]
+    params: {size: [500, 500], skip: [cpm17_3.npy, cpm17_4.npy, cpm17_5.npy]}
+    pairs_with: 1
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 2: the masks of raw 2
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/cpm17_[345].npy"]
+    params: {size: [600, 600]}
+    pairs_with: 2
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 3: the masks of raw 3
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/cryonuseg_*.npy"]
+    params: {size: [512, 512]}
+    pairs_with: 3
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 4: the masks of raw 4
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/data science bowl_*.npy"]
+    params: {size: [256, 320]}
+    pairs_with: 4
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 5: the masks of raw 5
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/monusac_*.npy"]
+    params: {canvas: [1500, 1872]}
+    pairs_with: 5
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 6: the masks of raw 6
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/monuseg_*.npy"]
+    params: {size: [1000, 1000]}
+    pairs_with: 6
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 7: the masks of raw 7
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/nuinsseg_*.npy"]
+    params: {size: [512, 512]}
+    pairs_with: 7
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 8: the masks of raw 8
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/pan-cancer-nuclei-seg_*.npy"]
+    params: {size: [256, 256]}
+    pairs_with: 8
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 9: the masks of raw 9
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/puma_*.npy"]
+    params: {size: [1024, 1024]}
+    pairs_with: 9
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+  # label 10: the masks of raw 10
+  - snippet: npy-ids-zip-sizes-glob-i1308
+    urls: ["https://www.kaggle.com/api/v1/datasets/download/nimatorbati/nucfuserank-nuclei-instance-segmentation::NuFuse-test/NuFuse-test/tnbc_*.npy"]
+    params: {size: [512, 512]}
+    pairs_with: 10
+    label_key: manual_gt-nucleus-instance
+    segmentation_type: instance
+reasons:
+- 'scope: the unified test set NuFuse-test/NuFuse-test/ is bound whole, 140 .tif with their 140 .npy, where the
+  issue''s draft bound its ten *_0 pairs as a stand-in. Every file of it was measured and read (below)'
+- 'merged_split/merged_split/NuFuse-train/ (2,723 pairs) is not bound here, for two reasons. Its pictures were not
+  measured: a TIFF header in this zip costs the whole deflated member, 1.5 GB for the folder, and under a canvas
+  a mask whose size differs from its picture''s is not noticed. And one canvas does not suit it: 2,086 of its 2,723
+  masks were read through the label reader before www.kaggle.com stopped answering (429 and 404 only, after about
+  2,400 member requests in 45 minutes), and they have 287 sizes, from 33x86 to 2500x735 and 1422x2162, so a canvas
+  that holds them is at least [2500, 2162], of which 97% would be fill. By name, of those read: the 1,342 <n>_crop
+  files are 256x256, the 282 human_<organ>_<n> and the 36 <n>_<n> files 512x512, the 93 files named by a hash 256x320,
+  and the 333 TCGA-* files have 285 sizes. That folder is to be bound by name pattern with size where a pattern
+  has one size, as the test set is here, and its TCGA-* files apart, once its remaining 637 masks and its pictures
+  are measured. All 2,086 read as whole numbers into int32 (stored as int32, uint16 and float64, 36 Fortran-ordered,
+  largest id 1862)'
+- 'raw: tiff-rgb-zip-sizes-glob-i412 as in the draft (single-page 8-bit RGB TIFFs, LZW, read as zcyx with c the
+  file''s R, G, B), one array per source because the file names are <source>_<n> and the sizes follow the source:
+  measure: true on NuFuse-test/NuFuse-test/*.npy gave 21 sizes in 140 files (an [1500, 1872] canvas over all of
+  them would be 82% fill), and by source they are consep 1000x1000, cryonuseg 512x512, data science bowl 256x320,
+  monuseg 1000x1000, nuinsseg 512x512, pan-cancer-nuclei-seg 256x256, puma 1024x1024, tnbc 512x512 (14 files each),
+  cpm17 500x500 (11) and 600x600 (3), monusac 14 sizes. The header of every .tif was read through the raw reader
+  as well: each picture has the size of its mask, 140 of 140'
+- 'size on nine sources (raw and label 0 to 4, 6 to 10) instead of the draft''s canvas: every file of such an array
+  has that size, so each plane is exactly its file and no fill is added; the reader raises on a file of another
+  size'
+- 'cpm17: skip [cpm17_3, cpm17_4, cpm17_5] on the 500x500 array (raw and label 1), and those three, which are 600x600,
+  as an array of their own by the glob cpm17_[345] (raw and label 2), so that no file is left out and none is padded.
+  The glob cpm17_[345] lists exactly the three files'
+- 'canvas [1500, 1872] on monusac (raw and label 5): its 14 files have 14 sizes, from 306x443 to 1400x1872 and 1500x760,
+  and the canvas is the smallest that holds them; 73% of it is fill, which crops show as black with no label. Both
+  readers put a file at row (1500 - h) // 2, column (1872 - w) // 2, so a mask lies on its picture. The alternative
+  without fill is 14 arrays of one file each with size'
+- 'labels: npy-ids-zip-sizes-glob-i1308 instead of the draft''s npy-planes-zip-glob-krokicki-179, which takes the
+  first file''s shape and dtype for all and gives float64 as stored. The masks are 2-D .npy files stored as float64
+  (consep, data science bowl), int32 (cpm17, pan-cancer-nuclei-seg, tnbc), uint16 (cryonuseg, monusac, monuseg,
+  nuinsseg) and uint32 (puma), 42 of them Fortran-ordered (consep, cpm17, tnbc); the reader gives every one as int32
+  with its values unchanged and raises on a value that is not a whole number. dtype is left at its default int32:
+  the largest id of the 140 files is 1359 (consep_11.npy). smoke''s warning that int32 is not the record''s float64
+  is this conversion: a label array must be of an integer type'
+- each label has the params of its raw (size, canvas, and skip with .npy for .tif), so that it has the raw's planes.
+  The .tif and .npy of the folder have the same 140 stems, and sorted by name they come in the same order (the zip's
+  listing), so plane k of a label is the mask of plane k of its raw
+- 'checked on every file: each of the 140 label planes read through this binding equals np.load(allow_pickle=False)
+  of its member (placed in the centre for monusac); on each pair the mask as read separates the picture''s brightness
+  better than the mask flipped or transposed (140 of 140), so the Fortran-ordered files are read in the right order
+  and the masks lie on the nuclei'
+- 'label_key manual_gt-nucleus-instance, as in the draft: annotations.source manual, the masks mark nuclei (classes
+  merged into one foreground class), encoding instance-ids (0 background, ids from 1)'
+- 'original_split, custom_split and NuFuse-Train256 are left out, as in the draft: the record says they repeat the
+  same source images in other splits and as 256x256 tiles; the MoNuSAC *_class.npy maps are left out because the
+  release gives no class names'
+- 'voxel size left as the record''s null: neither reader reports one (an .npy file has no calibration, and the record
+  found none in the TIFF headers)'

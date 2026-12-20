@@ -1,0 +1,117 @@
+record: zenodo-344879-yeast-bright-field
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 2f9a984a476b4e980cf120d54bccd66754577c22
+raw:
+- snippet: tiff-series-http
+  urls:
+  - https://zenodo.org/records/344879/files/DS01_01.tif
+  - https://zenodo.org/records/344879/files/DS01_02.tif
+  - https://zenodo.org/records/344879/files/DS01_03.tif
+  - https://zenodo.org/records/344879/files/DS01_04.tif
+  - https://zenodo.org/records/344879/files/DS01_05.tif
+  - https://zenodo.org/records/344879/files/DS01_06.tif
+  - https://zenodo.org/records/344879/files/DS01_07.tif
+  - https://zenodo.org/records/344879/files/DS01_08.tif
+  - https://zenodo.org/records/344879/files/DS01_09.tif
+  - https://zenodo.org/records/344879/files/DS01_10.tif
+  - https://zenodo.org/records/344879/files/DS01_11.tif
+  - https://zenodo.org/records/344879/files/DS01_12.tif
+  - https://zenodo.org/records/344879/files/DS01_13.tif
+  - https://zenodo.org/records/344879/files/DS01_14.tif
+  - https://zenodo.org/records/344879/files/DS01_15.tif
+  params: {}
+labels:
+- snippet: tiff-mixed-depth-masks-fractional-txt-points-i1520
+  urls:
+  - https://zenodo.org/records/344879/files/DS01_01_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_02_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_03_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_04_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_05_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_06_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_07_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_08_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_09_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_10_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_11_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_12_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_13_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_14_gt.tif
+  - https://zenodo.org/records/344879/files/DS01_15_gt.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-mixed-depth-masks-fractional-txt-points-i1520
+  urls:
+  - https://zenodo.org/records/344879/files/lmk_centers_01.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_02.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_03.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_04.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_05.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_06.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_07.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_08.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_09.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_10.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_11.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_12.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_13.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_14.txt
+  - https://zenodo.org/records/344879/files/lmk_centers_15.txt
+  params:
+    shape: [15, 1024, 1024]
+    columns: xy
+    origin: 1
+  pairs_with: 0
+  label_key: unknown-cell-points
+  segmentation_type: instance
+reasons:
+- 'raw: the 15 bright-field images DS01_01.tif..DS01_15.tif (record technical.arrays[0], path_pattern DS01_??.tif;
+  layout DS01_{01..15}.tif, listing complete, n_items 15), single-page uint8 1024x1024 TIFFs at plain Zenodo URLs,
+  read with tiff-series-http as zyx (15, 1024, 1024) as in the issue''s draft: z is the image, not depth. The
+  Zenodo record has no directory listing the harness can read (harness list .../files/ -> 404), so the files are
+  named one by one'
+- 'urls instead of the draft''s params.last 15: every file of the three arrays is then in the binding''s urls, where
+  the harness takes a crop''s validators and a stage''s derived_from from (tiff-series-http README, Known limits:
+  with last only the first file is). 15 urls per array, in number order, so plane NN-1 is file NN in all three'
+- 'masks: DS01_01_gt.tif..DS01_15_gt.tif (record technical.arrays[1], path_pattern DS01_??_gt.tif), read with
+  tiff-mixed-depth-masks-fractional-txt-points-i1520, written for them. They are not of one
+  sample type, which tiff-series-http and the other series readers refuse (issue: DS01_08_gt.tif uint8 differs
+  from the first file''s bool): DS01_01, 02, 13, 14 and 15 are 1-bit LZW pages with the samples 0/1,
+  DS01_03 to 11 uint8 uncompressed pages written by ImageJ 1.50i and DS01_12 a uint8 LZW page, the ten uint8 files
+  holding 0 and 255 only (all 15 read whole). The snippet reads each file whole, checks that it holds 0 and one other
+  value and presents 1 where the stored sample is not 0, as uint8 (15, 1024, 1024). No params: the urls are TIFFs,
+  which the snippet reads from the first file''s first bytes'
+- 'masks pair with the raw by number: DS01_NN_gt.tif is the mask of DS01_NN.tif (record alignment same-grid,
+  alignment_notes; both 1024x1024)'
+- 'label_key unknown-cell-semantic: annotations.source is unknown -> unknown; the masks mark yeast cells -> cell;
+  record encoding binary -> semantic. segmentation_type binary: one foreground value; touching cells are one
+  region (DS01_13_gt.tif has 146 4-connected regions, lmk_centers_13.txt 158 centres), so these are not instance ids'
+- 'points: lmk_centers_01.txt..lmk_centers_15.txt (record technical.arrays[2], path_pattern lmk_centers_??.txt),
+  read with the same snippet, which reads text files as point tables: headerless, one point per line as two
+  numbers with a fraction separated by a space (''44.728 58.222''), CRLF lines, at plain URLs. txt-points-planes-i398
+  reads whole numbers only. Plane NN-1 is lmk_centers_NN.txt and pairs with DS01_NN.tif by its number: each table lies best
+  on its own mask, 89 to 99 % of its points on a cell of the same-numbered mask and at most 38 % on any other
+  (all 15 x 15 compared)'
+- 'shape [15, 1024, 1024]: the raw''s shape as tiff-series-http opens it (15 images of 1024x1024, record shape
+  [1024, 1024]); the tables state no size. One url per image'
+- 'columns xy: the files do not say. Laid over the same-numbered masks (which cover 14 to 26 % of an image), as
+  (x, y) 1,692 of the 1,768 points are on a cell, as (y, x) 403'
+- 'origin 1: the files do not say and their numbers (5.7474 to 1022.3 on 1024x1024) fit 0, 0.5 and 1. 3,520 of the
+  3,536 numbers are 0.5 + (k - 0.5) * 1024/683 for a whole k, to the 5 digits the files print: the positions
+  of the centres of the 683 screen pixels across which an image whose axis runs from 0.5 to 1024.5 is drawn, which
+  is how MATLAB shows an image (pixel centres at 1..1024) and what a click on it returns. With 0 or 0.5 as the
+  centre of the first pixel (axis from -0.5 or from 0) none of the numbers is on that lattice. The other 16 numbers are 8 points given as
+  whole numbers (in tables 10, 11 and 15), which say nothing either way. So ''44.728 58.222''
+  is the pixel in column 44 and row 57 counted from 0 (floor(v - 1 + 0.5)). The masks cannot tell: cells are tens
+  of pixels across (1,692 points on a cell with each of the three)'
+- 'label_key unknown-cell-points: annotations.source is unknown -> unknown; the points mark the centres of yeast
+  cells -> cell; record encoding points-table -> points. segmentation_type instance: each point holds its own id,
+  its 1-based line number in its file (ids restart in every plane); the binding schema has no points type. 0 means
+  no centre here. The points also separate the touching cells that the binary masks merge (record notes)'
+- 'voxel size: none from these readers. The record''s voxel_size_nm is null; its notes give an ImageJ calibration
+  of 0.10694 um/px in the raw DS01_01.tif, which tiff-series-http does not read (it reports None for plain
+  TIFFs); the masks carry 72 dpi or no resolution at all, and the tables none'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

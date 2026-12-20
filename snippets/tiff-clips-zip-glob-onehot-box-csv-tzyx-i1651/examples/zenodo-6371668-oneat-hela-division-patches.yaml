@@ -1,0 +1,60 @@
+record: zenodo-6371668-oneat-hela-division-patches
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 0a26e135ce6ba694167d937ec946201eefd5e7b8
+raw:
+# raw 0: the 870 brightfield clips (tag ch_2), tzyx (5, 870, 64, 64) float32
+- snippet: tiff-clips-zip-glob-onehot-box-csv-tzyx-i1651
+  urls:
+  - https://zenodo.org/api/records/6371668/files/Oneat_trainng_data_hela_cells.zip/content::Patch_ch_hela_brightfield/*.tif
+  params: {}
+# raw 1: the 4,350 fluorescence clips (tags ch_0, 1, 3, 4, 5), tzyx (5, 4350, 64, 64) float32
+- snippet: tiff-clips-zip-glob-onehot-box-csv-tzyx-i1651
+  urls:
+  - https://zenodo.org/api/records/6371668/files/Oneat_trainng_data_hela_cells.zip/content::Patch_ch_hela_flou/*.tif
+  params: {}
+labels:
+- snippet: tiff-clips-zip-glob-onehot-box-csv-tzyx-i1651
+  urls:
+  - https://zenodo.org/api/records/6371668/files/Oneat_trainng_data_hela_cells.zip/content::Patch_ch_hela_brightfield/*.tif
+  - https://zenodo.org/api/records/6371668/files/Oneat_trainng_data_hela_cells.zip/content::Patch_ch_hela_brightfield/*.csv
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cell_division-semantic
+  segmentation_type: semantic
+- snippet: tiff-clips-zip-glob-onehot-box-csv-tzyx-i1651
+  urls:
+  - https://zenodo.org/api/records/6371668/files/Oneat_trainng_data_hela_cells.zip/content::Patch_ch_hela_flou/*.tif
+  - https://zenodo.org/api/records/6371668/files/Oneat_trainng_data_hela_cells.zip/content::Patch_ch_hela_flou/*.csv
+  params: {}
+  pairs_with: 1
+  label_key: unknown-cell_division-semantic
+  segmentation_type: semantic
+reasons:
+- 'snippet tiff-clips-zip-glob-onehot-box-csv-tzyx-i1651: the record is 5,220 separate 5-frame clips (2D+t;
+  technical.arrays raw axes tyx, shape [5, 64, 64], "the pages are time points"), each a deflated member of one
+  zip. tiff-zip-member-movie-or-page-lazy-i1549 reads one clip per array and takes no glob;
+  tiff-multipage-zip-glob-lazy-i1142 lays the frames of all clips end to end as z. This snippet presents a
+  glob of clips as tzyx: t is the frame within a clip (page i of the file, the order MovieCreator wrote the
+  frames t-size_tminus .. t+size_tplus), z is the clip, so no two clips are joined in time and no frame is a
+  z plane.'
+- 'z is the clip, not depth: the clips are independent movies cut around separate events, sorted by url along
+  z. Their order means nothing, and a crop is one frame (or, with a size along t, the frames) of one clip; a
+  size along z would mix unrelated clips.'
+- 'two raws, by folder: Patch_ch_hela_brightfield/*.tif (870 clips, tag ch_2) is the record''s brightfield
+  modality and Patch_ch_hela_flou/*.tif (4,350 clips, tags ch_0, 1, 3, 4, 5) its fluorescence; the deposit
+  keeps them apart, with a training set (.npz) per folder. The globs end in .tif, so the .npz files of the
+  same folders are not matched. The member names hold ''[0, 0]'', which only the glob''s * has to cover.'
+- 'labels: urls are the same clip glob plus the folder''s *.csv; the snippet pairs each clip with the table
+  of the same name (record: "Same stem as the TIFF") and presents plane k of the label for clip k of the raw,
+  both sorted by url. Each row is [Normal, Division] one-hot, x, y, t, height, width, confidence (record
+  alignment_notes); the snippet fills the box x, y, width, height x 64 px on the event frame t x (5 - 1) and
+  leaves the other frames 0. In the 47 rows sampled (both folders) every row is x = y = t = 0.5, height = width = 1,
+  confidence = 1: the whole patch on frame 2 of 0..4.'
+- 'label values: 1 = Normal, 2 = Division, the 1-based position of the one-hot''s 1 (the record''s class ids
+  0 and 1 plus one, since 0 is "no label" to the harness and a Normal clip is an annotated one, confidence 1).
+  The names are the record''s, from the file names: in the rows sampled the one-hot was 1,0 for every
+  ...Normal<i>... file and 0,1 for every ...Division<i>... file.'
+- 'label_key unknown-cell_division-semantic, segmentation_type semantic: annotations.source is unknown; the
+  record''s encoding boxes-table has no kind of its own, and the label is a class value per pixel of the box
+  (two classes of one event, Normal and Division), which is what semantic means here.'
+- 'voxel size: none. The TIFFs state none and the record found none (voxel_size_nm null).'

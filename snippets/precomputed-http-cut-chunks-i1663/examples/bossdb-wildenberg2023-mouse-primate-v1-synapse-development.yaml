@@ -1,0 +1,38 @@
+record: bossdb-wildenberg2023-mouse-primate-v1-synapse-development
+record_commit: 1a38c86f8e8ec66da9195a58ece638a7334e1d34
+snippets_commit: 417e3ccc371cad125a2f7e75a0eba3f9b156db38
+raw:
+  - snippet: precomputed-http-cut-chunks-i1663
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/wildenberg2023/mouse_v1_l4_p14/em_aligned/info"]
+    params: {scale: "12_12_40"}
+  - snippet: precomputed-http-cut-chunks-i1663
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/wildenberg2023/mouse_v1_l4_p105/em_aligned/info"]
+    params: {scale: "12_12_40"}
+labels:
+  - snippet: precomputed-http-cut-chunks-i1663
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/wildenberg2023/mouse_v1_l4_p14/saturated_autoseg/info"]
+    params:
+      grid: "https://bossdb-open-data.s3.amazonaws.com/wildenberg2023/mouse_v1_l4_p14/em_aligned/info"
+      unreadable_chunks: zero
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: precomputed-http-cut-chunks-i1663
+    urls: ["https://bossdb-open-data.s3.amazonaws.com/wildenberg2023/mouse_v1_l4_p105/saturated_autoseg/info"]
+    params:
+      grid: "https://bossdb-open-data.s3.amazonaws.com/wildenberg2023/mouse_v1_l4_p105/em_aligned/info"
+      unreadable_chunks: zero
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "precomputed-http-cut-chunks-i1663: the four arrays are unsharded Neuroglancer precomputed layers with gzip-coded chunk objects in a public S3 bucket, as precomputed-http-layer reads them, but one label chunk object is cut short and every other precomputed reader raises on it (the unreadable_chunks reason below)"
+  - "urls are the layers' info objects: an object that exists and has validators, where the layer root is a 404"
+  - "raw scale '12_12_40' (not the default '6_6_40'): the saturated_autoseg layers start at 12 x 12 x 40 nm (record alignment_notes: 2x em_aligned xy spacing); both em_aligned infos list that scale at voxel_offset 0, so raw and label share a grid without resampling. The arrays read here are 2 times coarser in y and x than the record's voxel_size_nm (6, 6, 40)"
+  - "label grid = its own volume's em_aligned info: saturated_autoseg has voxel_offset [700, 300, 0] (p14) and [150, 150, 0] (p105) in 12 nm voxels (x, y, z) and covers a sub-box of the raw (p14: 6912 x 9984 of 7500 x 10400); it is placed by voxel_offset and reads 0 outside its extent. No grid_index: both layers' voxel_offsets are in one frame"
+  - "unreadable_chunks zero on both labels: the object https://bossdb-open-data.s3.amazonaws.com/wildenberg2023/mouse_v1_l4_p14/saturated_autoseg/12_12_40/2492-2748_812-1068_704-768 is there and is a gzip stream that ends early: 171008 bytes stored (167 x 1024; its neighbours are 230550 to 260532 bytes), which inflate to 718624 bytes with no end of stream, the start of a compressed_segmentation chunk whose block headers point as far as byte 1006944. A stage job died on it, and the default ('raise') names it. With 'zero' the 6220 of its 8192 blocks of 8 x 8 x 8 voxels that are whole in the inflated part are decoded: every block of z 704 to 743, 883 of the 1024 of z 744 to 751 (y 812 to 1027 and 19 blocks of the next row) and 217 blocks of a single id further on whose id lies in the part. Its other 1009664 of 4194304 voxels read as 0, unlabelled, as outside the label's extent. On the three faces of the decoded part 97 to 99 % of the voxels labelled on both sides have the neighbouring chunk's id (92 % between two planes of an intact chunk pair beside it). The bucket gives no listing and p14 alone has 22113 label chunk positions at this scale, so other objects cut at upload must be expected in either label layer, p105's included; the reader names each on stderr when it is read"
+  - "unreadable_chunks not set on the raws: no cut em_aligned object has been seen, and an error that names one is wanted before image voxels are read as 0"
+  - "segmentation_type instance: record encoding instance-ids; describe in the earlier round gave 850-2200 ids per plane, ids up to 23 million (p14) and 54 million (p105), median 1 connected component per id"
+  - "label_key unknown-cell-instance: annotations.source 'mixed' -> unknown; automatic saturated neuron segmentation -> cell; instance-ids -> instance"
+  - "psd_autoseg and vesicle_autoseg not bound: uint8 probability maps, not ids. The other */em volumes carry no label layer and are not bound"
+  - "axes zyx (num_channels 1) and voxel size z 40, y 12, x 12 nm from the scale's resolution"

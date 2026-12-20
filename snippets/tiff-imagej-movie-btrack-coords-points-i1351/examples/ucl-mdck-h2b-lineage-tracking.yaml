@@ -1,0 +1,51 @@
+record: ucl-mdck-h2b-lineage-tracking
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-imagej-movie-btrack-coords-points-i1351
+  urls:
+  - https://ndownloader.figshare.com/files/31127035
+  params: {}
+labels:
+- snippet: tiff-imagej-movie-btrack-coords-points-i1351
+  urls:
+  - https://ndownloader.figshare.com/files/31145701::BT_object_coords/LinTree_Root_*_Btrack_Object_Coords.txt
+  - https://ndownloader.figshare.com/files/31127035
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-cell-points
+  segmentation_type: instance
+reasons:
+- 'The record is 2D+t (1194 frames, 4 min interval): the GFP movie is bound whole as one tyx array [1194, 1200,
+  1600] uint8, frame i being page i of the file. No axes or pages_are_frames param (the draft set axes: tyx on
+  another snippet): the ImageJ header calls the pages slices (images=1194, slices=1194), but the file says itself
+  that they are frames in the order taken: its page labels are img_channel001_position012_time000000000_z000.tif ..
+  time000001199_z000.tif, one channel, position and z, the time number increasing on every page, which the snippet
+  checks at open.'
+- 't is the page index, not the time number of the page labels: the labels skip 47, 138, 300, 326, 487 and 889
+  (1200 acquisitions, 1194 pages), so page 47 is time 48 and from page 884 on page i is time i + 6. The frames are
+  in the order taken; at the six gaps two neighbouring frames are 8 min apart.'
+- 'raw urls: https://ndownloader.figshare.com/files/31127035 is GFP_GV0800_Pos12_aligned.tif, the record''s only
+  movie URL; it is read by range (2 MiB of header at open, then the rows a box touches), never whole. The brightfield
+  movie BF_GV0800_Pos12_aligned.tif has no URL in the record and is not bound.'
+- 'label urls: the 25 tables of GT_detections.zip as one glob
+  (BT_object_coords/LinTree_Root_*_Btrack_Object_Coords.txt, headerless tab-separated ID, x, y, t) together with the
+  movie they were made on, which gives the grid; pairs_with 0. All 25 are one label: their 661 IDs are unique across
+  the tables (checked by the snippet at the first read), 138,659 rows.'
+- 'The label is tyx uint32 points on the raw''s grid, frame i holding the rows with t == i: the tables'' t counts the
+  movie''s pages from 0 (0..1192), measured on the pixels (rows lie nearest the nuclei of page t, also after the
+  skipped time numbers, where the time number would be 6 pages off; snippet README). Each row marks row round(x),
+  column round(y) with its ID: the tables'' x runs down the frame (x 29..1199, y 1..1594 in a 1200 x 1600 frame;
+  the movie is bright at (row x, column y) and at the frame mean the other way round).'
+- 'label_key manual_gt-cell-points and segmentation_type instance, as the match report names them: the deposit
+  gives the tables as the detections of its ground-truth lineage trees (GT_detections.zip), one point per cell per
+  frame, each with the ID of its track. For the reviewer: the positions are the segmentation algorithm''s (record
+  README) and the IDs are the tracker''s track numbers, which are the cells of the manually curated lineage tables
+  (GT_LBEP.zip) in 8 of the 25 trees and differ from them in part in the other 17 (snippet README).'
+- 'The label is sparse: it marks the cells of 25 lineage trees (25 points in frame 0, 320 in frame 1192) among
+  more nuclei, and frame 1193, the last page, has no row. smoke warns that the label''s uint32 is not the record''s
+  float32: the record gives the type of the tables'' numbers as text; the IDs are whole numbers (2..3552) and
+  a label array is of an integer type.'
+- 'Not bound: the lineage tables (https://ndownloader.figshare.com/files/31137079::GT_data_files/LinTree_Root_*_Ground_Truth.txt,
+  LBEP rows of cell ID, first frame, last frame, parent ID, root ID and three more columns). They hold no pixel
+  positions, so they are not a label array.'

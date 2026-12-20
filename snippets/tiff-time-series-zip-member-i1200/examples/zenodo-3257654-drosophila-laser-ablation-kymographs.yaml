@@ -1,0 +1,105 @@
+record: zenodo-3257654-drosophila-laser-ablation-kymographs
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/190216E4PSB1/190216E4PSB1PMT
+    - PMT [560-] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/190216E5PSB1/190216E5PSB1PMT
+    - PMT [560-] _C1.ome.tif
+  params:
+    axes: tyx
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/190216E5PSB2/190216E5PSB2PMT
+    - PMT [560-] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/190216E6PSB1/190216E6PSB1PMT
+    - PMT [560-] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/190216E8PSB1/190216E8PSB1PMT
+    - PMT [560-] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/E2PSB1/E2PSB1PMT
+    - PMT [560-] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/E5PSB2/E5PSB2PMT
+    - PMT [495-560] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/E8PSB1/E8PSB1PMT
+    - PMT [495-560] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/PSB1E1/PSB1E1PMT
+    - PMT [495-560] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqAX3_SqhGFP42_GAP43_TM6B/PSB4/PSB4PMT
+    - PMT [495-560] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqhGFP40/e1_PSB8/e1_PSB8PMT
+    - PMT [495-560] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqhGFP40/e3_PSB10/e3_PSB10PMT
+    - PMT [495-560] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqhGFP40/e3_PSB9/e3_PSB9PMT
+    - PMT [495-560] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqhGFP40/e4_PSB11/e4_PSB11PMT
+    - PMT [495-560] _C1.ome.tif
+  params: {}
+- snippet: tiff-time-series-zip-member-i1200
+  urls:
+  - https://zenodo.org/records/3257654/files/drosophila-laser-ablations.zip::SqhGFP40/e4_PSB12/e4_PSB12PMT
+    - PMT [495-560] _C1.ome.tif
+  params: {}
+labels: []
+reasons:
+- 'One raw array per movie: the 15 ablation sequences are separate time series (record: 15 movies, 60-100
+  frames, shape_varies), each its own zip member, and each is presented whole as tyx. The member names
+  hold [495-560] or [560-] and are bound as plain member urls, which the snippet opens literally (no glob).'
+- 'tiff-time-series-zip-member-i1200 and no params for 14 movies: the files say themselves that their
+  pages are frames. Five (E2PSB1, E5PSB2, E8PSB1, PSB1E1, PSB4) are little-endian OME-TIFFs of a two-file
+  set: their OME-XML has DimensionOrder XYTZC, SizeZ=1, SizeC=2, SizeT = the number of pages, and a TiffData
+  block FirstC=0 for this file and one FirstC=1 for a ''[560+] _C5'' file that is not in the archive,
+  so the file is the series of one channel. Nine are big-endian ImageJ stacks made from such files: the
+  ImageJ header counts the pages as slices (images=60 slices=60), and the OME-XML ImageJ kept in the Info
+  tag says SizeZ=1 and SizeT = the number of pages, with the pages'' SizeY and SizeX. The record agrees
+  (2D+t, OME-XML SizeT=60, SizeZ=1).'
+- 'axes: tyx for 190216E5PSB1: an ImageJ stack of 84 pages (images=84 slices=84) whose Info OME-XML says
+  SizeT=100, SizeZ=1, so the file does not state that its 84 pages are the series and the snippet refuses
+  it without axes. They are frames: the source has one z plane (SizeZ=1) and this file''s one channel,
+  the record gives the dataset as 2D+t with 60-100 frames a movie, and the stack is a shortened copy that
+  holds 84 of the source''s 100 frames in ImageJ''s page order. Which 84 the file does not say; frame i is
+  page i.'
+- 'Voxel size is the snippet''s, from the OME-XML''s PhysicalSizeX/Y: 168.627 nm, and 168.047 nm for the
+  two 256 x 256 movies (e3_PSB9, e3_PSB10); the TIFF resolution tags are empty. The record''s 168.627
+  nm is from one movie.'
+- 'No labels bound: the manual tracks (cutend_L/R.txt, feat_<n><L|R>.txt) are two-column tables in kymograph
+  coordinates along reslice.roi, not on the movie grid, and no catalog snippet reads them. The kymographs
+  (Reslice of *.tif) are role other and are not bound.'

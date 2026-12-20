@@ -1,0 +1,48 @@
+record: zenodo-20079286-biodiverse4d-2psam-sparse-view
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 16bdbe3bab75900551c056e660ecc99648efa6a3
+raw:
+- snippet: tiff-zip-volume-per-timepoint-i1532
+  urls:
+  - https://zenodo.org/records/20079286/files/Microglia_single.zip::gt/vol_*.tif
+  params:
+    axes: zyx
+- snippet: tiff-zip-volume-per-timepoint-i1532
+  urls:
+  - https://zenodo.org/records/20079286/files/Microglia_single.zip::input/inp_*.tif
+  params:
+    axes: cyx
+labels: []
+reasons:
+- 'tiff-zip-volume-per-timepoint-i1532 for both raws: the record is 3D+t with one multi-page TIFF per time point
+  (technical.arrays: ''one volume per file, vol_N = time point / item N''), the files deflated members of a zip.
+  Each set is one array with a t axis, a file per frame, in the order of the number N read as a number.
+  tiff-timelapse-nested-zip-glob-i887 joins the files along z in name order and presents no t;
+  tiff-zip-time-series-inflate-i1285 refuses compressed pages and files whose first IFD lies behind the pixels,
+  and these are libtiff-written (each page''s strips, then its IFD) with PackBits (input) or Deflate (bead gt)
+  pages.'
+- 'urls: one glob per set over the members of Microglia_single.zip, gt/vol_*.tif and input/inp_*.tif (vol_1 to
+  vol_32 and inp_1 to inp_32, from the zip''s directory, which lists them as text: vol_1, vol_10, vol_11, ...).
+  One zip is one series; the other zips of the record are read the same way, each an array of its own
+  (NAOMi.zip holds two series a folder, delbg/ and delsoma/; Neutrophil.zip holds N = 31 to 40, frames 0 to 9).'
+- 'Microglia_single.zip and not the draft''s Bead_tube_seq_group1.zip: the bead targets are 98 to 99.6 % zeros on
+  every plane (vol_1, all 64 planes measured), so a crop job''s content filter refuses every crop drawn from
+  them (40 of 40 draws rejected with the bead zip bound; smoke passed, tzyx [8, 64, 512, 512] and tcyx
+  [8, 13, 512, 512]). The bead files read correctly (compared with an independent decode); it is the data that
+  holds too little for a crop. Microglia_single passes the filter on every plane of both sets.'
+- 'raw 0, axes zyx: the files are plain multi-page TIFFs that name no axis (no ImageJ, OME or tifffile
+  description), so the param says it. The record gives the targets as zyx, 3D volumes of 64 planes
+  (technical.arrays role target): tzyx (32, 64, 492, 492) uint16.'
+- 'raw 1, axes cyx: the 13 pages of an input file are not planes of the volume. The record calls the input a
+  13-view measurement that is not on the target grid (64 planes) and leaves its axes null, because no document
+  states the page axis (''presumably the sparse views of the 2pSAM measurement''). c presents them as 13 images
+  of one time point, tcyx (32, 13, 492, 492) uint16, without claiming a depth that z would; which view a page is
+  remains unstated.'
+- 'frame i of raw 1 (input/inp_N) is frame i of raw 0 (gt/vol_N): both globs match N = 1 to 32 and both arrays
+  are ordered by N (the opened arrays'' `numbers`). The record pairs inp_N with vol_N in the same folder.'
+- 'No labels: annotations.types is restoration-pairs (gt/vol_N.tif are target intensity volumes), not
+  segmentations; both sides are bound as raw.'
+- 'No voxel size: the record found none (the TIFF resolution tags are libtiff''s 72 dpi default), and the snippet
+  reports none.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

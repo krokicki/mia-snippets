@@ -1,0 +1,437 @@
+record: gently-perception-benchmark-celegans-embryo
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 804a5425b7a9df738bc4cb07f398bc57cf06295e
+raw:
+  # raw 0: embryo_1, annotated (human stage transitions): tzyx (193, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_1/*.tif", count: 193}
+  # raw 1: embryo_2, annotated (human stage transitions): tzyx (192, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_2/*.tif", count: 192}
+  # raw 2: embryo_3, annotated (human stage transitions): tzyx (192, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_3/*.tif", count: 192}
+  # raw 3: embryo_4, annotated (human stage transitions): tzyx (192, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_4/*.tif", count: 192}
+  # raw 4: embryo_5, annotated (human stage transitions): tzyx (177, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_5/*.tif", count: 177}
+  # raw 5: embryo_6, annotated (human stage transitions): tzyx (177, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_6/*.tif", count: 177}
+  # raw 6: embryo_7, annotated (human stage transitions): tzyx (177, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_7/*.tif", count: 177}
+  # raw 7: embryo_8, annotated (human stage transitions): tzyx (174, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_8/*.tif", count: 174}
+  # raw 8: embryo_9, unannotated: tzyx (766, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_9/*.tif", count: 766}
+  # raw 9: embryo_10, unannotated: tzyx (765, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_10/*.tif", count: 765}
+  # raw 10: embryo_11, unannotated: tzyx (735, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_11/*.tif", count: 735}
+  # raw 11: embryo_12, unannotated: tzyx (735, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_12/*.tif", count: 735}
+  # raw 12: embryo_13, unannotated: tzyx (735, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_13/*.tif", count: 735}
+  # raw 13: embryo_14, unannotated: tzyx (25, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_14/*.tif", count: 25}
+  # raw 14: embryo_15, unannotated: tzyx (18, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_15/*.tif", count: 18}
+  # raw 15: embryo_16, unannotated: tzyx (18, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_16/*.tif", count: 18}
+  # raw 16: embryo_17, unannotated: tzyx (18, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_17/*.tif", count: 18}
+  # raw 17: embryo_18, unannotated: tzyx (61, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_18/*.tif", count: 61}
+  # raw 18: embryo_19, unannotated: tzyx (61, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_19/*.tif", count: 61}
+  # raw 19: embryo_20, unannotated: tzyx (61, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_20/*.tif", count: 61}
+  # raw 20: embryo_21, unannotated: tzyx (61, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_21/*.tif", count: 61}
+  # raw 21: embryo_22, unannotated: tzyx (13, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_22/*.tif", count: 13}
+  # raw 22: embryo_23, unannotated: tzyx (11, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_23/*.tif", count: 11}
+  # raw 23: embryo_24, unannotated: tzyx (11, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_24/*.tif", count: 11}
+  # raw 24: embryo_25, unannotated: tzyx (11, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_25/*.tif", count: 11}
+  # raw 25: embryo_26, unannotated: tzyx (10, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_26/*.tif", count: 10}
+  # raw 26: embryo_27, unannotated: tzyx (10, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_27/*.tif", count: 10}
+  # raw 27: embryo_28, unannotated: tzyx (10, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_28/*.tif", count: 10}
+  # raw 28: embryo_29, unannotated: tzyx (10, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_29/*.tif", count: 10}
+  # raw 29: embryo_30, unannotated: tzyx (32, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_30/*.tif", count: 32}
+  # raw 30: embryo_31, unannotated: tzyx (32, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_31/*.tif", count: 32}
+  # raw 31: embryo_32, unannotated: tzyx (32, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_32/*.tif", count: 32}
+  # raw 32: embryo_33, unannotated: tzyx (32, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_33/*.tif", count: 32}
+  # raw 33: embryo_34, unannotated: tzyx (442, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_34/*.tif", count: 442}
+  # raw 34: embryo_35, unannotated: tzyx (442, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_35/*.tif", count: 442}
+  # raw 35: embryo_36, unannotated: tzyx (442, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_36/*.tif", count: 442}
+  # raw 36: embryo_37, unannotated: tzyx (442, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_37/*.tif", count: 442}
+  # raw 37: embryo_38, unannotated: tzyx (116, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_38/*.tif", count: 116}
+  # raw 38: embryo_39, unannotated: tzyx (131, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_39/*.tif", count: 131}
+  # raw 39: embryo_40, unannotated: tzyx (269, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_40/*.tif", count: 269}
+  # raw 40: embryo_41, unannotated: tzyx (269, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_41/*.tif", count: 269}
+  # raw 41: embryo_42, unannotated: tzyx (14, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_42/*.tif", count: 14}
+  # raw 42: embryo_43, unannotated: tzyx (14, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_43/*.tif", count: 14}
+  # raw 43: embryo_44, unannotated: tzyx (143, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_44/*.tif", count: 143}
+  # raw 44: embryo_45, unannotated: tzyx (143, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_45/*.tif", count: 143}
+  # raw 45: embryo_46, unannotated: tzyx (45, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_46/*.tif", count: 45}
+  # raw 46: embryo_47, unannotated: tzyx (45, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_47/*.tif", count: 45}
+  # raw 47: embryo_48, unannotated: tzyx (62, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_48/*.tif", count: 62}
+  # raw 48: embryo_49, unannotated: tzyx (62, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_49/*.tif", count: 62}
+  # raw 49: embryo_50, unannotated: tzyx (36, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_50/*.tif", count: 36}
+  # raw 50: embryo_51, unannotated: tzyx (36, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_51/*.tif", count: 36}
+  # raw 51: embryo_52, unannotated: tzyx (28, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_52/*.tif", count: 28}
+  # raw 52: embryo_53, unannotated: tzyx (28, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_53/*.tif", count: 28}
+  # raw 53: embryo_54, unannotated: tzyx (106, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_54/*.tif", count: 106}
+  # raw 54: embryo_55, unannotated: tzyx (107, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_55/*.tif", count: 107}
+  # raw 55: embryo_56, unannotated: tzyx (118, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_56/*.tif", count: 118}
+  # raw 56: embryo_57, unannotated: tzyx (113, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_57/*.tif", count: 113}
+  # raw 57: embryo_58, unannotated: tzyx (83, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_58/*.tif", count: 83}
+  # raw 58: embryo_59, unannotated: tzyx (56, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_59/*.tif", count: 56}
+  # raw 59: embryo_60, unannotated: tzyx (56, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_60/*.tif", count: 56}
+  # raw 60: embryo_61, unannotated: tzyx (34, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_61/*.tif", count: 34}
+  # raw 61: embryo_62, unannotated: tzyx (55, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_62/*.tif", count: 55}
+  # raw 62: embryo_63, unannotated: tzyx (55, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_63/*.tif", count: 55}
+  # raw 63: embryo_64, unannotated: tzyx (43, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_64/*.tif", count: 43}
+  # raw 64: embryo_65, unannotated: tzyx (142, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_65/*.tif", count: 142}
+  # raw 65: embryo_66, unannotated: tzyx (43, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_66/*.tif", count: 43}
+  # raw 66: embryo_67, unannotated: tzyx (43, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_67/*.tif", count: 43}
+  # raw 67: embryo_68, unannotated: tzyx (67, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_68/*.tif", count: 67}
+  # raw 68: embryo_69, unannotated: tzyx (68, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_69/*.tif", count: 68}
+  # raw 69: embryo_70, unannotated: tzyx (97, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_70/*.tif", count: 97}
+  # raw 70: embryo_71, unannotated: tzyx (97, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_71/*.tif", count: 97}
+  # raw 71: embryo_72, unannotated: tzyx (70, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_72/*.tif", count: 70}
+  # raw 72: embryo_73, unannotated: tzyx (62, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_73/*.tif", count: 62}
+  # raw 73: embryo_74, unannotated: tzyx (138, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_74/*.tif", count: 138}
+  # raw 74: embryo_75, unannotated: tzyx (70, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_75/*.tif", count: 70}
+  # raw 75: embryo_76, unannotated: tzyx (370, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_76/*.tif", count: 370}
+  # raw 76: embryo_77, unannotated: tzyx (370, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_77/*.tif", count: 370}
+  # raw 77: embryo_78, unannotated: tzyx (37, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_78/*.tif", count: 37}
+  # raw 78: embryo_79, unannotated: tzyx (37, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_79/*.tif", count: 37}
+  # raw 79: embryo_80, unannotated: tzyx (37, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_80/*.tif", count: 37}
+  # raw 80: embryo_81, unannotated: tzyx (37, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_81/*.tif", count: 37}
+  # raw 81: embryo_82, unannotated: tzyx (121, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_82/*.tif", count: 121}
+  # raw 82: embryo_83, unannotated: tzyx (121, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_83/*.tif", count: 121}
+  # raw 83: embryo_84, unannotated: tzyx (121, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_84/*.tif", count: 121}
+  # raw 84: embryo_85, unannotated: tzyx (121, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_85/*.tif", count: 121}
+  # raw 85: embryo_86, unannotated: tzyx (32, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_86/*.tif", count: 32}
+  # raw 86: embryo_87, unannotated: tzyx (31, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_87/*.tif", count: 31}
+  # raw 87: embryo_88, unannotated: tzyx (31, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_88/*.tif", count: 31}
+  # raw 88: embryo_89, unannotated: tzyx (31, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_89/*.tif", count: 31}
+  # raw 89: embryo_90, unannotated: tzyx (49, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_90/*.tif", count: 49}
+  # raw 90: embryo_91, unannotated: tzyx (49, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_91/*.tif", count: 49}
+  # raw 91: embryo_92, unannotated: tzyx (49, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_92/*.tif", count: 49}
+  # raw 92: embryo_93, unannotated: tzyx (49, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_93/*.tif", count: 49}
+  # raw 93: embryo_94, unannotated: tzyx (63, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_94/*.tif", count: 63}
+  # raw 94: embryo_95, unannotated: tzyx (62, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_95/*.tif", count: 62}
+  # raw 95: embryo_96, unannotated: tzyx (62, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_96/*.tif", count: 62}
+  # raw 96: embryo_97, unannotated: tzyx (62, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_97/*.tif", count: 62}
+  # raw 97: embryo_98, unannotated: tzyx (24, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_98/*.tif", count: 24}
+  # raw 98: embryo_99, unannotated: tzyx (24, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_99/*.tif", count: 24}
+  # raw 99: embryo_100, unannotated: tzyx (24, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_100/*.tif", count: 24}
+  # raw 100: embryo_101, unannotated: tzyx (24, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_101/*.tif", count: 24}
+  # raw 101: embryo_102, unannotated: tzyx (51, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_102/*.tif", count: 51}
+  # raw 102: embryo_103, unannotated: tzyx (51, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_103/*.tif", count: 51}
+  # raw 103: embryo_104, unannotated: tzyx (51, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_104/*.tif", count: 51}
+  # raw 104: embryo_105, unannotated: tzyx (51, 50, 512, 1024) int32
+  - snippet: tiff-volume-per-timepoint-hf-repo-i1391
+    urls: ["https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark/revision/204f4cd3a765106ab54291a27c52a49515fdef65?expand[]=siblings&expand[]=sha"]
+    params: {glob: "data/volumes/embryo_105/*.tif", count: 51}
+labels: []
+reasons:
+  - "tiff-volume-per-timepoint-hf-repo-i1391 instead of the draft's tiff-shaped-axes-i1043: the record is 3D+t, one TIFF per time point, and a series is bound whole as one array with a t axis (SPEC 2). The draft read one time point of one file as zyx (50, 512, 1024); here each embryo folder is one tzyx array whose frame t is its t-th file and whose plane z is that file's z-th page"
+  - "one raw per embryo folder, data/volumes/embryo_1 to embryo_105 (105 arrays, 12,921 frames, the record's n_items): each folder is one embryo's time-lapse, and its files are that series' frames. glob data/volumes/embryo_<N>/*.tif takes the TIFFs of that folder alone; the snippet raises on a glob that reaches into a second folder (the * of embryo_1* would cross '/' into embryo_10)"
+  - "url: the Hub's repo-info document, because the repository has no directory index (a GET of resolve/main/data/volumes/embryo_1/ is 404), so no glob url can stand for the files. It is pinned to revision 204f4cd3a765106ab54291a27c52a49515fdef65, the commit of main when this binding was tested, so that the listing and the files it names cannot change under the binding; the record's sample urls name the same files under resolve/main"
+  - "count: the number of .tif files of each folder in that listing, which pins t. In every one of the 105 folders it equals total_timepoints of the folder's annotations.json (checked for all 105), and the eight annotated folders add up to the card's 1474 time points"
+  - "frame order: the time stamp that ends each file name (embryo_<N>_<YYYYMMDD>_<HHMMSS>.tif), read as a date and time; the record says the timepoint index is the order of the timestamped .tif files in the embryo folder, and the card indexes stage_transitions by it. No folder has two files with one stamp, and in every folder the order by stamp is also the order of the names as text (one prefix, stamps of fixed width)"
+  - "axes tzyx, no param: every file is a tifffile shaped TIFF whose description states {\"shape\": [1, 50, 512, 1024]} and names no axis (tifffile axes QQYX), 50 grey int32 pages of 512x1024, deflate in strips of 64 rows. The card states Z=50, Y=512, X=1024, and a file is one time point, so the leading 1 is the file's own single time point and the 50 pages are z; t is the files. The record's shape (1, 50, 512, 1024) is one file's"
+  - "voxel size: the snippet reports what each folder's annotations.json states (voxel_size_um in the order of voxel_size_source.axes, ZYX): y and x 162.5 nm in every folder, z between 670 and 1082 nm depending on the embryo (773 nm for embryo_1). The record has voxel_size_nm null because the card and the annotations.json gained these values after it was written; the TIFFs themselves carry no calibration. embryo_34 and embryo_44 state two z sizes for ranges of time points (voxel_size_um_by_timepoint: 928 nm before the scan range was changed, 824 nm after), so the snippet reports only y and x for those two arrays, and their z size has to come from a person or the record"
+  - "no label is bound: the only annotation is data/volumes/embryo_[1-8]/annotations.json, stage_transitions = the first time point of each stage (early, bean, comma, 1.5fold, 2fold, pretzel, hatched), a class per time point with no pixels (record encoding: other). Whether such a whole-frame class label is wanted, and under which label key, is for a person to decide (issue 1391); this snippet reads the raw only. The annotations.json of embryo_9 to embryo_105 hold model predictions, which the card says are not labels"
+  - "access frame: a file's IFDs lie between its compressed pages, so page z is found by reading the file up to it; a read costs its frame's file up to the last page under the box (about 0.5 MB per page of a 23 to 49 MB file), and crops of one frame share what was read"
+  - "the embryo fills a small part of the field (in embryo_37 frame 283 about 330 x 150 of the 1024 x 512 pixels, left of the centre, and about 40 of the 50 planes), so a crop of 256 placed at random often holds only the camera's background (values near 100 with its fixed column pattern); that is what the files hold there, not a reading fault: a crop job's first crop, at z 17, y 217, x 694 of that frame, was compared with tifffile's read of the downloaded file"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

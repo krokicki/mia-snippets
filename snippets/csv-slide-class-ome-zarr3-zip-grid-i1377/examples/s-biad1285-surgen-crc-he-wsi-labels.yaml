@@ -1,0 +1,120 @@
+record: s-biad1285-surgen-crc-he-wsi-labels
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 97befb706a990fb9eec41533f2ecf5b25b99708a
+raw:
+# raw 0: slide SR386_40X_HE_T001_01, level 0, czyx (3, 1, 180395, 286600) uint8
+- snippet: ome-zarr3-zip-i330
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/ome-zarr/SR386_40X_HE_T001_01.ome.zarr.zip::SR386_40X_HE_T001_01.ome.zarr/0
+  params: {}
+# raw 1: slide SR386_40X_HE_T003_01, level 0, czyx (3, 1, 143690, 253501) uint8
+- snippet: ome-zarr3-zip-i330
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/ome-zarr/SR386_40X_HE_T003_01.ome.zarr.zip::SR386_40X_HE_T003_01.ome.zarr/0
+  params: {}
+# raw 2: slide SR386_40X_HE_T017_01, level 0, czyx (3, 1, 153413, 191635) uint8
+- snippet: ome-zarr3-zip-i330
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/ome-zarr/SR386_40X_HE_T017_01.ome.zarr.zip::SR386_40X_HE_T017_01.ome.zarr/0
+  params: {}
+# raw 3: slide SR386_40X_HE_T022_01, level 0, czyx (3, 1, 150164, 279446) uint8
+- snippet: ome-zarr3-zip-i330
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/ome-zarr/SR386_40X_HE_T022_01.ome.zarr.zip::SR386_40X_HE_T022_01.ome.zarr/0
+  params: {}
+labels:
+# label 0: mmr_loss_binary of SR386_40X_HE_T001_01 (0, id 1) over its level 0, zyx (1, 180395, 286600) uint8
+- snippet: csv-slide-class-ome-zarr3-zip-grid-i1377
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/SR386_labels_v02.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/ome-zarr/SR386_40X_HE_T001_01.ome.zarr.zip::SR386_40X_HE_T001_01.ome.zarr/0
+  params:
+    image_column: source_image
+    class_column: mmr_loss_binary
+    classes:
+    - '0'
+    - '1'
+  pairs_with: 0
+  label_key: unknown-mmr_status-semantic
+  segmentation_type: semantic
+# label 1: mmr_loss_binary of SR386_40X_HE_T003_01 (0, id 1) over its level 0, zyx (1, 143690, 253501) uint8
+- snippet: csv-slide-class-ome-zarr3-zip-grid-i1377
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/SR386_labels_v02.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/ome-zarr/SR386_40X_HE_T003_01.ome.zarr.zip::SR386_40X_HE_T003_01.ome.zarr/0
+  params:
+    image_column: source_image
+    class_column: mmr_loss_binary
+    classes:
+    - '0'
+    - '1'
+  pairs_with: 1
+  label_key: unknown-mmr_status-semantic
+  segmentation_type: semantic
+# label 2: mmr_loss_binary of SR386_40X_HE_T017_01 (1, id 2) over its level 0, zyx (1, 153413, 191635) uint8
+- snippet: csv-slide-class-ome-zarr3-zip-grid-i1377
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/SR386_labels_v02.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/ome-zarr/SR386_40X_HE_T017_01.ome.zarr.zip::SR386_40X_HE_T017_01.ome.zarr/0
+  params:
+    image_column: source_image
+    class_column: mmr_loss_binary
+    classes:
+    - '0'
+    - '1'
+  pairs_with: 2
+  label_key: unknown-mmr_status-semantic
+  segmentation_type: semantic
+# label 3: mmr_loss_binary of SR386_40X_HE_T022_01 (1, id 2) over its level 0, zyx (1, 150164, 279446) uint8
+- snippet: csv-slide-class-ome-zarr3-zip-grid-i1377
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/SR386_labels_v02.csv
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/285/S-BIAD1285/Files/ome-zarr/SR386_40X_HE_T022_01.ome.zarr.zip::SR386_40X_HE_T022_01.ome.zarr/0
+  params:
+    image_column: source_image
+    class_column: mmr_loss_binary
+    classes:
+    - '0'
+    - '1'
+  pairs_with: 3
+  label_key: unknown-mmr_status-semantic
+  segmentation_type: semantic
+reasons:
+- 'Raw (unchanged from the draft, which passes smoke): the OME-Zarr 0.5 zip copies (record array ome-zarr/*.ome.zarr.zip,
+  sharded Zarr v3) read with ome-zarr3-zip-i330 at level 0 (`<slide>.ome.zarr/0`), params {} = all 3 RGB channels,
+  czyx; the CZI originals are the same slides (record alignment_notes) and are not bound.'
+- 'One raw entry per slide because the record says shape_varies: true; four SR386 slides chosen so both classes
+  occur: T001 and T003 (mmr_loss_binary 0), T017 and T022 (mmr_loss_binary 1). Smoke shapes [3,1,180395,286600],
+  [3,1,143690,253501], [3,1,153413,191635], [3,1,150164,279446].'
+- 'Label table URL is SR386_labels_v02.csv: the listing of the record''s download_url shows SR386_labels_v02.csv
+  and SR1482_labels_v02.csv; the record''s un-versioned names are not in that listing.'
+- 'Label snippet csv-slide-class-ome-zarr3-zip-grid-i1377 in place of the draft''s placeholder
+  (csv-image-class-png-zip-glob-i948 looks for PNG members; `<slide>.ome.zarr/0` is a Zarr array folder). The
+  label is one class per slide, a column of the case table, which no earlier snippet presents on the grid of a
+  zipped OME-Zarr level. Its urls are the table and the url of the paired raw, so its grid is the raw''s: the z, y
+  and x of that level''s zarr.json (zyx [1,H,W] for the raw''s czyx [3,1,H,W]), every voxel the class id of the
+  slide. It reads the table, the zip''s directory and two zarr.json members per slide, no chunk.'
+- Image-level class as a label plane filled with the class id is the catalog's established form for annotations.types
+  [classification] (csv-image-class-png-zip-glob-i948, csv-image-class-tiff-zip-canvas-glob-i1071, csv-column-class-hdf5-planes-i934,
+  tiff-rar4-canvas-class-table-i928).
+- 'image_column source_image: the column whose cell names the slide''s CZI (SR386_WSIs/SR386_40X_HE_T<case>_01.czi,
+  427 distinct values for 427 rows, as the snippet''s error lists the columns); the zip of the same base name is
+  its OME-Zarr copy. The snippet matches the zip''s file name without .ome.zarr.zip to the cell''s file name
+  without folder and .czi; checked with its rule for all 1,020 zips of ome-zarr/ against both tables: each is
+  named by exactly one row (427 SR386, 593 SR1482 in 416 rows).'
+- 'class_column mmr_loss_binary, classes [''0'', ''1'']: id 1 = no MMR loss, id 2 = MMR loss. The snippet''s error
+  without classes lists the column as ''0'' (x395), ''1'' (x32), nothing else (mmr_ihc beside it names the lost
+  proteins: ''NO LOSS'' x395, ''MLH1, PMS2 LOSS'' x28, ''PMS2 LOSS'' x4). Chosen because the record''s notes say
+  the paper''s proof-of-concept model predicts mismatch repair and it is the deposit''s only ready-made binary
+  class column; record classes is null, so this choice and the order (the column''s own 0, 1) are the binding''s.
+  0 does not occur in the label: every bound slide has a class.'
+- 'label_key unknown-mmr_status-semantic: annotations.source unknown -> unknown; class = mismatch-repair status
+  (the column bound); class ids -> semantic. The label says which class a slide is, not where anything is in
+  it: every voxel of a slide has the slide''s id, background glass included.'
+- 'SR1482 cohort left out: its MMR column is free text with ''Not performed'' rows (108 of 416) and two spellings
+  of ''No Loss''/''No loss'', and it has no binary column.'
+- 'voxel size: both snippets report None. The group''s multiscales give y and x a scale of 0.11118506602624069
+  micrometer at level 0 (111.19 nm; record 111.2) but name no unit for z, and ome-zarr3-zip-i330 reports a voxel
+  size only when every space axis has one; the label reports what the raw reports.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

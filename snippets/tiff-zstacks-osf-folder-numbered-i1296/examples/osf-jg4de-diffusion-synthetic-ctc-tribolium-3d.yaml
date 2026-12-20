@@ -1,0 +1,28 @@
+record: osf-jg4de-diffusion-synthetic-ctc-tribolium-3d
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 637c46c37d1f9405a25f9fb5c8e4eca9027ce6e6
+raw:
+  # the 200 synthetic images of images/, zyx (2600, 2450, 1700) uint8: stack k is z 13k..13k+12, the file
+  # images/synthetic_CTCTRIC_<k>.tif
+  - snippet: tiff-zstacks-osf-folder-numbered-i1296
+    urls: ["https://osf.io/jg4de/files/osfstorage"]
+    params: {glob: "images/synthetic_CTCTRIC_*.tif", partner: "masks/simulated_CTCTRIC_*.tif", count: 200}
+labels:
+  # their 200 instance masks of masks/, zyx (2600, 2450, 1700) uint16, the same numbers in the same order
+  - snippet: tiff-zstacks-osf-folder-numbered-i1296
+    urls: ["https://osf.io/jg4de/files/osfstorage"]
+    params: {glob: "masks/simulated_CTCTRIC_*.tif", partner: "images/synthetic_CTCTRIC_*.tif", count: 200}
+    pairs_with: 0
+    label_key: auto_pred-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-zstacks-osf-folder-numbered-i1296 for raw and labels, instead of the draft's tiff-zstacks-canvas-glob-i918 on the record's two sample urls (1 of 200 pairs): the 200 image stacks and 200 mask stacks lie in two folders of the OSF project jg4de, which only the OSF API's JSON listing enumerates (harness list https://osf.io/jg4de/ gives no entries). tiff-osf-folder-canvas-mixed-dtypes-i1069 reads that listing but refuses these files ('a TIFF of 13 pages ...; this snippet reads files of one grey page (YX) only'); this snippet reads the listing and each file as a multi-page z stack"
+  - "urls https://osf.io/jg4de/files/osfstorage, the page of the project's storage: a binding's urls are on the record's hosts, which are osf.io alone (the sample urls https://osf.io/download/...). The page lists nothing itself (the OSF web app's shell); the snippet reads the project (jg4de) and the storage (osfstorage) from it and asks the API, which the job may reach, for the listing of that storage: images/ and masks/, 200 files each"
+  - "glob 'images/synthetic_CTCTRIC_*.tif' on the raw and 'masks/simulated_CTCTRIC_*.tif' on the labels: the record's path_pattern of each array, below the storage's root"
+  - "partner, each array given the other's glob: an image and its mask are in different folders under different name prefixes and share only the number <n> that ends the name (the record: masks/simulated_CTCTRIC_<n>.tif pairs with images/synthetic_CTCTRIC_<n>.tif, same index). The snippet orders both arrays by that number as a whole number and keeps the numbers both globs have, so stack k of the labels is the mask of stack k of the raw; both globs match the numbers 0..199 (the files of both arrays as opened were compared with the listing: number k at stack k), where the order of the names as text would be 0, 1, 10, 100, ..."
+  - "count 200 on both: the record's 200 files per folder (n_items 200); a changed folder then fails at open instead of shifting z"
+  - "axes zyx (2600, 2450, 1700), the 200 stacks one after another along z, 13 planes each (z = 13 n + page for file <n>): the record's arrays are 13 x 2450 x 1700 zyx stacks with the page axis as z (the paper gives 13 as the slice count; the files' own description is {\"shape\": [13, 2450, 1700]} without axis names) and shape_varies false. The stacks are independent samples: z neighbours are neighbours in the sample only within one file's 13 planes"
+  - "dtype and compression as the record says: raw uint8, labels uint16, uncompressed, so a region is read by range from the rows it covers (access chunk) and no 54 MB or 108 MB file is taken whole"
+  - "label_key auto_pred-nucleus-instance, segmentation_type instance (from the draft): annotations.source automatic; the label array's classes name nucleus; encoding instance-ids (one id per simulated nucleus). The mask of file 10 holds the ids 0..2565, above the record's value_range 0..2520, which is that of file 0 alone"
+  - "voxel size: none; the record's voxel_size_nm is null and the files state no calibration (resolution 1/1, no unit), so the snippet reports None"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

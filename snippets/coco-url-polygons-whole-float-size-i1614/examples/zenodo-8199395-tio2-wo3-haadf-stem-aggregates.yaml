@@ -1,0 +1,152 @@
+record: zenodo-8199395-tio2-wo3-haadf-stem-aggregates
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+raw:
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://zenodo.org/records/8199395/files/training_data.zip::training_data/HAADF/train/*.tif
+  params:
+    samples: grey
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://zenodo.org/records/8199395/files/training_data.zip::training_data/HAADF/val/*.tif
+  params:
+    samples: grey
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://zenodo.org/records/8199395/files/training_data.zip::training_data/HAADF/test/*.tif
+  params:
+    samples: grey
+- snippet: tiff-zip-glob-rgb
+  urls:
+  - https://zenodo.org/records/8199395/files/experiment_test_data.zip::experiment_test_data/HAADF/*.tif
+  params:
+    samples: grey
+labels:
+- snippet: coco-url-polygons-whole-float-size-i1614
+  urls:
+  - https://zenodo.org/records/8199395/files/training_data.zip::training_data/json/train/COCO/annotation_COCO.json
+  params:
+    images:
+    - https://zenodo.org/records/8199395/files/training_data.zip::training_data/HAADF/train/*.tif
+    categories:
+    - Ti
+  pairs_with: 0
+  label_key: unknown-tio2-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-whole-float-size-i1614
+  urls:
+  - https://zenodo.org/records/8199395/files/training_data.zip::training_data/json/train/COCO/annotation_COCO.json
+  params:
+    images:
+    - https://zenodo.org/records/8199395/files/training_data.zip::training_data/HAADF/train/*.tif
+    categories:
+    - W
+  pairs_with: 0
+  label_key: unknown-wo3-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-whole-float-size-i1614
+  urls:
+  - https://zenodo.org/records/8199395/files/training_data.zip::training_data/json/val/COCO/annotation_COCO_large.json
+  params:
+    images:
+    - https://zenodo.org/records/8199395/files/training_data.zip::training_data/HAADF/val/*.tif
+    categories:
+    - Ti
+  pairs_with: 1
+  label_key: unknown-tio2-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-whole-float-size-i1614
+  urls:
+  - https://zenodo.org/records/8199395/files/training_data.zip::training_data/json/val/COCO/annotation_COCO_large.json
+  params:
+    images:
+    - https://zenodo.org/records/8199395/files/training_data.zip::training_data/HAADF/val/*.tif
+    categories:
+    - W
+  pairs_with: 1
+  label_key: unknown-wo3-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-whole-float-size-i1614
+  urls:
+  - https://zenodo.org/records/8199395/files/training_data.zip::training_data/json/test/COCO/annotation_COCO_large.json
+  params:
+    images:
+    - https://zenodo.org/records/8199395/files/training_data.zip::training_data/HAADF/test/*.tif
+    categories:
+    - Ti
+  pairs_with: 2
+  label_key: unknown-tio2-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-whole-float-size-i1614
+  urls:
+  - https://zenodo.org/records/8199395/files/training_data.zip::training_data/json/test/COCO/annotation_COCO_large.json
+  params:
+    images:
+    - https://zenodo.org/records/8199395/files/training_data.zip::training_data/HAADF/test/*.tif
+    categories:
+    - W
+  pairs_with: 2
+  label_key: unknown-wo3-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-whole-float-size-i1614
+  urls:
+  - https://zenodo.org/records/8199395/files/experiment_test_data.zip::experiment_test_data/json/COCO/annotation_COCO.json
+  params:
+    images:
+    - https://zenodo.org/records/8199395/files/experiment_test_data.zip::experiment_test_data/HAADF/*.tif
+    categories:
+    - Ti
+  pairs_with: 3
+  label_key: unknown-tio2-instance
+  segmentation_type: instance
+- snippet: coco-url-polygons-whole-float-size-i1614
+  urls:
+  - https://zenodo.org/records/8199395/files/experiment_test_data.zip::experiment_test_data/json/COCO/annotation_COCO.json
+  params:
+    images:
+    - https://zenodo.org/records/8199395/files/experiment_test_data.zip::experiment_test_data/HAADF/*.tif
+    categories:
+    - W
+  pairs_with: 3
+  label_key: unknown-wo3-instance
+  segmentation_type: instance
+reasons:
+- 'raw: tiff-zip-glob-rgb with samples grey, one glob per folder, as in the draft: the record gives 512x512x3 uint8
+  YXS RGB TIFFs whose three samples are identical (alignment_notes: grey stored as RGB), and the snippet raises
+  on a file whose samples differ'
+- one raw array per split folder (train 24,000, val 5,500, test 5,500 planes) and one for the 15 experimental images,
+  because each folder has a COCO file of its own
+- 'labels: coco-url-polygons-whole-float-size-i1614 for all eight, in place of the draft''s coco-url-polygons-krokicki-30,
+  which it supersedes and whose params it keeps: the COCO files lie in json/<split>/COCO/ (json/COCO/ for the experiment),
+  not beside the images, so the urls are the COCO files and params.images repeats the raw array''s glob, which pairs
+  the planes by file name. The old snippet read the three training folders and failed on the experimental one, whose
+  `images` entries state height 512.0 and width 512.0 as JSON floats (smoke error of the draft); this snippet reads
+  a float of a whole-number value as that many pixels, so labels 6 and 7 open as [15, 512, 512] on the raw''s grid'
+- 'urls of val and test: annotation_COCO_large.json, not annotation_COCO.json, which lists only 230 of the 5,500
+  images of its folder (the snippet''s error with it, for val and for test: ''5270 of the 5500 images of params.images
+  have no `images` entry''); the _large files list all 5,500. train has only annotation_COCO.json, which lists all
+  24,000; the experiment''s annotation_COCO.json lists its 15'
+- 'categories [Ti] and [W], one label array per category: the train file and the experimental file state the categories
+  (0, ''Ti'') and (1, ''W'') (the snippet''s errors list them), and the val and test files have both names (they
+  open with them). Category id 0 is a real class here, so a fill of category_id would paint Ti as background (ids:
+  semantic raises on it); an instance array per class keeps both the class and the particle'
+- 'ids (default instance) with segmentation_type instance: every annotation is one particle (one polygon ring, iscrowd
+  0, in the experimental file), numbered from 1 within its image among the annotations of the array''s category;
+  the experimental planes hold 1,072 of the 1,074 Ti and all 488 W annotations, two Ti polygons lying wholly under
+  smaller ones'
+- 'label_key unknown-tio2-instance and unknown-wo3-instance (from the draft): provenance unknown, since the sources
+  are mixed: the polygons of the training folders come with the simulated images and those of the experiment with
+  VIA exports (record layout); class from the record (TiO2 and WO3 nanoparticles; COCO categories Ti and W). The
+  data agree with the names: in each of the 15 of the 18 test crops that hold both classes, the image is brighter
+  under the W label than under the Ti label, as HAADF contrast has the heavier element'
+- 'grid checked on the data: the experimental polygons span x 18.5..485.3 and y 18.0..486.8 of the 512 px frame
+  (record: the COCO file is on the 512 px grid, the VIA exports on 2048 px), and in the previews of 6 crops of the
+  experimental images and 12 of the training folders the outlines lie on the particles'
+- 'no voxel size: the snippet reports None (a COCO file states none) and the record has voxel_size_nm null (the
+  pixel size varies per simulated image and the experimental TIFFs carry no calibration)'
+- 'not bound: the per-image simulation JSONs (training_data/json/<split>/_<n>_.json) and the VIA exports (<hhmmss>_coco.json,
+  2048 px coordinates), since the COCO files hold the same polygons on the 512 px grid; experiment_measurement.zip,
+  whose 377 images have no annotation'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet

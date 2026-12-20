@@ -1,0 +1,12 @@
+name: csv-cell-type-boxes-tiff-grid-i1642
+spec_version: 1
+summary: The boxes of one image's CSV table (header Cell Type,XMin,YMin,XMax,YMax; one row per cell, its class as text and the four edges of its box in pixels, x across and y down; a plain URL or a zip member), filled as a yx label on the pixel grid of that image, a TIFF given as the other url, of which only the header is read (level 0 of series 0, the page tiff-tiled-http reads). The table names no image and states no size, so one array is one table with its image. A box is the pixels [YMin, YMax) x [XMin, XMax), the numbers being edges from 0 to the image's width and height; a box that reaches outside the grid raises. boxes semantic fills a box with the 1-based position of its class in `classes` (uint8), boxes instance with the 1-based number of its row (uint32); 0 is background, and where boxes overlap the smaller one is on top. A class the list lacks raises with the column's values and their row counts. Reads cost no bytes after open.
+formats: [csv, tiff]
+containers: [http, zip]
+params:
+  boxes: {type: str, required: false, doc: "needed by every array (declared optional so that the snippet, not the loader, answers a binding without it: the error lists the table's columns with their values and row counts). 'semantic' fills each box with the 1-based position of its class in `classes` (uint8); 'instance' fills it with the 1-based number of its row among the table's data rows, in table order (uint32; the class column is not read). 0 is background; where boxes overlap the smaller one is on top, of two of one area the later row. Reason required in binding"}
+  classes: {type: list, required: false, doc: "with boxes: semantic only, and required then: the values of the class column in class id order (id = position, from 1), spelled as the table spells them, e.g. ['CD3+ immune cell', 'Tumor cell', 'Other cell']; from the record's classes, and the same list for every table of a dataset. Missing, or lacking a value the table holds, the error lists the column's values with their row counts; a listed value that the table lacks is allowed. Reason required in binding"}
+  class_column: {type: str, required: false, doc: "with boxes: semantic only: the header of the column that holds each row's class, spelled as the table spells it. Default 'Cell Type'; a header the table lacks raises with the table's columns and their values. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [zenodo-7500843-pan-tumor-cd3-lymphocyte-detection]
+supersedes: null

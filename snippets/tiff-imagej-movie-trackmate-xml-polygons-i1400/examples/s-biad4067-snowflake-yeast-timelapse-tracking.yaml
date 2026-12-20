@@ -1,0 +1,76 @@
+record: s-biad4067-snowflake-yeast-timelapse-tracking
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5473c4e444e9c720a6518b9c8583dbf1e27f713c
+raw:
+- snippet: tiff-imagej-movie-trackmate-xml-polygons-i1400
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/067/S-BIAD4067/Files/time_lapses/PA_t400/2023jan13_pa2_t400_9.tif
+  params: {}
+- snippet: tiff-imagej-movie-trackmate-xml-polygons-i1400
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/067/S-BIAD4067/Files/time_lapses/Grande_ancestor/2022nov22_grande_6_cropped.tif
+  params: {}
+labels:
+- snippet: tiff-imagej-movie-trackmate-xml-polygons-i1400
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/067/S-BIAD4067/Files/time_lapses/PA_t400/2023jan13_pa2_t400_9_corrected.xml
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/067/S-BIAD4067/Files/time_lapses/PA_t400/2023jan13_pa2_t400_9.tif
+  params:
+    no_outline: disc
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: tiff-imagej-movie-trackmate-xml-polygons-i1400
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/067/S-BIAD4067/Files/time_lapses/Grande_ancestor/2022nov22_grande_6_corrected.xml
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/067/S-BIAD4067/Files/time_lapses/Grande_ancestor/2022nov22_grande_6_cropped.tif
+  params:
+    no_outline: disc
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'The record is 2D+t: each movie is bound whole as one tyx array and its TrackMate document as one tyx label, where
+  the draft bound one time point (t: 100) of each through tiff-zip-member-timepoint and
+  trackmate-xml-spot-polygons-frame-i1017. Two of the 129 pairs are bound, the two the match report names: the
+  smallest movie (PA_t400/2023jan13_pa2_t400_9.tif, 154 x 585 x 528 uint16, 95 MB) and one of the _cropped ones
+  (Grande_ancestor/2022nov22_grande_6_cropped.tif, 181 x 1108 x 1068, 429 MB). The other 127 bind the same way,
+  each movie as its own raw (shapes vary) with its own label.'
+- 'URL prefix /biostudies/fire/ replaces the record''s dead /pub/databases/biostudies/ prefix on the same host
+  ftp.ebi.ac.uk, as in the draft; relative paths are the record''s.'
+- 'raw, no params: the files say themselves that their pages are frames (ImageJ header images=154 frames=154 and
+  images=181 frames=181, finterval=300; the page labels of t400_9 number them t:1/181 .. t:154/181), so frame i is
+  page i and pages_are_frames is not needed. Read by range: 2 MiB of header at open, then the rows a box touches;
+  no movie is fetched whole. Pixel size 146.699 nm from the ImageJ unit (micron) and X/YResolution.'
+- 'label urls: the XML and the movie it was made on, which gives the label its grid and lets the document wait
+  for the first read; pairs_with is that movie. Paired <stem>_corrected.xml with <stem>.tif or <stem>_cropped.tif
+  of the same folder (record alignment_notes, BioStudies "Source Image"), not by the file name inside the XML (the
+  t400_9 document names t200_9). The snippet checks at the first read that ImageData''s nframes, height and width
+  are the movie''s.'
+- 'Frame t of the label is <SpotsInFrame frame="t"> and page t of the movie, measured on the pixels (the thin
+  point of the match report): filled by the snippet''s rule, the outline of every outlined spot holds exactly the
+  number of pixels TrackMate recorded for it (TOTAL_INTENSITY_CH1 / MEAN_INTENSITY_CH1) and those pixels of page t
+  sum exactly to its TOTAL_INTENSITY_CH1, for 1722 of the 1723 outlined spots of t400_9 (all 154 frames) and 234 of
+  236 of grande_6 (every tenth frame); the three others differ by one pixel. On page t - 1 or t + 1 the sum is
+  right for none. So t counts from 0 in both, x is the column, y the row, and a whole number is a pixel''s centre.'
+- 'no_outline: disc. The documents are the hand-corrected ones: besides the Cellpose outlines they hold spots
+  added by hand in TrackMate (QUALITY -1, no ROI: a centre and a RADIUS), 122 of the 1845 spots of t400_9 (in 69
+  of its frames, RADIUS 0.72 to 2.77 micron) and 161 of the 2520 of grande_6 (in 73 frames, RADIUS 0.48 to 2.95
+  micron), every one of them on a track. Without the param the snippet raises and counts them. disc paints each as the disc
+  of its RADIUS about its centre, as TrackMate draws it: drawn over the movie they mark small buds between the
+  outlined cells, the annotator''s own mark of a cell the detector missed, so they are kept as instances. For the
+  reviewer: a disc is a rough shape (most are 1 micron in radius, about 7 pixels), not an outline; no_outline: skip
+  leaves them out and keeps the Cellpose outlines only.'
+- 'ids and spots left out (spot, visible): a pixel holds its spot''s ID + 1, so each outline of a frame is one
+  instance (16 ids at frame 100 of t400_9, 23623..23965, 6.05 % of the pixels, as the match report expects). ids:
+  track is wrong here: t400_9 has 2 tracks for all the cells of its cluster, since the daughters of a division keep
+  their mother''s TRACK_ID. All spots are VISIBILITY 1; 18 outlined spots of t400_9 are on no track and are painted
+  too (78 of grande_6). Where two outlines cover one pixel (touching cells) the lower number stays. The lineage of label id k is in
+  the document''s edges of spot k - 1.'
+- 'label_key unknown-cell-instance and segmentation_type instance, unchanged from the draft: Cellpose cell masks
+  (custom model, contours simplified by TrackMate) in documents named corrected, so partly curated: source mixed ->
+  unknown. For the reviewer: the label is sparse. The documents keep the cells that were tracked, a part of each
+  cluster (1 to 13 % of the pixels of a frame of t400_9, about 1 % in grande_6), and other cells of the cluster
+  have no outline: background 0 means no spot of the document here, not no cell.'
+- 'The label dtype warning is expected: the record gives the label''s dtype as unknown; the painted ids are uint32
+  (one type for every movie, whatever its highest spot ID; here 26111 and 9200).'

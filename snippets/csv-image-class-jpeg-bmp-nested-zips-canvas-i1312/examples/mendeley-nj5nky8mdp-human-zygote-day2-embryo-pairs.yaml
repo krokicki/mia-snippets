@@ -1,0 +1,148 @@
+record: mendeley-nj5nky8mdp-human-zygote-day2-embryo-pairs
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 0a058f13406264ba340db7687637e9cb8be978cd
+raw:
+# raw 0: the 256 JPEGs of 2PN/ (zygotes, 16-17 h), zcyx [256, 3, 1024, 1280] uint8
+- snippet: jpeg-nested-zips-colour-canvas-glob-i1109
+  urls:
+  - https://data.mendeley.com/public-api/zip/nj5nky8mdp/download/1
+  params:
+    glob: '*/2PN_Embryo_Day_2.zip::2PN_Embryo_Day_2/2PN/*.jpg'
+    canvas: [1024, 1280]
+    count: 256
+# raw 1: the 256 JPEGs of Day2/ (the same embryos, 43-45 h), zcyx [256, 3, 1024, 1280] uint8
+- snippet: jpeg-nested-zips-colour-canvas-glob-i1109
+  urls:
+  - https://data.mendeley.com/public-api/zip/nj5nky8mdp/download/1
+  params:
+    glob: '*/2PN_Embryo_Day_2.zip::2PN_Embryo_Day_2/Day2/*.jpg'
+    canvas: [1024, 1280]
+    count: 256
+# raw 2: the 132 BMPs of 2PN/, zcyx [132, 3, 1024, 1280] uint8
+- snippet: bmp-png-tiff-zip-canvas-mixed-samples-i944
+  urls:
+  - https://data.mendeley.com/public-api/zip/nj5nky8mdp/download/1::Human Zygotes at the 2PN Stage and the Same Embryo/2PN_Embryo_Day_2.zip
+  params:
+    glob: 2PN_Embryo_Day_2/2PN/*.bmp
+    rgb: true
+# raw 3: the 132 BMPs of Day2/, zcyx [132, 3, 1024, 1280] uint8
+- snippet: bmp-png-tiff-zip-canvas-mixed-samples-i944
+  urls:
+  - https://data.mendeley.com/public-api/zip/nj5nky8mdp/download/1::Human Zygotes at the 2PN Stage and the Same Embryo/2PN_Embryo_Day_2.zip
+  params:
+    glob: 2PN_Embryo_Day_2/Day2/*.bmp
+    rgb: true
+labels:
+# labels 0 and 2: the zygote's Z-score, column 2pn_degree: 1 = Z1, 2 = Z2, 3 = Z3, 4 = 0PN, 5 = 1PN, 6 = 2-cell
+# on the image's pixels; 0 on the fill, and on the whole plane of the one image without a score (P083_E01_2PN)
+- snippet: csv-image-class-jpeg-bmp-nested-zips-canvas-i1312
+  urls:
+  - https://data.mendeley.com/public-api/zip/nj5nky8mdp/download/1
+  params:
+    glob: '*/2PN_Embryo_Day_2.zip::2PN_Embryo_Day_2/2PN/*.jpg'
+    table: '*/2PN_Embryo_Day_2.zip::2PN_Embryo_Day_2/metadata.csv'
+    image_column: file_name
+    class_column: 2pn_degree
+    classes: [Z1, Z2, Z3, 0PN, 1PN, 2-cell]
+    unlabelled: ['']
+    canvas: [1024, 1280]
+    count: 256
+  pairs_with: 0
+  label_key: unknown-zygote_2pn_degree-semantic
+  segmentation_type: semantic
+# labels 1 and 3: the day-2 embryo grade, column embryo_grade: 1 = grade 1 (best), 2 = grade 2, 3 = grade 3,
+# 4 = grade 0 (not cleaved); 0 on the fill, and on the whole plane of the one image without a grade (P088_E01_D2)
+- snippet: csv-image-class-jpeg-bmp-nested-zips-canvas-i1312
+  urls:
+  - https://data.mendeley.com/public-api/zip/nj5nky8mdp/download/1
+  params:
+    glob: '*/2PN_Embryo_Day_2.zip::2PN_Embryo_Day_2/Day2/*.jpg'
+    table: '*/2PN_Embryo_Day_2.zip::2PN_Embryo_Day_2/metadata.csv'
+    image_column: file_name
+    class_column: embryo_grade
+    classes: [1, 2, 3, 0]
+    unlabelled: ['']
+    canvas: [1024, 1280]
+    count: 256
+  pairs_with: 1
+  label_key: unknown-day2_embryo_grade-semantic
+  segmentation_type: semantic
+- snippet: csv-image-class-jpeg-bmp-nested-zips-canvas-i1312
+  urls:
+  - https://data.mendeley.com/public-api/zip/nj5nky8mdp/download/1::Human Zygotes at the 2PN Stage and the Same Embryo/2PN_Embryo_Day_2.zip
+  params:
+    glob: 2PN_Embryo_Day_2/2PN/*.bmp
+    table: 2PN_Embryo_Day_2/metadata.csv
+    image_column: file_name
+    class_column: 2pn_degree
+    classes: [Z1, Z2, Z3, 0PN, 1PN, 2-cell]
+  pairs_with: 2
+  label_key: unknown-zygote_2pn_degree-semantic
+  segmentation_type: semantic
+- snippet: csv-image-class-jpeg-bmp-nested-zips-canvas-i1312
+  urls:
+  - https://data.mendeley.com/public-api/zip/nj5nky8mdp/download/1::Human Zygotes at the 2PN Stage and the Same Embryo/2PN_Embryo_Day_2.zip
+  params:
+    glob: 2PN_Embryo_Day_2/Day2/*.bmp
+    table: 2PN_Embryo_Day_2/metadata.csv
+    image_column: file_name
+    class_column: embryo_grade
+    classes: [1, 2, 3, 0]
+  pairs_with: 3
+  label_key: unknown-day2_embryo_grade-semantic
+  segmentation_type: semantic
+reasons:
+- 'url: the record''s data.download_url (data.mendeley.com/public-files/.../file_downloaded) answers 403 Forbidden to
+  `harness list`. The same deposit (accession nj5nky8mdp, version 1, same host) is readable at
+  https://data.mendeley.com/public-api/zip/nj5nky8mdp/download/1, as the issue''s draft binds it; a record fix
+  setting data.download_url to it is proposed and this URL is NOT yet in record.yaml at a6ed9a34: a person should
+  confirm the record fix. That zip holds one member, ''Human Zygotes at the 2PN Stage and the Same
+  Embryo/2PN_Embryo_Day_2.zip'', the record''s zip, deflated: io stages it whole once (514,659,037 bytes) for every
+  array of the binding.'
+- 'raw (unchanged from the issue''s draft, which passes smoke): four arrays, one per folder and format, since 2PN/ and
+  Day2/ each hold 132 .bmp and 256 .jpg and no snippet reads JPEG and BMP in one array through a nested zip.
+  jpeg-nested-zips-colour-canvas-glob-i1109 for the JPEGs (url the outer zip, glob with one pattern per zip level),
+  bmp-png-tiff-zip-canvas-mixed-samples-i944 for the BMPs (url outer zip :: inner zip, rgb true: 24-bit RGB BMP).'
+- 'canvas [1024, 1280] and count 256 on the JPEG arrays: 251 of the 256 images of 2PN/ and 253 of Day2/ are 1024x1280,
+  the others smaller (2PN: 750x808, 380x366, 408x378, 468x411, 881x972; Day2: 356x427, 408x387, 445x437), centred
+  with fill 0; 256 .jpg per folder by the record''s layout. No canvas on the BMP arrays: the snippet measures 1024 x
+  1280 from the 132 headers of each folder.'
+- 'labels: csv-image-class-jpeg-bmp-nested-zips-canvas-i1312 where the draft binds none. The record''s only
+  annotations are one row per image in 2PN_Embryo_Day_2/metadata.csv inside the nested zip (776 rows, 16 columns),
+  which no earlier snippet reaches there. Each label has the url, glob, canvas and count of its raw, so its planes
+  are the raw''s planes: the same members in the same order (checked member by member against both raw snippets on
+  all four arrays; the names P###_E##_ are zero padded, so the order by nested path and the order by number are the
+  same and `order` is not given), each image''s class id on the rectangle the image occupies and 0 on the fill.'
+- 'table ''*/2PN_Embryo_Day_2.zip::2PN_Embryo_Day_2/metadata.csv'' (and ''2PN_Embryo_Day_2/metadata.csv'' below the
+  inner zip''s url): of the zip''s three .csv files, which the snippet''s error lists, the one with a row per image
+  (record: technical.arrays[2]); patients.csv is per patient, splits.csv per embryo.'
+- 'image_column file_name: the record says rows join to images by file_name, relative to 2PN_Embryo_Day_2/
+  (''2PN/P001_E01_2PN.bmp'' for the member ''2PN_Embryo_Day_2/2PN/P001_E01_2PN.bmp''); 776 distinct values for 776
+  rows. The snippet found exactly one row for each of the 256 + 256 + 132 + 132 images.'
+- 'class_column 2pn_degree for the 2PN arrays (labels 0 and 2) and embryo_grade for the Day2 arrays (labels 1 and
+  3): the record names the pronuclear scores of the 2PN rows and embryo_grade (1-3) of the Day2 rows; these are the
+  one overall score of each stage (the zip''s README: 2pn_degree is the zygote''s Z-score after Scott and Smith 1998,
+  embryo_grade the day-2 grade given by the embryologist). On the rows of the other stage both are empty, as the
+  snippet''s error shows per array. The further columns can be bound the same way as more labels: the five pronuclear
+  features (A, P, U, N/P) on 2PN, blastomere_count and fragmentation_pct on Day2.'
+- 'classes [Z1, Z2, Z3, 0PN, 1PN, 2-cell] for 2pn_degree: every value but the empty cell, in the order the zip''s
+  README lists them (the three Z-scores, then the three reasons why a zygote could not be scored), so 1 = Z1, 2 =
+  Z2, 3 = Z3, 4 = 0PN, 5 = 1PN, 6 = 2-cell. Images per value, from the snippet''s error: JPEG 0PN 6, 1PN 8, 2-cell
+  1, Z1 40, Z2 71, Z3 129, empty 1; BMP 0PN 11, 1PN 2, 2-cell 1, Z1 28, Z2 42, Z3 48. One list for both arrays, so
+  the ids are the same.'
+- 'classes [1, 2, 3, 0] for embryo_grade: 1 = grade 1 (best), 2 = grade 2, 3 = grade 3, so that the id is the grade,
+  and 4 = the value 0, which the zip''s README says was given to three embryos that had not cleaved. Images per
+  value: JPEG grade 0 3, grade 1 184, grade 2 55, grade 3 13, empty 1; BMP grade 1 88, grade 2 35, grade 3 9 (no
+  grade 0 there: the class keeps its id).'
+- 'unlabelled [empty cell] on the two JPEG labels: one image of each has an empty cell, which the zip''s README lists
+  as missing annotations (P083_E01_2PN: all pronuclear annotations; P088_E01_D2: the embryo grade). Nothing was
+  recorded, so these two planes are 0 throughout instead of a class. The BMP arrays have no empty cell and no
+  `unlabelled`, so one appearing there would be an error.'
+- 'label_key unknown-zygote_2pn_degree-semantic and unknown-day2_embryo_grade-semantic, segmentation_type semantic:
+  the record states no annotations.source -> unknown; a class id per image -> semantic. The label says which class
+  an image is, not where the zygote or embryo is in it: every pixel of an image has the image''s id.'
+- 'no t axis: record imaging.dimensionality is 2D; the 2PN and day-2 images are two stills per embryo, separate
+  acquisitions, not frames of a series.'
+- 'voxel size: record voxel_size_nm null (two magnifications, none stated in the files); every snippet reports None.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet.'

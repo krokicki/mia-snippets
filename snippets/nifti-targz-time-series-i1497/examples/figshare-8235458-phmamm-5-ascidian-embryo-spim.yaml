@@ -1,0 +1,28 @@
+record: figshare-8235458-phmamm-5-ascidian-embryo-spim
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 8544ec34f4c6a5df6d52da8e90130eaebd424818
+raw:
+  - snippet: nifti-targz-time-series-i1497
+    urls: ["https://figshare.com/ndownloader/files/53427548"]
+    params:
+      first: 0
+      last: 89
+labels:
+  - snippet: nifti-targz-time-series-i1497
+    urls: ["https://figshare.com/ndownloader/files/53423360"]
+    params:
+      first: 0
+      last: 89
+      background: 1
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "nifti-targz-time-series-i1497: the record is 3D+t, 90 time points, one NIfTI-1 .nii.gz per time point as the members of a tar.gz (Phmamm-5-v2_intrareg_fuse.tar.gz, 9,077,970,261 B, and Phmamm-5-v2_intrareg_post.tar.gz, 224,593,175 B, 90 volumes each beside their AppleDouble ._ records). The draft's nifti-targz-member-i641 reads one member as zyx with no t axis; this snippet presents each archive as one array tzyx 90x661x618x595 uint16, the record's zyx 661x618x595 per time point"
+  - "urls: Figshare file ids 53427548 (fuse) and 53423360 (post) of article 8235458, from the draft, as files of figshare.com, the host of the record's download_url. The snippet opens the url as it is given; figshare.com gives 0 bytes of it to a client that is no browser, and the snippet then reads file <id> from https://ndownloader.figshare.com/files/<id>, which redirects to 44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com: the job needs these three hosts. The frames are the archive's members, so there is one url per array and no member is named"
+  - "first 0, last 89 on both arrays: the frames are ordered by the time point in the member name (..._t000.nii.gz to ..._t089.nii.gz), not by archive order, which differs between the two archives (fuse: t072, 13, 64, 1, 29, 56, ... 43, 34, 51, 0; post: t088, 43, 22, 51, 34, 67, ... 1, 64, 83, 0, as this snippet's walk found them). Frame i is time point i in both, so label frame i segments raw frame i (record alignment_notes: intrareg_post_t<NNN> segments intrareg_fuse_t<NNN>); measured at frames 72, 0 and 88, where the raw is brightest on the cell outlines of label frame i (1.13, 1.36, 1.13 times its level inside the cells) and not on those of the other two (1.00 to 1.05). Both archives hold exactly 0-89, so the defaults give the same arrays; the params are set so that an archive that came to hold other time points fails at open instead of pairing other frames"
+  - "members is not set: each archive holds one series (all its .nii.gz names differ in the time point alone) and no other file; the AppleDouble ._ records are no frames and are passed over"
+  - "pixdim_unit left out, so no voxel size is reported: the headers state pixdim 0.3 with xyzt_units 2 (mm), and 0.3 mm is implausible for a ~150 um embryo; no source states the fused voxel size (record technical.notes) and the record's imaging.voxel_size_nm is null. pixdim_unit: um would report 300 nm once a source states it"
+  - "background 1 on the label: ASTEC stores id 1 outside the embryo and never 0. As stored, planes 0 and 660 of t088 hold id 1 alone, and in the 256x256 box at z 330 id 1 is 23.9% (t072) and 27.3% (t088) of the voxels with no 0; the snippet returns id 1 as 0 and the cell ids (46 and up, 58 and up there) unchanged. The draft measured the same on t072 (fraction_nonzero 1.0, id_min 1 on every plane)"
+  - "label_key unknown-cell-instance, segmentation_type instance, from the draft: annotations.source is unknown, the labels are ASTEC whole-cell segmentations (record), encoding instance-ids, one id per cell"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

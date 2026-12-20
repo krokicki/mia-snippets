@@ -1,0 +1,181 @@
+record: zenodo-6813974-tvmi3k-trichomonas-vaginalis
+record_commit: ead7c67ff3dd04d52ca0f85cab0b15dab4148c5c
+snippets_commit: 7af7b2301166c0ba515d0064615383498d2ce44b
+raw:
+# raw 0: the 2305 pictures of TVMI3K/Train/images, (2305, 3, 2064, 3088) uint8
+- snippet: jpeg-zip-png-threshold-masks-stem-canvas-i1628
+  urls:
+  - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Train/images/*.jpg
+  params:
+    array: pictures
+    canvas: [2064, 3088]
+# raw 1: the 563 pictures of TVMI3K/Test/Test1/images, (563, 3, 2064, 3088) uint8
+- snippet: jpeg-zip-png-threshold-masks-stem-canvas-i1628
+  urls:
+  - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test1/images/*.jpg
+  params:
+    array: pictures
+    canvas: [2064, 3088]
+# raw 2: the 290 pictures of TVMI3K/Test/Test0/images, (290, 3, 2064, 3088) uint8
+- snippet: jpeg-zip-png-threshold-masks-stem-canvas-i1628
+  urls:
+  - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test0/images/*.jpg
+  params:
+    array: pictures
+    canvas: [2064, 3088]
+labels:
+# label 0: the object masks of raw 0 (Train), (2305, 2064, 3088) uint8, 1 and 0
+- snippet: jpeg-zip-png-threshold-masks-stem-canvas-i1628
+  urls:
+  - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Train/masks/*.png
+  params:
+    array: masks
+    pictures:
+    - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Train/images/*.jpg
+    canvas: [2064, 3088]
+    tint: 37
+    transparent: background
+  pairs_with: 0
+  label_key: manual_gt-trichomonas_vaginalis-semantic
+  segmentation_type: binary
+# label 1: the object-boundary maps of raw 0 (Train), (2305, 2064, 3088) uint8, 1 and 0
+- snippet: jpeg-zip-png-threshold-masks-stem-canvas-i1628
+  urls:
+  - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Train/edges/*.png
+  params:
+    array: masks
+    pictures:
+    - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Train/images/*.jpg
+    canvas: [2064, 3088]
+  pairs_with: 0
+  label_key: manual_gt-object_boundary-semantic
+  segmentation_type: binary
+# label 2: the object masks of raw 1 (Test1), (563, 2064, 3088) uint8, 1 and 0
+- snippet: jpeg-zip-png-threshold-masks-stem-canvas-i1628
+  urls:
+  - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test1/masks/*.png
+  params:
+    array: masks
+    pictures:
+    - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test1/images/*.jpg
+    canvas: [2064, 3088]
+    tint: 2
+  pairs_with: 1
+  label_key: manual_gt-trichomonas_vaginalis-semantic
+  segmentation_type: binary
+# label 3: the object-boundary maps of raw 1 (Test1), (563, 2064, 3088) uint8, 1 and 0
+- snippet: jpeg-zip-png-threshold-masks-stem-canvas-i1628
+  urls:
+  - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test1/edges/*.png
+  params:
+    array: masks
+    pictures:
+    - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test1/images/*.jpg
+    canvas: [2064, 3088]
+  pairs_with: 1
+  label_key: manual_gt-object_boundary-semantic
+  segmentation_type: binary
+# label 4: the object masks of raw 2 (Test0), (290, 2064, 3088) uint8, 1 and 0
+- snippet: jpeg-zip-png-threshold-masks-stem-canvas-i1628
+  urls:
+  - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test0/masks/*.png
+  params:
+    array: masks
+    pictures:
+    - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test0/images/*.jpg
+    canvas: [2064, 3088]
+  pairs_with: 2
+  label_key: manual_gt-trichomonas_vaginalis-semantic
+  segmentation_type: binary
+# label 5: the object-boundary maps of raw 2 (Test0), (290, 2064, 3088) uint8, 1 and 0
+- snippet: jpeg-zip-png-threshold-masks-stem-canvas-i1628
+  urls:
+  - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test0/edges/*.png
+  params:
+    array: masks
+    pictures:
+    - https://zenodo.org/api/records/6813974/files/TVMI3K.zip/content::TVMI3K/Test/Test0/images/*.jpg
+    canvas: [2064, 3088]
+  pairs_with: 2
+  label_key: manual_gt-object_boundary-semantic
+  segmentation_type: binary
+reasons:
+- 'jpeg-zip-png-threshold-masks-stem-canvas-i1628 for every array: one zip with TVMI3K/{Train,Test/Test1,Test/Test0}/{images,masks,edges}/,
+  colour JPEG pictures of four sizes, and per picture a mask and an edge map as PNGs of mixed layouts. The snippets
+  tried read palette PNGs only and unthresholded (jpeg-palette-png-glob), or every JPEG header at open
+  (jpeg-zip-colour-canvas-glob-i726), or PNG pictures only; this one opens from the zip''s directory alone and
+  reads each PNG by its own header'
+- 'one raw per split folder (Train 2305, Test/Test1 563, Test/Test0 290 pictures), each with its masks and its
+  edge maps as two labels, as the deposit is laid out and as the issue asks. Planes are the pictures in member
+  name order (plane 0 of Train is Train/images/01(44).jpg). No t axis: the record''s dimensionality is 2D and the
+  deposit gives no frame order for these stills'
+- 'array pictures / masks: the raws are the JPEG pictures (zcyx, R, G, B), the labels the PNGs of masks/ and of
+  edges/ (zyx, 1 and 0)'
+- 'pictures (on every label): the raw''s urls. The PNG of images/X.jpg is masks/X.png or edges/X.png of the same
+  split folder (record alignment_notes); the snippet pairs by stem within the folder above and checked at open
+  that all 3158 pictures have exactly one PNG in each label and no PNG is left over'
+- 'canvas [2064, 3088] on all nine arrays: measured by the snippet from the PNG headers of each folder (all 6316
+  PNGs). Train holds 1774 pictures of 2064x3088, 277 of 1536x1536, 136 of 1792x1792 and 118 of 1536x2048 (the
+  record names two of these four sizes); Test1 and Test0 are 2064x3088 throughout. Each smaller picture sits
+  unchanged in the centre of its plane with its mask and edge map at the same place and 0 around (1536x1536 at
+  row 264, column 776); 13% of Train''s array is fill, which is not data, none of Test1''s or Test0''s. The same
+  canvas on the test sets keeps one grid for the dataset and costs nothing there'
+- 'threshold 128 (the default, not set): the masks are drawn as 255 on a dark background with soft edges; their
+  background is grey 0 in most files and 1, 2, 3 or 8 in 131 Train and 31 Test1 files, so "not 0" would mark
+  whole planes, and the palettes differ from file to file, so the stored index means nothing. Measured on the
+  2524 masks that hold an object: greys of 64 to 191, the soft edge, are a median 2% of the pixels at or above
+  128, so the choice of 128 moves an object''s outline by about a pixel. The edge maps hold 0 and 255 only (all 3158
+  decoded), so they read the same under any threshold'
+- 'tint 37 on Train''s masks, 2 on Test1''s: not chosen freely, the snippet raises on such files and names the
+  number. 141 of Train''s 2305 masks and 9 of Test1''s 563 use palette colours whose R, G and B differ: by 1 or 2
+  on Test1 ((255, 253, 253) for the objects), by up to 37 on Train (largest in Train/masks/1_510.png), on a
+  median 0.3% of a file''s pixels: the tinted soft edges of masks drawn over their pictures, and in
+  Train/masks/3_260.png a near-black tinted background. They are read as their luma; only pixels with samples on
+  both sides of 128 depend on that formula, 5230 pixels in 58 files (at most 331 in one file, against 93460
+  object pixels there). Train/masks/01(44).png, which the issue names for its entry (105, 92, 82), is one of
+  them: that entry is used, by 5 pixels. The edge maps and Test0''s masks have no such colour and take the
+  default 0'
+- 'transparent background on Train''s masks: not chosen freely either. 9 of Train''s 2305 masks are grey with
+  alpha PNGs (20200516000704_10, 20200528006703, 20200529015804, 20200602000107, 20200915005103, 20200916000503,
+  20201006000403, 20201009000501, 20201112003101) in which whole rows or whole columns along one side (along two sides in
+  20200516000704_10 and 20201009000501), 4% to 51% of the file, are fully transparent (alpha 0) white, and all
+  else is opaque (alpha 255; all 9 decoded). Looked at 20200602000107 beside its picture: the
+  strip is the last 64 columns, the picture shows ordinary sample there and the one object is the opaque white
+  disc elsewhere. Read on black, the strip is 0 and these masks cover 0.1% to 0.6% of their plane, as the other
+  masks do (median 0.4%); with alpha dropped the strip would be one object of up to half a plane. No other
+  mask and no edge map has an alpha sample or a tRNS chunk'
+- 'known and left as the files say: the deposit''s edge maps of those 9 pictures were derived with the strip
+  counted as an object, so each holds straight lines along the strip''s border (1536 to 3631 of its 1835 to
+  3994 edge pixels) besides the true object boundaries. A reader cannot tell that line from a boundary; a
+  reviewer who wants those 9 edge planes out needs a binding that lists Train''s files without them'
+- 'the issue''s open point, Test1 masks that "read empty" (z=164, 211, 304, 445): none is. Read whole through
+  this snippet, plane 164 (Test/Test1/masks/20210707006404_11.png, 8618 bytes) holds 14558 ones: its stored
+  indices are 0 (6359074 pixels, colour 0), 1 (14278 pixels, 255) and 2 (280 pixels, 137), so no object sits
+  on a black palette entry. All 563 Test1 masks and all 563 edge maps hold a 1 (smallest mask 0.05% of its
+  plane), as the README says. The earlier measurement was of the central 1024x1024 pixels of a plane, and these
+  objects lie outside it. So the palette grey with a threshold of 128 holds for every file; the stored index
+  decides nowhere'
+- 'empty planes: all 290 masks and edge maps of Test0 are all 0 (README: images without objects), and 344 of
+  Train''s masks with exactly the same 344 edge maps. They are returned as planes of zeros: these pictures are
+  annotated as holding no object. In all 3158 pairs the mask is empty exactly when its edge map is'
+- 'other mixed layouts, read without a param: Train''s masks are 1956 palette, 333 grey, 9 grey with alpha and 7
+  RGB PNGs, Test1''s 562 palette and one RGB (20210707006101_02); the 8 RGB files have three equal samples at
+  every pixel. Two Train masks (20210707006209_22, 20210707006304_02) carry 3.6 and 4.0 MB after their IEND
+  chunk, which is not part of the PNG and is not read. Every edge map has its mask''s size (all 3158 pairs of
+  headers); the snippet checks a PNG''s size against its picture''s JPEG frame header at each read, which held
+  on every plane read in the tests below'
+- 'label_key manual_gt-trichomonas_vaginalis-semantic and manual_gt-object_boundary-semantic, segmentation_type
+  binary, as in the draft: manual annotation (record notes), classes "Trichomonas vaginalis (foreground)" and
+  "object boundary"; the labels are 1 and 0'
+- 'voxel size: none. The snippet reports None; the record found no pixel size in the files, the Zenodo record,
+  the README or the paper'
+- 'tested from zenodo.org: harness smoke ok (shapes [2305, 3, 2064, 3088], [563, ...], [290, ...] and their
+  labels, no warnings, 2.4 MB). Read through the snippet and compared with an independent decode (libpng''s own
+  palette expansion, luma in floating point, placed separately), all equal: Test1 plane 0 with its mask (55646
+  ones) and edges/20210707005001_01.png (the grey PNG the draft failed on, 3442 ones); masks/20210707006401_09.png
+  (background grey 3, 10253 ones); masks/20210707006404_11.png (14558 ones); the RGB mask; Train plane 0, 01(44),
+  1536x1536 at row 264, column 776 (18415 ones); the transparent-strip, tinted-background, trailing-bytes and
+  grey masks of Train; Test0 plane 0 (empty). Besides, all 6316 PNGs of the zip went through the snippet''s
+  decoder with these params: none raises and none differs from the independent decode'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

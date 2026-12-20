@@ -1,0 +1,25 @@
+record: zenodo-17086070-huvec-gcamp-low-high-snr
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: a69114c1b5eb27eb57f79befd6562c38939234f0
+raw:
+- snippet: tiff-pages-movie-i1306
+  params: {}
+  urls:
+  - https://zenodo.org/records/17086070/files/20ms_20%25_Yoda1.tif
+- snippet: tiff-pages-movie-i1306
+  params: {}
+  urls:
+  - https://zenodo.org/records/17086070/files/20ms_20%25_Yoda1_005.tif
+labels: []
+reasons:
+- 'tiff-pages-movie-i1306 for the videos: the record gives 20ms_20%_Yoda1*.tif as tyx, 1009 x 1024 x 1024 uint16,
+  "Plain multi-page TIFF videos; the page axis is time per the record description". The record has time, so each
+  video is one array with a t axis, every frame in it; frame i is page i of the file (the IFD chain). The files
+  are MetaMorph streams of 2.1 GB whose IFDs lie between the pages, which this snippet reads by range without
+  walking them; no params.'
+- 'One raw per file: each of the ten videos is its own series (20ms_20%_Yoda1.tif, _002 ... _010). This example
+  binds two of them, the first and _005; the other eight are bound the same way, one entry a file.'
+- 'No labels: the record has no annotations, and no high-SNR targets exist for the videos.'
+- 'The 163 + 163 single-plane pair images of HUVEC_IMG.zip (NIDDL/Low_SNR, NIDDL/High_SNR) are not a time series
+  and are not read by this snippet: the draft binds them with tiff-single-plane-glob-i540 (count 163 each), which
+  passes smoke. They are left out of this example, which binds what this snippet reads.'

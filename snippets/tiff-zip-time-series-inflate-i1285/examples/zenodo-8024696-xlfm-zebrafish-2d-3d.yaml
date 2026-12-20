@@ -1,0 +1,35 @@
+record: zenodo-8024696-xlfm-zebrafish-2d-3d
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5d1254abbe33043148d3da219c6427d32cdb47eb
+raw:
+- snippet: tiff-zip-time-series-inflate-i1285
+  urls:
+  - https://zenodo.org/api/records/8024696/files/Datasets.zip/content::Datasets/GCaMP6s_Tg_1/SLNet_preprocessed/XLFM_stack/XLFM_stack_*.tif
+  params:
+    pages: z
+- snippet: tiff-zip-time-series-inflate-i1285
+  urls:
+  - https://zenodo.org/api/records/8024696/files/Datasets.zip/content::Datasets/GCaMP6s_Tg_1/SLNet_preprocessed/XLFM_image/XLFM_image_stack.tif
+  params:
+    pages: t
+labels: []
+reasons:
+- 'raw 0, pages z: the 30 volume files XLFM_stack_nnn.tif of GCaMP6s_Tg_1 are one series, a file per time point
+  whose 100 pages are its depths (readme: ''3D stack corresponding to frame nnn''; tifffile description shape
+  [1, 100, 600, 600], which names no axis, so the file does not say and the param does): tzyx (30, 100, 600, 600)
+  float32, access frame. The frames are in the order of the number nnn read as a number: 0, 50, ..., 450, then 500
+  to 519. They are not consecutive time points: frames 0 to 9 of the array are 50 frames of the recording apart.'
+- 'raw 0 is the record''s role target, bound as raw: float32 intensities (a Richardson-Lucy reconstruction) on no
+  grid shared with the 2D light-field frames, so it is an image of its own and not a label, and nothing pairs
+  with it. Smoke warns that float32 is not the dtype of the record''s raw role for that reason.'
+- 'raw 1, pages t: overrides the ImageJ header (images=600 slices=600, which calls the pages slices) because the
+  readme calls the file a stack of 600 preprocessed XLFM images, one per time point, and the record gives axes
+  tyx, shape (600, 2160, 2160) uint16. Frame order is page order. The file is one big-endian ImageJ stack of
+  5.6 GB with a single IFD; the snippet checks from that IFD and the file''s size that 600 pages of 2160 x 2160
+  uint16 lie in one run behind the first strip.'
+- 'Neural_activity_coordinates.csv is not bound: the readme says only ''3D coordinates of neurons found through
+  the suite2p framework'', with no unit or grid; coord_z lies in 0..24 against 100 planes, coord_x/coord_y reach
+  510 at most against 600 x 600, and the 100 trace columns t0..t99 match neither the 600 frames nor the 30
+  volumes, so the grid cannot be told without a guess.'
+- 'No voxel size: none is stated in the record, readme or paper, and the TIFF headers carry ImageJ''s 1 um default
+  or nothing; the snippet reports none.'

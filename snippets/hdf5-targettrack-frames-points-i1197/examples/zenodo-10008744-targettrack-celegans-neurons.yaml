@@ -1,0 +1,48 @@
+record: zenodo-10008744-targettrack-celegans-neurons
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: hdf5-targettrack-frames-points-i1197
+  urls:
+  - https://zenodo.org/records/10008744/files/keypoint-tracking-data-137.h5
+  params: {}
+labels:
+- snippet: hdf5-targettrack-frames-points-i1197
+  urls:
+  - https://zenodo.org/records/10008744/files/keypoint-tracking-data-137.h5
+  params:
+    table: points
+  pairs_with: 0
+  label_key: proofread-neuron-points
+  segmentation_type: instance
+reasons:
+- "raw: hdf5-targettrack-frames-points-i1197, written for this issue, in place of the draft's
+  hdf5-float-mask-channel-i1078 with key 0/frame, which is one time point of 1326. No params: the snippet presents
+  every <t>/frame of keypoint-tracking-data-137.h5 as one array, tczyx [1326, 2, 20, 192, 320] uint8. Frame t is the
+  group named t as a decimal number, t = 0..T-1 with T = 1326 from the root attribute (0/frame and 1325/frame are
+  there, a group 1326 is not); a frame is stored (C, W, H, D) = (c, x, y, z) by the root attributes C 2, W 320,
+  H 192, D 20, as the draft's axes cxyz said."
+- "label: the same snippet with `table`, the tracks of the same file as a points label on the raw's grid, tzyx
+  [1326, 20, 192, 320] uint16: row t of the table is frame t, a set row marks one voxel with the number of its
+  column (the neuron, 1..91), the same in every frame; 0 elsewhere."
+- "table points, not the record's pointdat: the snippet's list for this file is 'points': float32 [1326, 92, 3],
+  85353 rows set, in 1185 of 1326 frames and the columns 1..91; 'pointdat': float32 [1326, 92, 3], no row set (all
+  NaN). pointdat is empty here (and in 153, 184, 185; in 184_5GT and 184_15GT it holds 5 and 15 frames, equal to
+  points there), and neuron_presence, which the record takes for the marker of set rows, is all False in this file,
+  so a row counts as set when its three numbers are finite."
+- "coordinates, which the record leaves open: the three columns are x, y, z in voxels of the frame's (W, H, D), a
+  whole number being a voxel's centre, so a row marks z, y, x = floor(column 2 + 0.5), floor(column 1 + 0.5),
+  floor(column 0 + 0.5). Measured on ten frames of this file, 901 rows: channel 0 is 80.5 on average at the marks
+  against 0.41 at a random voxel, and 98.6 % of the marks are on a voxel that is not 0; read as y, x, z a third of
+  the rows leave the grid and the rest average 1.5, the four other orders put every row outside, a mirrored axis
+  gives 6.6 to 14.7; row t+1 or t-1 on frame t gives 24.1 and 15.8; floor without the half gives 65.6. github.com
+  (the Targettrack code) was not reachable from the job, so this rests on the file."
+- "outside left at its default (refuse): no row of this file's points is outside [320, 192, 20]. 185.h5 has 7 of
+  234,870 outside (column 26, frames 1..14) and needs `outside: drop` with its own reason."
+- "label_key proofread-neuron-points as the issue derives it from the record (annotations.source proofread; the
+  points mark neurons); segmentation_type instance: a neuron keeps its number through the movie, and the binding
+  schema has no points type."
+- "one recording of six, the smallest, as in the draft; the other five open through the same snippet with the same
+  params (README: their T, sizes and tables), 184, 184_5GT and 184_15GT being one movie."
+- "expected warning: the label's dtype uint16 is not the record's float32, which is the dtype of the table's
+  coordinates; a label is ids. voxel_size_nm is None: the file gives only pixel_scale [1, 1, 4], a ratio."

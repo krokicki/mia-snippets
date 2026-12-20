@@ -1,0 +1,31 @@
+record: zenodo-19467734-porcine-liver-vessels-lobules-wsi
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 13cf2412ee0883c4b4da4a8e050091e156866be6
+raw:
+  - snippet: tiff-rgb-7z-paired-glob-i1336
+    urls:
+      - "https://zenodo.org/api/records/19467734/files/VascularModelDataset.7z/content"
+    params:
+      members: "VascularModelDataset/Training/patches/patch_*.tiff"
+      paired: "VascularModelDataset/Training/masks/mask_*.tiff"
+labels:
+  - snippet: tiff-rgb-7z-paired-glob-i1336
+    urls:
+      - "https://zenodo.org/api/records/19467734/files/VascularModelDataset.7z/content"
+    params:
+      members: "VascularModelDataset/Training/masks/mask_*.tiff"
+      paired: "VascularModelDataset/Training/patches/patch_*.tiff"
+      colours: [[0, 0, 0], [0, 0, 255], [0, 255, 0], [255, 0, 0], [128, 0, 128]]
+    pairs_with: 0
+    label_key: manual_gt-blood_vessel-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-rgb-7z-paired-glob-i1336 for raw and label: VascularModelDataset.7z is one solid 7z folder packed with LZMA (4,153,147,876 B packed, 7,672,988,723 B unpacked, 14548 members), and its patches are colour TIFFs (one page, YXS 1024x1024x3 uint8, JPEG in strips of 24 rows; the headers of all 6544 were read), which tiff-7z-canvas-glob-krokicki-122 refuses and tiff-7z-split-stacks-glob-i846 cannot read (compressed members of 6377 sizes, and an LZMA folder has no blocks to start at)"
+  - "urls is the archive's plain url and the members are named by params.members: the <url>::<glob> form is a zip member address"
+  - "members from the snippet's own listing of the archive: 6544 .tiff in VascularModelDataset/Training/patches/ (patch_1.tiff ... patch_6544.tiff) and 6544 .tiff in VascularModelDataset/Training/masks/ (mask_1.tiff ...), the number replaced by *. z is a stack of independent 1024x1024 patches in the order of that number, not depth"
+  - "paired on both arrays, each naming the other's glob: open checks that the 6544 patches and the 6544 masks hold the same numbers, so plane k of the label is the mask of plane k's patch by the number in the names (the archive stores them in text order, patch_1, patch_10, patch_100, ...), and one pass over the folder keeps both sets (3.0 GB as stored, in memory)"
+  - "colours: the masks are not planes of ids but RGB TIFFs (YXS 1024x1024x3 uint8, JPEG-compressed), black with each class filled in one colour. Over all 6544 masks, each sample taken to the nearest of 0, 128, 255, there are exactly five colours: [0, 0, 0] 89.71% of the pixels (in all 6544 masks), [0, 0, 255] 5.81% (in 3627), [0, 255, 0] 2.44% (in 1816), [255, 0, 0] 1.28% (in 1684), [128, 0, 128] 0.76% (in 1793); 99.96% of the pixels lie within 16 of one of them in every sample and none further than 48 (JPEG blur at edges). Listed background first, then by share, so the ids are 0 background, 1 blue, 2 green, 3 red, 4 purple"
+  - "which vessel class a colour is, is not stated by anything read: the record names five classes (background, portal vein, central vein, hepatic artery, bile duct), which five colours fit, but the masks carry no legend, the four .ndpa annotation files in 'WSI Annotations/' give their freehand lines colours (#000000, #ffff00, #ff0000, #0000ff, #00ff00) and no titles, and the Zenodo description names no colours. Ids 1 to 4 are therefore colours, not yet named classes"
+  - "label_key manual_gt-blood_vessel-semantic (the draft's): annotations are manual (freehand NDP.view annotations rasterised to the masks), the classes are vessel types, and all vessels of a class share one id, so semantic; segmentation_type semantic"
+  - "not bound: VascularModelDataset/Testing (728 patches in testset_images/, 728 masks in testset_masks/, both stored plain, 3,145,868 B each). Its masks hold a sixth colour, white [255, 255, 255], on 90.18% of the pixels beside black (3.46%), blue, green, red and purple, and nothing read says whether white or black is the background there or what the other is, so they are not presented as the same five ids. LobuleModelDataset.7z (12.2 GB) is larger than a job's 5 GB byte cap and was not opened"
+  - "voxel size: none is read from the patches; the record's 227 nm (the scanner's 0.227 um/pixel) holds only if the patches were cut at full resolution, which the files do not state"

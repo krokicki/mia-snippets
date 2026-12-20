@@ -1,0 +1,917 @@
+record: zenodo-5045374-pig-nmj-confocal
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 024e0d2a0a12186d709955da548fa06109d10449
+raw:
+# raw 0: Pig 1 EDL, the 40 stacks of 98.66 nm per pixel that have masks: zcyx (40, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 EDL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 EDL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 EDL/cleaned_images/C2-MAX_*.tif"
+    count: 40
+# raw 1: Pig 1 PL, the 39 stacks of 98.66 nm per pixel that have masks: zcyx (39, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C2-MAX_*.tif"
+    exclude: ["*H3 016"]
+    count: 39
+# raw 2: Pig 1 PL, the 1 stacks of 117.05 nm per pixel that have masks: zcyx (1, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*H3 016"]
+    count: 1
+# raw 3: Pig 1 S, the 43 stacks of 98.66 nm per pixel that have masks: zcyx (43, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    count: 43
+# raw 4: Pig 2 EDL, the 21 stacks of 98.66 nm per pixel that have masks: zcyx (21, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C2-MAX_*.tif"
+    exclude: ["*2H3016", "*2H3031", "*2H3032", "*2H3033", "*2H3034", "*2H3035", "*2H3036", "*2H3037", "*2H3038", "*2H3039", "*2H3040", "*2H3041", "*2H3042", "*2H3043", "*2H3044", "*2H3045", "*2H3046", "*2H3047", "*2H3048"]
+    count: 21
+# raw 5: Pig 2 EDL, the 18 stacks of 115.97 nm per pixel that have masks: zcyx (18, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3031", "*2H3032", "*2H3033", "*2H3034", "*2H3035", "*2H3036", "*2H3037", "*2H3038", "*2H3039", "*2H3040", "*2H3041", "*2H3042", "*2H3043", "*2H3044", "*2H3045", "*2H3046", "*2H3047", "*2H3048"]
+    count: 18
+# raw 6: Pig 2 EDL, the 1 stacks of 102.33 nm per pixel that have masks: zcyx (1, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3016"]
+    count: 1
+# raw 7: Pig 2 PL, the 29 stacks of 98.66 nm per pixel that have masks: zcyx (29, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    exclude: ["*SV22H3", "*2H3001", "*2H3005", "*2H3007", "*2H3008", "*2H3009", "*2H3010", "*2H3013", "*2H3019", "*2H3033", "*2H3039"]
+    count: 29
+# raw 8: Pig 2 PL, the 6 stacks of 102.33 nm per pixel that have masks: zcyx (6, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3005", "*2H3007", "*2H3008", "*2H3009", "*2H3010", "*2H3013"]
+    count: 6
+# raw 9: Pig 2 PL, the 2 stacks of 117.05 nm per pixel that have masks: zcyx (2, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3019", "*2H3039"]
+    count: 2
+# raw 10: Pig 2 PL, the 1 stacks of 204.67 nm per pixel that have masks: zcyx (1, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*SV22H3"]
+    count: 1
+# raw 11: Pig 2 PL, the 1 stacks of 68.36 nm per pixel that have masks: zcyx (1, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3001"]
+    count: 1
+# raw 12: Pig 2 PL, the 1 stacks of 136.31 nm per pixel that have masks: zcyx (1, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3033"]
+    count: 1
+# raw 13: Pig 2 S, the 35 stacks of 98.66 nm per pixel that have masks: zcyx (35, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    exclude: ["*2H3007", "*2H3010", "*2H3011", "*2H3012", "*2H3013", "*2H3014", "*2H3015", "*2H3016", "*2H3017", "*2H3048"]
+    count: 35
+# raw 14: Pig 2 S, the 4 stacks of 102.33 nm per pixel that have masks: zcyx (4, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3014", "*2H3015", "*2H3016", "*2H3017"]
+    count: 4
+# raw 15: Pig 2 S, the 2 stacks of 74.09 nm per pixel that have masks: zcyx (2, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3010", "*2H3011"]
+    count: 2
+# raw 16: Pig 2 S, the 1 stacks of 117.05 nm per pixel that have masks: zcyx (1, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3007"]
+    count: 1
+# raw 17: Pig 2 S, the 1 stacks of 124.04 nm per pixel that have masks: zcyx (1, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3012"]
+    count: 1
+# raw 18: Pig 2 S, the 1 stacks of 136.31 nm per pixel that have masks: zcyx (1, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3013"]
+    count: 1
+# raw 19: Pig 3 PL, the 17 stacks of 115.97 nm per pixel that have masks: zcyx (17, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C2-MAX_*.tif"
+    exclude: ["*H3 001", "*H3 002", "*H3 003", "*H3 004", "*H3 005", "*H3 006", "*H3 007", "*H3 008", "*H3 009", "*H3 010", "*H3 011", "*H3 012", "*H3 013", "*H3 014", "*H3 015", "*H3 016", "*H3 017", "*H3 018", "*H3 019", "*H3 020", "*H3 021", "*H3 030", "*H3 040"]
+    count: 17
+# raw 20: Pig 3 PL, the 12 stacks of 98.66 nm per pixel that have masks: zcyx (12, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*H3 001", "*H3 002", "*H3 003", "*H3 004", "*H3 005", "*H3 006", "*H3 007", "*H3 008", "*H3 009", "*H3 010", "*H3 011", "*H3 040"]
+    count: 12
+# raw 21: Pig 3 PL, the 11 stacks of 97.75 nm per pixel that have masks: zcyx (11, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C1-MAX_*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*H3 012", "*H3 013", "*H3 014", "*H3 015", "*H3 016", "*H3 017", "*H3 018", "*H3 019", "*H3 020", "*H3 021", "*H3 030"]
+    count: 11
+# raw 22: Pig 3 S, the 38 stacks of 98.66 nm per pixel that have masks: zcyx (38, 2, 512, 512) uint16
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/raw_images/*.nd2"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    count: 38
+labels:
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 EDL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 EDL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 EDL/cleaned_images/C2-MAX_*.tif"
+    count: 40
+  pairs_with: 0
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 EDL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 EDL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 EDL/cleaned_images/C1-MAX_*.tif"
+    count: 40
+  pairs_with: 0
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C2-MAX_*.tif"
+    exclude: ["*H3 016"]
+    count: 39
+  pairs_with: 1
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C1-MAX_*.tif"
+    exclude: ["*H3 016"]
+    count: 39
+  pairs_with: 1
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*H3 016"]
+    count: 1
+  pairs_with: 2
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 PL/cleaned_images/C1-MAX_*.tif"
+    only: ["*H3 016"]
+    count: 1
+  pairs_with: 2
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/axon_terminal*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    count: 43
+  pairs_with: 3
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/muscle_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    count: 43
+  pairs_with: 3
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/muscle_intermediate_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%201.zip::Pig 1/Pig 1 S/cleaned_images/muscle_endplate*.tif"
+    count: 43
+  pairs_with: 3
+  label_key: unknown-muscle_intermediate_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C2-MAX_*.tif"
+    exclude: ["*2H3016", "*2H3031", "*2H3032", "*2H3033", "*2H3034", "*2H3035", "*2H3036", "*2H3037", "*2H3038", "*2H3039", "*2H3040", "*2H3041", "*2H3042", "*2H3043", "*2H3044", "*2H3045", "*2H3046", "*2H3047", "*2H3048"]
+    count: 21
+  pairs_with: 4
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C1-MAX_*.tif"
+    exclude: ["*2H3016", "*2H3031", "*2H3032", "*2H3033", "*2H3034", "*2H3035", "*2H3036", "*2H3037", "*2H3038", "*2H3039", "*2H3040", "*2H3041", "*2H3042", "*2H3043", "*2H3044", "*2H3045", "*2H3046", "*2H3047", "*2H3048"]
+    count: 21
+  pairs_with: 4
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3031", "*2H3032", "*2H3033", "*2H3034", "*2H3035", "*2H3036", "*2H3037", "*2H3038", "*2H3039", "*2H3040", "*2H3041", "*2H3042", "*2H3043", "*2H3044", "*2H3045", "*2H3046", "*2H3047", "*2H3048"]
+    count: 18
+  pairs_with: 5
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C1-MAX_*.tif"
+    only: ["*2H3031", "*2H3032", "*2H3033", "*2H3034", "*2H3035", "*2H3036", "*2H3037", "*2H3038", "*2H3039", "*2H3040", "*2H3041", "*2H3042", "*2H3043", "*2H3044", "*2H3045", "*2H3046", "*2H3047", "*2H3048"]
+    count: 18
+  pairs_with: 5
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3016"]
+    count: 1
+  pairs_with: 6
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 EDL/cleaned_images/C1-MAX_*.tif"
+    only: ["*2H3016"]
+    count: 1
+  pairs_with: 6
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    exclude: ["*SV22H3", "*2H3001", "*2H3005", "*2H3007", "*2H3008", "*2H3009", "*2H3010", "*2H3013", "*2H3019", "*2H3033", "*2H3039"]
+    count: 29
+  pairs_with: 7
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    exclude: ["*SV22H3", "*2H3001", "*2H3005", "*2H3007", "*2H3008", "*2H3009", "*2H3010", "*2H3013", "*2H3019", "*2H3033", "*2H3039"]
+    count: 29
+  pairs_with: 7
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3005", "*2H3007", "*2H3008", "*2H3009", "*2H3010", "*2H3013"]
+    count: 6
+  pairs_with: 8
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    only: ["*2H3005", "*2H3007", "*2H3008", "*2H3009", "*2H3010", "*2H3013"]
+    count: 6
+  pairs_with: 8
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3019", "*2H3039"]
+    count: 2
+  pairs_with: 9
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    only: ["*2H3019", "*2H3039"]
+    count: 2
+  pairs_with: 9
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*SV22H3"]
+    count: 1
+  pairs_with: 10
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    only: ["*SV22H3"]
+    count: 1
+  pairs_with: 10
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3001"]
+    count: 1
+  pairs_with: 11
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    only: ["*2H3001"]
+    count: 1
+  pairs_with: 11
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*2H3033"]
+    count: 1
+  pairs_with: 12
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 PL/cleaned_images/C1-MAX_*.tif"
+    only: ["*2H3033"]
+    count: 1
+  pairs_with: 12
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    exclude: ["*2H3007", "*2H3010", "*2H3011", "*2H3012", "*2H3013", "*2H3014", "*2H3015", "*2H3016", "*2H3017", "*2H3048"]
+    count: 35
+  pairs_with: 13
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    exclude: ["*2H3007", "*2H3010", "*2H3011", "*2H3012", "*2H3013", "*2H3014", "*2H3015", "*2H3016", "*2H3017", "*2H3048"]
+    count: 35
+  pairs_with: 13
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    exclude: ["*2H3007", "*2H3010", "*2H3011", "*2H3012", "*2H3013", "*2H3014", "*2H3015", "*2H3016", "*2H3017", "*2H3048"]
+    count: 35
+  pairs_with: 13
+  label_key: unknown-muscle_intermediate_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3014", "*2H3015", "*2H3016", "*2H3017"]
+    count: 4
+  pairs_with: 14
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3014", "*2H3015", "*2H3016", "*2H3017"]
+    count: 4
+  pairs_with: 14
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    only: ["*2H3014", "*2H3015", "*2H3016", "*2H3017"]
+    count: 4
+  pairs_with: 14
+  label_key: unknown-muscle_intermediate_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3010", "*2H3011"]
+    count: 2
+  pairs_with: 15
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3010", "*2H3011"]
+    count: 2
+  pairs_with: 15
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    only: ["*2H3010", "*2H3011"]
+    count: 2
+  pairs_with: 15
+  label_key: unknown-muscle_intermediate_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3007"]
+    count: 1
+  pairs_with: 16
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3007"]
+    count: 1
+  pairs_with: 16
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    only: ["*2H3007"]
+    count: 1
+  pairs_with: 16
+  label_key: unknown-muscle_intermediate_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3012"]
+    count: 1
+  pairs_with: 17
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3012"]
+    count: 1
+  pairs_with: 17
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    only: ["*2H3012"]
+    count: 1
+  pairs_with: 17
+  label_key: unknown-muscle_intermediate_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3013"]
+    count: 1
+  pairs_with: 18
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    only: ["*2H3013"]
+    count: 1
+  pairs_with: 18
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_intermediate_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%202.zip::Pig 2/Pig 2 S/cleaned_images/muscle_endplate*.tif"
+    only: ["*2H3013"]
+    count: 1
+  pairs_with: 18
+  label_key: unknown-muscle_intermediate_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C2-MAX_*.tif"
+    exclude: ["*H3 001", "*H3 002", "*H3 003", "*H3 004", "*H3 005", "*H3 006", "*H3 007", "*H3 008", "*H3 009", "*H3 010", "*H3 011", "*H3 012", "*H3 013", "*H3 014", "*H3 015", "*H3 016", "*H3 017", "*H3 018", "*H3 019", "*H3 020", "*H3 021", "*H3 030", "*H3 040"]
+    count: 17
+  pairs_with: 19
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C1-MAX_*.tif"
+    exclude: ["*H3 001", "*H3 002", "*H3 003", "*H3 004", "*H3 005", "*H3 006", "*H3 007", "*H3 008", "*H3 009", "*H3 010", "*H3 011", "*H3 012", "*H3 013", "*H3 014", "*H3 015", "*H3 016", "*H3 017", "*H3 018", "*H3 019", "*H3 020", "*H3 021", "*H3 030", "*H3 040"]
+    count: 17
+  pairs_with: 19
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*H3 001", "*H3 002", "*H3 003", "*H3 004", "*H3 005", "*H3 006", "*H3 007", "*H3 008", "*H3 009", "*H3 010", "*H3 011", "*H3 040"]
+    count: 12
+  pairs_with: 20
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C1-MAX_*.tif"
+    only: ["*H3 001", "*H3 002", "*H3 003", "*H3 004", "*H3 005", "*H3 006", "*H3 007", "*H3 008", "*H3 009", "*H3 010", "*H3 011", "*H3 040"]
+    count: 12
+  pairs_with: 20
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C1-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C2-MAX_*.tif"
+    only: ["*H3 012", "*H3 013", "*H3 014", "*H3 015", "*H3 016", "*H3 017", "*H3 018", "*H3 019", "*H3 020", "*H3 021", "*H3 030"]
+    count: 11
+  pairs_with: 21
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C2-MAX_*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 PL/cleaned_images/C1-MAX_*.tif"
+    only: ["*H3 012", "*H3 013", "*H3 014", "*H3 015", "*H3 016", "*H3 017", "*H3 018", "*H3 019", "*H3 020", "*H3 021", "*H3 030"]
+    count: 11
+  pairs_with: 21
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/axon_terminal*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/muscle_endplate*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    count: 38
+  pairs_with: 22
+  label_key: unknown-axon_terminal-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/muscle_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/muscle_intermediate_endplate*.tif"
+    count: 38
+  pairs_with: 22
+  label_key: unknown-muscle_endplate-semantic
+  segmentation_type: binary
+- snippet: nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567
+  urls:
+  - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/muscle_intermediate_endplate*.tif"
+  params:
+    pair:
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/raw_images/*.nd2"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/axon_terminal*.tif"
+    - "https://zenodo.org/records/5045374/files/Pig%203.zip::Pig 3/Pig 3 S/cleaned_images/muscle_endplate*.tif"
+    count: 38
+  pairs_with: 22
+  label_key: unknown-muscle_intermediate_endplate-semantic
+  segmentation_type: binary
+reasons:
+- "nd2-zstack-projection-tiff-mask-zip-glob-affix-pairs-i1567 for every array, in place of the draft's tiff-pages-partner-glob-i507 on Pig 1 PL: the masks are 2D, thresholded from the maximum projection of each NMJ's ND2 z stack (record alignment_notes; readme_file.txt), so the raw is one plane per stack, the maximum over the stack's z frames per channel: zcyx (stacks, 2, 512, 512) uint16, where the record describes one stack as zcyx (30, 2, 512, 512). z counts stacks (separate NMJs) in stem order, it is not a depth. Each file's own experiment says its frames are one z stack loop (the snippet refuses anything else). The authors' ImageJ projections maximum_intensity_projections/MAX_<stack>.tif exist for the PL and S folders only; they are not bound, because the plane the snippet computes equals them: compared for all 279 projections in the three zips, every pixel of both channels equal"
+- "pair on every array, naming the others of its group: a stack and its masks share the stack's name, the masks with a prefix and in another folder (raw_images/<stack>.nd2; cleaned_images/C1-MAX_<stack>.tif, C2-MAX_<stack>.tif in EDL and PL; axon_terminal<stack>.tif, muscle_endplate<stack>.tif, muscle_intermediate_endplate<stack>.tif in S). The stem is what the glob's wildcard stands for, the whole stack name ('Pig 1 PL TRITC-BTX SV22H3 001', 'Pig 2 PL TRITC-BTX SV22H3001', and 'Pig 1 PL TRITC-BTX SV22H3 ' for the first stack, which has no number). The planes are the stems every array of the group holds, in stem order: 40 to 45 of the 44 to 52 stacks of a folder have masks, and in Pig 2 S and Pig 3 S the mask classes differ in which stacks they cover. Read back for all 325 planes: every mask file is named after its plane's stack and lies in the same pig and muscle folder"
+- "one group per pixel size, with only / exclude: an array states one pixel size and the stacks of a folder differ in theirs (zoom 1-4x; readme). Read from the ImageCalibrationLV of every bound stack: Pig 1 EDL 98.66 nm x 40; Pig 1 PL 98.66 nm x 39; Pig 1 PL 117.05 nm x 1; Pig 1 S 98.66 nm x 43; Pig 2 EDL 98.66 nm x 21; Pig 2 EDL 115.97 nm x 18; Pig 2 EDL 102.33 nm x 1; Pig 2 PL 98.66 nm x 29; Pig 2 PL 102.33 nm x 6; Pig 2 PL 117.05 nm x 2; Pig 2 PL 204.67 nm x 1; Pig 2 PL 68.36 nm x 1; Pig 2 PL 136.31 nm x 1; Pig 2 S 98.66 nm x 35; Pig 2 S 102.33 nm x 4; Pig 2 S 74.09 nm x 2; Pig 2 S 117.05 nm x 1; Pig 2 S 124.04 nm x 1; Pig 2 S 136.31 nm x 1; Pig 3 PL 115.97 nm x 17; Pig 3 PL 98.66 nm x 12; Pig 3 PL 97.75 nm x 11; Pig 3 S 98.66 nm x 38 (23 raws). The largest group of a folder leaves the other stems out with exclude, every other group names its stems with only; the patterns are the end of the stem ('*H3 016' is 'Pig 1 PL TRITC-BTX SV22H3 016'), each matching one stem. The same lists stand on the masks of a group. The snippet raises at a read if a file's pixel size differs from its array's first file; all 325 planes were read without that"
+- "Pig 3 EDL is not bound: the 80 files of Pig 3/Pig 3 EDL/cleaned_images are named C1-MAX_Pig 3 PL ... and C2-MAX_Pig 3 PL ... (001 to 040) and are masks of the PL stacks, not of the EDL stacks beside them. For stacks 001, 002, 005, 010, 017, 023, 031 and 039 the mean of channel 1 inside the C1 mask over its mean outside is 11 to 173 on the PL stack of that number and 0.7 to 5.9 on the EDL stack (C2 and channel 2: 3.6 to 188 on PL, 0.9 to 2.8 on EDL); they differ from the masks in Pig 3 PL/cleaned_images (IoU 0.64 to 0.95), a second thresholding of the same images. With whole names as stems the snippet finds no pair there; pairing by number would have labelled 40 EDL images with PL masks. The masks in Pig 3 PL/cleaned_images are the ones bound for PL"
+- "exclude '*H3048' in Pig 2 S: Pig 2 S TRITC-BTX SV22H3048.nd2 is byte for byte Pig 2 S TRITC-BTX SV22H3001.nd2 (same CRC and size in the zip directory) and both have masks, so the copy is left out and no image is a plane twice (Pig 2 S TRITC-BTX SV22H3048). The other copies in the zips (Pig 2 S 049 = 009, Pig 3 PL 040 = the unnumbered stack) have masks for one of the two names only"
+- "count on every array: the number of planes found for its group, so a listing that changes fails at open instead of shifting z"
+- "label keys: annotations.source mixed -> unknown (draft); class from the file names and readme_file.txt: C1 / axon_terminal is the thresholded and cleaned axon terminal (channel 1, SV2/2H3), C2 / muscle_endplate the muscle endplate (channel 2, alpha-bungarotoxin), muscle_intermediate_endplate (soleus only) the intermediate endplate image that aNMJ-morph saves to measure endplate variables. Record encoding binary -> semantic, segmentation_type binary. Every mask of the 775 bound mask planes holds the values 0 and 255 only (uint8, one page, 512x512). The TIFFs are tagged MinIsWhite (ImageJ inverting LUT); the stored values are returned, and 255 is the object: over all bound planes the mask's channel is brighter inside the mask than outside (ratio of means above 2 for 773 of 775, 1.6 and 1.9 for two intermediate-endplate masks that cover 22% and 29% of the field)"
+- "channels: c is the file's 2 components in file order; the record names them alexa 488 (nerve, SV2/2H3) and TRITC (alpha-bungarotoxin). The snippet does not read the names"
+- "voxel size: y and x from each group's first file (SLxCalibration.dCalibration), 98.66 nm for 257 of the 325 planes; no z, since a projection has none and z counts stacks. The label arrays report None: a mask is on the grid of its stack (the masks' ImageJ calibration equals their stack's in every pair)"
+- "no time: imaging.dimensionality is 3D and each ND2 is one NMJ's z stack"
+- "access: every member of the three zips is deflated, so a plane costs its file, fetched whole: file. Opening the 23 raws and 54 labels fetches the first file of each"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

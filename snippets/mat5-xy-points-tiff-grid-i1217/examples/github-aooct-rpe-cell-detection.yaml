@@ -1,0 +1,31 @@
+record: github-aooct-rpe-cell-detection
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: tiff-single-plane-glob-i540
+    urls:
+      - https://raw.githubusercontent.com/soltanianzadeh/AOOCT-RPE-cell-detection/main/dataset/FDA_ROI_Healthy/0201/00.tif
+    params: {}
+labels:
+  - snippet: mat5-xy-points-tiff-grid-i1217
+    urls:
+      - https://raw.githubusercontent.com/soltanianzadeh/AOOCT-RPE-cell-detection/main/dataset/FDA_ROI_Healthy/0201/00_cellCenter.mat
+      - https://raw.githubusercontent.com/soltanianzadeh/AOOCT-RPE-cell-detection/main/dataset/FDA_ROI_Healthy/0201/00.tif
+    params: {key: cellXY, origin: 1}
+    pairs_with: 0
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+reasons:
+  - "raw: unchanged from the draft. The record's sample URL, one single-page float32 ImageJ TIFF of 134 x 138; tiff-single-plane-glob-i540 opens it as zyx [1, 134, 138]"
+  - "label with mat5-xy-points-tiff-grid-i1217, written for this issue, instead of the draft's mat5-variable-zip-glob-i302, which reads cellXY as a 151 x 2 float64 image and fails smoke. The new snippet marks each row of the table on the TIFF's grid: zyx [1, 134, 138], uint32, 0 background and the row's number (from 1) at its pixel. 151 rows mark 151 pixels, none outside the image and no two in one pixel"
+  - "label urls: the .mat and its <stem>.tif, the raw's file. Only the TIFF's header is used, for height and width; the raw reads the same file, so the label adds the .mat's 2,067 bytes"
+  - "key cellXY: the variable the record and the repository's README name, and the only one in the file (the snippet's error without key lists 'cellXY' (double [151, 2]: column 1 (x) 3.2821 to 134.936, column 2 (y) 2.19455 to 131.241)). Column 1 is x along the TIFF's columns and column 2 y along its rows, as the README says; on the pixels the raw's mean at the marked pixels is 0.72 of the image's mean (RPE cells have dark centres) and 1.02 with the columns exchanged, where one row also leaves the grid"
+  - "origin 1: MATLAB pixel coordinates, counted from 1 with whole numbers at pixel centres, so a row lies at column floor(x - 0.5), row floor(y - 0.5). From the authors' loader in the same repository, utils/dataset.py: loc = points['cellXY'] - 1 #matlab to python coordinates. The file does not say and the pixels do not settle it: origins 1, 0 and 0.5 all keep the 151 rows inside and give 0.72 to 0.73 at the marks, the centres being about 11 pixels apart. The nearest minimum of the smoothed image lies +0.73 to +0.95 pixel in x and -0.08 to +0.26 in y from a mark placed with origin 1 (standard errors 0.1 to 0.2), so up to a pixel is left open, and a human who knows the marking tool may set 0.5 (ImageJ) instead"
+  - "no outside: every row of this table is inside the image under origin 1, so the default (refuse) stands. IU/S1/rpe_crop, not bound here, has one row 0.39 of a pixel left of its image and would need outside: edge"
+  - "no radius: a cell centre is marked on exactly the pixel it falls in, which is what the record calls the label (points-table, RPE cell centre). The table holds no outline; a human who wants visible marks sets radius (the centres are about 11 pixels apart)"
+  - "no axes: the default zyx (1, height, width) is what the raw's reader gives the one-plane TIFF"
+  - "label_key manual_gt-cell-points, unchanged from the draft: annotations.source manual, class 'RPE cell centre' -> cell, encoding points-table. segmentation_type instance: each row is one cell with its own id; the binding schema has no points type. Background 0 means 'no cell centred here'"
+  - "the label dtype warning is expected: the record gives the .mat's dtype as unknown; the painted row numbers are uint32"
+  - "voxel size: None from both arrays. Neither file carries a calibration; the paper gives 1.17 um per pixel for the FDA healthy ROIs, and the record leaves voxel_size_nm null because the subsets differ"
+  - "one pair only, as in the draft: the record names this .tif and .mat by URL and gives the other 229 TIFFs and 152 .mat files as path patterns. raw.githubusercontent.com has no directory listing and the names are not regular (IU/S2/rpe_crop.tif and FDA_ROI_Healthy/0201/01.tif answer 404), so the rest waits for a record that lists the file URLs; each further pair is one more raw and one more label of this form (the images differ in size), and the full-field healthy set binds its one .mat per subject with each of the 8 registered TIFFs"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,73 @@
+record: zenodo-3959089-zerocostdl4mic-deepstorm-smlm
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-time-series-localization-csv-points-i1206
+  urls:
+  - https://zenodo.org/records/3959089/files/DeepSTORM%20dataset_v1.zip?download=1::DeepSTORM
+    dataset_v1/BIN10 - Training dataset/SimulatedDataset.tif
+  params:
+    axes: tyx
+- snippet: tiff-time-series-localization-csv-points-i1206
+  urls:
+  - https://zenodo.org/records/3959089/files/DeepSTORM%20dataset_v1.zip?download=1::DeepSTORM
+    dataset_v1/BIN4 - Training dataset/SimulatedDataset.tif
+  params:
+    axes: tyx
+labels:
+- snippet: tiff-time-series-localization-csv-points-i1206
+  urls:
+  - https://zenodo.org/records/3959089/files/DeepSTORM%20dataset_v1.zip?download=1::DeepSTORM
+    dataset_v1/BIN10 - Training dataset/SimulatedDataset.csv
+  - https://zenodo.org/records/3959089/files/DeepSTORM%20dataset_v1.zip?download=1::DeepSTORM
+    dataset_v1/BIN10 - Training dataset/SimulatedDataset.tif
+  params:
+    axes: tyx
+    pixel_size_nm: 160
+  pairs_with: 0
+  label_key: auto_pred-emitter-points
+  segmentation_type: instance
+- snippet: tiff-time-series-localization-csv-points-i1206
+  urls:
+  - https://zenodo.org/records/3959089/files/DeepSTORM%20dataset_v1.zip?download=1::DeepSTORM
+    dataset_v1/BIN4 - Training dataset/SimulatedDataset.csv
+  - https://zenodo.org/records/3959089/files/DeepSTORM%20dataset_v1.zip?download=1::DeepSTORM
+    dataset_v1/BIN4 - Training dataset/SimulatedDataset.tif
+  params:
+    axes: tyx
+    pixel_size_nm: 160
+  pairs_with: 1
+  label_key: auto_pred-emitter-points
+  segmentation_type: instance
+reasons:
+- 'axes tyx on the raws: both stacks are plain multi-page TIFFs of 20 pages of 64
+  x 64 that name no time axis (BIN10: tifffile IYX, int32, no ImageJ or OME metadata;
+  BIN4: tifffile shaped description {"shape": [20, 64, 64]}, QYX, uint16), which
+  the snippet reads as zyx without the param. The record (technical.arrays, axes
+  tyx, dimensionality 2D+t) and the parameter tables beside the stacks (Number of
+  frames 20) say the pages are the 20 simulated frames, so each stack is one series
+  tyx (20, 64, 64); frame i is page i of the file'
+- 'axes tyx on the labels: the same axes as the raw of each table''s movie, so the
+  table''s frames are laid on the pages. The snippet refuses a table on a movie that
+  has no t axis'
+- 'pixel_size_nm 160: the record''s voxel_size_nm x/y 160 and Pixel size (nm) 160
+  in SimulatedParameters.csv and Sim_parameters.csv (FOV 10240 nm = 64 px); the tables''
+  positions are in nm (columns x [nm], y [nm]). BIN10''s TIFF resolution tags say
+  the same (62500 pixels per cm); BIN4''s state none. Measured on the pixels of both
+  stacks: the image the tables predict (a Gaussian of the row''s Sigma and Photon
+  # at each row) correlates 0.98 (BIN10) and 0.97 (BIN4) with the stack at column
+  floor(x / 160), row floor(y / 160), frame = page + 1, against 0.05 with x and y
+  swapped and -0.01 with the frames one off'
+- 'One label per raw, urls the table and the stack of the same folder: label frame
+  i is the rows whose frame is i + 1 (the frame column is 1.0..20.0 in both tables,
+  the stacks have 20 pages), each row marked with its 1-based number among the table''s
+  rows (equal to the tables'' unnamed first column), uint32. The record''s label
+  dtype float64 is the table''s columns, so smoke warns that uint32 is not it'
+- 'segmentation_type instance and label_key auto_pred-emitter-points: each marked
+  pixel carries the id of one emitter of the simulation''s ground truth (annotations
+  from the simulator, not drawn by hand), encoding points-table. Where several emitters
+  of a frame fall on one pixel (508 pixels of BIN10, 188 of BIN4) the pixel has the
+  id of the first of them in the table'
+- 'Not bound: BIN4_glia_actin_2D.tif and BIN10_glia_actin_2D.tif, the experimental
+  stacks without ground truth: deflated zip members of 2.4 GB and 1.0 GB, which a
+  reader has to fetch whole to reach a frame'

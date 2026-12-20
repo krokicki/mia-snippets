@@ -1,0 +1,41 @@
+record: github-by256-emps-particle-segmentation
+record_commit: d02092659530fdbbcec2ab39effcdbe0f067f5c1
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: png-id-list-canvas-i1218
+  urls:
+  - https://raw.githubusercontent.com/by256/emps/HEAD/train.csv
+  - https://raw.githubusercontent.com/by256/emps/HEAD/test.csv
+  params:
+    base: https://raw.githubusercontent.com/by256/emps/dd8f86d/images/
+    suffix: .png
+    count: 465
+    canvas: [621, 1088]
+    samples: grey
+labels:
+- snippet: png-id-list-canvas-i1218
+  urls:
+  - https://raw.githubusercontent.com/by256/emps/HEAD/train.csv
+  - https://raw.githubusercontent.com/by256/emps/HEAD/test.csv
+  params:
+    base: https://raw.githubusercontent.com/by256/emps/dd8f86d/segmaps/
+    suffix: .png
+    count: 465
+    canvas: [621, 1088]
+  pairs_with: 0
+  label_key: manual_gt-particle-instance
+  segmentation_type: instance
+reasons:
+- "png-id-list-canvas-i1218 instead of the draft's png-image: the draft bound 1 of the 465 image/segmap pairs, because raw.githubusercontent.com has no directory index (harness list of .../dd8f86d/images/ is a 404) and no glob url can stand for the files. This snippet takes the repository's own lists of ids as urls and builds each file's url as base + id + suffix, one file per z plane, so raw and label are zyx [465, 621, 1088]"
+- "urls train.csv then test.csv, the same two on raw and label: one bare 10-character id per line, no first line of column names (so no `column`), 366 and 99 ids that share none. Planes 0..365 are the authors' training images in train.csv's order and planes 366..464 their test images in test.csv's order. Raw and label take the same lists, so plane z of the label is the segmap of plane z of the raw: the same id under images/ and under segmaps/ (record alignment_notes: 'Same file name in images/ and segmaps/'). metadata.csv with column 'filename' names the same 465 files in another order and is 3.4 MB against 5 kB"
+- "the lists are bound at HEAD, the urls the match agent's report names for them, and the files at the record's commit dd8f86d (base): the three lists were byte for byte the same at HEAD and at dd8f86d when this was tested, `count` fails the open if a list at HEAD comes to name another number of files, and an id that commit dd8f86d has no file for is a 404 that names it"
+- "base https://raw.githubusercontent.com/by256/emps/dd8f86d/images/ (raw) and .../dd8f86d/segmaps/ (label): the folders of the record's two sample urls, at the record's commit. suffix '.png': the lists write bare ids (f78844f8ce) and the files are <id>.png; bound without it the first file is a 404 at .../images/f78844f8ce"
+- "count 465 on both: the ids of the two lists (366 + 99), the record's n_items; a changed list then fails at open instead of shifting z"
+- "canvas [621, 1088] on both: the pictures differ in size (record shape_varies), and bound without canvas the snippet read the header of every file and stated 'the headers of the 465 file(s) state 8-bit RGB x465, 512 to 621 pixels high and 512 to 1088 wide, in 218 different sizes (height x width); the tallest is .../images/027f25010a.png (621x512), the widest .../images/bc1fe886af.png (512x1088); the smallest canvas that holds them all is canvas: [621, 1088]'. Every file was measured, so no plane can exceed it. Each picture sits unchanged in the centre of its plane, 0 around it. The 465 segmaps were measured too: 16-bit grey, each of the height and width of its image, so with the same canvas a segmap lies on the pixels of its picture (checked on all 465 planes against a second decoder)"
+- "what the canvas costs, FOR THE REVIEWER: a picture covers 47% of its plane on average (widths 512 to 1088 with a median of 614; 458 of the 465 heights are 540 or less), and 31% of the places a 256x256 box can take lie wholly on a picture, so many crops hold a band of 0 beside the picture, in raw and label alike. Splitting the set into arrays of like size is not possible from the lists: the sizes are only in the files' headers and follow neither list"
+- "samples grey on raw: record alignment_notes say 'Grey stored as RGB (the three samples are identical in the sample)' and imaging.channels is 1; decoding all 465 images showed R = G = B in every pixel of every file, and the snippet raises on a plane where they differ. The raw is zyx uint8 (record dtype uint8)"
+- "label without samples: the segmaps are 16-bit grey PNGs read unchanged as uint16 (record dtype uint16, encoding instance-ids): 0 background, 1..N the particles of one picture (ids up to 497 in the set, 11,535 particles in all). segmentation_type instance, label_key manual_gt-particle-instance as the draft: annotations.source manual, 'README calls them instance segmentations'"
+- "the record's third array, metadata.csv (role label, format csv: DOI, figure locator and VIA polylines per image), is not bound: it is a table, not an array on the image grid, and the segmaps are the masks drawn from those polylines"
+- "axes zyx where z counts files: each plane is one separate 2D micrograph from a published figure (record dimensionality 2D), not a section of a volume. No voxel size: the array reports None and the record's voxel_size_nm is null (the PNGs have no pHYs chunk)"
+- "the record's shapes [515, 512, 3] and [515, 512] are those of its one sample pair (00655d9628, plane 12); the array's planes are the canvas"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

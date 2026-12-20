@@ -1,0 +1,41 @@
+record: zenodo-21744777-hs-afm-spider-trace-retrace
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-zip-member-time-series-i1231
+  urls:
+  - https://zenodo.org/api/records/21744777/files/raw_data.zip/content::raw_data/Fig2e-f/raw/20250327_A5_0046_TraceRetrace_0032_50x50nm.tif
+  params:
+    axes: tyx
+- snippet: tiff-zip-member-time-series-i1231
+  urls:
+  - https://zenodo.org/api/records/21744777/files/raw_data.zip/content::raw_data/Fig2e-f/raw/20250327_A5_0046_TraceRetrace_0032_1ChRet50x50nm.tif
+  params:
+    axes: tyx
+labels: []
+reasons:
+- 'tiff-zip-member-time-series-i1231: the record is 2D+t and each TIFF of raw_data.zip
+  is one HS-AFM movie, so each is presented as one array with a t axis, every frame
+  in it: tyx (33, 100, 100) float32 for both files of the Fig2e-f pair. The snippets
+  before it present one time point (tiff-zip-member-timepoint-dtype-i1147) or the
+  frames as z planes'
+- 'axes: tyx on both: the files are plain multi-page TIFFs without ImageJ or OME metadata
+  (tifffile IYX (33, 100, 100) float32, 33 pages of 100 x 100), which do not say what
+  their pages are; the snippet refuses them without axes and offers tyx, zyx, cyx.
+  The record says 2D+t (a high-speed AFM image stack: one page per scanned frame),
+  so the pages are frames: tyx. Frame i is page i, the i-th IFD of the file''s chain'
+- 'Trace and retrace are two raws, each its own array: the retrace file (_1ChRet)
+  holds the same 33 frames scanned in the other direction, frame i of it being frame
+  i of the trace file (same folder, same stem). The paper uses the retrace as the
+  self-supervised target; it is a second raw channel of the scan, not a mask, so it
+  is not a label (a label has to be of an integer type, and these are float32 heights)'
+- 'No labels: annotations.present is false'
+- 'No channel and no dtype: one sample per pixel, and the values are float32 heights
+  returned as stored (trace -0.92..1.05, retrace 5.83..8.99 over the 33 frames)'
+- 'Voxel size None: the files state none (XResolution and YResolution 0/1). The names
+  say the scan is 50 x 50 nm, which over 100 x 100 pixels would be 0.5 nm per pixel;
+  that is from the name, not the file, and the snippet does not read it'
+- 'One movie per array, no glob: frame counts and page sizes differ between the 192
+  TIFFs (33 to about 1290 frames; 100 x 100, 256 x 255 and the Fig5 pages), so each
+  member is bound by itself. The members are deflated, so each is fetched whole once
+  (access file; 246,034 and 258,684 bytes packed for this pair)'

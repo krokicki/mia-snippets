@@ -1,0 +1,14 @@
+name: tiff-frame-files-zip-glob-time-series-i1376
+spec_version: 1
+summary: "A time-lapse kept as one single-page grey TIFF per frame (0000.tif .. 0033.tif), the members of a zip that a glob names ('<zip url>::<folder>/*.tif'), the files of an HTTP directory index or plain urls, as ONE array with a t axis: tyx, also for one frame. Needs no pattern: a file's frame number is the one run of digits in which the names of the series differ, read as a number (frame2 before frame10), and frame i is the file with the i-th lowest number; names of several forms, names that differ in several runs (unless `number` names the run) and two files of one number are refused with what the names hold. `count` pins the number of frames, `pair_urls` raises unless the array it pairs with has the same frame numbers (so label frame i is raw frame i), and unevenly spaced numbers raise unless `gaps`. Open reads the listing and the first frame's file; a read takes the file of its frame alone, a deflated member whole and any other file by range (access plane). Values as stored; a display LUT (ColorMap) on a grey page is not applied."
+formats: [tiff]
+containers: [zip, http]
+params:
+  count: {type: int, required: false, doc: "the number of frames the urls must name, e.g. 34: open_array raises with the frame numbers found when the listing gives another number, so a zip that changed is noticed. Take it from the record's file count and from `harness list` of the glob. Default: not checked"}
+  pair_urls: {type: list, required: false, doc: "the urls of the array this one pairs with (on a label: its raw's urls). open_array reads that array's frame numbers from its file names, as it reads its own (no file is opened), and raises unless they are this array's, listing the numbers found on one side only; frame i of the label is then frame i of the raw. Default: not checked, and the pairing rests on the binding's reasons"}
+  number: {type: int, required: false, doc: "which run of digits in a file's name (a zip member's name with its folders, a plain file's path) is its frame number, as an index: 0 the first run, -1 the last. Default: the one run in which the names differ. Needed only where they differ in several runs (t003_id0412.tif); the error then lists every run with the numbers it holds. Reason required in binding"}
+  pair_number: {type: int, required: false, doc: "`number` for the files of pair_urls, where their names differ in several runs of digits; only with pair_urls"}
+  gaps: {type: bool, required: false, doc: "true: present frame numbers that are not evenly spaced (0, 1, 2, 4: a frame missing) as the frames there are, in number order. Absent or false: such a series raises at open, naming where the numbers jump. Set it in every array paired with this one. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-22051172-mcas-qpi-microbial-segmentation]
+supersedes: null

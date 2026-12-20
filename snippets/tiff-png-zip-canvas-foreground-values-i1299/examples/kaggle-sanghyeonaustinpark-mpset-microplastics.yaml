@@ -1,0 +1,159 @@
+record: kaggle-sanghyeonaustinpark-mpset-microplastics
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_fl/RR1.tiff
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_fl/RR2.tiff
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_fl/RR3.tiff
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_fl/RR4.tiff
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_fl/RR5.tiff
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: clam/clam/clam_fl/*.tiff
+    canvas:
+    - 5994
+    - 6493
+labels:
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_mask/RR1.tif
+    pictures: spiked/spiked/spiked_fl/RR1.tiff
+    values:
+    - 0
+    - 255
+    foreground:
+    - 255
+  pairs_with: 0
+  label_key: manual_gt-microplastic-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_mask/RR2.tif
+    pictures: spiked/spiked/spiked_fl/RR2.tiff
+    values:
+    - 0
+    - 255
+    foreground:
+    - 255
+  pairs_with: 1
+  label_key: manual_gt-microplastic-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_mask/RR3.tif
+    pictures: spiked/spiked/spiked_fl/RR3.tiff
+    values:
+    - 0
+    - 255
+    foreground:
+    - 255
+  pairs_with: 2
+  label_key: manual_gt-microplastic-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_mask/RR4.tif
+    pictures: spiked/spiked/spiked_fl/RR4.tiff
+    values:
+    - 0
+    - 255
+    foreground:
+    - 255
+  pairs_with: 3
+  label_key: manual_gt-microplastic-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: spiked/spiked/spiked_mask/RR5.tif
+    pictures: spiked/spiked/spiked_fl/RR5.tiff
+    values:
+    - 0
+    - 255
+    foreground:
+    - 255
+  pairs_with: 4
+  label_key: manual_gt-microplastic-semantic
+  segmentation_type: binary
+- snippet: tiff-png-zip-canvas-foreground-values-i1299
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/sanghyeonaustinpark/mpset
+  params:
+    glob: clam/clam/clam_mask/*.png
+    pictures: clam/clam/clam_fl/*.tiff
+    canvas:
+    - 5994
+    - 6493
+    values:
+    - 0
+    - 255
+    foreground:
+    - 0
+  pairs_with: 5
+  label_key: manual_gt-microplastic-semantic
+  segmentation_type: binary
+reasons:
+- Record URL is one Kaggle bundle zip; the snippet's listing (an open without glob) shows clam/clam/clam_fl/ 19
+  .tiff, clam/clam/clam_mask/ 19 .png, spiked/spiked/spiked_fl/ 5 .tiff, spiked/spiked/spiked_mask/ 5 .tif and pre-trained_weights/
+  9 .pth (the record says .tiff masks; the listing is what the zip holds). Every url is the zip and `glob` names
+  the members.
+- 'One snippet for every array, tiff-png-zip-canvas-foreground-values-i1299, instead of the draft''s two: the draft''s
+  tiff-png-zip-canvas-mask-values-i721 returned the clam masks as stored (255 on the background, 0 on the particles
+  and on the canvas fill) and its `keep` cannot name 0; this snippet makes each mask binary by `foreground` before
+  it is placed. It also reads the spiked palette TIFFs by their stored indices, which the draft read through tiff-palette-stored-values-glob-i902
+  (same values, same result: 255 on the particles).'
+- 'Raw: 8-bit RGB TIFFs (960x1280 for clam 001, 1971x2009 for spiked RR1), read as zcyx uint8 with c = R, G, B.'
+- 'Spiked images are one array each (glob without wildcards), as in the draft: five pictures of five sizes (1971x2009,
+  2045x2033, 1984x1965, 2057x1985, 2010x2009), each read at its own size with no fill around it.'
+- 'Spiked labels: values [0, 255], foreground [255]. The masks are 8-bit palette TIFFs written by ImageJ 1.53a with
+  an inverting grey LUT. Opened without `foreground`, the snippet lists stored 0 on 99.88% of the pixels of the
+  five files and on all 40116 pixels of their borders (shown as grey 255 by the colormap), and stored 255 on 0.12%
+  and on no border pixel (shown as grey 0): 255 is the particles. In RR1 the picture under stored 255 is bright
+  (mean R 251, G 212) and dark elsewhere (R 23, G 7).'
+- 'Clam pictures are one array of 19 planes on a canvas, as in the draft: their sizes run from 960x1280 (001..007)
+  to 5994x5907 (011) and 4733x6493 (012). canvas [5994, 6493] on the raw and on its label: the largest height and
+  the largest width, measured by this snippet opened without `canvas` on the masks (29 bytes of each PNG; smoke
+  reported [19, 5994, 6493]) and equal to what the draft measured on the pictures. Given so that open reads one
+  header and not every picture: 9 of the 19 TIFFs keep their tags after their pixels and would be inflated whole.'
+- 'Clam label: values [0, 255], foreground [0]. Opened with values [], the snippet lists stored 0 in 19 files on
+  23545 pixels (0.01%, 16 of the 204182 border pixels) and stored 255 in 19 files on 180988428 pixels (99.99%):
+  the particles are drawn dark on white, the displayed form of the spiked masks. In 001 the picture under stored
+  0 is bright (mean R 245, G 151) and dark elsewhere (R 80, G 21). With foreground [0] the array is 255 on the particles
+  and 0 on the background and on the canvas around a smaller image.'
+- 'pictures on every label: the masks pair with the pictures by file stem (001.tiff with 001.png, RR1.tiff with
+  RR1.tif; the snippet''s default key, so no `key`), which open checks, and each mask''s height and width are checked
+  against its picture''s header when it is read. All 24 pairs agree.'
+- 'label_key manual_gt-microplastic-semantic: annotations.source manual, the masks mark microplastic particles (record
+  description), encoding binary; segmentation_type binary.'
+- 'Not bound: pre-trained_weights/*.pth, model weights and no image data.'

@@ -1,0 +1,26 @@
+record: zenodo-11285514-celltrackscolab-myo10-filopodia
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: trackmate-spots-csv-tiff-movie-series-i1210
+    urls:
+      - "https://zenodo.org/api/records/11285514/files/Raw_MYO10WT_R2.zip/content::Raw_MYO10WT_R2/Image22-AiryscanProcessing-06.czi-Image22#2-driftcorrected.tif"
+    params: {}
+labels:
+  - snippet: trackmate-spots-csv-tiff-movie-series-i1210
+    urls:
+      - "https://zenodo.org/api/records/11285514/files/Tracks.zip/content::Tracks/MYO10WT/R2/Image22-AiryscanProcessing-06.czi-Image22#2-driftcorrected-spots.csv"
+      - "https://zenodo.org/api/records/11285514/files/Raw_MYO10WT_R2.zip/content::Raw_MYO10WT_R2/Image22-AiryscanProcessing-06.czi-Image22#2-driftcorrected.tif"
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-myo10_puncta-points
+    segmentation_type: instance
+reasons:
+  - "raw and label with trackmate-spots-csv-tiff-movie-series-i1210, written for this issue: the draft's trackmate-spots-csv-tiff-movie-frame-i1035 reads these files one frame at a time (params.t), and the record is 2D+t, so the movie is one tyx array (180, 512, 512) and the label one of the same extent. No param is set: the raw takes none."
+  - "frame order: frame t of the raw is page t of the movie's one file (ImageJ images=180, frames=180, tifffile TYX), and frame t of the label holds the table's rows with FRAME == t, 0-based. Measured on this pair: the movie's mean value at the marks is 1970 as read, 1337 and 1341 with the spots one frame later or earlier, 247 with the frames reversed, 55 at random places."
+  - "label urls: the spots table and its movie. The table is the one named after the movie in the folder of the movie's zip (Tracks/MYO10WT/R2 for Raw_MYO10WT_R2.zip); the snippet checks the name and that the table's time step (POSITION_T / FRAME, 7.297 s) is the movie's ImageJ finterval. The per-track table (-tracks.csv) and the .xml are not bound."
+  - "positions: POSITION_X and POSITION_Y are in micron (the table's units line) and the snippet divides them by the movie's own pixel size, ImageJ unit micron with XResolution 6263054/1000000 pixels per micron = 0.15967 micron, the record's voxel_size_nm 159.7; pixel_size is left out. Rows or columns flipped, or x and y exchanged, put the marks at chance (54 to 82)."
+  - "mark left out (points): a spot marks the one pixel its position rounds to, with TRACK_ID + 1 since TRACK_ID starts at 0. The table gives no outline, so the label is a points label, as the label_key says."
+  - "untracked and outside left out: no row of this table has an empty TRACK_ID and none lies outside the frame (rows 10..500, columns 42..498 of 0..511). All 180 frames have spots (88 to 157 each)."
+  - "label_key auto_pred-myo10_puncta-points, unchanged from the draft: annotations.source automatic (TrackMate detection and linking), the spots are MYO10 puncta, a table of positions -> points. segmentation_type instance: a marked pixel holds its track's id + 1, the same punctum keeping its id from frame to frame."
+  - "the label dtype warning is expected: the record gives the table's dtype as unknown; the painted ids are uint16."

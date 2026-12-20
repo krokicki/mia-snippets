@@ -1,0 +1,212 @@
+record: zenodo-7195636-brifiseg-brightfield-nuclei
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+raw:
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task001_A549.zip
+    members: 'Task001_A549/imagesTr/*_0000.nii.gz'
+    pair: 'Task001_A549/labelsTr/*.nii.gz'
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task001_A549.zip
+    members: 'Task001_A549/imagesTs/*_0000.nii.gz'
+    pair: 'Task001_A549/labelsTs/*.nii.gz'
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task010_HELA.zip
+    members: 'Task010_HELA/imagesTr/*_0000.nii.gz'
+    pair: 'Task010_HELA/labelsTr/*.nii.gz'
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task010_HELA.zip
+    members: 'Task010_HELA/imagesTs/*_0000.nii.gz'
+    pair: 'Task010_HELA/labelsTs/*.nii.gz'
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task011_MCF7.zip
+    members: 'Task011_MCF7/imagesTr/*_0000.nii.gz'
+    pair: 'Task011_MCF7/labelsTr/*.nii.gz'
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task011_MCF7.zip
+    members: 'Task011_MCF7/imagesTs/*_0000.nii.gz'
+    pair: 'Task011_MCF7/labelsTs/*.nii.gz'
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task015_RPE1.zip
+    members: 'Task015_RPE1/imagesTr/*_0000.nii.gz'
+    pair: 'Task015_RPE1/labelsTr/*.nii.gz'
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task015_RPE1.zip
+    members: 'Task015_RPE1/imagesTs/*_0000.nii.gz'
+    pair: 'Task015_RPE1/labelsTs/*.nii.gz'
+labels:
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task001_A549.zip
+    members: 'Task001_A549/labelsTr/*.nii.gz'
+    pair: 'Task001_A549/imagesTr/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 0
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task002_A549.zip
+    members: 'Task002_A549/labelsTr/*.nii.gz'
+    pair: 'Task002_A549/imagesTr/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 0
+  label_key: auto_pred-nucleus_center_border-semantic
+  segmentation_type: semantic
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task001_A549.zip
+    members: 'Task001_A549/labelsTs/*.nii.gz'
+    pair: 'Task001_A549/imagesTs/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 1
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task002_A549.zip
+    members: 'Task002_A549/labelsTs/*.nii.gz'
+    pair: 'Task002_A549/imagesTs/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 1
+  label_key: auto_pred-nucleus_center_border-semantic
+  segmentation_type: semantic
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task010_HELA.zip
+    members: 'Task010_HELA/labelsTr/*.nii.gz'
+    pair: 'Task010_HELA/imagesTr/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 2
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task010_HELA.zip
+    members: 'Task010_HELA/labelsTs/*.nii.gz'
+    pair: 'Task010_HELA/imagesTs/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 3
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task011_MCF7.zip
+    members: 'Task011_MCF7/labelsTr/*.nii.gz'
+    pair: 'Task011_MCF7/imagesTr/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 4
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task011_MCF7.zip
+    members: 'Task011_MCF7/labelsTs/*.nii.gz'
+    pair: 'Task011_MCF7/imagesTs/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 5
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task015_RPE1.zip
+    members: 'Task015_RPE1/labelsTr/*.nii.gz'
+    pair: 'Task015_RPE1/imagesTr/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 6
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+- snippet: nifti-tar-zip-glob-i1612
+  urls: [https://zenodo.org/api/records/7195636/files/1channel.tar/content]
+  params:
+    zip: 1channel/Task015_RPE1.zip
+    members: 'Task015_RPE1/labelsTs/*.nii.gz'
+    pair: 'Task015_RPE1/imagesTs/*_0000.nii.gz'
+    dtype: uint8
+  pairs_with: 7
+  label_key: auto_pred-nucleus-semantic
+  segmentation_type: binary
+reasons:
+- 'nifti-tar-zip-glob-i1612 for every array: the images and labels are .nii.gz members (deflated) of five zips
+  that are members of the plain tar 1channel.tar, which the harness cannot address (harness list: no member
+  matches 1channel/Task010_HELA.zip::*). The url is the tar''s, params.zip names the zip by its full name in the
+  tar (the walk of the tar''s headers stops there) and params.members is a glob over the zip''s members. The
+  draft reached only the tar''s last zip, whose directory lies at the tar''s end, through
+  nifti-volumes-z-run-zip-glob-i861, which returns the float32 labels as floats.'
+- 'every file is NIfTI dim 512 x 512 x 1 float32 (datatype 16, scl_slope 0, vox_offset 352), read as one plane
+  zyx (1, 512, 512), the record''s shape; the files of a folder follow each other along z in case order, so a raw
+  is zyx (224, 512, 512) for imagesTr and (48, 512, 512) for imagesTs. z counts independent fields of view, not
+  depth: no two planes belong together, and the record''s dimensionality is 2D.'
+- 'eight raws, one per cell line and split: imagesTr and imagesTs of Task001_A549, Task010_HELA, Task011_MCF7 and
+  Task015_RPE1 (the draft bound imagesTr of Task015_RPE1 only). The folders are bound apart because a case number
+  is only unique within a folder: A549''s imagesTs restart at A549_001 (the other lines'' imagesTs are 225 to
+  272). In every zip the 48 imagesTs members differ from all 224 imagesTr members by CRC; whether a test field
+  overlaps a training field the deposit does not say (record notes), and it is not decided here.'
+- 'members ''<task>/imagesT?/*_0000.nii.gz'' and ''<task>/labelsT?/*.nii.gz'': the nnU-Net layout the record
+  gives (labels*/<LINE>_NNN.nii.gz <-> images*/<LINE>_NNN_0000.nii.gz, Tr with Tr, Ts with Ts), with _0000
+  written out so that the wildcard stands for the case (A549_001) in both.'
+- 'pair is set on every array, a raw naming its label''s glob and a label its raw''s: the planes are then the
+  cases both folders hold, in case order, so plane i of a label is the case of plane i of its raw by
+  construction and not by equal counts. All five zip directories were read: each folder pair holds the same
+  cases (224 and 224, 48 and 48), so no case is left out.'
+- 'dtype uint8 on the labels: they are stored as float32 and a label array must be of an integer type (the
+  draft''s smoke error: label 0: dtype float32 is not an integer type). The snippet checks every value of a file
+  it decodes and does not round. All 1360 label files bound here were read through it: Task001, Task010, Task011
+  and Task015 hold only 0 and 1 (224 + 48 files each), Task002 only 0, 1 and 2, which uint8 holds; no plane is
+  empty (the least labelled holds 1.7 % nonzero pixels). Smoke therefore warns that the label dtype uint8 is not
+  the record''s float32: that is this presentation, the stored type is float32 as the record says.'
+- 'label_key auto_pred-nucleus-semantic, segmentation_type binary, as in the draft: annotations derived
+  automatically from the Hoechst fluorescence, classes background/nucleus, values 0/1. Task001''s dataset.json
+  lists three classes (record notes), but none of its 272 label files holds a 2.'
+- 'second label on the two A549 raws, from Task002_A549.zip (which the draft left out): the same images with the
+  labels background / nucleus_center / nucleus_border (0, 1, 2; record classes, from Task002''s dataset.json).
+  All 272 image members of Task002 have the CRC and name of Task001''s, so they are the same files and the
+  Task002 labels lie on raws 0 and 1; their pair is Task002''s own image glob, which gives the same 224 and 48
+  cases. label_key auto_pred-nucleus_center_border-semantic (source and encoding by the key rule, the class named
+  after the two classes the label separates) with segmentation_type semantic; the key is this binding''s wording
+  and a human may prefer another. Its nonzero pixels are those of the binary label widened by the border (10.45 %
+  against 10.42 % in the median training plane).'
+- 'alignment: label and image of a case have the same dim and no qform or sform (both codes 0), so they are read
+  on one grid with one orientation. Checked on five cases (A549 Tr 001 and 224, A549 Ts 048, RPE1 Tr 101, HELA Ts
+  235): the snippet''s planes equal an independent decode of the same members (zipfile and gzip), and drawn over
+  the image the outlines of the label of A549_001 lie on the nuclei visible inside the cells.'
+- 'values: the images are returned as stored, float32 without scaling. The cell lines are not on one scale: the
+  A549 images read here hold 7.85 to 253.7 (the record''s value_range, its one sample), the RPE1 and HELA images
+  read hold 0.0 to 1.0. The snippet does not normalise; that is the harness''s work.'
+- 'no voxel size: the headers have pixdim 1.0 and no unit (xyzt_units 0), so the snippet reports None, and the
+  record found none (voxel_size_nm null).'
+- '3channels.tar is not bound: it holds the same fields again. Its five zips'' label members have the CRCs of
+  the 1channel labels (Task006 = Task001, Task012 = Task010, Task014 = Task011, Task016 = Task015, Task019 =
+  Task002; all 272 each), and the three image files of a case are not three focal planes as the record
+  supposes: read through this snippet (zip 3channels/Task006_A549.zip, members
+  Task006_A549/imagesTr/*_000[0-2].nii.gz, zyx (672, 512, 512) float32), the three files of A549_001 each
+  correlate at 1.0000 with the 1channel image of A549_001 and range over -2.118..2.249, -2.036..2.429 and
+  -1.804..2.640, which are (0 - m) / s to (1 - m) / s for the ImageNet channel means and deviations: the 1channel
+  image three times, rescaled per channel. Only that one case was read.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

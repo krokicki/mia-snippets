@@ -1,0 +1,151 @@
+record: zenodo-22760592-drosophila-wing-disc-segmentation-tracking
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20141010_P2.zip::Ecd_20141010_P2/Segmentation/Ecd_20141010_P2_[0-9][0-9][0-9].png
+  params: {}
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20150310_P2.zip::Ecd_20150310_P2/Segmentation/Ecd_20150310_P2_[0-9][0-9][0-9].png
+  params: {}
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20150418_P1.zip::Ecd_20150418_P1/Segmentation/Ecd_20150418_P1_[0-9][0-9][0-9].png
+  params: {}
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20150608_P1.zip::Ecd_20150608_P1/Segmentation/Ecd_20150608_P1_[0-9][0-9][0-9].tif
+  params: {}
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20161213_F0.zip::Ecd_20161213_F0/Segmentation/Ecd_20161213_F0_[0-9][0-9][0-9].tif
+  params: {}
+labels:
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20141010_P2.zip::Ecd_20141010_P2/Segmentation/Ecd_20141010_P2_[0-9][0-9][0-9]/handCorrection.tif
+  params: {}
+  pairs_with: 0
+  label_key: proofread-cell_boundary-semantic
+  segmentation_type: binary
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20141010_P2.zip::Ecd_20141010_P2/Segmentation/Ecd_20141010_P2_[0-9][0-9][0-9]/tracked_cells_resized.tif
+  params:
+    samples: rgb24
+    background:
+    - 16777215
+    edge_background: true
+  pairs_with: 0
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20150310_P2.zip::Ecd_20150310_P2/Segmentation/Ecd_20150310_P2_[0-9][0-9][0-9]/handCorrection.tif
+  params: {}
+  pairs_with: 1
+  label_key: proofread-cell_boundary-semantic
+  segmentation_type: binary
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20150310_P2.zip::Ecd_20150310_P2/Segmentation/Ecd_20150310_P2_[0-9][0-9][0-9]/tracked_cells_resized.tif
+  params:
+    samples: rgb24
+    background:
+    - 16777215
+    edge_background: true
+  pairs_with: 1
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20150418_P1.zip::Ecd_20150418_P1/Segmentation/Ecd_20150418_P1_[0-9][0-9][0-9]/handCorrection.tif
+  params: {}
+  pairs_with: 2
+  label_key: proofread-cell_boundary-semantic
+  segmentation_type: binary
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20150418_P1.zip::Ecd_20150418_P1/Segmentation/Ecd_20150418_P1_[0-9][0-9][0-9]/tracked_cells_resized.tif
+  params:
+    samples: rgb24
+    background:
+    - 16777215
+    edge_background: true
+  pairs_with: 2
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20150608_P1.zip::Ecd_20150608_P1/Segmentation/Ecd_20150608_P1_[0-9][0-9][0-9]/handCorrection.tif
+  params: {}
+  pairs_with: 3
+  label_key: proofread-cell_boundary-semantic
+  segmentation_type: binary
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20150608_P1.zip::Ecd_20150608_P1/Segmentation/Ecd_20150608_P1_[0-9][0-9][0-9]/tracked_cells_resized.tif
+  params:
+    samples: rgb24
+    background:
+    - 16777215
+    edge_background: true
+  pairs_with: 3
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20161213_F0.zip::Ecd_20161213_F0/Segmentation/Ecd_20161213_F0_[0-9][0-9][0-9]/handCorrection.tif
+  params: {}
+  pairs_with: 4
+  label_key: proofread-cell_boundary-semantic
+  segmentation_type: binary
+- snippet: png-tiff-frame-files-zip-tyx-i1216
+  urls:
+  - https://zenodo.org/records/22760592/files/Ecd_20161213_F0.zip::Ecd_20161213_F0/Segmentation/Ecd_20161213_F0_[0-9][0-9][0-9]/tracked_cells_resized.tif
+  params:
+    samples: rgb24
+    background:
+    - 16777215
+    edge_background: true
+  pairs_with: 4
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+reasons:
+- 'png-tiff-frame-files-zip-tyx-i1216 for every array: the record is 2D+t, one zip per movie with one file per time
+  point, and this snippet presents a movie as one array with a t axis (tyx: 160, 160, 160, 148 and 180 frames);
+  the draft''s png-zip-grey-glob-krokicki-92 and tiff-zip-glob-rgb read the same files as z planes of one time point'
+- 'five raws, one per movie: the movies differ in height and width (590x773 for Ecd_20141010_P2, 765x877 for Ecd_20150608_P1,
+  776x893 for Ecd_20161213_F0), so each zip is its own array; movies 1-3 keep their raw frames as <movie>_NNN.png,
+  movies 4-5 as <movie>_NNN.tif (zip listings, 2026-12-18)'
+- 'frame order and pairing: the snippet takes a frame''s place from the three-digit number NNN, which ends the stem
+  of a raw file (<movie>_NNN.png|.tif) and the name of the folder that holds a label file (<movie>_NNN/handCorrection.tif);
+  every movie''s listing has the numbers 000 to its last without a gap for the raw and for both labels, so frame
+  i of a label is folder NNN = i of raw file NNN = i (the record''s pairing rule)'
+- 'raw params {}: the PNG frames are 8-bit grey stored as RGB with three identical samples (record) and the TIFF
+  frames single-sample grey; the snippet reads the value the samples share and raises on a frame where they differ'
+- 'handCorrection.tif params {}: grey stored as RGB with three identical samples, values 0/255 (record); read as
+  stored, uint8'
+- 'label class cell_boundary, segmentation_type binary: the record describes handCorrection.tif as the boundary
+  mask of the boundary segmentation (255 on about 8% of a frame); the mask also has the one-pixel white frame TissueAnalyzer
+  draws around the picture'
+- 'tracked_cells_resized.tif samples rgb24: an RGB picture whose samples differ, one colour per cell; read at frames
+  0 and 1 of Ecd_20141010_P2 and Ecd_20161213_F0, a colour stays on its cell from frame to frame (1,655 of the 1,685
+  colours of frame 1 of movie 1 are in frame 0, their centroids a median of 1 pixel away), so the colour is the
+  cell''s track and rgb24 (R*65536 + G*256 + B) makes it the instance id. The record does not document the colour-to-id
+  rule; the number is the colour itself, not a claim about the ids in the movie''s SQLite database'
+- 'background [16777215]: white (255, 255, 255) is the cell boundaries, not a cell; in the frames read, the white
+  pixels of tracked_cells_resized.tif are exactly the 255 pixels of handCorrection.tif'
+- 'edge_background true: the regions between the picture''s white frame and the tissue are filled with colours that
+  are no cells and are not listed under background because they change (4394729 in frame 0 and 6009041 in frame
+  1 of Ecd_20141010_P2, about half of the picture); where the tissue reaches the picture''s edge (Ecd_20150310_P2,
+  Ecd_20150418_P1: frame 80 of the latter has two such regions of 137,246 and 76,569 pixels) there are several.
+  The snippet reads as 0 every colour that touches the picture''s edge in a frame, which also takes away the cells
+  the edge cuts (9 small regions in that frame)'
+- 'label_key proofread-cell-instance, segmentation_type instance: one id per tracked cell, the same id through the
+  frames of a movie; ids are 24-bit numbers, so a crop''s PNG renumbers them'
+- 'voxel size: no calibration in the files (the TIFF frames carry no resolution tags, a PNG none), so the snippet
+  reports none; the record''s Zenodo page gives 0.208 um per pixel for movies 1-4 and 0.196 um for movie 5, and
+  5 min between frames (Segmentation/cumultimesec.txt has the frame times)'

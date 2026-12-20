@@ -1,0 +1,96 @@
+record: zenodo-6795124-cell-acdc-yeast-stem-cells
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 417e3ccc371cad125a2f7e75a0eba3f9b156db38
+raw:
+- snippet: tiff-movie-zip-member-i1275
+  params: {}
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_flu_control_labeled/Position_1/Images/KC_2021-03-19-ASY020-1_00nM_SCGE-Subset_s1_phase_contr.tif
+- snippet: tiff-movie-zip-member-i1275
+  params: {}
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_flu_control_labeled/Position_3/Images/KC_2021-03-19-ASY020-1_00nM_SCGE-Subset_s3_phase_contr.tif
+- snippet: tiff-movie-zip-member-i1275
+  params: {}
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_labeled/Position_2/Images/19-03-2021_KCY050_SCGE_s02_phase_contr.tif
+- snippet: tiff-movie-zip-member-i1275
+  params: {}
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_labeled/Position_3/Images/19-03-2021_KCY050_SCGE_s03_phase_contr.tif
+- snippet: tiff-movie-zip-member-i1275
+  params: {}
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_labeled/Position_4/Images/19-03-2021_KCY050_SCGE_s04_phase_contr.tif
+labels:
+- snippet: npz-movie-zip-member-i1594
+  params:
+    axes: tyx
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_flu_control_labeled/Position_1/Images/KC_2021-03-19-ASY020-1_00nM_SCGE-Subset_s1_segm.npz
+  pairs_with: 0
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: npz-movie-zip-member-i1594
+  params:
+    axes: tyx
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_flu_control_labeled/Position_3/Images/KC_2021-03-19-ASY020-1_00nM_SCGE-Subset_s3_segm.npz
+  pairs_with: 1
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: npz-movie-zip-member-i1594
+  params:
+    axes: tyx
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_labeled/Position_2/Images/19-03-2021_KCY050_SCGE_s02_segm.npz
+  pairs_with: 2
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: npz-movie-zip-member-i1594
+  params:
+    axes: tyx
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_labeled/Position_3/Images/19-03-2021_KCY050_SCGE_s03_segm.npz
+  pairs_with: 3
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+- snippet: npz-movie-zip-member-i1594
+  params:
+    axes: tyx
+  urls:
+  - https://zenodo.org/records/6795124/files/test_data_budding_yeast.zip::test_data_budding_yeast/TimeLapse_2D/MIA_KC_htb1_mCitrine_labeled/Position_4/Images/19-03-2021_KCY050_SCGE_s04_segm.npz
+  pairs_with: 4
+  label_key: proofread-cell-instance
+  segmentation_type: instance
+reasons:
+- 'Raw: the <stem>_phase_contr.tif of five labelled yeast positions in test_data_budding_yeast.zip (record technical.arrays
+  raw pattern */Position_*/Images/*_phase_contr.tif); tiff-movie-zip-member-i1275 reads the ImageJ movie whole as
+  tyx from the file''s own header (frames 241), no params.'
+- 'Labels: <stem>_segm.npz of the same Position (record technical.arrays label pattern */Position_*/Images/*_segm.npz),
+  read by npz-movie-zip-member-i1594: one array arr_0, uint16, deflated by np.savez_compressed, the .npz itself
+  a deflated member of the zip (82 to 228 KB packed each; the member alone is taken, never the 557 MB zip). No
+  key: each .npz holds one array.'
+- 'axes tyx for every label: an .npz names no axes; the record gives the label array''s axes as tyx, shape [241,
+  211, 240], dimensionality 2D+t, on the raw''s grid (alignment same-grid). The whole series is one array: frame
+  i is index i along the array''s first axis.'
+- 'Frame i of the label is frame i of its raw, checked on the files, not taken from the equal lengths: Cell-ACDC''s
+  own table <stem>_acdc_output.csv names every cell by frame_i and Cell_ID with its centroid, and for Position_1
+  (flu_control) all 4274 rows, and for Position_2 all 1376, find that id at index frame_i of arr_0 with its centroid
+  within 1.5 pixels. The raw is on the same frames and grid: <stem>_phase_contr.tif equals <stem>_phase_contr_aligned.npz,
+  the aligned movie Cell-ACDC segments, value for value in all 241 frames (Position_1; also Position_5), so page
+  i of the .tif is index i of what was segmented.'
+- 'label_key proofread-cell-instance: annotations.source proofread; ids are Cell_IDs of budding yeast cells tracked
+  over time (record alignment_notes) -> class cell; encoding instance-ids -> segmentation_type instance.'
+- 'Left out, MIA_KC_htb1_mCitrine_labeled/Position_5: its _segm.npz holds 210 frames ([210, 196, 256]) and its
+  movie 241 ([241, 196, 256]); the label is the movie''s first 210 frames (its table ends at frame_i 207, last_tracked_i.txt
+  says 207), and the harness refuses a label whose extent along t differs from its raw''s. A label of a part of
+  a series has no binding.'
+- 'Left out, MIA_KC_htb1_mCitrine_labeled/Position_8: its _segm.npz has all 241 frames, but last_tracked_i.txt
+  says 221 and its table ends at frame_i 221: frames 222 to 240 hold masks that were not tracked or proofread (at
+  frame 222 only 10 of 32 ids are those of the cells at frame 221). Under a proofread label those 19 frames would
+  claim what the source does not; the other five positions have last_tracked_i 240, the last frame.'
+- 'Left out as the draft says: the *_unlabeled folders (the same movies without masks), the *_mCitrine.tif fluorescence
+  movies, the *_aligned.npz copies of the movies, and test_data_stem_cells.zip (z-stacks without time, with several
+  segm files per position); acdc_paper_all_data.zip repeats the yeast TimeLapse_2D data.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it).'

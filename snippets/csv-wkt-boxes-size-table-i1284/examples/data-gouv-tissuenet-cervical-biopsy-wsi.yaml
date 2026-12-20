@@ -1,0 +1,40 @@
+record: data-gouv-tissuenet-cervical-biopsy-wsi
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5d1254abbe33043148d3da219c6427d32cdb47eb
+raw:
+  # the record's sample slide, yxc (13568, 67456, 3) uint8
+  - snippet: tiff-zip-member-box-i733
+    urls:
+      - "https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/fully_annotated_biopsies_images.zip::images/S01_B0322.tif"
+    params: {}
+labels:
+  # its 5 annotated regions by severity class, yx (13568, 67456) uint8
+  - snippet: csv-wkt-boxes-size-table-i1284
+    urls:
+      - "https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/annotations.csv"
+      - "https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet/fully_annotated_biopsies/annotated_biopsies_metadata.csv"
+    params:
+      image_name: S01_B0322.tif
+      name_column: filename
+      boxes_column: geometry
+      origin: bottom-left
+      boxes: semantic
+      class_column: annotation_class
+      classes: [0, 1, 2, 3]
+      count: 5
+    pairs_with: 0
+    label_key: manual_gt-lesion-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (unchanged from the draft): the record's sample slide images/S01_B0322.tif, a deflated member of fully_annotated_biopsies_images.zip (record technical.sample.urls); tiff-zip-member-box-i733 reads one TIFF from a zip member and stages deflated members whole (45.9 MB fetched); it passes smoke as 13568 x 67456 x 3 uint8, the record's shape. It decodes the JPEG-tiled page whole for a read (2.7 GB here), so it serves the small S01 slides only: see the last reason"
+  - "label with csv-wkt-boxes-size-table-i1284 instead of the draft's csv-box-rows-tiff-grid, which wants a Python-literal corner dict and a TIFF header it can read by range (its error: 'the cell is not a Python literal: POLYGON ((9850.7...'). The geometry column is WKT, and the slide's first IFD lies at byte 40,350,710 of its 55,452,012, behind the level-0 tiles of a Deflate member, so the grid is taken from the metadata table and the slide is not opened for the label"
+  - "label urls: annotations.csv (record technical.sample.urls[1]), then annotated_biopsies_metadata.csv beside it (record layout; alignment_notes: per-slide width and height are in <subset>_metadata.csv). Its header is filename,width,height,resolution,magnification,tif_cksum,tif_size, so width_column, height_column and size_name_column keep their defaults; its row for S01_B0322.tif says width 67456, height 13568, the raw's x and y (smoke compares the two shapes)"
+  - "image_name S01_B0322.tif with name_column filename, boxes_column geometry: the header is annotation_id,filename,geometry,annotation_class (1,617 rows, 295 slides); filename is the member's base name in the zip's images/ folder and the only column of names, geometry the only column holding the region, a closed five-vertex WKT rectangle of 1325.4 x 1325.4 pixels (300 um at 0.2263 um per pixel)"
+  - "origin bottom-left, NOT the record's reading: alignment_notes call the geometry 'level-0 pixels' and say nothing of the direction of y. Measured on the pixels, y runs up from the slide's bottom edge. With row = height - y all 28 regions of six slides lie on tissue (S01_B0322, S01_B0263, S01_B0279, S01_B0332, S01_B0257 at 40x and S11_B1159 at 20x: mean fraction of stained pixels in a region 0.75, the lowest 0.30); read with y down, 19 of the 28 lie on empty glass (mean fraction 0.21, all five regions of S11_B1159 at 0.00), and exchanging x and y or flipping x does no better (0.13, 0.25 on the S01 slides). On this slide alone the two readings are close, because its tissue lies about the middle row: four of its five regions are on tissue with y down, all five with y up. A reviewer should look at the crops' overlays with this in mind"
+  - "boxes semantic with class_column annotation_class and classes [0, 1, 2, 3]: the record says annotation_class is 0-3, four severity classes, benign to invasive cancer. 0 is a real class (625 of the 1,617 rows), so the ids are the position from 1: the mask holds class + 1 (1 = class 0 ... 4 = class 3), NOT the record's 0..3. All five regions of this slide are class 0, so its mask holds 0 and 1 only; 62 of the 295 slides have regions of more than one class. A reviewer should confirm that the shift by one is acceptable"
+  - "count 5: this slide's rows (table rows 771 to 775, S01_B0322_0 to _4; the record's sample description says 5 boxes), so a changed table fails at open"
+  - "label_key manual_gt-lesion-semantic (the draft's): annotations.source manual; the regions mark where the pathologists graded the epithelium (record description); the ids are class ids, segmentation_type semantic"
+  - "NEEDS A HUMAN DECISION, squares as labels: the record's encoding is boxes-table. As in the catalog's other box bindings the planes are filled 300 um squares, not lesion outlines, and they are sparse: the five squares cover 1% of this slide, and tissue outside them is not annotated, so background 0 means 'no square', not 'no lesion' or 'benign'. With so little of the slide annotated a crop drawn at random rarely meets a square (the harness tests only the drawn box of a label this large), so most test crops show an empty label"
+  - "other slides: each binds the same way with its own image_name and count. The 115 S01 slides have the size the metadata table states. The 180 S11 slides do not: the table says 271950 x 294038 for each, the TIFF of S11_B1159 is 272128 x 294144 (both sides rounded up to 256; the extra rows and columns are white), so their label needs shape [294144, 272128], and whether the picture sits at the top left of the larger TIFF (as the snippet assumes) or 106 rows lower could not be told from one slide: 106 rows are 8% of a square. Those slides also need another raw reader, since tiff-zip-member-box-i733 decodes a whole page (240 GB for 272128 x 294144 x 3) and stages members of 1.7 to 3.5 GB unpacked whole"
+  - "voxel size: neither array reports the true one. The slide's TIFF states a placeholder (XResolution 10 per cm) and the label none; the metadata table's resolution column (0.2263 for this slide) is um per pixel per the record's notes"
+  - "label dtype uint8; the record's label dtype is 'unknown' because a table of regions has none, which smoke reports as a warning"

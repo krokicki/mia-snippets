@@ -1,0 +1,18 @@
+record: s-biad2515-hela-staurosporine-apoptosis-timelapse
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # well C-02, field 1: the live series T0001..T0013 x C01..C04, tcyx (13, 4, 1900, 1900) uint16
+  - snippet: tiff-timelapse-channel-files-i1280
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/515/S-BIAD2515/Files/::C-02_F0001_T*_Z0001_C*.tif"]
+    params:
+      key: '_T(?P<t>\d+)_Z0001_C(?P<c>\d+)\.tif$'
+      frames: [1, 13]
+labels: []
+reasons:
+  - "tiff-timelapse-channel-files-i1280: the record is 2D+t, one single-page 1900x1900 uint16 TIFF per well, field, time point and channel (record alignment_notes: 'time and channel are in the file name, not in the TIFF'), in one flat HTTP folder. The snippet presents the files of one well and field as one array with a t axis, tcyx (13, 4, 1900, 1900). tiff-zip-channel-files-krokicki-104 reads the same files but presents the time points as z, which SPEC 2 forbids for a record with time."
+  - "urls: one glob per well and field over the folder's index. Only well C-02 field 1 of the 120 well and field groups (30 wells x 4 fields) is bound here; the others are named the same way."
+  - "key: the frame from the number after _T and the channel from the number after _C. Frames 0..12 are T0001..T0013 in the order of that number; c 0..3 are C01 (Hoechst 33342), C02, C03, C04 (the three ChromaLIVE channels), in key order."
+  - "frames [1, 13]: the glob also names the terminal fixed acquisition T0014, which has another channel set (C01 and C05, AnnexinV) and is not registered to the live series by a shipped transform (record alignment_notes). Without the range the snippet raises: channel '02' has no file for frame 14, and lists the frames of each channel. [1, 13] keeps the 52 files of the live series."
+  - "labels: [] - the record's only annotation is the terminal AnnexinV image (C05), encoding other, classes null, 'an intensity readout, not a mask'; the deposit ships no mask, track or table."
+  - "No voxel size: the record's voxel_size_nm is null and the files are plain TIFFs without ImageJ or OME metadata; their resolution tag is 96 dpi, a print resolution and not a pixel size, so the snippet reports None."

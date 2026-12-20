@@ -1,0 +1,1062 @@
+record: zenodo-21737141-north-sea-zooplankton-isiis-cpics
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 7a0e91ac2115024cae360ecdca9aa7a6f2671ae4
+raw:
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [64, 64]
+    skip_larger: true
+    count: 2238
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [128, 128]
+    skip_fitting: [64, 64]
+    skip_larger: true
+    count: 6895
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [256, 256]
+    skip_fitting: [128, 128]
+    skip_larger: true
+    count: 4612
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [512, 512]
+    skip_fitting: [256, 256]
+    skip_larger: true
+    count: 916
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [1024, 1024]
+    skip_fitting: [512, 512]
+    skip_larger: true
+    count: 548
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [2048, 2048]
+    skip_fitting: [1024, 1024]
+    skip_larger: true
+    count: 361
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [2056, 2728]
+    skip_fitting: [2048, 2048]
+    count: 89
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [64, 64]
+    skip_larger: true
+    count: 1061
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [128, 128]
+    skip_fitting: [64, 64]
+    skip_larger: true
+    count: 7743
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [256, 256]
+    skip_fitting: [128, 128]
+    skip_larger: true
+    count: 7768
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [512, 512]
+    skip_fitting: [256, 256]
+    skip_larger: true
+    count: 4023
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [1024, 1024]
+    skip_fitting: [512, 512]
+    skip_larger: true
+    count: 3279
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [2048, 2048]
+    skip_fitting: [1024, 1024]
+    skip_larger: true
+    count: 2476
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [4096, 4096]
+    skip_fitting: [2048, 2048]
+    skip_larger: true
+    count: 1924
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [4608, 5328]
+    skip_fitting: [4096, 4096]
+    count: 922
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [64, 64]
+    skip_larger: true
+    count: 2261
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [128, 128]
+    skip_fitting: [64, 64]
+    skip_larger: true
+    count: 6113
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [256, 256]
+    skip_fitting: [128, 128]
+    skip_larger: true
+    count: 4192
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [512, 512]
+    skip_fitting: [256, 256]
+    skip_larger: true
+    count: 1841
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [1024, 1024]
+    skip_fitting: [512, 512]
+    skip_larger: true
+    count: 1083
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [2048, 2048]
+    skip_fitting: [1024, 1024]
+    skip_larger: true
+    count: 1191
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [2048, 2448]
+    skip_fitting: [2048, 2048]
+    count: 454
+labels:
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [64, 64]
+    skip_larger: true
+    count: 2238
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 0
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [128, 128]
+    skip_fitting: [64, 64]
+    skip_larger: true
+    count: 6895
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 1
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [256, 256]
+    skip_fitting: [128, 128]
+    skip_larger: true
+    count: 4612
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 2
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [512, 512]
+    skip_fitting: [256, 256]
+    skip_larger: true
+    count: 916
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 3
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [1024, 1024]
+    skip_fitting: [512, 512]
+    skip_larger: true
+    count: 548
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 4
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [2048, 2048]
+    skip_fitting: [1024, 1024]
+    skip_larger: true
+    count: 361
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 5
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_CPICS_ROIs.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_CPICS_ROIs/CPICS_*.png
+    image_column: image_name
+    rows_without_image: 46331
+    pixel_size_um_column: pixel_size_mu
+    canvas: [2056, 2728]
+    skip_fitting: [2048, 2048]
+    count: 89
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 6
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [64, 64]
+    skip_larger: true
+    count: 1061
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 7
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [128, 128]
+    skip_fitting: [64, 64]
+    skip_larger: true
+    count: 7743
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 8
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [256, 256]
+    skip_fitting: [128, 128]
+    skip_larger: true
+    count: 7768
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 9
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [512, 512]
+    skip_fitting: [256, 256]
+    skip_larger: true
+    count: 4023
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 10
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [1024, 1024]
+    skip_fitting: [512, 512]
+    skip_larger: true
+    count: 3279
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 11
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [2048, 2048]
+    skip_fitting: [1024, 1024]
+    skip_larger: true
+    count: 2476
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 12
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [4096, 4096]
+    skip_fitting: [2048, 2048]
+    skip_larger: true
+    count: 1924
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 13
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '17.0'}
+    canvas: [4608, 5328]
+    skip_fitting: [4096, 4096]
+    count: 922
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 14
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [64, 64]
+    skip_larger: true
+    count: 2261
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 15
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [128, 128]
+    skip_fitting: [64, 64]
+    skip_larger: true
+    count: 6113
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 16
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [256, 256]
+    skip_fitting: [128, 128]
+    skip_larger: true
+    count: 4192
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 17
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [512, 512]
+    skip_fitting: [256, 256]
+    skip_larger: true
+    count: 1841
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 18
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [1024, 1024]
+    skip_fitting: [512, 512]
+    skip_larger: true
+    count: 1083
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 19
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [2048, 2048]
+    skip_fitting: [1024, 1024]
+    skip_larger: true
+    count: 1191
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 20
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+- snippet: png-zip-whole-canvas-csv-class-i1546
+  urls: ['https://zenodo.org/records/21737141/files/NorthSea_ISIIS_ROIs_without_background.zip', 'https://zenodo.org/records/21737141/files/ROI_annotations_and_metadata.csv']
+  params:
+    glob: NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png
+    image_column: image_name
+    rows_without_image: 15659
+    pixel_size_um_column: pixel_size_mu
+    where: {pixel_size_mu: '38.0'}
+    canvas: [2048, 2448]
+    skip_fitting: [2048, 2048]
+    count: 454
+    class_column: CustomName
+    classes: [Appendicularian, Appendicularian house (part), Appendicularian house empty, Ascidian larva, Balanoid exuvium,
+      Balanoid nauplius, Bivalve veliger, Bubble, Chaetognath, Cirripedia moult, Cnidarian Aglantha digitale, Cnidarian
+        Corymorpha nutans, Cnidarian Eirenida, Cnidarian Euphysa Aurata, Cnidarian Leuckartiara spp., Cnidarian Narcomedusa,
+      Cnidarian Obelia spp., Cnidarian Scyphozoa, Cnidarian Scyphozoa ephyra, Cnidarian Siphonophore Calycophora, Cnidarian
+        Siphonophore Physonect colony, Cnidarian Siphonophore Physonect zooid, Cnidarian bell-shaped, Cnidarian hydrozoan,
+      Cnidarian oblate, Cnidarian planula, Copepod Calanus spp. antennae extended, Copepod antennae folded, Copepod calanoid,
+      Copepod calanoid with eggs, Copepod cyclopoid, Copepod cyclopoid with eggs, Copepod exuvium, Copepod harpactacoid,
+      Copepod harpactacoid with eggs, Copepod multiple, Copepod nauplius, Copepod other antennae extended, Copepod with
+        eggs, Crustacea other large, Crustacea other small, Crustacean Amphipod, Crustacean Brachyura zoea, Crustacean Cumacea,
+      Crustacean Megalopa, Crustacean amphipoda, Crustacean caprella, Crustacean cladocera, Crustacean decapod larva, Crustacean
+        other exuvium, Ctenophore, Ctenophore Beroe spp., Ctenophore Cydippida, Ctenophore Dryodora glandiformis, Ctenophore
+        Lobata, Ctenophore Mertensia ovum, Ctenophore Tentaculata small, Ctenophore egg, Detritus, Diatom Pleurosigma, Diatom
+        centric, Diatom chain, Diatom chain curled, Diatom chain region, Diatom chain with A. digitale, Diatom chain with
+        Tomopteris spp., Diatom chain with appendicularian, Diatom chain with copepod, Diatom chain with particle, Diatom
+        chain with phaeocystis, Diatom chain with setae, Echinoderm Asteroidea, Echinoderm pluteus, Eggs unknown, Fish larva,
+      Flatworm, Gastropod egg, Gastropod veliger, Macroalgae fragment, N. scintillans with detritus, N. scintillans with
+        ingested diatom chain, Noctiluca scintillans, Non-living, Phaeocystis, Polychaete Tomopteris spp., Polychaete larva,
+      Polychaete metatrochophore, Polychaete other, Polychaete with tube, Polyp benthic fragment, Rotifer, Rotifer with
+        eggs, Tentacle, Thaliacea Doliolida, Trochophore, Worm unknown]
+  pairs_with: 21
+  label_key: manual_gt-zooplankton-semantic
+  segmentation_type: semantic
+reasons:
+- 'png-zip-whole-canvas-csv-class-i1546 for every array, raw and label: the draft''s readers (png-zip-canvas-glob-krokicki-73,
+  csv-folder-class-png-zip-canvas-glob-i1095) read every PNG header by range, which Zenodo answered with 429 for about 21
+  of 25 requests a minute, and i1095''s error names only 40 of the classes. This snippet takes each zip whole with one io.fetch
+  (NorthSea_CPICS_ROIs.zip 881,721,404 B, NorthSea_ISIIS_ROIs_without_background.zip 4.70 GB, the table 21,094,633 B: about
+  5.6 GB once per job, within the byte cap), lists every class, and orders the members by name as strings on both sides,
+  so plane k of a label is plane k of its raw (342 CPICS names end in a two-digit index, where a numeric order would differ).'
+- 'glob NorthSea_CPICS_ROIs/CPICS_*.png and NorthSea_ISIIS_ROIs_without_background/ISIIS-DPI_*.png: each zip is one flat
+  folder of PNGs (15,659 and 46,331 members, the snippet''s listing). The snippet measured 15,659 RGB 8 bit PNGs (zcyx)
+  in the CPICS zip and 46,331 grey 8 bit PNGs (zyx) in the ISIIS zip, as the record states.'
+- 'The table ROI_annotations_and_metadata.csv is among the urls of every array, raws included, because pixel_size_um_column
+  and where read it. image_column image_name: the one column whose cells name the pictures (15,659 of 61,990 rows for the
+  CPICS glob, 46,331 for the ISIIS glob; record: ''joined to the PNGs by image_name (file name)''). rows_without_image 46331
+  on the CPICS arrays and 15659 on the ISIIS arrays: the table has one row per picture of either zip, so the rows of the
+  other zip name no picture of the glob. images_without_row is 0: every picture has a row.'
+- 'pixel_size_um_column pixel_size_mu, and where {pixel_size_mu: ''17.0''} / {pixel_size_mu: ''38.0''} on the ISIIS arrays:
+  the record says the voxel size is ''per-ROI pixel_size_mu column; not one value for the dataset (17, 38 and 4.54 um)''.
+  The column is 4.54 for all 15,659 CPICS rows, 17.0 for 29,196 ISIIS rows and 38.0 for 17,135. It is the size of a stored
+  pixel: bbox_diag_mm equals the pixel diagonal times pixel_size_mu (53 x 41 px at 38 um -> 2.546 mm; 64 x 64 px at 4.54
+  um -> 0.4109 mm). The member names do not tell the two ISIIS pixel sizes apart, so the ISIIS zip is bound once per value
+  with where, and every array states one voxel size for y and x (4540, 17000 or 38000 nm) instead of none. z counts pictures
+  and has no size.'
+- 'canvas, skip_fitting, skip_larger: size classes, because one canvas per zip would be almost all fill ([2056, 2728] for
+  CPICS is 99% fill). Each of the three groups (CPICS; ISIIS 17 um; ISIIS 38 um) is a chain of squares: canvas [S, S] with
+  skip_fitting [S/2, S/2] and skip_larger true holds the pictures that fit SxS and not the next smaller square, for S =
+  64 (no skip_fitting), 128, 256, ... up to the largest square that does not hold the group''s largest picture; the last
+  array of a group has the group''s smallest canvas for all its pictures ([2056, 2728], [4608, 5328], [2048, 2448]), skip_fitting
+  the last square and no skip_larger. Every picture is in exactly one array: the counts of a group add up to its pictures
+  (15,659; 29,196; 17,135). The sizes are the snippet''s reading of every PNG header.'
+- 'count on every array: the number of pictures of its size class as the snippet measured it, so that a changed zip or table
+  fails at open instead of shifting z. A label has its raw''s urls, glob, where, canvas, skip_fitting, skip_larger and count,
+  so both choose the same pictures in the same order.'
+- 'class_column CustomName: the record names CustomName as the class label (''Class label in CustomName / AphiaName / AphiaID'');
+  AphiaName and AphiaID are empty in 18,863 rows (Non-living, Detritus, Bubble, Macroalgae fragment).'
+- 'classes: the 96 distinct values of CustomName in the whole table, sorted as text, ids 1 to 96 in that order, the same
+  list on all labels, so an id means one class in every array (42 classes occur in the CPICS zip, 64 in the ISIIS zip, 10
+  in both). The list is the one the snippet''s error for a missing classes prints. 0 is the fill around a picture, never
+  a class. The record''s class list file (taxa_names_and_attributes.xlsx) was not read.'
+- 'label_key manual_gt-zooplankton-semantic, segmentation_type semantic: annotations.source manual; the classes are zooplankton
+  and particle taxa; one class id per picture, on the rectangle the picture occupies -> semantic. The label is the class
+  of the whole ROI, not an outline of the organism in it.'
+- 'fill is left at 0 (the default) on every raw: no one value continues the pictures. In a sample of 600 pictures per zip,
+  each ISIIS picture has a flat grey background of its own level (the most frequent border value is 148 to 208 from picture
+  to picture and covers 95 to 98% of the border), and the CPICS pictures a dark, uneven one (about 5 to 11). 0 is not data,
+  and the label says where the picture lies on its plane.'
+- 'Not bound: NorthSea_ISIIS_ROIs_with_background.zip (14.3 GB), the same ISIIS ROIs before background removal under member
+  names that differ from the table''s image_name (record), so its pictures have no rows to take a class from; the readme
+  recommends the version without background. GreaterNorthSea_classification_models.zip, supporting_data.zip and code.zip
+  hold no image arrays of the record.'

@@ -1,0 +1,9 @@
+name: tiff-clips-zip-glob-onehot-box-csv-tzyx-i1651
+spec_version: 1
+summary: "A set of short movie clips, each a multi-page grey TIFF whose pages are its frames (the 5 x 64 x 64 float32 training patches Oneat's MovieCreator cuts around an event), chosen by member names or globs over a zip (also plain URLs or an HTTP directory glob), as ONE array tzyx (T, N, Y, X): t is the frame within a clip, page i of the file, and z is the clip, sorted by url - the clips are separate movies and are never run together as one series, nor their frames read as z. Or its label form, when the urls name the clips' .csv tables beside the clips: each clip's table of the same name (one headerless row '<one-hot of K classes>,x,y,t,height,width,confidence') painted on the same grid as uint8 - the row's box (centre and size as fractions of the patch) filled on the event frame t x (T - 1) with the 1-based position of the one-hot's 1, 0 elsewhere. A member name is taken verbatim when the zip has it ('...shift[0, 0].tif'), else it is a glob. Opening costs the zip's directory, the first clip and, for a label, the first table; every other clip is checked against the first when a plane of it is read, which fetches a deflated member whole (82 KB) or reads a stored one by rows. No params, no voxel size, no channels, no Z or sample axes in a clip."
+formats: [tiff, csv]
+containers: [zip, http]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-6371668-oneat-hela-division-patches]
+supersedes: null

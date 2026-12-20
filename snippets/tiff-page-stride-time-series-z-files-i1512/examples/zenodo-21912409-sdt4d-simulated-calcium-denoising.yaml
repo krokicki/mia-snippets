@@ -1,0 +1,20 @@
+record: zenodo-21912409-sdt4d-simulated-calcium-denoising
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: e79cb236c3c55d77c0948d1b3b49b3ea1075e4ed
+raw:
+  - snippet: tiff-page-stride-time-series-z-files-i1512
+    urls:
+      - https://zenodo.org/records/21960236/files/noisy_depth160um_scale0.80_1500frames_preprocessed_2Q_-3.11dB_sigma040_a500.00_b1600.tif
+    params: {}
+  - snippet: tiff-page-stride-time-series-z-files-i1512
+    urls:
+      - https://zenodo.org/records/21912409/files/clean_depth160um_scale0.80_1500frames_preprocessed.tif
+    params: {}
+labels: []
+reasons:
+  - "raw with tiff-page-stride-time-series-z-files-i1512, written for this issue: the record is 3D+t and each file is the time series of one depth (record: axes tyx, 1500 x 490 x 490 int16), so each file is presented whole as one array tyx (1500, 490, 490), page i of the file being frame i. The draft's tiff-page-stride-timepoint-z-files-i894 (t: 0) presents one frame of 1500 and no t axis. The files are plain TIFFs of 720,507,008 bytes with a page's IFD behind its pixels (page 0 at byte 8, its IFD at byte 480,208, the next IFD at 960,546: a stride of 480,338 bytes, 1500 pages), so the snippet computes where a page lies from the first IFD and checks the IFD it finds there; it does not walk 1500 IFDs over zenodo.org."
+  - "urls: the two files the record names (technical.sample.urls), the depth-160 pair, one url per array and no params: one url is tyx and needs neither z_after nor c_after. The other 40 depths of each Zenodo record are known by pattern only and the noisy names carry an SNR value the record does not list, so the volume over all depths (tzyx, z_after: depth, the 41 urls of one Zenodo record per array) can be bound once the record lists those urls."
+  - "frame order and pairing: the frames are the pages in file order (the files state no time stamps; the names say 1500frames), and frame i of the clean file is frame i of the noisy file of the same depth (record alignment_notes: same depthNNNum in the name, same page count, shape and dtype). Measured through the snippet at frames 0, 400, 749, 1100 and 1499: the noisy frame correlates with the clean frame of the same index more than with any of the other four (0.275 to 0.300 on the diagonal, 0.260 to 0.289 off it; the noise is strong, -3.11 dB by the file name)."
+  - "The clean file is a restoration target (annotations.types: restoration-pairs), not a segmentation label, so it is listed under raw and not under labels (from the draft)."
+  - "no voxel size: the files have no resolution tags and the record's imaging.voxel_size_nm is null; only the 5 um between the depths of neighbouring files is known (file names), which one file per array does not use."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

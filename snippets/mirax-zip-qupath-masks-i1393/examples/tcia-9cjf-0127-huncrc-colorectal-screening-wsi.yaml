@@ -1,0 +1,56 @@
+record: tcia-9cjf-0127-huncrc-colorectal-screening-wsi
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: acd4dbcf880d0d9d8d3b756d7e1f5cd87fb11a26
+raw:
+- snippet: mirax-zip-qupath-masks-i1393
+  urls: ["https://ndownloader.figshare.com/files/34649744::041.mrxs"]
+  params: {region: &box041 "79508,131063,50713,55323"}
+- snippet: mirax-zip-qupath-masks-i1393
+  urls: ["https://ndownloader.figshare.com/files/34649741::137.mrxs"]
+  params: {region: &box137 "367687,131877,86764,78153"}
+labels:
+- snippet: mirax-zip-qupath-masks-i1393
+  urls: &masks041
+  - https://ndownloader.figshare.com/files/34649744::041.mrxs
+  - https://ndownloader.figshare.com/files/34649801::qupath_project/masks/041_*-mask.png
+  params: {region: *box041, label: annotated}
+  pairs_with: 0
+  label_key: manual_gt-annotated-semantic
+  segmentation_type: binary
+- snippet: mirax-zip-qupath-masks-i1393
+  urls: *masks041
+  params: {region: *box041, label: suspicious_for_invasion}
+  pairs_with: 0
+  label_key: manual_gt-suspicious_for_invasion-semantic
+  segmentation_type: binary
+- snippet: mirax-zip-qupath-masks-i1393
+  urls: *masks041
+  params: {region: *box041, label: inflammation}
+  pairs_with: 0
+  label_key: manual_gt-inflammation-semantic
+  segmentation_type: binary
+- snippet: mirax-zip-qupath-masks-i1393
+  urls:
+  - https://ndownloader.figshare.com/files/34649741::137.mrxs
+  - https://ndownloader.figshare.com/files/34649801::qupath_project/masks/137_*-mask.png
+  params: {region: *box137, label: annotated}
+  pairs_with: 1
+  label_key: manual_gt-annotated-semantic
+  segmentation_type: binary
+reasons:
+- 'Raw urls are the .mrxs members at the root of two of the 13 slide zips on Figshare (041 = file 34649744,
+  137 = file 34649741); the other 187 slides are on TCIA by Aspera only. The .mrxs member is only a thumbnail:
+  the snippet reads Slidedat.ini, Index.dat and the Data*.dat beside it in the same zip.'
+- 'region is the x,y,w,h box in the file name of each slide''s `annotated` mask (041_annotated_(8.00,79508,131063,50713,55323),
+  137_annotated_(16.00,367687,131877,86764,78153)): the full frame is 545536 x 588800 pixels and under 3 % of it
+  holds a tile, and a class mask says nothing about tissue outside the annotated area, where an empty label would
+  read as "looked at, no finding". The same region is given to a raw and to each of its labels.'
+- 'Mask coordinates are in the slide''s full frame (level-0 tile column x 256, row x 256, as OpenSlide and QuPath
+  count), not relative to the scanned bounds: checked by overlaying the masks on the stored zoom levels, where the
+  class masks of slide 041 follow the outlines of its tissue fragments and the `annotated` mask of slide 137
+  encloses one of its four sections. So the masks were drawn on these scans.'
+- 'One label per class, binary, because masks of different classes overlap (annotated holds all the others).
+  label: annotated, suspicious_for_invasion, inflammation are every label slide 041 has masks of; slide 137 has
+  only annotated. label_key: annotations.source manual -> manual_gt; class from the file name; encoding binary
+  -> semantic.'
+- 'level is not set: it is the harness''s way to a stored zoom level through the scales the array offers.'

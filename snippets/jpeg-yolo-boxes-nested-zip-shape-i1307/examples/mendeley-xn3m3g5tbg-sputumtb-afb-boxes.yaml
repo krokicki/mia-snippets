@@ -1,0 +1,55 @@
+record: mendeley-xn3m3g5tbg-sputumtb-afb-boxes
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: a69114c1b5eb27eb57f79befd6562c38939234f0
+raw:
+# raw 0: the 947 fields stored 960 x 1280 (193 patients), zcyx [947, 3, 960, 1280] uint8
+- snippet: jpeg-yolo-boxes-nested-zip-shape-i1307
+  urls:
+  - "https://data.mendeley.com/public-api/zip/xn3m3g5tbg/download/1::A Microscopic Sputum Image Dataset for Tuberculosi/SputumTB.zip"
+  params: {images: "SputumTB/STB-P*/STB-P*-F*.jpg", shape: [960, 1280], count: 947}
+# raw 1: the 69 fields stored 1944 x 2592 (14 patients), zcyx [69, 3, 1944, 2592] uint8
+- snippet: jpeg-yolo-boxes-nested-zip-shape-i1307
+  urls:
+  - "https://data.mendeley.com/public-api/zip/xn3m3g5tbg/download/1::A Microscopic Sputum Image Dataset for Tuberculosi/SputumTB.zip"
+  params: {images: "SputumTB/STB-P*/STB-P*-F*.jpg", shape: [1944, 2592], count: 69}
+labels:
+- snippet: jpeg-yolo-boxes-nested-zip-shape-i1307
+  urls:
+  - "https://data.mendeley.com/public-api/zip/xn3m3g5tbg/download/1::A Microscopic Sputum Image Dataset for Tuberculosi/SputumTB.zip"
+  params:
+    images: "SputumTB/STB-P*/STB-P*-F*.jpg"
+    tables: "SputumTB/STB-P*/STB-P*-F*.txt"
+    shape: [960, 1280]
+    count: 947
+    boxes: instance
+    classes: [AFB Object]
+    overhang: 2
+    zero_area_rows: 5
+  pairs_with: 0
+  label_key: manual_gt-acid_fast_bacilli-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-nested-zip-shape-i1307
+  urls:
+  - "https://data.mendeley.com/public-api/zip/xn3m3g5tbg/download/1::A Microscopic Sputum Image Dataset for Tuberculosi/SputumTB.zip"
+  params:
+    images: "SputumTB/STB-P*/STB-P*-F*.jpg"
+    tables: "SputumTB/STB-P*/STB-P*-F*.txt"
+    shape: [1944, 2592]
+    count: 69
+    boxes: instance
+    classes: [AFB Object]
+  pairs_with: 1
+  label_key: manual_gt-acid_fast_bacilli-instance
+  segmentation_type: instance
+reasons:
+- "url: the record's data.download_url (public-files/.../file_downloaded) answers 403 to the harness (the issue's note); the same deposit's whole-dataset zip https://data.mendeley.com/public-api/zip/xn3m3g5tbg/download/1 is readable and holds 'A Microscopic Sputum Image Dataset for Tuberculosi/SputumTB.zip' and '.../YOLO.zip'. Each array's one url names SputumTB.zip as a member of it. That member is deflated (io.open raises NeedsFetch), so the snippet stages it whole with io.fetch: 1,013,222,373 bytes once per job, shared by the four arrays"
+- "Only SputumTB.zip is bound: the record says YOLO.zip holds the same 1016 images under other names, so binding both would duplicate the data"
+- "images 'SputumTB/STB-P*/STB-P*-F*.jpg' and tables 'SputumTB/STB-P*/STB-P*-F*.txt': the patterns of the issue's draft, as params because io.expand takes one '::' level. They are anchored below the patient folders so that SputumTB/classes.txt and metadata.csv are not matched (tables 'SputumTB/*.txt' raises: classes.txt has no image); the snippet never matches the 2,033 __MACOSX sidecars of this zip. 1016 images and 1016 tables in 207 patient folders; every image has exactly one table of its stem and every table an image (checked at open)"
+- "shape [960, 1280] and [1944, 2592], two raws with one label each, NOT the record's single 1944x2592 array: the snippet reads the frame header of all 1016 JPEGs at open and they have two stored shapes, 947 of 960 x 1280 (193 patients) and 69 of 1944 x 2592 (14 patients, among them the record's sample STB-P0027); no patient has both. The record probed two files of one patient. An array has one shape and nothing is padded or resampled, so the set is one array per shape. The debugging round's [1016, 3, 1944, 2592] was jpeg-nested-zips-colour-canvas-glob-i1109's canvas, on which 947 planes would be three quarters fill"
+- "count 947 and 69 (1016 together, the record's n_items and the issue's target), the same on each raw and its label, so a changed zip fails at open instead of shifting z. Planes are in member name order, the same for a raw and its label because one snippet chooses both from the same images pattern and shape"
+- "RGB samples kept as c 0..2 (R, G, B; zcyx, uint8; record axes yxs, channels 3): brightfield colour. z is a stack of independent fields, not depth; voxel size None (the record found no pixel size). No Exif orientation: 1006 files carry an Exif block without an Orientation tag and 10 carry none, so the images are as stored and drawn_on is not needed"
+- "classes [AFB Object]: the record's class list (id 0) and the zip's own SputumTB/classes.txt, which the snippet's error quotes. All 1016 tables were read at open: 5,217 rows of five fields, the deposit's stated 5,217 boxes (4,702 on the 960 x 1280 images, 515 on the 1944 x 2592 ones), class 0 in every row, 1 to 49 rows per table, no empty table"
+- "zero_area_rows 5 on label 0: five rows have a width of exactly 0.000000 (STB-P0058-F001 row 16, STB-P0063-F001 row 6, STB-P0108-F005 row 6, STB-P0144-F002 row 6, STB-P0183-F004 row 3; the snippet's error lists them). Such a row covers no pixel, so it is left out and the other rows of its table keep their row numbers: 5,212 of the 5,217 rows are painted (4,697 + 515). Label 1 has none"
+- "overhang 2 on label 0: one box, STB-P0130-F003 row 3, spans x 1244..1282 on its 1280 wide image, 2 pixels past the right edge, and is clipped to it; that is the only box past an edge and the largest overhang, from the snippet's error. Two further boxes are written 0.0005 and 0.0006 px past an edge, which is the rounding of the tables' six decimals: the snippet puts an edge within that rounding of a pixel boundary on the boundary, so they need no overhang. Label 1 has no overhang. The fractions are of the stored grid: on the 1944 x 2592 sample STB-P0027-F004 the box edges come out as whole pixels of 2592 x 1944 (369.001..494.000), and on the 960 x 1280 images as whole pixels of 1280 x 960"
+- "boxes instance, label_key manual_gt-acid_fast_bacilli-instance, segmentation_type instance (the issue's target; A HUMAN SHOULD CONFIRM on the test crops, as for the catalog's other box bindings): the deposit describes 5,217 bounding box annotations of acid-fast bacilli (AFB), one box per annotated object, one class. Each box is filled with its row number in its table (ids restart in every plane). The labels are filled rectangles, not outlines of the bacilli (about 2-4 um by 0.2-0.6 um), so a box is mostly background; where boxes overlap the smaller one is on top. annotations.source manual -> manual_gt"
+- "Expected smoke warnings: a label's uint16 planes are not the record's dtype 'unknown' (the record describes the table's numbers, the array is its boxes painted as ids). The record's raw shape [1944, 2592, 3] holds for 69 of the 1016 images only (above); a record fix is due"

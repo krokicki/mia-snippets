@@ -1,0 +1,97 @@
+record: zenodo-7714497-celegans-microfluidic-yolo-boxes
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 417e3ccc371cad125a2f7e75a0eba3f9b156db38
+raw:
+  # 0: the 279 annotated images of 512x384 (width x height): zcyx (279, 3, 384, 512) uint8; 182 PNG frames named 1000NNN.MMM.jpg and 97 JPEG frames named 2_NNN.jpg
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [384, 512], without_xml: 4, count: 279}
+  # 1: the 108 annotated images of 1280x720 (width x height): zcyx (108, 3, 720, 1280) uint8; PNG frames named 1000NNN.MMM.jpg
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [720, 1280], without_xml: 4, count: 108}
+  # 2: the 24 annotated images of 640x512 (width x height): zcyx (24, 3, 512, 640) uint8; PNG frames named 1000NNN.MMM.jpg
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [512, 640], without_xml: 4, count: 24}
+  # 3: the 7 annotated images of 3840x2160 (width x height): zcyx (7, 3, 2160, 3840) uint8; PNG frames named 1000NNN.MMM.jpg
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [2160, 3840], without_xml: 4, count: 7}
+  # 4: the 1 annotated images of 508x324 (width x height): zcyx (1, 3, 324, 508) uint8; the one frame c652aa73d1f3827c5510ba38d886681.jpg, PNG data with an opaque alpha sample
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [324, 508], without_xml: 4, count: 1}
+labels:
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [384, 512], without_xml: 4, count: 279, boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 0
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [384, 512], without_xml: 4, count: 279, boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 0
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [720, 1280], without_xml: 4, count: 108, boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 1
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [720, 1280], without_xml: 4, count: 108, boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 1
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [512, 640], without_xml: 4, count: 24, boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 2
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [512, 640], without_xml: 4, count: 24, boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 2
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [2160, 3840], without_xml: 4, count: 7, boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 3
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [2160, 3840], without_xml: 4, count: 7, boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 3
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [324, 508], without_xml: 4, count: 1, boxes: instance, classes: [WT-channel, GFP-channel]}
+    pairs_with: 4
+    label_key: manual_gt-worm-instance
+    segmentation_type: instance
+  - snippet: jpeg-png-voc-zenodo-record-listing-i1572
+    urls: ["https://zenodo.org/api/records/7714497"]
+    params: {files: "*.jpg", size: [324, 508], without_xml: 4, count: 1, boxes: semantic, classes: [WT-channel, GFP-channel]}
+    pairs_with: 4
+    label_key: manual_gt-worm-semantic
+    segmentation_type: semantic
+reasons:
+  - "Snippet jpeg-png-voc-zenodo-record-listing-i1572 on the record's own listing, https://zenodo.org/api/records/7714497 (one of the record's hosts, zenodo.org): the deposit is 846 loose files and Zenodo serves no directory index (https://zenodo.org/records/7714497/files/ answers 404), so no glob url can stand for them and the draft could bind only the one pair the record names. The snippet takes the file names and the url of each file from the listing's files[] (846 entries, 51,877,719 bytes, the record's numbers)"
+  - "files '*.jpg' on every array: all 423 images are named .jpg and all are candidates; the snippet decodes each by its first bytes, so the 322 that hold PNG data (1000*.jpg and c652aa73d1f3827c5510ba38d886681.jpg) are read as PNG and the 101 2_*.jpg as JPEG. The planes of an array are its images sorted by stem; z is that order of names, not a depth and not time (record dimensionality 2D: frames taken from some twenty videos)"
+  - "size on every array, five raws instead of the record's two: all 846 files were read while the snippet was written, and the images are of five sizes, not the two the record states from 15 XMLs: 384x512 (height x width; 283 images: 182 of 1000*.jpg and the 101 2_*.jpg), 720x1280 (108), 512x640 (24), 2160x3840 (7), all of 1000*.jpg, and 324x508 (c652aa73d1f3827c5510ba38d886681.jpg). The sizes are mixed within one video id (1000001.* has four of them), so no name pattern separates them: the snippet reads the XML of every chosen image at open and takes those whose <size> is the array's. Every image's own header agrees with its XML's <size>. The record should say shape_varies and list these sizes"
+  - "without_xml 4 and count on every array: 2_583.jpg, 2_584.jpg, 2_585.jpg and 2_586.jpg have no XML in the deposit (and 2_684.xml to 2_687.xml have no image), so the deposit holds 419 image-XML pairs, not 423: 279 + 108 + 24 + 7 + 1. The four unannotated images are left out of every array (raw and labels alike, so their planes agree) and are not bound as a raw of their own, since they have no label. That 2_N.xml belongs to 2_N.jpg and not to an image four numbers earlier was checked on the pixels: the mean brightness inside the boxes over that outside is highest with the XML of the same number (tried -8 to +8), and the boxes of 2_601.xml enclose the worms of 2_601.jpg"
+  - "c652aa73d1f3827c5510ba38d886681.jpg is an RGB PNG with an alpha sample that is 255 in every pixel; the snippet drops it, so the raw is c = R, G, B like the others (its XML says depth 3). The record gives it as 1280x720 RGB; it is 508x324"
+  - "classes [WT-channel, GFP-channel] in the record's order, so the semantic ids are 1 WT-channel, 2 GFP-channel. All 419 XMLs that the arrays hold were read at open: 726 objects, GFP-channel 551 and WT-channel 175, no other name (the 384x512 and 324x508 arrays hold GFP-channel boxes only, the 720x1280, 512x640 and 2160x3840 arrays WT-channel boxes only); no box reaches past its image and no XML is without objects"
+  - "Two labels per raw, boxes instance (label_key manual_gt-worm-instance, segmentation_type instance: each box filled with its object number in its XML, ids restarting in every plane) and boxes semantic (manual_gt-worm-semantic, semantic: each box filled with its class id), as in the draft. NEEDS A HUMAN DECISION as in the catalog's other box bindings: the record's encoding is boxes-table, which has no segmentation_type; the labels are filled rectangles around worms (labelImg), not their outlines, and where two boxes overlap the smaller one is on top"
+  - "label_key manual_gt-worm-*: the boxes were drawn by hand in labelImg around C. elegans worms in the channel (the draft's choice; the XMLs' <path> name the annotator's desktop folders)"
+  - "Voxel size not set: neither the images, the XMLs nor the Zenodo record give one, and the frames come from videos with different imaging conditions (record notes)"
+  - "The smoke warnings about dtype are the labels: the record gives no dtype for a box table, and the snippet paints uint16 ids"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,110 @@
+record: zenodo-23500811-cochleanet-sgn-ihc-synapse
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/23500811/files/SGN-lowres_v1.zip::SGN-lowres_v1/train/LV_M_05_crop_1619-3445-0271_PV_0.tif
+  params: {}
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/23500811/files/IHC-lowres_v1.zip::IHC-lowres_v1/train/M_01R_crop_0587-0745-0319_Vglut3.tif
+  params: {}
+- snippet: tiff-zip-member-inflate-planes-i922
+  urls:
+  - https://zenodo.org/records/23500811/files/SGN_evaluation.zip::SGN_evaluation/images/M_01L_PV_z1807_full.tif
+  params:
+    z_first: 0
+    z_last: 19
+- snippet: tiff-zip-member-inflate-planes-i922
+  urls:
+  - https://zenodo.org/records/23500811/files/IHC_evaluation.zip::IHC_evaluation/images/M_01L_VGlut3_z485_1row_full.tif
+  params:
+    z_first: 0
+    z_last: 19
+- snippet: zarr2-zip-array-points-csv-i755
+  urls:
+  - https://zenodo.org/records/23500811/files/synapses_evaluation.zip::synapses_evaluation/images/M_01L_Vglut3Ctbp2_apex1_p50-140.zarr/raw
+  params: {}
+labels:
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/23500811/files/SGN-lowres_v1.zip::SGN-lowres_v1/train/LV_M_05_crop_1619-3445-0271_PV_0_annotations.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: tiff-zip-member-box-i733
+  urls:
+  - https://zenodo.org/records/23500811/files/IHC-lowres_v1.zip::IHC-lowres_v1/train/M_01R_crop_0587-0745-0319_Vglut3_annotations.tif
+  params: {}
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: napari-points-csv-where-i1262
+  urls:
+  - https://zenodo.org/records/23500811/files/SGN_evaluation.zip::SGN_evaluation/consensus/M_01L_PV_z1807_full.csv
+  - https://zenodo.org/records/23500811/files/SGN_evaluation.zip::SGN_evaluation/images/M_01L_PV_z1807_full.tif
+  params:
+    voxel: round
+  pairs_with: 2
+  label_key: unknown-cell-points
+  segmentation_type: instance
+- snippet: napari-points-csv-where-i1262
+  urls:
+  - https://zenodo.org/records/23500811/files/IHC_evaluation.zip::IHC_evaluation/consensus/M_01L_VGlut3_z485_1row_full.csv
+  - https://zenodo.org/records/23500811/files/IHC_evaluation.zip::IHC_evaluation/images/M_01L_VGlut3_z485_1row_full.tif
+  params:
+    where: {annotator: consensus}
+    voxel: round
+  pairs_with: 3
+  label_key: unknown-cell-points
+  segmentation_type: instance
+- snippet: napari-points-csv-where-i1262
+  urls:
+  - https://zenodo.org/records/23500811/files/synapses_evaluation.zip::synapses_evaluation/consensus/M_01L_Vglut3Ctbp2_apex1_p50-140.csv
+  - https://zenodo.org/records/23500811/files/synapses_evaluation.zip::synapses_evaluation/images/M_01L_Vglut3Ctbp2_apex1_p50-140.zarr/raw/.zarray
+  params:
+    where: {annotator: consensus}
+    voxel: floor
+  pairs_with: 4
+  label_key: unknown-synapse-points
+  segmentation_type: instance
+reasons:
+- 'One pair per file kind is bound and smoked. The rest bind the same way, one raw and one label entry per file because
+  shapes differ: 18 SGN-lowres and 26 IHC-lowres crops (<name>.tif with <name>_annotations.tif, train/ and val/), 12 SGN
+  and 12 IHC evaluation slabs (images/<name>.tif with consensus/<name>.csv), 6 synapse crops (images/<name>.zarr/raw
+  with consensus/<name>.csv).'
+- 'raw[0..1], labels[0..1]: tiff-zip-member-box-i733 with no params; axes zyx as the snippet reads them, matching the
+  record and the READMEs (''axis order Z-Y-X''). The uint64 IHC label reads as stored.'
+- 'raw[2..3]: tiff-zip-member-inflate-planes-i922 because the slabs are 470-715 MB deflated zip members; z_first 0,
+  z_last 19 = the whole slab (README: ''Each slab has 20 planes''; crops.tsv Shape_zyx (20, 3972, 2972)), given so the
+  open does not have to follow every IFD.'
+- 'labels[3], labels[4]: where {annotator: consensus}. The consensus tables of IHC_evaluation and synapses_evaluation
+  have the columns annotator, axis-0, axis-1, axis-2 and two kinds of row (READMEs): annotator = consensus is a
+  consensus point (marked by at least 2 of the 3 annotators), annotator = 01, 02 or 03 is an unmatched point that only
+  that annotator marked. The label is the consensus: 32 of the 35 rows of M_01L_VGlut3_z485_1row_full.csv and 199 of
+  the 251 of M_01L_Vglut3Ctbp2_apex1_p50-140.csv, the n_consensus of each crops.tsv. Ids are the 1-based numbers of
+  the kept rows.'
+- 'labels[2]: no where. The SGN consensus tables have only axis-0, axis-1, axis-2 and hold consensus points only
+  (README), so every row is marked. Bound with this snippet and not napari-points-csv-tiff-stack-i876 because it reads
+  the grid from the start of the deflated 472 MB slab without staging it.'
+- 'labels[2..3]: voxel round. README: axis-0, axis-1, axis-2 are Z, Y, X in voxels of the slab, all points in plane
+  10. The points were placed by hand on one plane (axis-0 is the whole number 10 in every row; a consensus point is
+  the mean of the matched annotators'' points), which is napari''s data coordinates, where a whole number is a
+  voxel''s centre; as napari-points-csv-tiff-stack-i876 reads such tables. The label is on the slab''s (20, y, x)
+  grid, read from the TIFF''s ImageJ header. No radius: the tables give positions only.'
+- 'labels[4]: voxel floor, as zarr2-zip-array-points-csv-i755 reads the synapse tables of the sister deposit
+  zenodo-23478267 (measured there on 15 crops: coordinates run from 0.5 to size - 0.5 and the stain is brighter under
+  floor). README: axis-0..2 are Z, Y, X in voxels of raw; the grid is raw''s .zarray, a plain Zarr v2 array without
+  NGFF metadata, default axes zyx (README: ''axis order Z-Y-X'').'
+- 'raw[4]: zarr2-zip-array-points-csv-i755, one url: the plain Zarr v2 array as stored, default axes zyx.'
+- 'raw_ihc arrays left unbound: a second stain on a larger grid than raw (record alignment: offset), the tables are in
+  voxels of raw.'
+- 'annotator_0X tables left unbound: the consensus is the deposit''s annotation of record; three single-annotator
+  labels per raw would share one label_key.'
+- 'label_key: annotations.source is ''mixed'' -> provenance unknown. Classes: spiral ganglion neuron and inner hair
+  cell -> cell; ribbon synapse -> synapse. Encoding instance-ids -> instance, points-table -> points.
+  segmentation_type instance for the point labels: each marked voxel holds the number of its row, one id per point.'
+- 'Point-label dtype warnings (uint16 vs the record''s float64) are expected: the record gives the tables'' coordinate
+  dtype, the label holds row numbers.'

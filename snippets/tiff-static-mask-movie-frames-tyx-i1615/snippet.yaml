@@ -1,0 +1,10 @@
+name: tiff-static-mask-movie-frames-tyx-i1615
+spec_version: 1
+summary: "A label only. The one mask of a movie, a single-page TIFF of one sample per pixel (a plain URL or a zip member), presented on every frame of that movie as one array with a t axis (tyx): the same plane at every t, so it pairs with a tyx raw. The length along t is the number of pages of the movie file named by `movie` (the raw's url; a multi-page TIFF with a page per frame), counted in the file's IFD chain with no pixel read; y and x are the mask's and must be the movie's, nothing is resized. A mask stored as floats (0.0 and 1.0) is returned as uint8 after every sample was checked to be a whole number from 0 to 255: nothing is rounded, clipped, scaled or thresholded, and a file with any other value raises with the values it holds. A mask stored as integers or bits is returned as stored. The mask is static: it is one outline for the whole movie, also where the tissue moves, and the file does not say which frame it was drawn on. No voxel size."
+formats: [tiff]
+containers: [zip, http]
+params:
+  movie: {type: str, required: false, doc: "needed by every array: the url of the movie the mask belongs to, written exactly as the binding writes it for the raw this label pairs with (plain, or <zip url>::<member>; a glob that matches one file is taken). A multi-page TIFF with one page per frame: its number of pages is the label's length along t, and its pages' rows and columns must be the mask's. Left out, naming a member the zip does not hold or a file that is not a TIFF, or naming a movie on another grid, the error lists the other TIFF members of the mask's zip, those in the folders nearest the mask first; copy the movie from there. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-8220201-cardiac-microbundle-timelapse]
+supersedes: null

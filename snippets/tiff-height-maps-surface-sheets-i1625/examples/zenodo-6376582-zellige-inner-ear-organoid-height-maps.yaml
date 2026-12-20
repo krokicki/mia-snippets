@@ -1,0 +1,66 @@
+record: zenodo-6376582-zellige-inner-ear-organoid-height-maps
+record_commit: 9a1d1a8d94ceafb4948d5c9755d79fcb558e8198
+snippets_commit: 5a5d1ffbc5b538b54635bbe2fad6bda0acee1c8e
+raw:
+- snippet: tiff-imagej-hyperstack-axes-range-i1514
+  urls:
+  - https://zenodo.org/records/6376582/files/IEorganoid_C2-EXP6.6_Cntl_F10_Phalloidin_DAPI_25x.tif
+  params:
+    axes: zyx
+labels:
+- snippet: tiff-height-maps-surface-sheets-i1625
+  urls:
+  - https://zenodo.org/records/6376582/files/Surface1_Ground_truth_Height_map.tif
+  - https://zenodo.org/records/6376582/files/Surface2_Ground_truth_Height_map.tif
+  params:
+    depth: 35
+  pairs_with: 0
+  label_key: manual_gt-surface-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw axes zyx: the ImageJ header calls the 35 pages frames, but record.yaml (imaging.dimensionality 3D,
+  technical.arrays[0].axes zyx and its alignment_notes) says the file is one confocal z-stack of 520x465x35
+  voxels, so the header''s frame axis is renamed z. It reads as [35, 465, 520] uint8, as in the issue''s draft.'
+- 'labels: the two ground-truth height maps (record technical.arrays[1]: single-page OME-TIFF, big-endian
+  float32, LZW, yx 465x520) are not masks. Each is z = h(y, x), the plane of the stack on which a surface lies,
+  0 where it is absent. tiff-height-maps-surface-sheets-i1625, written for them, paints each surface as a sheet
+  one voxel thick on the raw''s grid: zyx [35, 465, 520] uint8, id 1 where Surface1''s height names the voxel, 2
+  where Surface2''s does, 0 elsewhere. The urls are in the order of the record''s class ids (Surface1 -> 1,
+  Surface2 -> 2). Read whole: 28,218 voxels of id 1 on planes 14 to 34, 17,128 of id 2 on planes 22 to 34, one
+  for each map pixel above 0, and no other value.'
+- 'smoke warns "label 0: dtype uint8 is not the record''s [''float32'']": expected. The record describes the
+  stored height maps (float32 yx); the label is the ids painted from them (uint8 zyx), since a label array is of
+  an integer type (SPEC 2).'
+- 'depth 35: the z length of the raw (the stack reads as [35, 465, 520]); a height map does not state it. The
+  maps'' highest height is 34.0 in both, so no fewer than 35 planes fit them, and the snippet raises on a height
+  outside 0..depth-1.'
+- 'Heights are plane indices from 0 with no shift (the snippet''s fixed reading): the ground-truth maps run from
+  13.5 to 34.0 and the raw has the planes 0 to 34; the Zenodo description says to subtract 1 from the Zellige
+  maps (measured 0 and 15 to 35) before comparing them with the ground truth. Checked against the stack: the
+  mean raw intensity at the sheet''s voxels is highest on the plane the label names and falls on either side
+  (Surface1: 53.0 one plane lower, 76.4 on it, 62.9 one plane higher; Surface2: 56.0, 69.8, 51.7; the mean of
+  the whole stack is 3.6), so the sheets lie on the stained epithelium and a shift of one plane either way is
+  worse.'
+- 'Orientation: the maps are on the raw''s yx grid as stored (465x520, record alignment same-grid). With a map
+  mirrored in y or in x the mean raw intensity under its sheet drops from 76.4 to 21.2 or 14.7 (Surface1) and
+  from 69.8 to 27.2 or 16.6 (Surface2).'
+- 'Rounding (the snippet''s fixed rule): the nearest plane, floor(h + 0.5), a height halfway between two planes
+  going to the higher one. The heights have fractions (means of marked planes: halves, thirds, quarters, ...)
+  and the deposit states no rounding rule. Halves are common: 11,843 of Surface1''s 28,218 surface pixels and
+  7,715 of Surface2''s 17,128. For those pixels the raw is brighter on the higher plane than on the lower one
+  (Surface1 80.5 against 65.4, Surface2 67.7 against 59.4), which is the plane the rule takes.'
+- 'Exactly 0 is "surface absent", any value above 0 a height: 88% and 93% of the pixels of the two maps are 0
+  and their lowest other value is 13.5 (Surface1) and 21.5 (Surface2), so no surface pixel lies on or near
+  plane 0 here and none is lost to that reading.'
+- 'collisions and collision_keeps are left out (0): the snippet counts the voxels that both surfaces land on
+  when it opens, and there are none. Both maps are above 0 at 17,128 pixels, and there Surface1''s plane is 1 to
+  11 planes below Surface2''s.'
+- 'label_key manual_gt-surface-semantic: annotations.source manual -> manual_gt; class ''surface'' from the
+  record''s classes (surface 1 / surface 2 height map); two class ids -> semantic. As in the issue''s draft.'
+- 'Surface?_Zellige_Height_map.tif are not bound: record role ''other'', they are the Zellige program''s
+  reconstructions, not ground truth (and count planes from 1).'
+- 'Label voxel size: none. The height maps'' OME header says 1.0 um on x, y and z, an exporter''s default that
+  contradicts the stack''s 0.69 um (record: "OME header calibration 1 um is a default"), and nothing states a z
+  step (record voxel_size_nm z null). The label is on the raw''s grid, 690 nm in x and y by the record.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

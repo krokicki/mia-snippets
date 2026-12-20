@@ -1,0 +1,71 @@
+record: kaggle-lizard-colon-nuclei-instance-segmentation
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 075cdf23cdb62979123e7e8b4cc47aee3c18d7e1
+raw:
+# raw 0: the 238 H&E regions, (238, 3, 2175, 2145) uint8, c being R, G, B, each picture in the centre of its plane
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/aadimator/lizard-dataset
+  params:
+    glob: lizard_images[12]/Lizard_Images[12]/*.png
+    canvas: [2175, 2145]
+labels:
+# label 0: their nuclear instance maps, (238, 2175, 2145) int32, 0 background and 1..N nuclei, each map where
+# its picture is
+- snippet: mat5-instance-ids-zip-canvas-glob-i1448
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/aadimator/lizard-dataset
+  params:
+    key: inst_map
+    glob: lizard_labels/Lizard_Labels/Labels/*.mat
+    pictures: lizard_images[12]/Lizard_Images[12]/*.png
+    canvas: [2175, 2145]
+    dtype: int32
+  pairs_with: 0
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'raw: the 238 RGB PNGs of the Kaggle archive (record download_url, a zip), as in the draft; glob
+  lizard_images[12]/Lizard_Images[12]/*.png is the record''s path_pattern; one picture per z plane, R, G, B as
+  c; smoke opens it as zcyx [238, 3, 2175, 2145]'
+- 'canvas [2175, 2145] on the raw: without size or canvas the snippet''s open reported 84 different sizes among
+  the 238 files ([522, 775] 56 files, [500, 500] 37, [1516, 1511] 22, ...) and ''The canvas that holds them all
+  is [2175, 2145], of which 75% would be fill'' (the match agent''s run); too many sizes to bind one array each'
+- 'labels: mat5-instance-ids-zip-canvas-glob-i1448, written for these maps. Each
+  lizard_labels/Lizard_Labels/Labels/<stem>.mat is a MATLAB v5 MAT-file whose variable inst_map is an int32
+  array of its picture''s height and width, 0 for background and 1..N for the nuclei (528 in consep_1, 899 in
+  crag_1). mat5-class-mask-zip-canvas-glob-i1177 returns uint8 class ids and raised on those values;
+  mat5-variable-zip-glob-i302 needs one shape in every file; this snippet returns the ids as stored and places
+  the maps on a canvas'
+- 'label url and glob lizard_labels/Lizard_Labels/Labels/*.mat: the url is the zip itself, the same url as the
+  raw''s (a member glob url would have the harness read each member through its own requests; www.kaggle.com
+  limits them); the glob picks the 238 .mat members of the Labels folder, sorted by member name (the record''s
+  path_pattern)'
+- 'key inst_map: the snippet lists the first file''s variables when key is left out: ''inst_map'' (int32 [500,
+  500]), ''id'' (int32 [528, 1]), ''class'' (uint8 [528, 1]), ''bbox'' (int32 [528, 4]), ''centroid'' (double
+  [528, 2]); inst_map is the one with the picture''s shape, and the deposit''s read_label.py (record
+  alignment_notes) names it as the instance map'
+- 'canvas [2175, 2145] on the label: the raw''s canvas. The snippet puts a map of h x w at row (2175 - h) // 2,
+  column (2145 - w) // 2, the rule by which jpeg-png-zip-sizes-glob-i565 places the picture, so each map lies on
+  its picture (checked on consep_1, 500x500 at row 837, column 822, and crag_1, 1516x1509 at row 329, column
+  318: the raw plane is nonzero in exactly that box). Around a map the plane is 0, which is also background;
+  the raw is 0 (black) there too'
+- 'pictures lizard_images[12]/Lizard_Images[12]/*.png: the raw''s glob. With it the snippet checks at open, from
+  the zip''s directory, that the 238 pictures sorted by member name (Lizard_Images1: consep_*, crag_*;
+  Lizard_Images2: dpath_*, glas_*, pannuke_*) and the 238 maps sorted by member name have the same file stems in
+  the same order (the record''s pairing rule), so plane k of the label is the map of plane k of the raw; and at
+  each read that the map has the height and width its picture''s PNG header states'
+- 'dtype int32: the class of inst_map (the snippet''s listing above; the record''s dtype). Given so that open
+  reads the zip''s directory and no file: www.kaggle.com answered a few hundred range requests and then 404 and
+  429 for many minutes (the match agent''s finding). The snippet converts nothing; a file whose inst_map were of
+  another class would raise at read'
+- 'not staged: the zip is 786.5 MB and would be about 94 requests to www.kaggle.com at once; by range a plane
+  of the label is at most two requests (its map, its picture''s first block), whatever the size of the box'
+- 'pairs_with 0 and segmentation_type instance: one id per nucleus; the ids start again at 1 in every file, and
+  a plane is one file'
+- 'label_key unknown-nucleus-instance, as in the draft: annotations.source is ''mixed'' -> unknown; the record
+  says each nucleus has an instance label -> nucleus; encoding instance-ids -> instance. The class of each
+  nucleus (the files'' ''class'' variable, one number per id) is not in this array'
+- 'voxel size 500 nm x/y from the record (paper: ~0.5 um/pixel); the PNGs and the MAT-files state none'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

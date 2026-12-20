@@ -1,0 +1,74 @@
+record: mendeley-gtcb8j5gcb-laser-cutting-tool-sem-defects
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 1e77ce172051d2bac09d08c33111355e3e584c5e
+raw:
+  # the 49 TIFFs the labeling session names, in the session's order: zyx (49, 1536, 2048) uint16
+  - snippet: imagelabeler-session-mat5-rectangles-tiff-zip-i1428
+    urls:
+      - "https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat"
+      - "https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image DataSet R-CNN training sample.zip"
+    params:
+      array: image
+      session_key: 'fl([0-9.]+)fr([0-9.]+)\.tif'
+      member_key: 'L([0-9.]+)_F([0-9.]+)_V500_D0\.02(?: \(\d[)_])?\.tif'
+      pairs: {fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif}
+  # the 12 .jpg and the 17 .jpeg, which the session does not name: no labels (unchanged from the draft)
+  - snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+    urls:
+      - "https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image DataSet R-CNN training sample.zip"
+    params:
+      glob: "Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.jpg"
+      canvas: [1536, 2048]
+      count: 12
+  - snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+    urls:
+      - "https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image DataSet R-CNN training sample.zip"
+    params:
+      glob: "Image DataSet R-CNN training sample/Image DataSet R-CNN training - Copy/*.jpeg"
+      canvas: [1576, 2048]
+      count: 17
+      samples: grey
+labels:
+  # the session's 1,991 rectangles on the same 49 planes, zyx (49, 1536, 2048) uint16: LabelIDs 1..7
+  - snippet: imagelabeler-session-mat5-rectangles-tiff-zip-i1428
+    urls:
+      - "https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat"
+      - "https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image DataSet R-CNN training sample.zip"
+    params:
+      array: label
+      boxes: semantic
+      session_key: 'fl([0-9.]+)fr([0-9.]+)\.tif'
+      member_key: 'L([0-9.]+)_F([0-9.]+)_V500_D0\.02(?: \(\d[)_])?\.tif'
+      pairs: {fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif}
+    pairs_with: 0
+    label_key: manual_gt-defect-semantic
+    segmentation_type: semantic
+  # the same rectangles, each with its number within its image
+  - snippet: imagelabeler-session-mat5-rectangles-tiff-zip-i1428
+    urls:
+      - "https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/SEM Labeling Session.mat"
+      - "https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1::gtcb8j5gcb-1/Image Dataset R-CNN training sample/Image DataSet R-CNN training sample.zip"
+    params:
+      array: label
+      boxes: instance
+      session_key: 'fl([0-9.]+)fr([0-9.]+)\.tif'
+      member_key: 'L([0-9.]+)_F([0-9.]+)_V500_D0\.02(?: \(\d[)_])?\.tif'
+      pairs: {fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif}
+    pairs_with: 0
+    label_key: manual_gt-defect-instance
+    segmentation_type: instance
+reasons:
+  - "urls: the record's own URLs (data.mendeley.com/public-files/...) answer 403, as the draft says; the deposit's whole-version zip https://data.mendeley.com/public-api/zip/gtcb8j5gcb/download/1 is used instead and is not in record.yaml at a6ed9a34 (a record fix is proposed). The image zip is a deflated member of it, so it is staged whole (381 MB) by io.fetch; raw 1 and 2 stage the same member"
+  - "raw 0 is this snippet with array image instead of the draft's tiff-png-nested-zip-staged-glob-i715 on *.tif: the same 49 TIFFs (zyx uint16, 1536x2048), but in the order of the session's ImageFilenames, so that the labels pair with it plane for plane. The draft's glob orders F5 before F17.5; the session lists fr100, fr17.5, fr28, fr40, fr5, fr52.5, fr75"
+  - "SEM Labeling Session.mat holds one Image Labeler session (class vision.internal.imageLabeler.tool.Session, Computer Vision Toolbox 9.3 R2020b) of 49 images, all with ROIs, and seven label definitions, all of type Rectangle: dissociation (LabelID 1, 51 rectangles), spherical_pore (2, 110), splatter (3, 268), crack (4, 829), balling (5, 506), voids (6, 102), porosity (7, 125); 1,991 rectangles. These are the paper's seven defect classes, under the session's names. The paper speaks of 324 labelled images; this session, the only one deposited, has 49"
+  - "session_key and member_key: the session names its images C:\\Users\\...\\SEMtif\\fl<a>fr<b>.tif and the zip names them L<a>_F<b>_V500_D0.02.tif (seven with a suffix ' (2)', ' (3)' or ' (2_' where a JPEG has the plain name), so base names do not pair. Both are the same 7 x 7 grid of two parameters, and the keys (a, b) pair 48 of the 49 as text. member_key ends in \\.tif because L0.149_F5_V500_D0.02 occurs as .jpg and as .tif, and the session's paths are .tif"
+  - "pairs {fl0.149fr78.tif: L0.149_F75_V500_D0.02.tif}: the one session name without a key in the zip (no F78 exists) and the one TIFF left over. NEEDS A HUMAN DECISION: this pair, and the renaming as a whole, rest on the names. Checked against the pixels: scoring each image's rectangles on each of the 49 TIFFs (standard deviation inside a rectangle minus that of a 12-pixel frame around it, averaged), a set scores highest on its own image for 41 of 49, fl0.149fr78 among them, and within the best 9 for the other 8; drawn on the images, balling rectangles frame the bright spheres and crack rectangles the cracks"
+  - "rectangles are MATLAB's [x y w h] from 1 and cover columns x-1 .. x+w-2, rows y-1 .. y+h-2: all 1,991 are whole numbers, x+w at most 2045 and y+h at most 1537, so all lie inside 1536x2048 read this way"
+  - "label 0, boxes semantic: each rectangle filled with its label's LabelID (1 dissociation, 2 spherical_pore, 3 splatter, 4 crack, 5 balling, 6 voids, 7 porosity), all seven labels. 18.7% of the pixels are labelled; where rectangles overlap the smaller is on top"
+  - "label 1, boxes instance: the same rectangles, each with its number among its image's rectangles (1 to at most 87, restarting in every plane), added because class ids do not separate touching rectangles of one class. No rectangle is hidden entirely"
+  - "label_key manual_gt-defect-semantic and manual_gt-defect-instance: drawn by hand in the Image Labeler (the paper's training set for the R-CNN) -> manual_gt; the classes are surface defects -> defect. NEEDS A HUMAN DECISION, boxes as labels: the planes are filled rectangles around defects, not outlines, and a consumer must not take them for pixel-accurate masks"
+  - "raw 1 and raw 2 (the 12 .jpg and the 17 .jpeg) are the draft's, unchanged, with its reasons: canvas [1536, 2048] and count 12; canvas [1576, 2048], count 17 and samples grey for the three-component .jpeg. The session names none of them, so they have no label and are not presented as empty labels"
+  - "label dtype uint16: smoke warns that it is not the record's 'unknown' (the record could not read the session)"
+  - "voxel size: none; the record gives voxel_size_nm null (TIFF header 96 dpi is a default, the paper's field of view gives unequal values)"
+  - "tested: harness smoke ok, shapes raw [49,1536,2048], [12,1536,2048], [17,1576,2048], labels [49,1536,2048] twice; every plane of raw 0 and of both labels equals a separate decode and rasterisation; harness crop --n 4 seed 1 made 4 of 4"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

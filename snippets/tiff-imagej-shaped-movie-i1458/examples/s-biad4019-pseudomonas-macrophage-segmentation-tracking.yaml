@@ -1,0 +1,51 @@
+record: s-biad4019-pseudomonas-macrophage-segmentation-tracking
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: ae11cf4eaa9ad727b558c848016fd310d97197dd
+raw:
+- snippet: tiff-imagej-shaped-movie-i1458
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/019/S-BIAD4019/Files/BacteriaMacrophageContacts/Bacteria_raw_images/20260115/popB_5min.tif
+- snippet: tiff-imagej-shaped-movie-i1458
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/019/S-BIAD4019/Files/BacteriaMacrophageContacts/Bacteria_raw_images/20260123/popBmotCD_10min.tif
+labels:
+- snippet: tiff-imagej-shaped-movie-i1458
+  params:
+    axes: tyx
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/019/S-BIAD4019/Files/BacteriaMacrophageContacts/Bacteria_masks/20260115/popB_5min.tif
+  pairs_with: 0
+  label_key: auto_pred-bacteria-instance
+  segmentation_type: instance
+- snippet: tiff-imagej-shaped-movie-i1458
+  params:
+    axes: tyx
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/019/S-BIAD4019/Files/BacteriaMacrophageContacts/Bacteria_masks/20260123/popBmotCD_10min.tif
+  pairs_with: 1
+  label_key: auto_pred-bacteria-instance
+  segmentation_type: instance
+reasons:
+- 'URLs use https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/019/S-BIAD4019/Files/ in place of the record''s /pub/databases/biostudies/
+  prefix: the record''s path lists folders but every file answers 404; the same host serves the deposit under the
+  fire path, and the record''s path_patterns hold below it.'
+- 'raw, no params: the bacteria stacks are ImageJ TIFFs whose header states the axes itself (ImageJ=1.54p, images=61,
+  frames=61, finterval=3; page labels c:2/2 t:1/61 ... t:61/61), so each is one array with a t axis (tyx), every
+  frame in it, frame i being page i of the file. The record is 2D+t and gives these stacks as tyx.'
+- 'labels, axes tyx: the mask stacks are tifffile shaped TIFFs whose description states only {"shape": [61, 2304,
+  2304]} and names no axes. The first axis is t: a mask has its raw''s 61 x 2304 x 2304 and the same <date>/<stem>
+  path, the record gives the masks as tyx on the same grid, and the deposit''s BacteriaMacrophageContacts_bacterial_tracks_during_contact_annotation.tsv
+  names each mask stack as the image TrackMate tracked (xml log: T = 0 - 60, dt = 3.0). Mask page i is therefore
+  raw page i, the order of both files'' pages.'
+- 'One raw and one label per movie, each label paired with the raw of the same <date>/<stem>: the movies are separate
+  recordings (strain and minutes after infection in the name) and are not joined along t. Two of the 63 pairs are
+  bound here, from the first and the last date folder; the full set is 63 raw stacks and 63 mask stacks under 20260115,
+  20260116, 20260121, 20260122 and 20260123. The frame count of each comes from its own header.'
+- 'label_key auto_pred-bacteria-instance, segmentation_type instance: the masks are Omnipose output (automatic)
+  and mark Pseudomonas aeruginosa bacteria (folder Bacteria_masks); the record gives their encoding as unknown, and
+  the match agent''s measurement of 20260115/popB_5min (frames 10, 30, 50: 58, 57, 57 ids, each one connected component,
+  about 1 % of pixels nonzero) shows instance ids.'
+- 'Left out: the macrophage raw/mask pairs (one deposited frame per field, yx, not a series), the TrackMate .xml
+  tracks (another reader''s format) and the other sub-datasets, which are outside the record''s arrays.'

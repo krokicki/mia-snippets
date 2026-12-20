@@ -1,0 +1,29 @@
+record: zenodo-7500843-pan-tumor-cd3-lymphocyte-detection
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 0c5dcf4eb7080339101538ec86a5550cb8e2c575
+raw:
+  # raw 0: the region HNSCC_08, cyx (3, 2189, 2189) uint8
+  - snippet: tiff-tiled-http
+    urls:
+      - https://zenodo.org/records/7500843/files/HNSCC_08.tif
+    params: {}
+labels:
+  # label 0: the 966 cell boxes of HNSCC_08.csv as class ids, yx (2189, 2189) uint8
+  - snippet: csv-cell-type-boxes-tiff-grid-i1642
+    urls:
+      - https://zenodo.org/records/7500843/files/HNSCC_08.csv
+      - https://zenodo.org/records/7500843/files/HNSCC_08.tif
+    params:
+      boxes: semantic
+      classes: [CD3+ immune cell, Tumor cell, Other cell]
+    pairs_with: 0
+    label_key: unknown-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (unchanged from the draft, which passes smoke alone): tiff-tiled-http, because HNSCC_08.tif is a tiled deflate BigTIFF; it reads level 0 of series 0, 2189x2189x3 uint8 RGB, as cyx [3, 2189, 2189]"
+  - "the six pages the record's probe counted are one image and its reduced copies, not six planes: page 0 is 2189x2189, pages 1 to 5 are 1094, 547, 273, 136 and 68 pixels a side and carry the TIFF flag for a reduced-resolution copy (NewSubfileType 1), so tifffile lists one series of six levels and the raw and the label both take level 0"
+  - "only HNSCC_08.tif/.csv are bound: they are the only file URLs record.yaml names. The other 91 regions take the same form, a raw per <TYPE>_<NN>.tif and a label of its <TYPE>_<NN>.csv (or, for the 20 regions that three pathologists annotated, of <TYPE>_<NN>_consensus.csv or one rater's table) with the same params (a consensus table needs 'Diverse' as a fourth class); the raters' and consensus tables hold a 5 x 5 or 25 x 25 pixel square on each cell, not a box around it. Their names are in the deposit's file list (https://zenodo.org/api/records/7500843), which has no directory index to glob"
+  - "label with csv-cell-type-boxes-tiff-grid-i1642 instead of the draft's csv-filename-boxes-plane-files-i891, which needs a filename column (its error is in the issue): HNSCC_08.csv has the header Cell Type,XMin,YMin,XMax,YMax and 966 rows, one per cell, and names no image, so the label's urls are the table and then the image it belongs to, HNSCC_08.tif, of which the snippet reads only the header for the 2189 x 2189 grid"
+  - "boxes: semantic and classes [CD3+ immune cell, Tumor cell, Other cell]: the three values of the Cell Type column (60, 648 and 258 rows in HNSCC_08.csv), in the order of the record's classes (CD3+ cell, tumor cell, other cell), so the label holds 1 = CD3+ immune cell, 2 = tumor cell, 3 = other cell and 0 = background. The same list fits the <TYPE>_<NN>.csv and the raters' tables; a _consensus.csv table also holds 'Diverse' (not explained by the deposit; presumably a cell on whose class the pathologists disagreed), which takes a fourth entry of the list, after these three"
+  - "box edges: XMin, YMin, XMax, YMax are pixels of the image's full-resolution page, x across and y down, a box being the pixels [YMin, YMax) x [XMin, XMax). The deposit does not state the unit; the table says it: every edge is a whole number, the smallest XMin and YMin are 0 and the largest XMax and YMax are 2189, the image's width and height, so the numbers are edges from 0 to the size and not pixel indices. The boxes are 8 to 105 pixels wide (median 38, 8.7 um at the record's 230 nm), the size of a cell"
+  - "label_key unknown-cell-semantic and segmentation_type semantic (from the draft): annotations.source is mixed -> unknown; the boxes mark cells of three classes -> cell; class ids -> semantic. The labels are filled boxes, not cell outlines; where boxes overlap the smaller one is on top"

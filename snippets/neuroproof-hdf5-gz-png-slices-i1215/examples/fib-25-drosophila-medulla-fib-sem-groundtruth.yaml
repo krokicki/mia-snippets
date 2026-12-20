@@ -1,0 +1,38 @@
+record: fib-25-drosophila-medulla-fib-sem-groundtruth
+record_commit: d02092659530fdbbcec2ab39effcdbe0f067f5c1
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: neuroproof-hdf5-gz-png-slices-i1215
+    urls: ["https://raw.githubusercontent.com/janelia-flyem/neuroproof_examples/master/training_sample2/grayscale_maps/iso.2600.png"]
+    params: {last: 2849}
+  - snippet: neuroproof-hdf5-gz-png-slices-i1215
+    urls: ["https://raw.githubusercontent.com/janelia-flyem/neuroproof_examples/master/validation_sample/grayscale_maps/iso.03490.png"]
+    params: {last: 4009}
+  - snippet: neuroproof-hdf5-gz-png-slices-i1215
+    urls: ["https://raw.githubusercontent.com/janelia-flyem/neuroproof_examples/master/training_sample1/grayscale_maps/iso.2600.png"]
+    params: {last: 2849}
+labels:
+  - snippet: neuroproof-hdf5-gz-png-slices-i1215
+    urls: ["https://raw.githubusercontent.com/janelia-flyem/neuroproof_examples/master/training_sample2/groundtruth.h5.gz"]
+    params: {}
+    pairs_with: 0
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: neuroproof-hdf5-gz-png-slices-i1215
+    urls: ["https://raw.githubusercontent.com/janelia-flyem/neuroproof_examples/master/validation_sample/groundtruth.h5.gz"]
+    params: {}
+    pairs_with: 1
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+reasons:
+  - "neuroproof-hdf5-gz-png-slices-i1215 for every array: the record's files are plain files on raw.githubusercontent.com with no archive and no directory index (notes: GitHub archive zip returned 403), so the raws would need one url per slice, 1,020 in all, which was too large for the match agent's draft; and the labels are HDF5 files gzipped whole (.h5.gz), where the HDF5 snippets take a plain file, a zip member or a member of a tar.gz. This snippet counts the slice files from the first url to params.last and reads the HDF5 through the gzip stream"
+  - "raw 0 url training_sample2/grayscale_maps/iso.2600.png with last 2849: the record's layout lists iso.2600.png ... iso.2849.png, 250 files of 250x250 uint8 (listing_complete: true); alignment_notes give the z order as the file number, so z index k is iso.(2600+k).png and the stack is 250x250x250"
+  - "raw 1 url validation_sample/grayscale_maps/iso.03490.png with last 4009: the layout lists iso.03490.png ... iso.04009.png, 520 files of 520x520 uint8; the counter keeps its five zero-padded digits, so the last file is iso.04009.png"
+  - "raw 2 url training_sample1/grayscale_maps/iso.2600.png with last 2849: the same numbering as training_sample2 in its own directory (path_pattern training_sample[12]/grayscale_maps/iso.*.png, 250 slices per sample). The record says it is raw only, so no label pairs with it"
+  - "label 0 is training_sample2/groundtruth.h5.gz paired with raw 0, label 1 validation_sample/groundtruth.h5.gz paired with raw 1: each ground truth lies in its sample's directory beside the grayscale_maps it annotates (alignment same-grid, 250^3 and 520^3 as their raws). The snippet reads stack[k] as the label of slice file first+k without a flip; on five slices of training_sample2 and three of validation_sample the grey values on the body boundaries are 24 to 41 levels darker than elsewhere for that pairing and at most 8 for any other flip, transpose or z reversal (the middle slices aside, whose z mirror is the slice next to them)"
+  - "params.key left at the default `stack` and params.ids at the default body ids: the repository's README says the segmentation is `transforms` applied to `stack` (supervoxels to bodies), and the record's alignment_notes say the same (21,317 supervoxel ids mapped to 526 bodies in training_sample2; the identity over 2,084 bodies in validation_sample). The neurons are the bodies: the ids as stored would give training_sample2 21,317 objects for its 526 neurons"
+  - "label_key unknown-neuron-instance: the record has no annotations.source (its title says neuron ground truth, without saying how it was made); the objects are neurons, one body id each. segmentation_type instance: encoding instance-ids, every voxel carries the id of its body (a middle plane of the validation volume holds 235 ids)"
+  - "label dtype: the snippet presents the body ids in the stack's own type, int32 and int64, since every body id fits it (the largest is 135,719 in training_sample2), which is what the record has"
+  - "not bound: oversegmented_stack_labels.h5.gz and results/segmentation.h5.gz (a watershed and a NeuroProof prediction, not ground truth, and not arrays of the record), boundary_prediction.h5.gz (class probabilities, not a label), and the synapse-annotations dataset of the validation ground truth (a JSON text of T-bar locations, which this snippet does not read)"
+  - "voxel size not from the files: neither the PNGs nor the HDF5 files state one, so the snippet returns None; the record gives 10 nm isotropic from the samples' README.txt"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,28 @@
+record: zenodo-13994464-biotisr-3d-factin-sim
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 38faa55c8b38a43cddc2c811d16e33e5a0f53ea0
+raw:
+- snippet: mrc-priism-sim-series-zip-member-i1556
+  urls:
+  - https://zenodo.org/records/13994464/files/BioTISR_F-actin_3D_1-20.zip::BioTISR_F-actin_3D_1-20/Cell_004/RawSIMData_level_01.mrc
+  params: {}
+- snippet: mrc-priism-sim-series-zip-member-i1556
+  urls:
+  - https://zenodo.org/records/13994464/files/BioTISR_F-actin_3D_1-20.zip::BioTISR_F-actin_3D_1-20/Cell_004/SIM_gt.mrc
+  params: {}
+labels: []
+reasons:
+- 'the record is 3D+t and each file holds 10 time points (header int16 at byte 180, 182 in SIM_gt.mrc whose
+  int16 words are swapped in pairs), so each file is one array with t: frame t is the t-th block of sections
+  in stored order, as the header''s image sequence (0 = ZTW) places them'
+- 'no params: RawSIMData_level_01.mrc has 1200 sections = 10 time points x 8 z positions (int16 at byte 98) x
+  15 pattern frames (int16 at 164 and 166: 5 phases x 3 orientations), which the snippet reads from the header
+  as tczyx (10, 15, 8, 512, 512), c the 15 raw SIM frames of a z position in stored order (5 phases of
+  orientation 0, then of 1, then of 2: measured, snippet README); SIM_gt.mrc has 80 = 10 x 8 sections, tzyx
+  (10, 8, 1024, 1024)'
+- SIM_gt.mrc is the restoration target (annotations.types restoration-pairs), an image and not a segmentation,
+  so it is listed under raw and there are no labels; it is float32 where the record's raw array is uint16,
+  which smoke warns of
+- Cell_004 is the record's technical.sample; the other 49 cells follow
+  Cell_NNN/{RawSIMData_level_01,RawSIMData_level_02,SIM_gt}.mrc in the three zips, and
+  RawSIMData_level_02.mrc (the second excitation level) reads as level_01 does

@@ -1,0 +1,74 @@
+record: zenodo-14043236-subvfi-subcellular-timelapse
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # raw 0: REAL/CCR5/test, frame0051..frame0100, tyx (50, 496, 496) uint8
+  - snippet: tiff-frame-files-track-xml-points-i1273
+    urls:
+      - https://zenodo.org/records/14043236/files/REAL.zip::REAL/CCR5/test/*.tif
+    params: {}
+  # raw 1: SIMULATED-test MICROTUBULE density low, t000..t099, tyx (100, 512, 512) uint8
+  - snippet: tiff-frame-files-track-xml-points-i1273
+    urls:
+      - https://zenodo.org/records/14043236/files/SIMULATED-test.zip::test/MICROTUBULE/MICROTUBULE snr 7 density low/*.tif
+    params: {}
+  # raw 2: REAL/EB1/train, frame0029..frame0062, tyx (34, 352, 288) uint8
+  - snippet: tiff-frame-files-track-xml-points-i1273
+    urls:
+      - https://zenodo.org/records/14043236/files/REAL.zip::REAL/EB1/train/*.tif
+    params: {}
+  # raw 3: REAL/LYSOSOME/test, image_020..image_038, tyx (19, 512, 512) uint8
+  - snippet: tiff-frame-files-track-xml-points-i1273
+    urls:
+      - https://zenodo.org/records/14043236/files/REAL.zip::REAL/LYSOSOME/test/*.tif
+    params: {}
+labels:
+  # label 0: TrackMate tracks of REAL/CCR5/test (290 particles, 3054 detections, t 0..49) on the frames of raw 0
+  - snippet: tiff-frame-files-track-xml-points-i1273
+    urls:
+      - https://zenodo.org/records/14043236/files/REAL.zip::REAL/CCR5/test/_Tracks.xml
+      - https://zenodo.org/records/14043236/files/REAL.zip::REAL/CCR5/test/*.tif
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  # label 1: ISBI 2012 ground truth of the simulated sequence (625 particles, 6428 detections, t 0..99) on raw 1
+  - snippet: tiff-frame-files-track-xml-points-i1273
+    urls:
+      - https://zenodo.org/records/14043236/files/SIMULATED-test.zip::test/MICROTUBULE/MICROTUBULE snr 7 density low/MICROTUBULE snr 7 density low.xml
+      - https://zenodo.org/records/14043236/files/SIMULATED-test.zip::test/MICROTUBULE/MICROTUBULE snr 7 density low/*.tif
+    params: {}
+    pairs_with: 1
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  # label 2: TrackMate tracks of REAL/EB1/train (419 particles, 1675 detections, t 0..33) on the frames of raw 2
+  - snippet: tiff-frame-files-track-xml-points-i1273
+    urls:
+      - https://zenodo.org/records/14043236/files/REAL.zip::REAL/EB1/train/_Tracks.xml
+      - https://zenodo.org/records/14043236/files/REAL.zip::REAL/EB1/train/*.tif
+    params: {}
+    pairs_with: 2
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+  # label 3: TrackMate tracks of REAL/LYSOSOME/test (829 particles, 8617 detections, t 0..18) on the frames of raw 3
+  - snippet: tiff-frame-files-track-xml-points-i1273
+    urls:
+      - https://zenodo.org/records/14043236/files/REAL.zip::REAL/LYSOSOME/test/_Tracks.xml
+      - https://zenodo.org/records/14043236/files/REAL.zip::REAL/LYSOSOME/test/*.tif
+    params: {}
+    pairs_with: 3
+    label_key: auto_pred-particle-points
+    segmentation_type: instance
+reasons:
+  - "tiff-frame-files-track-xml-points-i1273 instead of the draft's tiff-single-plane-glob-i540: the record is 2D+t with one TIFF per frame, and i540 stacks the files along z. This snippet presents each folder as one array with a t axis: tyx [50, 496, 496] for REAL/CCR5/test and [100, 512, 512] for the simulated folder, the files and values i540 read as zyx"
+  - "frame order: by the number in the file name, compared as a number, found by the snippet as the one run of digits that changes from file to file (frame0051..frame0100; image_020..image_038; the t000..t099 of '<S> snr 7 density low t000 z0.tif', where 7 and z0 do not change). No count param (the draft's 50 / 100): the snippet takes none, and the shapes above are what the listing gives"
+  - "one sequence folder per raw: frames of different folders are different movies, and their sizes differ (496x496, 512x512, 352x288). The example binds four of the 30 folders, one of each kind of name and document: REAL/CCR5/test (frame numbers from 51), a SIMULATED-test folder (OME-TIFF, names with spaces), REAL/EB1/train (frame numbers from 29, 352x288) and REAL/LYSOSOME/test (image_020..). The other 26 are bound the same way: '<zip url>::<folder>/*.tif', and the folder's .xml before it for a label"
+  - "labels with the same snippet, which the draft left out: a label's urls are the folder's track .xml and then the urls of its raw, unchanged, so the label has the raw's frames in the raw's order. Every <detection t x y z/> marks the pixel nearest its position on its frame with its track's id (the 1-based place of its <particle> in the document), tyx uint32"
+  - "labels 0, 2, 3, _Tracks.xml (root <Tracks>, TrackMate v7.12.2 export, spaceUnits blank): detection t counts the folder's frames from 0, whatever number the first file has. Checked on the pixels, as the issue asked: CCR5/test has t 0..49 on frame0051..frame0100, and the raw under the marks is 78.5 on frame0051 with the detections of t 0 (frame mean 9.2; 64.8 with those of t 1) and 75.5 on frame0100 with those of t 49 (61.2 with t 48; there is no t 50). EB1/train has t 0..33 on frame0029..frame0062: 184.5 on frame0029 with t 0 (frame mean 40.8; 109.4 with t 1) and 162.0 on frame0062 with t 33 (101.4 with t 32). LYSOSOME/test has t 0..18 on image_020..image_038: 93.3 on image_020 with t 0 (frame mean 2.9; 71.3 with t 1) and 84.0 on image_038 with t 18 (61.8 with t 17)"
+  - "label 1, 'MICROTUBULE snr 7 density low.xml' (root <root>, TrackContestISBI2012): detection t is the tNNN of the file name. Checked on the pixels: the raw under the marks is 63.7 on t000 with the detections of t 0 (frame mean 16.7) and 15.9 with those of t 1; 64.3 on t050 with t 50, 17.6 with t 51. Positions are fractional pixels (0.08..510.99) with a pixel's centre at its index: the spots' intensity centroids lie within 0.17 pixel of them"
+  - "left out: the _Tracks.xml of the SIMULATED-test folders, TrackMate's automatic tracking of frames whose true tracks are bound as label 1. The snippet reads it (spaceUnits 'cm' on frames without a resolution: positions 0..511 in pixels; raw under the marks 61.3 on t000 with t 0, 22.5 with t 1), but both labels of one raw would be particle points from an automatic source and need two label_keys, which a human should name before both are bound"
+  - "label_key auto_pred-particle-points for all four, a choice for a human to confirm: record.technical.arrays gives no classes and the issue says annotations.source is mixed. _Tracks.xml is TrackMate's automatic tracking (auto_pred). The ISBI document holds the simulator's own positions, ground truth that no one drew; the catalog keys such labels auto_pred (the simulation's own positions), so label 1 has the same key. The class word particle is the documents' own (<particle>); the record's text names microtubule tips, receptors and vesicles (simulated) and CCR5, EB1 and lysosomes (real)"
+  - "segmentation_type instance: a marked pixel holds its track's id, the same particle on every frame it is detected on; 0 is no detection. A detection marks one pixel: the documents give a position and no extent"
+  - "voxel size: none. The record's voxel_size_nm is null, and the files state none (resolution 1/1 without a unit in the REAL frames, 0/1000 per centimetre and no PhysicalSize in the OME-TIFFs)"
+  - "expected smoke warnings: 'label N: dtype uint32 is not the record's [unknown]' for each label. The record describes the documents as tables of unknown dtype; the painted ids are uint32"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,409 @@
+record: zenodo-20608625-synthetic-unfixed-streptococci-masks
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: c888f3f4bbf9c361a50f16a90884eff4f57ba00c
+raw:
+# raw 0: the 10,000 pictures of part 1, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt01.zip
+  params:
+    array: pictures
+    glob: pt01/images/*.png
+    masks: pt01/masks/{stem}.png
+    boxes: pt01/bboxes_pt1.json
+    canvas: [517, 517]
+# raw 1: the 10,000 pictures of part 2, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt02.zip
+  params:
+    array: pictures
+    glob: pt02/images/*.png
+    masks: pt02/masks/{stem}.png
+    boxes: pt02/bboxes_pt2.json
+    canvas: [517, 517]
+# raw 2: the 10,000 pictures of part 3, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt03.zip
+  params:
+    array: pictures
+    glob: pt03/images/*.png
+    masks: pt03/masks/{stem}.png
+    boxes: pt03/bboxes_pt3.json
+    canvas: [517, 517]
+# raw 3: the 10,000 pictures of part 4, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt04.zip
+  params:
+    array: pictures
+    glob: pt04/images/*.png
+    masks: pt04/masks/{stem}.png
+    boxes: pt04/bboxes_pt4.json
+    canvas: [517, 517]
+# raw 4: the 10,000 pictures of part 5, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt05.zip
+  params:
+    array: pictures
+    glob: pt05/images/*.png
+    masks: pt05/masks/{stem}.png
+    boxes: pt05/bboxes_pt5.json
+    canvas: [517, 517]
+# raw 5: the 10,000 pictures of part 6, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt06.zip
+  params:
+    array: pictures
+    glob: pt06/images/*.png
+    masks: pt06/masks/{stem}.png
+    boxes: pt06/bboxes_pt6.json
+    canvas: [517, 517]
+# raw 6: the 10,000 pictures of part 7, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt07.zip
+  params:
+    array: pictures
+    glob: pt07/images/*.png
+    masks: pt07/masks/{stem}.png
+    boxes: pt07/bboxes_pt7.json
+    canvas: [517, 517]
+# raw 7: the 10,000 pictures of part 8, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt08.zip
+  params:
+    array: pictures
+    glob: pt08/images/*.png
+    masks: pt08/masks/{stem}.png
+    boxes: pt08/bboxes_pt8.json
+    canvas: [517, 517]
+# raw 8: the 10,000 pictures of part 9, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt09.zip
+  params:
+    array: pictures
+    glob: pt09/images/*.png
+    masks: pt09/masks/{stem}.png
+    boxes: pt09/bboxes_pt9.json
+    canvas: [517, 517]
+# raw 9: the 10,000 pictures of part 10, (10000, 3, 517, 517) uint8, c being R, G, B
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt10.zip
+  params:
+    array: pictures
+    glob: pt10/images/*.png
+    masks: pt10/masks/{stem}.png
+    boxes: pt10/bboxes_pt10.json
+    canvas: [517, 517]
+labels:
+# part 1: the masks of raw 0, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt01.zip
+  params:
+    array: masks
+    glob: pt01/images/*.png
+    masks: pt01/masks/{stem}.png
+    boxes: pt01/bboxes_pt1.json
+    canvas: [517, 517]
+  pairs_with: 0
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 1: the box of each picture of raw 0, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt01.zip
+  params:
+    array: boxes
+    glob: pt01/images/*.png
+    masks: pt01/masks/{stem}.png
+    boxes: pt01/bboxes_pt1.json
+    canvas: [517, 517]
+  pairs_with: 0
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+# part 2: the masks of raw 1, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt02.zip
+  params:
+    array: masks
+    glob: pt02/images/*.png
+    masks: pt02/masks/{stem}.png
+    boxes: pt02/bboxes_pt2.json
+    canvas: [517, 517]
+  pairs_with: 1
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 2: the box of each picture of raw 1, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt02.zip
+  params:
+    array: boxes
+    glob: pt02/images/*.png
+    masks: pt02/masks/{stem}.png
+    boxes: pt02/bboxes_pt2.json
+    canvas: [517, 517]
+  pairs_with: 1
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+# part 3: the masks of raw 2, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt03.zip
+  params:
+    array: masks
+    glob: pt03/images/*.png
+    masks: pt03/masks/{stem}.png
+    boxes: pt03/bboxes_pt3.json
+    canvas: [517, 517]
+  pairs_with: 2
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 3: the box of each picture of raw 2, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt03.zip
+  params:
+    array: boxes
+    glob: pt03/images/*.png
+    masks: pt03/masks/{stem}.png
+    boxes: pt03/bboxes_pt3.json
+    canvas: [517, 517]
+  pairs_with: 2
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+# part 4: the masks of raw 3, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt04.zip
+  params:
+    array: masks
+    glob: pt04/images/*.png
+    masks: pt04/masks/{stem}.png
+    boxes: pt04/bboxes_pt4.json
+    canvas: [517, 517]
+  pairs_with: 3
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 4: the box of each picture of raw 3, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt04.zip
+  params:
+    array: boxes
+    glob: pt04/images/*.png
+    masks: pt04/masks/{stem}.png
+    boxes: pt04/bboxes_pt4.json
+    canvas: [517, 517]
+  pairs_with: 3
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+# part 5: the masks of raw 4, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt05.zip
+  params:
+    array: masks
+    glob: pt05/images/*.png
+    masks: pt05/masks/{stem}.png
+    boxes: pt05/bboxes_pt5.json
+    canvas: [517, 517]
+  pairs_with: 4
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 5: the box of each picture of raw 4, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt05.zip
+  params:
+    array: boxes
+    glob: pt05/images/*.png
+    masks: pt05/masks/{stem}.png
+    boxes: pt05/bboxes_pt5.json
+    canvas: [517, 517]
+  pairs_with: 4
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+# part 6: the masks of raw 5, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt06.zip
+  params:
+    array: masks
+    glob: pt06/images/*.png
+    masks: pt06/masks/{stem}.png
+    boxes: pt06/bboxes_pt6.json
+    canvas: [517, 517]
+  pairs_with: 5
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 6: the box of each picture of raw 5, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt06.zip
+  params:
+    array: boxes
+    glob: pt06/images/*.png
+    masks: pt06/masks/{stem}.png
+    boxes: pt06/bboxes_pt6.json
+    canvas: [517, 517]
+  pairs_with: 5
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+# part 7: the masks of raw 6, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt07.zip
+  params:
+    array: masks
+    glob: pt07/images/*.png
+    masks: pt07/masks/{stem}.png
+    boxes: pt07/bboxes_pt7.json
+    canvas: [517, 517]
+  pairs_with: 6
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 7: the box of each picture of raw 6, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt07.zip
+  params:
+    array: boxes
+    glob: pt07/images/*.png
+    masks: pt07/masks/{stem}.png
+    boxes: pt07/bboxes_pt7.json
+    canvas: [517, 517]
+  pairs_with: 6
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+# part 8: the masks of raw 7, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt08.zip
+  params:
+    array: masks
+    glob: pt08/images/*.png
+    masks: pt08/masks/{stem}.png
+    boxes: pt08/bboxes_pt8.json
+    canvas: [517, 517]
+  pairs_with: 7
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 8: the box of each picture of raw 7, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt08.zip
+  params:
+    array: boxes
+    glob: pt08/images/*.png
+    masks: pt08/masks/{stem}.png
+    boxes: pt08/bboxes_pt8.json
+    canvas: [517, 517]
+  pairs_with: 7
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+# part 9: the masks of raw 8, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt09.zip
+  params:
+    array: masks
+    glob: pt09/images/*.png
+    masks: pt09/masks/{stem}.png
+    boxes: pt09/bboxes_pt9.json
+    canvas: [517, 517]
+  pairs_with: 8
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 9: the box of each picture of raw 8, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt09.zip
+  params:
+    array: boxes
+    glob: pt09/images/*.png
+    masks: pt09/masks/{stem}.png
+    boxes: pt09/bboxes_pt9.json
+    canvas: [517, 517]
+  pairs_with: 8
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+# part 10: the masks of raw 9, (10000, 517, 517) uint8, 1 on the streptococci
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt10.zip
+  params:
+    array: masks
+    glob: pt10/images/*.png
+    masks: pt10/masks/{stem}.png
+    boxes: pt10/bboxes_pt10.json
+    canvas: [517, 517]
+  pairs_with: 9
+  label_key: unknown-streptococci-semantic
+  segmentation_type: binary
+# part 10: the box of each picture of raw 9, (10000, 517, 517) uint8, 1 in the box
+- snippet: png-zip-canvas-masks-name-box-json-i1372
+  urls:
+  - https://zenodo.org/records/20608625/files/pt10.zip
+  params:
+    array: boxes
+    glob: pt10/images/*.png
+    masks: pt10/masks/{stem}.png
+    boxes: pt10/bboxes_pt10.json
+    canvas: [517, 517]
+  pairs_with: 9
+  label_key: unknown-streptococci_box-semantic
+  segmentation_type: binary
+reasons:
+- 'harness smoke on this binding: ten raws [10000, 3, 517, 517], twenty labels [10000, 517, 517], no warnings, no
+  errors. All ten parts are bound, pictures, masks and boxes'
+- 'png-zip-canvas-masks-name-box-json-i1372 for every array: each ptNN.zip holds 10,000 RGB pictures
+  ptNN/images/NNNNNN.png of 10 sizes, their masks ptNN/masks/NNNNNN.png and one JSON ptNN/bboxes_ptN.json that
+  gives one box [x1, y1, x2, y2] per picture file name. No other snippet reads that JSON (the box snippets take
+  COCO files, a JSON per picture or corner lists beside TIFFs), and this one gives the pictures, the masks and the
+  boxes as the same planes on the same canvas, so plane k of a raw and of its two labels is one picture'
+- 'ten raws, one per zip, each with two labels: the snippet reads the members of one zip. The file numbers run
+  on through the parts (pt01 holds 000001.png to 010000.png, pt02 starts at 010001.png), and the planes of a raw
+  are its zip''s pictures in member name order, which is the order of the numbers since they are zero-padded'
+- 'array pictures / masks / boxes: the raw is the pictures (zcyx, c being R, G, B, as stored; the record says the
+  channels are not identical), label masks their masks, label boxes their boxes. glob, masks, boxes and canvas are
+  the same on a raw and its two labels'
+- 'glob ptNN/images/*.png: the record''s raw path_pattern, the 10,000 pictures of the part'
+- 'masks ptNN/masks/{stem}.png: the record says a mask has its picture''s file name, in ptNN/masks/. The snippet
+  finds a mask for every picture of every part at open (it raises otherwise)'
+- 'boxes ptNN/bboxes_ptN.json, N without zero padding (pt01/bboxes_pt1.json ... pt10/bboxes_pt10.json): the
+  record''s tree, and the member names the snippet lists. Each JSON has a key for every picture of its part, each
+  value four whole numbers (the snippet raises otherwise)'
+- 'canvas [517, 517] for every part, measured, not assumed: left without canvas the snippet read the header of
+  each of the 10,000 masks of each zip (13 to 14 MB per zip, the zip''s directory included, 44 to 275 s under
+  Zenodo''s rate limit) and reported for every part the same ten sizes [height, width], [458, 517], [517, 458],
+  [413, 372], [372, 413], [331, 448], [448, 331], [351, 430], [430, 351], [382, 386] and [386, 382], between 888
+  and 1,148 files of each, and "The canvas that holds them all is [517, 517]", of which 36% or 37% would be fill. For
+  pt01 the numbers per size are those jpeg-png-zip-sizes-glob-i565 measured on the pictures themselves (the
+  issue''s draft: [458, 517] 1101, [517, 458] 1066, ...), so there the masks'' sizes are the pictures''. A picture
+  sits unchanged in the centre of its plane with 0 around it, its mask and its box moved by the same offset; a
+  mask whose size is not its picture''s, or a picture larger than the canvas, raises when its plane is read'
+- 'the box is painted as given, columns x1 to x2 - 1 and rows y1 to y2 - 1 (far corner exclusive), filled with 1:
+  compared with the decoded masks, the box of each of the 100,000 pictures is exactly the extent of its mask''s
+  foreground, [min x, min y, max x + 1, max y + 1] (all ten parts, no exception), so it lies within its picture
+  and the far corner is exclusive. All 100,000 masks are 8-bit grey files that hold 0 and 255 and none is empty;
+  the snippet gives 1 where the file is 255'
+- 'label_key unknown-streptococci-semantic, segmentation_type binary for the masks, as in the draft:
+  annotations.source is unknown; the record''s classes name the mask "streptococcal foreground" (255) over
+  background (0); encoding binary'
+- 'label_key unknown-streptococci_box-semantic, segmentation_type binary for the boxes. NEEDS A HUMAN DECISION,
+  boxes as labels: the record''s encoding is boxes-table, which has no segmentation_type. A picture has one box,
+  the upright rectangle around everything its mask marks, not one box per coccus or chain, so it is not an
+  instance label; the plane is a filled rectangle, 1 inside, of which the mask covers a part (4,148 of 9,102
+  pixels in pt01/images/000001.png), and a consumer must not take it for a pixel-accurate mask'
+- 'voxel size: none. No file states one (the PNGs have no pHYs the record found, and the record''s
+  voxel_size_nm is null), so the arrays report None'

@@ -1,0 +1,53 @@
+record: zenodo-22877255-resolft-denoising-upsampling
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5078056544474dce1fd857b11a247a2c1bfe012d
+raw:
+- snippet: tiff-zip-member-movie-or-page-lazy-i1549
+  urls:
+  - https://zenodo.org/records/22877255/files/gag_live_tl_lowON.zip::gag_live_tl_lowON/preprocess/recon/val/c00_t31.tif
+  params:
+    pages: t
+- snippet: tiff-zip-member-movie-or-page-lazy-i1549
+  urls:
+  - https://zenodo.org/records/22877255/files/vim_fixed_multi_snr.zip::vim_fixed_multi_snr/preprocess/recon/inp_mltpl_snr/val/c16.tif
+  params:
+    page: 0
+- snippet: tiff-zip-member-movie-or-page-lazy-i1549
+  urls:
+  - https://zenodo.org/records/22877255/files/vim_fixed_multi_snr.zip::vim_fixed_multi_snr/preprocess/recon/inp_mltpl_snr/val/c16.tif
+  params:
+    page: 4
+- snippet: tiff-zip-member-movie-or-page-lazy-i1549
+  urls:
+  - https://zenodo.org/records/22877255/files/vim_fixed_multi_snr.zip::vim_fixed_multi_snr/preprocess/recon/gt_avg/val/c16.tif
+  params: {}
+labels: []
+reasons:
+- 'snippet tiff-zip-member-movie-or-page-lazy-i1549 for every raw: the record is 2D+t and keeps, as deflated
+  members of plain zips of up to 16 GB, live time-lapses and fixed multi-SNR stacks whose TIFF headers are the
+  same (ImageJ images=N frames=N, tifffile axes TYX), beside single planes. This snippet presents a file by
+  what the binding says its pages are and reads it in place, never staged. tiff-zip-member-timepoint-dtype-i1147
+  reads one time point, tiff-timelapse-nested-zip-glob-i887 and tiff-multipage-zip-glob-lazy-i1142 present the
+  frames as z, and a reader that takes t from the header would make the multi-SNR stacks time as well.'
+- 'raw 0, pages: t: gag_live_tl_lowON/preprocess/recon/val/c00_t31.tif is a live RESOLFT time-lapse (record
+  technical.arrays: "Live RESOLFT time-lapses; file name cNN_tNN gives the frame count"; the subset readme:
+  live HeLa cells, "Fully sampled RESOLFT timelapses"), one file holding all 31 frames, so it is one array tyx
+  (31, 1200, 1200) float32. Frame i is page i of the file (the ImageJ frames axis); there is one file per
+  time-lapse, so no order comes from names, and the t31 of the name is the frame count.'
+- 'raw 1 and raw 2, page: 0 and page: 4: vim_fixed_multi_snr/preprocess/recon/inp_mltpl_snr/val/c16.tif has the
+  same header (frames=5), but its 5 pages are not a time course: the subset readme calls them "acquisitions
+  spanning multiple SNR levels" of a cell fixed with 4% PFA (record alignment_notes: "successive acquisitions
+  spanning multiple SNR levels, not a live time course"). Each page is an image of its own on the same 1200 x
+  1200 grid, so each wanted page is a yx raw. Page 0 is the highest-signal acquisition and page 4 the lowest
+  (measured: the standard deviation falls from 67.9 on page 0 to 42.9 on page 4); the pages between are bound
+  the same way.'
+- 'raw 3, no param: vim_fixed_multi_snr/preprocess/recon/gt_avg/val/c16.tif is a single plane (tifffile
+  description {"shape": [1200, 1200]}), yx float32, the average of high-SNR acquisitions that the record gives
+  as the denoising target of the same sample id. It is bound as a raw: it is a float32 image, not a
+  segmentation, and a label array must be of an integer type.'
+- 'gt_snr0/val/c16.tif is not bound: it is page 0 of inp_mltpl_snr/val/c16.tif, pixel for pixel (compared
+  whole), which raw 1 already presents.'
+- 'no labels: the record''s annotations are restoration pairs (float32 gt_avg / gt_snr0 images), not
+  segmentation masks; live time-lapses have no target.'
+- 'no voxel size: the files state none (resolution tags 1/1, no unit) and the record gives voxel_size_nm null;
+  the subset readmes say 30 nm pixels, which is the record''s to state.'

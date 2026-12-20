@@ -1,0 +1,736 @@
+labels:
+- label_key: manual_gt-cell-instance
+  pairs_with: 0
+  params:
+    boxes: instance
+    classes: &id001
+    - plasma_cell
+    - non_plasma_cell
+    glob: '*/data/detection/patients/*/images/*.jpg'
+    shape: &id002
+    - 4608
+    - 3456
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 0
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/patients/*/images/*.jpg'
+    shape: *id002
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 1
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/patients/*/images/*.jpg'
+    shape: &id003
+    - 4000
+    - 1800
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 1
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/patients/*/images/*.jpg'
+    shape: *id003
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 2
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id004
+    - 4000
+    - 3000
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 2
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id004
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 3
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id005
+    - 1944
+    - 2592
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 3
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id005
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 4
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id006
+    - 4608
+    - 3456
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 4
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id006
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 5
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id007
+    - 3456
+    - 4608
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 5
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id007
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 6
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id008
+    - 3024
+    - 4032
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 6
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id008
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 7
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id009
+    - 2448
+    - 3264
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 7
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id009
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 8
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id010
+    - 1439
+    - 1078
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 8
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id010
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 9
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id011
+    - 2073
+    - 1591
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 9
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id011
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 10
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id012
+    - 2604
+    - 1952
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 10
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id012
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 11
+  params:
+    boxes: instance
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: &id013
+    - 3019
+    - 2569
+  segmentation_type: instance
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 11
+  params:
+    boxes: semantic
+    classes: *id001
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id013
+  segmentation_type: semantic
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 12
+  params:
+    read: instance
+    glob: '*/data/segmentation/plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/plasma cells/masks/*.json'
+    unpaired: 2
+    empty: 16
+    canvas: &id014
+    - 256
+    - 256
+    skip_larger: true
+    count: 913
+  segmentation_type: instance
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 12
+  params:
+    read: semantic
+    classes: *id001
+    glob: '*/data/segmentation/plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/plasma cells/masks/*.json'
+    unpaired: 2
+    empty: 16
+    canvas: *id014
+    skip_larger: true
+    count: 913
+  segmentation_type: semantic
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 13
+  params:
+    read: instance
+    glob: '*/data/segmentation/plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/plasma cells/masks/*.json'
+    unpaired: 2
+    empty: 16
+    canvas: &id015
+    - 512
+    - 512
+    skip_fitting: &id016
+    - 256
+    - 256
+    skip_larger: true
+    count: 655
+  segmentation_type: instance
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 13
+  params:
+    read: semantic
+    classes: *id001
+    glob: '*/data/segmentation/plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/plasma cells/masks/*.json'
+    unpaired: 2
+    empty: 16
+    canvas: *id015
+    skip_fitting: *id016
+    skip_larger: true
+    count: 655
+  segmentation_type: semantic
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 14
+  params:
+    read: instance
+    glob: '*/data/segmentation/plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/plasma cells/masks/*.json'
+    unpaired: 2
+    empty: 16
+    canvas: &id017
+    - 806
+    - 891
+    skip_fitting: &id018
+    - 512
+    - 512
+    count: 29
+  segmentation_type: instance
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 14
+  params:
+    read: semantic
+    classes: *id001
+    glob: '*/data/segmentation/plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/plasma cells/masks/*.json'
+    unpaired: 2
+    empty: 16
+    canvas: *id017
+    skip_fitting: *id018
+    count: 29
+  segmentation_type: semantic
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 15
+  params:
+    read: instance
+    glob: '*/data/segmentation/non-plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/non-plasma cells/masks/*.json'
+    unpaired: 4
+    empty: 8
+    canvas: &id019
+    - 256
+    - 256
+    skip_larger: true
+    count: 1633
+  segmentation_type: instance
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 15
+  params:
+    read: semantic
+    classes: *id001
+    glob: '*/data/segmentation/non-plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/non-plasma cells/masks/*.json'
+    unpaired: 4
+    empty: 8
+    canvas: *id019
+    skip_larger: true
+    count: 1633
+  segmentation_type: semantic
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 16
+  params:
+    read: instance
+    glob: '*/data/segmentation/non-plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/non-plasma cells/masks/*.json'
+    unpaired: 4
+    empty: 8
+    canvas: &id020
+    - 512
+    - 512
+    skip_fitting: &id021
+    - 256
+    - 256
+    skip_larger: true
+    count: 275
+  segmentation_type: instance
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 16
+  params:
+    read: semantic
+    classes: *id001
+    glob: '*/data/segmentation/non-plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/non-plasma cells/masks/*.json'
+    unpaired: 4
+    empty: 8
+    canvas: *id020
+    skip_fitting: *id021
+    skip_larger: true
+    count: 275
+  segmentation_type: semantic
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-instance
+  pairs_with: 17
+  params:
+    read: instance
+    glob: '*/data/segmentation/non-plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/non-plasma cells/masks/*.json'
+    unpaired: 4
+    empty: 8
+    canvas: &id022
+    - 897
+    - 839
+    skip_fitting: &id023
+    - 512
+    - 512
+    count: 11
+  segmentation_type: instance
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- label_key: manual_gt-cell-semantic
+  pairs_with: 17
+  params:
+    read: semantic
+    classes: *id001
+    glob: '*/data/segmentation/non-plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/non-plasma cells/masks/*.json'
+    unpaired: 4
+    empty: 8
+    canvas: *id022
+    skip_fitting: *id023
+    count: 11
+  segmentation_type: semantic
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+raw:
+- params:
+    glob: '*/data/detection/patients/*/images/*.jpg'
+    shape: *id002
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/patients/*/images/*.jpg'
+    shape: *id003
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id004
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id005
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id006
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id007
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id008
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id009
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id010
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id011
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id012
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    glob: '*/data/detection/train/images/*.jpg'
+    shape: *id013
+  snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    read: image
+    glob: '*/data/segmentation/plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/plasma cells/masks/*.json'
+    unpaired: 2
+    empty: 16
+    canvas: *id014
+    skip_larger: true
+    count: 913
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    read: image
+    glob: '*/data/segmentation/plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/plasma cells/masks/*.json'
+    unpaired: 2
+    empty: 16
+    canvas: *id015
+    skip_fitting: *id016
+    skip_larger: true
+    count: 655
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    read: image
+    glob: '*/data/segmentation/plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/plasma cells/masks/*.json'
+    unpaired: 2
+    empty: 16
+    canvas: *id017
+    skip_fitting: *id018
+    count: 29
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    read: image
+    glob: '*/data/segmentation/non-plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/non-plasma cells/masks/*.json'
+    unpaired: 4
+    empty: 8
+    canvas: *id019
+    skip_larger: true
+    count: 1633
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    read: image
+    glob: '*/data/segmentation/non-plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/non-plasma cells/masks/*.json'
+    unpaired: 4
+    empty: 8
+    canvas: *id020
+    skip_fitting: *id021
+    skip_larger: true
+    count: 275
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+- params:
+    read: image
+    glob: '*/data/segmentation/non-plasma cells/images/*.jpg'
+    masks: '*/data/segmentation/non-plasma cells/masks/*.json'
+    unpaired: 4
+    empty: 8
+    canvas: *id022
+    skip_fitting: *id023
+    count: 11
+  snippet: jpeg-labelme-json-sibling-folder-zip-canvas-i1354
+  urls:
+  - https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1
+reasons:
+- 'SCOPE: this binding covers both parts of the record. Raws 0 to 11 with labels 0 to 23 are the detection
+  part (technical.arrays 0 and 1: 856 photographs with YOLO box tables), as the match agent''s draft bound
+  it with jpeg-yolo-boxes-zip-shape-i481, unchanged. Raws 12 to 17 with labels 24 to 35 are the segmentation
+  part (arrays 2 and 3: single-cell JPEG crops with AnyLabeling JSON polygons), read by jpeg-labelme-json-sibling-folder-zip-canvas-i1354,
+  which was written for it (mia-snippets issue 1354).'
+- 'url https://data.mendeley.com/public-api/zip/3v2nrxpr9s/download/1 on every array, not the record''s
+  per-file public-files/.../file_downloaded links: advice.md says those answer 403 to the harness (round
+  1) and that this zip link of the same Mendeley deposit (dataset id 3v2nrxpr9s version 1, host data.mendeley.com
+  as in the record''s landing_url and inspected_urls) is the readable source, its redirect host having
+  been approved after round 2. It redirects to a signed S3 URL valid 300 s, so the data.mendeley.com URL
+  is bound, never the S3 one; a long job that starts failing with 403 has hit that expiry.'
+- 'DETECTION, snippet jpeg-yolo-boxes-zip-shape-i481 for raw and labels: the layout is <dir>/images/<stem>.jpg
+  with <dir>/labels/<stem>.txt in one zip (record layout.tree; advice.md listing: train 512 + 512, patients
+  344 + 344) and the photographs differ in stored shape under names that do not tell it, which is this
+  snippet''s case. The canvas variants (jpeg-png-yolo-boxes-zip-canvas-i489, jpeg-yolo-boxes-zip-grey-rgb-i520)
+  would be mostly fill: a canvas for [4608, 3456] and [3456, 4608] is 4608 x 4608.'
+- 'detection glob and shape, one raw per stored shape, because an array has one shape. Shapes and counts
+  are those the snippet reported when opened without shape (advice.md) and smoke confirms them as z: patients
+  (''*/data/detection/patients/*/images/*.jpg'') [4608, 3456] 182 and [4000, 1800] 162 (= 344); train
+  (''*/data/detection/train/images/*.jpg'') [4000, 3000] 350, [1944, 2592] 60, [4608, 3456] 39, [3456,
+  4608] 25, [3024, 4032] 23, [2448, 3264] 11 and one image each of [1439, 1078], [2073, 1591], [2604,
+  1952], [3019, 2569] (= 512). All 856 images are bound, the four single-image shapes included. The record''s
+  shape [4000, 1800, 3] is one sample (patient 08).'
+- 'train and patients are separate globs: they are the deposit''s train and test parts (mieloma_final.yaml
+  in the zip, per advice.md: train = split_1..5.txt listing train/images, val = the ten patient folders;
+  record description: labelled training cells vs cells grouped by patient diagnosis for testing).'
+- 'axes zcyx uint8 as both snippets present the pictures: one picture per z plane (a stack of independent
+  2D pictures, record dimensionality 2D, not depth), RGB samples as c (record axes yxs, channels 3). No
+  voxel size: record voxel_size_nm null, pixel size not stated.'
+- 'detection labels take their raw''s glob and shape; the snippet finds <dir>/labels/<stem>.txt from <dir>/images/<stem>.jpg
+  and refuses to open when a table is missing, so label plane k is the table of raw plane k. No overhang
+  param: the snippet checks every table row at open and raised nothing, so no box reaches past its image.'
+- 'classes [plasma_cell, non_plasma_cell] in class id order, for the detection labels (YOLO class id 0,
+  id 1: record technical.arrays[1].classes; mieloma_final.yaml in the zip per advice.md, nc: 2, names:
+  [''plasma_cell'', ''non_plasma_cell'']) and, the same list, for the segmentation labels, whose JSONs
+  name their shapes with these two strings (the snippet''s listing without classes: "plasma_cell" 1601
+  shapes in the plasma folder''s JSONs, "non_plasma_cell" 1926 in the non-plasma folder''s, no other label).
+  Semantic ids are therefore the same in both parts: 1 plasma_cell, 2 non_plasma_cell, 0 background.'
+- 'two detection labels per raw, NEEDS A HUMAN LOOK: the record''s encoding is boxes-table, which has
+  no segmentation_type of its own. boxes instance (each row is one cell, filled with its 1-based row number,
+  ids restart per plane) is label_key manual_gt-cell-instance, segmentation_type instance; boxes semantic
+  (class id + 1: 1 plasma_cell, 2 non_plasma_cell) is manual_gt-cell-semantic, segmentation_type semantic,
+  and carries the plasma / non-plasma distinction the dataset is annotated for. Provenance manual_gt from
+  annotations.source manual; class cell because every box marks one cell and both classes are cells. The
+  detection labels are filled rectangles, not cell outlines.'
+- 'SEGMENTATION, snippet jpeg-labelme-json-sibling-folder-zip-canvas-i1354 for raw and labels: the crops
+  are <class folder>/images/<name>.jpg and their AnyLabeling 0.4.15 JSONs (LabelMe layout) <class folder>/masks/<name>.json
+  in the same zip, nearly every crop of its own size. No other snippet pairs a picture with a JSON of
+  another folder on one canvas: jpeg-png-zip-sizes-glob-i565 has no label side and labelme-json-polygons-rectangles-i545
+  takes its grid from the first file (what_fails).'
+- 'segmentation glob and masks, one pair of patterns per class folder (''plasma cells'', ''non-plasma
+  cells''): glob chooses the crops, masks the JSONs, and the snippet pairs them by file name without folder
+  and extension, not by the order of the lists. The folder is the crop''s class (record alignment_notes),
+  so the two folders are separate raws.'
+- 'unpaired 2 (plasma cells) and 4 (non-plasma cells): the crops that have no JSON, which the snippet
+  names when unpaired is absent and which are the six advice.md lists: plasma IMG01182_p_3 and IMG01199_p_1;
+  non-plasma IMG01144_p_19, IMG01148_p_27, IMG01148_p_28 and IMG01148_p_30. They are left out of raw and
+  labels alike, since they have no annotation; any other number fails the open.'
+- 'empty 16 (plasma cells) and 8 (non-plasma cells), NEEDS A HUMAN LOOK: that many JSONs exist but have
+  an empty shapes list (the snippet names them when empty is absent; plasma e.g. IMG00244_p_0, IMG01133_p_2,
+  IMG01154_p_0, P_20221017_161331_p_0; non-plasma e.g. 1692243677854_p_2, IMG00003_p_22, IMG_1929_p_23).
+  Their crops show a cell like the others, so an all-background label plane would state something the
+  annotation does not; the crops are left out of raw and labels alike, as those without a JSON are. Of
+  3546 crops, 3540 have a JSON and 3516 a JSON with shapes, which are the planes bound here.'
+- 'canvas, skip_larger and skip_fitting, three size classes per folder, because an array has one shape
+  and the crops range from 49 x 54 to 806 x 891 (plasma) and 33 x 39 to 897 x 839 (non-plasma); one canvas
+  for a whole folder would be 90% and 95% fill (the snippet''s statement of sizes without canvas). Class
+  1, canvas [256, 256] with skip_larger: the crops that fit 256 x 256, each centred on a plane of exactly
+  the 256 patch a job reads, so a crop of the array is one whole cell. Class 2, canvas [512, 512] with
+  skip_fitting [256, 256] and skip_larger: those that fit 512 x 512 and not 256 x 256. Class 3, skip_fitting
+  [512, 512] on the smallest canvas that holds the rest ([806, 891] plasma, [897, 839] non-plasma, as
+  the snippet states it). Every crop with shapes is in exactly one array. Nothing is resampled; a crop
+  and its polygons sit unchanged in the centre of the plane with 0 around them. The record''s shape [234,
+  221, 3] is one sample crop (shape_varies true).'
+- 'count on every segmentation array: the number of planes smoke reported for it (plasma 913, 655, 29;
+  non-plasma 1633, 275, 11), so that a changed zip fails the open instead of shifting z.'
+- 'two segmentation labels per raw, with the raw''s glob, masks, unpaired, empty, canvas, skip params
+  and count, which makes label plane k the JSON of raw plane k''s crop: read instance (each polygon filled
+  with its 1-based number in its file; nearly every file has one polygon, a few two or three) is manual_gt-cell-instance,
+  segmentation_type instance; read semantic (the id classes gives the shape''s label) is manual_gt-cell-semantic,
+  segmentation_type semantic. Record encoding polygons; provenance manual_gt and class cell as for the
+  detection labels. The snippet checked at open that every JSON declares its crop''s height x width.'
+- 'the smoke warnings ''label N: dtype uint16 is not the record''s [unknown]'' are expected: the record
+  describes the tables'' and the JSONs'' text, the arrays are their boxes and polygons painted as ids.'
+record: mendeley-3v2nrxpr9s-pcmmd-plasma-cells
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 1f3baf7b0eddbb005414c6b36cc83a0ac524feb2

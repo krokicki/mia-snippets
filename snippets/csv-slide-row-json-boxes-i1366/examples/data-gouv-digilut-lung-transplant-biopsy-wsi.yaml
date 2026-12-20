@@ -1,0 +1,76 @@
+record: data-gouv-digilut-lung-transplant-biopsy-wsi
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 518becf4d72c7c72411e43e6fece743aaa6322b5
+raw:
+  - snippet: tiff-tiled-page-http-i139
+    urls:
+      - "https://oos.eu-west-2.outscale.com/hdh-datachallenge/Digilut/train_2.zip::mnt/raid10/open_digilut_source/train_2/YkEUC4weQR_a.tif"
+    params: {}
+labels:
+  - snippet: csv-slide-row-json-boxes-i1366
+    urls: &table
+      - "https://oos.eu-west-2.outscale.com/hdh-datachallenge/Digilut/ano_annotations_training.csv"
+    params: &row
+      image_name: YkEUC4weQR_a.tif
+      name_column: Name
+      boxes_column: Annotations
+      delimiter: "|"
+      count: 1
+      boxes: instance
+    pairs_with: 0
+    label_key: manual_gt-lesion-instance
+    segmentation_type: instance
+  - snippet: csv-slide-row-json-boxes-i1366
+    urls: *table
+    params:
+      <<: *row
+      boxes: semantic
+      classes:
+        - "Peri. mono. infiltr. (A Grade)"
+        - "Possible A Grade"
+        - "Lym. bronch. (B Grade)"
+        - "Possible B Grade"
+        - "Obliterative bronchiolitis (C Grade)"
+        - "Possible C Grade"
+        - "Macrophages"
+        - "Gran. tissue plugs in alveolar spaces"
+        - "BALT"
+        - "Hemosiderosis"
+        - "Pneu. hypertr. / react. chang."
+        - "Fibrin balls in alveolar spaces"
+        - "Hyaline membranes"
+        - "Large airway lymphocytic inflammation"
+        - "Infiltr. by mononucl. cells"
+        - "Alveolar capillary dilatation"
+        - "Septal widening"
+        - "Septal fibrous thickening"
+        - "Neutrophils in alveolar septa"
+        - "Septal wall oedema"
+        - "Infiltration by neutrophils"
+        - "Other'"
+        - "Interstitial/ intralveolar fibro-elastosis"
+        - "Aspirated foreign material"
+        - "Neutrophils in alveolar spaces"
+        - "Arteritis/ endotheliitis/ vessel remodelling"
+        - "Mononucl. cells in alveolar septa"
+        - "Neutr./cel. debris in alveolar septa"
+        - "Previous biopsy site"
+        - "Viral inclusions"
+        - "Fungal organisms"
+    pairs_with: 0
+    label_key: manual_gt-lesion-semantic
+    segmentation_type: semantic
+reasons:
+  - "raw (unchanged from the draft): the record's sample slide YkEUC4weQR_a.tif (technical.sample.urls[0]), a deflated member of train_2.zip, with tiff-tiled-page-http-i139, which reads page 0 of a 256x256 JPEG-tiled pyramid; the member is staged whole (68.8 MB) and opens as yxc (198400, 34304, 3) uint8, the record's shape. No pixel_size_from_resolution: the record says the resolution tag (10 per cm) is a placeholder, voxel size null"
+  - "labels with csv-slide-row-json-boxes-i1366 instead of the draft's csv-box-rows-tiff-grid, which wants one row per box with a Python-literal {x1, x2, y1, y2} dict and the slide's TIFF as a second url (its error: 'the cell is not a dict with exactly the keys ['x1', 'x2', 'y1', 'y2']'). This table has one row per slide: Name|Width|Height|User|Annotations, the boxes of a slide as one JSON list of {width, height, left, top, cl, sc, user, comments, review}"
+  - "label urls: the table only (technical.sample.urls[1]), not the draft's second url. The snippet does not open the slide: the grid is the row's Height x Width, 198400 x 34304 for this slide, which smoke compares with the raw's y and x. Both labels cost the table's 332,169 bytes once"
+  - "delimiter '|', name_column Name, boxes_column Annotations: the table's header is Name|Width|Height|User|Annotations (378 lines, every row 5 cells with '|'); Name is the only column of names, Annotations the only one holding boxes. width_column and height_column keep their defaults, Width and Height"
+  - "image_name YkEUC4weQR_a.tif: Name holds the TIFF's file name (record alignment_notes), the last part of the raw's zip member path. Checked against the zips' directories: the 377 names of the table are the 377 members of train_1, train_2 and train_3.zip, one row each; this slide's is row 225"
+  - "the frame, checked on the pixels: left and top are read as x to the right and y down from the slide's top left corner, the box as the pixels [top, top + height) x [left, left + width) of page 0 (record: level-0 pixels, alignment same-grid). Laid over a 32x reduced page of the slide, this slide's box (left 5677, top 155084, 1806 x 1835, comment 'Fibrin') frames a piece of tissue: 86% of its pixels are stained on a slide where 1.7% are, and flipped in y or in x it holds none. The 15 boxes of a second slide (LknLO8WPHb_a.tif, train_1.zip, not bound here) do the same: 59% to 100% stained as written, none of them touching tissue when flipped in y. For both slides the row's Width and Height are the TIFF's first page"
+  - "count 1 on both labels: this slide's list holds one box (the record's sample description says 1 box), so a changed table fails at open instead of renumbering the ids"
+  - "label 0, boxes instance: each box filled with its 1-based number in the row's list (uint32; this slide: id 1). label_key manual_gt-lesion-instance is the draft's: the boxes mark lesion regions drawn by pathologists (record description)"
+  - "label 1, boxes semantic with classes: the record's 31 class names (technical.arrays[1].classes) in the record's order, as the table's cl writes them; the id is the position from 1 because 0 is background (the record gives no ids), so 1 = 'Peri. mono. infiltr. (A Grade)' ... 31 = 'Fungal organisms'. This slide's box has cl \"Other'\" (the cell writes Other\\u0027, which JSON decodes to the record's name with its apostrophe): id 22. label_key manual_gt-lesion-semantic follows the draft's; segmentation_type semantic. Opened with these classes, 374 of the 377 slides read; the other three (Cqt6v4tcnk_a.tif, RLM4BK1rRc_a.tif, kRCqpYx49Y_a.tif) hold 8 boxes whose cl is the empty string, which is not among the record's classes: their semantic label raises and lists the values until a binding lists '' as a class of its own (the snippet allows it; a human decides what such a box is)"
+  - "NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table, which has no segmentation_type of its own. As in the catalog's other box bindings the planes are filled rectangles around lesions, not lesion outlines, and background 0 means 'no box'. Whether 'instance' and the class slug 'lesion' are the right key for them was left open by the draft and is still to be confirmed"
+  - "sparse labels: the one box covers 0.05% of this slide (over all annotated slides the median is 0.025%), and the harness tests only the drawn box of a label this large (198400 x 34304 pixels is over the 2^28 it searches whole), so a crop drawn at random almost never meets a box: in a trial of harness crop --n 4 the crops were made on tissue with empty labels. The overlay check above is what shows the boxes are placed right"
+  - "other slides: each binds the same way with its own raw member, image_name and count. 67 of the 377 train slides have a row with an empty list and read as all background on the row's grid. The 123 slides of routine.zip have no row: they can be bound with unlisted_shape [height, width] (the raw's y and x) as all background, where the record's statement that slides missing from the table have no boxes is taken to cover them; that is a human's call, since a slide nobody annotated is not a slide without lesions. Not bound here: the record's sample is this slide, and each further raw is a member of 129 MB to several hundred MB staged whole"
+  - "label dtypes uint32 and uint8; the record's label dtype is 'unknown' because a table of boxes has none, which smoke reports as a warning"

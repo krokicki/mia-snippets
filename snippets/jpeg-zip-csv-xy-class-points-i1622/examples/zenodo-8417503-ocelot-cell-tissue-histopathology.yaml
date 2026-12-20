@@ -1,0 +1,179 @@
+record: zenodo-8417503-ocelot-cell-tissue-histopathology
+record_commit: 9a1d1a8d94ceafb4948d5c9755d79fcb558e8198
+snippets_commit: 5a5d1ffbc5b538b54635bbe2fad6bda0acee1c8e
+raw:
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    glob: ocelot2023_v1.0.1/images/train/tissue/*.jpg
+    count: 400
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    glob: ocelot2023_v1.0.1/images/val/tissue/*.jpg
+    count: 137
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    glob: ocelot2023_v1.0.1/images/test/tissue/*.jpg
+    count: 126
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    glob: ocelot2023_v1.0.1/images/train/cell/*.jpg
+    count: 400
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    glob: ocelot2023_v1.0.1/images/val/cell/*.jpg
+    count: 137
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    glob: ocelot2023_v1.0.1/images/test/cell/*.jpg
+    count: 126
+labels:
+- snippet: tiff-png-zip-canvas-mask-values-i721
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    glob: ocelot2023_v1.0.1/annotations/train/tissue/*.png
+    canvas:
+    - 1024
+    - 1024
+    values:
+    - 1
+    - 2
+    - 255
+  pairs_with: 0
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+- snippet: tiff-png-zip-canvas-mask-values-i721
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    glob: ocelot2023_v1.0.1/annotations/val/tissue/*.png
+    canvas:
+    - 1024
+    - 1024
+    values:
+    - 1
+    - 2
+    - 255
+  pairs_with: 1
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+- snippet: tiff-png-zip-canvas-mask-values-i721
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    glob: ocelot2023_v1.0.1/annotations/test/tissue/*.png
+    canvas:
+    - 1024
+    - 1024
+    values:
+    - 1
+    - 2
+    - 255
+  pairs_with: 2
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+- snippet: jpeg-zip-csv-xy-class-points-i1622
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    images: ocelot2023_v1.0.1/images/train/cell/*.jpg
+    points: ocelot2023_v1.0.1/annotations/train/cell/*.csv
+    classes:
+    - 1
+    - 2
+    origin: 0
+    count: 400
+  pairs_with: 3
+  label_key: manual_gt-cell-points
+  segmentation_type: semantic
+- snippet: jpeg-zip-csv-xy-class-points-i1622
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    images: ocelot2023_v1.0.1/images/val/cell/*.jpg
+    points: ocelot2023_v1.0.1/annotations/val/cell/*.csv
+    classes:
+    - 1
+    - 2
+    origin: 0
+    count: 137
+  pairs_with: 4
+  label_key: manual_gt-cell-points
+  segmentation_type: semantic
+- snippet: jpeg-zip-csv-xy-class-points-i1622
+  urls:
+  - https://zenodo.org/records/8417503/files/ocelot2023_v1.0.1.zip
+  params:
+    images: ocelot2023_v1.0.1/images/test/cell/*.jpg
+    points: ocelot2023_v1.0.1/annotations/test/cell/*.csv
+    classes:
+    - 1
+    - 2
+    origin: 0
+    count: 126
+  pairs_with: 5
+  label_key: manual_gt-cell-points
+  segmentation_type: semantic
+reasons:
+- 'One array per split (train 400, val 137, test 126), never one glob across splits: jpeg-png-zip-rgb-glob orders
+  planes by whole member name as strings (test, train, val) while tiff-png-zip-canvas-mask-values-i721 orders by
+  a base-name key with digit runs as numbers (001..667), so a cross-split glob would mispair planes; inside one
+  split folder the 3-digit zero-padded names give both readers the same order.'
+- count on every raw (400/137/126, the record's technical.layout counts) so a changed zip is noticed instead of
+  shifting z.
+- 'canvas [1024, 1024] on the tissue masks: the record gives the mask shape 1024x1024 on the same grid as images/<split>/tissue/<nnn>.jpg
+  (alignment same-grid); giving it spares a header read per mask on a slow host.'
+- 'values [1, 2, 255] without keep: the record''s classes for the tissue PNG are 1 = BG (Background), 2 = CA (Cancer
+  Area), 255 = UNK (Unknown), encoding semantic-ids, value_range 1..255, and sample mask 001 holds {1: 563387, 2:
+  485168, 255: 21}. The ids are read as stored, so the masks hold no 0 (background is id 1); keep [2] would merge
+  UNK into background. A file holding any other value raises at read.'
+- 'segmentation_type semantic and label_key manual_gt-tissue-semantic: annotations.source manual -> manual_gt; encoding
+  semantic-ids -> semantic; the mask holds three tissue classes (background, cancer area, unknown) under annotations/<split>/tissue,
+  so the class slug is tissue.'
+- Tissue masks pair with the tissue raws only (raw 0-2), per the record's alignment_notes; the cell patches (raw
+  3-5) are a 4x magnified window inside the tissue patch, not the same grid.
+- 'Pixel size: the record''s 200 nm fits the cell patches (record notes: pair 001 cell mpp 0.1945 um) but the tissue
+  patches are about 778 nm (tissue mpp 0.7778 um); the readers report no voxel size.'
+- 'Cell point labels (labels 3-5): annotations/<split>/cell/<nnn>.csv (record technical.arrays[3]: points-table,
+  rows x,y,class in pixel coordinates of images/<split>/cell/<nnn>.jpg), read with jpeg-zip-csv-xy-class-points-i1622,
+  written for them: headerless text, one cell per line as three whole numbers with commas between them (test/cell/538.csv
+  starts ''58,878,1''). All 663 tables were parsed: LF lines, no blank line, 0 to 712 cells a file, 113,026 in all.
+  They pair with the cell raws (raw 3, 4, 5), never with the tissue raw of the same number: the points are in the
+  cell patch''s pixels.'
+- 'images and points on the cell labels: images is the glob the paired raw is bound with (images/<split>/cell/*.jpg),
+  so the label''s planes are the raw''s images in the raw''s order (member names sorted as strings, which jpeg-png-zip-rgb-glob
+  does as well), each plane holding the table of its image''s stem (annotations/<split>/cell/123.csv to images/<split>/cell/123.jpg).
+  In each split the two folders hold the same stems (train 001-400, val 401-537, test 538-667 without 586, 589,
+  609, 615); the snippet raises on a stem without its partner. The grid 1024x1024 is read from the first image''s
+  JPEG frame header. count as on the raws.'
+- 'classes [1, 2] on the cell labels: the record''s classes for the cell CSV and metadata.json label_info.cell are
+  1 = BC (Background Cell), 2 = TC (Tumor Cell); the 663 tables hold 41,335 points of class 1, 71,691 of class 2
+  and no other id. The label holds the id as stored (1, 2) and 0 where no cell was marked; a table with another
+  id raises at read.'
+- 'origin 0 on the cell labels: the files do not say, but x and y each run from 0 to 1023 over the 663 tables on
+  1024x1024 images (test/cell/600.csv holds ''0,819,1''), which only pixel indices from 0 fit. x is the column and
+  y the row (record alignment_notes: rows x,y,class): on every third table (220 with points, 37,926 cells) the image''s
+  mean grey in the 5x5 pixels around (row y, column x) is 100.9, on the haematoxylin-dark nuclei, against 160.5
+  around (row x, column y) and 161.8 at random pixels, and it is the darker of the two in all 220 files.'
+- 'Seven cell tables are 0 bytes (train 008, 042, 053, 217, 392; test 558, 570) and give planes without points:
+  their images show bare glass, red blood cells and material without nuclei, so an empty table is a patch without
+  cells to mark, not a patch nobody annotated (the release notes say the four under-annotated test cases were removed).
+  The raw keeps these planes, so the label must too.'
+- 'segmentation_type semantic and label_key manual_gt-cell-points on the cell labels: annotations.source manual
+  -> manual_gt; the points belong to the cells of the cell patches, so the class slug is cell; encoding points-table
+  -> points. The values are class ids, not instance ids (one pixel per cell, the same id for every cell of a class),
+  so the type is semantic; the binding schema has no points type.'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet.

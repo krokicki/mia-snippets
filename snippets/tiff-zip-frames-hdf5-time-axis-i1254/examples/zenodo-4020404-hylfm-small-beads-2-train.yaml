@@ -1,0 +1,44 @@
+record: zenodo-4020404-hylfm-small-beads-2-train
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-zip-frames-hdf5-time-axis-i1254
+  urls:
+  - https://zenodo.org/api/records/4020404/files/small_2_lf.zip/content::TP_*.tif
+  params: {}
+- snippet: tiff-zip-frames-hdf5-time-axis-i1254
+  urls:
+  - https://zenodo.org/api/records/4020404/files/small_2_lr.zip/content::TP_*.tif
+  params: {}
+- snippet: tiff-zip-frames-hdf5-time-axis-i1254
+  urls:
+  - https://zenodo.org/api/records/4020404/files/small_2_ls_reg.h5/content
+  params:
+    key: ls_reg
+    axes: tczyx
+labels: []
+reasons:
+- 'The record has 137 time points, so each of its three arrays is one array with a t axis of 137 frames (SPEC
+  §2), all read by tiff-zip-frames-hdf5-time-axis-i1254: raw 0 the light-field images (small_2_lf.zip, a
+  single-page TIFF per time point -> tyx [137, 931, 1406] uint16), raw 1 the lr stacks (small_2_lr.zip, a
+  49-page TIFF per time point -> tzyx [137, 49, 931, 1406] uint16), raw 2 the registered light-sheet volumes
+  (dataset ls_reg of small_2_ls_reg.h5 -> tczyx [137, 1, 121, 392, 592] float64).'
+- 'Frame order: the glob TP_*.tif matches the 137 members TP_00000.tif ... TP_00136.tif of each zip, and the
+  snippet orders them by the number in the name, which runs 0..136 without a gap, so frame t is TP_<t>.tif. The
+  record says that number is also the index on the first axis of ls_reg, which is the t of raw 2: frame t of
+  one raw is frame t of the others.'
+- 'page_axis is left at its default z for raw 1: the record gives the 49 pages of an lr stack as z (the paper''s
+  49 axial planes of a light-field reconstruction, 5 um apart). It has no effect on raw 0, whose files hold one
+  page.'
+- 'key ls_reg: the only dataset of small_2_ls_reg.h5. axes tczyx names its stored dimensions [137, 1, 121,
+  392, 592]; it is also the snippet''s default for rank 5 and is written out because neither the file (no
+  attributes) nor the record states the order of the last four. t is the first dimension by the record (137 =
+  the number of TP files, one chunk per time point); c the dimension of length 1 (the record has one channel);
+  y and x the last two, whose 392:592 is the 931:1406 of the TIFF pages (0.662), a volume registered to the
+  light-field grid; z the remaining 121.'
+- 'All three are raw and there are no labels: the record''s annotations are restoration pairs, and the target
+  (ls_reg, float64 light-sheet intensities) is an image, not a mask. A label has to be of an integer type. The
+  three arrays are on different grids (931x1406 against 392x592), which only a label would have to share with
+  its raw.'
+- 'No voxel size: the TIFFs carry a resolution of 1/1 without a unit and the HDF5 file has no attributes, so the
+  snippet reports none, as the record does (voxel_size_nm null).'

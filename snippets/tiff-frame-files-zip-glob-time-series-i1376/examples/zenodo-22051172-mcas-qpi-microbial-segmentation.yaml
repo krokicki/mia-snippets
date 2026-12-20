@@ -1,0 +1,27 @@
+record: zenodo-22051172-mcas-qpi-microbial-segmentation
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 97befb706a990fb9eec41533f2ecf5b25b99708a
+raw:
+  # fig-4: the 34-frame QPI time-lapse, tyx (34, 1626, 44) float32; t 0..33 = 0000.tif..0033.tif
+  - snippet: tiff-frame-files-zip-glob-time-series-i1376
+    urls: ["https://zenodo.org/records/22051172/files/mCAS-data-after-review-2.zip::mCAS-data-after-review-2/fig-4/raw-QPI-timelapse/*.tif"]
+    params:
+      count: 34
+labels:
+  # the labelled ground truth of the same frames, tyx (34, 1626, 44) uint16, ids as stored
+  - snippet: tiff-frame-files-zip-glob-time-series-i1376
+    urls: ["https://zenodo.org/records/22051172/files/mCAS-data-after-review-2.zip::mCAS-data-after-review-2/fig-4/ground-truth-labeled/*.tif"]
+    params:
+      count: 34
+      pair_urls: ["https://zenodo.org/records/22051172/files/mCAS-data-after-review-2.zip::mCAS-data-after-review-2/fig-4/raw-QPI-timelapse/*.tif"]
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-frame-files-zip-glob-time-series-i1376: the record's fig-4 arrays are a 34-frame QPI time-lapse, one single-page TIFF per frame ('34-frame QPI time-lapse, one file per frame'), so the series is one array with a t axis, tyx (34, 1626, 44). tiff-single-plane-glob-i540 reads the same files but presents the frames as z planes (zyx), which SPEC 2 forbids for a record with time."
+  - "Frame order: the four-digit number in the member name, 0000.tif..0033.tif, read as a number; it is the one run of digits in which the names differ, so no `number` is set. The raw files agree: each is an ImageJ TIFF whose Slice_Label is its place in the stack it was split from, 001.tif in 0000.tif up to 034.tif in 0033.tif."
+  - "count 34: harness list of fig-4/raw-QPI-timelapse/ and fig-4/ground-truth-labeled/ gives 0000.tif..0033.tif in each; the record's layout says 34 files each."
+  - "pair_urls on the label: the record says ground-truth-labeled/NNNN.tif pairs with raw-QPI-timelapse/NNNN.tif ('Labeled ground truth masks corresponding to the QPI timelapse data', same 1626x44 grid). The snippet reads the frame numbers of both folders and raises unless they are the same, so label frame i is raw frame i."
+  - "label_key unknown-cell-instance: annotations.source is mixed -> unknown; the masks are single-cell ground-truth masks (record description) -> cell; record array encoding instance-ids -> instance. The label files are uint16 grey pages (MINISBLACK) with a display LUT, read as stored: ids 0..1 in frame 0, 0..6 in frame 33."
+  - "No voxel size: the record's voxel_size_nm is null and the ImageJ headers name no unit and carry no resolution tags, so the snippet reports None."
+  - "Not bound: the record's static 2D sets (fig-5 QPI with manual masks, fig-2b QPI with fluo-masks). Their masks are palette TIFFs whose encoding the record gives as unknown, and they are not a time series; they are another reader's."

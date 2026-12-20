@@ -1,0 +1,57 @@
+record: mendeley-5bf2kmwvfn-pfalciparum-giemsa-segmentation
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 24f966af6cb8aa53b1289f6859e86a7fcc05f3ea
+raw:
+# the 883 Giemsa pictures: zcyx (883, 3, 1030, 1382) uint8
+- snippet: png-zip-canvas-stem-paired-masks-i947
+  urls:
+  - https://data.mendeley.com/public-api/zip/5bf2kmwvfn/download/1
+  params:
+    array: pictures
+    glob: Giemsa stained images/*.png
+    masks: Ground truth images/{stem}_GT.png
+    canvas: [1030, 1382]
+labels:
+# their binary blob masks: zyx (883, 1030, 1382) uint8, 1 inside
+- snippet: png-zip-canvas-stem-paired-masks-i947
+  urls:
+  - https://data.mendeley.com/public-api/zip/5bf2kmwvfn/download/1
+  params:
+    array: masks
+    glob: Giemsa stained images/*.png
+    masks: Ground truth images/{stem}_GT.png
+    canvas: [1030, 1382]
+  pairs_with: 0
+  label_key: manual_gt-dark_stained_blob-semantic
+  segmentation_type: binary
+# the life-stage points of LifeStages.xlsx: zyx (883, 1030, 1382) uint8, one pixel per point holding its stage id
+- snippet: xlsx-class-points-png-zip-i1433
+  urls:
+  - https://data.mendeley.com/public-api/zip/5bf2kmwvfn/download/1
+  params:
+    glob: Giemsa stained images/*.png
+    masks: Ground truth images/{stem}_GT.png
+    canvas: [1030, 1382]
+    table: LifeStages.xlsx
+    image_column: imageName
+    class_column: stage
+    x_column: center_x
+    y_column: center_y
+    classes: {R: 1, LR-ET: 2, MT: 3, LT: 4, Esch: 5, Lsch: 6, Seg: 7, Gam: 8, WBC: 9, DEBRIS: 10}
+    same_pixel: first
+  pairs_with: 0
+  label_key: manual_gt-life_stage-points
+  segmentation_type: semantic
+reasons:
+- "url https://data.mendeley.com/public-api/zip/5bf2kmwvfn/download/1 (Mendeley archive endpoint of the record's accession 5bf2kmwvfn, version 1) instead of the record's technical.sample.urls, on all three arrays, as in the draft: the per-file public-files links answer HTTP 403 to the harness, while the archive endpoint redirects to the approved host prod-dcd-datasets-cache-zipfiles.s3.eu-west-1.amazonaws.com and is read by range. The zip's directory holds 883 members Giemsa stained images/<name>.png, 883 members Ground truth images/<name>_GT.png, LifeStages.xlsx and readme.txt, the record's layout.tree"
+- "raw and the mask label: the draft's, unchanged (png-zip-canvas-stem-paired-masks-i947, which passed smoke in the match): 8-bit RGB PNG pictures and 8-bit binary PNG masks in one zip, the mask in another folder with the suffix _GT, paired by stem; array pictures is the raw, array masks the label, the other params the same on both. glob and masks are the record's path_patterns; all 883 pictures have their mask (the reader checks its defaults unpaired_pictures 0 and unpaired_masks 0 at open). canvas [1030, 1382] is the record's shape for both arrays, so every picture fills its plane. label_key manual_gt-dark_stained_blob-semantic and segmentation_type binary as the draft reasons them: the record's class of the mask is 'dark-stained blob (parasite, WBC or debris)', the files hold 0/255 and the reader gives 0/1"
+- "xlsx-class-points-png-zip-i1433 for the record's third array, the points table LifeStages.xlsx, which the draft left unbound for want of a reader: one sheet of an .xlsx member of the same zip, one point per row named by its picture's file name, presented as a label on the planes of raw 0 (zyx (883, 1030, 1382) uint8). The catalog's xlsx readers draw points onto a TIFF stack or one class per JPEG of a tar.gz, and its shared-table readers for zips of pictures read delimited text"
+- "glob, masks and canvas of the points label are those of the raw: the snippet takes as planes the pictures the glob matches that have the mask member masks names, sorted by member name as strings, and places a picture in the centre of the canvas, which is how png-zip-canvas-stem-paired-masks-i947 chooses, orders and places the planes of its picture array. So plane k of the label is plane k of raw 0; here that is every one of the 883 pictures, each filling its plane, so no point is moved. Checked on all 883 planes: the nonzero pixels of each plane are the rows of the picture whose member name is the k-th in sorted order, read independently from the sheet's XML"
+- "table LifeStages.xlsx: the record's path_pattern, the one .xlsx member of the zip (the snippet lists them when the param is missing). The workbook has one worksheet, Sheet1, so no sheet param"
+- "image_column imageName, class_column stage, x_column center_x, y_column center_y: the four names of the sheet's header (row 1, cells B1 to E1; the snippet lists them with what each column holds; column A has no header and holds a running number, which is not read). imageName holds the file name of a picture with its extension (Trip 017 Day 1 19-10-05 Image 14 add_10.png for the member Giemsa stained images/Trip 017 Day 1 19-10-05 Image 14 add_10.png): all 3,663 rows name one of the 883 pictures and every picture has 1 to 18 rows. center_x is the column and center_y the row of the pixel: center_x spans 8 to 1377 and center_y 6 to 1025 on pictures 1382 wide and 1030 high (exchanged, 934 points are outside the canvas and the open raises), and read so 3,645 of the 3,663 points lie on a blob of their picture's mask, against 153 with x and y exchanged"
+- "classes R 1, LR-ET 2, MT 3, LT 4, Esch 5, Lsch 6, Seg 7, Gam 8, WBC 9, DEBRIS 10: the ten codes of the stage column as the workbook writes them, numbered in the order of the record's classes, which runs through the parasite's stages and ends with the two things that are no parasite. The record gives the codes without ids, so the ids are this binding's choice; no code is left out (0 would leave a code's points undrawn), DEBRIS and WBC included, since the table lists them as findings. Rows per code in the table: Esch 714, DEBRIS 691, R 542, Lsch 447, LT 368, MT 333, LR-ET 307, Seg 208, WBC 51, Gam 2, as the record states. The workbook holds the codes only; what each abbreviates is the paper's to say"
+- "same_pixel first, NEEDS A HUMAN LOOK: 36 pixels are named by two rows of the table. For 28 the two rows give one stage, which is one point. For 8 they give two different stages, and a pixel holds one id: R (row 205) and DEBRIS (row 2039); MT (779) and R (2833); Lsch (1045) and Seg (3065); Esch (1258) and R (3251); LT (1531) and Esch (3373); Esch (1653) and Lsch (1711); DEBRIS (2045) and R (2046); WBC (3177) and DEBRIS (3178). The snippet refuses to open until the binding says what such a pixel holds. first keeps the stage of the row that comes first in the sheet, so each of the 8 objects stays marked; the file gives no ground for preferring either row, and the other choices are last and none (the 8 pixels left 0). With first the label holds 3,627 marked pixels: R 530, LR-ET 303, MT 332, LT 367, Esch 709, Lsch 444, Seg 203, Gam 2, WBC 50, DEBRIS 687. A further 36 pairs of rows lie 1 to 10 pixels apart on one picture, some with different stages (the table lists some objects twice); those are separate pixels and are drawn as the table has them"
+- "origin left at its default 0, the numbers as the workbook writes them, with a finding for a human: over the 3,645 points that lie on a blob of their picture's mask, center_x and center_y exceed the centroid of that blob (pixel indices from 0) by a median of 2.0 pixels along both axes, 98% of them by 1.5 to 2.5: the table reads as the blob's centroid plus 2, rounded. A table that counts pixels from 1 would account for one of the two pixels and nothing in the deposit for the other, so no origin is asserted; origin 2 would put the points on the centroids of the mask blobs. The blobs are tens of pixels across, so the marked pixel is inside its object either way (3,645 points on a blob with origin 0, 3,647 with 1 or 2)"
+- "label_key manual_gt-life_stage-points and segmentation_type semantic: annotations.source manual as for the mask; the table's column is the parasite's life stage (the record: 'life-stage labels', file LifeStages.xlsx), and its encoding is points-table, for which the binding schema has no type: every marked pixel holds a class, so semantic. The label is ONE pixel per listed object, its centre as the table gives it, not the object's extent, which is the mask label's; 0 means no point is listed there, not background. 18 points lie on no blob of the mask, and the label shows them as the table has them"
+- "voxel size: the arrays report None, as the record does (no PNG calibration, none in the deposit)"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

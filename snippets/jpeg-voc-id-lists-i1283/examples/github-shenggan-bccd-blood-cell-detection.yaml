@@ -1,0 +1,52 @@
+record: github-shenggan-bccd-blood-cell-detection
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5d1254abbe33043148d3da219c6427d32cdb47eb
+raw:
+- snippet: jpeg-voc-id-lists-i1283
+  urls:
+  - https://raw.githubusercontent.com/Shenggan/BCCD_Dataset/master/BCCD/ImageSets/Main/trainval.txt
+  - https://raw.githubusercontent.com/Shenggan/BCCD_Dataset/master/BCCD/ImageSets/Main/test.txt
+  params:
+    images: "https://raw.githubusercontent.com/Shenggan/BCCD_Dataset/master/BCCD/JPEGImages/{id}.jpg"
+    count: 364
+labels:
+- snippet: jpeg-voc-id-lists-i1283
+  urls:
+  - https://raw.githubusercontent.com/Shenggan/BCCD_Dataset/master/BCCD/ImageSets/Main/trainval.txt
+  - https://raw.githubusercontent.com/Shenggan/BCCD_Dataset/master/BCCD/ImageSets/Main/test.txt
+  params:
+    annotations: "https://raw.githubusercontent.com/Shenggan/BCCD_Dataset/master/BCCD/Annotations/{id}.xml"
+    boxes: instance
+    classes: [RBC, WBC, Platelets]
+    empty_boxes: 2
+    count: 364
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-voc-id-lists-i1283
+  urls:
+  - https://raw.githubusercontent.com/Shenggan/BCCD_Dataset/master/BCCD/ImageSets/Main/trainval.txt
+  - https://raw.githubusercontent.com/Shenggan/BCCD_Dataset/master/BCCD/ImageSets/Main/test.txt
+  params:
+    annotations: "https://raw.githubusercontent.com/Shenggan/BCCD_Dataset/master/BCCD/Annotations/{id}.xml"
+    boxes: semantic
+    classes: [RBC, WBC, Platelets]
+    empty_boxes: 2
+    count: 364
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- "jpeg-voc-id-lists-i1283 instead of the draft's tiff-jpeg-voc-zip-glob: the deposit is 364 8-bit RGB JPEGs in BCCD/JPEGImages and one Pascal VOC XML per image, same stem, in BCCD/Annotations (record layout and alignment_notes), plain files on raw.githubusercontent.com, which has no directory index (harness list of the folders answers 404), so no glob stands for them, and two of the XMLs hold a box without area, on which tiff-jpeg-voc-zip-glob raises. This snippet takes the file set from the deposit's own id lists and leaves such a box out under a declared count."
+- "urls are the id lists BCCD/ImageSets/Main/trainval.txt (292 ids) and test.txt (72 ids), not the draft's two typed file pairs: together they are the deposit's 364 ids (record n_items 364; ids BloodImage_00000 to BloodImage_00410 with gaps), each once. train.txt (205) and val.txt (87) are trainval.txt split in two and are not bound beside it: the snippet raises on an id that occurs twice. The planes are the ids sorted as text, which for these zero-padded names is number order; the split is not kept as separate raws, the lists say which id is in which."
+- "count 364 on all three arrays: the number of ids the two lists hold, so a list that changes upstream (the urls name the master branch) fails at open instead of shifting z."
+- "images .../BCCD/JPEGImages/{id}.jpg and annotations .../BCCD/Annotations/{id}.xml: the record's sample urls with the id in place of BloodImage_00000. Raw and labels take the same urls and count, so they hold the same ids in the same order and plane k of a label is the XML of plane k's JPEG. All 364 JPEGs were read: each is 480x640 with 3 samples (JFIF, no Exif), and all 364 XMLs state <size> 640x480, so the label grid is the image grid."
+- "raw zcyx uint8, the RGB samples kept as c 0..2 = R, G, B (record axes yxs, channels 3: a colour camera on brightfield, the stain is a colour signal); z is a stack of independent 2D pictures (record dimensionality 2D), not depth. Voxel size None (record voxel_size_nm null; JPEG and VOC XML carry none). Plane 0 (BloodImage_00000) reads 107 to 255, mean 181.7, the record's probe of that file."
+- "classes [RBC, WBC, Platelets]: the record's classes in the record's order, and the complete list of <name> strings: the snippet read all 364 XMLs, 4,888 objects, RBC 4,155, WBC 372, Platelets 361. Semantic ids are 1 RBC, 2 WBC, 3 Platelets (0 is background)."
+- "empty_boxes 2 on both labels: the XMLs hold two boxes without area among the 4,888 objects, BloodImage_00338.xml object 13 of 14 ('RBC', x 504..504, y 337..337) and BloodImage_00343.xml object 4 of 12 ('RBC', x 181..181, y 329..329), the two the issue names; the snippet's open lists them and raises on any other number. Each is a single point, so no cell is lost; it is left out and the other objects keep their numbers: plane BloodImage_00338 holds the instance ids 1 to 14 without 13 (13 ids), BloodImage_00343 the ids 1 to 12 without 4 (11 ids)."
+- "NEEDS A HUMAN DECISION, boxes as two labels, instance and semantic, both pairs_with 0: the record's encoding is boxes-table, which has no segmentation_type; bound as the catalog's other VOC bindings bind boxes (tiff-jpeg-voc-zip-glob's 4tu-21695819 example). boxes instance (each box filled with its object number, ids restarting in every plane) tells the cells apart, boxes semantic carries RBC/WBC/Platelets. Both are filled rectangles, not cell outlines: boxes cover 47% of the pixels, 351 of the 364 planes have boxes that overlap, and there the smaller box is on top; no box is hidden completely (every box with area keeps pixels in its plane), but a smaller box on top can cut a larger one in two (harness describe: an instance id of two components in 6 of 100 planes)."
+- "box corners as labelImg writes them, a box covering the pixels [ymin, ymax) x [xmin, xmax): in the 364 XMLs xmin is 1 in 237 boxes and ymin in 388 and neither is ever 0, xmax is the width 640 in 237 and ymax the height 480 in 318, so a box drawn to the left or top edge leaves column or row 0 outside it. No box reaches past its image and every corner is a whole number (all 4,888 checked at open)."
+- "label keys manual_gt-cell-instance and manual_gt-cell-semantic, as the draft: annotations.source manual; RBC, WBC and Platelets are blood cells, class slug cell; kind from boxes instance / semantic."
+- "tested on all files: all 364 planes of both labels equal a separate rasterisation of the same XMLs (regular expressions, a per-pixel smallest-box rule), all 364 image planes were read, BloodImage_00338 was read right after BloodImage_00000 as the issue asks, and harness describe --binding --planes 364 ends ok: true. harness smoke of the three arrays fetched 1.2 MB (the lists, the 364 XMLs, one JPEG); the 364 JPEGs are 7.6 MB."
+- "The smoke warning that a label's dtype uint16 is not the record's unknown is expected: the record describes the XML text, the array is its boxes painted as ids."
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

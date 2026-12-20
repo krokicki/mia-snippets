@@ -1,0 +1,10 @@
+name: tiff-tiled-label-affine-csv-tiff-grid-i1386
+spec_version: 1
+summary: A tiled image TIFF or OME-TIFF and the tiled TIFF of label ids that belongs to it on another pixel grid, related by the 3x3 affine matrix of a csv file (a rotation, scale and shift between a cell mask and the image), both presented on the image's y/x grid or on one window of it. One url, [image tiff], is the image - cyx with a page per channel, or yx - and three urls, [label tiff, matrix csv, image tiff], are the label, yx. The matrix maps an image pixel to a label pixel, (x', y', 1) = M (x, y, 1) with x the column and y the row; image pixel (y, x) takes the one stored id of the label pixel nearest to (x', y') (a pixel's index is its centre) and 0 outside the label, never an interpolation or a vote; of the image the label reads only the header. params.window [first row, first column, rows, columns] presents that box of the image's level 0, the same on the image and on its label - for an image that is a small cutout on a large blank canvas, where the harness's random crops would nearly all be empty. Values as stored; a read fetches by range and decodes only the tiles it lands on.
+formats: [ome-tiff, tiff]
+containers: [http]
+params:
+  window: {type: list, required: false, doc: "[first row, first column, rows, columns]: the box of the image TIFF's level 0 that the array presents, four whole numbers, on an image entry (one url) and, with the same value, on every label entry (three urls) paired with it. Without it the whole level is presented. Chosen where the image is a small cutout on a blank canvas: a window that does not fit (for instance [0, 0, 0, 0]) is refused with the image's size and the box of the tiles its header shows are not blank (those not stored at the byte size most tiles have), and that box is the window to take. It moves no pixel and changes no value; a crop's box is counted from the window's first row and column; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-15757766-phenocycler-he-cell-masks-cutout]
+supersedes: null

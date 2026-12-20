@@ -1,0 +1,40 @@
+record: zenodo-7961844-nsclc-imc-caf-masks
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+raw:
+  # raw 0: acquisition 33 (core C3,3) of slide 88_C
+  - snippet: mcd-acquisition-deflated-zip-i1608
+    urls: ["https://zenodo.org/api/records/7961844/files/20210129_LC_NSCLC_TMA_88_C.mcd.zip/content::20210129_LC_NSCLC_TMA_88_C.mcd"]
+    params:
+      acquisition: 33
+      channels: ['Y(89)', 'In(113)', 'In(115)', 'Pr(141)', 'Nd(142)', 'Nd(143)', 'Nd(144)', 'Nd(145)', 'Nd(146)', 'Sm(147)', 'Nd(148)', 'Sm(149)', 'Nd(150)', 'Eu(151)', 'Sm(152)', 'Eu(153)', 'Sm(154)', 'Gd(155)', 'Gd(156)', 'Gd(158)', 'Tb(159)', 'Gd(160)', 'Dy(161)', 'Dy(162)', 'Dy(163)', 'Dy(164)', 'Ho(165)', 'Er(166)', 'Er(167)', 'Er(168)', 'Tm(169)', 'Er(170)', 'Yb(171)', 'Yb(172)', 'Yb(173)', 'Yb(174)', 'Lu(175)', 'Yb(176)', 'Ir(191)', 'Ir(193)', 'Pt(194)', 'Pt(195)', 'Bi(209)']
+  # raw 1: acquisition 60 (core C4,15) of the same slide
+  - snippet: mcd-acquisition-deflated-zip-i1608
+    urls: ["https://zenodo.org/api/records/7961844/files/20210129_LC_NSCLC_TMA_88_C.mcd.zip/content::20210129_LC_NSCLC_TMA_88_C.mcd"]
+    params:
+      acquisition: 60
+      channels: ['Y(89)', 'In(113)', 'In(115)', 'Pr(141)', 'Nd(142)', 'Nd(143)', 'Nd(144)', 'Nd(145)', 'Nd(146)', 'Sm(147)', 'Nd(148)', 'Sm(149)', 'Nd(150)', 'Eu(151)', 'Sm(152)', 'Eu(153)', 'Sm(154)', 'Gd(155)', 'Gd(156)', 'Gd(158)', 'Tb(159)', 'Gd(160)', 'Dy(161)', 'Dy(162)', 'Dy(163)', 'Dy(164)', 'Ho(165)', 'Er(166)', 'Er(167)', 'Er(168)', 'Tm(169)', 'Er(170)', 'Yb(171)', 'Yb(172)', 'Yb(173)', 'Yb(174)', 'Lu(175)', 'Yb(176)', 'Ir(191)', 'Ir(193)', 'Pt(194)', 'Pt(195)', 'Bi(209)']
+labels:
+  - snippet: tiff-nested-zip-member-krokicki-241
+    urls: ["https://zenodo.org/api/records/7961844/files/Cell%20masks.zip/content::Cell masks/88_C_mask.zip"]
+    params: {member: "mask/20210129_LC_NSCLC_TMA_88_C_s0_a33_ac_ilastik_s2_Probabilitiescells_mask.tiff"}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: tiff-nested-zip-member-krokicki-241
+    urls: ["https://zenodo.org/api/records/7961844/files/Cell%20masks.zip/content::Cell masks/88_C_mask.zip"]
+    params: {member: "mask/20210129_LC_NSCLC_TMA_88_C_s0_a60_ac_ilastik_s2_Probabilitiescells_mask.tiff"}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "mcd-acquisition-deflated-zip-i1608 instead of the draft's imc-txt-pixel-table-i929: the raw data is Fluidigm .mcd, one per slide, each the deflated member of a 2.8-8.8 GB zip (this one 5,387,934,651 B, 26,261,886,057 B inflated; the record's 13.3 GB is another slide). The snippet reads the XML from the end of the member's deflate stream and the pixel rows from its middle by range, so nothing is staged whole (smoke: 60 MB for both raws and labels)"
+  - "acquisition 33 and 60: one array per acquisition, chosen by the ID the .mcd's XML gives it (the snippet's error lists all 104 with description and size). 33 is the acquisition of the record's tumour-stroma sample (88_C a33, 682 x 557), 60 a second core of the slide (633 x 578)"
+  - "channels: the 43 channels the panel labels (ChannelLabel with an antibody or DNA name, e.g. 'Ir(191)' = 'Iridium_1033((1253))Ir191'), by ChannelName in file order; the other 91 of the file's 134 are masses recorded without a label (e.g. 'ArAr(80)' = '80ArAr'). The record counts 45 channels, which the file does not single out"
+  - "labels: tiff-nested-zip-member-krokicki-241 instead of the draft's tiff-channel-pages-deflated-nested-zip-paired-canvas-i1438, which stacks every mask of the zip as z planes on a canvas; an acquisition is one cyx image, so its mask is bound as the one yx TIFF of that acquisition"
+  - "member names: 88_C's masks are named ..._Probabilitiescells_mask.tiff (krokicki-241's error lists them), not ..._mask_new.tiff as in the record's sample of 86_C"
+  - "pairing by slide and acquisition number: <slide>_s0_a<k> names acquisition ID k of that slide's .mcd. Checked: both masks have their acquisition's MaxY x MaxX (682 x 557, 633 x 578), and on acquisition 33 the DNA channel Ir(191) is 45 times brighter inside the mask's cells than outside, against 3.6 with the mask flipped along x, 14 along y and 16 shifted by 5 pixels"
+  - "label_key unknown-cell-instance, as the draft: annotations.source is mixed -> unknown; cell segmentation masks; encoding instance-ids"
+  - "the tumour-stroma masks are left out, as in the draft: their two values (257, 771) are not documented as tumour or stroma"
+  - "voxel size 1000 nm along y and x from the file (AblationDistanceBetweenShotsX/Y = 1 um), as the record says; dtype float32 is the file's (the record has it as unknown)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,10 @@
+name: tiff-zip-time-series-i1198
+spec_version: 1
+summary: "A single-channel time series kept as TIFF, as one array with a t axis: tzyx, or tyx where a frame is one plane. The urls name the files of one series, members of a zip ('<zip url>::<member>', or one glob url over them) or plain urls. One TIFF that holds every frame (ImageJ hyperstack frames/slices, OME-TIFF with T) gives its time points in the file's order, z fastest; several TIFFs without a time axis are a file per frame, and a file's frame is the last number in its name (man_track018.tif is frame 18), never the order the names sort in. params.frames ('18-72') keeps a run of frames, counted as the source counts them, so that a raw holding the whole recording and a label with files for some of its frames open with the same extent along t and frame i of one is frame i of the other. A deflated zip member is staged whole with io.fetch (the one file at open, a frame's file on the first read of that frame); a stored member or plain url is read by range, rows of an uncompressed plane or a compressed page at a time. Voxel size from ImageJ's unit, resolution and spacing or OME PhysicalSize. No channels, no RGB, no nested zip."
+formats: [tiff, ome-tiff]
+containers: [zip, http]
+params:
+  frames: {type: str, required: false, doc: "'<first>-<last>', both kept: the run of frames the array holds, counted as the source counts them - the 0-based time point in a file that holds every frame, the last number in the name of a file per frame. Frame 0 of the array is then <first>. Left out, the array holds every frame of the source. Set it on a raw whose label has files for only some frames (the label's numbers), or on a label to drop frames its raw does not have; a value that does not fit raises an error that says which frames the source has ('frames 0 to 144, the time points of ...'; 'frames 18 to 72, the last number in the names of 55 files'). Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-15181497-parhyale-leg-regeneration-tracking]
+supersedes: null

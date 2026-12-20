@@ -1,0 +1,115 @@
+record: zenodo-21298293-ciproseg-ecoli-phase-contrast
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # controlnonsilica, frames 00.tif to 49.tif: tyx (50, height, width) uint8
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\images\controlnonsilica\*.tif'
+      frames: [0, 49]
+      channel: 0
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+  # treatednonsilica, frames 00.tif to 53.tif: tyx (54, height, width) uint8
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\images\treatednonsilica\*.tif'
+      frames: [0, 53]
+      channel: 0
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+  # treatedsilica, frames 00.tif to 49.tif: tyx (50, height, width) uint8
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\images\treatedsilica\*.tif'
+      frames: [0, 49]
+      channel: 0
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+  # treatedsilica, frames 50.tif to 99.tif: tyx (50, height, width) uint8
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\images\treatedsilica\*.tif'
+      frames: [50, 99]
+      channel: 0
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+  # controlsilica, frames 00.tif to 39.tif: tyx (40, height, width) uint8
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\images\controlsilica\*.tif'
+      frames: [0, 39]
+      channel: 0
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+  # controlsilica, frames 40.tif to 84.tif: tyx (45, height, width) uint8
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\images\controlsilica\*.tif'
+      frames: [40, 84]
+      channel: 0
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+labels:
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\masks\controlnonsilica\*.tif'
+      frames: [0, 49]
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+    pairs_with: 0
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\masks\treatednonsilica\*.tif'
+      frames: [0, 53]
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+    pairs_with: 1
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\masks\treatedsilica\*.tif'
+      frames: [0, 49]
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+    pairs_with: 2
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\masks\treatedsilica\*.tif'
+      frames: [50, 99]
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+    pairs_with: 3
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\masks\controlsilica\*.tif'
+      frames: [0, 39]
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+    pairs_with: 4
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+  - snippet: tiff-frame-files-zip-t-runs-i1211
+    urls: ["https://zenodo.org/records/21298293/files/CiproSeg_v1.0.0.zip"]
+    params:
+      members: 'CiproSeg_v1.0.0\dataset\masks\controlsilica\*.tif'
+      frames: [40, 84]
+      calibration: 'CiproSeg_v1.0.0\dataset\calibration_metadata.csv'
+    pairs_with: 5
+    label_key: manual_gt-cell-semantic
+    segmentation_type: binary
+reasons:
+  - "one t array per run of frames, six in all (50 + 54 + 50 + 50 + 40 + 45 = 289 frames): the record is 2D+t, one single-page TIFF per frame in a folder per condition (technical.layout), so each series is presented with a t axis; the frame size changes inside two of the four series (treatedsilica 668 x 448 up to 49.tif and 370 x 340 from 50.tif, controlsilica 446 x 512 up to 39.tif and 968 x 1292 from 40.tif, as the snippet's error lists them), so those two are two t arrays each, nothing resampled"
+  - "urls: the zip's plain url, taken whole (133,064,429 B): every TIFF member is deflated, the runs are known only from every frame's TIFF header, and one request per member of Zenodo's shared rate limit took 250 s for 12 members against 76 s for the whole zip"
+  - "members: the folder of one condition under dataset\\images (raw) or dataset\\masks (label); the zip names its members with backslashes"
+  - "frames: [first, last] of each run as the snippet lists them; they are the ranges of the dataset's calibration table (controlsilica 00-39 and 40-84, treatedsilica 00-49 and 50-99). Each label has the frames of its raw, which pairs them by file number: the dataset README says a mask has the file name and condition folder of its image"
+  - "channel 0 on the raws: grey stored as RGB (record technical.arrays alignment_notes); the three samples are equal in every frame, measured over all 289, except on a red '10 um' scale bar burned into controlsilica 40.tif to 84.tif (1,546 pixels at y 897-935, x 1177-1270, the same in the 45 frames: 255 in sample 0 and 0 in samples 1 and 2 at its core), which every sample carries and no mask marks"
+  - "calibration: dataset\\calibration_metadata.csv gives the pixel size of each run (0.1079, 0.1064, 0.2041, 0.2040, 0.2046, 0.1070 um per pixel, as the README's table); the TIFFs' own resolution tags are 300 dpi defaults or the header of the stack a frame was cut from, and the masks have none"
+  - "label_key manual_gt-cell-semantic: annotations.source manual -> manual_gt; masks mark bacterial foreground (E. coli cells, record classes 0 background / 255 bacterial foreground) -> cell; encoding binary -> semantic; segmentation_type binary"

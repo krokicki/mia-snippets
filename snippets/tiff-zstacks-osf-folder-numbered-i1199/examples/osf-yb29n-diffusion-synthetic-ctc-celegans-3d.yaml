@@ -1,0 +1,29 @@
+record: osf-yb29n-diffusion-synthetic-ctc-celegans-3d
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # images/synthetic_CTCCE_0.tif .. _199.tif, 200 stacks of 35 x 512 x 708 uint8, one after another along z in the
+  # order of the number: zyx (7000, 512, 708); stack <n> is z 35 * n .. 35 * n + 34
+  - snippet: tiff-zstacks-osf-folder-numbered-i1199
+    urls: ["https://osf.io/yb29n/files/osfstorage"]
+    params: {glob: "images/synthetic_CTCCE_*.tif", pair: "masks/simulated_CTCCE_*.tif", count: 200, shape: [35, 512, 708]}
+labels:
+  # masks/simulated_CTCCE_0.tif .. _199.tif, their instance masks, uint16, the same numbers at the same z
+  - snippet: tiff-zstacks-osf-folder-numbered-i1199
+    urls: ["https://osf.io/yb29n/files/osfstorage"]
+    params: {glob: "masks/simulated_CTCCE_*.tif", pair: "images/synthetic_CTCCE_*.tif", count: 200, shape: [35, 512, 708]}
+    pairs_with: 0
+    label_key: auto_pred-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-zstacks-osf-folder-numbered-i1199 for raw and labels: 200 independent 35-page grey TIFF z stacks per folder of an OSF project, which only the OSF API's JSON listing enumerates (the record names one sampled pair of file urls). The draft's tiff-osf-folder-canvas-mixed-dtypes-i1069 reads the listing but files of one page only ('a TIFF of 35 pages ... this snippet reads files of one grey page (YX) only'); tiff-zstacks-canvas-glob-i918 joins such stacks but cannot find them, as a harness glob does not read an OSF listing"
+  - "url https://osf.io/yb29n/files/osfstorage on both arrays, instead of the draft's https://api.osf.io/v2/nodes/yb29n/files/osfstorage/: a binding's urls must be on the record's hosts, which are osf.io alone (its sample urls https://osf.io/download/...), and the test crops refused the API url (host 'api.osf.io' is not one of the record's hosts ['osf.io']). It is the page of the component's storage in the OSF web app; the page itself lists nothing, so the snippet reads node yb29n and provider osfstorage from it and asks the OSF API (api.osf.io, one of the hosts the job may reach) for the listing of the storage's root, the listing the draft named. The root holds the folders images/ and masks/, 200 files each"
+  - "glob images/synthetic_CTCCE_*.tif on the raw and masks/simulated_CTCCE_*.tif on the labels (from the draft): the record's technical.arrays path_pattern, paths below the storage's root"
+  - "axes zyx with the 200 stacks following each other along z, (7000, 512, 708): the record has no time axis (dimensionality 3D) and the files are independent synthetic samples, not frames; an array has one shape, so file <n> is the planes 35 * n to 35 * n + 34 and the record's shape [35, 512, 708] is that of one file (params.shape). z is the page index within a file, as the record's alignment_notes say (35 slices)"
+  - "order by the number in the name (the snippet's layout, no param): the listing gives the files in no order (synthetic_CTCCE_1, _4, _0, _2, ...) and names sorted as text put _10 before _2; images/synthetic_CTCCE_<n>.tif pairs with masks/simulated_CTCCE_<n>.tif by <n> (record alignment_notes), the prefixes differ, so both arrays are ordered by <n>: stack k of each is number k (0..199, checked on the listing)"
+  - "pair masks/simulated_CTCCE_*.tif on the raw and images/synthetic_CTCCE_*.tif on the labels: a file is kept only when the other folder has its number, so the two arrays hold the same numbers in the same order even if a file were missing in one folder; today all 200 numbers 0..199 are in both"
+  - "count 200 on both (from the draft): the record's 200 files per folder (n_items 200); a changed folder then fails at open instead of shifting z"
+  - "shape [35, 512, 708] on both, instead of the draft's canvas [512, 708]: the record's shape with shape_varies false; every file must have it and one that does not raises when read, nothing is padded or cropped. Checked on the headers of the stacks 0, 7 and 199 of both folders, and every file of a folder has one size in bytes (12,693,260 and 25,380,620: 256 + 35 * 512 * 708 samples + the IFDs)"
+  - "label_key auto_pred-nucleus-instance, segmentation_type instance (from the draft): annotations.source automatic (simulated masks from which the images were generated), classes nucleus, encoding instance-ids (0..102 in the sample, one id per simulated nucleus, 0 background)"
+  - "voxel size: none; the record's voxel_size_nm is null, the files are written by tifffile with no calibration (ResolutionUnit none), and the snippet reports None"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

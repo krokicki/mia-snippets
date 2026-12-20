@@ -1,0 +1,26 @@
+record: harvarddv-jgeqps-dab-mouse-brain-cells-stardist
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: dffb0d367f9c5dfa50f670f1a86c13c907ace92a
+raw:
+  # the 127 RGB region pictures <uuid>_r<N>.tif, one per z plane at the top left of its plane: zcyx (127, 3, 858, 1393) uint8
+  - snippet: tiff-dataverse-image-label-pairs-canvas-i1413
+    urls: ["https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/JGEQPS"]
+    params: {role: image, canvas: [858, 1393], count: 127}
+labels:
+  # their instance labels <uuid>_r<N>-1.tif on the same planes: zyx (127, 858, 1393) uint16, 0 = background
+  - snippet: tiff-dataverse-image-label-pairs-canvas-i1413
+    urls: ["https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/JGEQPS"]
+    params: {role: label, canvas: [858, 1393], count: 127}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-dataverse-image-label-pairs-canvas-i1413 for all 127 pairs: the deposit is 254 loose single-page TIFFs on Harvard Dataverse with no zip and no directory index, so no glob url stands for them; the one document that names every file is the dataset's JSON listing, which gives each file's name and the datafile id its bytes are served under. The draft bound the one pair the record names (datafiles 7112306 and 7112373) with tiff-imagej-points, 1 of 127 pairs; tiff-dataverse-folder-class-canvas-lazy-i1281 reads such a listing but grey pictures and folder classes only"
+  - "url: the listing of the dataset's latest version (api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/JGEQPS, 162,317 bytes of JSON, fetched whole since the API states no length). The deposit has one version, 1.0 (released 2023-06-02). The files are read from https://dataverse.harvard.edu/api/access/datafile/<id>, which redirects to signed links on dvn-cloud-iqss.s3.amazonaws.com"
+  - "role image for the raw and role label for the label, the default label_suffix '-1': the listing names 127 files <uuid>_r<N>.tif (27 source images, regions r1 to r7 of each) and 127 files <uuid>_r<N>-1.tif, every picture with its label and nothing else; the record's alignment_notes say <uuid>_rN-1.tif labels <uuid>_rN.tif. The pairs are in the order of the pictures' names as text, and plane k of the label is the label of plane k of the raw (plane 0 is 0ebfe6a0-0486-48d7-9133-ba64a2adb826_r1, plane 2 the record's sample _r3). z is a pair's place in that order, not a depth: every plane is a separate region of a brain section"
+  - "count 127: the pairs the listing holds (the record's n_items 127, 254 files), so a new dataset version that adds or removes files fails at open instead of shifting z"
+  - "canvas [858, 1393]: the regions differ in size, 127 pictures of 127 different sizes, 154 to 858 pixels high (median 326) and 182 to 1393 wide (median 537); the record knew 279x486, 208x1089 and 474x1032. Every one of the 254 files was fetched and its header read while the snippet was written: the highest picture is 769d59a2-c15d-4eed-933e-0d54f7bddc49_r2 (858 high), the widest 6d17e2d0-c0a5-43ac-9a14-f4201b82f3bd_r1 (1393 wide), and every label has the height and width of its picture. The canvas is the smallest that holds them all; one array per size would be 127 arrays. A picture lies unchanged at the top left of its plane and the plane is 0 beyond it, in the raw (black, where the pictures themselves are bright: no picture has a pixel that is 0 in all three samples) and in the label (background): 81% of the canvas planes is such fill, and 28 pictures are under 256 pixels high or wide"
+  - "raw zcyx uint8, c = red, green, blue: every picture is a single-page uncompressed 8-bit RGB TIFF (photometric RGB, three samples a pixel, one strip, big-endian, written by ImageJ 1.53a from a QuPath region export); the record's axes yxs per file"
+  - "label zyx uint16, label_key unknown-cell-instance, segmentation_type instance: every label is a single-page uncompressed uint16 TIFF whose values are ids, 0 = background and 1..N the cells of the region (in each of the 127 files the ids are consecutive from 0, 16 to 252 ids a file, 2% to 23% of the pixels labelled; the record's sample has 70 ids, values 0-69). annotations.source is unknown, the record's title and alignment_notes say the labels are cell instances, encoding instance-ids. An id is a cell of its own region only: the same number on another plane is another cell"
+  - "voxel size: the raw reports y = x = 511.3 nm, which every one of the 127 pictures states (ImageJ unit µm, XResolution = YResolution = 1955798/1000000 pixels per µm) and the record gives (511.3); a picture that states another would raise when read. The label files state none, and z has none (the planes are separate regions)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

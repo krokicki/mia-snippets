@@ -1,0 +1,125 @@
+record: mendeley-ytd568rh3p-apcdata-cervical-cytology
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 518becf4d72c7c72411e43e6fece743aaa6322b5
+raw:
+- snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/ytd568rh3p/download/1
+  params:
+    glob: '*/APCData_YOLO/images/*.jpg'
+labels:
+- snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/ytd568rh3p/download/1
+  params:
+    glob: '*/APCData_YOLO/images/*.jpg'
+    boxes: instance
+    classes:
+    - NILM
+    - ASCUS
+    - ASCH
+    - LSIL
+    - HSIL
+    - SCC
+    overhang: 1
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-zip-shape-i481
+  urls:
+  - https://data.mendeley.com/public-api/zip/ytd568rh3p/download/1
+  params:
+    glob: '*/APCData_YOLO/images/*.jpg'
+    boxes: semantic
+    classes:
+    - NILM
+    - ASCUS
+    - ASCH
+    - LSIL
+    - HSIL
+    - SCC
+    overhang: 1
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: jpeg-zip-numbered-csv-points-i1359
+  urls:
+  - https://data.mendeley.com/public-api/zip/ytd568rh3p/download/1
+  params:
+    glob: '*/APCData_YOLO/images/*.jpg'
+    tables: '*/APCData_points/labels/csv/*.csv'
+    origin: 1
+  pairs_with: 0
+  label_key: manual_gt-nucleus-points
+  segmentation_type: instance
+- snippet: jpeg-zip-numbered-csv-points-i1359
+  urls:
+  - https://data.mendeley.com/public-api/zip/ytd568rh3p/download/1
+  params:
+    glob: '*/APCData_YOLO/images/*.jpg'
+    tables: '*/APCData_points/labels/csv/*.csv'
+    origin: 1
+    classes:
+    - Negative
+    - ASC-US
+    - ASC-H
+    - LSIL
+    - HSIL
+    - SCC
+  pairs_with: 0
+  label_key: manual_gt-nucleus_bethesda_class-points
+  segmentation_type: semantic
+reasons:
+- >-
+  URL: the record's two sample URLs (public-files/.../file_downloaded) answer 403 to the harness (the draft's
+  finding); the whole-dataset zip of the same Mendeley dataset ytd568rh3p version 1 on the record's host
+  data.mendeley.com is used instead; its S3 redirect host was approved by a person. The zip's members lie under
+  the top folder 'APCData cervical cytology cells/', in the record's layout
+- >-
+  raw and the two box labels are the draft's, unchanged, read by jpeg-yolo-boxes-zip-shape-i481 (smoke passed
+  with them): only APCData_YOLO/images is bound, since the record's alignment_notes say the YOLO set holds
+  re-encoded copies of the same 425 fields as APCData_points/images and binding both would duplicate every
+  field. No shape param: all 425 images are 1532 x 2048
+- >-
+  boxes instance and semantic, classes [NILM, ASCUS, ASCH, LSIL, HSIL, SCC], overhang 1: the draft's. One YOLO
+  box per labelled cell with the row number per table as id (manual_gt-cell-instance), and the box's class id
+  + 1 (manual_gt-cell-semantic); the class ids index classes.txt (record alignment_notes). Without overhang 1
+  the open raises for one box of table 0514-ASCUS-K25144-18_jpg.rf.8ebe953b....txt that reaches 1 px past its
+  image
+- >-
+  labels 2 and 3, jpeg-zip-numbered-csv-points-i1359: the record's third array, the nucleus point tables
+  APCData_points/labels/csv/NNNN.csv, which no other snippet reads (one CSV per image, paired by number with
+  JPEG zip members). glob is the raw's, so plane k is the raw's image k (the matches sorted by member name, as
+  jpeg-yolo-boxes-zip-shape-i481 orders them); only the first image's header is read at open for the grid
+- >-
+  tables '*/APCData_points/labels/csv/*.csv': the 425 csv tables; the 420 json files hold the same points but
+  5 are missing (0112, 0113, 0115, 0116, 0120), so the csv is the one to read. An image is paired with the
+  table of the number its name starts with (0514-ASCUS-K25144-18_jpg.rf.8ebe953b....jpg with 0514.csv): the
+  numbers are not contiguous (0001 to 0578 for 425 fields), and the table's image_filename names a .png that is
+  not in the deposit (0001.csv: 192fdf242a51220e.png), so no column can be the key (image_id and cell_id repeat
+  across tables as well: 66 distinct image_ids in 425 tables). The pairing was checked on all 425 fields: 3,572
+  of the 3,579 points lie inside a YOLO box of the same class in the field of the same number (3,577 inside
+  some box), and in fields 0001 and 0514 the marks lie on nuclei of the raw (seen on details around each point)
+- >-
+  origin 1, FOR A HUMAN TO CONFIRM: this deposit does not say what nucleus_x and nucleus_y count from. The
+  tables are in the format of the CRIC cervix collection's classifications.csv and number on from it (image_id
+  from 401 and cell_id from 11535, where CRIC ends at 400 images and 11,534 cells), and CRIC's README says of
+  these columns 'Integer between 1 and ... equal to coordinate x of the pixel', a count from 1 (bound so for
+  figshare-c-4960286-cric-cervix-pap-smear-cells), so 1 is subtracted. The tables do not settle it: over all
+  3,579 points nucleus_x is 5 to 2038 on a width of 2048 and nucleus_y 5 to 1530 on a height of 1532, so both
+  origins keep every point inside. The difference is one pixel up and left
+- >-
+  label 2, no classes, segmentation_type instance, label_key manual_gt-nucleus-points (annotations.source
+  manual, the points are nucleus coordinates, encoding points-table): a point's pixel holds its 1-based row
+  number in its own table (1 to 25 here), since cell_id is not unique over the tables. The binding schema has
+  no points type: an object is ONE pixel, a position and not the outline of a nucleus, and 0 means 'no point
+  here'
+- >-
+  label 3, classes [Negative, ASC-US, ASC-H, LSIL, HSIL, SCC], segmentation_type semantic, label_key
+  manual_gt-nucleus_bethesda_class-points: the six values the column bethesda_system holds over the 425 tables
+  (Negative 2,076 rows, LSIL 444, HSIL 419, ASC-US 336, ASC-H 178, SCC 126; the snippet's error lists them), in
+  the order of classes.txt (NILM, ASCUS, ASCH, LSIL, HSIL, SCC), so a point's id 1 to 6 is the id its cell's
+  box has in manual_gt-cell-semantic. A second key because one raw cannot have one key twice
+- >-
+  the label dtype warnings are expected: the record gives the tables' dtype as unknown; the painted ids are
+  uint16. No voxel size: neither the tables nor the JPEGs state one (record: pixel size not stated)

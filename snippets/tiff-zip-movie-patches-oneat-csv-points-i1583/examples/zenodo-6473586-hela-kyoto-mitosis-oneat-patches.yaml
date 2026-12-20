@@ -1,0 +1,151 @@
+record: zenodo-6473586-hela-kyoto-mitosis-oneat-patches
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 70da77e2ed90c2fa134ed6fedf0964a271799a95
+raw:
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_atub/*.tif
+  params:
+    pages: t
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_brightfield/*.tif
+  params:
+    pages: t
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_flou/*.tif
+  params:
+    pages: t
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_hdpc/*.tif
+  params:
+    pages: t
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_ldpc/*.tif
+  params:
+    pages: t
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_mcherry/*.tif
+  params:
+    pages: t
+labels:
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_atub/*.tif
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_atub/*.csv
+  params:
+    pages: t
+    classes:
+    - Normal
+    - Division
+  pairs_with: 0
+  label_key: unknown-cell_division-points
+  segmentation_type: semantic
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_brightfield/*.tif
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_brightfield/*.csv
+  params:
+    pages: t
+    classes:
+    - Normal
+    - Division
+  pairs_with: 1
+  label_key: unknown-cell_division-points
+  segmentation_type: semantic
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_flou/*.tif
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_flou/*.csv
+  params:
+    pages: t
+    classes:
+    - Normal
+    - Division
+  pairs_with: 2
+  label_key: unknown-cell_division-points
+  segmentation_type: semantic
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_hdpc/*.tif
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_hdpc/*.csv
+  params:
+    pages: t
+    classes:
+    - Normal
+    - Division
+  pairs_with: 3
+  label_key: unknown-cell_division-points
+  segmentation_type: semantic
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_ldpc/*.tif
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_ldpc/*.csv
+  params:
+    pages: t
+    classes:
+    - Normal
+    - Division
+  pairs_with: 4
+  label_key: unknown-cell_division-points
+  segmentation_type: semantic
+- snippet: tiff-zip-movie-patches-oneat-csv-points-i1583
+  urls:
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_mcherry/*.tif
+  - https://zenodo.org/records/6473586/files/Helacellsmodulartrainingpatches.zip::Patch_ch_hela_mcherry/*.csv
+  params:
+    pages: t
+    classes:
+    - Normal
+    - Division
+  pairs_with: 5
+  label_key: unknown-cell_division-points
+  segmentation_type: semantic
+reasons:
+- 'tiff-zip-movie-patches-oneat-csv-points-i1583 for every raw and label, in place of the draft''s tiff-zip-member-movie-or-page-lazy-i1549,
+  which reads one file per array: the record is 5208 patch files, each a movie of its own (5 pages of 64 x 64 float32),
+  and this snippet presents the files of a folder together as tzyx [5, 868, 64, 64], t the pages of a file and z
+  the files, one patch per z plane in the order of the member names. z is a list of independent patches, not depth:
+  neighbouring planes are different cells'
+- 'six raws, one per folder Patch_ch_hela_{atub,brightfield,flou,hdpc,ldpc,mcherry} (868 TIFFs each), where the
+  draft bound one patch: the folders are the six channels of the record (imaging.channels: 6). They hold the same
+  868 patches: the member names of two folders agree but for the channel number (..._ch_3Division0... in atub, ..._ch_2Division0...
+  in brightfield), so the names sort alike and plane k of each of the six arrays is the same event; frame 2 of a
+  plane correlates across folders (0.99 hdpc to ldpc, 0.63 mcherry to flou) and not with another plane (0.19, 0.13).
+  The snippet has no c axis, so each folder is an array of its own with its own label; the tables of the six folders
+  are the same, plane for plane'
+- urls are member patterns `<zip>::Patch_ch_hela_<ch>/*.tif` over the zip of data.download_url (the draft's records/.../files/
+  form of the same file). The pattern holds no bracket; the members' names do ('...shift[0, 0].tif'), and the snippet
+  reads a member named in full as that file, not as a pattern
+- 'pages: t because the record says each patch is 5 x 64 x 64 tyx, the frames from 2 before to 2 after the event
+  (technical.arrays[0]: axes tyx, ''tminus = 2, tplus = 2''; dimensionality 2D+t). The files do not say it: they
+  are tifffile shaped TIFFs, description {"shape": [5, 64, 64]}, no axis names. Frame i is page i of its file, the
+  order in the file; no order is taken from names. Seen in the data: in the Division patches the centre changes
+  most between pages 1 and 2 and the mCherry nuclei go from one plate (pages 0, 1) to two masses (page 2) to two
+  nuclei (pages 3, 4)'
+- 'labels: each raw''s urls and the pattern of the tables beside its TIFFs (`Patch_ch_hela_<ch>/*.csv`, the same
+  member name with .csv), which is what makes the array a label. A table is one headerless row: a one-hot class,
+  then x, y, t, h, w, c normalised to the patch (Oneat_ch_hela_<ch>/Cellsplitcordhela<ch>.json: x 0, y 1, t 2, h
+  3, w 4, c 5). The label is tzyx uint8 on the raw''s grid, 0 with the class id at the event''s voxel; patch and
+  table pair by name, not by order'
+- 'classes [Normal, Division], the order of the one-hot numbers: Oneat_ch_hela_<ch>/Cellsplitcategorieshela<ch>.json
+  gives Normal 0, Division 1 in each of the five folders that have one (record technical.arrays[1].classes the same).
+  Patch_ch_hela_brightfield has no Oneat folder; its tables are the same two rows as the others'' (468 Division,
+  400 Normal), so it takes the same list'
+- 'what the label holds: Division is 1 at frame 2, row 32, column 32 of each of the 468 Division patches of a folder
+  (every table gives x = y = t = 0.5: column 0.5 * 64, row 0.5 * 64, frame 0.5 * (5 - 1), the frame the record''s
+  tminus = 2 puts the event in). Normal is class id 0, the label''s background: the 400 Normal patches of a folder
+  hold no mark. h = w = 1 (patches made without segmentation, record) and c = 1 in every row, Normal ones too, are
+  not used: the files give a position and no extent'
+- 'label_key unknown-cell_division-points: annotations.source is not stated by the record, the marks are cell division
+  events, the encoding is a point; segmentation_type semantic: a marked voxel holds a class id. The binding schema
+  has no points type: an event is one voxel of a 5 x 64 x 64 patch'
+- 'voxel size: the snippet reports None (the TIFFs state none; record voxel_size_nm null)'
+- 'smoke''s warning "label N: dtype uint8 is not the record''s [''float32'']" is expected: the record gives the
+  dtype of the tables'' numbers; the label painted from them holds class ids, uint8'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet

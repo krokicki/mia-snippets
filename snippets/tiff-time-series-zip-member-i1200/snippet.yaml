@@ -1,0 +1,10 @@
+name: tiff-time-series-zip-member-i1200
+spec_version: 1
+summary: "One time-lapse TIFF from a zip member or a plain URL as one array with a t axis, the whole series: every page a frame (tyx), or a plane or channel of a frame (tzyx, tcyx, tzcyx). Which pages are which frames comes from the file: the OME-XML of an OME-TIFF (SizeT/SizeZ/SizeC, DimensionOrder and TiffData, read by the snippet itself, so one file of a multi-file OME-TIFF set is read for the planes it holds: one channel of two is tyx), the ImageJ header (frames), or, for an ImageJ stack whose header counts its pages as slices, the OME-XML that ImageJ kept in the Info tag when it says SizeZ=1 and SizeT = the number of pages. A file that states no time axis is refused with what it states, and `axes` names the page axis then. Frame i is page order (ImageJ) or FirstT (OME). Voxel size from ImageJ calibration or the OME-XML's PhysicalSizeX/Y (also from the Info tag). Values as stored. Only the rows a read covers are read of an uncompressed page (the strips that hold them of a page compressed in strips) and no page of another frame; deflated members are fetched whole."
+formats: [tiff, ome-tiff]
+containers: [zip, http]
+params:
+  axes: {type: str, required: false, doc: "override when the file states no time axis or states the wrong axes (a time-lapse saved as a plain multi-page TIFF, an ImageJ stack whose frames are counted as slices and that keeps no OME-XML): one tczyx letter per axis of the file's pages in file order as tifffile lays them out without OME-XML (axes of length 1 other than y/x dropped), then the page's own axes, e.g. tyx; an axis of pages must be t. Without it open raises on a file that states no time axis, with the file's axes, shape, ImageJ header and OME-XML sizes in the message. A wrong length raises the same way; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-3257654-drosophila-laser-ablation-kymographs]
+supersedes: null

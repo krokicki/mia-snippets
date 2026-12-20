@@ -1,0 +1,97 @@
+record: zenodo-23585259-cellmorph-microglia
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+# 11 palette PNGs (8 bit, red LUT), 11 sizes from 167x251 to 620x480 and 374x664, one per z plane on a 620x664 canvas
+- snippet: png-palette-index-labelme-polygons-linestrips-canvas-i1229
+  urls:
+  - https://zenodo.org/api/records/23585259/files/CellMorph-11-minimal.zip/content::CellMorph-11-minimal/samples/CellMorph_*.png
+  params: {}
+labels:
+# the soma polygon of each picture's LabelMe file, filled
+- snippet: png-palette-index-labelme-polygons-linestrips-canvas-i1229
+  urls:
+  - https://zenodo.org/api/records/23585259/files/CellMorph-11-minimal.zip/content::CellMorph-11-minimal/samples/CellMorph_*.png
+  - https://zenodo.org/api/records/23585259/files/CellMorph-11-minimal.zip/content::CellMorph-11-minimal/samples/CellMorph_*.json
+  params:
+    classes: [soma]
+    leave_out: [trunk_longest]
+  pairs_with: 0
+  label_key: manual_gt-soma-instance
+  segmentation_type: instance
+# the trunk_longest linestrip of each file, drawn as a line one pixel wide
+- snippet: png-palette-index-labelme-polygons-linestrips-canvas-i1229
+  urls:
+  - https://zenodo.org/api/records/23585259/files/CellMorph-11-minimal.zip/content::CellMorph-11-minimal/samples/CellMorph_*.png
+  - https://zenodo.org/api/records/23585259/files/CellMorph-11-minimal.zip/content::CellMorph-11-minimal/samples/CellMorph_*.json
+  params:
+    classes: [trunk_longest]
+    leave_out: [soma]
+  pairs_with: 0
+  label_key: manual_gt-trunk_longest-instance
+  segmentation_type: instance
+reasons:
+- >-
+  png-palette-index-labelme-polygons-linestrips-canvas-i1229 for the raw instead of the draft's png-palette-index-glob: the 11 pictures have 11 sizes (heights 167 to
+  620, widths 250 to 664, from every PNG header), and png-palette-index-glob takes the first file's size for
+  all and raises on the second plane. This snippet reads the same stored palette indices (zyx uint8) with each
+  picture unchanged in the centre of a canvas. It checks what the draft took from the record: every index a
+  pixel has must be the brightness of its palette colour. All 11 files are 8 bit palettes of 256 entries with
+  entry i = (i, 0, 0) and no transparency, so the index is the Iba1 intensity; the 11 planes equal a separate
+  decoding by pypng and range from 0 to 255
+- >-
+  no canvas param: the snippet measures it from the 11 PNG headers, 620x664 (the height of CellMorph_010,
+  620x480, and the width of CellMorph_007, 374x664), the same for the raw and both labels because all three
+  name the same pictures. Measuring costs nothing extra here: the zip is 687,931 bytes with every member
+  deflated and is staged whole once (harness smoke fetched 687,931 bytes in all)
+- >-
+  the planes are padded: a picture of h x w sits at row (620 - h) // 2 and column (664 - w) // 2 of its plane
+  and the rest is 0, on the raw and on the labels alike. 67.9% of the array is fill, and 8 of the 11 pictures
+  hold real 0 pixels too, so the fill cannot be told from data by its value. A crop shows a picture or part of
+  it with black around it (harness crop --n 4 made 4 crops, none rejected for content). NEEDS A HUMAN DECISION:
+  the reading without fill is one raw and one set of labels per picture (11 of each, a single url each, which
+  this snippet also reads), since no two pictures share a size
+- >-
+  label urls: the pictures and the .json files. The snippet takes a label's planes, their order and each
+  plane's size from the pictures, as for the raw, and draws on plane k the file with picture k's name
+  (CellMorph_NNN.json for CellMorph_NNN.png; record: one LabelMe JSON per PNG with the same basename), so the
+  pairing does not rest on two globs sorting alike. It refuses a file whose imageHeight x imageWidth is not its
+  PNG's size; all 11 agree
+- >-
+  label 0, classes [soma] with leave_out [trunk_longest], ids instance (the default), label_key
+  manual_gt-soma-instance (the draft's): each file holds exactly one soma polygon, one closed outline of one
+  cell body, filled with id 1. trunk_longest is named in leave_out because it is a linestrip, an open centre
+  line that must not be filled; labelme-json-polygons-rectangles-i545 raises on it and cannot leave a label out
+- >-
+  label 1, classes [trunk_longest] with leave_out [soma], label_key manual_gt-trunk_longest-instance: the
+  record's second class, the centre line of the cell's longest process, which the match agent's report asks to
+  be presented as its own array. It is drawn as an open line one pixel wide with id 1, not as a filled outline.
+  Every point is a pair of whole numbers one pixel from the next, so the 190 to 606 points of a line are the
+  pixels of a skeleton and the drawn line is exactly those pixels. NEEDS A HUMAN DECISION: the draft binds the
+  soma label only; this second label and its key are my addition and can be dropped without touching the first.
+  A line one pixel wide is a thin label
+- >-
+  coordinates: [x, y] with x the column and y the row (record: origin upper-left), a pixel's centre on its
+  whole coordinates. The files say so: the line points are whole numbers (pixel indices), and every soma
+  coordinate is a multiple of 0.5 with 43 of the 44 extremes of the outlines on halves (x 86.5 to 137.5 in
+  CellMorph_001), the outline of a mask traced between pixel centres. All 11 planes of both labels equal a
+  separate rasterisation in plain loops. Against the pictures: the mean index under the soma is 128 to 215
+  where the picture's mean is 46 to 108, and the mean under the line is higher than under the line moved 3
+  pixels in any of four directions, in all 11 pictures; the overlays show the outline on the cell body and the
+  line along a process
+- >-
+  the annotations are weak ones (the zip's README: not exhaustive segmentations of every process or structure),
+  so 0 inside a picture is not always background: one soma and one process are marked per picture and the other
+  processes of the cell are not. A human should decide whether the labels are wanted as they are
+- >-
+  z is a stack of 11 independent pictures in name order (CellMorph_001 to CellMorph_011), not depth (record
+  dimensionality 2D)
+- >-
+  smoke warns that the labels' dtype uint16 is not the record's 'unknown': the record gives no dtype for vector
+  shapes, the arrays hold the ids of the drawn shapes
+- >-
+  no voxel size bound: the snippet reports None. The PNGs have no pHYs chunk, a LabelMe file has no pixel size
+  and the record gives none (voxel_size_nm null)
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet

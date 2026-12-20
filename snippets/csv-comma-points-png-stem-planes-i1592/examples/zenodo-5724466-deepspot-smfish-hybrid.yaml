@@ -1,0 +1,50 @@
+record: zenodo-5724466-deepspot-smfish-hybrid
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: c39f3b914303b89b7d85f7b36e76b850ea09ddc2
+raw:
+- snippet: png-zip-grey-glob-krokicki-92
+  urls:
+  - https://zenodo.org/records/5724466/files/data_xenodo.zip::data_xenodo/hybrid_simulated/train/original/*.png
+  params: {}
+labels:
+- snippet: csv-comma-points-png-stem-planes-i1592
+  urls:
+  - https://zenodo.org/records/5724466/files/data_xenodo.zip::data_xenodo/hybrid_simulated/train/csv/*.csv
+  params:
+    images: data_xenodo/hybrid_simulated/train/original/*.png
+    columns: xy
+    origin: 0
+  pairs_with: 0
+  label_key: unknown-mrna_spot-points
+  segmentation_type: instance
+reasons:
+- 'raw: the 1,999 grey 256x256 uint8 PNGs of original/ (record technical.arrays[0]), zip members chosen by glob,
+  one image per z plane in member-name order (1.png, 10.png, 100.png, ...), zyx (1999, 256, 256), as in the
+  issue''s draft. png-zip-grey-glob-krokicki-92 reads them as they are'
+- 'label: the per-image spot tables csv/<n>.csv (record technical.arrays[2]: points-table, class ''mRNA spot''),
+  read with csv-comma-points-png-stem-planes-i1592, written for them: headerless text, one spot per line as two
+  whole numbers with a comma between them (1.csv starts ''54,4''), deflated members of the images'' zip. All 1,999
+  were parsed: LF lines, no blank line, 11 to 91 spots a file, 102,602 in all, no empty file'
+- 'images data_xenodo/hybrid_simulated/train/original/*.png: the member glob the raw is bound with, so the label''s
+  planes are the raw''s images in the raw''s order, and each plane holds the table of its image''s stem (record:
+  "Pairing by file stem: original/<n>.png, GT/<n>.png and csv/<n>.csv belong together"). The zip''s csv/ and
+  original/ hold the same 1,999 stems, 1 to 1999; the snippet raises on a stem without its partner. The grid 256x256
+  is read from original/1.png''s header'
+- 'columns xy: the files do not say (record: "which column is x and which is y is not documented"). GT/<n>.png is
+  the raw with a 3x3 kernel written at every spot; its kernel is 200 230 200 / 230 255 230 / 200 230 200. Reading a
+  line a,b as column a and row b puts 102,226 of the 102,602 spots on a GT pixel of 255 (the rest lie under the
+  kernel of a later, adjacent spot), and each of the 95,142 spots with no other within 4 pixels has exactly that
+  kernel centred on it. Read as row a and column b, the GT under the spots is background (most frequent values 53,
+  56, 55) and differs from the raw at 2,052 spots'
+- 'origin 0: the files do not say and their numbers (2 to 253 on 256x256) fit either. The kernel''s centre, the
+  one 255, is at column a and row b counted from 0; counted from 1 every spot would lie on a corner of its kernel
+  (GT 200 at all 102,602). So the line ''54,4'' is the pixel in row 4 and column 54'
+- 'label_key unknown-mrna_spot-points: annotations.source is ''mixed'' -> unknown, as in the issue''s draft; class
+  ''mRNA spot'' from the record''s array classes; encoding points-table -> points. segmentation_type instance: each
+  spot holds its own id, its 1-based line number in its file (ids restart in every plane); the binding schema has no
+  points type. 0 means no spot here'
+- 'GT/<n>.png is left out: the record gives it as role target, encoding other (an enhanced grey image with kernels
+  at the spots, not a label). It is the evidence for columns and origin'
+- 'voxel size: none; record voxel_size_nm is null, and neither a PNG header nor the tables state one'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

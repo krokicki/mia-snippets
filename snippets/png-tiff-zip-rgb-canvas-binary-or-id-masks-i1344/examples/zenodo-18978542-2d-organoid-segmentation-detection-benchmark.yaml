@@ -1,0 +1,238 @@
+record: zenodo-18978542-2d-organoid-segmentation-detection-benchmark
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: pictures
+    glob: Organoids_segmentation/MouseOrganoids/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [1944, 2592]
+    skip_fitting: [512, 512]
+    rgb: true
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: pictures
+    glob: Organoids_segmentation/MouseOrganoids/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [512, 512]
+    skip_larger: true
+    rgb: true
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: pictures
+    glob: Organoids_segmentation/OriginalData/[tv][ea]*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [1050, 1050]
+    skip_larger: true
+    rgb: true
+    dtype: uint16
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: pictures
+    glob: Organoids_segmentation/OriginalData/[tv][ea]*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [2044, 2048]
+    skip_fitting: [1050, 1050]
+    rgb: true
+    dtype: uint16
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: pictures
+    glob: Organoids_segmentation/OriginalData/training/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [512, 512]
+    rgb: true
+    dtype: uint16
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: pictures
+    glob: Organoids_segmentation/OrganoidBasic_v20211206/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [512, 512]
+    skip_larger: true
+    rgb: true
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: pictures
+    glob: Organoids_segmentation/OrganoidBasic_v20211206/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [1024, 1024]
+    skip_fitting: [512, 512]
+    skip_larger: true
+    rgb: true
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: pictures
+    glob: Organoids_segmentation/OrganoidBasic_v20211206/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [2048, 2048]
+    skip_fitting: [1024, 1024]
+    rgb: true
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: pictures
+    glob: Organoids_segmentation/Dataset_organoids/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [800, 1200]
+    unpaired: skip
+labels:
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: masks
+    values: binary
+    glob: Organoids_segmentation/MouseOrganoids/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [1944, 2592]
+    skip_fitting: [512, 512]
+  pairs_with: 0
+  label_key: unknown-organoid-semantic
+  segmentation_type: binary
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: masks
+    values: binary
+    glob: Organoids_segmentation/MouseOrganoids/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [512, 512]
+    skip_larger: true
+  pairs_with: 1
+  label_key: unknown-organoid-semantic
+  segmentation_type: binary
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: masks
+    values: binary
+    glob: Organoids_segmentation/OriginalData/[tv][ea]*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [1050, 1050]
+    skip_larger: true
+  pairs_with: 2
+  label_key: unknown-organoid-semantic
+  segmentation_type: binary
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: masks
+    values: binary
+    glob: Organoids_segmentation/OriginalData/[tv][ea]*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [2044, 2048]
+    skip_fitting: [1050, 1050]
+  pairs_with: 3
+  label_key: unknown-organoid-semantic
+  segmentation_type: binary
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: masks
+    values: binary
+    glob: Organoids_segmentation/OriginalData/training/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [512, 512]
+  pairs_with: 4
+  label_key: unknown-organoid-semantic
+  segmentation_type: binary
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: masks
+    values: ids
+    glob: Organoids_segmentation/OrganoidBasic_v20211206/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [512, 512]
+    skip_larger: true
+  pairs_with: 5
+  label_key: unknown-organoid-instance
+  segmentation_type: instance
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: masks
+    values: ids
+    glob: Organoids_segmentation/OrganoidBasic_v20211206/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [1024, 1024]
+    skip_fitting: [512, 512]
+    skip_larger: true
+  pairs_with: 6
+  label_key: unknown-organoid-instance
+  segmentation_type: instance
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: masks
+    values: ids
+    glob: Organoids_segmentation/OrganoidBasic_v20211206/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [2048, 2048]
+    skip_fitting: [1024, 1024]
+  pairs_with: 7
+  label_key: unknown-organoid-instance
+  segmentation_type: instance
+- snippet: png-tiff-zip-rgb-canvas-binary-or-id-masks-i1344
+  urls: ['https://zenodo.org/api/records/18978542/files/Organoids_segmentation.zip/content']
+  params:
+    array: masks
+    values: binary
+    glob: Organoids_segmentation/Dataset_organoids/*/images/*.png
+    masks: [/images/, /masks/]
+    canvas: [800, 1200]
+    unpaired: skip
+  pairs_with: 8
+  label_key: unknown-organoid-semantic
+  segmentation_type: binary
+reasons: ['Bound: the four PNG subsets of Organoids_segmentation.zip, each picture with its mask at the same name
+    under masks/ (masks: [''/images/'', ''/masks/'']), in 9 raw arrays and their 9 labels. harness smoke on this
+    binding: ok, no errors, 110 MB fetched; every array opened from the zip''s directory and the mask headers alone.',
+  'Size classes: an array has one canvas and nothing is resampled, so a subset whose pictures have several sizes
+    is bound as one array per group of sizes, with the sizes this snippet''s canvas error lists from the mask headers.
+    MouseOrganoids: 8 pictures of 1944x2592 (testing, validation) and 500 of 512x512 (training). OriginalData testing
+    and validation: 39 pictures of 512x512 to 1050x1050 on canvas [1050, 1050], and 3 of 1528x1672 and 2044x2048
+    on [2044, 2048]. OriginalData training: 2000 of 512x512. OrganoidBasic: 47 of 512x512, 107 of 1024x1024, 77
+    of 2048x2048. Dataset_organoids: 13,960 of 800x1200. skip_larger and skip_fitting put each picture in exactly
+    one array.', 'glob ''OriginalData/[tv][ea]*/images/*.png'' chooses testing and validation and not training:
+    `*` crosses `/`, so ''OriginalData/*/images/*.png'' would also match training/pre_augmented/images, whose masks
+    are in segmentations/ and which is the source of the augmented training set.', 'rgb: true on MouseOrganoids:
+    its folders mix 8 bit palette PNGs (a grey palette of 256 entries) with RGB PNGs of true colour (R, G, B differ),
+    and no glob tells them apart; of 47 pictures decoded, 33 were palette and 14 RGB.', 'rgb: true on OrganoidBasic:
+    testing mixes 11 grey PNGs with 1 RGB PNG; the 43 training pictures decoded were grey.', 'rgb: true and dtype:
+    uint16 on OriginalData: its folders mix 8 bit grey, 8 bit RGB, 8 bit RGB with alpha (opaque on every pixel of
+    the 77 decoded) and 16 bit grey PNGs, and testing/images/C1.png is a 16 bit big-endian ImageJ TIFF named .png.
+    Decoded: testing 28 (20 grey 16 bit PNG, 1 TIFF, 4 RGB, 1 RGBA, 2 grey 8 bit), validation 14 (7 grey 8 bit,
+    3 RGB, 3 RGBA, 1 grey 16 bit), training 424 of 2000 (255 grey 8 bit, 104 grey 16 bit, 65 RGBA). The 16 bit pictures
+    use the whole range (maxima 46630 to 65535), so a uint8 array does not hold them, and nothing is rescaled: an
+    8 bit picture lies within 0..255 of the uint16 array and a 16 bit one within 0..65535. Every colour file decoded
+    had R = G = B, but 1,576 training pictures were not decoded, so the array is zcyx and a colour picture among
+    them reads instead of raising.', 'No rgb on Dataset_organoids: the record''s sample and the 11 validation pictures
+    decoded are 8 bit grey PNGs; a colour picture among the 13,960 would raise when it is read and name the param.',
+  'values: binary (threshold 128, the default) on MouseOrganoids, OriginalData and Dataset_organoids. Measured on
+    every mask of MouseOrganoids (508) and OriginalData (2,042): MouseOrganoids masks are 1 bit grey PNGs (358)
+    and RGB-with-alpha PNGs (150) with R = G = B on every pixel; OriginalData masks are all RGB with alpha, R =
+    G = B on every pixel. They hold 0 and 255, and where they were resampled a few values between them at the edges
+    of the objects (at most 8.6% of a mask''s pixels). Their alpha says nothing about the mask and is not read:
+    it is 255, or in 339 training masks noise beside 255, or in a few testing masks the value once more ((40, 40,
+    40, 40)). The 8 Dataset_organoids masks this snippet decoded for its values error hold 0 and 255 only (8 bit
+    grey).', 'values: ids on OrganoidBasic: all 231 masks are 8 bit grey PNGs that hold 0 and whole numbers from
+    1 upward, 7 to 172 of them in a mask (every number up to the largest in 219 of the 231 masks), one id per organoid:
+    instance ids, read as stored.', 'unpaired: skip on Dataset_organoids: testing/images/d21_p1_w2_693_contrast.png
+    has no mask in the zip (only masks/d21_p1_w2_693.png exists), so it is left out of both arrays (13,961 pictures,
+    13,960 planes).', 'Label keys: annotations.source is unknown, so the provenance is unknown; the class organoid
+    is from the record''s title; the kind from the measured encoding: semantic for the binary masks, instance for
+    OrganoidBasic''s ids.', 'smoke warns that raws 2, 3 and 4 are uint16 where the record says uint8: the record
+    probed one Dataset_organoids picture; OriginalData holds 16 bit pictures.', 'Not bound: stomach_intance (JPEG
+    pictures with JPEG masks and labelme JSON, outside the record''s PNG arrays and not read by this snippet), OriginalData/training/pre_augmented
+    (the source of the augmented training set, masks in segmentations/), OriginalData/testing/Timelapse.tif (no
+    mask), and the detection zip''s YOLO and COCO boxes (boxes are none of instance, semantic or binary).']

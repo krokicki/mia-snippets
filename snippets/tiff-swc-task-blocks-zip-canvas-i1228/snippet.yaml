@@ -1,0 +1,9 @@
+name: tiff-swc-task-blocks-zip-canvas-i1228
+spec_version: 1
+summary: "Many small 3D blocks in a zip, each a multi-page grey TIFF (pages = z) with the SWC trace made in it, as one zyx array: the images where the urls are the TIFFs (`<zip>::*/3D/image/*.tif`), or their traces as a binary label (uint8, 1 on a trace) on the same layout where the urls are the SWC files (`<zip>::*/3D/swc/*.swc`). The layout is read from the `taskinformation.txt` of each block's folder (JSON lines with imagepath, swcpath and Imagerange x0*x1*y0*y1*z0*z1, ends included), one small text file per folder and no TIFF: the blocks follow each other along z in the order of their image names with numbers compared as numbers (2.tif before 16.tif), each with its own pages, on a canvas of the largest rows x columns, 0 beyond a block. The same file pairs each TIFF with its SWC; a block with one of the two missing from the zip, or with no line, is refused at open. A read takes the files of the blocks it touches (a deflated TIFF whole, only the pages asked for decoded) and raises where a TIFF is not the pages x rows x columns its line states. SWC x, y, z are column, row, page of the block, voxel = floor(coordinate); nodes and the straight lines to their parents are drawn; the part of a trace that lies outside its block (traces go on beyond the image cut out for them) is not drawn and never moved onto it, and a file with no node in its block is refused. No params, no voxel size (no file states one). Written for Zenodo 20501092."
+formats: [tiff, other]
+containers: [zip]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-20501092-neuron-reconstruction-blocks]
+supersedes: null

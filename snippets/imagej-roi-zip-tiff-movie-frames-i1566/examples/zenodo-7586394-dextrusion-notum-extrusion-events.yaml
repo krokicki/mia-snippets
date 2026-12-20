@@ -1,0 +1,77 @@
+record: zenodo-7586394-dextrusion-notum-extrusion-events
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 024e0d2a0a12186d709955da548fa06109d10449
+raw:
+- snippet: tiff-imagej-shaped-movie-i1458
+  urls:
+  - https://zenodo.org/records/7586394/files/008.tif
+  params: {}
+- snippet: tiff-imagej-shaped-movie-i1458
+  urls:
+  - https://zenodo.org/records/7586394/files/001.tif
+  params: {}
+labels:
+- snippet: imagej-roi-zip-tiff-movie-frames-i1566
+  urls:
+  - https://zenodo.org/records/7586394/files/008_cell_death.zip
+  - https://zenodo.org/records/7586394/files/008.tif
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-cell_death-points
+  segmentation_type: instance
+- snippet: imagej-roi-zip-tiff-movie-frames-i1566
+  urls:
+  - https://zenodo.org/records/7586394/files/008_cell_division.zip
+  - https://zenodo.org/records/7586394/files/008.tif
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-cell_division-points
+  segmentation_type: instance
+- snippet: imagej-roi-zip-tiff-movie-frames-i1566
+  urls:
+  - https://zenodo.org/records/7586394/files/008_cell_sop.zip
+  - https://zenodo.org/records/7586394/files/008.tif
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-cell_sop-points
+  segmentation_type: instance
+- snippet: imagej-roi-zip-tiff-movie-frames-i1566
+  urls:
+  - https://zenodo.org/records/7586394/files/008_nothing.zip
+  - https://zenodo.org/records/7586394/files/008.tif
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-nothing-points
+  segmentation_type: instance
+- snippet: imagej-roi-zip-tiff-movie-frames-i1566
+  urls:
+  - https://zenodo.org/records/7586394/files/001_cell_death.zip
+  - https://zenodo.org/records/7586394/files/001.tif
+  params: {}
+  pairs_with: 1
+  label_key: manual_gt-cell_death-points
+  segmentation_type: instance
+- snippet: imagej-roi-zip-tiff-movie-frames-i1566
+  urls:
+  - https://zenodo.org/records/7586394/files/001_cell_division.zip
+  - https://zenodo.org/records/7586394/files/001.tif
+  params: {}
+  pairs_with: 1
+  label_key: manual_gt-cell_division-points
+  segmentation_type: instance
+- snippet: imagej-roi-zip-tiff-movie-frames-i1566
+  urls:
+  - https://zenodo.org/records/7586394/files/001_cell_sop.zip
+  - https://zenodo.org/records/7586394/files/001.tif
+  params: {}
+  pairs_with: 1
+  label_key: manual_gt-cell_sop-points
+  segmentation_type: instance
+reasons:
+- "raw: 008.tif (39 frames) as in the draft, and 001.tif (60 frames) added. Both are ImageJ stacks whose header calls the pages frames (images=39 frames=39; images=60 frames=60), read whole as tyx by tiff-imagej-shaped-movie-i1458 with no params; the record says 2D+t, axes tyx. 001 is bound beside 008 because its ROI zips state the frame the other way (see the labels). The other 34 movies and the 8 _aug copies are bound the same way, one raw per movie."
+- "labels with imagej-roi-zip-tiff-movie-frames-i1566, written for this issue: the draft's imagej-roi-zip-tiff-stack-planes-i872 places the same ROIs but presents the frames as z, which the harness refuses against a tyx raw (label 0 zyx [39, 297, 590] does not match raw 0 tyx [39, 297, 590] outside c), and it refuses the ROIs of 001, which are on slice k of a movie that has no slices. The new snippet presents every frame of the movie as tyx (39, 297, 590) and (60, 297, 590), each point on the frame its header names. urls: the class zip and the movie it belongs to (NNN_<class>.zip with NNN.tif, the record's alignment_notes); the movie gives the grid and the frame count from its ImageJ header and none of its pixels are read."
+- "labels, frame: from each ROI's header, no param. 008's ROIs carry the hyperstack position channel 1, slice 1, frame t (008_cell_death: frames 2 to 38 of 39), 001's carry channel 1, slice k, frame 1 (001_cell_sop: slices 16 to 60 of 60 frames), and four of 008_nothing's a plain stack position; all three name page k of the movie, which is frame index k - 1. The positions are 1-based: 60 is reached on the 60 frames of 001 and 0 never occurs. The 4-digit number a name starts with is not used: it is what the ROI Manager wrote when the ROI was added, and 008_nothing's '0012-0037-0123' is on stack position 9 at x 35, y 116."
+- "labels, params {}: radius left at 0, so an event is the one pixel its point lies in (a point ROI holds a position and no extent; the paper's 45-pixel windows are the method's, not the annotation's). No ROI is excluded: every ROI of the seven zips is a single point with a frame."
+- "segmentation_type instance and label_key manual_gt-<class>-points: a pixel holds its ROI's 1-based position in its zip, one id per annotated event; annotations.source manual, the class ids cell_death, cell_division, cell_sop and nothing from the record's classes and the zip names, encoding points-table. Each class zip is its own label, so the class is the label's key, not a pixel value."
+- "manual_gt-nothing-points (008_nothing.zip) is bound as the record lists it, a class of its own: its 11 points mark control windows where no event happens. A consumer that wants events only leaves this key out; 001 has no such zip."
+- "the label dtype warnings are expected: the record gives the ROI sets' dtype as unknown; the painted ids are uint16."

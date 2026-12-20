@@ -1,0 +1,26 @@
+record: s-biad3676-ecoli-dormancy-exit-mother-machine
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 637c46c37d1f9405a25f9fb5c8e4eca9027ce6e6
+raw:
+- snippet: ome-tiff-time-series-i1290
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/676/S-BIAD3676/Files/S-BIAD3676/ome_tiff/images/trench_0000.ome.tif
+  params: {}
+labels:
+- snippet: ome-tiff-time-series-i1290
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/676/S-BIAD3676/Files/S-BIAD3676/ome_tiff/hypothesis_16_labels/trench_0000_hypothesis_16_labels.ome.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- "ome-tiff-time-series-i1290 instead of the draft's tiff-zip-member-timepoint with t: 0: the record is 2D+t (721 time points per trench) and a series is bound whole as one array with a t axis (SPEC 2). The draft was a probe of one frame. This snippet presents each file whole: raw tcyx [721, 2, 164, 34] uint16 (channels PC, mCherry), label tyx [721, 164, 34] uint8, the record's axes, shapes and dtypes"
+- "no params on either array: each file holds one OME Image, so `image` is left out, and the snippet has no channel, time point or axes param. The draft's t: 0 is gone with its snippet"
+- "frame order, raw and label: the file's own. Both OME-XMLs state DimensionOrder XYZCT and one <TiffData IFD=\"0\" PlaneCount=\"1442\"/> (label: 721), so page t * 2 + c of the raw is channel c of frame t and page t of the label is frame t; the snippet reads each plane by that T index. Label frame i is raw frame i: both files state SizeT 721 and are written from the same trench movie (ome_tiff/metadata/README.md via the match agent's advice; record alignment_notes 'label TYX 721x164x34 matches the raw T/Y/X'). Checked on the data: the label outlines of frames 0, 150, 400 and 720 lie on the cells of the same PC frame, and the correlation of the mask of frame t with the PC image of frame t + d has its extreme at d = 0"
+- "urls: the record's URLs under https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/676/S-BIAD3676/ answer 404 and that folder lists empty (match agent's report). The same files are on the same host under https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/676/S-BIAD3676/Files/S-BIAD3676/, which is what is bound and what was tested. record.yaml at commit a6ed9a3 still names the stale path; the fix of the record's download_url and sample urls is proposed to the catalog and is a person's to merge or confirm"
+- "one raw and one label, pairs_with 0: trench_0000.ome.tif and trench_0000_hypothesis_16_labels.ome.tif, the same trench number in the name (record path_patterns, alignment same-grid). Each trench is its own series, a raw array with its own label; trenches are not joined along t. The other 2,794 trenches bind the same way, one raw and one label entry each"
+- "label_key unknown-cell-instance, segmentation_type instance (as the draft): annotations.source is mixed -> unknown; the masks mark E. coli cells -> cell; record encoding instance-ids -> instance. ome_tiff/metadata/README.md (quoted in the match agent's advice): 'The label TIFFs contain hypothesis-16 frame-local instance labels: zero is background and positive values are segmentation labels, not persistent track identifiers.' So an id names a cell within one frame only and is not a track id across frames. harness describe --binding on frames 72, 216, 360, 504 and 648: 12, 7, 3, 2 and 2 ids, each one 4-connected component"
+- "raw channel 1 (mCherry) is acquired every tenth frame only, with zero-valued placeholders in between (the file's OME-XML Description and README.md; record alignment_notes). Read through this snippet, channel 1 is nonzero on exactly frames 0, 10, ... 720 (73 frames) and all zero on the other 648; channel 0 (PC) is zero on none. All-zero mCherry frames are by design, not a read error"
+- "voxel size: the arrays report y and x 107.87 nm from the OME-XML's PhysicalSizeX/Y 0.107869821220548 um, the record's 107.87; no z (2D+t) and no entry for time"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

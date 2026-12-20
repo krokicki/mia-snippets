@@ -1,0 +1,66 @@
+record: figshare-c-8223469-pair-bst-sarcoma-he-rois
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: eb0a1318dadd2da5ac61d46276b320845cea49d1
+raw:
+  - snippet: wsi-czi-svs-rgb
+    urls: ["https://ndownloader.figshare.com/files/67921830"]
+    params: {}
+  - snippet: png-image
+    urls: ["https://ndownloader.figshare.com/files/67914088"]
+    params: {}
+labels:
+  - snippet: csv-roi-quads-svs-png-grid-i1343
+    urls: &slide
+      - https://ndownloader.figshare.com/files/68006983
+      - https://ndownloader.figshare.com/files/67921830
+    params: {rois: instance, slide_name: &name 012945da-7814-4a9f-8fa9-00a3d6f70e5a}
+    pairs_with: 0
+    label_key: manual_gt-roi-instance
+    segmentation_type: instance
+  - snippet: csv-roi-quads-svs-png-grid-i1343
+    urls: *slide
+    params: &differentiation
+      rois: semantic
+      slide_name: *name
+      class_column: differentiation
+      classes: [Angiogenic, Chondrogenic, Fibrotic/Fibroblastic, Giant cell-rich, Lipogenic, Myofibroblastic,
+                Myogenic, Myxoid, Neurogenic, Osteogenic, Uncertain]
+    pairs_with: 0
+    label_key: manual_gt-differentiation-semantic
+    segmentation_type: semantic
+  - snippet: csv-roi-quads-svs-png-grid-i1343
+    urls: *slide
+    params: &growth
+      rois: semantic
+      slide_name: *name
+      class_column: growth_pattern
+      classes: [Epithelioid, Giant cell-rich, Miscellaneous, Pleomorphic, Small Round, Spindle]
+    pairs_with: 0
+    label_key: manual_gt-growth_pattern-semantic
+    segmentation_type: semantic
+  - snippet: csv-roi-quads-svs-png-grid-i1343
+    urls: &roi
+      - https://ndownloader.figshare.com/files/68006983
+      - https://ndownloader.figshare.com/files/67914088
+    params: {<<: *differentiation, roi_idx: 1}
+    pairs_with: 1
+    label_key: manual_gt-differentiation-semantic
+    segmentation_type: semantic
+  - snippet: csv-roi-quads-svs-png-grid-i1343
+    urls: *roi
+    params: {<<: *growth, roi_idx: 1}
+    pairs_with: 1
+    label_key: manual_gt-growth_pattern-semantic
+    segmentation_type: semantic
+reasons:
+  - "raws (the draft's, unchanged): raw 0 is the Aperio SVS at figshare file 67921830, read by wsi-czi-svs-rgb as cyx (3, 32968, 50400) uint8 (record: svs, yxs [32968, 50400, 3], JPEG 2000 tiles), voxel size 504.3 nm from the file's 'MPP = 0.5043'; raw 1 is the record's sample ROI PNG at file 67914088, read by png-image as cyx (3, 4096, 4096) uint8, which states no voxel size"
+  - "labels: csv-roi-quads-svs-png-grid-i1343 instead of the draft's csv-box-rows-tiff-grid, which wants one dict column of an upright box ('the cell is not a dict with exactly the keys x1, x2, y1, y2'). The table (file 68006983, 2252 rows, 470 slides) holds each ROI as a quadrilateral in eight columns, and 683 of the rows are squares turned by some angle. Each label's urls are the table and the image it is on; the snippet tells them apart by their first bytes and reads of the image only its header (the SVS's first-page tags: the 32968 x 50400 grid and the MPP; the PNG's 4096 x 4096)"
+  - "slide_name 012945da-7814-4a9f-8fa9-00a3d6f70e5a: the draft's open question (which slide is the SVS at files/67921830) is settled by figshare's own listing. https://api.figshare.com/v2/articles/33357306/files?page_size=1000 names file 67921830 '012945da-7814-4a9f-8fa9-00a3d6f70e5a.svs', and the listing of article 33350522 names file 67914088 '012945da-7814-4a9f-8fa9-00a3d6f70e5a_roi_1.png' (as the record says). The six ROI articles and the SVS article list 2252 PNGs and 470 SVS whose names are exactly the table's rows and slide names. The pairing was also checked on the pixels (next reason)"
+  - "frame: the corners are full-resolution pixels of the SVS's first page, x right and y down (record alignment_notes), a pixel filled when its centre lies inside the quadrilateral. Checked on the pixels: the PNGs of the slide's two upright ROIs (1 and 2, files 67914088 and 67914091) match the slide region their rows name, resampled from 4050 to 4096 px, at no shift (best match within 4 px; Pearson r of grey values in 16 px blocks 0.62 to 0.64, against 0.13 at most mirrored or turned), and ROI 1's PNG is found in the slide's thumbnail at the row's place and nowhere else (r 0.76)"
+  - "NEEDS A HUMAN DECISION, turned ROIs: for the slide's two turned ROIs, 3 (corners turned 30.0 degrees) and 4 (11.9 degrees), the PNG (files 67914094, 67914097) does not show the turned quadrilateral. It matches the slide only as the upright square of the same side about the same centre (r 0.64 and 0.61 at no shift; 0.04 in the frame of the corners). So the table and the PNGs agree on each ROI's centre and size and disagree on its angle, and the files do not say which is the region the pathologist drew. The labels of raw 0 fill the quadrilaterals as the table gives them (what the issue asks for); the PNG bound here is ROI 1, which is upright, so its whole grid is exactly its row's region"
+  - "label 0, rois instance (uint32): each of the slide's 5 ROIs filled with its roi_idx, ids 1..5 (ROIs 1, 2 and 5 upright squares of 4050 or 4051 px, 3 and 4 turned). No two of this slide's ROIs overlap; 16,402,500 pixels hold id 1 and 16,406,689 id 3, the areas their corners span. label_key manual_gt-roi-instance: annotations.source manual, the regions themselves"
+  - "labels 1 and 2, rois semantic (uint8) with class_column differentiation and growth_pattern: the two per-ROI class columns whose values the record's notes list. classes are those lists in the record's order (alphabetical), which the snippet requires to be exactly the column's values in the whole table, so every slide bound with them gets the same ids: differentiation 1 Angiogenic .. 8 Myxoid .. 11 Uncertain, growth_pattern 1 Epithelioid .. 6 Spindle; 0 is outside every ROI. All 5 ROIs of this slide are Myxoid / Epithelioid, so the labels hold 0 and 8, and 0 and 1. label_key manual_gt-differentiation-semantic is the draft's; manual_gt-growth_pattern-semantic follows it"
+  - "labels 3 and 4, on the PNG (pairs_with 1): roi_idx 1, the n of the file name 012945da-7814-4a9f-8fa9-00a3d6f70e5a_roi_1.png; the class of table row 1202 (Myxoid, id 8; Epithelioid, id 1) over the whole 4096 x 4096 grid, because the PNG is the whole of that ROI. Same keys and class lists as labels 1 and 2"
+  - "NEEDS A HUMAN DECISION, regions as labels: the record's encoding is boxes-table, with per-ROI classes and no masks. The labels are filled regions of about 4050 px (2 mm) that a pathologist chose as representative, each with the class of its tissue, not outlines of structures: the 5 ROIs cover 82 of the slide's 1662 megapixels, tissue outside them is unlabelled and not background, and a PNG's label is one constant value. A consumer must take them for region-level class labels"
+  - "not bound: diagnosis (33 values, one per slide in this table) binds the same way with class_column diagnosis; left out or wrong, the snippet's error lists the 33 values. The other 469 slides and 2251 PNGs bind the same way, each with its own slide_name (and roi_idx), from the figshare listings named above: the record gives urls for this sample only"
+  - "label dtypes uint32 and uint8; the record's label dtype is 'unknown' because a table has none, which smoke reports as a warning"

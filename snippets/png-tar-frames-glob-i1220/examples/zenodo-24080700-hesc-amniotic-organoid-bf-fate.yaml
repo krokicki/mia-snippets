@@ -1,0 +1,30 @@
+record: zenodo-24080700-hesc-amniotic-organoid-bf-fate
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # one array per sequence folder, tyx; three of the 266, one of each fate class
+  # cavity formation, the sequence the record sampled: (193, 150, 144) uint8
+  - snippet: png-tar-frames-glob-i1220
+    urls: ["https://zenodo.org/records/24080700/files/amniotic_sequences_full.tar"]
+    params:
+      members: "sequences/cavity_formation/heldout_cavity_formation_01/*_t[0-9][0-9][0-9].png"
+  # cavity collapse: (193, 111, 130) uint8
+  - snippet: png-tar-frames-glob-i1220
+    urls: ["https://zenodo.org/records/24080700/files/amniotic_sequences_full.tar"]
+    params:
+      members: "sequences/cavity_collapse/cavity_collapse_01/*_t[0-9][0-9][0-9].png"
+  # non-cavity: (193, 126, 169) uint8
+  - snippet: png-tar-frames-glob-i1220
+    urls: ["https://zenodo.org/records/24080700/files/amniotic_sequences_full.tar"]
+    params:
+      members: "sequences/non_cavity/non_cavity_01/*_t[0-9][0-9][0-9].png"
+labels: []
+reasons:
+  - "png-tar-frames-glob-i1220 instead of the draft's image-tar-glob-krokicki-135: the record is 2D+t, one grey 8-bit PNG per frame in a plain uncompressed tar (amniotic_sequences_full.tar, 780,605,440 bytes; 51,338 PNG members and 270 folder entries), and the draft's reader stacks the 193 frames of a sequence along z (zyx). This snippet presents a sequence as one array with a t axis, tyx (193, y, x) uint8, the frames in the order of the number in their names"
+  - "members is one sequence folder per array (from the draft; the record's path_pattern sequences/<fate>/<sequence_id>/<sequence_id>_tNNN.png): the tar holds 266 such folders of 193 PNG each (the snippet's listing: 114 under sequences/cavity_collapse/, 31 under sequences/cavity_formation/, 121 under sequences/non_cavity/), which is splits.csv's 266 sequences of n_frames 193. This example binds three, one of each fate class: heldout_cavity_formation_01 (the frame the record sampled), cavity_collapse_01 and non_cavity_01. A binding of the whole record lists all 266; the tar's headers are walked once for all the arrays of a job"
+  - "frame order: no params.frame, so a frame's number is the last run of digits of its file name, NNN of <sequence_id>_tNNN.png (not the 01 of the sequence id, which precedes it), compared as a number. Every one of the 266 folders has exactly the numbers 0..192, once each (all 51,338 names read), so frame i of an array is time point tNNN = i, 15 min apart by the record; the snippet refuses a folder with a number twice or a gap. The archive itself stores no folder in frame order (heldout_cavity_formation_01 starts t002, t003, t005), so the order is taken from the names, never from the tar"
+  - "shapes differ between sequences and agree inside one: the frames are single-organoid crops, 260 distinct sizes over the 266 folders (56..308 rows, 74..303 columns), and all 193 frames of a folder have one size (every PNG header read; the snippet checks the headers of an array's members at open). Hence one array per sequence, here (193, 150, 144), (193, 111, 130) and (193, 126, 169). The frames are smaller than a 256 crop, so the harness crops them whole"
+  - "values are the stored 8-bit grey samples (colour type 0, no palette, not interlaced), the record's uint8 0..255; checked against another decoder (pypng) on a downloaded copy of the tar, all 51,338 frames equal. No voxel size: the PNGs have no pHYs and the record found none, so the arrays report None"
+  - "no labels (from the draft): the record's annotations are one fate class per sequence (the folder sequences/<fate>/ and splits.csv's fate_class), not pixel arrays, and no snippet turns them into a label array"
+  - "the second raw set, amniotic_stage1_frames256.zip (6,125 resampled 256x256 frames without order, taken from the same sequences), is not bound, as in the draft"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

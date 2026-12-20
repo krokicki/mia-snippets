@@ -1,0 +1,493 @@
+record: zenodo-12809470-nsclc-challenging-resection-subtyping-wsi
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case01.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case02.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case03.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case04.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case05.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case06.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case07.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case08.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case09.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case10.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case11.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case12.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case13.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case14.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case15.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case16.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case17.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case18.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case19.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case20.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case21.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case22.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case23.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case24.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case25.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case26.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case27.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case28.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case29.svs/content
+  params: {}
+- snippet: wsi-tiff-tiles-i200
+  urls:
+  - https://zenodo.org/api/records/12809470/files/Case30.svs/content
+  params: {}
+labels:
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case01.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 0
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case02.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 1
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case03.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 2
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case04.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 3
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case05.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 4
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case06.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 5
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case07.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 6
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case08.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 7
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case09.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 8
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case10.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 9
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case11.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 10
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case12.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 11
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case13.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 12
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case14.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 13
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case15.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 14
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case16.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 15
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case17.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 16
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case18.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 17
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case19.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 18
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case20.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 19
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case21.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 20
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case22.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 21
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case23.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 22
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case24.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 23
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case25.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 24
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case26.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 25
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case27.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 26
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case28.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 27
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case29.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 28
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+- snippet: csv-case-class-svs-grid-i1226
+  urls:
+  - https://zenodo.org/api/records/12809470/files/CHALLENGING_GT_RES.csv/content
+  - https://zenodo.org/api/records/12809470/files/Case30.svs/content
+  params:
+    case_column: CASE_NR
+    class_column: TYPE
+    classes: [LUAD, LUSC]
+  pairs_with: 29
+  label_key: manual_gt-nsclc_subtype-semantic
+  segmentation_type: semantic
+reasons:
+- >-
+  raw, unchanged from the draft: wsi-tiff-tiles-i200 reads the full-resolution first IFD of an Aperio SVS BigTIFF
+  (Aperio GT450 DX, JPEG YCbCr, 256x256 tiles) as cyx uint8, only the tiles a region touches; smoke shape of
+  Case01 [3, 83749, 90062] and of Case21 [3, 56257, 67458], the record's 56257x67458x3.
+- >-
+  one raw array per slide, Case01..Case30 as the record's layout tree names them, on the URL form of the record's
+  sample URL, because the slides differ in shape (record: shape_varies true; smoke: 55443 to 88433 rows by 66032
+  to 156044 columns, no two slides alike).
+- >-
+  labels, added to the draft, which bound none: the annotation is CHALLENGING_GT_RES.csv, one slide-level subtype
+  per case and no coordinates (record: "Slide-level labels, no coordinates"). csv-case-class-svs-grid-i1226
+  presents it as one yx uint8 array per slide on that slide's full-resolution grid, every pixel the id of the
+  slide's class. Label i has the urls of the table and of the slide of raw i and pairs_with i. Of the slide only
+  the first IFD's tags are read (height, width, MPP), the page wsi-tiff-tiles-i200 reads, so each label has its
+  raw's shape outside c (smoke: label 0 [83749, 90062] on raw 0 [3, 83749, 90062], and so for all 30).
+- >-
+  case_column CASE_NR and class_column TYPE: the table's two columns with a header, as the snippet's error lists
+  them when a column param is left out ('CASE_NR': 30 distinct values, 1 to 30; 'TYPE': 'LUAD' (x16), 'LUSC'
+  (x14); 1022 further columns have no header and are not read). The record says the same: "Columns CASE_NR, TYPE
+  (plus empty columns): row N gives the subtype of CaseNN.svs".
+- >-
+  case left out: a slide's case is the number in its file name, Case01.svs -> CASE_NR 1 ... Case30.svs -> CASE_NR
+  30 (record: "Slide CaseNN pairs with CSV row CASE_NR = N"); the file name is the path part before /content of
+  the Zenodo API url.
+- >-
+  classes [LUAD, LUSC], the same list on all 30 labels: the two values of TYPE, in the order of the record's
+  classes. A label id is the 1-based position in the list: id 1 = LUAD, lung adenocarcinoma (16 slides: cases 2,
+  3, 5, 6, 8, 9, 11, 13-20, 26); id 2 = LUSC, lung squamous cell carcinoma (14 slides: cases 1, 4, 7, 10, 12,
+  21-25, 27-30); names from the record's classes. Id 0 does not occur: every slide has a class, and the class is
+  the slide's, not a region's, so it lies on glass as on tissue.
+- >-
+  label_key manual_gt-nsclc_subtype-semantic, segmentation_type semantic: annotations.source manual (the match
+  report) -> manual_gt; class nsclc_subtype from the record's title and classes (the two NSCLC subtypes); a
+  slide-level class painted over the slide's grid is class ids, not objects -> semantic.
+- >-
+  smoke warns "label N: dtype uint8 is not the record's ['unknown']" for each label: the record gives the CSV's
+  dtype as unknown (a table of words); the label is uint8 because its ids are 1 and 2.

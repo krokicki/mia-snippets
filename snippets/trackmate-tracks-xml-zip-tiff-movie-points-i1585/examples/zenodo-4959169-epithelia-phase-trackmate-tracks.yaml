@@ -1,0 +1,51 @@
+record: zenodo-4959169-epithelia-phase-trackmate-tracks
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: e6b68dc5c739014617d6f399d9946730fae34b44
+raw:
+- snippet: tiff-movie-zip-member-i1275
+  urls:
+  - https://zenodo.org/api/records/4959169/files/MDAMB231_Timelapse_Data.zip/content::independent_tiffs/01.tif
+  params:
+    axes: tyx
+labels:
+- snippet: trackmate-tracks-xml-zip-tiff-movie-points-i1585
+  urls:
+  - https://zenodo.org/api/records/4959169/files/MDAMB231_XMLs.zip/content::XMLs/01_Tracks.xml
+  - https://zenodo.org/api/records/4959169/files/MDAMB231_Timelapse_Data.zip/content::independent_tiffs/01.tif
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-cell-points
+  segmentation_type: instance
+reasons:
+- 'raw axes tyx, kept from the draft: the ImageJ header gives slices=97 and no frames key, and the pages are
+  time points (record alignment_notes: slice labels t001xy01c2.tif, t002...; dimensionality 2D+t). The raw opens
+  as (97, 2000, 2000) uint16.'
+- 'label snippet trackmate-tracks-xml-zip-tiff-movie-points-i1585 in place of the draft''s
+  tiff-frame-files-track-xml-points-i1273, which takes a TIFF file per frame: this one takes the track document
+  and the one multi-page movie, both deflated zip members. Its urls are the document and the movie it was made
+  on; of the movie only the header is read (2.4 MB fetched at open, the 776 MB member is not staged), for the
+  grid (97, 2000, 2000). No params.'
+- 'frames: the detection''s t is the 0-based page of the movie, so label frame i is raw frame i. Measured on the
+  pixels (snippet README): the raw under the marks of label frame t is 3132, 3121, 3054 and 2890 in raw frames
+  t = 0, 1, 2 and 6, against 2381 to 2574 in the frames before and after and a frame mean near 1000.'
+- 'origin left out: the positions are pixels of the whole movie. The document''s x and y span 0..1999 on a frame
+  of 2000 x 2000, the marks sit on the nuclei (above), the intensity centroid around a detection is within 0.03
+  pixel of it, and with x and y exchanged or with the document of tissue 02 the marks sit on the frame mean.'
+- 'pairing NN_Tracks.xml with NN.tif of the same cell line, per the record''s alignment_notes; the snippet
+  refuses a document whose number is not the movie''s. One pair is bound, the record''s sample. The other 16
+  MDA-MB-231 pairs are bound the same way (their documents: t 0..96, x and y 0..1999).'
+- 'NOT to be bound the same way without a person''s check: the HUVEC documents (XML_HUVEC_0p8) count from the
+  corner of a 1300 x 1300 crop whose place in the movie no file states (the snippet refuses them without
+  params.origin; measured at about row 624, column 625 for 03 and row 1650, column 1613 for 01), and the one
+  MDCK bulk pair measured (01) fits its movie 48 rows up and 24 columns right of where its positions are written,
+  which the snippet cannot see. Details in the snippet README.'
+- 'segmentation_type instance: a marked pixel holds the 1-based place of its <particle> in the document, the
+  same on every frame of the track; 0 is no detection. 17 of the 150,596 detections fall on a pixel that
+  another particle has in that frame; the first in the document keeps it.'
+- 'label_key auto_pred-cell-points, kept from the draft: annotations.source automatic (TrackMate v6.0.1); the
+  record calls the XMLs cell trajectories; positions without an extent -> points. The detections are of the
+  NucBlue nuclei.'
+- 'expected smoke warning: "label 0: dtype uint32 is not the record''s [unknown]". The record describes the
+  documents as a tracks table of unknown dtype; the marked numbers are uint32.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

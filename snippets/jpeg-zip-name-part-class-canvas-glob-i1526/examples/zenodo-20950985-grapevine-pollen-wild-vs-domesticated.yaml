@@ -1,0 +1,87 @@
+record: zenodo-20950985-grapevine-pollen-wild-vs-domesticated
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 93336c6aba651c55070ef5cf56af6f31b15e6eb4
+raw:
+# raw 0: dataset 1, the 4920 focus-stacked composites (one per pollen grain), one per z plane in the centre of a
+# 476 x 484 canvas, zyx (4920, 476, 484) uint8
+- snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+  urls:
+  - https://zenodo.org/records/20950985/files/IMAGES.zip
+  params:
+    glob: IMAGES/Dataset_grapevine_1pollen1image/*/*.jpg
+    canvas: [476, 484]
+    count: 4920
+# raw 1: dataset 2, the 19680 single focal planes (the 4 most in-focus of each grain), zyx (19680, 472, 472) uint8
+- snippet: jpeg-zip-grey-canvas-glob-krokicki-91
+  urls:
+  - https://zenodo.org/records/20950985/files/IMAGES.zip
+  params:
+    glob: IMAGES/Dataset_grapevine_1pollen4images/*/*/*_z*.jpg
+    canvas: [472, 472]
+    count: 19680
+labels:
+# label 0: wild or domesticated on the composites: 1 = wild, 2 = domesticated on the pixels of a picture, 0 on the
+# fill around it. The class is the file name up to its first '_'
+- snippet: jpeg-zip-name-part-class-canvas-glob-i1526
+  urls:
+  - https://zenodo.org/records/20950985/files/IMAGES.zip
+  params:
+    glob: IMAGES/Dataset_grapevine_1pollen1image/*/*.jpg
+    canvas: [476, 484]
+    count: 4920
+    level: 0
+    separator: _
+    classes: {wild: 1, domesticated: 2}
+  pairs_with: 0
+  label_key: manual_gt-pollen-semantic
+  segmentation_type: semantic
+# label 1: the same on the single focal planes
+- snippet: jpeg-zip-name-part-class-canvas-glob-i1526
+  urls:
+  - https://zenodo.org/records/20950985/files/IMAGES.zip
+  params:
+    glob: IMAGES/Dataset_grapevine_1pollen4images/*/*/*_z*.jpg
+    canvas: [472, 472]
+    count: 19680
+    level: 0
+    separator: _
+    classes: {wild: 1, domesticated: 2}
+  pairs_with: 1
+  label_key: manual_gt-pollen-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw (unchanged from the draft): raw 0 = dataset 1 (one focus-stacked composite per grain), raw 1 = dataset 2
+  (four in-focus planes per grain), the record''s two raw arrays; both in IMAGES.zip, the record''s download_url.
+  jpeg-zip-grey-canvas-glob-krokicki-91 because the record says 8-bit greyscale JPEGs of varying size (shape_varies:
+  true)'
+- 'canvas [476, 484] for raw 0: the raw snippet''s error measured the 4920 images as 178 to 476 high and 188 to 484
+  wide and gave it as the smallest canvas that holds them all. canvas [472, 472] for raw 1: the 19680 images are 172
+  to 472 high and 180 to 472 wide. The label snippet read the same frame headers and found the same ranges'
+- 'count 4920 and 19680, on each raw and on its label: the numbers of pictures each glob matches (the record''s
+  layout counts), pinned so that a changed zip fails at open instead of shifting z'
+- 'label snippet jpeg-zip-name-part-class-canvas-glob-i1526 where the draft''s csv-folder-class-png-zip-canvas-glob-i1095
+  does not open (it reads PNG headers, and the pictures are JPEGs): each label takes its raw''s zip url, glob, canvas
+  and count, so its planes are the raw''s planes, the same members in the same order (sorted by name as strings), the
+  class id on the h x w rectangle a picture occupies in the centre of its plane (from row (H - h) // 2 and column
+  (W - w) // 2, h and w from the JPEG frame header), 0 on the fill around it. Compared with the raw snippet on the
+  real zip while the snippet was written: the same member on every plane of both arrays, and on 30 planes of each
+  (the first, the last, the tallest, the widest, the smallest and 24 at random) the label''s rectangle is the
+  rectangle the raw puts the picture in'
+- 'level 0 and separator _ (field 0, the default) on both labels: the record says the class is the file-name prefix
+  of every image (<class>_VASSAL_N<id>_<slide>_fovn_<n>_bbox_<x>_<y>_<w>_<h>.jpg, and <grain stem>_z<k>.jpg in
+  dataset 2, whose grain stem starts the same way). The snippet''s error without level lists, for level 0 cut at
+  ''_'', field 0 as ''domesticated'' (x2460) and ''wild'' (x2460) in dataset 1 (x9840 each in dataset 2). The
+  class folder would serve as well and gives the same class on every plane (level 1 in dataset 1, level 2 in
+  dataset 2, where the folder that holds a picture is the grain''s own; both compared over all 4920 and 19680
+  planes); the file name is taken because one setting then serves both arrays'
+- 'classes {wild: 1, domesticated: 2}: the record''s class order (W = wild, D = domesticated), from 1, since 0 is
+  the fill around a picture. The split CSVs (image_path, species W/D, individual) hold the same class per image,
+  each for one split of one fold only, and are not read'
+- 'label_key manual_gt-pollen-semantic (the draft''s): annotations.source manual; the labelled object is the pollen
+  grain; class ids are semantic. A label here says which class a picture is, not where the grain is in it: every
+  pixel of a crop has the crop''s id'
+- 'z is the picture, not a depth: in raw 1 the four planes of a grain follow each other in name order (z10 before
+  z2 as strings), as the raw snippet orders them, and its label follows the same order'
+- 'voxel size: both snippets report None (a JPEG header states none); the record gives 103.17 nm from the README'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

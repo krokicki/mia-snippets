@@ -1,0 +1,64 @@
+record: zenodo-20717567-bc-multiset-breast-nuclei
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 0b02fe8a98aad9a36f1d11f0ddafdf72acc55975
+raw:
+# raw 0: every H&E patch of the four folds, one PNG per z plane, R, G, B as c
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/20717567/files/BC-MultiSet-50.zip
+  params:
+    glob: BC-MultiSet-50/fold[1-4]/images/*.png
+labels:
+# label 0: the nucleus instance ids of each patch, key inst_map of its label file
+- snippet: npy-pickled-dict-key-planes-zip-glob-i1477
+  urls:
+  - https://zenodo.org/records/20717567/files/BC-MultiSet-50.zip::BC-MultiSet-50/fold[1-4]/labels/*.npy
+  params:
+    key: inst_map
+    pictures: BC-MultiSet-50/fold[1-4]/images/*.png
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+# label 1: the class id of each nucleus pixel, key type_map of the same files
+- snippet: npy-pickled-dict-key-planes-zip-glob-i1477
+  urls:
+  - https://zenodo.org/records/20717567/files/BC-MultiSet-50.zip::BC-MultiSet-50/fold[1-4]/labels/*.npy
+  params:
+    key: type_map
+    pictures: BC-MultiSet-50/fold[1-4]/images/*.png
+  pairs_with: 0
+  label_key: manual_gt-nucleus-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: jpeg-png-zip-rgb-glob over the zip with glob BC-MultiSet-50/fold[1-4]/images/*.png (the record''s
+  path_pattern), not the draft''s one PNG: the dataset is 5,591 patches (fold1 1,500, fold2 1,386, fold3 1,554,
+  fold4 1,151 in the zip''s directory), all 256x256 RGB uint8 (record), so they are one array, a patch per z
+  plane with R, G, B as c. The match agent''s smoke opened it as zcyx [5591, 3, 256, 256]'
+- 'labels: npy-pickled-dict-key-planes-zip-glob-i1477, written for these files, instead of the draft''s
+  cellpose-seg-npy-zip-member-krokicki-273. Each BC-MultiSet-50/fold<n>/labels/<stem>.npy is a .npy object
+  array holding a pickled dict; the Cellpose reader takes one file per array, which would be 11,182 label
+  entries. This snippet reads one key of every file the glob names as zyx, a file per plane, without
+  unpickling'
+- 'label urls: the member glob BC-MultiSet-50/fold[1-4]/labels/*.npy of the raw''s zip url (the record''s
+  path_pattern): 5,591 files, sorted by member name'
+- 'key inst_map (label 0) and type_map (label 1): bound without a key, the snippet lists what the first file
+  holds: ''inst_map'' (int32 array 256x256), ''type_map'' (int32 array 256x256). Both are the patch''s height and
+  width; each is its own label entry over the same files, and a file is fetched once for both'
+- 'pictures BC-MultiSet-50/fold[1-4]/images/*.png on both labels: the raw''s glob. The record''s pairing rule is
+  labels/<stem>.npy with images/<stem>.png in the same fold; with pictures the snippet checks at open, from the
+  zip''s directory, that the 5,591 pictures and the 5,591 label files, each sorted by member name, have the same
+  file stems in the same order, so plane k of each label is the file of plane k of the raw. It holds: open
+  passes. Outlines of inst_map drawn over the picture of the same plane follow the nuclei on planes 0, 2886 and
+  5590'
+- 'every label member is 524,733 bytes uncompressed in the zip''s directory (two 256x256 int32 maps and 445
+  bytes of header and opcodes), so no file holds a map of another shape or dtype than the first, which is all
+  that open reads; the three planes above equal an independent static parse of their files'
+- 'smoke warns that the labels'' dtype int32 is not the record''s (unknown): the record could not look into
+  the pickled files; int32 is what they hold'
+- 'label_key and segmentation_type (from the draft): annotations.source manual -> manual_gt; per-nucleus
+  annotations -> nucleus; inst_map holds one id per nucleus, 0 background -> instance; type_map holds the class
+  id of each nucleus pixel, 0 background -> semantic. Which of the class ids 1 to 3 is which cell type the
+  record does not say (class_weights.txt gives 4 unnamed pixel classes); the key does not depend on it'
+- 'voxel size: none from the files (a PNG without calibration, a dict of arrays); the record''s is null'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

@@ -1,0 +1,49 @@
+record: zenodo-7802211-liver-lipid-droplets-he
+record_commit: 9a1d1a8d94ceafb4948d5c9755d79fcb558e8198
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+raw:
+- snippet: nifti-channel-files-zip-glob-i1617
+  urls:
+  - https://zenodo.org/api/records/7802211/files/Corrected_Subset_B.zip/content::Corrected_Subset_B/imagesTs_subsetC_B/*.nii.gz
+  params: {}
+labels:
+- snippet: nifti-volumes-z-run-zip-glob-i861
+  urls:
+  - https://zenodo.org/api/records/7802211/files/Corrected_Subset_B.zip/content::Corrected_Subset_B/labelsTs_subsetC_B/*.nii.gz
+  params: {}
+  pairs_with: 0
+  label_key: unknown-lipid_droplet-semantic
+  segmentation_type: binary
+reasons:
+- 'Raw through nifti-channel-files-zip-glob-i1617: imagesTs_subsetC_B/ holds 2100 members FDS_<6 digits>_<cccc>.nii.gz,
+  one single-plane NIfTI (dim [256, 256, 1], uint32, gzip) per colour channel of each of 700 patches, nnU-Net
+  style. The snippet groups them by case and gives zcyx (700, 3, 256, 256): one patch per z plane, c 0, 1, 2 the
+  suffixes 0000, 0001, 0002. nifti-volumes-z-run-zip-glob-i861 lays the same files along z as (2100, 256, 256),
+  which the label of 700 planes does not match, and its glob over *_0000 alone is the red channel only.'
+- 'c is red, green, blue: the deposit''s README.md, section ''Corrected Subset B'', says the patches are ''split
+  into color channels (indicated by suffix 0000, 0001, and 0002 for red, green, and blue, respectively)''. Over
+  all files the channel means are 217.5, 191.9, 216.8 (green lowest, as in H&E), and c 0, 1, 2 shown as RGB is
+  pink and purple tissue.'
+- 'The raw glob is the folder''s *.nii.gz with no params: the zip''s listing shows every one of its 2100 files
+  is a channel file, and every case has exactly the channels 0000, 0001 and 0002 (the snippet raises otherwise).'
+- 'Label: labelsTs_subsetC_B/FDS_<n>.nii.gz through nifti-volumes-z-run-zip-glob-i861, zyx (700, 256, 256), one
+  file per plane in name order. The raw''s cases come in the order of their case file names FDS_<n>.nii.gz, and
+  the listing shows the 700 raw case names equal the 700 label names (FDS_000000 to FDS_000699), so label plane
+  i is the label of raw plane i (nnU-Net naming, record alignment_notes). Checked on every plane against a
+  separate decoding of the downloaded zip: raw plane k is the three channel files of case k and label plane k
+  its label file.'
+- 'dtype uint32 as stored, the record''s dtype. The files hold 8-bit values (the largest value in the 2100 files
+  is 255), but the snippet presents the stored type.'
+- 'No voxel size: the raw has params {} (voxel_size_from_header not set), so its voxel_size_nm is None. Every
+  header says pixdim 1, 1, 1 with the unit mm, a writer''s default for a 2D image and not the pixel size; record
+  voxel_size_nm is null. The label array read by i861 does report that 1 mm from its header; the harness takes
+  a crop''s and a stage''s voxel size from the raw array, so it is not presented as the pixel size.'
+- 'segmentation_type binary and class lipid_droplet: the 700 label files hold only the values 0 and 1 (all
+  decoded), and the match agent''s draft reports 34 to 129 connected components for id 1 on 8 planes; README:
+  ''Manually corrected masks of lipid vacuoles''. 463 of the 700 label planes have no labelled pixel.'
+- 'label_key provenance ''unknown'': taken from the match agent''s draft, which says the record''s
+  annotations.source is ''mixed'' and the key rule maps that to unknown.'
+- 'Labels_Dataset_A.zip / Labels_Dataset_B.zip WSI masks left unbound: their whole-slide images are in other
+  deposits (FAIRDOMhub, 10.5281/zenodo.4738561), so this record has no raw to pair them with.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

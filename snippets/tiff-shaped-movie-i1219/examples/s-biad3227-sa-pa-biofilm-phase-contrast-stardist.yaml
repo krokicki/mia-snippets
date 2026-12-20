@@ -1,0 +1,48 @@
+record: s-biad3227-sa-pa-biofilm-phase-contrast-stardist
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-shaped-movie-i1219
+  params:
+    axes: tyx
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/227/S-BIAD3227/Files/ToleranceAssay/2_wt/replicate_3/pos8/20250528_pos8_phase_cropped.tif
+- snippet: tiff-shaped-movie-i1219
+  params:
+    axes: tyx
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/227/S-BIAD3227/Files/PAReporter/S2_wt-pSEVA/replicate_1/pos2/20230629_pSEVA_pos2_phase_cropped.tif
+labels:
+- snippet: tiff-shaped-movie-i1219
+  params:
+    axes: tyx
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/227/S-BIAD3227/Files/Annotations_segmentations/ToleranceAssay_annotations/2_wt/replicate_3/pos8/20250528_pos8_phase_segmentation-labels.tif
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+- snippet: tiff-shaped-movie-i1219
+  params:
+    axes: tyx
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/227/S-BIAD3227/Files/Annotations_segmentations/PAReporter_annotations/S2_wt-pSEVA/replicate_1/pos2/20230629_pSEVA_pos2_phase_segmentation-labels.tif
+  pairs_with: 1
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+reasons:
+- 'axes tyx, every array: the files are tifffile shaped stacks whose description names no axes ({"shape": [266,
+  705, 753]} for ToleranceAssay 2_wt replicate_3 pos8, raw and label alike; uint16 pages of 705x753 stored raw),
+  and the record says the pages are time points (technical.arrays axes tyx, imaging.dimensionality 2D+t, "Time-lapse
+  tiff stacks"). The record has time, so each movie is one array with a t axis, every frame in it: frame i is
+  page i of the file, and frame i of a label file is frame i of its raw (the MIDAP tables'' frame_number).'
+- 'raw 1 and its label, axes tyx for a stated shape of two numbers: the PAReporter positions are a single frame
+  ({"shape": [407, 438]}, one page), which the snippet presents as a movie of one frame, [1, 407, 438], so that
+  every array of the record has the same axes.'
+- 'One raw per position: the positions are cut to their own growth chamber (record shape_varies: 705x753 and
+  407x438 here) and have their own number of frames, so no two of them are one array. This example binds two of
+  the 598 label/raw pairs, a movie of 266 frames and a single frame.'
+- 'Each label pairs with the cropped phase image of the same position: the record''s alignment_notes map <folder>/<name>_phase_cropped.tif
+  to Annotations_segmentations/<component>_annotations/<folder>/<name>_phase_segmentation-labels.tif; both files
+  of a pair state the same shape.'
+- 'label_key auto_pred-cell-instance, segmentation_type instance: the masks are StarDist output (automatic), they
+  mark bacterial cells, and the record gives their encoding as instance-ids, uint16 with 0 as background.'

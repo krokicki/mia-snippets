@@ -1,0 +1,48 @@
+record: zenodo-4515768-volpy-voltage-imaging-neuron-masks
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 0794c6620b41b4e462441b2e7b742d0304c19166
+raw:
+- snippet: tiff-movie-imagej-roi-zip-member-lazy-i1494
+  urls:
+  - https://zenodo.org/records/4515768/files/voltage_HPC.zip::HPC.38.03/HPC.38.03.tif
+  params:
+    pages: t
+labels:
+- snippet: tiff-movie-imagej-roi-zip-member-lazy-i1494
+  urls:
+  - https://zenodo.org/records/4515768/files/voltage_HPC.zip::HPC.38.03/HPC.38.03_ROI.zip
+  - https://zenodo.org/records/4515768/files/voltage_HPC.zip::HPC.38.03/HPC.38.03.tif
+  params:
+    pages: t
+  pairs_with: 0
+  label_key: manual_gt-neuron-instance
+  segmentation_type: instance
+reasons:
+- 'snippet tiff-movie-imagej-roi-zip-member-lazy-i1494 for raw and label: the record is 2D+t (arrays tyx,
+  HPC.38.03 20000x128x88 float32), so each movie is one array with a t axis. The movie is a deflated member
+  of 907 MB in a zip of 17.5 GB and is read in place, never staged; tiff-multipage-zip-glob-lazy-i1142 reads it
+  the same way but presents the frames as z, and imagej-roi-zip-tiff-grid fills the ROI zip as one yx plane,
+  which does not have the movie''s extent.'
+- 'raw, pages: t: the TIFF is a BigTIFF written by tifffile whose description {"shape": [20000, 128, 88]} names
+  no axes, so the binding says what the pages are. They are the frames of one movie, one page per frame (record
+  technical.arrays alignment_notes: motion-corrected movie per the Readme; axes tyx). Frame i is page i of the
+  file; there is one file per movie, so no order comes from names.'
+- 'label urls: the ROI zip HPC.38.03/HPC.38.03_ROI.zip and its movie HPC.38.03/HPC.38.03.tif, the pair the
+  record gives (<name>_ROI.zip next to <name>.tif, read upstream with dims = movie height, width). An .roi
+  holds coordinates only: the snippet reads the movie''s first IFD for the 128 x 88 grid and the 20000 frames and
+  none of its pixels. pages: t for the same reason as the raw.'
+- 'label on every frame: the ROIs are the outlines of neurons, which hold for the whole motion-corrected movie
+  (Cell Magic Wand contours drawn on summary images, consensus of three annotators), so the same filled plane
+  is presented at each t and the label is tyx [20000, 128, 88] like its raw. The slice position in the .roi
+  headers (1 or 2) is a plane of the summary stack and is ignored.'
+- 'label_key manual_gt-neuron-instance, segmentation_type instance: annotations are manual, class neuron from
+  the record''s classes, polygons filled as instance ids; an id is the ROI''s 1-based position in the ROI zip''s
+  directory (1 to 5 here). Filled by ImageJ''s rule (a pixel whose centre the outline encloses), which differs
+  from caiman''s nf_read_roi_zip on outline pixels only; no two of the five ROIs overlap.'
+- 'voxel size: none in the binding and none from the snippet; the TIFF''s resolution tags are 1.0 without a
+  unit and the record found none.'
+- 'only HPC.38.03 of the 24 movies is bound here; the others are <name>/<name>.tif + <name>/<name>_ROI.zip in
+  voltage_L1.zip, voltage_HPC.zip and voltage_TEG.zip, one raw and one label each, bound the same way. They were
+  not opened here.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

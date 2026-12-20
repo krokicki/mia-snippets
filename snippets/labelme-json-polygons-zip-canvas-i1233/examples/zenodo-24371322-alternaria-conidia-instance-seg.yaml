@@ -1,0 +1,64 @@
+record: zenodo-24371322-alternaria-conidia-instance-seg
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # raw 0: A. alternata, all 146 JPEGs (86 sizes) on the canvas that holds the largest
+  - snippet: jpeg-png-zip-sizes-glob-i565
+    urls: ["https://zenodo.org/api/records/24371322/files/alternaria_alternata.zip/content"]
+    params: {glob: "alternaria_alternata/images/*.[jJ][pP][gG]", canvas: [2827, 2826]}
+  # raw 1 to 4: H. werneckii, 87 JPEGs of four sizes, one array per size: 47 + 20 + 12 + 8
+  - snippet: jpeg-png-zip-sizes-glob-i565
+    urls: ["https://zenodo.org/api/records/24371322/files/hortaea_werneckii.zip/content"]
+    params: {glob: "hortaea_werneckii/images/*.jpg", size: [4080, 3072], staged: true}
+  - snippet: jpeg-png-zip-sizes-glob-i565
+    urls: ["https://zenodo.org/api/records/24371322/files/hortaea_werneckii.zip/content"]
+    params: {glob: "hortaea_werneckii/images/*.jpg", size: [1600, 1200], staged: true}
+  - snippet: jpeg-png-zip-sizes-glob-i565
+    urls: ["https://zenodo.org/api/records/24371322/files/hortaea_werneckii.zip/content"]
+    params: {glob: "hortaea_werneckii/images/*.jpg", size: [8160, 6144], staged: true}
+  - snippet: jpeg-png-zip-sizes-glob-i565
+    urls: ["https://zenodo.org/api/records/24371322/files/hortaea_werneckii.zip/content"]
+    params: {glob: "hortaea_werneckii/images/*.jpg", size: [1280, 960], staged: true}
+labels:
+  - snippet: labelme-json-polygons-zip-canvas-i1233
+    urls: ["https://zenodo.org/api/records/24371322/files/alternaria_alternata.zip/content"]
+    params: {glob: "alternaria_alternata/images/*.[jJ][pP][gG]", canvas: [2827, 2826], ids: instance}
+    pairs_with: 0
+    label_key: manual_gt-conidia-instance
+    segmentation_type: instance
+  - snippet: labelme-json-polygons-zip-canvas-i1233
+    urls: ["https://zenodo.org/api/records/24371322/files/hortaea_werneckii.zip/content"]
+    params: {glob: "hortaea_werneckii/images/*.jpg", size: [4080, 3072], staged: true, ids: instance}
+    pairs_with: 1
+    label_key: manual_gt-conidia-instance
+    segmentation_type: instance
+  - snippet: labelme-json-polygons-zip-canvas-i1233
+    urls: ["https://zenodo.org/api/records/24371322/files/hortaea_werneckii.zip/content"]
+    params: {glob: "hortaea_werneckii/images/*.jpg", size: [1600, 1200], staged: true, ids: instance}
+    pairs_with: 2
+    label_key: manual_gt-conidia-instance
+    segmentation_type: instance
+  - snippet: labelme-json-polygons-zip-canvas-i1233
+    urls: ["https://zenodo.org/api/records/24371322/files/hortaea_werneckii.zip/content"]
+    params: {glob: "hortaea_werneckii/images/*.jpg", size: [8160, 6144], staged: true, ids: instance}
+    pairs_with: 3
+    label_key: manual_gt-conidia-instance
+    segmentation_type: instance
+  - snippet: labelme-json-polygons-zip-canvas-i1233
+    urls: ["https://zenodo.org/api/records/24371322/files/hortaea_werneckii.zip/content"]
+    params: {glob: "hortaea_werneckii/images/*.jpg", size: [1280, 960], staged: true, ids: instance}
+    pairs_with: 4
+    label_key: manual_gt-conidia-instance
+    segmentation_type: instance
+reasons:
+  - "urls: record data.download_url (alternaria_alternata.zip) and, as the issue asks, hortaea_werneckii.zip of the same Zenodo record (record layout tree; https://zenodo.org/api/records/24371322/files/hortaea_werneckii.zip/content). Each zip holds images/<stem>.jpg or .JPG beside images/<stem>.json: 146 pairs in A. alternata (99 .jpg, 47 .JPG), 87 in H. werneckii, every member deflated, no image without a JSON and no JSON without an image (the zips' directories)."
+  - "raw 0, jpeg-png-zip-sizes-glob-i565 with glob alternaria_alternata/images/*.[jJ][pP][gG] and canvas [2827, 2826] (the draft, unchanged): the 146 JPEGs have 86 different sizes ([1600, 1200] has 39, no other size more than 3), too many for one array per size; that snippet's own error names the canvas that holds them all, [2827, 2826], of which 29% is fill. Each image sits unchanged in the centre of its plane with 0 around it."
+  - "raw 1 to 4, jpeg-png-zip-sizes-glob-i565 with glob hortaea_werneckii/images/*.jpg and one array per size, not the one canvas the issue suggests: the 87 JPEGs have only four sizes (the same snippet's error without size or canvas: [4080, 3072] has 47, [1600, 1200] has 20, [8160, 6144] has 12, [1280, 960] has 8; 47 + 20 + 12 + 8 = 87, every image in exactly one array), and the canvas that holds them all, [8160, 6144], would be 72% fill. With size a plane is exactly its file and nothing is added."
+  - "labels, labelme-json-polygons-zip-canvas-i1233 instead of the draft's labelme-json-polygons-rectangles-i545, which paints each file on its own imageHeight x imageWidth and has no canvas or size param. Each label has its raw's urls, glob and canvas or size verbatim: the snippet matches the images with the glob, sorts them by member name as the raw's snippet does and chooses them by their headers as it does, and fills plane i from the JSON that has image i's name with the extension .json. So label plane i is the annotation of raw plane i, on the same plane: with canvas, the shapes are moved with their image to row (2827 - h) // 2 and column (2826 - w) // 2."
+  - "The files, all 233 read while testing: imageHeight x imageWidth equals the size in the JPEG's frame header in every one, imagePath is the JPEG's name in every one, and no JPEG has an EXIF orientation other than 1 (one A. alternata file states 1, the others none), so the shapes are in the stored pixels' coordinates, which is what the raw snippet gives. The snippet checks the size and the orientation again for every plane it reads. imageData is null in every file (the JSONs are 4.7 to 353 KB)."
+  - "ids instance (the snippet's default, stated because it decides the label): record annotation type instance-segmentation, one polygon per conidium. Every one of the 35,821 shapes (24,686 in A. alternata, 17 to 693 per file; 11,135 in H. werneckii, 16 to 368 per file) is a shape_type polygon with label 'conidia' and no group_id; ids are a shape's 1-based number in its file and restart in every plane. No classes param: one class, painted as instances."
+  - "label_key manual_gt-conidia-instance (the draft's) on all five labels: annotations.source manual -> manual_gt; class conidia from the record's label classes and the files' one label; instance ids -> instance."
+  - "staged true on the H. werneckii arrays, raw and label: size needs the header of every matched image, by range one request and one 1 MiB block per file on a host that limits requests, where the JPEGs are 0.05 to 14.6 MB each; the zip is 303,188,546 bytes, well under the byte cap, and is fetched once for the eight arrays. Not on the A. alternata pair: with canvas alone both snippets read the zip's directory at open and a plane's files when it is read."
+  - "Not bound: colletotrichum_siamense.zip and neopestalotiopsis.zip (59 and 83 pairs, 640x640 Roboflow exports taken from the TgFC dataset, few-shot targets) which the issue does not ask for, and lasiodiplodia.zip, which holds annotations without images."
+  - "Voxel size left as the record's null: a LabelMe file states none, the JPEGs' density is a print size, and the record found no calibration (smartphone eyepiece capture)."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

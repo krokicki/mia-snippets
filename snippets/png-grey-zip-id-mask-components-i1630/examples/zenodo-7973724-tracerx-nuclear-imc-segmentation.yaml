@@ -1,0 +1,90 @@
+record: zenodo-7973724-tracerx-nuclear-imc-segmentation
+record_commit: 9a1d1a8d94ceafb4948d5c9755d79fcb558e8198
+snippets_commit: 6441fd26cd2dcebf223a650a247932c398e91530
+raw:
+- snippet: png-grey-zip-id-mask-components-i1630
+  urls:
+  - https://zenodo.org/records/7973724/files/TRACERx_NISD.zip
+  params:
+    glob: TRACERx_NISD/images/*.png
+labels:
+- snippet: png-grey-zip-id-mask-components-i1630
+  urls:
+  - https://zenodo.org/records/7973724/files/TRACERx_NISD.zip
+  params:
+    glob: TRACERx_NISD/16bit/*.png
+    pictures: TRACERx_NISD/images/*.png
+    components: true
+  pairs_with: 0
+  label_key: manual_gt-nucleus-instance
+  segmentation_type: instance
+- snippet: png-grey-zip-id-mask-components-i1630
+  urls:
+  - https://zenodo.org/records/7973724/files/TRACERx_NISD.zip
+  params:
+    glob: TRACERx_NISD/edge_weighted_nuc/*.png
+    pictures: TRACERx_NISD/images/*.png
+    values:
+    - 0
+    - 255
+  pairs_with: 0
+  label_key: manual_gt-nucleus-semantic
+  segmentation_type: binary
+- snippet: png-grey-zip-id-mask-components-i1630
+  urls:
+  - https://zenodo.org/records/7973724/files/TRACERx_NISD.zip
+  params:
+    glob: TRACERx_NISD/com/*.png
+    pictures: TRACERx_NISD/images/*.png
+    values:
+    - 0
+    - 255
+  pairs_with: 0
+  label_key: manual_gt-nucleus_centre_of_mass-semantic
+  segmentation_type: binary
+- snippet: png-grey-zip-id-mask-components-i1630
+  urls:
+  - https://zenodo.org/records/7973724/files/TRACERx_NISD.zip
+  params:
+    glob: TRACERx_NISD/boundaries/*.png
+    pictures: TRACERx_NISD/images/*.png
+    values:
+    - 0
+    - 255
+  pairs_with: 0
+  label_key: manual_gt-nucleus_boundary-semantic
+  segmentation_type: binary
+reasons:
+- One snippet (png-grey-zip-id-mask-components-i1630) for the raw and all four labels,
+  so one plane order (base name, digit runs as numbers - roi_1_2_5 before roi_16_0_6)
+  holds for all five arrays; the five folders hold the same 116 file names, and with
+  `pictures` open checks that for each label.
+- 'No canvas param: the snippet reads every header at open and all 580 files are 256x256
+  grey PNGs. The raw is uint8 (all 116 images/ files have 8 bits), as the record says.'
+- 'pictures ''TRACERx_NISD/images/*.png'' on all four labels: open fails unless masks
+  and images have the same file names, and a mask of another size than its image raises
+  when read.'
+- 'components: true on 16bit/: its stored values are not one id per nucleus. The snippet''s
+  `values: []` listing says 651 different values (0..650) and that in 100 of the 116
+  files a value lies in several 4-connected components (most in P1_TMA005_R_20190619-roi_4_3_1.png:
+  255 values in 591 components); 108 files are 8-bit and hold at most 255 values. With
+  components: true every component of one stored value has its own id per plane (uint16,
+  at most 642 on a plane, 37,463 in all), and harness describe --binding reports one_component_ids
+  == ids on the planes it lists.'
+- 'Limit of that label, measured: nuclei that touch and share a stored value stay one
+  instance. Counted with the com/ centres (42,062 blobs; the paper has 41,962 nuclei):
+  in the 8 16-bit files 4 of 3,701 instances hold more than one centre, in the 108 8-bit
+  files 4,386 of 33,762 do (about 4,800 centres more than instances), about one nucleus in
+  nine. The 8-bit values are shared by nuclei that lie near each other (nearest same-valued
+  components 19.5 px apart at the median), not by nuclei 255 ids apart, so the record''s
+  note that ids wrap describes the count of values, not where they repeat.'
+- 'values [0, 255] for edge_weighted_nuc/, com/, boundaries/: the snippet''s `values:
+  []` listing gives exactly 0 and 255 in all 116 files of each folder (edge_weighted_nuc
+  0 in 5,787,504 px and 255 in 1,814,672 px; com 7,392,379 / 209,797; boundaries 7,308,115
+  / 294,061), record encoding binary. com/ marks nucleus centres, not whole nuclei,
+  and boundaries/ marks lines between touching nuclei (paper Methods via the record).'
+- 'label keys: annotations.source manual -> manual_gt; classes from the record (nuclear
+  material -> nucleus, nucleus centre of mass, boundary between touching nuclei);
+  binary -> semantic in the key; 16bit/ -> instance.'
+- Record's value_range [0, 255] for 16bit/ is from one sample; the 16-bit files store
+  values up to 650.

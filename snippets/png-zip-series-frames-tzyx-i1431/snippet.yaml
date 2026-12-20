@@ -1,0 +1,9 @@
+name: png-zip-series-frames-tzyx-i1431
+spec_version: 1
+summary: "Many 2D time series of one frame size, one grey PNG (8 or 16 bit) per frame, as ONE array tzyx: t the time point, z the series (one specimen each, not depth). The files are zip members chosen by glob ('<zip url>::250224_green_array*_*_*.png'), member urls or plain urls. A file's place is read from its name alone: the frame number is the last run of digits of the file name before its extension, compared as a number, and the series is the rest of the name; the series come along z in the order of their names, numbers compared as numbers (the opened array lists them as `series`, the frame numbers as `numbers`). Every series must have every frame number once and the numbers must be a run without a gap, so frame i is the same time point in every series: a series that lacks a frame is refused with the numbers it lacks, never presented with later frames moved up. Opening reads the zip's directory and one file's PNG header; a read fetches and decodes the files of the (t, z) planes asked for (access plane), each checked against that header. No params. Written for Zenodo 19373112 gastruloids.zip (1,028 gastruloids x 9 time points, tzyx [9, 1028, 128, 128] uint8). Supersedes nothing: png-zip-grey-glob-krokicki-92 (every file a z plane in name order) stays the reader of grey PNGs of a record without time."
+formats: [png]
+containers: [zip, http]
+params: {}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-19373112-gastruloid-euploid-aneuploid-timelapse]
+supersedes: null

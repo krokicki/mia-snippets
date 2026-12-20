@@ -1,0 +1,77 @@
+record: zenodo-23050464-uhcsdb-steel-sem-micrographs
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 8f83abbc60a2b1a4d0f0e3fc111a331ded52fccd
+raw:
+# raw 0: the 961 micrographs (915 TIFF, 46 PNG), one per z plane, zyx (961, 522, 645) uint8, ordered by the
+# number in the member name
+- snippet: tiff-png-grey-zip-csv-image-class-canvas-i1539
+  urls:
+  - https://zenodo.org/api/records/23050464/files/rydia001/UHCS_micrographs_mirror-release.zip/content
+  params:
+    glob: rydia001-UHCS_micrographs_mirror-570cbeb/micrographs/*
+    canvas: [522, 645]
+labels:
+# label 0: the primary microconstituent of each micrograph on every pixel of its plane, zyx (961, 522, 645) uint8
+# 1 = spheroidite, 2 = network, 3 = pearlite, 4 = martensite, 5 = pearlite+spheroidite, 6 = pearlite+widmanstatten,
+# 7 = spheroidite+widmanstatten
+- snippet: tiff-png-grey-zip-csv-image-class-canvas-i1539
+  urls:
+  - https://zenodo.org/api/records/23050464/files/rydia001/UHCS_micrographs_mirror-release.zip/content
+  - https://zenodo.org/api/records/23050464/files/rydia001/UHCS_micrographs_mirror-release.zip/content::rydia001-UHCS_micrographs_mirror-570cbeb/metadata.csv
+  params:
+    glob: rydia001-UHCS_micrographs_mirror-570cbeb/micrographs/*
+    canvas: [522, 645]
+    image_column: path
+    class_column: primary_microconstituent
+    classes:
+    - spheroidite
+    - network
+    - pearlite
+    - martensite
+    - pearlite+spheroidite
+    - pearlite+widmanstatten
+    - spheroidite+widmanstatten
+  pairs_with: 0
+  label_key: unknown-microconstituent-semantic
+  segmentation_type: semantic
+reasons:
+- 'One raw array and one label where the draft has two of each: the folder micrographs/ holds one set of 961
+  micrographs under one numbering, 915 as TIFF and 46 as PNG, and metadata.csv has one row for each of the 961.
+  Split by format, each half meets a table with rows for the other half, which
+  csv-image-class-tiff-zip-canvas-glob-i1071 and csv-image-class-png-zip-glob-i948 refuse (the draft''s last
+  reason). tiff-png-grey-zip-csv-image-class-canvas-i1539 reads both formats in one array and the table on the
+  same planes, so the table and the members are the same 961 pictures: the label opens with no row passed over
+  and no member without a row. The split by format is also no split of the data: the 46 PNGs are 38 spheroidite
+  and 8 network micrographs and hold none of the other five classes'
+- 'glob rydia001-UHCS_micrographs_mirror-570cbeb/micrographs/*: the snippet''s error without a glob lists the
+  folder with 46 .png and 915 .tif and nothing else, and the pattern ending in * takes both. Planes are ordered by
+  member name with digit runs as numbers (micrograph1.tif, micrograph2.tif, micrograph4.tif, ..., micrograph9.tif,
+  micrograph10.png), which here is the order of micrograph_id and of the table''s rows'
+- 'The PNGs as grey: all 46 are 8 bit palette PNGs whose palette is the 256-entry grey ramp (entry i = grey i, R =
+  G = B; checked in every file on a whole copy of the zip), so the grey of a pixel''s palette entry is its stored
+  index, and the planes are uint8 intensities like the TIFFs'' (uint8, one page, MINISBLACK, uncompressed). All
+  961 planes were compared with an independent decode of each member'
+- 'canvas [522, 645], given on both arrays: every one of the 961 pictures is 522 x 645 (every header read on a
+  whole copy of the zip; the snippet without canvas measures the same, as the two raws of the draft did), so the
+  canvas is the pictures'' own size and no plane has fill. Given, an open reads the zip''s directory and one
+  picture where measuring takes the 270 MB zip whole (the TIFFs keep their IFD after the pixels, so a header
+  costs its whole member); a picture that did not fit would raise when read'
+- 'image_column path: the snippet''s error without it lists path as the column of file names (961 distinct, e.g.
+  micrograph1.tif), as the record''s alignment_notes and the zip''s README say'
+- 'class_column primary_microconstituent: the record names it as the class of each micrograph. The other columns
+  of few values (detector, micron_bar, anneal conditions, cool_method) are imaging and processing metadata'
+- 'classes order (the draft''s): the record''s description order (spheroidite, network, pearlite, martensite),
+  then the mixtures. They are the 7 values the column holds: spheroidite 374 rows, network 212, pearlite 124,
+  martensite 36, pearlite+spheroidite 107, pearlite+widmanstatten 27, spheroidite+widmanstatten 81, which the
+  961 label planes were checked against'
+- 'label_key unknown-microconstituent-semantic, segmentation_type semantic (the draft''s): annotations.source is
+  unknown; a class id per micrograph. The label is the class of the whole picture, so every pixel of a plane
+  carries the id, the SEM data bar at the bottom of a micrograph included'
+- 'voxel size none: the record has null. The scale differs per micrograph (metadata.csv micron_bar /
+  micron_bar_px, 42 magnifications) and no file header carries it (XResolution 200/1 without a unit), and an
+  array has one grid'
+- 'The record lists two raw arrays, one per format (the TIFFs yx 522 x 645 uint8, the PNGs not sampled); the one
+  array here is zyx with a plane per file of either. smoke warns that the label''s uint8 is not the record''s
+  dtype, which the record gives as unknown for the CSV'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

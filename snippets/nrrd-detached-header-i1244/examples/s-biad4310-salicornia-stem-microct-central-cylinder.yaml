@@ -1,0 +1,68 @@
+record: s-biad4310-salicornia-stem-microct-central-cylinder
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: nrrd-detached-header-i1244
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/images/C-0/C-0.nhdr
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/images/C-0/C-0.vol
+  params:
+    spacing_unit: mm
+- snippet: nrrd-detached-header-i1244
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/images/C-1000/C-1000.nhdr
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/images/C-1000/C-1000.vol
+  params:
+    spacing_unit: mm
+- snippet: nrrd-detached-header-i1244
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/images/I-0/I-0.nhdr
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/images/I-0/I-0.vol
+  params:
+    spacing_unit: mm
+- snippet: nrrd-detached-header-i1244
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/images/I-1000/I-1000.nhdr
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/images/I-1000/I-1000.vol
+  params:
+    spacing_unit: mm
+labels:
+- snippet: nrrd-zip-member-i717
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/annotations/C-0_cc_mask.nrrd
+  params: {}
+  pairs_with: 0
+  label_key: unknown-central_cylinder-semantic
+  segmentation_type: binary
+- snippet: nrrd-zip-member-i717
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/annotations/C-1000_cc_mask.nrrd
+  params: {}
+  pairs_with: 1
+  label_key: unknown-central_cylinder-semantic
+  segmentation_type: binary
+- snippet: nrrd-zip-member-i717
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/annotations/I-0_cc_mask.nrrd
+  params: {}
+  pairs_with: 2
+  label_key: unknown-central_cylinder-semantic
+  segmentation_type: binary
+- snippet: nrrd-zip-member-i717
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/310/S-BIAD4310/Files/annotations/I-1000_cc_mask.nrrd
+  params: {}
+  pairs_with: 3
+  label_key: unknown-central_cylinder-semantic
+  segmentation_type: binary
+reasons:
+- "nrrd-detached-header-i1244 for the raws, in place of the draft's nrrd-zip-member-i717, which refuses a detached header: each <s>.nhdr (NRRD0004, unsigned short, little endian, raw, no blank line ending it) names its data file <s>.vol, a raw block of 1.06 to 4.04 GB that the snippet reads by range, the rows a crop asks for. Smoke passes: raw and label shapes C-0 [1002, 803, 660], C-1000 [985, 1079, 884], I-0 [1000, 900, 900], I-1000 [800, 1590, 1590], 15 MB fetched"
+- "two urls per raw, the header and its .vol, where the draft had the header alone: the snippet finds <s>.vol beside the header by itself (data file: <s>.vol), but the harness records validators for the urls a binding names, and the voxels are in the .vol. With both urls the crops' provenance holds the .vol's ETag, Last-Modified and size (crop.json of a test crop: C-0.nhdr 163 bytes and C-0.vol 1062079920 bytes)"
+- "spacing_unit mm: the headers state spacings 0.0025 (0.00250000064 to 0.00250002788) and no units field, and NRRD has no default unit. The record's imaging.voxel_size_nm is 2500 on every axis, which is 0.0025 mm. The arrays then report 2500.0006 to 2500.0279 nm"
+- "raw is the .nhdr/.vol volume, not the 8-bit TIFF: the masks are on the .vol grid (C-0 mask header sizes 660 803 1002 = C-0.nhdr sizes; record: 'voxel grid identical to the source image'), while the TIFFs are smaller in three of four samples (issue: C-0 (1002, 802, 660), C-1000 (984, 1078, 884), I-1000 (800, 1588, 1588); only I-0 (1000, 900, 900) agrees). Measured on C-0: plane 501 of the .vol correlates with page 501 of the TIFF at 0.9998 on rows 0 to 801, so that TIFF lacks the last row; for C-1000 and I-1000 nothing states what is cut and it was not measured"
+- "values and orientation of the raws, measured: .vol plane against the 8-bit TIFF page of the same index, C-0 plane 501 r = 0.9998 as stored, 0.005 with y flipped, 0.007 with x flipped, 0.39 and 0.37 with the neighbouring pages; I-0 plane 500 r = 0.9997, 0.009 with y and x exchanged. So sizes nx ny nz are zyx (nz, ny, nx) with no flip, and the bytes are little endian uint16 as the header says"
+- "raw dtype uint16, not the record's uint8 (smoke's warning): the record's raw array is the 8-bit TIFF copy; the .vol behind the .nhdr is the uint16 source (record notes)"
+- "labels: the four *_cc_mask.nrrd (gzip NRRD, uchar, data attached) read by nrrd-zip-member-i717 from plain URLs, as in the draft; paired by sample name (record alignment_notes). The stems are off centre in their planes and the mask's disc lies on the stem's central cylinder in C-0 plane 501 (rows 239 to 404, columns 226 to 391) and I-0 plane 500 (rows 480 to 555, columns 556 to 631), so mask and volume share the grid as read"
+- "segmentation_type binary: the masks hold the ids 0 and 1 (C-0 plane 501, I-0 plane 500; the match agent's harness describe --binding on I-0: one id, one component on each of 5 planes, 0.5-0.7 % nonzero); the record names one class, central cylinder (pith and xylem)"
+- "label_key unknown-central_cylinder-semantic: annotations.source is 'mixed' -> unknown; class from the record's classes; binary -> semantic"
+- "not bound: *_training_labels.tif (6-12 pages whose z indices in the volume are not stated, record alignment 'unknown') and *_RF_prediction.tif (uncorrected predictions at half y/x, C-0 [1002, 401, 330] int8, not on the raw grid)"

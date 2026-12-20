@@ -1,0 +1,263 @@
+record: pangaea-897873-foraminifera-led-illumination-seg
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # raw 0: G. Bulloides, the 85 labelled samples, (85, 16, 720, 880) uint8
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_G. Bulloides_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_G-bulloides.zip::NCSU-CUB_Foram_Images_G-bulloides/*/imgray_*.png"
+    params:
+      array: images
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [720, 880]
+      folder_of:
+        9-16-16_Trial_5 G. Bulloides bulloides 250 -355 micro omz01-PC14-5-709-711 cm: 9-16-16_Trial_5 G. Bulloides bulloides omz01-PC14-5-709-711 cm 250-355 micro
+        9-29-16_Trial_3 G. Bulloides kummerform 250 -355 micro omz01-PC14-5-709-711 cm: 9-29-16_Trial_3 G. Bulloides kummerform omz01-PC14-5-709-711 cm 250-355 micro
+  # raw 1: G. Ruber, the 75 labelled samples, (75, 16, 760, 840) uint8
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_G. Ruber_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_G-ruber.zip::NCSU-CUB_Foram_Images_G-ruber/*/imgray_*.png"
+    params:
+      array: images
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [760, 840]
+  # raw 2: G. Sacculifer, the 75 labelled samples, (75, 16, 880, 960) uint8
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_G. Sacculifer_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_G-sacculifer.zip::NCSU-CUB_Foram_Images_G-sacculifer/*/imgray_*.png"
+    params:
+      array: images
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [880, 960]
+  # raw 3: N. Dutertrei, the 75 labelled samples, (75, 16, 920, 960) uint8
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_N. Dutertrei_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_N-dutertrei.zip::NCSU-CUB_Foram_Images_N-dutertrei/*/imgray_*.png"
+    params:
+      array: images
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [920, 960]
+  # raw 4: N. Incompta, the 77 labelled samples, (77, 16, 560, 520) uint8
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_N. Incompta_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_N-incompta.zip::NCSU-CUB_Foram_Images_N-incompta/*/imgray_*.png"
+    params:
+      array: images
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [560, 520]
+  # raw 5: N. Pachyderma, the 67 labelled samples, (67, 16, 480, 520) uint8
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_N. Pachyderma_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_N-pachyderma.zip::NCSU-CUB_Foram_Images_N-pachyderma/*/imgray_*.png"
+    params:
+      array: images
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [480, 520]
+labels:
+  # G. Bulloides: region ids (Labelim) and contours (Edge) of the same 85 samples
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_G. Bulloides_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_G-bulloides.zip::NCSU-CUB_Foram_Images_G-bulloides/*/imgray_*.png"
+    params:
+      array: Labelim
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [720, 880]
+      folder_of:
+        9-16-16_Trial_5 G. Bulloides bulloides 250 -355 micro omz01-PC14-5-709-711 cm: 9-16-16_Trial_5 G. Bulloides bulloides omz01-PC14-5-709-711 cm 250-355 micro
+        9-29-16_Trial_3 G. Bulloides kummerform 250 -355 micro omz01-PC14-5-709-711 cm: 9-29-16_Trial_3 G. Bulloides kummerform omz01-PC14-5-709-711 cm 250-355 micro
+    pairs_with: 0
+    label_key: manual_gt-chamber-instance
+    segmentation_type: instance
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_G. Bulloides_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_G-bulloides.zip::NCSU-CUB_Foram_Images_G-bulloides/*/imgray_*.png"
+    params:
+      array: Edge
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [720, 880]
+      folder_of:
+        9-16-16_Trial_5 G. Bulloides bulloides 250 -355 micro omz01-PC14-5-709-711 cm: 9-16-16_Trial_5 G. Bulloides bulloides omz01-PC14-5-709-711 cm 250-355 micro
+        9-29-16_Trial_3 G. Bulloides kummerform 250 -355 micro omz01-PC14-5-709-711 cm: 9-29-16_Trial_3 G. Bulloides kummerform omz01-PC14-5-709-711 cm 250-355 micro
+    pairs_with: 0
+    label_key: manual_gt-chamber_contour-semantic
+    segmentation_type: binary
+  # G. Ruber: region ids (Labelim) and contours (Edge) of the same 75 samples
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_G. Ruber_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_G-ruber.zip::NCSU-CUB_Foram_Images_G-ruber/*/imgray_*.png"
+    params:
+      array: Labelim
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [760, 840]
+    pairs_with: 1
+    label_key: manual_gt-chamber-instance
+    segmentation_type: instance
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_G. Ruber_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_G-ruber.zip::NCSU-CUB_Foram_Images_G-ruber/*/imgray_*.png"
+    params:
+      array: Edge
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [760, 840]
+    pairs_with: 1
+    label_key: manual_gt-chamber_contour-semantic
+    segmentation_type: binary
+  # G. Sacculifer: region ids (Labelim) and contours (Edge) of the same 75 samples
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_G. Sacculifer_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_G-sacculifer.zip::NCSU-CUB_Foram_Images_G-sacculifer/*/imgray_*.png"
+    params:
+      array: Labelim
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [880, 960]
+    pairs_with: 2
+    label_key: manual_gt-chamber-instance
+    segmentation_type: instance
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_G. Sacculifer_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_G-sacculifer.zip::NCSU-CUB_Foram_Images_G-sacculifer/*/imgray_*.png"
+    params:
+      array: Edge
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [880, 960]
+    pairs_with: 2
+    label_key: manual_gt-chamber_contour-semantic
+    segmentation_type: binary
+  # N. Dutertrei: region ids (Labelim) and contours (Edge) of the same 75 samples
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_N. Dutertrei_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_N-dutertrei.zip::NCSU-CUB_Foram_Images_N-dutertrei/*/imgray_*.png"
+    params:
+      array: Labelim
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [920, 960]
+    pairs_with: 3
+    label_key: manual_gt-chamber-instance
+    segmentation_type: instance
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_N. Dutertrei_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_N-dutertrei.zip::NCSU-CUB_Foram_Images_N-dutertrei/*/imgray_*.png"
+    params:
+      array: Edge
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [920, 960]
+    pairs_with: 3
+    label_key: manual_gt-chamber_contour-semantic
+    segmentation_type: binary
+  # N. Incompta: region ids (Labelim) and contours (Edge) of the same 77 samples
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_N. Incompta_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_N-incompta.zip::NCSU-CUB_Foram_Images_N-incompta/*/imgray_*.png"
+    params:
+      array: Labelim
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [560, 520]
+    pairs_with: 4
+    label_key: manual_gt-chamber-instance
+    segmentation_type: instance
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_N. Incompta_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_N-incompta.zip::NCSU-CUB_Foram_Images_N-incompta/*/imgray_*.png"
+    params:
+      array: Edge
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [560, 520]
+    pairs_with: 4
+    label_key: manual_gt-chamber_contour-semantic
+    segmentation_type: binary
+  # N. Pachyderma: region ids (Labelim) and contours (Edge) of the same 67 samples
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_N. Pachyderma_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_N-pachyderma.zip::NCSU-CUB_Foram_Images_N-pachyderma/*/imgray_*.png"
+    params:
+      array: Labelim
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [480, 520]
+    pairs_with: 5
+    label_key: manual_gt-chamber-instance
+    segmentation_type: instance
+  - snippet: png-zip-sample-folders-named-labels-canvas-i1213
+    urls:
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Labels_01.zip::NCSU-CUB Foram Labels 01/*_N. Pachyderma_*.png"
+      - "https://hs.pangaea.de/Images/Documentation/MitraR-etal_2019/NCSU-CUB_Foram_Images_01_N-pachyderma.zip::NCSU-CUB_Foram_Images_N-pachyderma/*/imgray_*.png"
+    params:
+      array: Edge
+      label_name: '(?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png'
+      canvas: [480, 520]
+    pairs_with: 5
+    label_key: manual_gt-chamber_contour-semantic
+    segmentation_type: binary
+reasons:
+- 'Snippet png-zip-sample-folders-named-labels-canvas-i1213 for every array: the pictures are folders of 16 grey
+  PNGs in the six species zips, the labels are files of another zip that name their sample folder, and 454 of the
+  987 sample folders are labelled. The snippet presents the labelled samples only, one per z plane, the 16
+  pictures of a sample as channels (zcyx) and the labels as zyx with their stored values. png-zip-grey-glob-krokicki-92
+  (the draft) stacks every folder a glob matches: label [75, 440, 440] against raw [182, 440, 440] for G-ruber.'
+- 'Six raws, one per species zip, each with the labels of its species: the first url is the label files of the
+  species (NCSU-CUB Foram Labels 01/*_<Species>_*.png, both Labelim_ and Edge_ files), the second the pictures of
+  its zip (NCSU-CUB_Foram_Images_<species>/*/imgray_*.png; * also crosses /, so the 173 sample folders that lie
+  inside another sample folder are chosen too). Member globs, so that a fetch takes the files and not the zips.
+  The Others zip has no labels and is not bound.'
+- 'Left out by the globs: the unlabelled sample folders are no planes (93 G-bulloides, 107 G-ruber, 75
+  G-sacculifer, 76 N-dutertrei, 97 N-incompta, 85 N-pachyderma). imgray_*.png also keeps out the two files 1.png
+  and 10.png of a second N-dutertrei folder named 03-03-17_Trial_24 ..., so that name is one sample folder.'
+- 'label_name (?P<set>Labelim|Edge)_[^_]+_(?P<folder>.+)[.]png: the labels ReadMe says "Labelim_<sample name>.png"
+  and "Edge_<sample name>.png", "the sample name matches the ones used in the Foram Images 01 dataset"; the file
+  names are <set>_<Species>_<sample folder>.png, the species having no underscore (G. Ruber). The record''s
+  alignment_notes say the same. Every one of the 454 samples has one Labelim and one Edge file (the snippet
+  raises otherwise).'
+- 'array images / Labelim / Edge: the raw is the pictures; Labelim is the region image (0 background, 25
+  aperture, 50, 75, ... one value per chamber, up to 250; four N. dutertrei files also hold 255 and no
+  25), Edge the contours (0 and 255 in all 454 files). Stored values are returned unchanged.'
+- 'c: the 16 pictures of a sample, imgray_1.png to imgray_16.png in number order (channel 0 is imgray_1.png).
+  All 7264 pictures of the labelled samples are 8-bit grey and every labelled folder holds exactly these 16
+  names. The record says the lighting order differs between samples, so a channel is a file name, not one
+  lighting direction; all 16 are bound, where plain member urls would bind one.'
+- 'folder_of on raw 0 and its two labels: the snippet raised on two G. bulloides labels whose folder is in no
+  zip and listed the nearest unlabelled folders. The label names put the words of the folder name in another
+  order: "9-16-16_Trial_5 G. Bulloides bulloides 250 -355 micro omz01-PC14-5-709-711 cm" for the folder
+  "9-16-16_Trial_5 G. Bulloides bulloides omz01-PC14-5-709-711 cm 250-355 micro", and the same for 9-29-16_Trial_3
+  ... kummerform. Each is the only folder with its date and trial number, has no label under its own name, and
+  has its label''s size (720x880, the only folder of that size, and 680x680); the Edge contours were drawn over
+  the mean of the 16 pictures and follow the chamber outlines in both. The snippet also checks the sizes at each
+  read.'
+- 'canvas, per raw: the samples differ in size, which the record (one sample, 440x440, shape_varies null) did not
+  see: 360 to 960 pixels high and wide in steps of 40, the most frequent 440x440. The snippet measured the
+  largest height and width of each species: [720, 880], [760, 840], [880, 960], [920, 960], [560, 520], [480,
+  520]. A sample sits unchanged in the centre of its plane, its labels at the same place, 0 around; the fill is
+  not data. Every picture has its label''s height and width (checked on all 7264; the snippet checks at each
+  read).'
+- 'No leave_out: every labelled sample is a plane. 17 samples are larger than 600 pixels (2 G. bulloides, 3 G.
+  ruber, 7 G. sacculifer, 5 N. dutertrei) and set the canvas of their species: 63 to 68% of those four arrays
+  is fill, against 32% (N. incompta) and 22% (N. pachyderma). A reviewer who prefers smaller planes names those samples in leave_out on the raw and on its
+  two labels, and gives the canvas the snippet then measures.'
+- 'label_key manual_gt-chamber-instance, segmentation_type instance (Labelim): annotations.source manual; the
+  record gives encoding instance-ids, one value per chamber and 25 for the aperture.'
+- 'label_key manual_gt-chamber_contour-semantic, segmentation_type binary (Edge): the record''s Edge array is a
+  binary mask (255) of the chamber and aperture contours.'
+- 'voxel size: none. The snippet reports None; the record found no pixel size in the PNG headers, the
+  description, the labels ReadMe or the PANGAEA metadata.'
+- 'tested: harness smoke ok against hs.pangaea.de, raws [85, 16, 720, 880], [75, 16, 760, 840], [75, 16, 880, 960],
+  [75, 16, 920, 960], [77, 16, 560, 520], [67, 16, 480, 520] uint8 and two labels each of the same planes, no
+  warnings; harness crop --n 4 made 4 crops. Besides, every plane of all 18 arrays (454 samples x 16 pictures
+  and 2 labels) was read through the snippet from the downloaded zips and compared with the files decoded by
+  another PNG decoder (pypng), paired and placed independently.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

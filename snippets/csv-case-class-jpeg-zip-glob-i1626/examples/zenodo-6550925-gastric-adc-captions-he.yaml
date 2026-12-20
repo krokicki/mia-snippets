@@ -1,0 +1,75 @@
+record: zenodo-6550925-gastric-adc-captions-he
+record_commit: 9a1d1a8d94ceafb4948d5c9755d79fcb558e8198
+snippets_commit: 5a5d1ffbc5b538b54635bbe2fad6bda0acee1c8e
+raw:
+# raw 0: the 262,777 patches, one JPEG per z plane, zcyx (262777, 3, 300, 300) uint8
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/6550925/files/patches_captions.zip
+  params:
+    glob: patches_captions/*.jpg
+    count: 262777
+labels:
+# label 0: the subtype of each patch's case over its whole plane, zyx (262777, 300, 300) uint8, ids 1-10
+- snippet: csv-case-class-jpeg-zip-glob-i1626
+  urls:
+  - https://zenodo.org/records/6550925/files/patches_captions.zip
+  - https://zenodo.org/records/6550925/files/captions.csv
+  params:
+    glob: patches_captions/*.jpg
+    count: 262777
+    key_column: id
+    key_regex: patches_captions/([0-9a-f]{32})_[0-9a-f]+\.jpg
+    class_column: subtype
+    classes:
+    - Well differentiated tubular adenocarcinoma
+    - Moderately differentiated tubular adenocarcinoma
+    - Papillary adenocarcinoma
+    - Moderately to poorly differentiated adenocarcinoma
+    - Poorly differentiated adenocarcinoma, non-solid type
+    - Poorly differentiated adenocarcinoma, solid type
+    - Well to moderately differentiated tubular adenocarcinoma
+    - Signet ring cell carcinoma
+    - Mucinous adenocarcinoma
+    - Poorly differentiated adenocarcinoma, solid type. Moderately differentiated tubular adenocarcinoma.
+  pairs_with: 0
+  label_key: manual_gt-adenocarcinoma_subtype-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw (unchanged from the draft, which passes smoke): record technical.arrays[0] is RGB JPEG 300x300 uint8 at
+  patches_captions/*.jpg inside patches_captions.zip; jpeg-png-zip-rgb-glob reads RGB JPEG zip members one per z
+  plane (zcyx), smoke shape [262777, 3, 300, 300]'
+- 'raw glob anchored at the zip''s one folder patches_captions/ (the label snippet''s error without a glob lists the
+  zip as 262777 files, all patches_captions/*.jpg); count 262777 is record data.n_items, and the number of members
+  both snippets counted at open'
+- 'Not checked: that every patch is 300x300. Both snippets take the size from the first member (the label from its
+  JPEG frame header); the raw raises at read on a member of another size, and the set then moves to a canvas
+  reader'
+- 'label snippet csv-case-class-jpeg-zip-glob-i1626 in place of the draft''s tiff-rgb-zip-csv-class-row-rules-i1416,
+  which reads TIFF and gives a row to one image: captions.csv has one row per case (991) and a case has 2 to 1,860
+  of the 262,777 patches. Its zip url and glob are the raw''s, so its planes are the raw''s planes: the same
+  members sorted by name as strings, each filled with the class of its case; shape [262777, 300, 300] uint8'
+- 'label urls: the zip as the raw names it, not the draft''s <zip>::patches_captions/*.jpg (the pattern is
+  params.glob, so that the url is one download), and the table captions.csv'
+- 'key_column id and key_regex patches_captions/([0-9a-f]{32})_[0-9a-f]+\.jpg: the record''s alignment_notes say a
+  patch pairs with the row whose id is the 32-hex prefix of its file name, <case id>_<patch id>.jpg (the draft''s
+  row rule, as one regex with the case id as its group). The snippet counted the whole join at open: 262,777
+  members, 991 keys, 991 rows, every member with a row and every row with members, so members_without_row and
+  rows_without_member stay at their default 0'
+- 'class_column subtype: the record''s label (technical.arrays[1].alignment_notes), one class per case, applied to
+  every patch of the case as a whole-plane semantic class. It is a case-level diagnosis, not a statement about
+  what each 300x300 patch shows. The free-text column text (the caption) cannot be a pixel label and is not bound'
+- 'classes: exactly the 10 values the column holds, as the snippet''s error lists them when classes is left out.
+  The record''s technical.arrays[1].classes is null and states no order, so ids 1-9 follow the number of cases per
+  value over all 991 rows (283, 265, 135, 81, 78, 67, 61, 17, 3; the draft''s order, counted again here). Members
+  per id 1-10: 60490, 73336, 37454, 24378, 21080, 24379, 18775, 2046, 752, 87; 0 does not occur'
+- 'class 10 is one case (e1d7db7669914760b07815837733e524, 87 patches) whose cell is a compound of two diagnoses
+  (''Poorly differentiated adenocarcinoma, solid type. Moderately differentiated tubular adenocarcinoma.''). As in
+  the draft it keeps its own id rather than going to params.unlabelled (0), since the deposit does not say which
+  of the two it is and the label then holds what the table writes'
+- 'label_key manual_gt-adenocarcinoma_subtype-semantic (from the draft): annotations.source manual -> manual_gt;
+  class from the record''s wording (adenocarcinoma subtype); a class id per patch -> semantic'
+- 'voxel size: both snippets report None (the JPEGs carry no calibration and the record states no pixel size or
+  magnification)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet'

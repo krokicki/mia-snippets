@@ -1,0 +1,45 @@
+record: zenodo-15181497-parhyale-leg-regeneration-tracking
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: tiff-zip-time-series-i1198
+  urls:
+  - https://zenodo.org/records/15181497/files/Suppl_data_4_trafeoffs_analysis.zip::Suppl_data_4_trafeoffs_analysis/Image_and_tracking_data/00_4E_ground_truth/4E.tif
+  params:
+    frames: 18-72
+labels:
+- snippet: tiff-zip-time-series-i1198
+  urls:
+  - https://zenodo.org/records/15181497/files/Suppl_data_4_trafeoffs_analysis.zip::Suppl_data_4_trafeoffs_analysis/CTC_tracking_results/00_4E/01_GT/TRA/man_track*.tif
+  params: {}
+  pairs_with: 0
+  label_key: unknown-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'tiff-zip-time-series-i1198 for both arrays: the record is 3D+t, so each series is one array with a t axis,
+  tzyx (55, 20, 512, 512) uint16. tiff-timelapse-nested-zip-glob-i887 gave them as zyx with the time points end
+  to end (2900 and 1100 planes), which is not allowed for a record with time.'
+- 'raw: 4E.tif is the ground-truth benchmark recording (record technical.arrays), one deflated zip member that
+  holds every frame: an ImageJ hyperstack of frames=145 slices=20 (tzyx (145, 20, 512, 512), as BDV 4E.xml
+  says: 512 x 512 x 20 voxels, time points 0 to 144). It is staged whole (450 MB) when the array is opened.'
+- 'raw, frames 18-72: the ground truth has a file for the frames 18 to 72 only (man_track018.tif ..
+  man_track072.tif, 55 files; man_track.txt: 390 tracks that begin at frame 18 and end at 72), and a label must
+  have its raw''s extent along t with frame i of one being frame i of the other. So the raw is limited to the
+  time points the label files name, and frame i of both arrays is time point 18 + i of the recording. The 90
+  time points left out (0 to 17, 73 to 144) have no annotation; they are not presented as frames with an empty
+  label.'
+- 'labels: the CTC TRA masks, one zip member per frame, as one glob url. A file''s frame is the number in its
+  name, which is the 0-based time point of the raw: the CTC layout numbers the masks by the frame, man_track.txt
+  counts the same frames (18 to 72), and it was measured on the pixels: the raw''s mean under a label frame''s
+  ids is highest at the raw time point of the same number and falls off on both sides (label 018: 4.89 x the
+  frame''s mean at raw 18, 4.50 and 4.46 at 17 and 19; 038, 058 and 072 alike). Each file is an ImageJ ZYX stack
+  of 20 x 512 x 512 uint16 with deflate pages, 238 to 262 ids a frame, ids up to 390.'
+- 'labels are TRA, not SEG: 01_GT/SEG/man_seg*.tif holds the same masks (identical in the record''s sampled time
+  point), and TRA is the one whose ids man_track.txt links through time.'
+- 'label_key: annotations.source is mixed -> unknown; the masks mark H2B-labelled nuclei (record description)
+  -> nucleus; encoding instance-ids (track ids, one per nucleus in a frame) -> instance.'
+- 'voxel size: the record has none (null). The raw''s ImageJ header states 310 x 310 x 1240 nm (unit micron,
+  XResolution 3.225806 pixels per micron, spacing 1.24), which the snippet reports; BDV 4E.xml beside it states
+  0.311962890625 x 0.311962890625 x 1.24 um, 0.6 % more in x and y. The label files state no pixel size.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

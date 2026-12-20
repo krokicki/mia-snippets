@@ -1,0 +1,189 @@
+record: zenodo-19828297-nephrocyte-slit-diaphragm
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: e663a72f2f66eadd41220e7b173a8f81375a56bb
+raw:
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_images/*.tif
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    size:
+    - 250
+    - 250
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_images/*.tif
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    size:
+    - 300
+    - 300
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_images/*.tif
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    size:
+    - 500
+    - 500
+labels:
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_masks/*_mem.tiff
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    palette: ids
+    pictures: training_dataset/original_images/*.tif
+    size:
+    - 250
+    - 250
+  pairs_with: 0
+  label_key: manual_gt-slit_membrane-semantic
+  segmentation_type: binary
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_masks/*_clusters.tiff
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    palette: ids
+    pictures: training_dataset/original_images/*.tif
+    size:
+    - 250
+    - 250
+  pairs_with: 0
+  label_key: manual_gt-protein_cluster-semantic
+  segmentation_type: binary
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_masks/*_ignore.tiff
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    palette: ids
+    pictures: training_dataset/original_images/*.tif
+    size:
+    - 250
+    - 250
+  pairs_with: 0
+  label_key: manual_gt-ignore_region-semantic
+  segmentation_type: binary
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_masks/*_mem.tiff
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    palette: ids
+    pictures: training_dataset/original_images/*.tif
+    size:
+    - 300
+    - 300
+  pairs_with: 1
+  label_key: manual_gt-slit_membrane-semantic
+  segmentation_type: binary
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_masks/*_clusters.tiff
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    palette: ids
+    pictures: training_dataset/original_images/*.tif
+    size:
+    - 300
+    - 300
+  pairs_with: 1
+  label_key: manual_gt-protein_cluster-semantic
+  segmentation_type: binary
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_masks/*_ignore.tiff
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    palette: ids
+    pictures: training_dataset/original_images/*.tif
+    size:
+    - 300
+    - 300
+  pairs_with: 1
+  label_key: manual_gt-ignore_region-semantic
+  segmentation_type: binary
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_masks/*_mem.tiff
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    palette: ids
+    pictures: training_dataset/original_images/*.tif
+    size:
+    - 500
+    - 500
+  pairs_with: 2
+  label_key: manual_gt-slit_membrane-semantic
+  segmentation_type: binary
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_masks/*_clusters.tiff
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    palette: ids
+    pictures: training_dataset/original_images/*.tif
+    size:
+    - 500
+    - 500
+  pairs_with: 2
+  label_key: manual_gt-protein_cluster-semantic
+  segmentation_type: binary
+- snippet: tiff-luminance-lut-zip-canvas-size-i1550
+  urls:
+  - https://zenodo.org/records/19828297/files/training_dataset.zip
+  params:
+    glob: training_dataset/original_masks/*_ignore.tiff
+    key: (.+?)(?:_mem|_clusters|_ignore)?\.tiff?
+    palette: ids
+    pictures: training_dataset/original_images/*.tif
+    size:
+    - 500
+    - 500
+  pairs_with: 2
+  label_key: manual_gt-ignore_region-semantic
+  segmentation_type: binary
+reasons:
+- Only the 21 original tiles (original_images/) and their 63 masks (original_masks/) are bound; the zip's README.md
+  says augmented/ holds augmented variants of the same 21 images and train_test_split/ a selection drawn from those.
+- 'Snippet tiff-luminance-lut-zip-canvas-size-i1550: the images are single-plane uint8 ImageJ TIFFs of three kinds
+  in one folder (the snippet''s census at open: 2 uint8 grey, 19 uint8 palette with 3 colormaps) and of three sizes
+  ([250, 250] 9 files, [300, 300] 2, [500, 500] 10); the masks are grey MINISBLACK files or palette files.'
+- 'No palette on the raws: the 19 palette images carry a green ramp (11 files), a LUT of the inferno kind (7, from
+  A15-tile10.tif) and one of the plasma kind (1, PN1-tile20-4.tif), and the luminance of each never falls as the
+  index rises, so the snippet reads their stored indices as the intensities by its default rule. That they are:
+  the ImageJ Info of 18 of the 19 says PixelType = uint8, IsRGB = false (PN1-tile20-4.tif carries none); E13-tile00/02/10
+  (green ramp) and the Cyrillic-E 16-tile00/02/10 (inferno) hold the same stored values pixel for pixel; and the
+  authors'' own augmented/images_plus30 copy of each of the 21 tiles, a grey file, is its stored value plus 30,
+  cut off at 255.'
+- 'size on every array, one raw per size ([250, 250], [300, 300], [500, 500]): the tiles differ in height and width,
+  and an array by size holds each tile''s own pixels with nothing added; on one canvas of 500x500 the 250x250 and
+  300x300 tiles (11 of 21) would lie in planes that are mostly 0 fill.'
+- 'key (.+?)(?:_mem|_clusters|_ignore)?\.tiff? on every array: the key is the image stem, so label plane k is the
+  mask of raw plane k (record alignment_notes: masks share the image stem plus _mem/_clusters/_ignore). Four stems
+  begin with a Cyrillic E that the zip''s directory lists as two cp437 characters, in images and masks alike, so
+  their keys agree.'
+- 'pictures on every label: the snippet checks that masks and images have the same keys and each mask its image''s
+  height and width, so the masks of one size are the masks of the raw of that size.'
+- 'palette: ids on every label: the record says the arrays are binary masks. 27 of the 63 masks are palette files
+  with an inverting grey LUT (stored 0 shown as grey 255): all 21 _ignore masks and the _mem and _clusters masks
+  of the three PN1 tiles. Their stored indices are the mask values the zip''s README.md names (_mem 0/1, _ignore
+  0 = use, 255 = exclude); the other 36 masks are grey files and read the same with or without it.'
+- 'Three label arrays per raw, one per mask kind, as the record''s classes list: slit membrane (_mem), protein clusters
+  (_clusters), ignore regions (_ignore).'
+- 'label_key: annotations.source manual -> manual_gt; classes slugged from the record''s class names; encoding binary
+  -> semantic; segmentation_type binary: _mem holds 0/1 and _ignore 0/255 as README.md says; _clusters holds 0 and
+  2 in the files (README.md says 0/1), which binary reads as background and cluster.'

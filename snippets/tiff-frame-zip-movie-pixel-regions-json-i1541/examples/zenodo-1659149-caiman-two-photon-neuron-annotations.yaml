@@ -1,0 +1,64 @@
+record: zenodo-1659149-caiman-two-photon-neuron-annotations
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 8f83abbc60a2b1a4d0f0e3fc111a331ded52fccd
+raw:
+- snippet: tiff-frame-zip-movie-pixel-regions-json-i1541
+  urls:
+  - https://zenodo.org/records/1659149/files/images_YST.zip::image*.tif
+  params: {}
+labels:
+- snippet: tiff-frame-zip-movie-pixel-regions-json-i1541
+  urls:
+  - https://zenodo.org/records/1659149/files/WEBSITE_basic.zip::WEBSITE/YST/regions/consensus_regions.json
+  - https://zenodo.org/records/1659149/files/images_YST.zip::image*.tif
+  params: {}
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- "tiff-frame-zip-movie-pixel-regions-json-i1541 for the raw instead of the draft's tiff-single-plane-glob-i540:
+  the record is 2D+t (a movie of one single-page float32 TIFF per frame, image#####.tif) and a series is bound
+  whole as one array with a t axis (SPEC 2). The draft's snippet opens the 3000 members as z planes (zyx). This
+  snippet presents them as tyx [3000, 200, 256] float32, which is WEBSITE/YST/info.json's dimensions
+  [3000, 200, 256] and the record's shape and dtype per frame. The url is the draft's glob; the draft's count
+  param is gone, the snippet takes the frames from the zip's directory."
+- "frame order: the glob image*.tif matches the 3000 members image00000.tif ... image02999.tif at the zip's
+  root, and the snippet orders them by the one number in which the names differ, which runs 0..2999 without a
+  gap, so frame t is image<t as 5 digits>.tif. The record says the frames in name order form the movie, and the
+  dataset's python_read_data.py takes them in the order of the zip's directory, which is the same order here."
+- "the same snippet for the label instead of the draft's roi-json-outlines-tiff-grid, which reads outlines
+  {type, points} and failed on this file: consensus_regions.json is a list of 409 entries {\"coordinates\":
+  [[row, col], ...]}, every pixel of a neuron, 0-based on the movie's yx grid (python_read_data.py paints
+  mask[coor[0], coor[1]] on dims = movie.shape[1:]). The snippet paints entry i's pixels with the id i (1..409,
+  uint16). Rows span 0..198 and columns 0..254, inside the movie's 200 x 256."
+- "label urls: the regions file and the raw's frame glob. The JSON states no image size and no time, so the
+  mask takes rows, columns and the number of frames from the movie, and its one static plane is every frame's
+  plane: tyx [3000, 200, 256], the raw's shape. The neurons are marked once for the whole movie (one region list
+  per dataset), so the same plane at every frame is what the annotation says. The draft's second url named one
+  frame (image00000.tif); the glob gives the label its raw's 3000 frames."
+- "pixels that two neurons share: 5,304 of the 26,003 labelled pixels are listed by more than one entry. A label
+  plane holds one id per pixel, and the snippet gives such a pixel to the entry with the fewest pixels (the
+  earlier one of two the same size). All 409 ids are present in the mask; none is covered entirely."
+- "pairs_with 0: the record pairs WEBSITE/<id>/regions with images_<id>.zip by the <id> folder name, here YST,
+  on the same grid. Checked on the data: the movie's correlation image (WEBSITE/YST/projections/
+  correlation_image.tif, 200 x 256) has a mean of 0.43 inside the mask and 0.28 outside; with the mask flipped
+  up-down, left-right or both it is 0.36 against 0.34."
+- "label_key manual_gt-cell-instance, segmentation_type instance (as the draft): annotations.source manual,
+  neurons are cells, one pixel list per neuron is an instance."
+- "only the consensus is bound: L1__regions.json .. L4__regions.json (the single labelers, 431, 465, 505 and
+  285 entries for YST) read through this snippet the same way, but they compose the same key
+  manual_gt-cell-instance and a raw takes a label_key once. The consensus is the ground truth the benchmark
+  uses."
+- "only the YST movie is bound, as in the draft: it is the unit the record sampled (615 MB). The other eight
+  zips have the same layout and open through this snippet with their consensus regions the same way (checked:
+  each opens as tyx float32 with its info.json dimensions, up to K53's [116043, 512, 512] from 10.1 MB of zip
+  directory and one frame header); each is its own raw with its own regions, since rows, columns and frames
+  differ per movie."
+- "no voxel size: the frame files have no resolution tags, so the snippet reports none; the record found none
+  either."
+- "the members of images_YST.zip are stored, each an uncompressed float32 page, so a read takes the byte range
+  of the rows under its box in one frame's file (access chunk). The regions file is deflated in
+  WEBSITE_basic.zip (358,657 bytes inflated) and is read whole once at open; the label's reads fetch nothing
+  (access plane)."
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet."

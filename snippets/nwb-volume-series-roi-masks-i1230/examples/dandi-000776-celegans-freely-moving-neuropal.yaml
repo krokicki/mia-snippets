@@ -1,0 +1,36 @@
+record: dandi-000776-celegans-freely-moving-neuropal
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: nwb-volume-series-roi-masks-i1230
+    urls: [https://dandiarchive.s3.amazonaws.com/blobs/95f/212/95f21214-371d-4207-9f09-4d6f40e15182]
+    params: {key: acquisition/CalciumImageSeries/data}
+  - snippet: nwb-volume-series-roi-masks-i1230
+    urls: [https://dandiarchive.s3.amazonaws.com/blobs/95f/212/95f21214-371d-4207-9f09-4d6f40e15182]
+    params: {key: acquisition/NeuroPALImageRaw/data}
+labels:
+  - snippet: nwb-volume-series-roi-masks-i1230
+    urls: [https://dandiarchive.s3.amazonaws.com/blobs/95f/212/95f21214-371d-4207-9f09-4d6f40e15182]
+    params: {key: processing/NeuroPAL/NeuroPALSegmentation/NeuronSegmentationROIs/image_mask}
+    pairs_with: 1
+    label_key: unknown-neuron-instance
+    segmentation_type: instance
+  - snippet: nwb-volume-series-roi-masks-i1230
+    urls: [https://dandiarchive.s3.amazonaws.com/blobs/95f/212/95f21214-371d-4207-9f09-4d6f40e15182]
+    params: {key: acquisition/NeuroPALImageRaw/data, voxel_mask: processing/NeuroPAL/NeuroPALSegmentation/NeuroPALNeurons/voxel_mask}
+    pairs_with: 1
+    label_key: unknown-neuron-points
+    segmentation_type: instance
+reasons:
+  - "url: record technical.sample.urls, the only data file URL the record gives (sub-2022-06-14-13-SWF702, a 26.9 GB NWB file, read by range from dandiarchive.s3.amazonaws.com); the other 37 files have no URL in the record"
+  - "snippet nwb-volume-series-roi-masks-i1230 for all four arrays: the files are NWB (record data.formats hdf5). It supersedes nwb-volume-voxel-mask-krokicki-86, which read the NeuroPAL volume and its voxel_mask but refused the calcium series (it reads no t axis: the draft's raw 0) and opened the image_mask only as a raw with a channel of 1"
+  - "raw 0 key acquisition/CalciumImageSeries/data: record technical.arrays[0]. No axes param (the draft's axes txyzc is the snippet's default): the group is a MultiChannelVolumeSeries, whose data the ndx-multichannel-volume schema cached in the file gives as frame, x, y, z, channel, and the group's description says 'Dimensions should be (t, x, y, z, C)'. It opens as tczyx (1599, 2, 80, 212, 322), the record's 1599 x 322 x 212 x 80 x 2 with the axes reordered and no value changed: the record is 3D+t and the series is one array with t"
+  - "frame order of raw 0: frame i is index i of the dataset's first stored dimension, the frame axis of an NWB TimeSeries; the series has starting_time 0.0 s and rate 1.7 Hz (frame i at i / 1.7 s) and no timestamps dataset. No label is paired with it, so no label frame has to be matched to a raw frame"
+  - "raw 1 key acquisition/NeuroPALImageRaw/data, no axes: its group is a MultiChannelVolume, stored x, y, z, channel; it opens as czyx (3, 57, 97, 287), the record's 287 x 97 x 57 x 3 (arrays[1], whose axes the record leaves null)"
+  - "label 0 key processing/NeuroPAL/NeuroPALSegmentation/NeuronSegmentationROIs/image_mask, no axes (the draft's axes cxyz read its one ROI row as a channel): record technical.arrays[2], shape (1, 287, 97, 57). The snippet reads a PlaneSegmentation's image_mask as a label: its first dimension is the ROI rows and the rest x, y, z (NWB core schema cached in the file), so it opens as zyx (57, 97, 287), the grid of raw 1 (record alignment same-grid). The table has one row of uint16 that holds the ids 1..206 of an instance segmentation ('Segmentation of NeuroPAL volume. IDs found in NeuroPALNeurons.'), which are returned as stored. Checked on the file (snippet README): 72 of the 98 neuron centres of NeuroPALNeurons lie on the id that ROI_IDs gives their row, with x, y, z as stored, against 2 at most in any other axis order"
+  - "label 1 key acquisition/NeuroPALImageRaw/data with voxel_mask processing/NeuroPAL/NeuroPALSegmentation/NeuroPALNeurons/voxel_mask: the table (record layout: ID_labels, ROI_IDs, voxel_mask, 98 rows of x, y, z, weight; 'Centers of NeuroPAL volume.') painted on the grid of raw 1, the key it is given; it opens as zyx (57, 97, 287). Each ROI is one voxel, a neuron's centre, so the label is 97 marked voxels (two ROIs share one), not the neurons' extents; the value is the ROI's 1-based row, and ROI_IDs[row - 1] is that neuron's id in label 0. Checked on the file: the summed channels are brightest at the marks as stored (mean z-score 6.5, against -0.3 with x and y swapped and 0.7 with z mirrored)"
+  - "both labels pair with raw 1 (pairs_with 1), the NeuroPAL volume: they are in its voxels. Raw 0, the calcium series, has no label"
+  - "the record's fourth array, the voxel_mask of processing/CalciumActivity/CalciumSeriesSegmentation/Aligned_neuron_coordinates (134 rows), is not bound, and the snippet refuses to paint a voxel mask on a series. The record leaves its alignment unknown; the file settles it (snippet README): the table is not in the voxels of any calcium frame. Each of its 98 rows of weight 1 is a voxel that NeuroPALNeurons lists as a centre of the NeuroPAL volume ('Neuron center coordinates in aligned space'), its other 36 rows are (0, 0, 0) with weight 0, neurons with a trace and no NeuroPAL match, and the calcium volume is not bright at them in frames 0 and 800 (mean z-score -0.25 to -0.01). On the NeuroPAL grid it would mark the same centres as label 1 under other numbers, so it adds nothing there"
+  - "label keys unchanged from the draft: annotations.source unknown -> unknown; the masks mark neurons; encoding instance-ids -> instance, points-table -> points"
+  - "segmentation_type instance for both: one id per neuron (206 ids in label 0, 98 ROIs in label 1); the binding schema has no points type"
+  - "voxel size: from the file, grid_spacing [0.54, 0.54, 0.54] um (x, y, z) of general/optophysiology/CalciumImVol and NeuroPALImVol, which the images and the PlaneSegmentations link to: z 540, y 540, x 540 nm for all four arrays, the record's imaging.voxel_size_nm"

@@ -1,0 +1,10 @@
+name: asap-xml-class-polygons-svs-i1239
+spec_version: 1
+summary: "The polygons of one ASAP annotation XML file (root <ASAP_Annotations>, <Annotations> of <Annotation Name Type=\"Polygon\" PartOfGroup=\"None\"> with <Coordinate Order X Y> in level-0 pixels) filled as yx uint8 semantic class ids on the full-resolution pixel grid of the Aperio SVS they were drawn on. Two urls in any order (plain or zip members), the SVS (only its first page's tags are read, for the shape and the MPP) and the XML. The class of a polygon is its Name; `classes` gives the class names in id order, the first is id 1, and a name the file has that is not listed raises with the names found. Where polygons of two classes overlap the later entry of `classes` is kept; only the requested rows and columns are rasterised. A label reader only; the slide's pixels are read by another snippet."
+formats: [svs, other]
+containers: [http, zip]
+params:
+  classes: {type: list, required: false, doc: "Required (the snippet says so itself, with the names the file has and their numbers of polygons). The class names in id order, as the file spells them: the first entry is id 1, the second id 2, and so on; 0 is the background. An entry is one name or a list of the names that make one class, e.g. [1, 2, 3, 4, 5, IM] or [[1, 2, 3, 4, 5], IM]. The name of a polygon is the Name attribute of its <Annotation>; a whole number that YAML reads from an unquoted 1 names the polygons called '1'; '' names a polygon without a name. Every name the file has must be listed, or open fails and lists them; a listed name the file does not have is allowed, so one list serves every file of a dataset. Where polygons of two classes overlap the later entry keeps the pixel. Reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [harvard-dvn-nvucw8-gastric-intestinal-metaplasia-wsi]
+supersedes: null

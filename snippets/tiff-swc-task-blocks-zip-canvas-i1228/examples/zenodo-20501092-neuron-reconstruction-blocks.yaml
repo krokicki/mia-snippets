@@ -1,0 +1,57 @@
+record: zenodo-20501092-neuron-reconstruction-blocks
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/202814.zip::*/3D/image/*.tif"]
+    params: {}
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/220726.zip::*/3D/image/*.tif"]
+    params: {}
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/221154.zip::*/3D/image/*.tif"]
+    params: {}
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/230119.zip::*/3D/image/*.tif"]
+    params: {}
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/230121.zip::*/3D/image/*.tif"]
+    params: {}
+labels:
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/202814.zip::*/3D/swc/*.swc"]
+    params: {}
+    pairs_with: 0
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/220726.zip::*/3D/swc/*.swc"]
+    params: {}
+    pairs_with: 1
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/221154.zip::*/3D/swc/*.swc"]
+    params: {}
+    pairs_with: 2
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/230119.zip::*/3D/swc/*.swc"]
+    params: {}
+    pairs_with: 3
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+  - snippet: tiff-swc-task-blocks-zip-canvas-i1228
+    urls: ["https://zenodo.org/records/20501092/files/230121.zip::*/3D/swc/*.swc"]
+    params: {}
+    pairs_with: 4
+    label_key: proofread-neurite-semantic
+    segmentation_type: binary
+reasons:
+  - "one raw and one label per zip (a zip is one brain sample): all 12,903 blocks in 5 + 5 arrays. Each raw is the glob over the zip's block TIFFs, each label the glob over the same zip's SWC files; the snippet lays both out from the folders' taskinformation.txt, so raw i and label i have one layout, block for block"
+  - "axes zyx, the page axis as z: each task line's Imagerange gives the block's extent along the brain's x, y and z, and its z extent is the page count of the TIFF (230119/1/3D/image/16.tif: Imagerange 14173*14292*14658*14934*5653*5713, TIFF 61 pages of 277 rows x 120 columns). The record does not state the page axis (alignment_notes: 'presumably z')"
+  - "the blocks are not all 101 x 101 x 101 as the record says (shape_varies false): by its task files 230119.zip holds blocks of 53 to 148 pages, 61 to 309 rows and 48 to 310 columns, so each array is a canvas of its zip's largest rows x columns with the blocks along z"
+  - "label: SWC x, y, z as column, row, page of the block, unmirrored, voxel = floor(coordinate); the snippet's README gives the evidence (mean raw under the nodes of 5 blocks against every other axis order and mirror; the position of 1,387 cubic blocks about their seed points for floor). No param chooses it"
+  - "segmentation_type binary, label_key proofread-neurite-semantic: one SWC per block and the snippet writes 1 on every trace voxel (nodes and the lines to their parents), a binary centre-line mask; provenance from annotations.source proofread; class: neuronal fibre skeletons -> neurite"
+  - "no voxel size: the record's voxel_size_nm is null (0.32-0.35 um x 1-2 um in the paper, not assigned per zip) and neither the TIFFs nor the task files state one"

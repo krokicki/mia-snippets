@@ -1,0 +1,32 @@
+record: zenodo-6390798-human-embryo-time-lapse-phases
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+raw:
+  # one array per video folder, tyx; the first three of the 704, which lie in the archive's first 81 MiB
+  # RUN 1..562 without 285: (561, 500, 500) uint8
+  - snippet: jpeg-targz-folder-frames-i1611
+    urls: ["https://zenodo.org/api/records/6390798/files/embryo_dataset.tar.gz/content"]
+    params:
+      members: "embryo_dataset/RI382-2/*.jpeg"
+      allow_gaps: true
+  # RUN 1..561: (561, 500, 500) uint8
+  - snippet: jpeg-targz-folder-frames-i1611
+    urls: ["https://zenodo.org/api/records/6390798/files/embryo_dataset.tar.gz/content"]
+    params:
+      members: "embryo_dataset/BC254-1/*.jpeg"
+  # RUN 1..558: (558, 500, 500) uint8
+  - snippet: jpeg-targz-folder-frames-i1611
+    urls: ["https://zenodo.org/api/records/6390798/files/embryo_dataset.tar.gz/content"]
+    params:
+      members: "embryo_dataset/SK308-7/*.jpeg"
+labels: []
+reasons:
+  - "jpeg-targz-folder-frames-i1611 instead of the draft's image-targz-glob: the record is 2D+t (imaging.dimensionality), one grey 8-bit JPEG per frame, one folder per video, in embryo_dataset.tar.gz (12,147,455,757 bytes), and the draft's reader stacks a folder's members along z in name order. This snippet presents a video as one array with a t axis, tyx (frames, 500, 500) uint8, the frames in the order of the RUN number in their names"
+  - "urls: the archive's plain url (record technical.inspected_urls), the same for every array; the members are chosen by params.members. Only the central focal plane's archive is bound: embryo_dataset_F-45 .. F45.tar.gz hold the same videos at other focal planes (record layout.tree), 7.3-9.3 GB each"
+  - "members is one video folder per array (the draft's glob; record path_pattern embryo_dataset/<video>/D<date>_S<slide>_I<id>_WELL<n>_RUN<frame>.jpeg). The three bound are the archive's first three folders, in the order the archive stores them (RI382-2, BC254-1, SK308-7; the snippet's listing), so the scan ends after SK308-7 at tar byte 84,349,769 and a job fetches 99,614,720 bytes (95 MiB) of the 12 GB; no scan_bytes is needed below its default of 256 MiB. A binding of more videos lists more folders and pays for the archive's start up to the last of them (about 17 MB a video); the scan is one pass for all the arrays of a job"
+  - "* stays inside the folder: RI382-2/ and BC254-1/ each hold a subfolder F0/ with a second copy of their frames (561 files each, byte for byte the folder's own files; SK308-7/ has none), written in the middle of the folder's run in the archive. embryo_dataset/RI382-2/*.jpeg takes the folder's own 561 files and not embryo_dataset/RI382-2/F0/*.jpeg, so no frame is taken twice"
+  - "frame order: no params.frame, so a frame's number is the last run of digits of its file name, n of ..._RUN<n>.jpeg (record alignment_notes: frame index = RUN<n>), compared as a number. The archive stores no folder in that order (RI382-2 starts RUN34, RUN106, RUN283, RUN437) and the names as text do not sort by it (RUN10 before RUN2). Checked on the data: all 1,680 frames of the three arrays equal the members of those numbers extracted from the archive apart from the snippet, and consecutive frames differ less in RUN order than in name order (mean absolute difference 2.05 against 3.82 grey levels for RI382-2, 5.05 against 7.27 for BC254-1, 2.09 against 3.42 for SK308-7)"
+  - "allow_gaps true on RI382-2 only: its folder holds RUN 1..562 without 285 (561 files; the F0 copy lacks the same one), which the snippet's error states after reading the folder's whole run, so the archive has no image for that time point. The array is the 561 frames there are, in order: frames 0..283 are RUN 1..284 and frames 284..560 are RUN 286..562, with a double time step between frames 283 and 284. BC254-1 (RUN 1..561) and SK308-7 (RUN 1..558) have every number, so they are bound without allow_gaps and frame i is RUN i + 1. Gaps recur in the record: KD774-4, the sixth folder, lacks RUN 143"
+  - "values are the decoder's 8-bit grey samples of the stored JPEGs (baseline, one component, 500x500), the record's uint8; the frames bound span 0..255 (the record's 0..222 is one frame, RUN34 of RI382-2, which reads back as 0..222). No voxel size: the record found none and the JPEG density (300 dpi) is a print default (record alignment_notes), so the arrays report None"
+  - "no labels (from the draft): the record's annotations (embryo_dataset_annotations.tar.gz, <video>_phases.csv with rows phase,first frame,last frame by RUN number) are one development phase per frame, not pixel arrays, and no snippet turns them into a label array"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

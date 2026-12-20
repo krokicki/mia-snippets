@@ -1,0 +1,9 @@
+name: imagej-roi-frame-id-files-zip-time-series-i1586
+spec_version: 1
+summary: "The cell outlines of a tracked time-lapse kept as loose ImageJ .roi files in a zip, one file per cell per frame named '<frame>-<tracking id>.roi' (36-3.roi is cell 3 in frame 36, as a Phasefocus export writes them), as ONE instance label with a t axis (tyx) on the grid of the frames' TIFFs, a pixel holding the tracking id of its cell so that a cell keeps its id across frames. urls: one glob url over the .roi members of one zip and one glob url over the TIFFs of the same series, a file per frame. The TIFFs say which frames there are, by the last number in each name as tiff-zip-time-series-i1198 orders a raw of them, and the first gives the grid and voxel size; a .roi belongs to the frame whose TIFF has its first number (also checked against the position in its own header), so label frame i is raw frame i, and a frame without a .roi is empty. Traced outlines (type 8) of whole-pixel vertices only: the vertices are the cell's own boundary pixels, filled together with what lies strictly inside them. Nothing of the .roi files is read at open; the first read takes them all in bulk (the zip's directory and the one run of the zip that holds them, by range) and later reads fetch nothing. No params."
+formats: [other, tiff]
+containers: [zip, http]
+params: {}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-7675462-cellphe-phase-tracked-cancer-cells]
+supersedes: null

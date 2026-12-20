@@ -1,0 +1,580 @@
+record: zenodo-7293726-visem-tracking-sperm
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+# raw i is video ids[i] of 11, 12, 13, 14, 15, 19, 21, 22, 23, 24, 29, 30, 35, 36, 38, 47, 52, 54, 60, 82;
+# labels 0..19 are the tracks of raw 0..19 (instance), labels 20..39 their classes (semantic)
+raw:
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/11/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/12/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/13/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/14/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/15/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/19/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/21/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/22/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/23/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/24/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/29/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/30/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/35/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/36/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/38/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/47/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/52/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/54/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/60/images/*.jpg
+  params:
+    order: number
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip::VISEM_Tracking_Train_v4/Train/82/images/*.jpg
+  params:
+    order: number
+labels:
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/11/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/11/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/12/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/12/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 1
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/13/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/13/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 2
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/14/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/14/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 3
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/15/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/15/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 4
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/19/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/19/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 5
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/21/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/21/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 6
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/22/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/22/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 7
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/23/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/23/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+    frames_without_table: 174
+  pairs_with: 8
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/24/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/24/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 9
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/29/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/29/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 10
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/30/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/30/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 11
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/35/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/35/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 12
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/36/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/36/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 13
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/38/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/38/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 14
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/47/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/47/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 15
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/52/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/52/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 16
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/54/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/54/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 17
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/60/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/60/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 18
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/82/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/82/labels_ftid/*.txt
+    boxes: instance
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 19
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/11/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/11/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/12/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/12/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 1
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/13/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/13/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 2
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/14/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/14/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 3
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/15/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/15/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 4
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/19/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/19/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 5
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/21/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/21/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 6
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/22/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/22/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 7
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/23/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/23/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+    frames_without_table: 174
+  pairs_with: 8
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/24/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/24/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 9
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/29/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/29/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 10
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/30/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/30/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 11
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/35/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/35/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 12
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/36/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/36/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 13
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/38/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/38/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 14
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/47/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/47/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 15
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/52/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/52/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 16
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/54/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/54/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 17
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/60/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/60/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 18
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+- snippet: yolo-track-tables-zip-frame-time-series-i1613
+  urls:
+  - https://zenodo.org/records/7293726/files/VISEM-Tracking.zip
+  params:
+    frames: VISEM_Tracking_Train_v4/Train/82/images/*.jpg
+    tables: VISEM_Tracking_Train_v4/Train/82/labels/*.txt
+    boxes: semantic
+    classes: [normal sperm, cluster, small or pinhead]
+  pairs_with: 19
+  label_key: manual_gt-cell-semantic
+  segmentation_type: semantic
+reasons:
+- "record imaging.dimensionality is 2D+t: each of the 20 annotated videos (ids 11, 12, 13, 14, 15, 19, 21, 22, 23,
+  24, 29, 30, 35, 36, 38, 47, 52, 54, 60, 82) is one raw array with a t axis, its frames the JPEG members
+  Train/<id>/images/<id>_frame_<n>.jpg, read by jpeg-png-frame-files-zip-time-series-i1523 as the draft has
+  it: tcyx [1470, 3, 480, 640] uint8 (1440 frames for videos 35 and 52, 1500 for video 82), 29,370 frames in
+  all as the record says."
+- "order number (raws): the record's layout names the frames <id>_frame_<n>.jpg, n being the frame number and
+  the last run of digits of the name; every video's frames are numbered 0 to its count - 1 without a gap."
+- "labels: yolo-track-tables-zip-frame-time-series-i1613 instead of the draft's
+  jpeg-yolo-boxes-zip-not-tables-i1300, which presents every image as a z plane in name order and fails on the
+  '_with_ftid' suffix of the tables. This snippet presents the per-frame box tables of one video as one tyx
+  label [frames, 480, 640] uint16 on the frames of its raw: the url is the zip, frames is the member pattern of
+  the raw's url and tables that of the video's tables. It orders the frames by the same number as the raw's
+  reader and paints each table on the frame of its number, so label frame i is raw frame i."
+- "labels 0..19, boxes instance from labels_ftid/<id>_frame_<n>_with_ftid.txt (record: the rows of labels/
+  prefixed by a track ID string that links boxes across frames): each box is filled with one number per track
+  id string, the same in every frame of the video, so an id follows one spermatozoon through t (video 11 has 57
+  tracks, video 23 has 11). Ids of different videos are unrelated. label_key manual_gt-cell-instance and
+  segmentation_type instance are the draft's (annotations.source manual; spermatozoa are cells)."
+- "labels 20..39, boxes semantic from labels/<id>_frame_<n>.txt (record: YOLO rows class x_center y_center width
+  height; the same rows as labels_ftid without the track id): value k + 1 is class k, so 1 normal sperm,
+  2 cluster, 3 small or pinhead. label_key manual_gt-cell-semantic, segmentation_type semantic."
+- "classes [normal sperm, cluster, small or pinhead]: the record's class list for ids 0, 1, 2 (from the paper
+  and the Zenodo page; no file in the zip names them). The tables use ids 0 to 2 only."
+- "frames_without_table 174 on video 23 (labels 8 and 28): its 1470 frames have 1296 tables in labels_ftid and
+  in labels; the frames numbered 823..972 and 1084..1107 have none, and they are all-0 planes. The record says
+  29,196 box files for 29,370 frames and does not say whether those frames were annotated as empty or left
+  out, so an all-0 plane there means 'no table', not 'no sperm'. Every other video has a table per frame."
+- "A box is a rectangle around a sperm head, not its outline: the label pixels are the filled boxes (a box
+  covers every pixel it touches; where boxes overlap the smaller one is on top)."
+- "No voxel size: the record's voxel_size_nm is null, and a box table has none."

@@ -1,0 +1,436 @@
+record: zenodo-7813183-giardia-cryptosporidium-cysts
+record_commit: ead7c67ff3dd04d52ca0f85cab0b15dab4148c5c
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+raw:
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/brightfield_reference/brightfield_reference_coco_annos.json
+  params:
+    images: cysts_dataset_all/brightfield_reference/train/*.jpg
+    size:
+    - 480
+    - 640
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/brightfield_sample/brightfield_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/brightfield_sample/train/*.jpg
+    size:
+    - 480
+    - 640
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/brightfield_sample/brightfield_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/brightfield_sample/train/*.jpg
+    size:
+    - 423
+    - 463
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_reference/smartphone_reference_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_reference/train/*.jpg
+    size:
+    - 3096
+    - 4128
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_reference/smartphone_reference_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_reference/train/*.jpg
+    size:
+    - 4128
+    - 3096
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample/smartphone_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample/train/*.jpg
+    size:
+    - 3096
+    - 4128
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample/smartphone_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample/train/*.jpg
+    size:
+    - 4128
+    - 3096
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample/smartphone_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample/train/*.jpg
+    size:
+    - 4128
+    - 2322
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample_test/smartphone_sample_test_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample_test/test/*.jpg
+    size:
+    - 3096
+    - 4128
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample_test/smartphone_sample_test_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample_test/test/*.jpg
+    size:
+    - 4128
+    - 3096
+labels:
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/brightfield_reference/brightfield_reference_coco_annos.json
+  params:
+    images: cysts_dataset_all/brightfield_reference/train/*.jpg
+    size:
+    - 480
+    - 640
+    boxes: instance
+  pairs_with: 0
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/brightfield_reference/brightfield_reference_coco_annos.json
+  params:
+    images: cysts_dataset_all/brightfield_reference/train/*.jpg
+    size:
+    - 480
+    - 640
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 0
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/brightfield_sample/brightfield_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/brightfield_sample/train/*.jpg
+    size:
+    - 480
+    - 640
+    boxes: instance
+  pairs_with: 1
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/brightfield_sample/brightfield_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/brightfield_sample/train/*.jpg
+    size:
+    - 480
+    - 640
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 1
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/brightfield_sample/brightfield_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/brightfield_sample/train/*.jpg
+    size:
+    - 423
+    - 463
+    boxes: instance
+  pairs_with: 2
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/brightfield_sample/brightfield_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/brightfield_sample/train/*.jpg
+    size:
+    - 423
+    - 463
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 2
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_reference/smartphone_reference_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_reference/train/*.jpg
+    size:
+    - 3096
+    - 4128
+    boxes: instance
+  pairs_with: 3
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_reference/smartphone_reference_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_reference/train/*.jpg
+    size:
+    - 3096
+    - 4128
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 3
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_reference/smartphone_reference_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_reference/train/*.jpg
+    size:
+    - 4128
+    - 3096
+    boxes: instance
+  pairs_with: 4
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_reference/smartphone_reference_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_reference/train/*.jpg
+    size:
+    - 4128
+    - 3096
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 4
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample/smartphone_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample/train/*.jpg
+    size:
+    - 3096
+    - 4128
+    boxes: instance
+  pairs_with: 5
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample/smartphone_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample/train/*.jpg
+    size:
+    - 3096
+    - 4128
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 5
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample/smartphone_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample/train/*.jpg
+    size:
+    - 4128
+    - 3096
+    boxes: instance
+  pairs_with: 6
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample/smartphone_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample/train/*.jpg
+    size:
+    - 4128
+    - 3096
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 6
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample/smartphone_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample/train/*.jpg
+    size:
+    - 4128
+    - 2322
+    boxes: instance
+  pairs_with: 7
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample/smartphone_sample_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample/train/*.jpg
+    size:
+    - 4128
+    - 2322
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 7
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample_test/smartphone_sample_test_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample_test/test/*.jpg
+    size:
+    - 3096
+    - 4128
+    boxes: instance
+  pairs_with: 8
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample_test/smartphone_sample_test_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample_test/test/*.jpg
+    size:
+    - 3096
+    - 4128
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 8
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample_test/smartphone_sample_test_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample_test/test/*.jpg
+    size:
+    - 4128
+    - 3096
+    boxes: instance
+  pairs_with: 9
+  label_key: manual_gt-cyst-instance
+  segmentation_type: instance
+- snippet: jpeg-png-exif-coco-boxes-zip-sizes-i1602
+  urls:
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content
+  - https://zenodo.org/api/records/7813183/files/cysts_dataset_all.zip/content::cysts_dataset_all/smartphone_sample_test/smartphone_sample_test_coco_annos.json
+  params:
+    images: cysts_dataset_all/smartphone_sample_test/test/*.jpg
+    size:
+    - 4128
+    - 3096
+    boxes: semantic
+    classes:
+    - Crypto
+    - Giardia
+  pairs_with: 9
+  label_key: manual_gt-cyst-semantic
+  segmentation_type: semantic
+reasons:
+- 'snippet jpeg-png-exif-coco-boxes-zip-sizes-i1602 for every array, with the urls and params of the draft, which named
+  jpeg-coco-boxes-zip-sizes-i486: that reader raises on a JPEG whose Exif Orientation is not 1 and on a file that is not
+  a JPEG, and both are most of this deposit. This one reads a JPEG as its Exif Orientation shows it and requires the picture
+  as shown to have the height and width of its images[] entry, and reads a PNG as stored.'
+- 'urls: the record''s one zip, then its member <subset>_coco_annos.json, the whole-subset COCO file (the fold_N train/val
+  files list the same images; <subset>.json are VIA exports, another format). The zip is a plain url and its members are
+  chosen by params.images: open reads the zip''s directory and the JSON and no image.'
+- 'images: <subset>/train/*.jpg (smartphone_sample_test: test/*.jpg), the folders of the record''s layout tree. Every member
+  they match is an images[] entry of its COCO file by base name (file_name there is an absolute path on the authors'' machine),
+  and the ten arrays hold 830 + 1006 + 1 + 546 + 285 + 379 + 356 + 8 + 108 + 85 = 3604 images, every .jpg of the zip.'
+- 'size: one array per [height, width] the COCO files state, so no plane is padded: raw 0 brightfield_reference 480x640
+  (830); raw 1 brightfield_sample 480x640 (1006), raw 2 423x463 (1, BS0939.jpg); raw 3 smartphone_reference 3096x4128 (546),
+  raw 4 4128x3096 (285); raw 5 smartphone_sample 3096x4128 (379), raw 6 4128x3096 (356), raw 7 4128x2322 (8); raw 8 smartphone_sample_test
+  3096x4128 (108), raw 9 4128x3096 (85). The sizes are those of the pictures as shown: every smartphone JPEG read is stored
+  3096x4128 (raw 7: 2322x4128) and the portrait arrays are the files with a quarter turn in their Exif. The record''s shape
+  [480, 640, 3] is raw 0 and 1, with shape_varies true.'
+- 'Exif Orientation, read from the files (no harness command prints it): SR0000.jpg (raw 3, plane 0), the ordinary file
+  the issue names, has Orientation 3, a half turn; SR0001.jpg (raw 4, plane 0) and SR0124.jpg (raw 4, plane 16, the file
+  that failed the earlier crop job) have Orientation 6, a quarter turn clockwise. The three were read through the snippet
+  in that order: planes of 3096x4128, 4128x3096 and 4128x3096 with 1, 1 and 3 boxes on their labels. In all, the headers
+  of 20 smartphone JPEGs of the seven smartphone arrays were read: the 8 listed 3096x4128 have Orientation 3, the 12 listed
+  4128x3096 or 4128x2322 have Orientation 6, all written by one phone (Exif model SM-G610F). So the issue''s inference holds,
+  and the landscape files carry a turn too, which the issue did not expect: i486 raises on SR0000.jpg as well.'
+- 'The turn is right on the pixels, not only by size: the box of SR0000.jpg lies on a cyst after the half turn and on empty
+  background on the stored pixels; the boxes of SR0001.jpg and SR0124.jpg lie on cysts after the quarter turn clockwise
+  and on background after the anticlockwise one. Planes read through the snippet with their boxes drawn on them were looked
+  at for raws 3 to 7 and 9 (SR0000, SR0001, SR0124, SS0000, SS0001, SS0766, SS_TEST0000): every box lies on a cyst. The
+  half turn (raws 3, 5, 8) is the case the size check cannot make, so it rests on these looks and on every browser showing
+  a JPEG as its tag says.'
+- 'PNG files under .jpg names: BR0066.jpg, the record''s sample (488 KB), and 10 more brightfield files looked at start
+  with the PNG signature (8-bit RGB, 640x480, no eXIf chunk); 6 are JPEGs without Exif (BR0000, BR0811, BR0829, BS0600,
+  BS0800, BS0939). By member size brightfield_reference has 38 small files (under 60 KB, JPEG where looked at) and 792 large
+  ones (over 200 KB, PNG where looked at). The snippet reads a file as what its first bytes say; the PNG plane of BR0066.jpg
+  has the record''s value range 1 to 255 and its box lies on a cyst.'
+- 'boxes instance and semantic per raw: the record says bbox per object with empty segmentation, categories 0 Crypto / 1
+  Giardia. instance fills each box with its number among its image''s annotations, semantic with its class. The labels are
+  boxes, not outlines.'
+- 'classes [Crypto, Giardia]: the COCO category ids start at 0 (record: 0 Crypto, 1 Giardia), so the semantic values are
+  1 = Crypto, 2 = Giardia and class 0 is not lost in the background.'
+- 'outside is not set: every label array opens, so no box lies wholly outside its image. 20 boxes reach past their image''s
+  edge by more than half a pixel (18 in raw 0, 2 in raw 4) and are cut to it.'
+- 'label_key manual_gt-cyst-{instance,semantic}: annotations.source manual; the boxes mark Giardia cysts and Cryptosporidium
+  oocysts (record description).'
+- 'No voxel size: the record gives voxel_size_nm null, and neither COCO nor the files state a pixel size. Axes zcyx (c =
+  R, G, B; record axes yxs) and zyx, with z an index over independent photographs; the record is 2D.'
+- 'Tested: harness smoke is ok for all 10 raws and 20 labels (it reads raw 0, plane 0, BR0000.jpg, a JPEG). Beyond it one
+  plane or more of each of the ten arrays was read through the snippet with both of its labels: BR0000 and BR0066 (raw 0),
+  BS0000 (1), BS0939 (2), SR0000 (3), SR0001 and SR0124 (4), SS0000 (5), SS0001 (6), SS0766 (7), SS_TEST0001 (8, an image
+  without boxes), SS_TEST0000 (9). The other files were not fetched (the host answers most requests with 429): a file whose
+  tag is missing or does not lead to its entry''s size raises at its plane.'

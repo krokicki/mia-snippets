@@ -1,0 +1,53 @@
+record: zenodo-8051428-imc-pancreatic-cancer-vascular-niche
+record_commit: 9a1d1a8d94ceafb4948d5c9755d79fcb558e8198
+snippets_commit: fb153ee366cef149c294cb20edb6486fa8ebe6cd
+raw:
+- snippet: tiff-channel-pages-zip-paired-canvas-orient-i1634
+  urls:
+  - https://zenodo.org/records/8051428/files/Fully_Processed_OME_TIFF.zip
+  params:
+    glob: HP_Removed_OME_TIFF/*.ome.tiff
+    key: (.+?)(?:_whole_cell_mask)?(?:\.ome)?\.tiff?
+    canvas: [1102, 1002]
+    pairs:
+    - https://zenodo.org/records/8051428/files/Segmentation_Files.zip::Segmentation_Data/Cell_Masks/*_whole_cell_mask.tif
+    pairs_orient: [transpose]
+labels:
+- snippet: tiff-channel-pages-zip-paired-canvas-orient-i1634
+  urls:
+  - https://zenodo.org/records/8051428/files/Segmentation_Files.zip
+  params:
+    glob: Segmentation_Data/Cell_Masks/*_whole_cell_mask.tif
+    key: (.+?)(?:_whole_cell_mask)?(?:\.ome)?\.tiff?
+    orient: transpose
+    canvas: [1102, 1002]
+    pairs:
+    - https://zenodo.org/records/8051428/files/Fully_Processed_OME_TIFF.zip::HP_Removed_OME_TIFF/*.ome.tiff
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+reasons:
+- raw = processed compensated hot-pixel-removed OME-TIFF set (46 float32 channel pages, cyx), labels = Cell_Masks
+  whole-cell masks (uint16 instance ids, 0 background), as record.technical.arrays lists; Raw_Data_TIFF_Files.zip
+  single-channel files, RGB *_segmentation.tif and cell_mask.mat are not arrays of the record and stay unbound
+- 'glob: the 35 .ome.tiff of HP_Removed_OME_TIFF/ and the 35 *_whole_cell_mask.tif of Segmentation_Data/Cell_Masks/
+  (the snippet''s listing of Segmentation_Files.zip also shows the per-ROI folders, which the glob leaves out)'
+- 'key strips _whole_cell_mask and .ome so both sets share the ROI stem (record alignment_notes: pairing by stem);
+  planes are in key order, plane 0 = 20190517_PDAC56841_ROI_01'
+- 'pairs: each array names the other set so plane i is the same ROI in both; all 35 keys are in both sets'
+- 'orient transpose on the labels (pairs_orient [transpose] on the raw says the same of them): the images are stored
+  with height and width exchanged against their masks (20190517_PDAC56841_ROI_01 image 1001x1000, mask 1000x1001),
+  and the masks are the cheaper set to turn. Which operation was proven by a pixel test on two ROIs that are not
+  square, of two cases: mean of the DNA channels (pages 24 and 25, DNA191 + DNA193) inside mask > 0 against
+  outside, for each of the four operations that exchange height and width. 20190517_PDAC56841_ROI_02 (image
+  1001x601, mask 601x1001): transpose 852.0 / 28.8 = 29.6, rot90-ccw 1.09, rot90-cw 1.42, anti-transpose 0.95.
+  20190520_PDAC59121_ROI_06 (image 901x701, mask 701x901): transpose 396.8 / 17.6 = 22.5, rot90-ccw 0.97, rot90-cw
+  1.17, anti-transpose 0.83. Only transpose puts the cells on the nuclei. Square ROIs get the same operation, and
+  the record''s square sample confirms it: 20190522_PDAC81936_ROI_03 (500x500) gives 21.2 transposed and 1.22 as
+  stored'
+- 'canvas [1102, 1002]: y and x that harness smoke reported for the labels bound with orient transpose and without
+  canvas (35 planes, measured on the masks after the operation); the same for the raw, whose 35 files (1.7 GB) are
+  not all staged to measure it. The ROIs differ in size (record shape_varies: true) and each sits in the centre of
+  its plane. The grid is that of the processed OME-TIFFs, not of the acquisition files the masks were made on'
+- 'label_key auto_pred-cell-instance: annotations.source automatic (Mesmer), whole-cell masks, encoding
+  instance-ids; segmentation_type instance'

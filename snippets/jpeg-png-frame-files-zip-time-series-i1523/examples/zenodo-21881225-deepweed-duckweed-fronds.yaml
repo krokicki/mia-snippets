@@ -1,0 +1,58 @@
+record: zenodo-21881225-deepweed-duckweed-fronds
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 2f9a984a476b4e980cf120d54bccd66754577c22
+raw:
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/21881225/files/independent_test_set.zip::images/*.jpeg
+  params:
+    order: timestamp
+    count: 10
+labels:
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/21881225/files/independent_test_set.zip::masks/*.png
+  params:
+    order: timestamp
+    count: 10
+    pair_urls:
+    - https://zenodo.org/records/21881225/files/independent_test_set.zip::images/*.jpeg
+  pairs_with: 0
+  label_key: manual_gt-frond-instance
+  segmentation_type: instance
+reasons:
+- "jpeg-png-frame-files-zip-time-series-i1523 instead of the draft's jpeg-zip-glob and png-zip-grey-glob-krokicki-92:
+  the record is 2D+t and those readers present the frames along z (raw zcyx [10, 3, 1200, 1600], masks zyx
+  [10, 1200, 1600]). This snippet presents the same files as one array with a t axis: raw tcyx [10, 3, 1200,
+  1600] uint8 (c = R, G, B), label tyx [10, 1200, 1600] uint16. The files are the draft's: images/*.jpeg and
+  masks/*.png of independent_test_set.zip, the glob now in the url."
+- "order timestamp (raw and label): the frames' file names are their capture times, YYYY_MM_DD_HH_MM_SS (record
+  layout tree; 2024_02_25_17_45_01.jpeg), read as a date and time. Frame 0 is 2024-02-24 21:50:01 and frame 9
+  2024-02-26 08:45:01. The zip's member order is not used (it has 2024_02_25_17_45_01 first and
+  2024_02_24_21_50_01 sixth). The JPEGs hold no time of their own (JFIF, a comment and the image; no EXIF) and
+  the PNGs none (IHDR, IDAT, IEND only)."
+- "t is the order of these 10 frames, not an index into the petri-dish series: they are irregularly spaced
+  picks from it (petri_dish.zip frames 1245, 1335, 1364, 1394, 1424, 1484, 1514, 1544, 1633 and 1663 of 1664,
+  each the same bytes by size and CRC), 2.4 to 7.5 h apart. Neighbouring frames are therefore not consecutive
+  time points; they are bound because they are the only frames with labels."
+- "pair_urls on the label, the raw's url: the record pairs masks/<stem>.png with images/<stem>.jpeg
+  (alignment_notes), so a mask belongs to the image of the same date and time. The snippet raises unless both
+  globs give the same 10 dates and times, so label frame i is raw frame i; it does not rest on the counts being
+  equal."
+- "count 10 (raw and label): the record's layout lists 10 images and 10 masks, and the zip's directory has 10
+  of each; a changed zip is then noticed."
+- "label: masks/<stem>.png, grey 16 bit, read with the stored ids: one id per frond, 0 background (record
+  encoding instance-ids, value_range 0..38). The ids are not contiguous and are per frame; whether an id is the
+  same frond in the next frame the record does not say. label_key manual_gt-frond-instance and segmentation_type
+  instance are the draft's (annotations.source manual, class frond)."
+- "No voxel size: the record's voxel_size_nm is null (not found in headers, README or paper), a JFIF density is
+  a print size and the PNGs carry no pHYs, so the snippet reports None."
+- "access is plane: a crop costs its frame's file, a JPEG of about 1.9 MB or a mask of about 8 kB, each one
+  request (all members are deflated and fetched whole, checked against the zip's CRC)."
+- "Not bound, as in the draft: the unlabelled series petri_dish.zip::petri_dish/*.jpeg (order timestamp, count
+  1664: tcyx [1664, 3, 1200, 1600], 2024-02-20 14:05:01 to 2024-02-26 08:45:01 every 5 min) and
+  microfluidics.zip::microfluidics/new_img_*.png (order number, count 115: tcyx [115, 3, 1024, 251], numbers 0
+  to 336). The snippet opens and reads both (its README has the runs). The petri-dish series holds the 10 bound
+  frames again and, being 166 times as long, would take nearly every crop from the labelled frames."
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet."

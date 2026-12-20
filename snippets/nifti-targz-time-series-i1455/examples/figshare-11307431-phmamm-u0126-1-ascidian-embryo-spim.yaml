@@ -1,0 +1,30 @@
+record: figshare-11307431-phmamm-u0126-1-ascidian-embryo-spim
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 075cdf23cdb62979123e7e8b4cc47aee3c18d7e1
+raw:
+  - snippet: nifti-targz-time-series-i1455
+    urls: ["https://figshare.com/ndownloader/files/53363192"]
+    params:
+      first: 0
+      last: 110
+      pixdim_unit: unknown
+labels:
+  - snippet: nifti-targz-time-series-i1455
+    urls: ["https://figshare.com/ndownloader/files/53363165"]
+    params:
+      first: 0
+      last: 110
+      pixdim_unit: unknown
+      background: 1
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "nifti-targz-time-series-i1455: the record is 3D+t, 111 time points, one NIfTI-1 .nii.gz per time point as the members of a tar.gz (Phmamm-U0126-1-v2_intrareg_fuse.tar.gz, 12,188,742,762 B, and Phmamm-U0126-1-v2_intrareg_post.tar.gz, 320,168,340 B, 111 volumes each). nifti-targz-member-i641 reads one member as zyx with no t axis; this snippet presents each archive as one array tzyx 111x735x620x675 uint16. nifti-targz-time-series-i1305 presents the same arrays but walks every byte of an archive at open, and the fused archive is larger than a job's byte cap (5 GB in the test: its walk ended at the cap with 47 of 111 frames met); this snippet's walk hops over the volumes and opened it for 1,382,118,506 B"
+  - "urls: Figshare file ids 53363192 (Phmamm-U0126-1-v2_intrareg_fuse.tar.gz) and 53363165 (Phmamm-U0126-1-v2_intrareg_post.tar.gz) of article 11307431, as files of figshare.com, the host of the record's download_url. The snippet opens the url as it is given; figshare.com gives 0 bytes of it to a client that is no browser, and the snippet then reads file <id> from https://ndownloader.figshare.com/files/<id>, which redirects to 44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com: the job needs these three hosts. The frames are the archive's members, so there is one url per array and no member is named"
+  - "first 0, last 110 on both arrays: the frames are ordered by the time point in the member name (..._t000.nii.gz to ..._t110.nii.gz), not by archive order, which differs between the two archives (fuse starts t095, t087, t099, t017; post starts t024, t059, t047, t036). Frame i is time point i in both, so label frame i segments raw frame i (record alignment_notes: intrareg_post_t<NNN> segments intrareg_fuse_t<NNN>); measured at frames 0, 60 and 95, where the raw is brightest on the outlines of label frame i and less so on those of its neighbours. Both archives hold exactly 0-110, so the defaults give the same arrays; the params are set so that an archive that came to hold other time points fails at open instead of pairing other frames"
+  - "members is not set: each archive holds one series (all its .nii.gz names differ in the time point alone); the AppleDouble ._ records are no frames and are passed over"
+  - "pixdim_unit unknown on both: the headers state pixdim 0.3 with xyzt_units 2 (mm), and 0.3 mm is implausible for a ~150 um embryo; no source states the fused voxel size (record technical.notes), so the record's voxel_size_nm is null and the arrays report none instead of 300000 nm"
+  - "background 1 on the label: ASTEC stores id 1 outside the embryo and never 0 (the issue's advice: id_min 2 and fraction_nonzero 0.05-0.41 with the background mapped to 0). In the boxes read here, inside the embryo, the lowest id is 4 and no pixel is 1"
+  - "label_key unknown-cell-instance, segmentation_type instance: record encoding instance-ids, one id per cell (whole-cell ASTEC segmentation); annotations.source is unknown"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

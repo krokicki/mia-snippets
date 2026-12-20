@@ -1,0 +1,42 @@
+record: figshare-30135271-chang-e-6-regolith-microct-labels
+record_commit: 7232f563dd63143487a447710df00103a816bd3d
+snippets_commit: 78b479e2d70189248ef5c62d14459fcb7a7b74bd
+raw:
+  - snippet: tiff-zip-glob-half-blend-disc-overlay-i1331
+    urls:
+      - "https://ndownloader.figshare.com/files/57990217::CE6_CT_Raw16bit/CE6_Raw_Slice_*.tif"
+    params:
+      box: [220, 238, 2084, 2084]
+labels:
+  - snippet: tiff-zip-glob-half-blend-disc-overlay-i1331
+    urls:
+      - "https://ndownloader.figshare.com/files/57990274::CE6_CT_Semantic_Segmentation_label_overlay/CE6_SS_LO_Slice_*.tif"
+    params:
+      decode: classes
+      classes: [[0, 0, 255], [255, 0, 0], [255, 255, 0]]
+      pair_urls:
+        - "https://ndownloader.figshare.com/files/57990217::CE6_CT_Raw16bit/CE6_Raw_Slice_*.tif"
+    pairs_with: 0
+    label_key: auto_pred-particle-semantic
+    segmentation_type: semantic
+  - snippet: tiff-zip-glob-half-blend-disc-overlay-i1331
+    urls:
+      - "https://ndownloader.figshare.com/files/57990271::CE6_CT_Instance_Segmentation_label_overlay/CE6_IS_LO_Slice_*.tif"
+    params:
+      decode: instances
+      pair_urls:
+        - "https://ndownloader.figshare.com/files/57990217::CE6_CT_Raw16bit/CE6_Raw_Slice_*.tif"
+    pairs_with: 0
+    label_key: auto_pred-particle-instance
+    segmentation_type: instance
+reasons:
+  - "one snippet for all three arrays, tiff-zip-glob-half-blend-disc-overlay-i1331, instead of the draft's tiff-series-glob and tiff-zip-glob-painted-classes-krokicki-239: the labels are viewing overlays in which a colour is blended at half strength with a grey copy of the image (no catalog snippet decodes a blend), and they are a 2084 x 2084 crop of the 2516 x 2516 raw, which the raw's box puts on one grid. Each array is 1000 files, slices 00001-01000, stacked as zyx (1000, 2084, 2084) in the order of the number in each name (the raw zip's directory is not in name order). The members of all three zips are deflated (the TIFFs inside are uncompressed), so a plane is one member staged whole: 8.9 MB raw, 3 to 3.5 MB per overlay"
+  - "raw box [220, 238, 2084, 2084], NOT the draft's centred offset (216, 216): overlay pixel (y, x) is raw pixel (y + 220, x + 238). Measured for this snippet on slices 1, 250, 500, 750 and 1000: the grey under the semantic overlay (twice the lowest sample, plus 1 where the raise is 128) correlated with the raw over all 433 x 433 integer offsets peaks at (220, 238) on every one of them (0.83 to 0.96), and nine 380 x 380 blocks spread over the plane each have their best offset there (45 of 45), so it is a 1:1 crop without scale or rotation; at (216, 216) the correlation is below 0.5. The deposit states no offset. The raw is boxed (rather than the labels padded to 2516) so that the arrays hold only what the overlays cover"
+  - "decode classes with classes [[0, 0, 255], [255, 0, 0], [255, 255, 0]]: 1 = particle interior (blue), 2 = pore (red), 3 = particle edge (yellow), from the paper (PMC12779894, Results: 'particle interiors (blue), edges (yellow), and pores (red)'). On slices 1, 250, 499, 500, 501, 505, 750 and 1000 every pixel inside the labelled disc is exactly one of these three colours at half strength (samples raised by 127 or 128 over the lowest), e.g. slice 500: 1,618,679 particle, 1,407,377 pore, 384,498 edge. The weak-red family the match report asks about ((128, 2, 2), (131, 8, 8), ...) is the antialiased text of a scale bar burned into the bottom right corner outside the disc, the same 860 pixels on every slice, and reads as 0 with the rest of the corners"
+  - "id 0 of the semantic label is 'not annotated', not a class: outside the disc of radius 1042 px the image under the overlay is masked to 0 and the overlay is the constant (127, 0, 0), red over grey 0, on the same 924,829 pixels of every measured slice; it is read as 0, not as pore. The raw has real values under most of that area (79% of it is nonzero), so crops in the corners of the box show image without labels"
+  - "decode instances: the instance overlay colours each particle with one of only 63 palette colours (the same 63 on every measured slice, shared by 6,000 to 8,300 regions per slice), so a colour is not an id. The ids are the 4-connected regions of one palette colour in each plane, unique across planes (plane k has ids k * 65536 + n). They are 2D regions, not the deposit's 3D particles followed through z; touching particles that happen to share a colour are one region (estimated at about 1% of a slice's regions: 3,200 to 5,600 pairs of touching regions of different colours per slice, 62 other colours); edges and pores are 0. segmentation_type instance holds per plane"
+  - "pair_urls on both labels is the raw's url: open_array resolves it and raises unless the label's slice numbers equal the raw's plane for plane. All three zips hold 00001-01000, and the pairing by number is confirmed at pixel level by the correlation above on five slices"
+  - "label keys (from the draft, unchanged): annotations.source automatic -> auto_pred; class particle; encodings semantic and instance"
+  - "voxel_size_nm stays null in the snippet: the raw headers have XResolution 0/1 and the overlays 1/1 without a unit; the record's 992.3 nm comes from the figshare description and the paper"
+  - "smoke warns 'label 1: dtype uint32 is not the record's [uint8]': the record's dtype is that of the RGB overlay file, and region ids of 1000 planes need uint32"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

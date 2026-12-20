@@ -1,0 +1,34 @@
+record: zenodo-7412529-segpath-cd3cd20-he
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 53575041165818698b77727b724eea03d741e9b1
+raw:
+  - snippet: png-targz-suffix-pairs-prefix-i1576
+    urls: ["https://zenodo.org/api/records/7412529/files/CD3CD20_Lymphocyte.tar.gz/content"]
+    params:
+      suffix: "_HE.png"
+      pair_suffix: "_mask.png"
+      scan_mib: 1024
+      pairs: 21
+      channels: [0, 1, 2]
+labels:
+  - snippet: png-targz-suffix-pairs-prefix-i1576
+    urls: ["https://zenodo.org/api/records/7412529/files/CD3CD20_Lymphocyte.tar.gz/content"]
+    params:
+      suffix: "_mask.png"
+      pair_suffix: "_HE.png"
+      scan_mib: 1024
+      pairs: 21
+    pairs_with: 0
+    label_key: auto_pred-lymphocyte-semantic
+    segmentation_type: binary
+reasons:
+  - "png-targz-suffix-pairs-prefix-i1576: the record's only data URL is one 23.7 GB tar.gz (technical.sample), which holds each tile as CD3CD20_Lymphocyte/<stem>_HE.png and <stem>_mask.png (technical.arrays path_pattern, alignment_notes: same stem) and does not store the two together: the mask of the first image stored lies 742 MiB into the tar. The catalog's tar.gz glob readers take the first matches of each glob in archive order, which are different tiles for the images and the masks, or read the archive to its end, 23.7 GB against the job's 5 GB cap"
+  - "suffix and pair_suffix: _HE.png with partner _mask.png on the raw, the two exchanged on the label, so both arrays hold the tiles whose two members lie in the prefix, sorted by stem: z index k of the label is the mask of z index k of the raw"
+  - "scan_mib 1024: the first GiB of the archive, 4.5 % of it and a fifth of the job's byte cap, paid once per job for both arrays (smoke fetched 1,073,741,824 bytes). It holds the mask of the tile the draft binding read (205_130048_067584, plane 10). The members are stored in no order, so the tiles grow about with the square of the prefix; a larger prefix reads more tiles for more bytes on every job"
+  - "pairs 21: what the snippet's error reports for this prefix: 555 whole _HE.png and 592 _mask.png members, no others, 21 tiles with both; 534 images and 571 masks have their partner behind the prefix and are left out. The 21 stems are listed in the snippet's README"
+  - "channels [0, 1, 2] on the raw: the tiles are RGBA (record alignment_notes) and alpha is 255 in every pixel of the 21 images (read and checked; the snippet raises on a tile whose alpha is not opaque), so the raw is the three colours, zcyx (21, 3, 984, 984) uint8"
+  - "z is the list of tiles, not depth: each plane is one 984x984 tile of a tissue microarray section (record dimensionality 2D)"
+  - "label_key auto_pred-lymphocyte-semantic and segmentation_type binary, from the draft: the masks come from anti-CD3/CD20 immunofluorescence of the restained section (record labels_stains: mask source), not from a person; the label's classes are 0 background and 1 lymphocytes (record encoding binary), and all 21 masks hold 0 and 1 only. 8 of the 21 are all 0, tiles without lymphocytes"
+  - "pairing by stem checked on the pixels: the mean grey under a tile's own mask is 0.55 to 0.88 of the mean beside it on the 13 tiles with lymphocytes (their nuclei are dark in H&E), against 0.88 to 1.05 under the next tile's mask"
+  - "voxel size: the snippet reports none (a PNG states at most a print size); the record gives 220.818 nm for x and y"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

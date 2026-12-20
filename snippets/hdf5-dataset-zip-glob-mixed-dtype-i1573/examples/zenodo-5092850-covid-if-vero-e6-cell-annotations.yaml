@@ -1,0 +1,104 @@
+record: zenodo-5092850-covid-if-vero-e6-cell-annotations
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 024e0d2a0a12186d709955da548fa06109d10449
+raw:
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # raw 0: nuclei, the 37 files of 1024 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[0-2].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[78].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[4-9].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_0[23]?.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[0-5].h5"
+    params: {key: raw/nuclei/s0, dtype: float32}
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # raw 1: serum_IgG, the 37 files of 1024 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[0-2].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[78].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[4-9].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_0[23]?.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[0-5].h5"
+    params: {key: raw/serum_IgG/s0, dtype: float32}
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # raw 2: marker, the 37 files of 1024 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[0-2].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[78].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[4-9].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_0[23]?.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[0-5].h5"
+    params: {key: raw/marker/s0, dtype: float32}
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # raw 3: nuclei, the 12 files of 930 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[3-6].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_009.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[0-3].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[6-8].h5"
+    params: {key: raw/nuclei/s0}
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # raw 4: serum_IgG, the 12 files of 930 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[3-6].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_009.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[0-3].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[6-8].h5"
+    params: {key: raw/serum_IgG/s0}
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # raw 5: marker, the 12 files of 930 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[3-6].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_009.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[0-3].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[6-8].h5"
+    params: {key: raw/marker/s0}
+labels:
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # cells, the 37 files of 1024 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[0-2].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[78].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[4-9].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_0[23]?.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[0-5].h5"
+    params: {key: labels/cells/s0}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # nucleuss, the 37 files of 1024 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[0-2].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[78].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[4-9].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_0[23]?.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[0-5].h5"
+    params: {key: labels/nuclei/s0}
+    pairs_with: 0
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # cells, the 12 files of 930 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[3-6].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_009.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[0-3].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[6-8].h5"
+    params: {key: labels/cells/s0}
+    pairs_with: 4
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573          # nucleuss, the 12 files of 930 x 1024
+    urls:
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_00[3-6].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_009.h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_01[0-3].h5"
+      - "https://zenodo.org/records/5092850/files/covid-if-groundtruth.zip::gt_image_04[6-8].h5"
+    params: {key: labels/nuclei/s0}
+    pairs_with: 3
+    label_key: unknown-nucleus-instance
+    segmentation_type: instance
+reasons:
+  - "snippet: hdf5-dataset-zip-glob-mixed-dtype-i1573 instead of the draft's hdf5-dataset-zip-glob-i436. The zip holds 49 HDF5 members gt_image_000.h5 ... gt_image_048.h5, each one image with its channels and masks as separate 2-D datasets, and the raw datasets are not stored under one dtype: float32 in 48 files, uint16 in gt_image_007.h5 (the record's sample, which is why the record says uint16). The draft's snippet takes the first file's dtype and refuses the file that differs; this one reads params.key of each file as one zyx stack in one dtype that holds every file's values without loss"
+  - "dtype float32 on the three raws of the 1024 x 1024 files: their files store the channels as float32 (36 files, values with fractions, up to 86008.6, so not uint16 counts) and as uint16 (gt_image_007.h5). float32 holds every uint16 value exactly, so plane 3 (gt_image_007.h5) is presented as float32 with the same values, checked: read back as uint16 it equals the file. It is also the first file's dtype, so leaving the param out reads the same; it is set so that the array's dtype does not depend on which file sorts first. harness smoke warns 'dtype float32 is not the record's [uint16]' for each raw, which is this"
+  - "no dtype on the raws of the 930 x 1024 files and on the labels: every one of their files stores the dataset alike (raw float32 in all 12; labels/cells/s0 int64 and labels/nuclei/s0 int32 in all 49), measured by reading every plane of every array through the snippet and comparing it with a plain h5py read of the file"
+  - "urls: two groups of members instead of the draft's one glob gt_image_*.h5, because the images are not all one size and an array has one shape. Opening all 49 files showed 12 with datasets of [930, 1024] (gt_image_003 to 006, 009 to 013, 046 to 048) and 37 of [1024, 1024] (000 to 002, 007, 008, 014 to 045); the record gives [1024, 1024] only (shape_varies null). Bound with the one glob, the array opens as [49, 1024, 1024] from the first file and the snippet refuses plane 3 (gt_image_003.h5: float32 [930, 1024]). The globs gt_image_00[0-2].h5, gt_image_00[78].h5, gt_image_01[4-9].h5, gt_image_0[23]?.h5, gt_image_04[0-5].h5 name the 37 files and gt_image_00[3-6].h5, gt_image_009.h5, gt_image_01[0-3].h5, gt_image_04[6-8].h5 the 12; together they are the 49 members, each once."
+  - "keys raw/nuclei/s0, raw/serum_IgG/s0, raw/marker/s0, labels/cells/s0, labels/nuclei/s0 (from the draft): the dataset paths in the record, and names in the list of numeric datasets the snippet gives for a file. The three raw channels are separate 2-D datasets, so they are three raw entries per group; all arrays of a group have the same urls, so plane k of each is the same file"
+  - "axes zyx: a dataset's first dimension is y and its second x; the record is 2D with no time, and z is the files of the group in name order (37 and 12), a stack of independent images, not depth and not frames"
+  - "label_key (from the draft): provenance unknown because annotations.source is mixed; classes cell and nucleus from the dataset names labels/cells and labels/nuclei; record encoding instance-ids for both -> unknown-cell-instance, unknown-nucleus-instance. Measured on all 49 files: 148 to 770 cell ids and 149 to 770 nucleus ids a plane"
+  - "pairs_with (from the draft, per group): nucleus masks with the group's raw/nuclei (Hoechst), raws 0 and 3; cell masks with the group's raw/serum_IgG, the channel that shows the cell body, raws 1 and 4. All datasets of a file share one grid"
+  - "labels/infected/nuclei/s0 (int64, values 0, 1 and 2 in every file) is left out, as in the draft: neither the record nor the file attributes say which of 1 and 2 is infected. Measured on all 49 files, the mean of raw/marker (the infection marker) under value 1 is higher than under value 2 in every file (median ratio 1.37), and so is its mean in the cells that tables/infected_labels/cells gives infected_label 1 against 2; that suggests 1 is infected and 2 is not, but the table also has an infected_label 3 in every file and nothing in the files names the classes"
+  - "voxel size: none; the record's voxel_size_nm is null and the files carry only display attributes on their groups (Alpha, Color, ContrastLimits, ScaleFactors, Skip, Visible); the snippet reports voxel_size_nm null"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

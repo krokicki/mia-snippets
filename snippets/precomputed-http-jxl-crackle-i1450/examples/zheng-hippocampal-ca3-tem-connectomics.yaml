@@ -1,0 +1,24 @@
+record: zheng-hippocampal-ca3-tem-connectomics
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 075cdf23cdb62979123e7e8b4cc47aee3c18d7e1
+raw:
+  - snippet: precomputed-http-jxl-crackle-i1450
+    urls: ["https://storage.googleapis.com/zheng_mouse_hippocampus_production2/v2/img_aligned_18nm/info"]
+    params: {}
+labels:
+  - snippet: precomputed-http-jxl-crackle-i1450
+    urls: ["https://storage.googleapis.com/zheng_mouse_hippocampus_production2/v2/seg_m195/info"]
+    params:
+      grid: "https://storage.googleapis.com/zheng_mouse_hippocampus_production2/v2/img_aligned_18nm/info"
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+reasons:
+  - "precomputed-http-jxl-crackle-i1450 for both arrays: sharded Neuroglancer precomputed layers (neuroglancer_uint64_sharded_v1, hash identity, gzip minishard index) whose chunks are encoded jxl (the image: one JPEG XL image per 128x128x16 chunk, shard data raw) and crackle (the segmentation: one crackle stream per 256x256x32 chunk, shard data gzip); precomputed-http-layer reads the shards and refuses both encodings at open"
+  - "URLs are in the bucket zheng_mouse_hippocampus_production2 (same host as the record), not the record's zheng_mouse_hippocampus_production: the record's v2/seg_m195/info answers 404 and its v2/img_aligned_sharded_18nm/info now carries a redirect to gs://zheng_mouse_hippocampus_production2/v2/img_aligned_18nm/ with no shards left beside it (the match agent's report)"
+  - "seg_m195 in the new bucket is the record's segmentation: size 51421x57385x2048 at voxel_offset [20511, 19839, 96] (x, y, z) equals the record's, and its provenance records a transfer from gs://zheng_mouse_hippocampus_production/v2/seg_m195/ (the match agent's report)"
+  - "urls are the layers' info objects: the snippet takes the layer root or its info, and info is an object that exists, so a whole fetch of every binding url gets a file with validators"
+  - "grid = the raw info: the record's alignment is cropped, the segmentation covering a sub-box of the image grid from voxel_offset [20511, 19839, 96] at the same 18x18x45 nm resolution (both info files); placed on the image grid the label has the raw's shape and reads 0 outside its own box"
+  - "scale left at the default 0 = 18_18_45 for both, the record's 18 x 18 x 45 nm; the segmentation has no other scale"
+  - "axes zyx (num_channels 1) and voxel size z 45, y 18, x 18 nm from the scale's resolution"
+  - "label_key unknown-cell-instance: annotations.source is mixed -> unknown; the record describes a dense automatic segmentation of cells (CAVE root ids) -> cell; encoding instance-ids -> instance"

@@ -1,0 +1,101 @@
+record: zenodo-17394716-nucorpus-15m-dapi-nuclei
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 0
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 400
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 800
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 1200
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 1600
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 2000
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 2400
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 2800
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 3200
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 3600
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 4000
+- snippet: hdf5-gzip-sample-axis-i1265
+  urls:
+  - https://zenodo.org/api/records/18168975/files/NuCorpus-15M_part_18.h5.gz/content
+  params:
+    key: images
+    index: 4400
+labels: []
+reasons:
+- 'snippet hdf5-gzip-sample-axis-i1265: the url is a gzip stream (6,106,356,234 bytes) around one HDF5 file, which
+  no reader of plain HDF5 opens by range (hdf5-sample-axis-i847: file signature not found). This snippet inflates
+  the stream from its start through io''s range reads, as far as the sample asked for, and h5py reads the
+  inflated file through it'
+- 'key images: the only member of the file''s root, uint8 [775870, 112, 112], contiguous (the snippet''s own
+  index error states it; record technical.notes agree). It is also what the snippet reads without a key; it is
+  named so that the binding says what it reads'
+- 'one entry per index: the first stored dimension counts 775870 independent 112 x 112 crops of single nuclei
+  (record alignment_notes: a stack along the leading axis, not z), so each array is one crop read as the yx
+  image it is, and no array joins crops along z or c'
+- 'index 0, 400, ..., 4400: twelve crops, enough for the test crops (a 112 x 112 array is cropped whole, one crop
+  per entry), spread over the first 4401 samples so that the whole binding costs the first 31 MiB of the gzip
+  stream: sample i ends at byte 14592 + 12544 * i of the inflated file and costs the compressed bytes from the
+  file''s start up to there (measured: sample 4400 ends within compressed byte 32,079,872, about 7.3 kB a
+  sample at the start of this part; the last sample, 775869, lies at the end of all 6,106,356,234 bytes, more
+  than a job''s byte cap of 5 GB). They are a sample of the part, not the whole of it: any index 0..775869 is
+  read the same way'
+- 'url is the record''s technical.sample.urls entry (part 18), the only direct file URL the record gives; the
+  other 19 parts are named in the record only as a pattern under three Zenodo landing pages'
+- 'axes left at the default nyx: 775870 is the number of crops the record gives for the part and 112 x 112 the
+  crop size, which leaves no stored dimension for z or c (record: 2D, 1 channel)'
+- 'voxel size left unset: record voxel_size_nm is null and the file has no attribute on its root or its dataset'
+- 'no labels: record annotations.present is false'

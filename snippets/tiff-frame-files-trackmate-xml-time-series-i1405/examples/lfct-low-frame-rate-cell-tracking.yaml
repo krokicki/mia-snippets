@@ -1,0 +1,56 @@
+record: lfct-low-frame-rate-cell-tracking
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: d56974e0c88e6b25e41cae836a46177e94ad34f9
+raw:
+# raw 0: U87, 20x, field 4 (289 frames)
+- snippet: tiff-frame-files-trackmate-xml-time-series-i1405
+  urls:
+  - 'https://davislab.github.io/LFCT-dataset/u87.html'
+  params:
+    files:
+    - 'https://zenodo.org/records/20186357/files/%20U87.zip:: U87/20/Raw_images/*/FLD4/*_[0-9][0-9][0-9][0-9].tif'
+    channels: [Phase_contrast, Fluorescent_channel]
+# raw 1: U87, 10x, field 12 (385 frames)
+- snippet: tiff-frame-files-trackmate-xml-time-series-i1405
+  urls:
+  - 'https://davislab.github.io/LFCT-dataset/u87.html'
+  params:
+    files:
+    - 'https://zenodo.org/records/20186357/files/%20U87.zip:: U87/10/Raw_images/*/FLD12/*_[0-9][0-9][0-9][0-9].tif'
+    channels: [Phase_contrast, Fluorescent_channel]
+labels:
+- snippet: tiff-frame-files-trackmate-xml-time-series-i1405
+  urls:
+  - 'https://davislab.github.io/LFCT-dataset/u87.html'
+  params:
+    files:
+    - 'https://zenodo.org/records/20186357/files/%20U87.zip:: U87/20/Annotation/FLD_4.xml'
+    - 'https://zenodo.org/records/20186357/files/%20U87.zip:: U87/20/Raw_images/*/FLD4/*_[0-9][0-9][0-9][0-9].tif'
+    channels: [Phase_contrast, Fluorescent_channel]
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+- snippet: tiff-frame-files-trackmate-xml-time-series-i1405
+  urls:
+  - 'https://davislab.github.io/LFCT-dataset/u87.html'
+  params:
+    files:
+    - 'https://zenodo.org/records/20186357/files/%20U87.zip:: U87/10/Annotation/FLD_12.xml'
+    - 'https://zenodo.org/records/20186357/files/%20U87.zip:: U87/10/Raw_images/*/FLD12/*_[0-9][0-9][0-9][0-9].tif'
+    channels: [Phase_contrast, Fluorescent_channel]
+  pairs_with: 1
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- "tiff-frame-files-trackmate-xml-time-series-i1405 for every array instead of the draft's tiff-zip-channel-files-krokicki-104 (frames as z, zcyx) and trackmate-xml-spot-polygons-frame-i1017 (one frame, yx, and refusing spots without an outline): the record is 2D+t (imaging.dimensionality), so each field is one array with a t axis, raw tcyx and label tyx. Frame counts differ per field, so a field is its own raw."
+- "urls: the U87 page of the dataset's site, https://davislab.github.io/LFCT-dataset/u87.html, for all four arrays: a binding's urls are on the record's hosts, which are davislab.github.io alone (download_url is the site's MCF10A page), and the test crops refused the binding whose urls were the Zenodo files (host 'zenodo.org' is not one of the record's hosts). The page lists the fields of the cell line by magnification (10x: FLD_12, FLD_13, FLD_17, FLD_19; 20x: FLD_1 to FLD_4) with Box links the job cannot read by range; the snippet reads the page and holds the field of files to it: the folder of the frame files, FLD4 or FLD12, must be a name on the page (FLD_4 and FLD_12 are; bound with the MCF10A page, which has no FLD_12, the raw of FLD12 is refused with that page's fields)."
+- "files: what the urls would be were the files on the record's host: the members of %20U87.zip of the Zenodo deposit 10.5281/zenodo.20186357, which the record's notes name as the paper's data DOI and which holds the fields the site lists (the record's notes still report it as 404; it is live). zenodo.org is a host the issue grants the reader's job, and the snippet reads the files through io, so the job's host list and byte cap hold for them. The file key of the U87 zip and every member in it start with a space ('%20U87.zip', ' U87/...')."
+- "two of the 53 fields are bound, both from the smallest zip: raw 0 U87 20x field 4 (289 frames) and raw 1 U87 10x field 12 (385 frames), whose document is the one the draft failed on (spot 26387 of frame 0 has no outline). The raw folder is FLD4 / FLD12, the document FLD_4.xml / FLD_12.xml."
+- "files of a raw: one glob over both channel folders, .../Raw_images/*/FLD12/*_[0-9][0-9][0-9][0-9].tif, which matches pc_NNNN.tif and rfp_NNNN.tif and none of movie.py, the Video mp4 or .DS_Store; the __MACOSX twins the glob also matches are left out by the snippet. The frames are ordered by NNNN read as a number (0..288 and 0..384 without a gap, the same in both channels, which the snippet checks), not by the zip's directory."
+- "channels [Phase_contrast, Fluorescent_channel]: files names two series of frame files and the c axis needs an order; c 0 is phase contrast and c 1 H2B-mRuby, the order of the record's modality list. Each text is found in the name of exactly one series (its folder), and is the same for every field of the deposit."
+- "labels: files is the field's TrackMate 8.1.6 document and its raw's files, with its raw's channels, so the label has the raw's frames; <ImageData> states nframes 289 / 385, height 904, width 1224, which the snippet checks against the frame files, and spatialunits pixel with pixelwidth 1 (voxel size unknown, record voxel_size_nm null). Frame t is <SpotsInFrame frame=\"t\"> and file number t: on FLD12 the H2B-mRuby mean under the label of frame 1 is 31.3 on rfp_0001.tif and 28.1 on rfp_0000.tif, and under the label of frame 0 29.0 on rfp_0000.tif against 20.4 and 20.5 on that frame flipped along y and x."
+- "ids left at the default, cell: a number per cell that stays through the frames and is new for each daughter of a division, so no two cells of a frame share a number (FLD_12.xml has 141 tracks with 42 divisions, FLD_4.xml 132 with 5; with TRACK_IDs the daughters would share their mother's number). Every spot of both documents is visible and on a track."
+- "no_outline left at the default, disc: 4,026 of the 16,504 spots of FLD_12.xml and 1,472 of the 4,952 of FLD_4.xml have no outline (set by hand in curation, QUALITY -1, RADIUS 5 to 8.8 px) and are painted as the disc of their RADIUS around their position, which marks the cell but is not its outline; the spots with ROI_N_POINTS are filled polygons of the whole cell (phase-contrast outlines, about 2,800 px each in frame 0 of FLD12)."
+- "label_key unknown-cell-instance: annotations.source is mixed -> unknown; the spots mark cells (Cellpose masks plus curated tracks) -> cell; one number per cell -> instance."
+- "the smoke warnings that the arrays' dtypes (uint8, uint16) are not the record's 'unknown' are expected: the record is metadata-only and never opened a file."
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet."

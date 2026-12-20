@@ -1,0 +1,29 @@
+record: dataverse-5o0sf7-tem-carbon-nanomaterial-classes
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # every TEM image of the deposit, the five class folders together: zyx (5323, 2048, 2048) uint8, one file per plane
+  - snippet: tiff-dataverse-folder-class-canvas-lazy-i1281
+    urls: ["https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/5O0SF7"]
+    params: {glob: "*/*.tif", count: 5323, canvas: [2048, 2048]}
+labels:
+  # the class of each image: the id of its folder over the image's own height x width, 0 beyond; zyx uint8
+  - snippet: tiff-dataverse-folder-class-canvas-lazy-i1281
+    urls: ["https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/5O0SF7"]
+    params:
+      glob: "*/*.tif"
+      count: 5323
+      canvas: [2048, 2048]
+      classes: {CNT-Cluster: 1, CNT-Fiber: 2, CNT-Matrix: 3, CNT-MatrixSurface: 4, NonCNT: 5}
+    pairs_with: 0
+    label_key: manual_gt-carbon_nanomaterial_class-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-dataverse-folder-class-canvas-lazy-i1281 because the deposit is 5,323 loose TIFFs on Harvard Dataverse with no zip and no directory index, named only by the dataset's JSON file listing, and its only annotation is the folder (directoryLabel) of each file. No other snippet reads a Dataverse listing: tiff-grey-or-palette-stored-glob-i932 reads the one sample file the record names and has no folder names, tiff-palette-stored-values-glob-i902 is a label reader that wants every stored value listed and one size, and tiff-folder-class-zip-canvas-lazy-i1187 reads the members of one zip and grey pages only."
+  - "url: the listing of the dataset's latest version (api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/5O0SF7, 3,412,756 bytes of JSON, fetched whole since the API states no length). The deposit has one version, 1.0 (released 2024-12-11); its listing at .../versions/1.0 names the same 5,323 files and ids. The files are read from https://dataverse.harvard.edu/api/access/datafile/<id>, which redirects to signed links on dvn-cloud-iqss.s3.amazonaws.com."
+  - "glob '*/*.tif' and count 5323: every file of the listing, which holds nothing but the TIFFs of the five class folders (CNT-Cluster 725, CNT-Fiber 442, CNT-Matrix 1702, CNT-MatrixSurface 1259, NonCNT 1195; the record's n_items 5323). One raw array in folder/name order (planes 0-724 CNT-Cluster, 725-1166 CNT-Fiber, 1167-2868 CNT-Matrix, 2869-4127 CNT-MatrixSurface, 4128-5322 NonCNT): the deposit has no splits, and the class is carried by the label. count makes a changed listing (a new version) fail at open instead of shifting z."
+  - "canvas [2048, 2048]: the images differ in size. The listing states 32 different file lengths and one file of each was measured (the snippet's error for a missing canvas): 13 sizes, 510 x 512, 512 x 512, 520 x 520, 518 x 672, 520 x 672, 1024 x 1018, 1020 x 1024, 1024 x 1024, 1040 x 1040, 1036 x 1344, 1040 x 1344, 1040 x 1350 and 2048 x 2048 (the 122 files of 4,200,862 bytes, the longest). The files are uncompressed 8-bit, so no file holds more pixels than its length, and the canvas is the smallest that holds the largest measured. Not every file was measured: a file larger than the canvas would raise with its name and size when its plane is read. Most images fill a part of their plane only (1040 x 1350 fills a third, 512 x 512 a sixteenth); the label says which part of a plane is the image."
+  - "raw values: the files are single-page PALETTE uint8 TIFFs written by the JEOL camera software, whose colormap is a grey scale rising with the stored value (entry i is 255 * i of 65535: stored 0 is shown as grey 0, stored 255 as grey 254). The snippet returns the stored values, which are the image, and applies no colormap; the displayed greys differ from them by 1 at most."
+  - "classes {CNT-Cluster: 1, CNT-Fiber: 2, CNT-Matrix: 3, CNT-MatrixSurface: 4, NonCNT: 5}: the class of an image is its folder (record: 'Image-level class labels only, given by the folder name'; no mask files). Ids 1 to 5 in the order of the folder names; 0 is 'no class' to the harness and marks the canvas beyond an image."
+  - "label_key manual_gt-carbon_nanomaterial_class-semantic, segmentation_type semantic: the classes were assigned to the images by people (annotations.source manual, as the match agent's report has it), the label marks the whole image with its class, and class ids are semantic. The id covers the whole image, not the outline of a particle in it."
+  - "voxel size: none. The record states none (imaging.voxel_size_nm null; magnification varies between images), the TIFFs carry a print resolution only (72 per inch, no calibration), and the snippet reports None."

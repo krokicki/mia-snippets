@@ -1,0 +1,11 @@
+name: json-circles-tiff-targz-discs-i1399
+spec_version: 1
+summary: "A label only. The circles a JSON member of a tar.gz archive lists for the TIFF member of the same name (<folder>/<stem>.json beside <folder>/<stem>.tif; keys domain {width, height}, camera {resolution}, circles [{centre {x, y}, radius}]; the ground truth of the Zenodo 20639196 circle-detection sets, synthetic and real dPCR droplets), drawn as filled discs on that TIFF's grid as per-image instance ids: zyx uint16 (yx for one member), one plane per TIFF member in the name order of tiff-targz-page-glob-krokicki-128, which reads the same members as the raw. Centres and radii are in domain units: one unit is the TIFF's width / domain.width pixels, x from the left edge, y UP from the bottom edge (measured on all ten archives). The id is the circle's place in its file's list, from 1; a disc is cut at the image border; where discs overlap, the overlap is cut along the line through the two points where the circles cross. The archive is inflated once at open by range reads, front to back, keeping only the JSON members and each TIFF's first directory; a read draws its region and fetches nothing."
+formats: [json, tiff]
+containers: [http, s3]
+params:
+  members: {type: str, required: false, doc: "a glob over the full member names in the tar (fnmatch syntax, case-sensitive, * also crosses /) that picks the TIFF members, e.g. '*.tif': the same value as the raw's reader (tiff-targz-page-glob-krokicki-128) takes, so that both give the same planes in the same order. The circles of each are read from the member of the same name ending in .json. Or one TIFF member's full name. Default: every member named .tif or .tiff. A glob that matches nothing raises with the archive's files listed by folder"}
+  count: {type: int, required: false, doc: "how many TIFF members the glob is to match, as the raw's reader takes it: the first count matches in archive order are the planes and fewer raise. Set it only where the raw sets it, to the same number; reason required in binding"}
+requires: [numpy]
+tested_on: [zenodo-20639196-dpcr-droplet-circle-detection]
+supersedes: null

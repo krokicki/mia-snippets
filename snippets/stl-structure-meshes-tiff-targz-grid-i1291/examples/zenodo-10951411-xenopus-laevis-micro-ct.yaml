@@ -1,0 +1,30 @@
+record: zenodo-10951411-xenopus-laevis-micro-ct
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 637c46c37d1f9405a25f9fb5c8e4eca9027ce6e6
+raw:
+- snippet: tiff-targz-page-glob-krokicki-128
+  urls:
+  - https://zenodo.org/api/records/10951411/files/NF54_native.tar.gz/content
+  params:
+    members: NF54_native/NF54_native[0-9][0-9][0-9].tif
+labels:
+- snippet: stl-structure-meshes-tiff-targz-grid-i1291
+  urls:
+  - https://zenodo.org/api/records/10951411/files/NF54_bones.stl/content
+  - https://zenodo.org/api/records/10951411/files/NF54_native.tar.gz/content
+  params:
+    members: NF54_native/NF54_native[0-9][0-9][0-9].tif
+    mesh_axes: [z, y, x]
+    mesh_origin: [168, 257, 545.5]
+  pairs_with: 0
+  label_key: unknown-bones-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw: unchanged from the draft, which passes smoke. record.technical says each volume is a folder <stage>_<native|stained>/ of one single-page uint8 TIFF per z slice inside a tar.gz, slices in name order; the members glob selects NF54_native''s 336 slices of 514 x 1091, stacked as z.'
+- 'label with stl-structure-meshes-tiff-targz-grid-i1291: NF54_bones.stl, one closed surface (binary STL of 99,766 triangles, header "[Unit:Millimeter] (Written by VGL 4.2.0"), filled on the grid of the native scan, whose archive url and members glob are the raw''s own. The urls end in /content; the snippet takes the file name from the path part before it. The id is the structure named in the file name: bones 2.'
+- 'mesh_axes [z, y, x] and mesh_origin [168, 257, 545.5], the centre of the grid of 336 x 514 x 1091, which the record left open (alignment unknown): measured. VGL wrote the mesh about the centre of its volume, mesh x, y, z along columns, rows, pages. Dice of the filled label against the image at or above grey 17, the surface''s level, on 29 slices: 0.930; 0.912 to 0.922 with the origin half a voxel off on any axis; at most 0.63 for any other direction of the axes (z, -y, x: the animal is nearly mirror symmetric). The harness''s overlay of a crop follows the bright bone.'
+- 'the bones belong to the native scan, as bound: the mesh spans 13.7 x 4.9 x 3.6 mm and lies on the bright bone of that image. NF54_body.stl does not (27.2 mm on its x, the native grid is 16.4 mm long): it was drawn on NF54_stained.tar.gz and is not bound here; the snippet''s README gives its measured frame.'
+- 'voxel_size_nm not set, where the draft had 15000 from NF54_info.txt: the snippet takes it from the first slice''s resolution tags (13814381/8192 pixels per inch, 15062.33 nm, z as y and x). info.txt''s 0.0150 mm is that number rounded: the Dice at the centre is 0.908 at 15000 nm, 0.930 at 15062.33 nm and falls again beyond it (0.924 at 15100).'
+- 'label_key unknown-bones-semantic, segmentation_type semantic: as the match agent proposed (annotations.source unknown; the class from the file name; a filled surface is a semantic mask). The label dtype warning is expected: the record gives the STL''s dtype as unknown; the filled ids are uint8.'
+- 'cost: the archive is 11.7 MB, inflated by range reads and shared by the raw and its label; the first read of the label fetches the mesh whole, 5 MB.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding written by the worker names a commit that contains the snippet.'

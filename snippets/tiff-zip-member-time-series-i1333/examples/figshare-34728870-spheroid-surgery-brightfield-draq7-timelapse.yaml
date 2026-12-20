@@ -1,0 +1,28 @@
+record: figshare-34728870-spheroid-surgery-brightfield-draq7-timelapse
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 13cf2412ee0883c4b4da4a8e050091e156866be6
+raw:
+- snippet: tiff-zip-member-time-series-i1333
+  urls:
+  - https://ndownloader.figshare.com/files/70448016::HK/20260925_H_01__2026-09-25T13_29_59-Measurement 1/Images/assembled/brightfield_only_plain/20260925CellPickingHK_r01c01f01_brightfield_TZYX.tif
+  params: {}
+labels:
+- snippet: tiff-zip-member-time-series-i1333
+  urls:
+  - https://ndownloader.figshare.com/files/70446426::HK/20260925_H_01__2026-09-25T13_29_59-Measurement 1/Images/assembled/annotations/20260925CellPickingHK_r01c01f01_brightfield_TZYX.tif
+  params:
+    axes: tzyx
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- "tiff-zip-member-time-series-i1333 instead of the draft's tiff-zip-member-timepoint and tiff-zip-member-timepoint-dtype-i1147: the record is 3D+t (25 hourly frames of 60 planes) and a series is bound whole as one array with a t axis (SPEC 2). The draft's snippets present one time point and raise without t. This snippet presents each file whole: raw tzyx [25, 60, 1080, 1080] uint16, label tzyx [25, 60, 1080, 1080] uint32, the record's axes, shapes and dtypes"
+- "bound the one measurement whose raw and mask URLs the record gives (technical.sample.urls, 20260925_H_01, field f01): the brightfield-only TZYX member of files/70448016 (3.5 GB, stored, read by range) and its napari mask in files/70446426 (8.9 MB, stored). pairs_with 0: the mask has the file name of its raw, <plate>_r01c01f01_brightfield_TZYX.tif, under annotations/ (record alignment_notes)"
+- "raw: no params. The file is an ImageJ hyperstack whose header states its axes (images=1500, slices=60, frames=25, hyperstack=true), which the snippet reads as tzyx: frame t, plane z is page t * 60 + z. Checked on the data against an index that is not this file's: the same zip holds <plate>_r01c01f01_TCZYX.ome.tif, whose OME-XML places each page by T, C and Z, and plane (t, z) of the raw equals its channel 0 (Brightfield) at (t, z) value for value on a 256 x 256 box at (0, 0), (0, 59), (1, 0), (7, 31), (13, 48), (24, 0) and (24, 59), and differs from the planes next to it in t and in z"
+- "label axes: tzyx. The file is a tifffile shaped TIFF whose description states only {\"shape\": [25, 60, 1080, 1080]}: it names no axis (tifffile axes QQYX) and the snippet raises without params.axes, listing Q=25, Q=60, Y=1080, X=1080. The record's alignment_notes (README) say the masks are T, Z, Y, X matching the image, 25 time points of 60 planes. Checked on the data: read as tzyx every one of the 25 frames has exactly one plane that is not empty (z 47 at t 0, 48 at t 1..12, 49 at t 13..18, 50 at t 19..21, 25 at t 22..24), which is the record's 'each object is drawn on one in-focus plane per timepoint'; read the other way round (25 planes, 60 frames) most frames would be empty"
+- "frame order, raw and label: each file's own index, no file name and no sort. The raw's is the T index of its ImageJ header, the label's the first axis of its shaped description (page t * 60 + z in both). Label frame i is raw frame i: both count the same 25 hourly frames of one field (README via the record: 'T, Z, Y, X match the image'). Checked on the data: the outline of label (t, z) lies on an in-focus cell of raw (t, z) at t = 0 (z 47), 13 (z 49) and 24 (z 25), and on no cell of the raw frame 12 frames away at the same z"
+- "label_key manual_gt-cell-instance, segmentation_type instance (as the draft): masks drawn by hand in napari (annotations.source manual), class 'cell or cell cluster (one ID per tracked object)', encoding instance-ids. This file holds the values 0 and 1: one tracked object"
+- "voxel size: the raw reports z 4000 nm (ImageJ spacing 4.0 um) and y, x 593.38 nm (XResolution 4294967295/2548531652 pixels per um), the record's 593 x 593 x 4000. The label's shaped description states none, so it reports None; it is on the raw's grid (alignment same-grid). finterval 3600 s is the header's frame interval; an Array has no entry for time"
+- "the same assembled zip holds <plate>_r01c01f01_TCZYX.ome.tif (brightfield + DRAQ7, 25 x 2 x 60 x 1080 x 1080), which this snippet also opens, as tczyx with no params. It is not bound here: the brightfield stack is its channel 0 (equal on every box compared above), so binding both would stage the same planes twice. A binding that wants DRAQ7 binds the OME-TIFF instead of the brightfield member"
+- "labels are sparse: one object of about 600 pixels on one plane of 60 in each frame (foreground 9.2e-6 of the voxels), so most crops placed at random hold no label; a crop job run on this binding rejected 40 unlabeled draws for 4 crops"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

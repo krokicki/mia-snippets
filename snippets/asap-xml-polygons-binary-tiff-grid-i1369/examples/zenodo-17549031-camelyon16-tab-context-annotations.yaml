@@ -1,0 +1,102 @@
+record: zenodo-17549031-camelyon16-tab-context-annotations
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+- snippet: asap-xml-polygons-binary-tiff-grid-i1369
+  urls:
+  - https://zenodo.org/api/records/17549031/files/MalviyaR/TAB-Annotations-WSI_SLN-v1.0.0.zip/content::MalviyaR-TAB-Annotations-WSI_SLN-548427d/xml_files/Tissue_xml/T_tumor_034.xml
+  params:
+    slide: https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/images/tumor_034.tif
+    array: slide
+- snippet: asap-xml-polygons-binary-tiff-grid-i1369
+  urls:
+  - https://zenodo.org/api/records/17549031/files/MalviyaR/TAB-Annotations-WSI_SLN-v1.0.0.zip/content::MalviyaR-TAB-Annotations-WSI_SLN-548427d/xml_files/Tissue_xml/T_tumor_002.xml
+  params:
+    slide: https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/images/tumor_002.tif
+    array: slide
+labels:
+- snippet: asap-xml-polygons-binary-tiff-grid-i1369
+  urls:
+  - https://zenodo.org/api/records/17549031/files/MalviyaR/TAB-Annotations-WSI_SLN-v1.0.0.zip/content::MalviyaR-TAB-Annotations-WSI_SLN-548427d/xml_files/Tissue_xml/T_tumor_034.xml
+  params:
+    slide: https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/images/tumor_034.tif
+  pairs_with: 0
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: binary
+- snippet: asap-xml-polygons-binary-tiff-grid-i1369
+  urls:
+  - https://zenodo.org/api/records/17549031/files/MalviyaR/TAB-Annotations-WSI_SLN-v1.0.0.zip/content::MalviyaR-TAB-Annotations-WSI_SLN-548427d/xml_files/Background_Tissue_xml/B_tumor_034.xml
+  params:
+    slide: https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/images/tumor_034.tif
+  pairs_with: 0
+  label_key: manual_gt-background_tissue-semantic
+  segmentation_type: binary
+- snippet: asap-xml-polygons-binary-tiff-grid-i1369
+  urls:
+  - https://zenodo.org/api/records/17549031/files/MalviyaR/TAB-Annotations-WSI_SLN-v1.0.0.zip/content::MalviyaR-TAB-Annotations-WSI_SLN-548427d/xml_files/Artefact_xml/A_tumor_034.xml
+  params:
+    slide: https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/images/tumor_034.tif
+  pairs_with: 0
+  label_key: manual_gt-artefact-semantic
+  segmentation_type: binary
+- snippet: asap-xml-polygons-binary-tiff-grid-i1369
+  urls:
+  - https://zenodo.org/api/records/17549031/files/MalviyaR/TAB-Annotations-WSI_SLN-v1.0.0.zip/content::MalviyaR-TAB-Annotations-WSI_SLN-548427d/xml_files/Tissue_xml/T_tumor_002.xml
+  params:
+    slide: https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/images/tumor_002.tif
+  pairs_with: 1
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: binary
+- snippet: asap-xml-polygons-binary-tiff-grid-i1369
+  urls:
+  - https://zenodo.org/api/records/17549031/files/MalviyaR/TAB-Annotations-WSI_SLN-v1.0.0.zip/content::MalviyaR-TAB-Annotations-WSI_SLN-548427d/xml_files/Background_Tissue_xml/B_tumor_002.xml
+  params:
+    slide: https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/images/tumor_002.tif
+  pairs_with: 1
+  label_key: manual_gt-background_tissue-semantic
+  segmentation_type: binary
+reasons:
+- >-
+  extent, the draft's: 2 of the 73 slides and 5 of the 208 annotation files, the two slides smoked (tumor_034,
+  the one the deposit ships sample masks of, and tumor_002). The others follow the same pattern, one raw per
+  slide and one label per XML file of its stem; 7 of the 208 files hold a Spline annotation and get no label
+  from this snippet (the snippet's README lists them)
+- >-
+  urls and params.slide: every array's url is an annotation file in the record's zip on zenodo.org, and the
+  slide it was drawn on is named in params.slide, not as a url as the draft and this binding's first version
+  had it. A binding's urls are on the record's hosts, which are zenodo.org alone, and the test crops refused
+  the slides' host ("host 'camelyon-dataset.s3.us-west-2.amazonaws.com' is not one of the record's hosts
+  ['zenodo.org']"). The record holds annotations only: its alignment_notes say the polygons are level-0 pixels
+  of the CAMELYON16 slide with the same tumor_NNN stem and that the slides are not part of the record, and the
+  issue grants the job camelyon-dataset.s3.us-west-2.amazonaws.com, where they are
+  CAMELYON16/images/tumor_NNN.tif. The snippet reads the slide through io, so the job needs both hosts
+- >-
+  raw, params.array slide with asap-xml-polygons-binary-tiff-grid-i1369 instead of the draft's
+  tiff-pyramid-tiles, which takes the slide's own url and so cannot be bound on the record's host. The url is
+  the slide's tissue file T_tumor_NNN.xml (every slide has one) and params.slide the slide; the array is the
+  slide's first page, its full-resolution level, read tile by tile: cyx uint8 [3, 221184, 97792] and
+  [3, 219648, 97792], equal to what tiff-pyramid-tiles reads from the slide's own url (params {}, level 0) on
+  every region compared. One raw per slide because slides differ in shape
+- >-
+  labels with asap-xml-polygons-binary-tiff-grid-i1369 instead of the draft's stand-in
+  aperio-xml-class-regions-svs-i722, which reads Aperio ImageScope XML on an SVS and refuses these files. The
+  url is the XML file and params.slide the slide of its stem, the raw's: the XML states no image size, so the
+  snippet reads the tags of the slide's first page for the grid and never a pixel of it. params.array is left
+  at its default, mask. Each label is yx uint8 with the raw's rows and columns
+- >-
+  segmentation_type binary, one label per file, every polygon of a file filled with 1 whatever its Name and
+  PartOfGroup: the class is the file's folder and prefix (record classes: T tissue, B background tissue, A
+  artefact), and the deposit's code/tab_xml2mask.py converts each file with label_map {_0: 1, _1: 1, _2: 1}.
+  X is the column and Y the row, an integer coordinate being a pixel centre, and a pixel is filled as ASAP's
+  converter fills it: read through this snippet at full resolution, T_, B_ and A_tumor_034.xml are equal on
+  every one of the 221184 x 97792 pixels to the deposit's sample masks T_, B_ and A_tumor_034_mask.tif
+  (1,126,342,630, 287,527,578 and 1,722,562 pixels of 1)
+- >-
+  label_key manual_gt-<class>-semantic, the draft's: annotations.source is manual, the class is the record's,
+  and binary folds into semantic
+- >-
+  tumor_002 has no A_ file in the zip (62 A_ files for 73 slides), so it gets no artefact label; an all-zero
+  plane is not invented
+- >-
+  voxel size stays null, the draft's: the record states none, an ASAP file states none, and the snippet
+  reports none for either array (a TIFF's resolution tags are not taken as a pixel size)

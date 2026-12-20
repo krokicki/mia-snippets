@@ -1,0 +1,67 @@
+record: zenodo-3518284-breast-cancer-imc-single-cell-masks
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 24f966af6cb8aa53b1289f6859e86a7fcc05f3ea
+raw:
+- snippet: tiff-channel-pages-deflated-nested-zip-paired-canvas-i1438
+  urls:
+  - https://zenodo.org/api/records/3518284/files/OMEandSingleCellMasks.zip/content::OMEnMasks/ome.zip
+  params:
+    glob: ome/*.tiff
+    key: (.+?)_a0(?:\.ome|_full(?:_ma(?:sk|ks)(?:_AllTumorFilled)?)?)\.tiff
+    canvas: [883, 1032]
+    pairs:
+    - https://zenodo.org/api/records/3518284/files/OMEandSingleCellMasks.zip/content::OMEnMasks/Basel_Zuri_masks.zip::Basel_Zuri_masks/*.tiff
+    - https://zenodo.org/api/records/3518284/files/TumorStroma_masks.zip/content::TumorStroma_masks/*.tiff
+    unpaired: drop
+labels:
+- snippet: tiff-channel-pages-deflated-nested-zip-paired-canvas-i1438
+  urls:
+  - https://zenodo.org/api/records/3518284/files/OMEandSingleCellMasks.zip/content::OMEnMasks/Basel_Zuri_masks.zip
+  params:
+    glob: Basel_Zuri_masks/*.tiff
+    key: (.+?)_a0(?:\.ome|_full(?:_ma(?:sk|ks)(?:_AllTumorFilled)?)?)\.tiff
+    canvas: [883, 1032]
+    pairs:
+    - https://zenodo.org/api/records/3518284/files/OMEandSingleCellMasks.zip/content::OMEnMasks/ome.zip::ome/*.tiff
+    - https://zenodo.org/api/records/3518284/files/TumorStroma_masks.zip/content::TumorStroma_masks/*.tiff
+    unpaired: drop
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+- snippet: tiff-channel-pages-deflated-nested-zip-paired-canvas-i1438
+  urls:
+  - https://zenodo.org/api/records/3518284/files/TumorStroma_masks.zip/content
+  params:
+    glob: TumorStroma_masks/*.tiff
+    key: (.+?)_a0(?:\.ome|_full(?:_ma(?:sk|ks)(?:_AllTumorFilled)?)?)\.tiff
+    canvas: [883, 1032]
+    pairs:
+    - https://zenodo.org/api/records/3518284/files/OMEandSingleCellMasks.zip/content::OMEnMasks/ome.zip::ome/*.tiff
+    - https://zenodo.org/api/records/3518284/files/OMEandSingleCellMasks.zip/content::OMEnMasks/Basel_Zuri_masks.zip::Basel_Zuri_masks/*.tiff
+    unpaired: drop
+  pairs_with: 0
+  label_key: auto_pred-tumor-semantic
+  segmentation_type: binary
+reasons:
+- 'URLs: the record''s OMEandSingleCellMasks.zip and TumorStroma_masks.zip; the inner zips OMEnMasks/ome.zip and
+  OMEnMasks/Basel_Zuri_masks.zip from the outer zip''s directory. ome.zip is an 11.3 GB deflated member, so the
+  snippet reads it from the middle of its deflate stream; Basel_Zuri_masks.zip (33 MB deflated) is staged whole.'
+- 'glob: every .tiff of each zip''s one folder. The snippet''s listing of ome.zip gives 746 raw files (735 named
+  <core>_a0_full.tiff and 11 liver and non-breast controls named <core>_a0.ome.tiff), 746 single-cell masks
+  (735 _a0_full_maks.tiff, 11 _a0_full_mask.tiff) and 746 tumour masks (_a0_full_mask_AllTumorFilled.tiff).'
+- 'key: the core name before _a0, with the suffixes the three sets write spelt out (.ome, _full, _full_mask, the
+  Basel cohort''s _full_maks, _AllTumorFilled), so that a file of any other name raises. All arrays have this key.'
+- 'pairs: each array names the two other sets, so all three hold the same keys in the same order (digit runs as
+  numbers) and plane i is one core in the raw and in both labels.'
+- 'unpaired drop: the snippet''s error without it: 702 keys are in all three sets; every raw has a single-cell mask
+  of its name (746 of 746), and 44 raws and single-cell masks have no tumour mask of their name while 44 tumour
+  masks have no raw of theirs. Those tumour masks differ from a raw in one field of the name (raw
+  ..._128_204_X16Y4_237, tumour ..._128_177_X16Y4_237), and a key without that field is not unique among the
+  tumour masks (..._86_000010_X10Y1_44 and ..._86_68_X10Y1_44), so they are left out and not paired by guess.
+  The 44 cores without a tumour mask could be bound with the single-cell masks alone.'
+- 'canvas [883, 1032]: y and x that harness smoke reported for both mask sets opened without canvas (746 planes
+  each); the files differ in size (record shape_varies: true), and each sits in the centre of its plane.'
+- 'raw pages are channels: the files'' OME-XML gives SizeC 52, SizeZ 1, SizeT 1 for 52 pages (tifffile reads the
+  axes as QYX); record axes cyx.'
+- 'label_key: annotations.source automatic -> auto_pred; single-cell masks with encoding instance-ids ->
+  cell-instance; tumour region masks (file names AllTumorFilled) with encoding binary -> tumor-semantic.'

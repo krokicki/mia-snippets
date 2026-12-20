@@ -1,0 +1,449 @@
+record: s-biad3209-ineuron-multi-organelle-3d-masks
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5d1254abbe33043148d3da219c6427d32cdb47eb
+raw:
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Deconvolution/::*_cmle.ome.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: &id001
+    - 20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome*
+    - 20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome*
+    - 20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome*
+    - 20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome*
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Deconvolution/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome.tiff
+  params: {}
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Deconvolution/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome.tiff
+  params: {}
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Deconvolution/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome.tiff
+  params: {}
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Deconvolution/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome.tiff
+  params: {}
+labels:
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-ER.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+    dtype: int32
+  pairs_with: 0
+  label_key: unknown-endoplasmic_reticulum-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-LD.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+    dtype: int32
+  pairs_with: 0
+  label_key: unknown-lipid_droplet-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-cell.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+    dtype: int64
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-golgi.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+    dtype: int32
+  pairs_with: 0
+  label_key: unknown-golgi-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-lyso.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+  pairs_with: 0
+  label_key: unknown-lysosome-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-mito.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+  pairs_with: 0
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-neurites.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+  pairs_with: 0
+  label_key: unknown-neurite-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-nuc.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-perox.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+    dtype: int32
+  pairs_with: 0
+  label_key: unknown-peroxisome-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/::*.ome-soma.tiff
+  params:
+    depths: [35, 33, 24, 31, 27, 31, 34, 33, 28, 28, 28, 34, 29, 42, 37, 31, 33, 33, 35, 28, 31, 29, 28, 35, 33,
+      36, 32, 34, 31, 20, 34, 38, 36, 36, 39, 35, 33, 37, 32, 24, 41, 25, 38, 30, 26, 30, 36, 32, 31, 33, 37, 31,
+      36, 32, 30, 28, 37, 37, 31, 29, 35, 30, 33, 38, 37, 29, 32, 37, 35, 35, 31, 32, 34, 29, 31, 33, 27, 33, 36,
+      33, 34]
+    exclude: *id001
+  pairs_with: 0
+  label_key: unknown-soma-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome-ER.tiff
+  params: {}
+  pairs_with: 1
+  label_key: unknown-endoplasmic_reticulum-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome-LD.tiff
+  params: {}
+  pairs_with: 1
+  label_key: unknown-lipid_droplet-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome-cell.tiff
+  params: {}
+  pairs_with: 1
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome-golgi.tiff
+  params: {}
+  pairs_with: 1
+  label_key: unknown-golgi-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome-lyso.tiff
+  params: {}
+  pairs_with: 1
+  label_key: unknown-lysosome-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome-mito.tiff
+  params: {}
+  pairs_with: 1
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome-neurites.tiff
+  params: {}
+  pairs_with: 1
+  label_key: unknown-neurite-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome-nuc.tiff
+  params: {}
+  pairs_with: 1
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240118_iN%20D7%20TRC1%20ctrl_Z%208_Linear%20unmixing_0_cmle.ome-soma.tiff
+  params: {}
+  pairs_with: 1
+  label_key: unknown-soma-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome-ER.tiff
+  params: {}
+  pairs_with: 2
+  label_key: unknown-endoplasmic_reticulum-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome-LD.tiff
+  params: {}
+  pairs_with: 2
+  label_key: unknown-lipid_droplet-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome-cell.tiff
+  params: {}
+  pairs_with: 2
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome-golgi.tiff
+  params: {}
+  pairs_with: 2
+  label_key: unknown-golgi-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome-lyso.tiff
+  params: {}
+  pairs_with: 2
+  label_key: unknown-lysosome-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome-mito.tiff
+  params: {}
+  pairs_with: 2
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome-neurites.tiff
+  params: {}
+  pairs_with: 2
+  label_key: unknown-neurite-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome-perox.tiff
+  params: {}
+  pairs_with: 2
+  label_key: unknown-peroxisome-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TRC1%20ctrl_Z%2012_Linear%20unmixing_0_cmle.ome-soma.tiff
+  params: {}
+  pairs_with: 2
+  label_key: unknown-soma-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome-ER.tiff
+  params: {}
+  pairs_with: 3
+  label_key: unknown-endoplasmic_reticulum-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome-LD.tiff
+  params: {}
+  pairs_with: 3
+  label_key: unknown-lipid_droplet-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome-cell.tiff
+  params: {}
+  pairs_with: 3
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome-golgi.tiff
+  params: {}
+  pairs_with: 3
+  label_key: unknown-golgi-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome-mito.tiff
+  params: {}
+  pairs_with: 3
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome-neurites.tiff
+  params: {}
+  pairs_with: 3
+  label_key: unknown-neurite-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome-nuc.tiff
+  params: {}
+  pairs_with: 3
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome-perox.tiff
+  params: {}
+  pairs_with: 3
+  label_key: unknown-peroxisome-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%202_Linear%20unmixing_0_cmle.ome-soma.tiff
+  params: {}
+  pairs_with: 3
+  label_key: unknown-soma-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome-ER.tiff
+  params: {}
+  pairs_with: 4
+  label_key: unknown-endoplasmic_reticulum-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome-LD.tiff
+  params: {}
+  pairs_with: 4
+  label_key: unknown-lipid_droplet-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome-cell.tiff
+  params: {}
+  pairs_with: 4
+  label_key: unknown-cell-semantic
+  segmentation_type: binary
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome-golgi.tiff
+  params: {}
+  pairs_with: 4
+  label_key: unknown-golgi-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome-lyso.tiff
+  params: {}
+  pairs_with: 4
+  label_key: unknown-lysosome-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome-mito.tiff
+  params: {}
+  pairs_with: 4
+  label_key: unknown-mitochondria-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome-neurites.tiff
+  params: {}
+  pairs_with: 4
+  label_key: unknown-neurite-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome-perox.tiff
+  params: {}
+  pairs_with: 4
+  label_key: unknown-peroxisome-instance
+  segmentation_type: instance
+- snippet: ome-tiff-zstacks-range-glob-i1287
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/biostudies/S-BIAD/209/S-BIAD3209/Files/Day7_iNeurons_TTLL1_MSI/Segmentations/20240201_iN%20D7%20TTLL1%20KD_Z%205_Linear%20unmixing_0_cmle.ome-soma.tiff
+  params: {}
+  pairs_with: 4
+  label_key: unknown-soma-semantic
+  segmentation_type: binary
+reasons:
+- Raw is the deconvolved, unmixed OME-TIFF (record technical.arrays role raw, Deconvolution/*_cmle.ome.tiff); the
+  raw and unmixed CZI are other versions of the same images and are not bound.
+- 'Snippet ome-tiff-zstacks-range-glob-i1287 for every array: the 85 images are independent 8-channel z stacks of
+  796 x 796 float32 that differ only in depth (20 to 42 planes), and it presents a folder of them as one czyx array
+  read by range (no file staged, no IFD chain walked), and each class''s shaped mask stacks as one zyx array of
+  the same layout. Raw 0 is 81 images, czyx [8, 2631, 796, 796]; the stacks follow each other along z in file-name
+  order (as text), so z neighbours across a file boundary are different cells.'
+- 'depths (raw 0 and its 10 labels, the same list): the z planes of the 81 files in name order, copied from the
+  snippet''s error for the Deconvolution glob opened without it (it read all 85 headers: 20 to 42 planes, one dtype,
+  one voxel size 70.64 x 70.64 x 389.118 nm, agreeing with the record''s 70 x 70 x 390). The same open of each of
+  the 10 Segmentations globs gave the same depths file for file, and each array checks every file it reads against
+  its entry.'
+- 'exclude (raw 0 and its 10 labels, the same list): four images have one mask file of 0 bytes on the host, which
+  the snippet''s error names: -lyso of 20240201 TTLL1 KD_Z 2, -nuc of 20240201 TRC1 ctrl_Z 12 and of 20240201 TTLL1
+  KD_Z 5, -perox of 20240118 TRC1 ctrl_Z 8. A label array must have its raw''s extent, so these four images are
+  left out of raw 0 and of all its labels by one pattern each (<stem>_cmle.ome*, which matches the image and each
+  of its masks) and are bound by themselves as raws 1 to 4 (plain urls, no params) with the 9 masks each has; the
+  empty class is not bound for that image.'
+- 'dtype: the mask files of one class differ in integer type between images (counted by the snippet''s error): ER,
+  LD, golgi and perox are uint16 in some files and int32 in others, bound as int32; cell is uint32 or int32, bound
+  as int64, the smallest type that holds both. lyso and mito (uint16), neurites (int32), nuc (uint32) and soma (int64)
+  have one type and take no dtype. Values are unchanged. smoke''s warning that int64 is not among the record''s
+  dtypes is this cast for cell, and soma''s own files.'
+- 'Pairing by file name: Segmentations/<stem>.ome-<class>.tiff belongs to Deconvolution/<stem>.ome.tiff (record
+  alignment_notes, BIA source_image). The listing of each of the 10 class globs holds the same 85 stems as the Deconvolution
+  glob in the same order, so with one depths and exclude list file k of every label is file k of the raw; smoke
+  confirms [2631, 796, 796] for every label of raw 0 against its zyx.'
+- 'All 8 channels kept: the OME-XML names none; the record lists them as ER, peroxisomes, Golgi, mitochondria, lysosomes,
+  plasma membrane, lipid droplets, nuclei.'
+- 'Provenance in label_key is unknown: record annotations.source is mixed (cell and nuc refined manually, the others
+  automatic infer-subc).'
+- 'Classes from the file-name suffix and the record''s alignment_notes: ER endoplasmic_reticulum, LD lipid_droplet,
+  cell, golgi, lyso lysosome, mito mitochondria, neurites neurite, nuc nucleus, perox peroxisome, soma.'
+- 'Encodings as the issue''s draft binding settled them on the sample image (20240201 TRC1 ctrl Z 3) with harness
+  describe --binding: ER, cell, nuc and soma binary (the single id 1); LD, lyso, mito and perox instance (one connected
+  component per id, ids up to 278); golgi and neurites instance on the record''s word (annotations.types instance-segmentation;
+  several ids per file, 1 to 3 components per id on single planes), which a reviewer may want to confirm.'

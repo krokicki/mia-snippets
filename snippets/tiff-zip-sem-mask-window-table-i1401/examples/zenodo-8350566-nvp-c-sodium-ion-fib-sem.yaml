@@ -1,0 +1,69 @@
+record: zenodo-8350566-nvp-c-sodium-ion-fib-sem
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: 5473c4e444e9c720a6518b9c8583dbf1e27f713c
+raw:
+  # 0: the 200 FIB-SEM slices, each cut to its mask plane's window: zyx (200, 576, 865)
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::FIB-SEM-tomography-imagestack/NVP_8_SV_*.tif"]
+    params: {}
+  # 1: HR-SEM cross-section 007 cut to its segmentation's window: yx (722, 670)
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::HR-SEM-x-sections/NVP2_6500VSz_007.tif"]
+    params: {}
+  # 2: HR-SEM cross-section 008 cut to its segmentation's window: yx (852, 1010)
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::HR-SEM-x-sections/NVP2_6500VSz_008.tif"]
+    params: {}
+labels:
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::FinalSegmentation/FIB-SEM_segmented_image_data_3D.tif"]
+    params: {}
+    pairs_with: 0
+    label_key: auto_pred-nvp-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::FinalSegmentation/NVP2_6500VSz_007_segmented.tif"]
+    params: {class: nvp}
+    pairs_with: 1
+    label_key: auto_pred-nvp-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::FinalSegmentation/NVP2_6500VSz_007_segmented.tif"]
+    params: {class: pores}
+    pairs_with: 1
+    label_key: auto_pred-pore-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::FinalSegmentation/NVP2_6500VSz_007_segmented.tif"]
+    params: {class: carbon}
+    pairs_with: 1
+    label_key: auto_pred-carbon-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::FinalSegmentation/NVP2_6500VSz_008_segmented.tif"]
+    params: {class: nvp}
+    pairs_with: 2
+    label_key: auto_pred-nvp-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::FinalSegmentation/NVP2_6500VSz_008_segmented.tif"]
+    params: {class: pores}
+    pairs_with: 2
+    label_key: auto_pred-pore-semantic
+    segmentation_type: binary
+  - snippet: tiff-zip-sem-mask-window-table-i1401
+    urls: ["https://zenodo.org/records/8350566/files/ResearchData.zip::FinalSegmentation/NVP2_6500VSz_008_segmented.tif"]
+    params: {class: carbon}
+    pairs_with: 2
+    label_key: auto_pred-carbon-semantic
+    segmentation_type: binary
+reasons:
+  - "tiff-zip-sem-mask-window-table-i1401 for every array: the catalog pair (tiff-zip-staged-run-box-i808 + tiff-zip-member-box-i733) fails with 'label 0 zyx [200, 578, 866] does not match raw 0 zyx [200, 884, 1024] outside c', the mask's window is stated in no file (FinalSegmentation/Readme.txt, ASV.log), and what was measured is not one box: the window moves by up to 2 rows and 1 column from plane to plane, and the mask holds 11,564 voxels of 127.5 that i733's dtype uint8 refuses. The snippet holds the measured windows by member name and stages the zip once with io.fetch(<zip url>) (413,222,140 bytes; zenodo.org limits requests and every member is deflated)"
+  - "raw 0 / label 0 window: MEASURED on the staged zip. High-passed mask against high-passed slice at every placement (563 x 415 per plane, slice padded by 128) on all 200 planes: planes 5 to 199 peak within 2 rows and 1 column of (306, 158), the slice's bottom-right corner, z-score 18.7 to 86.3 against at most 14.4 elsewhere (best / next at least 3.4). Per plane the exact shift about that corner is (0, 0) on 100 of the planes 6 to 199 and one pixel (three times two rows) on 94; the shifts are shared by all 3 x 3 blocks of a plane, follow the slices' own jitter (r 0.77 in y, 0.65 in x) and raise the fit (plane 134: 0.282 to 0.421). The table is SHIFT_Y / SHIFT_X in snippet.py; planes 0 to 4 (87 to 4,739 NVP voxels, not measurable) are at the corner. Both arrays are 576 x 865 of the mask's 578 x 866, so that every shifted window lies inside its slice. README, 'What was measured (FIB-SEM)'"
+  - "raw 0 z, mirroring, scale: MEASURED. Mask plane k fits slice file k + 1 (reversed z and the mask mirrored in y, x or both score at most 0.011 against 0.09 to 0.50); the blocks of a plane agree to a pixel, so no rescaling or rotation. The glob must match all 200 slices, which the snippet checks"
+  - "label 0: 1 where the file holds 255 (NVP, FinalSegmentation/Readme.txt), 0 elsewhere; the 127.5 voxels (11,327 of them in plane 198) are in no class. label_key auto_pred-nvp-semantic and segmentation_type binary from the draft (annotations.source automatic, one class)"
+  - "raw 1, raw 2 and their labels (HR-SEM): MEASURED. Each segmentation searched at every placement on each of the three images: _007_segmented fits image 007 at rows 154 to 875, columns 354 to 1023 (z-score 51.8, next 11.1, at most 4.7 on the other images), _008_segmented fits image 008 at rows 0 to 851, columns 0 to 1009 (32.0, next 6.6, at most 4.1 elsewhere); to the pixel (r 0.849 and 0.840 at the corner, 0.836 and 0.826 one pixel off). The windows end above the data bar (rows 884 to 942); the three RGB samples are equal and one is presented. A pair is its own raw because the sizes differ"
+  - "class nvp / pores / carbon on the HR-SEM labels: the files hold 255 NVP, 128 pores, 0 carbon (FinalSegmentation/Readme.txt); one binary label per class, since 0 is a class here and a semantic id image would lose it as background. Keys auto_pred-nvp-semantic, auto_pred-pore-semantic, auto_pred-carbon-semantic (source automatic). The 24 and 51 pixels of 127 are in no class"
+  - "Not bound: FinalSegmentation/NVP2_6500VSz_009_segmented.tif fits none of the three images (z-score at most 4.7), so its image is not in the zip; HR-SEM image 006 has no segmentation; VirtualStructures (simulated), TEM and EDX"
+  - "Voxel size: the snippet reports y and x from the FEI tag (16.66 nm for the slices, 5.0 nm for HR-SEM); no file states the 20 nm slice thickness, which is the record's (paper Methods)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

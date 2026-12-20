@@ -1,0 +1,144 @@
+record: zenodo-7456803-wormswin-celegans-csb1
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 0a26e135ce6ba694167d937ec946201eefd5e7b8
+raw:
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_0_0_1/*.png
+  params:
+    order: number
+    count: 450
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_0_0_3/*.png
+  params:
+    order: number
+    count: 498
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_0_1_1/*.png
+  params:
+    order: number
+    count: 444
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_0_1_2/*.png
+  params:
+    order: number
+    count: 534
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_1/*.png
+  params:
+    order: number
+    count: 458
+# frames 0-262 and 264-452: 263.png, which shows worms and has no mask file, is left out (see reasons)
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/?.png
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/??.png
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/[!2]??.png
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/2[!6]?.png
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/26[!3].png
+  params:
+    order: number
+    count: 452
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_2_1_1/*.png
+  params:
+    order: number
+    count: 465
+- snippet: jpeg-png-frame-files-zip-time-series-i1523
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_2_1_2/*.png
+  params:
+    order: number
+    count: 441
+labels:
+- snippet: png-zip-frame-object-masks-tyx-i1655
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/masks/24_0_0_1/*.png
+  params:
+    pair_urls:
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_0_0_1/*.png
+  pairs_with: 0
+  label_key: manual_gt-worm-instance
+  segmentation_type: instance
+- snippet: png-zip-frame-object-masks-tyx-i1655
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/masks/24_0_0_3/*.png
+  params:
+    pair_urls:
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_0_0_3/*.png
+  pairs_with: 1
+  label_key: manual_gt-worm-instance
+  segmentation_type: instance
+- snippet: png-zip-frame-object-masks-tyx-i1655
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/masks/24_0_1_1/*.png
+  params:
+    pair_urls:
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_0_1_1/*.png
+  pairs_with: 2
+  label_key: manual_gt-worm-instance
+  segmentation_type: instance
+- snippet: png-zip-frame-object-masks-tyx-i1655
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/masks/24_0_1_2/*.png
+  params:
+    pair_urls:
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_0_1_2/*.png
+  pairs_with: 3
+  label_key: manual_gt-worm-instance
+  segmentation_type: instance
+- snippet: png-zip-frame-object-masks-tyx-i1655
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/masks/24_1_0_1/*.png
+  params:
+    pair_urls:
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_1/*.png
+  pairs_with: 4
+  label_key: manual_gt-worm-instance
+  segmentation_type: instance
+- snippet: png-zip-frame-object-masks-tyx-i1655
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/masks/24_1_0_2/*.png
+  params:
+    pair_urls:
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/?.png
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/??.png
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/[!2]??.png
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/2[!6]?.png
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_1_0_2/26[!3].png
+  pairs_with: 5
+  label_key: manual_gt-worm-instance
+  segmentation_type: instance
+- snippet: png-zip-frame-object-masks-tyx-i1655
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/masks/24_2_1_1/*.png
+  params:
+    pair_urls:
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_2_1_1/*.png
+  pairs_with: 6
+  label_key: manual_gt-worm-instance
+  segmentation_type: instance
+- snippet: png-zip-frame-object-masks-tyx-i1655
+  urls:
+  - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/masks/24_2_1_2/*.png
+  params:
+    pair_urls:
+    - https://zenodo.org/records/7456803/files/csb-1_dataset.zip::csb-1_dataset/images/24_2_1_2/*.png
+  pairs_with: 7
+  label_key: manual_gt-worm-instance
+  segmentation_type: instance
+reasons:
+- "labels, snippet: png-zip-frame-object-masks-tyx-i1655 replaces the draft's png-zip-keyed-instance-masks-i695, which stacks the frames along z and refuses object number 0. csb-1_dataset/masks/<video>/<frame>_<k>.png is one 736x912 8-bit grey PNG per worm per frame with the values 0 and 255 (record; all 60,571 read: no other value, no mask of zeros). The snippet merges the masks of a frame into one plane of ids and presents a video folder as one array with a t axis: tyx (450|498|444|534|458|452|465|441, 736, 912) uint16, plane for plane with the raw's tcyx. key and pair_key are left at their defaults: the masks are named <frame>_<k>.png and the frames <frame>.png"
+- "frame order and pairing (pair_urls = the raw's urls): the record pairs masks/<video>/<frame>_<k>.png with images/<video>/<frame>.png by the frame number in the name (alignment_notes). The label takes its frames from the raw's file names: frame i is the i-th lowest frame number compared as a number, the order jpeg-png-frame-files-zip-time-series-i1523 gives the raw with order number, and the snippet raises when a mask's frame is not a frame of the raw. In every folder the numbers are a run from 0 without leading zeros (0..449 in 24_0_0_1). Checked on the pixels (worms are dark on a grey plate): the raw's mean under the frame's own masks, outside them, and under the masks of the frame 100 later is 82.6, 158.0 and 153.4 on t 320 of 24_0_0_1 and 86.1, 148.9 and 140.0 on t 263 of 24_1_0_2, and the 7 ids of 24_0_0_1 t 320 drawn over the raw lie on the 7 worms seen there"
+- "ids, id_offset left at its default 1: the object numbers start at 0 in every frame (a run 0..n-1; up to 0..25 in these folders), and 0 is the background, so worm k has the id k + 1. The ids are unique within a frame only: k is not the same worm from frame to frame (the mask that overlaps mask k of a frame most in the next frame has the same k in 30% to 86% of the cases, by folder), and the record does not say it is. The label is an instance segmentation of each frame, not a tracking"
+- "overlap left at its default (highest): where worms cross, the pixel gets the higher object number. Neither the record nor the Zenodo description says which worm lies on top, so no rule is better founded. Measured on every frame of the 8 bound folders: 464,344 of 22,883,838 labelled pixels (2.0%) are under more than one mask (0.0% to 5.4% by folder, at most three masks on a pixel), and 17 of 40,133 masks lie wholly under a higher-numbered mask and so have no pixel (3 in 24_0_0_1, 1 in 24_1_0_1, 13 in 24_2_1_2; none would be lost under lowest)"
+- "24_1_0_2, frame 263 left out of raw and label (count 452; the raw's urls are five globs that match every <frame>.png but 263.png: ?, ??, [!2]??, 2[!6]?, 26[!3]): 263.png is the one frame of the dataset without a mask file, and it is not a frame without worms: looked at, it shows the same worms as 262.png and 264.png, so it is a frame that was not annotated. The issue asked for a raw frame without masks to be a plane of zeros (the snippet does that under empty_frames: [263]), which here would label visible worms as background; leaving the frame out of both keeps every bound frame annotated. t 263 of this array is therefore frame number 264, one frame step skipped"
+- "24_1_1_1 and 24_1_1_2 are NOT bound (the draft bound all 10 folders): their masks hold two annotations of each worm. In 24_1_1_1 frame 200, the 13 masks are 6 tight ones (k 0-5, 342-475 px) and 7 wider ones of the same places (k 6-12, 565-681 px; k 0 and k 8 have the bounding boxes y 518-540 x 159-218 and y 516-544 x 151-220). Over the whole folders 59.9% and 55.0% of the labelled pixels are under two masks (0.0% to 5.4% in the other 8), and 521 and 179 masks lie wholly inside another. Merged into ids, every worm there would carry two ids, one a rim around the other, which is not an instance label under any overlap rule. Both folders read without error through both snippets (raw tcyx (445|443, 3, 736, 912), label tyx (445|443, 736, 912)); binding them is a human's decision about which of the two annotations to keep, which no param of this snippet takes"
+- "raw (from the draft, unchanged but for the two points above): one array per video folder of csb-1_dataset/images, each a 2D+t series of one RGB PNG per frame named <frame>.png; jpeg-png-frame-files-zip-time-series-i1523 with order number presents a folder as tcyx (t, 3, 736, 912) uint8, frames ordered by the number in the file name; count is the folder's number of files from harness list (452 of 453 for 24_1_0_2)"
+- "smoke warns 'label N: dtype uint16 is not the record's [uint8]': the record describes the single 0/255 mask files, the snippet returns instance ids and always uses uint16"
+- "label_key manual_gt-worm-instance (from the draft): annotations.source manual -> manual_gt; class worm from the record (per-worm masks of C. elegans; no listed class name fits); per-worm binary masks merged to ids -> instance"

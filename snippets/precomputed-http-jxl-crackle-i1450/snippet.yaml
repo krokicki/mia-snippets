@@ -1,0 +1,11 @@
+name: precomputed-http-jxl-crackle-i1450
+spec_version: 1
+summary: One scale of a Neuroglancer precomputed image or segmentation layer at a plain HTTP(S) URL (the layer root or its info), presented zyx, the scale named by index or by key. It is precomputed-http-layer with two chunk encodings added, jxl (one JPEG XL image per chunk) and crackle (decoded here with numpy, only the planes a read asks for; flat labels, both crack formats, no Markov model). Chunks from neuroglancer_uint64_sharded_v1 shard files by range or as one object each, the chunks under a box fetched together; encodings raw, jpeg, jxl, compressed_segmentation and crackle; chunk objects stored plain, brotli- or gzip-coded; voxel size from the scale's resolution; missing chunks read as 0; optionally placed on another layer's grid by voxel_offset. The coarser scales the layer stores on the same grid are offered to the harness.
+formats: [precomputed]
+containers: [http, s3]
+params:
+  scale: {type: any, required: false, doc: "which entry of info's `scales` to open: its index (an integer, 0, the default, is the first, normally the finest) or its key (a string, exactly as info gives it, e.g. '18_18_45'). A value that names no scale raises an error listing every scale's index, key, resolution, size and encoding; reason required in binding. Leave it at the finest scale the record describes: the harness reads the coarser ones where a stage asks for the source's levels"}
+  grid: {type: str, required: false, doc: "url of another precomputed layer (its root or its info), normally the raw this label pairs with. The array is then presented on that layer's voxel grid: its shape is the size of the grid layer's scale of the same resolution, its voxel 0 sits at index (voxel_offset - grid voxel_offset), and every voxel outside its own extent reads as 0. For a segmentation that covers a sub-box of its image; a grid layer with no scale of this resolution raises an error listing its scales; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zheng-hippocampal-ca3-tem-connectomics]
+supersedes: null

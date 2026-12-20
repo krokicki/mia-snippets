@@ -1,0 +1,49 @@
+record: zenodo-20690944-pollen-ai-atlas
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 671d084e027df7cabf492b22e0f041bc5b1af94b
+raw:
+# raw 0: the 42 grain crops of the Pinus slide, one per z plane, zcyx (42, 3, 354, 332) uint8
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/records/20690944/files/pollen_ai_atlas.zip
+  params:
+    glob: pollen_ai_atlas/pollen_grain_crops/swedish/Pinus_sp_10_Pinaceae_14_layers_40x_Blue_colou_ZS017_5_mm_circle/*.png
+    canvas: [354, 332]
+labels:
+# label 0: on each crop's plane the mask of the crop's grain, 1 on the grain and 0 elsewhere, zyx (42, 354, 332) uint8
+- snippet: hdf5-masks-crop-manifest-zip-canvas-glob-i1553
+  urls:
+  - https://zenodo.org/records/20690944/files/pollen_ai_atlas.zip
+  params:
+    glob: pollen_ai_atlas/pollen_grain_crops/swedish/Pinus_sp_10_Pinaceae_14_layers_40x_Blue_colou_ZS017_5_mm_circle/*.png
+    canvas: [354, 332]
+  pairs_with: 0
+  label_key: unknown-pollen_grain-instance
+  segmentation_type: instance
+reasons:
+- 'One slide of the 80 that have crops (the draft''s): raw is the 42 grain crops of the Pinus slide, label the
+  masks of the same slide''s filtered_detections HDF5 (results/mask 42 x 825 x 825 uint8, values 0 and 1) on the
+  crops'' planes. The draft read the HDF5 as stored (hdf5-zip-member-signed-as-unsigned-i910, zyx [42, 825,
+  825]), which smoke refused against the raw''s [42, 3, 354, 332]: a mask is a window of the whole slide, not
+  of its crop. hdf5-masks-crop-manifest-zip-canvas-glob-i1553 takes the raw''s url, glob and canvas, so its
+  planes are the raw''s by the same rule (matches sorted by name; the crop at rows (354 - h) // 2, columns
+  (332 - w) // 2), and finds the slide''s <slide>_manifest.csv and <slide>_filtered.h5 from the crops'' folder'
+- 'How a mask gets onto its crop, established on the files and checked by the snippet on every plane it reads:
+  the _x<x>_y<y> of a crop''s name is the corner of the grain''s box (manifest bbox_x1, bbox_y1; results/bbox),
+  not of the crop, as the issue took it; the crop''s window is the manifest''s crop_x0, crop_y0, crop_w, crop_h
+  (the box with 5 pixels around it, cut off at the slide''s edge). The number in the name is the mask''s index:
+  row <grain> of results/bbox and results/topleft equals the manifest row''s bbox and wsi_topleft for all 42
+  crops. results/topleft is (x, y): each of the 42 masks, placed that way, is nonzero in exactly the columns
+  and rows of its bbox, and placed as (y, x) none is'
+- 'glob: the raw''s, ending .png, since the folder also holds the manifest and every match is a plane'
+- 'canvas [354, 332] on both arrays (the draft''s): the 42 crops have 42 different sizes, stated in their names
+  (the 13 PNGs decoded have them); the largest height is 354 (grain 000039) and the largest width 332 (grain
+  000021), which the label''s error without canvas names, with 40% of the canvas fill. One array per size would
+  be 42 arrays of one plane'
+- 'label_key unknown-pollen_grain-instance, segmentation_type instance (the draft''s): annotations.source is
+  mixed -> unknown; one mask per pollen grain. A plane holds the one grain its crop was cut for, as id 1; a
+  neighbouring grain that reaches into the crop is not drawn (each mask is drawn on its own crop only)'
+- 'voxel size none: the record has null, the files state none, and the pixel size differs between slides
+  (metadata/slide_manifest.json mpp_um_per_pixel)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

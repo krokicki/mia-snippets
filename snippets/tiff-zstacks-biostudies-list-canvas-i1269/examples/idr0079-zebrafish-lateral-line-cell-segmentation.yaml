@@ -1,0 +1,246 @@
+record: idr0079-zebrafish-lateral-line-cell-segmentation
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5a6f8a463aa15bfb5bdb813c24447b44de4818f7
+raw:
+  # membranes (lynEGFP) of experiments A, C, F, I, J that have a segmentation; 99.21 x 99.21 x 224.54 nm: 96 stacks, zyx [13388, 816, 1636]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: ["*/experiment[ACFIJ]/*_8bit_lynEGFP.tif"]
+      drop: '*/2BDB74A7D6_8bit_lynEGFP.tif'
+      partner: ['.tif', '_seg.tif']
+      frames: z
+      shapes: [
+        [156, 816, 1636], [134, 816, 1636], [127, 816, 1636], [122, 816, 1636], [157, 816, 1636], [109, 816,
+        1636], [113, 816, 1636], [115, 816, 1636], [128, 816, 1636], [152, 816, 1636], [118, 816, 1636],
+        [118, 816, 1636], [118, 816, 1636], [143, 816, 1636], [122, 816, 1636], [131, 816, 1636], [125, 816,
+        1636], [127, 816, 1636], [119, 816, 1636], [130, 816, 1636], [117, 816, 1636], [110, 816, 1636],
+        [120, 816, 1636], [111, 816, 1636], [144, 788, 1584], [111, 788, 1584], [122, 788, 1584], [152, 788,
+        1584], [134, 788, 1584], [125, 788, 1584], [132, 816, 1636], [119, 788, 1584], [138, 816, 1636],
+        [146, 788, 1584], [129, 788, 1584], [131, 788, 1584], [130, 788, 1584], [175, 816, 1636], [139, 816,
+        1636], [141, 788, 1584], [137, 788, 1584], [120, 788, 1584], [176, 816, 1636], [146, 816, 1636],
+        [136, 816, 1636], [125, 816, 1636], [132, 816, 1636], [134, 816, 1636], [136, 816, 1636], [164, 816,
+        1636], [150, 816, 1636], [166, 816, 1636], [139, 816, 1636], [154, 816, 1636], [119, 816, 1636],
+        [150, 816, 1636], [159, 816, 1636], [137, 816, 1636], [157, 816, 1636], [143, 816, 1636], [151, 816,
+        1636], [138, 816, 1636], [165, 812, 1636], [140, 812, 1636], [149, 812, 1636], [145, 812, 1636],
+        [150, 816, 1636], [118, 812, 1636], [171, 812, 1636], [165, 812, 1636], [140, 816, 1636], [158, 816,
+        1636], [158, 816, 1636], [157, 812, 1636], [158, 812, 1636], [146, 816, 1636], [132, 816, 1636],
+        [142, 816, 1636], [162, 816, 1636], [145, 816, 1636], [145, 816, 1636], [158, 816, 1636], [152, 816,
+        1636], [153, 816, 1636], [134, 816, 1636], [138, 816, 1636], [131, 816, 1636], [155, 816, 1636],
+        [129, 816, 1636], [172, 816, 1636], [134, 816, 1636], [132, 816, 1636], [145, 816, 1636], [156, 816,
+        1636], [145, 816, 1636], [149, 816, 1636]]
+  # membranes of experiments D, E, G, H; 99.21 x 99.21 x 220 nm: 48 stacks, zyx [6800, 816, 1636]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: ["*/experiment[DEGH]/*_8bit_lynEGFP.tif"]
+      partner: ['.tif', '_seg.tif']
+      frames: z
+      shapes: [
+        [133, 816, 1636], [135, 816, 1636], [138, 816, 1636], [133, 816, 1636], [129, 816, 1636], [133, 816,
+        1636], [145, 816, 1636], [153, 816, 1636], [128, 816, 1636], [134, 816, 1636], [129, 816, 1636],
+        [138, 816, 1636], [138, 816, 1636], [149, 816, 1636], [137, 816, 1636], [154, 816, 1636], [141, 816,
+        1636], [156, 816, 1636], [136, 816, 1636], [132, 816, 1636], [116, 816, 1636], [132, 816, 1636],
+        [134, 816, 1636], [143, 816, 1636], [127, 816, 1636], [121, 816, 1636], [127, 816, 1636], [174, 816,
+        1636], [132, 816, 1636], [158, 816, 1636], [135, 816, 1636], [126, 816, 1636], [124, 816, 1636],
+        [139, 816, 1636], [130, 816, 1636], [138, 816, 1636], [124, 816, 1636], [130, 816, 1636], [177, 816,
+        1636], [142, 816, 1636], [159, 816, 1636], [149, 816, 1636], [143, 816, 1636], [126, 816, 1636],
+        [153, 816, 1636], [158, 816, 1636], [186, 816, 1636], [226, 816, 1636]]
+  # linearly unmixed membranes of experiment B; 102.44 x 102.44 x 224.54 nm: 20 stacks, zyx [2873, 788, 1584]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: '*/experimentB/*_8bit_lynEGFP_linUnmix.tif'
+      partner: ['.tif', '_seg.tif']
+      frames: z
+      shapes: [
+        [142, 788, 1584], [155, 788, 1584], [140, 788, 1584], [140, 788, 1584], [140, 788, 1584], [126, 788,
+        1584], [137, 788, 1584], [140, 788, 1584], [146, 788, 1584], [184, 788, 1584], [145, 788, 1584],
+        [139, 788, 1584], [136, 788, 1584], [146, 788, 1584], [136, 788, 1584], [129, 788, 1584], [140, 788,
+        1584], [169, 788, 1584], [147, 788, 1584], [136, 788, 1584]]
+  # membranes of experiment K (fixed, pea3 smFISH); 85.20 x 85.20 x 186.74 nm: 31 stacks, zyx [3639, 780, 1572]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_2.json"]
+    params:
+      glob: '*_8bit_lynEGFP.tif'
+      partner: ['.tif', '_seg.tif']
+      frames: z
+      shapes: [
+        [122, 780, 1572], [107, 780, 1572], [120, 780, 1572], [113, 780, 1572], [111, 780, 1572], [120, 780,
+        1572], [115, 780, 1572], [112, 780, 1572], [130, 780, 1572], [120, 780, 1572], [116, 780, 1572],
+        [120, 780, 1572], [112, 780, 1572], [114, 780, 1572], [116, 780, 1572], [120, 780, 1572], [102, 780,
+        1572], [114, 780, 1572], [113, 780, 1572], [120, 780, 1572], [120, 780, 1572], [120, 780, 1572],
+        [109, 780, 1572], [120, 780, 1572], [120, 780, 1572], [139, 780, 1572], [120, 780, 1572], [110, 780,
+        1572], [98, 780, 1572], [121, 780, 1572], [145, 780, 1572]]
+  # second labels of experiments C, F, I, J (tagRFPtUtrCH, mKate2rab11, atoh1a, lysotrackerdeepred): 73 stacks, zyx [10521, 816, 1636]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: ["*/experiment[CFIJ]/*_8bit_[!l]*.tif", "*/experimentJ/*_8bit_lysotrackerdeepred.tif"]
+      frames: z
+      shapes: [
+        [144, 788, 1584], [111, 788, 1584], [155, 816, 1636], [122, 788, 1584], [152, 788, 1584], [134, 788,
+        1584], [125, 788, 1584], [132, 816, 1636], [119, 788, 1584], [138, 816, 1636], [146, 788, 1584],
+        [129, 788, 1584], [131, 788, 1584], [130, 788, 1584], [175, 816, 1636], [139, 816, 1636], [141, 788,
+        1584], [137, 788, 1584], [120, 788, 1584], [176, 816, 1636], [146, 816, 1636], [136, 816, 1636],
+        [125, 816, 1636], [132, 816, 1636], [134, 816, 1636], [136, 816, 1636], [164, 816, 1636], [150, 816,
+        1636], [166, 816, 1636], [139, 816, 1636], [154, 816, 1636], [119, 816, 1636], [150, 816, 1636],
+        [159, 816, 1636], [137, 816, 1636], [157, 816, 1636], [143, 816, 1636], [151, 816, 1636], [138, 816,
+        1636], [165, 812, 1636], [140, 812, 1636], [149, 812, 1636], [145, 812, 1636], [150, 816, 1636],
+        [118, 812, 1636], [171, 812, 1636], [165, 812, 1636], [140, 816, 1636], [158, 816, 1636], [158, 816,
+        1636], [157, 812, 1636], [158, 812, 1636], [146, 816, 1636], [132, 816, 1636], [142, 816, 1636],
+        [162, 816, 1636], [145, 816, 1636], [145, 816, 1636], [158, 816, 1636], [152, 816, 1636], [153, 816,
+        1636], [134, 816, 1636], [138, 816, 1636], [131, 816, 1636], [155, 816, 1636], [129, 816, 1636],
+        [172, 816, 1636], [134, 816, 1636], [132, 816, 1636], [145, 816, 1636], [156, 816, 1636], [145, 816,
+        1636], [149, 816, 1636]]
+  # second labels of experiments D, E, G, H (mKate2GM130, mKate2rab5, CDMPRtagRFPt, b4galT1tagRFPt): 48 stacks, zyx [6800, 816, 1636]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: '*/experiment[DEGH]/*_8bit_[!l]*.tif'
+      frames: z
+      shapes: [
+        [133, 816, 1636], [135, 816, 1636], [138, 816, 1636], [133, 816, 1636], [129, 816, 1636], [133, 816,
+        1636], [145, 816, 1636], [153, 816, 1636], [128, 816, 1636], [134, 816, 1636], [129, 816, 1636],
+        [138, 816, 1636], [138, 816, 1636], [149, 816, 1636], [137, 816, 1636], [154, 816, 1636], [141, 816,
+        1636], [156, 816, 1636], [136, 816, 1636], [132, 816, 1636], [116, 816, 1636], [132, 816, 1636],
+        [134, 816, 1636], [143, 816, 1636], [127, 816, 1636], [121, 816, 1636], [127, 816, 1636], [174, 816,
+        1636], [132, 816, 1636], [158, 816, 1636], [135, 816, 1636], [126, 816, 1636], [124, 816, 1636],
+        [139, 816, 1636], [130, 816, 1636], [138, 816, 1636], [124, 816, 1636], [130, 816, 1636], [177, 816,
+        1636], [142, 816, 1636], [159, 816, 1636], [149, 816, 1636], [143, 816, 1636], [126, 816, 1636],
+        [153, 816, 1636], [158, 816, 1636], [186, 816, 1636], [226, 816, 1636]]
+  # second label of experiment B (NLStdTomato): 20 stacks, zyx [2873, 788, 1584]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: '*/experimentB/*_8bit_[!l]*.tif'
+      frames: z
+      shapes: [
+        [142, 788, 1584], [155, 788, 1584], [140, 788, 1584], [140, 788, 1584], [140, 788, 1584], [126, 788,
+        1584], [137, 788, 1584], [140, 788, 1584], [146, 788, 1584], [184, 788, 1584], [145, 788, 1584],
+        [139, 788, 1584], [136, 788, 1584], [146, 788, 1584], [136, 788, 1584], [129, 788, 1584], [140, 788,
+        1584], [169, 788, 1584], [147, 788, 1584], [136, 788, 1584]]
+  # second label of experiment K (pea3smFISH): 31 stacks, zyx [3639, 780, 1572]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_2.json"]
+    params:
+      glob: '*_8bit_[!l]*.tif'
+      frames: z
+      shapes: [
+        [122, 780, 1572], [107, 780, 1572], [120, 780, 1572], [113, 780, 1572], [111, 780, 1572], [120, 780,
+        1572], [115, 780, 1572], [112, 780, 1572], [130, 780, 1572], [120, 780, 1572], [116, 780, 1572],
+        [120, 780, 1572], [112, 780, 1572], [114, 780, 1572], [116, 780, 1572], [120, 780, 1572], [102, 780,
+        1572], [114, 780, 1572], [113, 780, 1572], [120, 780, 1572], [120, 780, 1572], [120, 780, 1572],
+        [109, 780, 1572], [120, 780, 1572], [120, 780, 1572], [139, 780, 1572], [120, 780, 1572], [110, 780,
+        1572], [98, 780, 1572], [121, 780, 1572], [145, 780, 1572]]
+  # membranes of experiment B before linear unmixing (no segmentation of their own): 20 stacks, zyx [2873, 788, 1584]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: '*/experimentB/*_8bit_lynEGFP.tif'
+      frames: z
+      shapes: [
+        [142, 788, 1584], [155, 788, 1584], [140, 788, 1584], [140, 788, 1584], [140, 788, 1584], [126, 788,
+        1584], [137, 788, 1584], [140, 788, 1584], [146, 788, 1584], [184, 788, 1584], [145, 788, 1584],
+        [139, 788, 1584], [136, 788, 1584], [146, 788, 1584], [136, 788, 1584], [129, 788, 1584], [140, 788,
+        1584], [169, 788, 1584], [147, 788, 1584], [136, 788, 1584]]
+labels:
+  # segmentations of raw 0: 96 stacks, zyx [13388, 816, 1636]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: ["*/experiment[ACFIJ]/*_8bit_lynEGFP.tif"]
+      drop: '*/2BDB74A7D6_8bit_lynEGFP.tif'
+      partner: ['.tif', '_seg.tif']
+      take: partner
+      frames: z
+      shapes: [
+        [156, 816, 1636], [134, 816, 1636], [127, 816, 1636], [122, 816, 1636], [157, 816, 1636], [109, 816,
+        1636], [113, 816, 1636], [115, 816, 1636], [128, 816, 1636], [152, 816, 1636], [118, 816, 1636],
+        [118, 816, 1636], [118, 816, 1636], [143, 816, 1636], [122, 816, 1636], [131, 816, 1636], [125, 816,
+        1636], [127, 816, 1636], [119, 816, 1636], [130, 816, 1636], [117, 816, 1636], [110, 816, 1636],
+        [120, 816, 1636], [111, 816, 1636], [144, 788, 1584], [111, 788, 1584], [122, 788, 1584], [152, 788,
+        1584], [134, 788, 1584], [125, 788, 1584], [132, 816, 1636], [119, 788, 1584], [138, 816, 1636],
+        [146, 788, 1584], [129, 788, 1584], [131, 788, 1584], [130, 788, 1584], [175, 816, 1636], [139, 816,
+        1636], [141, 788, 1584], [137, 788, 1584], [120, 788, 1584], [176, 816, 1636], [146, 816, 1636],
+        [136, 816, 1636], [125, 816, 1636], [132, 816, 1636], [134, 816, 1636], [136, 816, 1636], [164, 816,
+        1636], [150, 816, 1636], [166, 816, 1636], [139, 816, 1636], [154, 816, 1636], [119, 816, 1636],
+        [150, 816, 1636], [159, 816, 1636], [137, 816, 1636], [157, 816, 1636], [143, 816, 1636], [151, 816,
+        1636], [138, 816, 1636], [165, 812, 1636], [140, 812, 1636], [149, 812, 1636], [145, 812, 1636],
+        [150, 816, 1636], [118, 812, 1636], [171, 812, 1636], [165, 812, 1636], [140, 816, 1636], [158, 816,
+        1636], [158, 816, 1636], [157, 812, 1636], [158, 812, 1636], [146, 816, 1636], [132, 816, 1636],
+        [142, 816, 1636], [162, 816, 1636], [145, 816, 1636], [145, 816, 1636], [158, 816, 1636], [152, 816,
+        1636], [153, 816, 1636], [134, 816, 1636], [138, 816, 1636], [131, 816, 1636], [155, 816, 1636],
+        [129, 816, 1636], [172, 816, 1636], [134, 816, 1636], [132, 816, 1636], [145, 816, 1636], [156, 816,
+        1636], [145, 816, 1636], [149, 816, 1636]]
+    pairs_with: 0
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+  # segmentations of raw 1: 48 stacks, zyx [6800, 816, 1636]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: ["*/experiment[DEGH]/*_8bit_lynEGFP.tif"]
+      partner: ['.tif', '_seg.tif']
+      take: partner
+      frames: z
+      shapes: [
+        [133, 816, 1636], [135, 816, 1636], [138, 816, 1636], [133, 816, 1636], [129, 816, 1636], [133, 816,
+        1636], [145, 816, 1636], [153, 816, 1636], [128, 816, 1636], [134, 816, 1636], [129, 816, 1636],
+        [138, 816, 1636], [138, 816, 1636], [149, 816, 1636], [137, 816, 1636], [154, 816, 1636], [141, 816,
+        1636], [156, 816, 1636], [136, 816, 1636], [132, 816, 1636], [116, 816, 1636], [132, 816, 1636],
+        [134, 816, 1636], [143, 816, 1636], [127, 816, 1636], [121, 816, 1636], [127, 816, 1636], [174, 816,
+        1636], [132, 816, 1636], [158, 816, 1636], [135, 816, 1636], [126, 816, 1636], [124, 816, 1636],
+        [139, 816, 1636], [130, 816, 1636], [138, 816, 1636], [124, 816, 1636], [130, 816, 1636], [177, 816,
+        1636], [142, 816, 1636], [159, 816, 1636], [149, 816, 1636], [143, 816, 1636], [126, 816, 1636],
+        [153, 816, 1636], [158, 816, 1636], [186, 816, 1636], [226, 816, 1636]]
+    pairs_with: 1
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+  # segmentations of raw 2 (of the unmixed membranes): 20 stacks, zyx [2873, 788, 1584]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_1.json"]
+    params:
+      glob: '*/experimentB/*_8bit_lynEGFP_linUnmix.tif'
+      partner: ['.tif', '_seg.tif']
+      take: partner
+      frames: z
+      shapes: [
+        [142, 788, 1584], [155, 788, 1584], [140, 788, 1584], [140, 788, 1584], [140, 788, 1584], [126, 788,
+        1584], [137, 788, 1584], [140, 788, 1584], [146, 788, 1584], [184, 788, 1584], [145, 788, 1584],
+        [139, 788, 1584], [136, 788, 1584], [146, 788, 1584], [136, 788, 1584], [129, 788, 1584], [140, 788,
+        1584], [169, 788, 1584], [147, 788, 1584], [136, 788, 1584]]
+    pairs_with: 2
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+  # segmentations of raw 3: 31 stacks, zyx [3639, 780, 1572]
+  - snippet: tiff-zstacks-biostudies-list-canvas-i1269
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/599/S-BIAD599/Files/bia_file_list_idr0079_2.json"]
+    params:
+      glob: '*_8bit_lynEGFP.tif'
+      partner: ['.tif', '_seg.tif']
+      take: partner
+      frames: z
+      shapes: [
+        [122, 780, 1572], [107, 780, 1572], [120, 780, 1572], [113, 780, 1572], [111, 780, 1572], [120, 780,
+        1572], [115, 780, 1572], [112, 780, 1572], [130, 780, 1572], [120, 780, 1572], [116, 780, 1572],
+        [120, 780, 1572], [112, 780, 1572], [114, 780, 1572], [116, 780, 1572], [120, 780, 1572], [102, 780,
+        1572], [114, 780, 1572], [113, 780, 1572], [120, 780, 1572], [120, 780, 1572], [120, 780, 1572],
+        [109, 780, 1572], [120, 780, 1572], [120, 780, 1572], [139, 780, 1572], [120, 780, 1572], [110, 780,
+        1572], [98, 780, 1572], [121, 780, 1572], [145, 780, 1572]]
+    pairs_with: 3
+    label_key: auto_pred-cell-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-zstacks-biostudies-list-canvas-i1269 instead of the draft's tiff-zip-member-timepoint (one file per array, 584 entries): the deposit is 196 samples, each in a folder of its own two levels below 20200220-ftp/ (experiment[A-K]/<ID>/<ID>_8bit_<name>.tif), which no directory glob reaches and whose index pages are not all served (experimentE/ lists nothing). The urls are the BioStudies file lists bia_file_list_idr0079_1.json (experiments A-J, 491 files) and _2.json (experiment K, 93 files), and glob chooses files by their path. Each array is a set of stacks that follow each other along z in the order of their paths (experiment, then sample ID), each with its own planes, on a canvas of the set's largest height and width with the stack at the origin and 0 beyond it"
+  - "one array per voxel size, as the file headers state it (ImageJ unit micron, X/YResolution, spacing; the snippet's measuring error groups the folders by it): experiments A, C, F, I, J 99.21 x 99.21 x 224.54 nm; D, E, G, H 99.21 x 99.21 x 220 nm (spacing=0.22); B 102.44 x 102.44 x 224.54 nm; K 85.20 x 85.20 x 186.74 nm. The record names two (A-J 99.2 x 99.2 x 224.5, K 85.2 x 85.2 x 186.7); the headers of B and of D, E, G, H differ from the first by 3.3% in y and x and by 2% in z, and an array states one voxel size"
+  - "glob (raw 0 to 3, labels 0 to 3): the membrane stack of each sample, <ID>_8bit_lynEGFP.tif, by experiment folder; in experimentB <ID>_8bit_lynEGFP_linUnmix.tif, the linearly unmixed membrane, which is the file its segmentation was made from (record: _linUnmix_seg.tif segments _linUnmix.tif)"
+  - "partner ['.tif', '_seg.tif'] (raw 0 to 3) and take: partner (labels 0 to 3): a raw holds the membrane stacks beside which the list names <same path>_seg.tif, and its label, bound with the same glob, drop and partner, holds exactly those _seg.tif files in the same order, so stack k of the label segments stack k of the raw (record: <ID>_8bit_lynEGFP_seg.tif segments <ID>_8bit_lynEGFP.tif)"
+  - "drop '*/2BDB74A7D6_8bit_lynEGFP.tif' (raw 0 and label 0): the list names experimentC/2BDB74A7D6/2BDB74A7D6_8bit_lynEGFP.tif with 206960399 bytes, and ftp.ebi.ac.uk holds an empty folder of that name in its place (a GET is redirected to <name>/, an index page of 947 bytes); the snippet's size check named it. That sample's membrane cannot be read, so the sample is left out of raw 0 and, by the same drop, its segmentation out of label 0: 195 pairs of the record's 196. Its second label (2BDB74A7D6_8bit_tagRFPtUtrCH.tif) is there and is in raw 4"
+  - "frames: z on every array: 528 of the 584 files (every _seg.tif, and every raw but the membranes of experimentA and the pea3smFISH of experimentK) have an ImageJ description with frames=N and no slices (tifffile axes TYX), a stack saved without its z dimension set. The record is 3D (imaging.dimensionality 3D, technical.arrays axes zyx, a z-stack per sample at one time), each such file states a z spacing (0.2245383 micron beside its raw's 0.22453834...), and a label has the shape of its raw, whose header counts slices in experimentA. So the planes are z, not time"
+  - "shapes: the [depth, height, width] of every file in path order, copied from the error the snippet raises without it, which read the first block of every file of each array (582 files). The lists measured for a raw and for the array of its partners are equal in all four pairs, so each label takes its raw's list: stack k lies at the same planes, rows and columns in both. A file whose header is not its entry raises when it is read"
+  - "what the layout adds: 0 beyond a stack's height and width where a set holds stacks of several sizes (raw 0 and label 0: 73 stacks of 816 x 1636, 14 of 788 x 1584 and 9 of 812 x 1636, 0.9% of the array's voxels are fill; raw 4: 1.2%; the other sets have one height and width each and no fill), and z runs through the stacks one after another, so neighbouring planes at the running sums of the depths belong to different samples; no plane is fill only"
+  - "raw 4 to 7, the second label of each sample of experiments B to K (experimentA has none), on the grid of the membrane stack of the same sample (record alignment same-grid): every file <ID>_8bit_<name>.tif whose name does not start with l, and experimentJ's lysotrackerdeepred, which does; by voxel size as the membranes. They are raws of their own: a second label is another stain per experiment (NLStdTomato, tagRFPtUtrCH, mKate2GM130, mKate2rab5, mKate2rab11, CDMPRtagRFPt, b4galT1tagRFPt, atoh1a, lysotrackerdeepred, pea3smFISH), not a channel every sample has. Raw 8 is experimentB's membrane before linear unmixing (<ID>_8bit_lynEGFP.tif), which has no segmentation of its own"
+  - "label_key auto_pred-cell-instance, segmentation_type instance: one id per cell, 0 background (record encoding instance-ids, automatic segmentation), uint16 as the record states"
+  - "dtype uint8 (raw) and uint16 (labels), big-endian, uncompressed, as the record states; no root: the lists' paths lie below the deposit's Files/ folder, which is the lists' own"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

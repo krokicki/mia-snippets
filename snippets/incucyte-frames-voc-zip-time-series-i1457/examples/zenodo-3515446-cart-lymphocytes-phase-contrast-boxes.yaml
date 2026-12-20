@@ -1,0 +1,51 @@
+record: zenodo-3515446-cart-lymphocytes-phase-contrast-boxes
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: ae11cf4eaa9ad727b558c848016fd310d97197dd
+raw:
+  # test video VID193_A5_4: tyx (36, 256, 256) uint8, t 0..35 = 00d00h00m..02d22h00m every 2 h
+  - snippet: incucyte-frames-voc-zip-time-series-i1457
+    urls: ["https://zenodo.org/api/records/3515446/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/phase_contrast/VID193_A5_4_*.png"
+      annotations: "zenodo/test/labels/VID193_A5_4/*.xml"
+      count: 36
+  # test video VID193_A6_4: tyx (36, 256, 256) uint8
+  - snippet: incucyte-frames-voc-zip-time-series-i1457
+    urls: ["https://zenodo.org/api/records/3515446/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/phase_contrast/VID193_A6_4_*.png"
+      annotations: "zenodo/test/labels/VID193_A6_4/*.xml"
+      count: 36
+labels:
+  - snippet: incucyte-frames-voc-zip-time-series-i1457
+    urls: ["https://zenodo.org/api/records/3515446/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/phase_contrast/VID193_A5_4_*.png"
+      annotations: "zenodo/test/labels/VID193_A5_4/*.xml"
+      count: 36
+      boxes: semantic
+      classes: [RAJI, Dead]
+    pairs_with: 0
+    label_key: auto_pred-cell-semantic
+    segmentation_type: semantic
+  - snippet: incucyte-frames-voc-zip-time-series-i1457
+    urls: ["https://zenodo.org/api/records/3515446/files/lymphocytes.zip/content"]
+    params:
+      images: "zenodo/test/phase_contrast/VID193_A6_4_*.png"
+      annotations: "zenodo/test/labels/VID193_A6_4/*.xml"
+      count: 36
+      boxes: semantic
+      classes: [RAJI, Dead]
+    pairs_with: 1
+    label_key: auto_pred-cell-semantic
+    segmentation_type: semantic
+reasons:
+  - "incucyte-frames-voc-zip-time-series-i1457: the record's test set is two time-lapse videos (wells VID193_A5_4 and VID193_A6_4, 36 time points each per the record's alignment_notes), so each video is one array with a t axis, tyx. png-voc-zip-sizes-i483 reads the same PNGs and XMLs but presents the frames as z planes, which SPEC 2 forbids for a record with time."
+  - "Frame order: the elapsed time in each file name, VID193_<well>_<site>_<DD>d<HH>h<MM>m (00d00h00m..02d22h00m every 2 h), read as days, hours and minutes; the zip stores the members in another order (02d10h00m first), which is not used. The PNGs hold no other time (IHDR, IDAT and IEND chunks only)."
+  - "images/annotations: one video per array. The test PNGs of both wells lie in zenodo/test/phase_contrast/, so the pattern names the well; their VOC XMLs lie in zenodo/test/labels/<video>/. Given to the raw and to its label alike: both raise unless every frame has an image and an XML of the same name, so label frame i is raw frame i."
+  - "count 36: the record gives 36 time points per test well; the snippet's listing of the zip gives 36 frames for each of the two patterns."
+  - "boxes semantic with classes [RAJI, Dead]: the record's classes for the VOC label array; ids 1 = RAJI, 2 = Dead. The XMLs of both wells use these two names and no other."
+  - "label_key auto_pred-cell-semantic: annotations.source automatic; the boxes mark cells by type; class ids -> semantic."
+  - "No voxel size: the record's voxel_size_nm is null, the PNGs carry no pHYs chunk and the TIFFs' resolution tags are the 72 dpi default, so the snippet reports None."
+  - "Not bound, the train video VID193_A1_1 (zenodo/train/phase_contrast/VID193_A1_1_*.tif, the record's first raw array): the archive holds no train labels (record), and at 36 x 1040 x 1408 it would take nearly every crop of a round from the two labelled videos (36 x 256 x 256 each). The snippet reads it as tyx (36, 1040, 1408) uint8 with `images` alone: the frame is each TIFF's first page, and the 1x1 page after it (the record's '2 pages') is passed over."
+  - "Not bound: zenodo/{test,train}/GFP_calibrated and mCherry_calibrated, the fluorescence frames of the same videos under the same names. The record lists no array for them; the snippet reads each folder as a further tyx array (test uint8 PNG, train float32 TIFF) and does not join folders along c."

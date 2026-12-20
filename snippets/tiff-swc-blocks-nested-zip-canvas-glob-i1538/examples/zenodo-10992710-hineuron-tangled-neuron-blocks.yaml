@@ -1,0 +1,35 @@
+record: zenodo-10992710-hineuron-tangled-neuron-blocks
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 8f83abbc60a2b1a4d0f0e3fc111a331ded52fccd
+raw:
+  - snippet: tiff-swc-blocks-nested-zip-canvas-glob-i1538
+    urls: ["https://zenodo.org/records/10992710/files/HiNeuron-Specimen5.zip::HiNeuron-Specimen5/Neuron1.zip"]
+    params: {glob: "*/image/*.tif"}
+  - snippet: tiff-swc-blocks-nested-zip-canvas-glob-i1538
+    urls: ["https://zenodo.org/records/10992710/files/HiNeuron-Specimen5.zip::HiNeuron-Specimen5/Neuron1.zip"]
+    params: {glob: "*/image_isotropic/*.tif"}
+labels:
+  - snippet: tiff-swc-blocks-nested-zip-canvas-glob-i1538
+    urls: ["https://zenodo.org/records/10992710/files/HiNeuron-Specimen5.zip::HiNeuron-Specimen5/Neuron1.zip"]
+    params: {glob: "*/swc/*.swc"}
+    pairs_with: 0
+    label_key: manual_gt-neurite-instance
+    segmentation_type: instance
+  - snippet: tiff-swc-blocks-nested-zip-canvas-glob-i1538
+    urls: ["https://zenodo.org/records/10992710/files/HiNeuron-Specimen5.zip::HiNeuron-Specimen5/Neuron1.zip"]
+    params: {glob: "*/swc/*.swc", grid: image_isotropic}
+    pairs_with: 1
+    label_key: manual_gt-neurite-instance
+    segmentation_type: instance
+reasons:
+  - "tiff-swc-blocks-nested-zip-canvas-glob-i1538 instead of the draft's swc-traces-tiff-stack-voxels-i889 and tiff-nested-zip-member-krokicki-241: the blocks are members of Neuron<N>.zip, itself a deflated member of the specimen zip. The SWC stack snippets take everything after the first '::' as one member of the outer zip (KeyError: no member 'HiNeuron-Specimen5/Neuron1.zip::Neuron1/Level1/image/124.tif'), and krokicki-241 reads one TIFF an entry, about 2,800 entries a kind. This snippet presents the blocks of an inner zip as one array"
+  - "urls: the inner zip, '<outer zip url>::<inner zip member>', not the draft's third '::' part: io.fetch takes a url with one '::', and the inner zip is what a job stages (31,148,992 B; smoke fetched 31,317,468 B for the four arrays, which share it). The example binds the record's sample, Specimen5 Neuron1 (19 blocks: Level1 18, Level2 1); the other 38 inner zips (harness list of each specimen zip) are bound the same way with the same params, one array per inner zip or several urls in one"
+  - "glob '*/image/*.tif', '*/image_isotropic/*.tif', '*/swc/*.swc': the kind folders the snippet's error without glob lists for the zip (Neuron1/Level1/image/*.tif 18 files, .../image_isotropic/*.tif 18, .../swc/*.swc 18, the same with 1 file each under Level2). The three globs differ in the kind folder and extension only, so every array holds the same 19 blocks in the same order (by Level, then id as a number)"
+  - "raw 0 and raw 1 are separate arrays, as the issue asks: image/ (1505, 153, 146) and image_isotropic/ (4711, 153, 146), uint16, zyx with the pages as z (record arrays: axes zyx; the copy has 61 -> 191 pages). Both are canvases of the zip's largest rows x columns with the blocks end to end along z, not the record's single block (61, 61, 146) and (191, 61, 146): shape_varies true"
+  - "label 0 pairs with raw 0 on the grid of image/ (grid default). SWC x, y, z are column, row, page of image/<id>.tif counted from 0, whole numbers at voxel centres, no offset; the snippet's README gives the measurements on 76 blocks of four inner zips (raw under the traces against every axis order, mirror and grid; shifts along each axis; floor against round; the nodes' extent 0 to n). No param chooses it"
+  - "label 1, grid image_isotropic: the same traces on the grid of the resampled copy, so that raw 1 has its label too. page = floor((z + 0.5) * pages of the copy / pages of the block), from the fit of the copy's pages to the block (README); the raw under the label is as bright there as on the block's own grid (0.66 against 0.63 of the 99.9th percentile)"
+  - "label_key manual_gt-neurite-instance, segmentation_type instance, as the draft: annotations.source manual -> manual_gt; SWC reconstructions of neuronal fibres -> neurite; the label value is the number of the node's tree in its file (1 for the first root's tree), so a file's trees are told apart. All 19 files of this zip are one tree: the label is 0 and 1 here"
+  - "the draft's `edges: true` is not a param of this snippet: it always draws the straight line from each node to its parent (the SWC states it; the longest line of the four zips read is 12 voxels)"
+  - "no voxel size: the record's voxel_size_nm is null and no file states one (0.35 x 0.35 x 1 um for specimens 1-3 and 0.32 x 0.32 x 1 um for 4-7 by the paper)"
+  - "a trace is a centre line one voxel wide, so most planes of a block hold none of it (harness describe --binding: fraction_nonzero 0 to 0.0002 on the measured planes): a crop job draws again where a plane is unlabelled (crop --n 4 --seed 1538: 4 made, 6 draws rejected as unlabelled)"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

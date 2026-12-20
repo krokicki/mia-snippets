@@ -1,0 +1,12 @@
+name: png-tar-frames-glob-i1220
+spec_version: 1
+summary: "A time series kept as one PNG per frame in a plain, uncompressed tar: the members a glob over their names takes (a leading ./ aside) are the frames of one array with a t axis, ordered by the frame number in each name (the last run of digits of the file name, or the group of params.frame), compared as a number; grey frames are tyx, frames with samples tcyx, also for a single frame. The numbers must be one per member and without gaps. The tar's headers are walked once by range reads for all the arrays of a job, shape and dtype come from every chosen member's PNG header (no pixel is decoded at open), and each frame is read from its own bytes inside the tar."
+formats: [png]
+containers: [http, s3]
+params:
+  members: {type: str, required: false, doc: "always needed: a glob over the full member names in the tar (fnmatch syntax, case-sensitive, * also crosses /; a leading ./ of a name or of the glob is dropped) that takes the frames of one series, e.g. sequences/cavity_formation/heldout_cavity_formation_01/*_t[0-9][0-9][0-9].png. It is not marked required so that a binding without it gets the snippet's own error, which lists the tar's files by folder and extension (by the folder above when there are more than 200 folders); a glob that matches nothing gets the same list, and one that takes several series gets the list of what it takes"}
+  frame: {type: str, required: false, doc: "a regular expression searched in each chosen member's full name whose first group (the whole match when it has none) is the frame number, digits only, e.g. _t([0-9]+)\\.png$. Left out, the number is the last run of digits of the file name before its extension. Set it where that run is not the frame (a channel or a size after the frame number); reason required in binding"}
+  allow_gaps: {type: bool, required: false, doc: "true to present a series whose frame numbers are not consecutive: the frames there are, in the order of their numbers, so frame i of the array is no longer time point i. Left out, a gap is refused with the missing numbers. Only where the record says the series has those gaps; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-24080700-hesc-amniotic-organoid-bf-fate]
+supersedes: null

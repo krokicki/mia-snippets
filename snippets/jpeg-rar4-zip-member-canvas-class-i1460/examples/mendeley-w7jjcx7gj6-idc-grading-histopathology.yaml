@@ -1,0 +1,54 @@
+record: mendeley-w7jjcx7gj6-idc-grading-histopathology
+record_commit: a6ed9a3409111b53fa6b17295809a1e1608db8e0
+snippets_commit: bcf81c1428278ddc526cc6bfba9e57eafffbf75b
+raw:
+  # grade I: the 259 JPEGs of BreastCancer_IDC_Grade_1.rar, all four magnifications: zcyx (259, 3, 3024, 4032) uint8
+  - snippet: jpeg-rar4-zip-member-canvas-class-i1460
+    urls: ["https://data.mendeley.com/public-api/zip/w7jjcx7gj6/download/3::A histopathological image dataset for grading brea/BreastCancer_IDC_Grade_1.rar"]
+    params: {members: 'BC_IDC_Grade_1/*', canvas: [3024, 4032]}
+  # grade II: the 366 JPEGs of BreastCancer_IDC_Grade_2.rar, all four magnifications: zcyx (366, 3, 3024, 4032) uint8
+  - snippet: jpeg-rar4-zip-member-canvas-class-i1460
+    urls: ["https://data.mendeley.com/public-api/zip/w7jjcx7gj6/download/3::A histopathological image dataset for grading brea/BreastCancer_IDC_Grade_2.rar"]
+    params: {members: 'BC_IDC_Grade_2/*', canvas: [3024, 4032]}
+  # grade III: the 297 JPEGs of BreastCancer_IDC_Grade_3.rar, all four magnifications: zcyx (297, 3, 3024, 4032) uint8
+  - snippet: jpeg-rar4-zip-member-canvas-class-i1460
+    urls: ["https://data.mendeley.com/public-api/zip/w7jjcx7gj6/download/3::A histopathological image dataset for grading brea/BreastCancer_IDC_Grade_3.rar"]
+    params: {members: 'BC_IDC_Grade_3/*', canvas: [3024, 4032]}
+labels:
+  # the grade of each picture of raw 0: id 1 over the picture's own height x width, 0 beyond; zyx uint8
+  - snippet: jpeg-rar4-zip-member-canvas-class-i1460
+    urls: ["https://data.mendeley.com/public-api/zip/w7jjcx7gj6/download/3::A histopathological image dataset for grading brea/BreastCancer_IDC_Grade_1.rar"]
+    params:
+      members: 'BC_IDC_Grade_1/*'
+      canvas: [3024, 4032]
+      classes: {BC_IDC_Grade_1: 1, BC_IDC_Grade_2: 2, BC_IDC_Grade_3: 3}
+    pairs_with: 0
+    label_key: manual_gt-tumour_grade-semantic
+    segmentation_type: semantic
+  # the grade of each picture of raw 1: id 2 over the picture's own height x width, 0 beyond; zyx uint8
+  - snippet: jpeg-rar4-zip-member-canvas-class-i1460
+    urls: ["https://data.mendeley.com/public-api/zip/w7jjcx7gj6/download/3::A histopathological image dataset for grading brea/BreastCancer_IDC_Grade_2.rar"]
+    params:
+      members: 'BC_IDC_Grade_2/*'
+      canvas: [3024, 4032]
+      classes: {BC_IDC_Grade_1: 1, BC_IDC_Grade_2: 2, BC_IDC_Grade_3: 3}
+    pairs_with: 1
+    label_key: manual_gt-tumour_grade-semantic
+    segmentation_type: semantic
+  # the grade of each picture of raw 2: id 3 over the picture's own height x width, 0 beyond; zyx uint8
+  - snippet: jpeg-rar4-zip-member-canvas-class-i1460
+    urls: ["https://data.mendeley.com/public-api/zip/w7jjcx7gj6/download/3::A histopathological image dataset for grading brea/BreastCancer_IDC_Grade_3.rar"]
+    params:
+      members: 'BC_IDC_Grade_3/*'
+      canvas: [3024, 4032]
+      classes: {BC_IDC_Grade_1: 1, BC_IDC_Grade_2: 2, BC_IDC_Grade_3: 3}
+    pairs_with: 2
+    label_key: manual_gt-tumour_grade-semantic
+    segmentation_type: semantic
+reasons:
+  - "jpeg-rar4-zip-member-canvas-class-i1460 because the pictures are JPEG members of three RAR 4 archives that are themselves deflated members of the dataset's zip: no other catalog snippet reads JPEGs from RAR 4 or a RAR inside a zip (tiff-rar4-canvas-class-table-i928 reads TIFFs at a plain url, the rar5 snippets refuse RAR 4)."
+  - "urls are members of the whole-dataset zip https://data.mendeley.com/public-api/zip/w7jjcx7gj6/download/3 (harness list: 3 members, BreastCancer_IDC_Grade_1/2/3.rar under 'A histopathological image dataset for grading brea/'): the per-file links /public-files/.../file_downloaded answer 403, and record.yaml's data.download_url is the landing page."
+  - "One raw array per archive, members 'BC_IDC_Grade_<n>/*' over all four magnification folders (4x, 10x, 20x, 40x): 259, 366 and 297 JPEGs, as record technical.layout.tree counts them; the record is 2D RGB without time, so z is only the list of pictures, in member-name order."
+  - "canvas [3024, 4032]: the pictures differ in size, and the snippet's error for a missing canvas lists every size from the JPEG frame headers: 3024 x 4032 (543 of 922: G1 168, G2 189, G3 186), 956 x 1276 (236), 1574 x 2100 (101), 958 x 1280 (30), 960 x 1280 (9), and one each of 1632 x 2025, 1576 x 2098 and 2345 x 2421. [3024, 4032] is the smallest canvas that holds every picture whole and is the size of the most frequent one; a smaller picture lies at the top left with 0 beyond it."
+  - "Labels are class ids, not instances: the grade (I, II, III) is an image-level label given by the archive and its top folder BC_IDC_Grade_<n> (record technical.arrays.0.alignment_notes: 'Label = grade from the archive/folder name'); classes maps the top folders to ids 1, 2, 3 = grade I, II, III, the same mapping in all three labels. The snippet takes the class from the top folder, not from the last folder, which here is the magnification. The id covers each picture's own extent, 0 beyond it on the canvas; there is no mask or per-image label file."
+  - "label_key manual_gt-tumour_grade-semantic: annotations.source manual -> manual_gt; the class is the tumour grade; semantic ids -> semantic."

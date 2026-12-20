@@ -1,0 +1,103 @@
+record: zenodo-22658479-testis-epithelium-histology
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 78b479e2d70189248ef5c62d14459fcb7a7b74bd
+raw:
+- snippet: png-zip-grey-alpha-dark-threshold-masks-glob-i1323
+  urls:
+  - https://zenodo.org/records/22658479/files/afakhrzadeh/Testicular-tubule-segmentation-v1.0.0.zip
+  params:
+    glob: afakhrzadeh-Testicular-tubule-segmentation-0299351/Dataset/Mink/Train Data/Images/*.png
+    count: 109
+- snippet: png-zip-grey-alpha-dark-threshold-masks-glob-i1323
+  urls:
+  - https://zenodo.org/records/22658479/files/afakhrzadeh/Testicular-tubule-segmentation-v1.0.0.zip
+  params:
+    glob: afakhrzadeh-Testicular-tubule-segmentation-0299351/Dataset/Mink/Test data/Images/*.png
+    count: 8
+- snippet: png-zip-grey-alpha-dark-threshold-masks-glob-i1323
+  urls:
+  - https://zenodo.org/records/22658479/files/afakhrzadeh/Testicular-tubule-segmentation-v1.0.0.zip
+  params:
+    glob: afakhrzadeh-Testicular-tubule-segmentation-0299351/Dataset/Polar bear/Images/*.png
+    count: 10
+labels:
+- snippet: png-zip-grey-alpha-dark-threshold-masks-glob-i1323
+  urls:
+  - https://zenodo.org/records/22658479/files/afakhrzadeh/Testicular-tubule-segmentation-v1.0.0.zip
+  params:
+    glob: afakhrzadeh-Testicular-tubule-segmentation-0299351/Dataset/Mink/Train Data/Images/*.png
+    masks:
+    - /Images/
+    - /Masks/
+    threshold: 128
+    foreground: dark
+    alpha: complement
+    count: 109
+  pairs_with: 0
+  label_key: manual_gt-epithelium-semantic
+  segmentation_type: binary
+- snippet: png-zip-grey-alpha-dark-threshold-masks-glob-i1323
+  urls:
+  - https://zenodo.org/records/22658479/files/afakhrzadeh/Testicular-tubule-segmentation-v1.0.0.zip
+  params:
+    glob: afakhrzadeh-Testicular-tubule-segmentation-0299351/Dataset/Mink/Test data/Images/*.png
+    masks:
+    - /Images/
+    - /Masks/
+    threshold: 128
+    foreground: dark
+    alpha: complement
+    count: 8
+  pairs_with: 1
+  label_key: manual_gt-epithelium-semantic
+  segmentation_type: binary
+- snippet: png-zip-grey-alpha-dark-threshold-masks-glob-i1323
+  urls:
+  - https://zenodo.org/records/22658479/files/afakhrzadeh/Testicular-tubule-segmentation-v1.0.0.zip
+  params:
+    glob: afakhrzadeh-Testicular-tubule-segmentation-0299351/Dataset/Polar bear/Images/*.png
+    masks:
+    - /Images/
+    - /Masks/
+    threshold: 128
+    foreground: dark
+    alpha: complement
+    count: 10
+  pairs_with: 2
+  label_key: manual_gt-epithelium-semantic
+  segmentation_type: binary
+reasons:
+- 'One raw array per folder of the zip (record download_url; 395.9 MB, read by range, not staged): Mink/Train Data
+  109, Mink/Test data 8, Polar bear 10 images, one RGB PNG per z plane in member name order, R, G, B as c. The record
+  gives these folders as the dataset''s splits, and Mink/Test data/216690005.png has the same file name as a polar
+  bear image, so one glob over all folders would mix them. z counts independent 2D pictures. smoke opens them as zcyx
+  [109, 3, 1200, 1600], [8, 3, 1200, 1600], [10, 3, 1200, 1600] uint8, the record''s 1200 x 1600 x 3.'
+- 'glob <top folder>/Dataset/<set>/Images/*.png: the record''s path_pattern for the raw, each set''s folder written
+  out. The label takes the same glob, so both arrays have the same images as planes.'
+- 'masks [/Images/, /Masks/]: record alignment_notes, same file name in the sibling Masks/ folder; the zip''s directory
+  has a mask for each of the 127 images. The snippet fails at open if an image has no mask, so plane k of the label
+  is the mask of plane k of the raw. Mink/Train Data/Masks also holds a Thumbs.db, which no image names and the snippet
+  never opens. smoke opens the labels as zyx [109, 1200, 1600], [8, 1200, 1600], [10, 1200, 1600].'
+- 'count 109, 8, 10 on raw and label: record layout (109 + 8 + 10 = n_items 127); open found these numbers, so a changed
+  archive fails at open instead of shifting z.'
+- 'foreground dark: the epithelium is where the mask''s grey sample is 0. The deposit''s own loader, Codes/data_loader_class.py,
+  reads a mask with Image.open(mask_path).convert("L") (the grey sample, the alpha dropped) and for its dataset type
+  RAI_dataset (the other type is the public Glas_dataset) sets binary_mask[segmentation_mask == 0] = 1, with the comment
+  that the 0 and 1 in this data are reversed, background should be black and objects white. Drawn over its image,
+  the label of Polar bear/216690001.png as bound covers the cellular wall of each seminiferous tubule and leaves out
+  the lumina and the tissue between the tubules (0.400 of the plane). A reader that returns the grey sample as stored
+  (png-zip-grey-glob-krokicki-92 with alpha ignore) labels the background.'
+- 'threshold 128: the masks hold two values. Measured on all 127 masks, extracted independently of the snippet: every
+  one is an 8 bit grey+alpha PNG of 1200 x 1600 whose grey and alpha samples are 0 or 255 on every pixel (no other
+  value in 243,840,000 pixels), so any threshold from 1 to 255 gives the same planes; 128 is the middle.'
+- 'alpha complement: the masks carry an alpha sample that is not opaque (record: grey+alpha, complementary 0/255),
+  which png-zip-dark-threshold-masks-glob-i1114 refuses. In all 127 masks the alpha is 255 exactly where the grey
+  is 0 and 0 where the grey is 255 (0 pixels with both on one side of 128): the epithelium is drawn opaque black on
+  a transparent white ground, and the file holds the mask twice. complement reads the grey sample, as the deposit''s
+  loader does, and checks this on every plane it reads, so a mask saved another way raises instead of being read wrongly;
+  ignore would give the same planes without the check.'
+- 'label_key manual_gt-epithelium-semantic: annotations.source manual -> manual_gt; class epithelium from the record
+  (epithelium segmentation, the epithelial layer delineated manually); encoding binary -> semantic. segmentation_type
+  binary.'
+- 'No voxel size: record voxel_size_nm null (PNG headers carry none; the paper''s 0.4 mm per pixel is not used); the
+  snippet returns None.'

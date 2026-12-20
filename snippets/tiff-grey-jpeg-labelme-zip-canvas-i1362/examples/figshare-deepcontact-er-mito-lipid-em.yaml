@@ -1,0 +1,109 @@
+record: figshare-deepcontact-er-mito-lipid-em
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 518becf4d72c7c72411e43e6fece743aaa6322b5
+raw:
+  # raw 0: tem_data.zip: the 67 colour JPEGs, all 1071x1236
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317576"]
+    params: {read: "image", glob: "tem/*", canvas: [1071, 1236], count: 67, staged: true}
+  # raw 1: sem_data.zip: the 15 TIFFs that fit 1103x1536 (13 of 1024x1536, 2 of 1103x1536)
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317573"]
+    params: {read: "grey", glob: "sem/*", canvas: [1103, 1536], skip_larger: true, count: 15, staged: true}
+  # raw 2: sem_data.zip: the 8 TIFFs of 1302x2208
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317573"]
+    params: {read: "grey", glob: "sem/*", canvas: [1302, 2208], skip_fitting: [[1103, 1536]], skip_larger: true, count: 8, staged: true}
+  # raw 3: sem_data.zip: the 50 TIFFs of 2999x2999
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317573"]
+    params: {read: "grey", glob: "sem/*", canvas: [2999, 2999], skip_fitting: [[1302, 2208]], count: 50, staged: true}
+  # raw 4: cell_data.zip: the 35 TIFFs that fit 2058x2168 (2040x2121 to 2058x2058)
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "grey", glob: "cell_all_labeled/*", canvas: [2058, 2168], skip_larger: true, count: 35, staged: true}
+  # raw 5: cell_data.zip: 22 TIFFs and 2 grey JPEGs of 2207x3072, 2 TIFFs of 2352x2352
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "grey", glob: "cell_all_labeled/*", canvas: [2352, 3072], skip_fitting: [[2058, 2168]], skip_larger: true, count: 26, staged: true}
+  # raw 6: cell_data.zip: the 9 TIFFs of 3012x3012, 3012x3270 and 3012x3510
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "grey", glob: "cell_all_labeled/*", canvas: [3012, 3510], skip_fitting: [[2352, 3072]], skip_larger: true, count: 9, staged: true}
+  # raw 7: cell_data.zip: the 12 colour JPEGs, all 3216x3716
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "image", glob: "cell_all_labeled/*", canvas: [3216, 3716], skip_fitting: [[3012, 3510]], skip_larger: true, count: 12, staged: true}
+  # raw 8: cell_data.zip: the 27 TIFFs of 4096x6144
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "grey", glob: "cell_all_labeled/*", canvas: [4096, 6144], skip_fitting: [[3216, 3716]], count: 27, staged: true}
+labels:
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317576"]
+    params: {read: "semantic", classes: ["Mito", "ER", "Plasma Membrane", "LD"], glob: "tem/*", canvas: [1071, 1236], count: 67, staged: true}
+    pairs_with: 0
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317573"]
+    params: {read: "semantic", classes: ["Mito", "ER", "Plasma Membrane", "LD"], skip_no_area: true, glob: "sem/*", canvas: [1103, 1536], skip_larger: true, count: 15, staged: true}
+    pairs_with: 1
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317573"]
+    params: {read: "semantic", classes: ["Mito", "ER", "Plasma Membrane", "LD"], skip_no_area: true, glob: "sem/*", canvas: [1302, 2208], skip_fitting: [[1103, 1536]], skip_larger: true, count: 8, staged: true}
+    pairs_with: 2
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317573"]
+    params: {read: "semantic", classes: ["Mito", "ER", "Plasma Membrane", "LD"], skip_no_area: true, glob: "sem/*", canvas: [2999, 2999], skip_fitting: [[1302, 2208]], count: 50, staged: true}
+    pairs_with: 3
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "semantic", classes: ["Mito", "ER", "Plasma Membrane", "LD"], skip_no_area: true, glob: "cell_all_labeled/*", canvas: [2058, 2168], skip_larger: true, count: 35, staged: true}
+    pairs_with: 4
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "semantic", classes: ["Mito", "ER", "Plasma Membrane", "LD"], skip_no_area: true, glob: "cell_all_labeled/*", canvas: [2352, 3072], skip_fitting: [[2058, 2168]], skip_larger: true, count: 26, staged: true}
+    pairs_with: 5
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "semantic", classes: ["Mito", "ER", "Plasma Membrane", "LD"], skip_no_area: true, glob: "cell_all_labeled/*", canvas: [3012, 3510], skip_fitting: [[2352, 3072]], skip_larger: true, count: 9, staged: true}
+    pairs_with: 6
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "semantic", classes: ["Mito", "ER", "Plasma Membrane", "LD"], skip_no_area: true, glob: "cell_all_labeled/*", canvas: [3216, 3716], skip_fitting: [[3012, 3510]], skip_larger: true, count: 12, staged: true}
+    pairs_with: 7
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+  - snippet: tiff-grey-jpeg-labelme-zip-canvas-i1362
+    urls: ["https://ndownloader.figshare.com/files/35317564"]
+    params: {read: "semantic", classes: ["Mito", "ER", "Plasma Membrane", "LD"], skip_no_area: true, glob: "cell_all_labeled/*", canvas: [4096, 6144], skip_fitting: [[3216, 3716]], count: 27, staged: true}
+    pairs_with: 8
+    label_key: manual_gt-organelle-semantic
+    segmentation_type: semantic
+reasons:
+  - "urls are the record's three labelled figshare files: 35317576 is tem_data.zip (tem/, 67 .jpg + 67 .json), 35317573 sem_data.zip (sem/, 73 .tif + 73 .json), 35317564 cell_data.zip (cell_all_labeled/, 95 .tif + 14 .jpg + 109 .json); every member is deflated"
+  - "one snippet for the pictures and their labels, in all three zips: each picture has a LabelMe JSON of its folder and name beside it (1-202.tif with 1-202.json; 10 JSONs carry another imagePath, which is not used), and a raw and its label choose and place their planes by the same glob and size params, so plane k of a label is the JSON of plane k's picture. The draft's raw and label snippets take the first file's size for every plane and cannot read sem/ or cell_all_labeled/, whose pictures differ in size"
+  - "glob <folder>/*: every member of the zip's one folder; the .json it matches are annotations and never planes, the others are the pictures, ordered by name"
+  - "canvas, skip_fitting, skip_larger: the record gives sem as 1302x2208, but the headers of all 73 TIFFs say 4 sizes (50 of 2999x2999, 13 of 1024x1536, 8 of 1302x2208, 2 of 1103x1536), and the 109 pictures of cell_all_labeled/ have 15 sizes from 2040x2121 to 4096x6144. One canvas for a folder would be 24% (sem) and 55% (cell) empty, so each folder is bound as size classes, every picture in exactly one array (15 + 8 + 50 = 73; 35 + 26 + 9 + 12 + 27 = 109): at most 12% of an array lies outside its pictures (raw 6), 7% or less in the others. The largest class of a folder takes no skip_larger, so a larger picture would fail the open"
+  - "read grey (zyx) for the arrays whose pictures are all grey, as the record says for sem (axes yx): the 73 sem TIFFs, the 95 cell TIFFs (one page, uint8, MINISBLACK) and the 2 JPEGs of cell that have one component (both 2207x3072). read image (zcyx, R, G, B) for the 67 tem JPEGs and the 12 cell JPEGs of 3216x3716, which store three samples that differ on 0.02% to 0.4% of the pixels (by up to 94 grey levels), so the stored samples are given as they are; the size classes of cell are cut so that these 12 are an array of their own and no grey picture is given as three equal channels"
+  - "read semantic with classes [Mito, ER, Plasma Membrane, LD] on every label: the JSONs hold only these four labels (tem: ER 1500 shapes in 11 files, Mito 1233 in 67, Plasma Membrane 67 in 67; sem: Mito 2817, ER 2521, Plasma Membrane 88; cell: ER 15031, Mito 5577, LD 1100 in 35 files, no Plasma Membrane), read from all 249 files at open. The record lists Mito and Plasma Membrane for tem and ER and Plasma Membrane for sem and none for cell; LD (lipid droplet, the record's title) is added as id 4 after the draft's three, so one list gives an id the same class under the one key in all nine arrays: 1 Mito, 2 ER, 3 Plasma Membrane, 4 LD"
+  - "what id 3 covers is this binding's reading: a Plasma Membrane polygon is the outline of a cell whose organelles are annotated, and filled it covers that cell's interior where no smaller shape (a mitochondrion, ER, a lipid droplet) lies on top; seen on sem/121.tif, where the polygon follows the cell's membrane and the Mito polygons lie on its mitochondria"
+  - "skip_no_area true on sem and cell: 10 of their shapes enclose no area and are left out, the other shapes of their files filled: polygons of one or two points (sem: shape 1 of 000011-StageVI.json, 66 of 111.json, 137 of 131.json, 11 and 76 of 2016OTO-B14-Semi2_9.json, 7 of T1141_004.json; cell: shape 538 of 5-263.json) and three shapes of type point labelled ER in cell 7-221.json (shapes 695 to 697). They are single clicks among hundreds of polygons of the same label in their files, not a structure drawn as a line. tem has none and takes no skip_no_area"
+  - "count: the planes of each array as measured at open on every header, so that a changed zip fails the open"
+  - "staged true: every JSON embeds its picture as imageData, so the JSONs are about half of each zip (cell: 957 MB of 2.07 GB), a label's open reads every JSON of its folder, and 66 of the 168 TIFFs keep their tags behind their pixels and are read whole for their header. Read by range, the raw opens alone took the whole of tem_data.zip (its members lie closer together than the 1 MiB blocks of a range read) and 472 MB of sem_data.zip. One download per zip (3,029,105,738 bytes for the three, inside the job's 5 GB) serves all 18 arrays"
+  - "label_key manual_gt-organelle-semantic and segmentation_type semantic as in the draft: annotations.source manual -> manual_gt; class organelle, the mask marking several membrane structures at once; class ids -> semantic"
+  - "the unlabelled test zip and the comparison zip (csv, png) are not in the record's evidence urls and are not bound"
+  - "voxel size unknown: record voxel_size_nm null, and neither the TIFFs, the JPEGs nor the JSONs state a pixel size"

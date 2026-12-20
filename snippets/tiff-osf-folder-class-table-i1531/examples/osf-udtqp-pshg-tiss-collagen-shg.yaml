@@ -1,0 +1,46 @@
+record: osf-udtqp-pshg-tiss-collagen-shg
+record_commit: 251d2f8097621cb8bedd947d64a00b4ddf925fa1
+snippets_commit: 16bdbe3bab75900551c056e660ecc99648efa6a3
+raw:
+  # the SHG images of all 241 ROIs: zyx (4820, 512, 512) uint8, 20 planes a ROI (BSHG p0..p180, then FSHG p0..p180).
+  # z 0..939 breast H&E, 940..1899 breast unstained, 1900..2959 skin H&E, 2960..4019 skin unstained, 4020..4819 thyroid
+  - snippet: tiff-osf-folder-class-table-i1531
+    urls: ["https://osf.io/udtqp/files/osfstorage"]
+    params: {glob: "*/*/[BF]SHG/*_[BF]SHG_p*.tif", count: 4820}
+  # the TPEF image of each ROI: zyx (241, 512, 512) uint8.
+  # z 0..46 breast H&E, 47..94 breast unstained, 95..147 skin H&E, 148..200 skin unstained, 201..240 thyroid
+  - snippet: tiff-osf-folder-class-table-i1531
+    urls: ["https://osf.io/udtqp/files/osfstorage"]
+    params: {glob: "*/*/*_TPEF.tif", count: 241}
+labels:
+  # the class of each SHG image's ROI, one id over its plane: zyx (4820, 512, 512) uint8
+  - snippet: tiff-osf-folder-class-table-i1531
+    urls: ["https://osf.io/udtqp/files/osfstorage"]
+    params:
+      glob: "*/*/[BF]SHG/*_[BF]SHG_p*.tif"
+      count: 4820
+      classes: {normal: 1, in-situ carcinoma: 2, invasive carcinoma: 3, papillary dermis: 4, reticular dermis: 5, subcutaneous tissue: 6, papillary thyroid carcinoma: 7, follicular adenoma: 8}
+    pairs_with: 0
+    label_key: manual_gt-tissue_class-semantic
+    segmentation_type: semantic
+  # the class of each TPEF image's ROI: zyx (241, 512, 512) uint8
+  - snippet: tiff-osf-folder-class-table-i1531
+    urls: ["https://osf.io/udtqp/files/osfstorage"]
+    params:
+      glob: "*/*/*_TPEF.tif"
+      count: 241
+      classes: {normal: 1, in-situ carcinoma: 2, invasive carcinoma: 3, papillary dermis: 4, reticular dermis: 5, subcutaneous tissue: 6, papillary thyroid carcinoma: 7, follicular adenoma: 8}
+    pairs_with: 1
+    label_key: manual_gt-tissue_class-semantic
+    segmentation_type: semantic
+reasons:
+  - "tiff-osf-folder-class-table-i1531 for all four arrays: the images are loose single-page TIFFs in the folders of an OSF project, which only the OSF API's JSON listing enumerates, and the record's annotation is one class per ROI folder, stated in a text table per tissue folder. tiff-osf-folder-canvas-mixed-dtypes-i1069 (the draft) reads the images but has no class param, and its glob crosses '/', so it lists every [BF]SHG/Results/ too and one pattern over the project passes its 200 listing pages: the draft needed 90 arrays (5 tissue folders x 9 leading ROI digits x SHG/TPEF). tiff-dataverse-folder-class-canvas-lazy-i1281 makes a class label but reads a Dataverse listing. Here the draft's 90 raws are two, each with its label."
+  - "urls https://osf.io/udtqp/files/osfstorage (from the draft): the page of the project's storage, on the record's host osf.io. The page lists nothing; the snippet reads the project (udtqp) and the storage (osfstorage) from it and asks api.osf.io for the listing, one request per folder. The files are read from files.de-1.osf.io, which redirects to idvyorynw6xy.compat.objectstorage.eu-frankfurt-1.oraclecloud.com; all four hosts are the ones the issue grants."
+  - "glob '*/*/[BF]SHG/*_[BF]SHG_p*.tif' on raw 0 and its label, '*/*/*_TPEF.tif' on raw 1 and its label: the record's path_pattern of its two raw arrays, from the storage's root (tissue folder / ROI folder / [BSHG or FSHG /] file). This snippet's glob has one part per level and `*` does not cross '/', so only the folders the pattern names are listed: the root, the 5 tissue folders, the 241 ROI folders and, for the SHG pattern, their 482 BSHG and FSHG folders (729 listings; 247 for the TPEF pattern, which are among them). The 482 Results/ folders (the record's third array, role other: 98 computed float32 maps each) are not bound and not listed. Instead of the draft's globs per tissue folder and leading ROI digit."
+  - "count 4820 and 241: 241 ROI folders (47 breast H&E, 48 breast unstained, 53 skin H&E, 53 skin unstained, 40 thyroid, as the record's layout says), each with one TPEF file and 10 files in each of BSHG/ and FSHG/ (every one of the 482 folders has exactly 10: p0, p20, ..., p180). A changed project then fails at open instead of shifting z. The record's n_items 482 counts the PSHG stacks (241 ROIs x BSHG/FSHG); a plane here is one file."
+  - "axes zyx with z = one file per plane (the snippet's layout): the record is 2D with no time, each file an image of its own, and z is a file index, not depth. Order: by path with digit runs as numbers, i.e. tissue folder, ROI number, BSHG before FSHG, angle p0 to p180; the label is made of the same listing with the same glob, so label plane k belongs to raw plane k. The 10 angles of a stack are neighbouring planes but are not presented as a series: the record gives no time axis and the angle is not one."
+  - "shape (n, 512, 512) uint8 for all, no canvas: the snippet takes the first file's size and type and a file that differs raises when read. The record says shape_varies false, and the listing states every file's length: the 4820 SHG files have 10 lengths from 266968 to 268524 bytes and the 241 TPEF files 4 (262369, 262370, 263917, 263918), each 512 x 512 = 262144 bytes of uncompressed uint8 pixels and an ImageJ header of 225 to 6380 bytes. One file of each of the 14 lengths was read through the snippet: all 512x512 uint8. Not every file was read."
+  - "classes {normal: 1, in-situ carcinoma: 2, invasive carcinoma: 3, papillary dermis: 4, reticular dermis: 5, subcutaneous tissue: 6, papillary thyroid carcinoma: 7, follicular adenoma: 8} on both labels: the eight class strings of the five tables '<tissue folder>/<tissue folder>.txt' (lines '<ROI folder> - <class>'), ids 1 to 8 in the order of the match report, 0 unused. 'normal' is one class for H&E-stained and unstained breast, as the tables spell it; the skin classes likewise serve both skin folders. ROI folders per id: 36, 24, 35, 20, 44, 42, 20, 20 (241), so SHG planes per id 720, 480, 700, 400, 880, 840, 400, 400 and TPEF planes 36, 24, 35, 20, 44, 42, 20, 20. Every ROI folder has a line in its tissue folder's table under exactly its own name (the snippet raises otherwise, which the match report had not checked), and the ids of all 4820 + 241 planes equal those from the five tables downloaded and parsed separately (https://osf.io/download/h2wr7, ptuax, xndt5, cqfpk, 3c2up)."
+  - "label_key manual_gt-tissue_class-semantic, segmentation_type semantic: annotations.types is classification with source manual (the match report), one class per ROI; the label marks the whole plane with the class id of its ROI, and class ids are semantic. It says which class the image is, not where a structure lies in it."
+  - "voxel size: none. The record's voxel_size_nm is null (the paper gives 125 x 125 um2 scans of 512 x 512 px, no pixel size), the files are ImageJ TIFFs with 1 pixel per cm, ImageJ's value for no calibration, and the snippet reports None."
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

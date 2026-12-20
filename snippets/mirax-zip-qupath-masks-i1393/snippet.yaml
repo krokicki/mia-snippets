@@ -1,0 +1,12 @@
+name: mirax-zip-qupath-masks-i1393
+spec_version: 1
+summary: One 3DHistech MIRAX slide (.mrxs with its Slidedat.ini, Index.dat and Data*.dat) whose files are members of one zip, level 0 as cyx uint8 RGB from the JPEG tiles that Index.dat lists, for a slide stored on a plain tile grid without overlap or position buffer; or, with QuPath mask PNGs named <slide>_<label>_(<downsample>,<x>,<y>,<w>,<h>)-mask.png after it in urls, one label of them as a binary yx uint8 image, each PNG enlarged by its downsample and placed at its x, y in the slide's full frame, joined over the label's files. `region` presents the tiles a box touches instead of the mostly empty frame, and the stored zoom levels are offered as scales.
+formats: [other, jpeg, png]
+containers: [zip]
+params:
+  region: {type: str, required: false, doc: "'x,y,w,h': a box in level-0 pixels of the slide's full frame, as a mask's file name gives it. The array is then the whole level-0 tiles the box touches and not the full frame, which is mostly empty. Give the raw and each of its labels the same one; for this dataset the box of the slide's `annotated` mask, the only area where a missing class means it was looked for. Reason required in binding"}
+  label: {type: str, required: false, doc: "label form only, and required for it: which masks to present, the <label> of the file names (annotated, dysplasia, ...). An error lists the labels the slide has masks of and their boxes"}
+  level: {type: int, required: false, doc: "the stored zoom level, level 0 reduced by 2^level; 0 by default. Set by the harness through the scales the array offers, not by a binding"}
+requires: [numpy, imagecodecs]
+tested_on: [tcia-9cjf-0127-huncrc-colorectal-screening-wsi]
+supersedes: null

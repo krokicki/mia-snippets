@@ -1,0 +1,84 @@
+record: zenodo-8220201-cardiac-microbundle-timelapse
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 30daa68c9136cc102e12e2ca86dad85258b53284
+raw:
+- snippet: tiff-movie-pages-i1245
+  urls:
+  - https://zenodo.org/records/8220201/files/Type1.zip::Type1/Example_05/Example_05.tif
+  params: {}
+- snippet: tiff-movie-pages-i1245
+  urls:
+  - https://zenodo.org/records/8220201/files/Type1.zip::Type1/Example_07/Example_07.tif
+  params: {}
+- snippet: tiff-movie-pages-i1245
+  urls:
+  - https://zenodo.org/records/8220201/files/Type2.zip::Type2/Example_04/Example_04.tif
+  params: {}
+- snippet: tiff-movie-pages-i1245
+  urls:
+  - https://zenodo.org/records/8220201/files/Type3.zip::Type3/Example_04/Example_04.tif
+  params: {}
+- snippet: tiff-movie-pages-i1245
+  urls:
+  - https://zenodo.org/records/8220201/files/Type3.zip::Type3/Example_06/Example_06.tif
+  params: {}
+labels:
+- snippet: tiff-static-mask-movie-frames-tyx-i1615
+  urls:
+  - https://zenodo.org/records/8220201/files/Type1.zip::Type1/Example_05/masks/tissue_mask.tif
+  params:
+    movie: https://zenodo.org/records/8220201/files/Type1.zip::Type1/Example_05/Example_05.tif
+  pairs_with: 0
+  label_key: unknown-tissue-semantic
+  segmentation_type: binary
+- snippet: tiff-static-mask-movie-frames-tyx-i1615
+  urls:
+  - https://zenodo.org/records/8220201/files/Type1.zip::Type1/Example_07/masks/tissue_mask.tif
+  params:
+    movie: https://zenodo.org/records/8220201/files/Type1.zip::Type1/Example_07/Example_07.tif
+  pairs_with: 1
+  label_key: unknown-tissue-semantic
+  segmentation_type: binary
+- snippet: tiff-static-mask-movie-frames-tyx-i1615
+  urls:
+  - https://zenodo.org/records/8220201/files/Type2.zip::Type2/Example_04/masks/tissue_mask.tif
+  params:
+    movie: https://zenodo.org/records/8220201/files/Type2.zip::Type2/Example_04/Example_04.tif
+  pairs_with: 2
+  label_key: unknown-tissue-semantic
+  segmentation_type: binary
+- snippet: tiff-static-mask-movie-frames-tyx-i1615
+  urls:
+  - https://zenodo.org/records/8220201/files/Type3.zip::Type3/Example_04/masks/tissue_mask.tif
+  params:
+    movie: https://zenodo.org/records/8220201/files/Type3.zip::Type3/Example_04/Example_04.tif
+  pairs_with: 3
+  label_key: unknown-tissue-semantic
+  segmentation_type: binary
+- snippet: tiff-static-mask-movie-frames-tyx-i1615
+  urls:
+  - https://zenodo.org/records/8220201/files/Type3.zip::Type3/Example_06/masks/tissue_mask.tif
+  params:
+    movie: https://zenodo.org/records/8220201/files/Type3.zip::Type3/Example_06/Example_06.tif
+  pairs_with: 4
+  label_key: unknown-tissue-semantic
+  segmentation_type: binary
+reasons:
+- 'Record is 2D+t: each Example_NN.tif is one movie, bound whole as one tyx raw with tiff-movie-pages-i1245, which
+  takes every page as a frame in page order and reads these files, whose every page carries its own tifffile description
+  (448 series of YX in Type3/Example_06), where tiff-movie-zip-member-i1275, tiff-zip-member-movie-or-page-lazy-i1549
+  and tiff-appended-pages-time-series-zip-member-dtype-i1560 refuse them.'
+- 'Labels are masks/tissue_mask.tif, the one tissue mask of each movie (README: 1 = tissue, 0 = background): a single
+  float32 page on the movie''s grid. tiff-static-mask-movie-frames-tyx-i1615 presents it as uint8 (a label must
+  be an integer type; every sample checked to be a whole number, none changed) on every frame of the movie, so the
+  label is tyx like its raw. The mask is static: one outline for the whole movie of a beating tissue, and the deposit
+  does not say which frame it was drawn on.'
+- 'params.movie of each label is the url of the raw it pairs with: the label''s length along t is that file''s number
+  of pages (150, 200, 387, 450 and 448 here), which differs per example and is in no other file.'
+- 'label_key unknown-tissue-semantic: annotations.source is mixed (masks generated automatically or traced by hand
+  in ImageJ, per the README, not said per example) -> unknown; class tissue from the record''s classes; encoding
+  binary -> semantic. segmentation_type binary: any nonzero sample is tissue, which holds for the masks stored as
+  0.0 and 1.0 and for the one here stored as 0.0 and 255.0 (Type3/Example_04).'
+- 'Five of the record''s 24 movie and mask pairs, from all three zips and with five different grids and lengths,
+  540 MB of the 3.9 GB: every movie member is deflated in its zip and is fetched whole. The other 19 pairs have
+  the same member layout (Type?/Example_NN/Example_NN.tif with masks/tissue_mask.tif) and bind the same way.'

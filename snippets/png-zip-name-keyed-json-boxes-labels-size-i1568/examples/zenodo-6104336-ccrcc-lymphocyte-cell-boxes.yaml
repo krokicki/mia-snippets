@@ -1,0 +1,80 @@
+record: zenodo-6104336-ccrcc-lymphocyte-cell-boxes
+record_commit: 9e7667c35e518bc76857e0cc5e873efb5eecd1f5
+snippets_commit: 024e0d2a0a12186d709955da548fa06109d10449
+raw:
+# raw 0: the 329 img* tiles, 512x512 RGB, one per z plane, zcyx (329, 3, 512, 512) uint8
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/api/records/6104336/files/cell_recognition.zip/content
+  params:
+    glob: cell_recognition/*.png
+    size: [512, 512]
+    staged: true
+# raw 1: the 94 TCGA-* tiles, 500x500 RGBA with a fully opaque alpha, zcyx (94, 3, 500, 500) uint8
+- snippet: jpeg-png-zip-sizes-glob-i565
+  urls:
+  - https://zenodo.org/api/records/6104336/files/cell_recognition.zip/content
+  params:
+    glob: cell_recognition/*.png
+    size: [500, 500]
+    staged: true
+labels:
+# label 0: the 21,076 boxes of the 329 img* tiles as class ids, zyx (329, 512, 512) uint16
+- snippet: png-zip-name-keyed-json-boxes-labels-size-i1568
+  urls:
+  - https://zenodo.org/api/records/6104336/files/cell_recognition.zip/content
+  params:
+    glob: cell_recognition/*.png
+    boxes: cell_recognition/data.json
+    size: [512, 512]
+    order: xyxy
+    ids: semantic
+    staged: true
+  pairs_with: 0
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+# label 1: the 5,386 boxes of the 94 TCGA-* tiles as class ids, zyx (94, 500, 500) uint16
+- snippet: png-zip-name-keyed-json-boxes-labels-size-i1568
+  urls:
+  - https://zenodo.org/api/records/6104336/files/cell_recognition.zip/content
+  params:
+    glob: cell_recognition/*.png
+    boxes: cell_recognition/data.json
+    size: [500, 500]
+    order: xyxy
+    ids: semantic
+    staged: true
+  pairs_with: 1
+  label_key: unknown-cell-semantic
+  segmentation_type: semantic
+reasons:
+- 'glob cell_recognition/*.png on every array (the draft''s raw glob): the record''s layout lists the 423 PNG
+  tiles in that folder of the zip. The draft''s label glob cell_recognition/img*.png is replaced by it: a label
+  takes its raw''s glob, and the size chooses the tiles'
+- 'size [512, 512] and [500, 500], one raw and one label per size (the draft''s raws): the img* tiles are
+  512x512 RGB (329 files) and the TCGA-* tiles 500x500 RGBA (94 files), read from every header; the alpha of all
+  94 RGBA tiles is 255 throughout, so jpeg-png-zip-sizes-glob-i565 drops it. The draft had one label, for raw 0
+  only; raw 1 gets the same label from the same JSON'
+- 'staged true on every array (the draft''s): 423 members of a 202 MB zip, and the record notes that Zenodo
+  answered range requests in about 16 s each. The label takes the raw''s value, so the job stages the zip once'
+- 'label snippet png-zip-name-keyed-json-boxes-labels-size-i1568 instead of the draft''s
+  png-zip-canvas-masks-name-box-json-i1372, which reads one box per picture and a mask file per picture:
+  cell_recognition/data.json is one object {png name: {boxes: [[4 numbers], ...], labels: [...]}}, 26,462 boxes
+  over 423 keys that are exactly the 423 PNG names. The draft''s params array, canvas and masks are not this
+  snippet''s and are dropped; boxes cell_recognition/data.json is kept'
+- 'order xyxy: the record does not state the order and on these square tiles the values fit both readings (the
+  snippet''s error without order says so: all 21,076 and all 5,386 boxes lie within their picture either way).
+  The pixels decide: over all 423 tiles the inside of the boxes is darker than the tile as a whole by 58 grey
+  levels (512x512) and 56 (500x500) read as [x0, y0, x1, y1], against 2 and 4 read as [y0, x0, y1, x1], and
+  xyxy is the darker reading in 422 of 423 tiles; the boxes mark nuclei, which haematoxylin stains dark. The
+  previews of four test crops, two of each size, show the boxes framing the nuclei'
+- 'far corner exclusive (the snippet''s reading, no param): 23 boxes of the 512x512 tiles end at 512 and 193 of
+  the 500x500 tiles at 500, which as a last pixel would lie past the picture; no box reaches further, so
+  nothing had to be refused and nothing is clipped'
+- 'ids semantic, label_key unknown-cell-semantic, segmentation_type semantic (the draft''s): annotations.source
+  is unknown; the label value is the JSON''s class, 1 = cells other than lymphocytes (2,903 boxes) and 2 =
+  lymphocytes (23,559 boxes), as the record''s classes. Both labels have the same key, one per raw. Boxes of
+  crowded cells overlap; the smaller box is on top'
+- 'voxel size none: the record has null and neither the PNGs nor the JSON state a pixel size'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

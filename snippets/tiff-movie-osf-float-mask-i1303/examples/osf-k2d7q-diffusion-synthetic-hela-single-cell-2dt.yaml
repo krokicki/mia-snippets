@@ -1,0 +1,74 @@
+record: osf-k2d7q-diffusion-synthetic-hela-single-cell-2dt
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: a69114c1b5eb27eb57f79befd6562c38939234f0
+raw:
+- snippet: tiff-movie-osf-float-mask-i1303
+  urls:
+  - https://osf.io/k2d7q/files/osfstorage
+  params:
+    path: images/synthetic_cell_id=00002_stack.tif
+- snippet: tiff-movie-osf-float-mask-i1303
+  urls:
+  - https://osf.io/k2d7q/files/osfstorage
+  params:
+    path: images/synthetic_cell_id=00721_stack.tif
+- snippet: tiff-movie-osf-float-mask-i1303
+  urls:
+  - https://osf.io/k2d7q/files/osfstorage
+  params:
+    path: images/synthetic_cell_id=01606_stack.tif
+labels:
+- snippet: tiff-movie-osf-float-mask-i1303
+  urls:
+  - https://osf.io/k2d7q/files/osfstorage
+  params:
+    path: masks/annotated_cell_id=00002_stack.tif
+    binary: true
+  pairs_with: 0
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-movie-osf-float-mask-i1303
+  urls:
+  - https://osf.io/k2d7q/files/osfstorage
+  params:
+    path: masks/annotated_cell_id=00721_stack.tif
+    binary: true
+  pairs_with: 1
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+- snippet: tiff-movie-osf-float-mask-i1303
+  urls:
+  - https://osf.io/k2d7q/files/osfstorage
+  params:
+    path: masks/annotated_cell_id=01606_stack.tif
+    binary: true
+  pairs_with: 2
+  label_key: manual_gt-cell-semantic
+  segmentation_type: binary
+reasons:
+- 'tiff-movie-osf-float-mask-i1303 for raw and labels: the record is 2D+t (technical.arrays axes tyx, shape [90,
+  96, 96]; imaging.dimensionality 2D+t), each file a plain multi-page TIFF of 90 uncompressed 96x96 pages written
+  by tifffile (description {"shape": [90, 96, 96]}, no axes named). The snippet presents each file as one array
+  with a t axis, every frame in it: frame i is page i of the file, and frame i of a mask file is frame i of its
+  image file (both state [90, 96, 96]; the paper treats each stack as 90 frames centred on one cell).'
+- 'urls https://osf.io/k2d7q/files/osfstorage with params.path, instead of the draft''s https://osf.io/download/2xrpf/
+  and .../amxrs/: the record names direct urls for one pair only (cell id 00002) and no listing url reaches the
+  other 290; the page of the component''s storage is on the record''s host (osf.io), and the snippet finds a file
+  by its path through the OSF API''s listing of that storage (api.osf.io, which the job may reach). The page itself
+  lists nothing (the OSF web app''s shell).'
+- 'path images/synthetic_cell_id=<n>_stack.tif on a raw and masks/annotated_cell_id=<n>_stack.tif on its label,
+  the same cell id <n>: the record''s path_pattern for the two arrays and its alignment_notes (the mask of cell
+  <n> pairs with the image of cell <n>). The ids are not consecutive; the snippet''s error for a missing path lists
+  all 291 of each folder.'
+- 'One raw per movie: the 291 movies are independent series of different cells, so each is its own array and
+  none is joined to another along t. This example binds three of the 291 pairs: cell 00002 (the record''s sample
+  pair), 00721 and 01606 (the last id).'
+- 'binary true on the labels: the masks are stored as float32 with the values 0.0 and 1.0 only (record: dtype
+  float32, value_range [0.0, 1.0], encoding binary), and a label array is of an integer type, so the snippet presents
+  them as uint8 0 and 1 and raises on any other value it reads; smoke''s warning "dtype uint8 is not the record''s
+  [float32]" follows from it. No binary on the raws: they are uint8 intensities.'
+- 'label_key manual_gt-cell-semantic, segmentation_type binary (from the draft): the masks are manually annotated
+  (record alignment_notes), classes [cell], encoding binary: one class, 1 = the centred cell, 0 = background.'
+- 'voxel size: none; the record''s voxel_size_nm is null (synthetic images) and the snippet reports None.'
+- 'snippets_commit is the commit before this snippet''s own (a binding cannot name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

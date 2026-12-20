@@ -1,0 +1,44 @@
+record: zenodo-2601562-prostate-qpi-cell-death
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 1b1e6663cdc1be0145ea70602fae00013a853baf
+raw:
+- snippet: tiff-appended-pages-time-series-zip-member-dtype-i1560
+  urls:
+  - https://zenodo.org/records/2601562/files/QPI_annotated_timelapse_LNCaP.zip::QPI_LNCaP_bp_3.tif
+  params: {}
+labels:
+- snippet: tiff-appended-pages-time-series-zip-member-dtype-i1560
+  urls:
+  - https://zenodo.org/records/2601562/files/QPI_annotated_timelapse_LNCaP.zip::mask_LNCaP_bp_3.tif
+  params:
+    dtype: uint8
+  pairs_with: 0
+  label_key: unknown-cell-instance
+  segmentation_type: instance
+reasons:
+- 'snippet tiff-appended-pages-time-series-zip-member-dtype-i1560 for both arrays: the record is 2D+t (QPI
+  time-lapses) and each file is a plain multi-page TIFF (tifffile axes IYX, no ImageJ or OME metadata, Software
+  MATLAB) that holds every frame of one field, so each is ONE array tyx with frame i the file''s i-th page.
+  The pages were appended one at a time, each followed by its own IFD, so the IFDs lie between the LZW pages
+  through the whole file: tiff-zip-member-timepoint-dtype-i1147 presents one time point and, reading by range,
+  found 36 of the raw''s pages. This snippet takes the file whole, follows the IFD chain to its end and
+  raises if it cannot.'
+- 'raw QPI_LNCaP_bp_3.tif, no param: tyx (439, 600, 600) float32 as stored (439 IFDs counted to the end of
+  the 764,110,041 byte file; values about -5.7 to 8.8 on 22 frames, phase). That the pages are time comes from
+  the record (dimensionality 2D+t, "phase time-lapse stacks"), the order of the frames from the page index.'
+- 'label mask_LNCaP_bp_3.tif, dtype uint8: the file is float32 holding whole track ids, and a label array is
+  of an integer type. The record gives the values as 0 to 16, which uint8 holds; read whole through the
+  snippet, all 439 frames hold exactly the ids 0..16, and every read checks that no value is changed.'
+- 'pairs_with 0: mask_<x>.tif is the tracking mask of QPI_<x>.tif (record: same-grid, same 600 x 600 pages),
+  here x = LNCaP_bp_3. Both files have 439 pages, which the record had not compared, and label frame i is
+  taken as raw frame i by page index: each file has one page per time point, appended in order. The pixels do
+  not show the frame pairing more closely than that: the cells move too little (the phase inside the mask
+  exceeds the phase outside by 0.44 on average at offset 0 and by 0.41 to 0.44 at offsets of up to 40 frames).'
+- 'label_key unknown-cell-instance, segmentation_type instance: annotations.source is mixed -> unknown; the
+  masks are cell tracking masks (class cell); encoding instance-ids, one id per tracked cell kept through
+  time (cell_num of labels_<x>.xlsx).'
+- 'One field is bound: each field is a series of its own with its own frame count (shape_varies), bound as
+  its own raw with its mask as its own label; a field costs its file whole (0.6 to 0.8 GB of raw, about 11 MB
+  of mask), so the other 62 fields of the three zips follow the same pattern as far as the byte cap allows.
+  labels_<x>.xlsx (death type and frame per cell) is a table, not an array, and is not bound.'
+- 'No voxel size: the files have no resolution tags and the record gives voxel_size_nm null.'

@@ -1,0 +1,57 @@
+record: s-biad3298-ipsc-neuron-cell-nuclei-masks
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 518becf4d72c7c72411e43e6fece743aaa6322b5
+raw:
+# raw 0: the 75 ND2 z stacks, each as the maximum over its 6 z frames: zcyx (75, 6, 2304, 2304) uint16, planes in stem order
+- snippet: nd2-zstack-projection-tiff-page-mask-pairs-i1365
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/298/S-BIAD3298/Files/20250422_153817_830.tsv
+  params:
+    glob: 20250422_153817_830/*.nd2
+    pair:
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/298/S-BIAD3298/Files/cells.tsv::cells/well_*/*_max_projection_cells.tif
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/298/S-BIAD3298/Files/nuclei.tsv::nuclei/well_*/*_max_projection_nuclei.tif
+    count: 75
+labels:
+# label 0: page 0 of the 75 cell masks, the same stems in the same order: zyx (75, 2304, 2304) uint16
+- snippet: nd2-zstack-projection-tiff-page-mask-pairs-i1365
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/298/S-BIAD3298/Files/cells.tsv
+  params:
+    glob: cells/well_*/*_max_projection_cells.tif
+    pair:
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/298/S-BIAD3298/Files/20250422_153817_830.tsv::20250422_153817_830/*.nd2
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/298/S-BIAD3298/Files/nuclei.tsv::nuclei/well_*/*_max_projection_nuclei.tif
+    page: 0
+    count: 75
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+# label 1: page 0 of the 75 nuclei masks: zyx (75, 2304, 2304) uint16
+- snippet: nd2-zstack-projection-tiff-page-mask-pairs-i1365
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/298/S-BIAD3298/Files/nuclei.tsv
+  params:
+    glob: nuclei/well_*/*_max_projection_nuclei.tif
+    pair:
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/298/S-BIAD3298/Files/20250422_153817_830.tsv::20250422_153817_830/*.nd2
+    - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/298/S-BIAD3298/Files/cells.tsv::cells/well_*/*_max_projection_cells.tif
+    page: 0
+    count: 75
+  pairs_with: 0
+  label_key: auto_pred-nucleus-instance
+  segmentation_type: instance
+reasons:
+- "nd2-zstack-projection-tiff-page-mask-pairs-i1365 for all three arrays, all 75 fields instead of the draft's one: the masks are 2D, made on the maximum-intensity projection of each ND2 z stack (record alignment_notes; the names end in _max_projection_cells.tif / _max_projection_nuclei.tif), so the raw is one plane per file, the maximum over the file's 6 z frames per component: zcyx (75, 6, 2304, 2304) uint16, where the record describes one file as zcyx (6, 6, 2304, 2304). z counts files (fields of view) in stem order, it is not a depth, and the fields are separate samples. Each file's own experiment says its 6 frames are one z stack loop (the snippet refuses anything else). For the sample field (Well14_Point14_0000, plane 55) a 256x512 box equals the maximum over z of nd2-zstack-qpdata-instances-i686's reading of the same file in every pixel of every component"
+- "urls: the three BioStudies file lists in Files/ (20250422_153817_830.tsv, cells.tsv, nuclei.tsv), each with glob as the record's path_pattern, instead of globs over the HTTP directory index: the index pages of ftp.ebi.ac.uk did not list every file while this was tested (nuclei/well_1/ listed its 5 files at one time and 3 of them twenty minutes later and in every request after that, though a file left out still answered a HEAD), and a list names every file in one request where the masks lie in 15 well folders each. cells.tsv also names cells/well_9/Thumbs.db, which the pattern does not match"
+- "pair on every array, naming the other two: an ND2 file and its masks share the stem (<stem>.nd2, <stem>_max_projection_cells.tif, <stem>_max_projection_nuclei.tif; record alignment_notes 'pair by stem'), in different folders (20250422_153817_830/ against cells/well_<n>/ and nuclei/well_<n>/), so the planes of all three arrays are the stems all three hold, ordered by stem; opened, the two mask files of every one of the 75 planes are named after the plane's ND2 file"
+- "count 75 on every array: the record's 75 ND2 files and 75 masks of each kind (n_items 75), all 75 stems on all three sides; a listing that loses a file then fails at open instead of dropping its plane (it did once while testing, on the directory index: 73 planes)"
+- "page 0 on both labels, NEEDS A HUMAN LOOK: the masks are tifffile shaped TIFFs {\"shape\": [2, 2304, 2304]} (QYX, uint16, deflate) whose 2 pages are neither z nor channels. The record says they hold the same foreground under two numberings; decoded for all 75 fields that holds for 2 of them (Well14_Point14_0000, the record's sample, and Well17_Point17_0004). In 72 fields page 0 holds more objects than page 1 (Well01_Point01_0001: 44 cells and 55 nuclei on page 0, 43 and 43 on page 1): page 0 is everything each segmentation found, page 1 only the objects matched one cell to one nucleus, numbered so that cell k holds nucleus k (equal id counts in the cell and the nuclei file of every field, and nucleus k inside cell k for every id), each of them an object of page 0 pixel for pixel. Page 0 is bound because it leaves no segmented object unlabelled; page: 1 on both labels gives the matched subset, in which a cell and its nucleus share an id"
+- "empty fields are bound as they are: Well01_Point01_0000 is 0 in both pages of both masks; the other four fields of well 1 have 43 to 57 cells on page 0, so the record's note that the well_1 masks are empty holds for that one field only"
+- "label keys from the draft: annotations.source automatic -> auto_pred; cells/ holds whole-cell masks -> cell, nuclei/ nuclear masks -> nucleus; record encoding instance-ids -> instance (page 0 of the sample field: 20 ids in each mask)"
+- "that the masks lie on the projection was looked at on the sample field, rows 800..1500: the nuclear stain (c 4, Cy7_CF) has the median 6589 inside the nuclei mask and 256 outside, and 267, 254 and 304 inside the mask flipped up-down, flipped left-right and shifted by 40 pixels; c 3 (AF647_CF) has 1923 inside the cell mask and 551 outside (545 and 543 flipped)"
+- "channels: c is the file's 6 components in file order, which the record names Brightfield_CF, 488_CF, AF555_CF, AF647_CF, Cy7_CF, AF405CF (AF555 and AF405 marked not used on the study page); the snippet does not read the names"
+- "voxel size: y and x 166.397 nm from the first file's ImageCalibrationLV (the record's 166.397); no z, since a projection has none and z counts files (the record's z 600 nm is the step of the stack that is projected away). The label arrays report None: the masks state no resolution (1/1, no unit) and are on the grid of their images"
+- "no time: imaging.dimensionality is 3D and the record names no frames; each ND2 is one field's z stack"
+- "access: the raw is chunk (a 256-row box costs those rows in each of the file's 6 frames, 42 MB of a 383 MB file), the labels plane (a mask page is decoded whole, the files are 24 to 117 kB); harness smoke read 49 MB"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

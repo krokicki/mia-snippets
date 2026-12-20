@@ -1,0 +1,327 @@
+record: hf-gary23ai-emseek-materials-em-segmentation
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 5d1254abbe33043148d3da219c6427d32cdb47eb
+raw:
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: &id001
+  - https://huggingface.co/api/datasets/gary23ai/EMSeek/revision/main?expand%5B%5D=siblings
+  params:
+    files: nanoparticles/Fe3O4/image/[0-9]*.png
+    count: 8
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Fe3O4@SiO2/image/[0-9]*.png
+    count: 9
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Au@C/image/[0-9]*.png
+    count: 328
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Au@Ge/image/[0-9]*.png
+    count: 93
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Au@SiN/image/[0-9]*.png
+    count: 83
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/CdSe@C/image/[0-9]*.png
+    count: 11
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Pd@C/image/[0-9]*.png
+    count: 96
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: metal_alloy_defects/FeCrAl/image/[0-9]*.png
+    count: 174
+    size: &id002
+    - 1024
+    - 1024
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: metal_alloy_defects/FeCrAl/image/[0-9]*.png
+    count: 8
+    size: &id003
+    - 2048
+    - 2048
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atomic_defects/WSe2/image/[0-9]*.png
+    count: 107
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/DyScO3/image/[0-9]*.png
+    count: 756
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/LiCoO2/image/[0-9]*.png
+    count: 1764
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/MoS2/image/[0-9]*.png
+    count: 1008
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/NiO/image/[0-9]*.png
+    count: 1008
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/Pt/image/[0-9]*.png
+    count: 2520
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/Si/image/[0-9]*.png
+    count: 504
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/SrTiO3/image/[0-9]*.png
+    count: 4284
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/graphene/image/[0-9]*.png
+    count: 1512
+labels:
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Fe3O4/label/[0-9]*.png
+    count: 8
+  pairs_with: 0
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Fe3O4@SiO2/label/[0-9]*.png
+    count: 9
+  pairs_with: 1
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Au@C/label/[0-9]*.png
+    count: 328
+  pairs_with: 2
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Au@Ge/label/[0-9]*.png
+    count: 93
+  pairs_with: 3
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Au@SiN/label/[0-9]*.png
+    count: 83
+  pairs_with: 4
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/CdSe@C/label/[0-9]*.png
+    count: 11
+  pairs_with: 5
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: nanoparticles/Pd@C/label/[0-9]*.png
+    count: 96
+  pairs_with: 6
+  label_key: manual_gt-nanoparticle-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: metal_alloy_defects/FeCrAl/label/[0-9]*.png
+    count: 174
+    size: *id002
+    ids: &id004
+      85: 1
+      170: 2
+      255: 3
+  pairs_with: 7
+  label_key: manual_gt-irradiation_defect-semantic
+  segmentation_type: semantic
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: metal_alloy_defects/FeCrAl/label/[0-9]*.png
+    count: 8
+    size: *id003
+    ids: *id004
+  pairs_with: 8
+  label_key: manual_gt-irradiation_defect-semantic
+  segmentation_type: semantic
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atomic_defects/WSe2/label/[0-9]*.png
+    count: 107
+    ids:
+      0,0,255: 1
+      0,255,0: 2
+  pairs_with: 9
+  label_key: manual_gt-lattice_site-semantic
+  segmentation_type: semantic
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/DyScO3/label/[0-9]*.png
+    count: 756
+    ids:
+      0,128,255: 1
+      255,128,0: 1
+  pairs_with: 10
+  label_key: manual_gt-atom_column-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/LiCoO2/label/[0-9]*.png
+    count: 1764
+    ids:
+      128,128,0: 1
+  pairs_with: 11
+  label_key: manual_gt-atom_column-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/MoS2/label/[0-9]*.png
+    count: 1008
+    ids:
+      128,128,128: 1
+      128,255,0: 1
+  pairs_with: 12
+  label_key: manual_gt-atom_column-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/NiO/label/[0-9]*.png
+    count: 1008
+    ids:
+      255,255,0: 1
+  pairs_with: 13
+  label_key: manual_gt-atom_column-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/Pt/label/[0-9]*.png
+    count: 2520
+    ids:
+      0,0,255: 1
+  pairs_with: 14
+  label_key: manual_gt-atom_column-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/Si/label/[0-9]*.png
+    count: 504
+    ids:
+      128,0,128: 1
+  pairs_with: 15
+  label_key: manual_gt-atom_column-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/SrTiO3/label/[0-9]*.png
+    count: 4284
+    ids:
+      255,0,0: 1
+      0,255,0: 1
+  pairs_with: 16
+  label_key: manual_gt-atom_column-semantic
+  segmentation_type: binary
+- snippet: png-jpeg-tiff-hf-folders-colour-masks-i1289
+  urls: *id001
+  params:
+    files: atom_columns/graphene/label/[0-9]*.png
+    count: 1512
+    ids:
+      0,255,255: 1
+  pairs_with: 17
+  label_key: manual_gt-atom_column-semantic
+  segmentation_type: binary
+reasons:
+- 'urls: huggingface.co serves no directory index (harness list of resolve/main/ answered 404), so each array''s
+  url is the repository''s file list from the Hub API on the record''s host, from which the snippet chooses the
+  files of one folder by `files`'
+- 'snippet png-jpeg-tiff-hf-folders-colour-masks-i1289: the one snippet that reads this repository''s folders whatever
+  their files are: nanoparticles/Au@C, Au@SiN and CdSe@C images are JPEG data named .png and Au@Ge and Pd@C images
+  and masks uncompressed TIFF data named .png (record notes; decoded by their first bytes), and the masks of atom_columns
+  and atomic_defects are RGB PNGs whose colours it maps to ids. One file per z plane (zyx): z is a stack of separate
+  2D micrographs, not depth (record dimensionality 2D)'
+- 'files globs <folder>/image/[0-9]*.png and <folder>/label/[0-9]*.png: the record''s path_patterns, one array per
+  material folder because the folders differ in size and format; [0-9]* leaves out the two macOS ._ files the record
+  notes (FeCrAl/label/._2.png, Au@C/image/._1.png). The snippet orders the matches naturally, and image/<n>.png
+  pairs with label/<n>.png (record alignment_notes), so plane k of a raw and of its label is the same n'
+- 'raw order Fe3O4, Fe3O4@SiO2, Au@C, Au@Ge, ...: smoke reads the first plane of each array, so Au@C/image/1.png
+  (JPEG) and Au@Ge/image/1.png (TIFF) are read after an ordinary PNG, as the issue asks'
+- 'count on every array: the number of numbered files of the folder in the file list (Fe3O4 8, Fe3O4@SiO2 9, Au@C
+  328, Au@Ge 93, Au@SiN 83, CdSe@C 11, Pd@C 96, FeCrAl 174 + 8, WSe2 107, and the atom_columns folders as listed
+  below: 13,356 pairs in the file list, where the record''s layout says 12,356), pinned so a changed repository
+  fails at open'
+- 'nanoparticle raws without c: the Au@C, Au@SiN and CdSe@C JPEGs hold three equal samples (record: grey stored
+  as RGB; equal on every pixel of the 14 files decoded), which the snippet reads as one value, so the grey masks
+  pair with them'
+- 'nanoparticle labels without ids, segmentation_type binary, label_key manual_gt-nanoparticle-semantic: record
+  encoding binary (0 background, 255 nanoparticle), kept as the values stored, as in the draft; the 32 masks decoded
+  hold 0 and 255 only (two of Au@Ge''s are RGB TIFFs with equal samples, read as grey)'
+- 'size [1024, 1024] and [2048, 2048] for metal_alloy_defects/FeCrAl: its files have two sizes (README: 1024x1024
+  to 2048x2048; the headers of all 182 images and 182 masks: 174 pairs of 1024x1024 and 8 of 2048x2048, image and
+  mask of every pair alike), so one array per size instead of a canvas that would be three quarters fill on 174
+  planes'
+- 'ids {85: 1, 170: 2, 255: 3} for FeCrAl, segmentation_type semantic, label_key manual_gt-irradiation_defect-semantic:
+  the masks hold the greys 0/85/170/255 (31 masks decoded: 30 hold all four, one 0/170/255) and object.txt numbers
+  three classes 1 open ellipse loops (single ring edge), 2 open ellipse loops (double ring edges), 3 black dot defects;
+  85, 170 and 255 are 1, 2 and 3 times 85, read here as the class number. NOT CONFIRMED by any text of the repository
+  (the README calls the masks binary, and every bbox row is class 0): a person decides whether the ids carry object.txt''s
+  names'
+- 'ids {''0,0,255'': 1, ''0,255,0'': 2} for atomic_defects/WSe2, segmentation_type semantic, label_key manual_gt-lattice_site-semantic:
+  the 107 masks hold black, blue (0,0,255; in all 107, 447,133 px) and green (0,255,0; in 106, 17,882 px) and no
+  other colour (every file decoded). The README says only that the RGB masks ''distinguish background lattice regions
+  from localized defects'' and names no colour, so the ids are the two colours in order of frequency and NOT class
+  names: which is the lattice and which the defects is a person''s question'
+- 'ids for atom_columns, every colour of a folder -> 1, segmentation_type binary, label_key manual_gt-atom_column-semantic:
+  the masks are RGB PNGs of black and one to three pure colours per material (every one of the 13,356 masks decoded;
+  per folder the colours and the number of files each is in: DyScO3 756 files: 0,128,255 in 756, 255,128,0 in 756;
+  LiCoO2 1764 files: 128,128,0 in 1764; MoS2 1008 files: 128,128,128 in 1008, 128,255,0 in 1008; NiO 1008 files:
+  255,255,0 in 1008; Pt 2520 files: 0,0,255 in 2520; Si 504 files: 128,0,128 in 504; SrTiO3 4284 files: 255,0,0
+  in 4284, 0,255,0 in 1764; graphene 1512 files: 0,255,255 in 1512). No text of the repository says what a colour
+  stands for (README: masks are ''binary grayscale (0 = background, 255 = target)''; prompt.txt: ''segment every
+  atom column''), so each colour is bound as the one class the texts name, an atom column; the snippet raises on
+  any colour not listed. Whether the colours are atom species or sublattices, to be kept apart, is a person''s question'
+- 'no voxel size: record voxel_size_nm null; the snippet reads none (the Pd@C TIFFs state ImageJ calibrations that
+  differ from file to file)'
+- 'NOT BOUND: the bbox tables (YOLO boxes; the masks are the labels) and single_atom_catalysts (an empty placeholder)'

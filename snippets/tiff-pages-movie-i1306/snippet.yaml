@@ -1,0 +1,9 @@
+name: tiff-pages-movie-i1306
+spec_version: 1
+summary: "One plain multi-page TIFF at an http URL whose pages are the frames of a movie and lie one behind the other, each with its own IFD beside its pixels (a MetaMorph stream acquisition: pixels, IFD, 8 kB of <MetaData> XML, pixels, IFD, ...; 2.1 GB videos of 1009 pages of 1024x1024 uint16), presented as one array with a t axis (tyx), every frame in it. Frame i is page i of the file, the i-th IFD of the chain. The pages are uncompressed grey strips. The chain is never walked and the file is never staged: open costs the header, the first IFD and the end of the file (three requests of one block each), where the last IFD is found by the bytes every IFD of the file begins with, and the pages are counted by the distance between the IFDs; a read finds its page's IFD the same way, near where the distance puts it, and takes the offsets of its rows from that IFD, in one request of at most the page. Pixel size from MetaMorph's spatial-calibration props. One file is one array, no params. Compressed, tiled or colour pages, IFDs that lie together (tifffile, ImageJ), zip members, OME-TIFF and ImageJ z or channel stacks raise with what the file is."
+formats: [tiff]
+containers: [http]
+params: {}
+requires: [numpy]
+tested_on: [zenodo-17086070-huvec-gcamp-low-high-snr]
+supersedes: null
