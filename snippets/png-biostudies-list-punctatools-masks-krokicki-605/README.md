@@ -12,9 +12,8 @@ for plane by the list's rows.
 ## What a mask is
 
 An 8-bit RGB PNG (colour type 2) of the height and width of its signal PNG. The list describes it as
-"Cellpose-derived cell masks (colored) and LoG-derived Puncta masks (white)". Looking at the files (1,084 of
-the 1,706 were read while this was written, all 630 of Verification_IDRs and IDR_Deletion but two whose
-download failed, and 456 of FO-IDR), a mask draws, on black:
+"Cellpose-derived cell masks (colored) and LoG-derived Puncta masks (white)". Looking at the files (all 1,706 were
+read with this snippet's code while it was written), a mask draws, on black:
 
 - **each cell in one flat colour of its own.** The colours come from one palette (the same colours recur from
   file to file); a file has up to 88 of them. A cell is not always one piece, and thin slivers of a further
@@ -28,7 +27,7 @@ download failed, and 456 of FO-IDR), a mask draws, on black:
   cell edges). The bar is 91 columns wide in the 1072x1072 and 1200x1200 renderings and 154 in the 2304x2304
   ones, at one place per size. The white pixels of the record's sample mask (1,151) are all bar and label: it
   has no puncta;
-- **one pixel of a colour of its own at row 0, column 0** (`[0, g, b]`, in 997 of the 1,084 files; black in the
+- **one pixel of a colour of its own at row 0, column 0** (`[0, g, b]`, in 1,574 of the 1,706 files; black in the
   others), which occurs nowhere else in its file.
 
 ## What it reads
@@ -54,11 +53,11 @@ download failed, and 456 of FO-IDR), a mask draws, on black:
 
 1. **The scale bar** is found in each file, not assumed at a place: the one rectangle of 10 rows and 60 or more
    columns that is all white and has straight edges (the row above it, the row below it and the columns before
-   and after it are each white on less than half their length). A punctum may touch the bar (it does in the
-   files read) and a large punctum has no such edges. A file with no such rectangle, or with several, raises:
+   and after it are each white on less than half their length). A punctum may touch the bar (one does, in
+   Vidr_003) and a large punctum has no such edges: every one of the 1,706 files has exactly one such rectangle. A file with no such rectangle, or with several, raises:
    its puncta could not be told from what the renderer drew.
-2. **The label's box** is rows 8 to 24 below the bar's last row, 50 columns centred below the bar. In all files
-   read, every white pixel and every blended shade of the label lies inside it and none of the shades outside.
+2. **The label's box** is rows 8 to 24 below the bar's last row, 50 columns centred below the bar. In all 1,706
+   files, every white pixel and every blended shade of the label lies inside it and none of the shades outside.
 3. **A cell colour** is a colour, neither black nor white, that occurs outside the bar and the label's box,
    the pixel at row 0, column 0 not counted. **Ids** number a file's cell colours from 1 in the order in which a
    row by row reading first meets them. An id is a colour: all pieces of one colour have one id, and each
@@ -66,14 +65,14 @@ download failed, and 456 of FO-IDR), a mask draws, on black:
 4. **Under a white punctum the id is the cell's.** A punctum covers the colour of the cell it lies in, so its
    pixels take the id of the nearest cell pixel (steps through white pixels that share an edge; of several as
    near, the one first reached from above, below, the left, the right). A punctum that touches no cell stays 0
-   (12 px in two of the files read).
+   (12 px in two of the 1,706 files; 898 files have puncta).
 5. **Under the bar and its label the id is the nearest shown pixel's.** The bar, and in the label's box every
    white or blended pixel, hide a cell or the background; each takes the id, or 0, of the nearest pixel that
    shows one, by the same steps. This is an estimate for at most 5 rows either side of the bar's middle. The
    pixel at row 0, column 0 is filled the same way where it has the renderer's colour.
 6. **Puncta** are the white pixels outside the bar and the label's box. A punctum below the bar or the label
-   cannot be seen and is 0 there, and white inside the label's box is taken as the label (in 10 of the files
-   read a punctum reaches into the box, by 2 to 30 px).
+   cannot be seen and is 0 there, and white inside the label's box is taken as the label (in 14 of the 1,706
+   files a punctum reaches into the box, by 2 to 46 px).
 
 ## Params, and how each is chosen
 
@@ -95,8 +94,10 @@ None needs `harness describe`: every choice is in an error of `harness smoke`.
 - `rows`, `drop`: column name -> fnmatch pattern (`drop`: or a list of patterns), on any column of the list;
   the same on the labels as on the raw they pair with. The masks of one array must have one height and width;
   the read of a plane of another raises, names the file and both sizes. In the example the renderings have
-  three sizes, so the list is bound three times: `rows: {Study: IDR_Deletion}` (1200x1200),
+  three sizes (the PNG headers of all 1,706 masks were read), so the list is bound three times: `rows: {Study: IDR_Deletion}` (1200x1200),
   `rows: {Files: "*/IDRs_03??2024.sld - *"}` (2304x2304) and the rest by `drop` of both (1072x1072).
+  The example also drops 14 rows by `source_image`: the list names a signal PNG for them that the host answers
+  with 404, so their masks have no image to pair with (the masks themselves answer and read).
 - `count`: the rows that `rows` and `drop` leave (smoke's `shapes` gives it); open fails on another number.
 - `root`: only when the list's paths do not lie below the `/Files/` folder of its url.
 
@@ -105,8 +106,8 @@ None needs `harness describe`: every choice is in an error of `harness smoke`.
 - **Only this renderer's drawings are read.** The bar's height (10 rows), its least width (60 columns) and the
   label's box are what the files of this deposit have at its three sizes. A rendering with another bar raises
   ("has none"); one with a label of another size would be read with shades of the label left as cell colours.
-- **A colour is a cell, however small.** The slivers along cell edges (113 colours of fewer than 10 px in the
-  44,854 of the files read) are ids of their own, and a detached piece has the id of its colour. Whether two
+- **A colour is a cell, however small.** The slivers along cell edges (157 colours of fewer than 10 px among the
+  64,186 of the 1,706 files) are ids of their own, and a detached piece has the id of its colour. Whether two
   cells of one file can share a colour cannot be told from the files; none of those looked at does.
 - **Ids are not Cellpose's label numbers**, only one id per colour, numbered within the file.
 - **What the bar and its label cover is estimated** (cells) or absent (puncta), as said above.
