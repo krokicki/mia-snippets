@@ -1,0 +1,122 @@
+# raw 0 and the four labels are the same 233 patches of ccrcc/patches.tar.gz, plane for plane: those whose
+# H3342 file and four mask files all lie within the archive's first 3,000,000,000 compressed bytes.
+record: s-biad605-ccrcc-hoechst-cd3-cd8-if
+record_commit: 4330d1b6c6a33590fea8558925817f7ead5c0435
+snippets_commit: 05cc9c9e5f9a9060a1faf5948953d877b49ac832
+raw:
+- snippet: png-targz-keyed-prefix-krokicki-606
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/605/S-BIAD605/Files/ccrcc/patches.tar.gz
+  params:
+    key: ^(.*), mode=
+    prefix_bytes: 3000000000
+    files: '*, mode=raw, channel=H3342].png'
+    require:
+    - '*, mode=mask, channel=Hoechst, mask_type=cells].png'
+    - '*, mode=mask, channel=CD3, mask_type=cells].png'
+    - '*, mode=mask, channel=CD8, mask_type=cells].png'
+    - '*, mode=mask, channel=unclassified, mask_type=cells].png'
+- snippet: czi-jxr-mosaic-halo-xml
+  params: {}
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/605/S-BIAD605/Files/ccrcc/slides/ICAIRD977_MCM2FITC_CD3CY3_CD8CY5_MCK750.czi
+labels:
+- snippet: png-targz-keyed-prefix-krokicki-606
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/605/S-BIAD605/Files/ccrcc/patches.tar.gz
+  params:
+    key: ^(.*), mode=
+    prefix_bytes: 3000000000
+    files: '*, mode=mask, channel=Hoechst, mask_type=cells].png'
+    require:
+    - '*, mode=raw, channel=H3342].png'
+    - '*, mode=mask, channel=CD3, mask_type=cells].png'
+    - '*, mode=mask, channel=CD8, mask_type=cells].png'
+    - '*, mode=mask, channel=unclassified, mask_type=cells].png'
+  pairs_with: 0
+  label_key: auto_pred-cell-semantic
+  segmentation_type: binary
+- snippet: png-targz-keyed-prefix-krokicki-606
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/605/S-BIAD605/Files/ccrcc/patches.tar.gz
+  params:
+    key: ^(.*), mode=
+    prefix_bytes: 3000000000
+    files: '*, mode=mask, channel=CD3, mask_type=cells].png'
+    require:
+    - '*, mode=raw, channel=H3342].png'
+    - '*, mode=mask, channel=Hoechst, mask_type=cells].png'
+    - '*, mode=mask, channel=CD8, mask_type=cells].png'
+    - '*, mode=mask, channel=unclassified, mask_type=cells].png'
+  pairs_with: 0
+  label_key: auto_pred-cd3_cell-semantic
+  segmentation_type: binary
+- snippet: png-targz-keyed-prefix-krokicki-606
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/605/S-BIAD605/Files/ccrcc/patches.tar.gz
+  params:
+    key: ^(.*), mode=
+    prefix_bytes: 3000000000
+    files: '*, mode=mask, channel=CD8, mask_type=cells].png'
+    require:
+    - '*, mode=raw, channel=H3342].png'
+    - '*, mode=mask, channel=Hoechst, mask_type=cells].png'
+    - '*, mode=mask, channel=CD3, mask_type=cells].png'
+    - '*, mode=mask, channel=unclassified, mask_type=cells].png'
+  pairs_with: 0
+  label_key: auto_pred-cd8_cell-semantic
+  segmentation_type: binary
+- snippet: png-targz-keyed-prefix-krokicki-606
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/605/S-BIAD605/Files/ccrcc/patches.tar.gz
+  params:
+    key: ^(.*), mode=
+    prefix_bytes: 3000000000
+    files: '*, mode=mask, channel=unclassified, mask_type=cells].png'
+    require:
+    - '*, mode=raw, channel=H3342].png'
+    - '*, mode=mask, channel=Hoechst, mask_type=cells].png'
+    - '*, mode=mask, channel=CD3, mask_type=cells].png'
+    - '*, mode=mask, channel=CD8, mask_type=cells].png'
+  pairs_with: 0
+  label_key: auto_pred-unclassified_cell-semantic
+  segmentation_type: binary
+reasons:
+- 'png-targz-keyed-prefix-krokicki-606 for the patches: ccrcc/patches.tar.gz (75,052,536,335 bytes) stores the ten
+  files of a patch apart and in no order (its first 99 MB hold 9,315 files of 8,863 different patches), so the first
+  matches of each array''s own glob, which image-targz-glob with count takes, are different patches for the raw and
+  for each mask. This snippet groups the files by key and presents only the patches that have every file asked for
+  within the prefix, in key order'
+- 'key ''^(.*), mode='': the group is the folder, the slide and ''[x=, y=, w=256, h=256'', which the files of one
+  patch share; a file''s kind is the rest of its name, written with * for the key. The per-patch .json has no '',
+  mode='' and is passed over. A regular expression, because the names hold ''['' and '']'', which a glob reads as
+  a character class'
+- 'files and require: the raw presents ''*, mode=raw, channel=H3342].png'' and requires the four ''*, mode=mask, channel=<class>,
+  mask_type=cells].png''; each label presents one mask and requires the raw file and the other three masks. The union
+  of files and require is the same five kinds in all five arrays, with the same key and prefix_bytes, which is what
+  makes them hold the same patches plane for plane'
+- 'prefix_bytes 3000000000: the archive cannot be read to its end in a job (cap 5,000,000,000), and a patch is presented
+  only when all five files lie within the prefix. The files lie in no order, so the number of whole patches is steep
+  in the prefix; measured here: 1 at 1.0 GB, 24 at 2.0 GB, 94 at 2.5 GB, 233 at 3.0 GB. Every job pays the prefix
+  once (3,001,024,512 bytes with io''s 1 MiB blocks), the five arrays share one scan, and the planes are then read
+  from the job''s block cache. The prefix lies within the archive''s first folder, so all 233 patches are of slide
+  ICAIRD1007; the other nine slides'' patches are further in and not read'
+- 'raw 0 is the H3342 file alone, as in the draft, not the four raw channels as a c axis: with FITC, Cy3 and Cy5 required
+  as well a patch needs eight files in the prefix, and 3.0 GB then hold 10 whole patches (2 at 2.5 GB). The snippet
+  presents them as zcyx when files lists the four kinds; the prefix that gives a few hundred such patches is over
+  4 GB by the same law, which this round did not download. The CD3 and CD8 masks therefore pair here with a raw that
+  does not show their stains (Cy3, Cy5); a person may prefer fewer patches of four channels'
+- 'pairing checked on the real files, beyond smoke''s equal shapes: the snippet''s `keys` (the key of each plane)
+  are equal in the raw and the four labels, 233 keys, and every file of plane k is named by plane k''s key. On 60
+  planes spread through z the H3342 raw is 90 times brighter inside its Hoechst mask than outside it (median of the
+  per-plane ratios), and 0.91 times with the mask of another plane'
+- 'segmentation_type binary: every mask read (60 planes of each of the four) holds the values 0 and 255 only (record
+  encoding unknown); 8-bit grey 256x256, as the raw'
+- 'label_key auto_pred-<class>-semantic: annotations.source automatic (StarDist cell masks), binary folds to semantic.
+  On those 60 paired planes the CD3, the CD8 and the unclassified mask each lie wholly inside the Hoechst mask, and
+  the Hoechst mask is exactly their union, so the Hoechst mask is every segmented cell (cell), which the draft could
+  only assume. 45.7% of the CD3 mask''s pixels are also in the CD8 mask, so the classes are not exclusive and stay
+  four binary labels, not one class map'
+- 'raw 1: one of the ten whole-slide CZIs (5 channels, Gray16 JPEG XR mosaic) read by czi-jxr-mosaic-halo-xml as cyx
+  [5, 89723, 111734], unchanged from the draft, smoke ok; the other nine slides are listed under ccrcc/slides/ and
+  were not smoked. The slides carry no annotation of their own; the masks are on the patch grid'
