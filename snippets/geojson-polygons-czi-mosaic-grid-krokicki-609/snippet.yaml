@@ -1,0 +1,9 @@
+name: geojson-polygons-czi-mosaic-grid-krokicki-609
+spec_version: 1
+summary: The Polygon and MultiPolygon features of one GeoJSON FeatureCollection (pixel coordinates, x then y) filled onto the pixel grid of the tiled Zeiss CZI mosaic they were drawn on, as yx uint32 instance ids (a feature's 1-based position in the file). urls are the GeoJSON and its CZI; of the CZI only the header, the subblock directory and the XML are read (the grid czi-jxr-mosaic-halo-xml's raw form stitches, its pixel size and tile origin), never a pixel. The GeoJSON (tested up to 541 MB) is parsed as a stream. Refuses polygons that reach outside the grid and a CZI whose tiles do not start at 0, 0. No params.
+formats: [json, czi, other]
+containers: [http, s3]
+params: {}
+requires: [numpy]
+tested_on: [s-biad2869-human-protein-atlas-cell-contours]
+supersedes: null
