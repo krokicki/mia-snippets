@@ -130,7 +130,7 @@ def test_server_ignoring_range_raises_instead_of_downloading(server, make_io):
     assert io.fetch(server.url("/d.bin")).read_bytes() == DATA
 
 
-def test_206_for_another_offset_raises(server, make_io):
+def test_206_for_another_offset_raises(server, make_io, sleeps):
     server.files["/d.bin"] = DATA
     server.range_shift = 1
     with pytest.raises(OSError, match=r"Content-Range 'bytes 1-.*' does not start at 0"):
@@ -701,6 +701,17 @@ def test_a_403_is_asked_once_more_and_counted_as_recovered(server, make_io, slee
     host = totals(io, tmp_path)["127.0.0.1"]
     assert sleeps == [16.0] and host["recovered"] == {"403": 1} and host["final"] == {}
     assert host["backoff_seconds"] == 16.0 and host["asked_wait_seconds"] == 0
+
+
+def test_a_request_dropped_five_times_in_a_row_is_served_at_its_sixth_attempt(server, make_io, sleeps, tmp_path):
+    io, f = opened(server, make_io)
+    server.fail, server.fail_mode = 5, "503"        # a burst that outlasts the three short waits, as EBI's do
+    assert f.read(10) == DATA[:10]
+    host = totals(io, tmp_path)["127.0.0.1"]
+    assert sleeps == [1.0, 4.0, 16.0, 60.0, 60.0] and host["recovered"] == {"503": 5} and host["final"] == {}
+    server.files["/e.bin"], server.fail = DATA, 6
+    with pytest.raises(httpx.HTTPStatusError):      # one failure more than there are waits: the error is final
+        io.open(server.url("/e.bin")).read(10)
 
 
 def test_a_403_twice_is_final(server, make_io, sleeps, tmp_path):

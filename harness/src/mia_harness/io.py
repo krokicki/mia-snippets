@@ -34,7 +34,9 @@ MAX_REDIRECTS = 10
 DRAIN = 1 << 16          # an answer's unread body is read up to this far when it ends, so that its connection is kept
 HEAD_REFUSED = (400, 403, 404, 405)   # what a host answers a HEAD it does not take, though it serves the file to a GET
 GLOB_CHARS = "*?["
-RETRY_WAIT = (1.0, 4.0, 16.0)   # seconds before each further attempt of a request a server dropped
+# seconds before each further attempt of a request a server dropped: EBI drops in bursts longer than the first three
+RETRY_WAIT = (1.0, 4.0, 16.0, 60.0, 60.0)
+REPEAT_WAIT = 16.0       # seconds before the one repeat of a 4xx that names no wait
 RATE_RESERVE = 8         # requests left in a host's rate limit window at which a job waits for the window's reset
 RATE_WAIT_MAX = 120.0    # the longest one wait for a rate limit, whatever the server asks for
 RATE_PATIENCE = 900.0    # seconds one request waits on 429s in all before the 429 is final
@@ -243,7 +245,7 @@ class IO:
            it), is asked again after the wait it names, at least 1 second and at most RATE_WAIT_MAX each, and
            RATE_PATIENCE seconds in all; a 429 that names no wait backs off by RETRY_WAIT, its last value
            repeated, within the same patience.
-        3. Any other 4xx is asked once more after the last RETRY_WAIT, and is final at its second.
+        3. Any other 4xx is asked once more after REPEAT_WAIT, and is final at its second.
         4. A 5xx, a dropped connection, a timeout or a body cut short (EBI does all of these, to about one request
            in seven, often several in a row) is asked again after each RETRY_WAIT in turn, then is final.
         Anything else (the cap, a host, Range ignored) is final. The repeat of rule 3, the waits of rule 4 and the
@@ -277,7 +279,7 @@ class IO:
                     elif status is not None and status < 500:
                         if repeated:
                             raise
-                        repeated, pause = True, RETRY_WAIT[-1]
+                        repeated, pause = True, REPEAT_WAIT
                     else:
                         pause = next(waits, None)
                         if pause is None:
