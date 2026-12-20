@@ -1,0 +1,60 @@
+record: s-biad2260-idr-condensate-hek293t-puncta-masks
+record_commit: 4330d1b6c6a33590fea8558925817f7ead5c0435
+snippets_commit: 05cc9c9e5f9a9060a1faf5948953d877b49ac832
+raw:
+  # 0: the fields rendered at 1072x1072 (FO-IDR and Verification_IDRs Vidr_001 to Vidr_020): zcyx (1176, 3, 1072, 1072) uint8
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/260/S-BIAD2260/Files/IDR_Screen_File_Lists/Microscopy_Annotations_250903.tsv"]
+    params: {column: source_image, drop: {Study: IDR_Deletion, Files: "*/IDRs_03??2024.sld - *"}, count: 1176}
+  # 1: the fields rendered at 1200x1200 (IDR_Deletion): zcyx (465, 3, 1200, 1200) uint8
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/260/S-BIAD2260/Files/IDR_Screen_File_Lists/Microscopy_Annotations_250903.tsv"]
+    params: {column: source_image, rows: {Study: IDR_Deletion}, count: 465}
+  # 2: the fields rendered at 2304x2304 (Verification_IDRs Vidr_021 to Vidr_033, slides of March 2024): zcyx (65, 3, 2304, 2304) uint8
+  - snippet: png-biostudies-list-pairs-i720
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/260/S-BIAD2260/Files/IDR_Screen_File_Lists/Microscopy_Annotations_250903.tsv"]
+    params: {column: source_image, rows: {Files: "*/IDRs_03??2024.sld - *"}, count: 65}
+labels:
+  - snippet: png-biostudies-list-punctatools-masks-krokicki-605
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/260/S-BIAD2260/Files/IDR_Screen_File_Lists/Microscopy_Annotations_250903.tsv"]
+    params: {layer: cells, column: Files, drop: {Study: IDR_Deletion, Files: "*/IDRs_03??2024.sld - *"}, count: 1176}
+    pairs_with: 0
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: png-biostudies-list-punctatools-masks-krokicki-605
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/260/S-BIAD2260/Files/IDR_Screen_File_Lists/Microscopy_Annotations_250903.tsv"]
+    params: {layer: puncta, column: Files, drop: {Study: IDR_Deletion, Files: "*/IDRs_03??2024.sld - *"}, count: 1176}
+    pairs_with: 0
+    label_key: unknown-puncta-semantic
+    segmentation_type: binary
+  - snippet: png-biostudies-list-punctatools-masks-krokicki-605
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/260/S-BIAD2260/Files/IDR_Screen_File_Lists/Microscopy_Annotations_250903.tsv"]
+    params: {layer: cells, column: Files, rows: {Study: IDR_Deletion}, count: 465}
+    pairs_with: 1
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: png-biostudies-list-punctatools-masks-krokicki-605
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/260/S-BIAD2260/Files/IDR_Screen_File_Lists/Microscopy_Annotations_250903.tsv"]
+    params: {layer: puncta, column: Files, rows: {Study: IDR_Deletion}, count: 465}
+    pairs_with: 1
+    label_key: unknown-puncta-semantic
+    segmentation_type: binary
+  - snippet: png-biostudies-list-punctatools-masks-krokicki-605
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/260/S-BIAD2260/Files/IDR_Screen_File_Lists/Microscopy_Annotations_250903.tsv"]
+    params: {layer: cells, column: Files, rows: {Files: "*/IDRs_03??2024.sld - *"}, count: 65}
+    pairs_with: 2
+    label_key: unknown-cell-instance
+    segmentation_type: instance
+  - snippet: png-biostudies-list-punctatools-masks-krokicki-605
+    urls: ["https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/260/S-BIAD2260/Files/IDR_Screen_File_Lists/Microscopy_Annotations_250903.tsv"]
+    params: {layer: puncta, column: Files, rows: {Files: "*/IDRs_03??2024.sld - *"}, count: 65}
+    pairs_with: 2
+    label_key: unknown-puncta-semantic
+    segmentation_type: binary
+reasons:
+  - "Raw: png-biostudies-list-pairs-i720 on the deposit's annotation file list Microscopy_Annotations_250903.tsv (in the record's download_url folder): its 1706 rows each name a mask PNG (Files) and its signal PNG (source_image), in 260 Sample folders below FO-IDR, Verification_IDRs and IDR_Deletion. Labels: png-biostudies-list-punctatools-masks-krokicki-605 on the same list with the same rows and drop, so raw and labels pair plane for plane by the list's word. z counts fields of view, not depth (record: 2D)"
+  - "Three raws, split by rows and drop: the renderings do not have one height and width, and the files of one array must agree (the record sampled one pair, 1072x1072, shape_varies null). By the PNG headers read while this snippet was written: all 465 rows of Study IDR_Deletion are 1200x1200; the 65 rows of the slides IDRs_03152024 and IDRs_03192024 (Verification_IDRs, Sample Vidr_021 to Vidr_033; pattern */IDRs_03??2024.sld - *) are 2304x2304; the other rows are 1072x1072, checked on all 100 of Verification_IDRs (Vidr_001 to Vidr_020) and on those of the 1076 FO-IDR rows named in the pull request, each of which was 1072x1072. A mask has the height and width of its signal PNG in every pair whose headers were read. A row of another size raises at its plane and names itself"
+  - "count 1176, 465, 65: the rows that rows and drop leave of the list's 1706 (1706 - 465 - 65 = 1176); open fails on another number, so a changed list is noticed"
+  - "Raw is zcyx uint8 with c = R, G, B as stored: the record says the signal PNGs are 8-bit RGB renderings of the mid z-slice with mEGFP and Hoechst in G and B, which colour is which not documented"
+  - "layer cells, label_key unknown-cell-instance, and layer puncta, label_key unknown-puncta-semantic (binary): the list's description column says 'PunctaTools Segmentation: Cellpose-derived cell masks (colored) and LoG-derived Puncta masks (white)', so each mask draws two annotations and each is bound as an array of its own; annotations.source is mixed -> unknown"
+  - "The white scale bar ('10 µm', 10 rows high, 91 columns wide in the 1072 and 1200 renderings and 154 in the 2304 ones) and its label, which the renderer draws over every mask near the lower right corner, are neither puncta nor cells: the snippet finds the bar in each file and leaves it and the box of its label out of the puncta, and gives the pixels they cover the cell id (or 0) of the nearest pixel they do not cover"
