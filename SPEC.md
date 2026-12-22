@@ -52,17 +52,20 @@ What transport promises is a closed list: the behaviours that the mock-server te
 pin, the same for every host. A host they cannot serve rests, or a person drops its files (`manual://`). The list
 grows only by the three conditions above.
 
-`io` has three branches that exist for single hosts. They stay, there are no further ones, and one that a defect
+`io` has two branches that exist for single hosts. They stay, there are no further ones, and one that a defect
 forces a change to is removed, not extended:
 
 - a refused HEAD (400, 403, 404, 405) is followed by a one-byte ranged GET (figshare, Dataverse, Kaggle, the GDC);
-- a `Content-Range` without the `bytes` unit is read (the GDC);
-- a request waits when its host's last answer left few requests in the rate limit window
-  (`x-ratelimit-remaining`; Zenodo).
+- a `Content-Range` without the `bytes` unit is read (the GDC).
 
 Its policies hold for every host: a 4xx that names no wait is asked once more; a wait that a server names
 (`Retry-After`, and `X-RateLimit-Reset` on a 429) is waited, within a limit on one wait and on all the waits of a
-request; a small zip member is one request, header and data together.
+request; a small zip member is one request, header and data together. Every request carries the `User-Agent`
+the deployment set (`MIA_HARNESS_USER_AGENT`, the whole header as hosts are to see it); with none set a request
+says nothing of the deployment and carries the HTTP library's own. A host that states its rate limit
+(`x-ratelimit-remaining`, as Zenodo and GitHub do) is sent one request at a time by a job, and the job spaces
+them so that the requests the host has left last until the window's reset (`x-ratelimit-reset`); the count is
+the host's over every job at the deployment's address, so jobs share the window without knowing of each other.
 
 A host that answers a request carrying Range with a 4xx, and serves the same file to a plain GET, is not read by
 range: the read raises the host's answer. Reading such a host is a snippet's work, written for it case by case.
