@@ -1,0 +1,10 @@
+name: ome-tiff-time-series-staged-i1716
+spec_version: 1
+summary: "One OME-TIFF time-lapse file at a plain URL presented whole as one array with a t axis, opened by range and staged whole with io.fetch at its first pixel read. Axes t, c, z, y, x in that order, t always (SizeT), c and z where SizeC or SizeZ is more than 1, so a four-channel movie is tcyx and a label movie tyx. The order of the frames is the file's own: the OME-XML's TiffData elements and DimensionOrder say which page holds plane (t, c, z), and frame i is the planes with T index i; label frame i is raw frame i where both files state the same SizeT. One grey page per plane, strips or tiles, any compression tifffile decodes; a read decodes only the strips or tiles its box touches, of the planes of the one frame it names. Voxel size from PhysicalSizeX/Y/Z. Opening reads the first page's tags and the OME-XML by range and stages nothing, so binding many files costs about a block each; the first read of pixels fetches that file whole (8 MiB requests, several at once, tried again when the transfer is cut by a dropped connection, a 5xx or a timeout) and pages are then found on the local copy, never by walking the IFD chain in range requests. For large page-after-page OME-TIFF series (hundreds of MB to GB, IFDs between the pages) where a late frame by range costs one serial request per MiB in front of it; access is file. A file that is not OME-TIFF, a multi-file OME-TIFF, RGB pages and zip members raise and say what the file is."
+formats: [ome-tiff]
+containers: [http]
+params:
+  image: {type: int, required: false, doc: "0-based index of the OME Image to present, in the order of the Image elements of the OME-XML. Leave it out for a file with one Image. A file with several raises without it, and an index the file does not have raises too; both errors list every Image with its name, sizes (T, C, Z, Y, X) and pixel type, which is what to choose from. A label gets the Image that states the same SizeT, SizeZ, SizeY and SizeX as its raw; reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [zenodo-25391882-a549-pyroptosis-onset-timelapse]
+supersedes: null

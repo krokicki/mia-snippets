@@ -1,0 +1,54 @@
+record: zenodo-6407153-tuberspot-afb-crowd-clicks
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+  # raw 0: the 20 photographs of 2448x3264 (height x width); raw 1: the 4 of 1536x2048
+  - snippet: jpeg-png-zip-mat5-cell-click-points-i1677
+    urls: ["https://zenodo.org/records/6407153/files/Tuberspot_data.zip"]
+    params: {images: "dataset/images/*/*", size: [2448, 3264]}
+  - snippet: jpeg-png-zip-mat5-cell-click-points-i1677
+    urls: ["https://zenodo.org/records/6407153/files/Tuberspot_data.zip"]
+    params: {images: "dataset/images/*/*", size: [1536, 2048]}
+labels:
+  - snippet: jpeg-png-zip-mat5-cell-click-points-i1677
+    urls: ["https://zenodo.org/records/6407153/files/Tuberspot_data.zip"]
+    params:
+      images: "dataset/images/*/*"
+      size: [2448, 3264]
+      tables: "dataset/clicks/*/*.mat"
+      pairs: {"dataset/images/+10/Suly_81.jpg": "dataset/clicks/+10/Im_81.mat"}
+      points: clicks_analisis
+      codes: [77, 88, 1, 2, 5, 10]
+      origin: bottom-left
+      outside: drop
+    pairs_with: 0
+    label_key: manual_gt-acid_fast_bacillus-points
+    segmentation_type: instance
+  - snippet: jpeg-png-zip-mat5-cell-click-points-i1677
+    urls: ["https://zenodo.org/records/6407153/files/Tuberspot_data.zip"]
+    params:
+      images: "dataset/images/*/*"
+      size: [1536, 2048]
+      tables: "dataset/clicks/*/*.mat"
+      pairs: {"dataset/images/+10/Suly_81.jpg": "dataset/clicks/+10/Im_81.mat"}
+      points: clicks_analisis
+      codes: [77, 1]
+      origin: bottom-left
+    pairs_with: 1
+    label_key: manual_gt-acid_fast_bacillus-points
+    segmentation_type: instance
+reasons:
+  - "jpeg-png-zip-mat5-cell-click-points-i1677 for the labels: clicks_analisis is a cell [117, 1] of n x 3 tables (x, y, code), one cell per gameplay, which no catalog snippet reads; the draft's png-bmp-zip-mat5-control-points-krokicki-245 takes one numeric N x 2 variable"
+  - "the same snippet for the raws instead of the draft's jpeg-png-zip-sizes-glob-i565: that snippet raises on dataset/images/fakes/Im_28_f.png (plane 16 of raw 0), whose four leftmost columns are transparent black (alpha 0), because it drops only a fully opaque alpha; smoke reads plane 0 and did not meet it. This snippet gives the stored R, G, B. The other 23 planes are equal, value for value, to those of i565 with glob dataset/images/*/* and the same size"
+  - "images dataset/images/*/* takes all 24 images of the three group folders; PNG and JPEG are told apart by first bytes"
+  - "size: the images have two sizes, [2448, 3264] with 20 files and [1536, 2048] with 4 (the snippet's error without size), so one raw and one label per size, nothing padded; shapes [20, 3, 2448, 3264] and [4, 3, 1536, 2048] (zcyx)"
+  - "tables dataset/clicks/*/*.mat, points clicks_analisis: the one variable of every .mat (the snippet's error for a wrong name lists it)"
+  - "pairs: an image and its table share group folder and stem, except dataset/images/+10/Suly_81.jpg, whose table is dataset/clicks/+10/Im_81.mat (the record's alignment_notes; the snippet's error without pairs names exactly this image and this table as left over). The clicks of Im_81.mat lie on the bacilli of Suly_81.jpg (stain peak within 3 px of them, snippet README: Origin). Given in both labels, since it is a fact of the zip"
+  - "origin bottom-left: y is counted upwards from the bottom edge. The deposit does not say; measured on all 24 images: the red-minus-green stain of the bacilli peaks within 3 px of the accepted clicks in 17 images and within 10 px in 22 with bottom-left, and within 10 px in none with top-left (snippet README: Origin). The record's 'image pixel coordinates' holds for x; y is flipped against image rows"
+  - "codes [77, 88, 1, 2, 5, 10] (label 0) and [77, 1] (label 1, whose four tables hold neither 88 nor 2, 5, 10): column 3 is undocumented; kept are the clicks a game accepted (77, and 1, 2, 5, 10 in gameplays of another kind; they lie on the stained bacilli) and the clicks of gameplays that gave no verdict (88). Left out: -77, 1000 and 10000 (clicks the game rejected, 85% of them away from every cluster of accepted clicks) and -100, -200, -500, -1000 (rows that repeat the position of the row after them, not clicks of their own). Counts and measurements per value are in the snippet README; a human who wants every click of every player adds -77, 1000, 10000"
+  - "outside drop (label 0): one kept click lies outside its image (Im_77.mat cell 17 row 1: x=1712.05 y=3755.77 code 88, image 2448 high); the snippet's error without it lists it. Label 1 has none and leaves the param out, so a click outside would raise"
+  - "label ids are per click: the row number of the click in its .mat (rows of all cells in order, from 1), uint16. These are the raw clicks of about 115 gameplays per image, many single pixels per bacillus, not consensus or expert positions, which the deposit does not hold; 20826 clicks are kept on the 24 planes, 906 of them in a pixel an earlier click already has. segmentation_type instance is the nearest type to numbered points"
+  - "label_key manual_gt-acid_fast_bacillus-points as in the draft: annotations.source manual, the clicks mark acid-fast bacilli, encoding points-table"
+  - "voxel size: the snippet reports None (no calibration in the image headers, the tables or the record; record voxel_size_nm null)"
+  - "the label dtype warnings are expected: the record gives the .mat tables' dtype (float64); the painted ids are uint16"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

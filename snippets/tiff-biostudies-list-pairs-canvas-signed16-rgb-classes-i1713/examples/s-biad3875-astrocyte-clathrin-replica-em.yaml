@@ -1,0 +1,36 @@
+record: s-biad3875-astrocyte-clathrin-replica-em
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: ab6b3a9b3ba4362ede2308d9ade46c905a09ba01
+raw:
+# 0: the images of 290 of the list's 291 pairs, which state 1.186 nm a pixel
+- snippet: tiff-biostudies-list-pairs-canvas-signed16-rgb-classes-i1713
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/875/S-BIAD3875/Files/file_list_seg_mask.tsv]
+  params: {array: images, drop: [E4-Viral-Rescue/CEiNPP5D/CEiNPP5D-10-24_gb14-B4_cell005_inv.tif], count: 290, canvas: [28512, 27648]}
+# 1: the image of the one pair that states 0.8839 nm a pixel, at its own shape (26752 x 26520)
+- snippet: tiff-biostudies-list-pairs-canvas-signed16-rgb-classes-i1713
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/875/S-BIAD3875/Files/file_list_seg_mask.tsv]
+  params: {array: images, rows: [E4-Viral-Rescue/CEiNPP5D/CEiNPP5D-10-24_gb14-B4_cell005_inv.tif], count: 1}
+labels:
+- snippet: tiff-biostudies-list-pairs-canvas-signed16-rgb-classes-i1713
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/875/S-BIAD3875/Files/file_list_seg_mask.tsv]
+  params: {array: labels, drop: [E4-Viral-Rescue/CEiNPP5D/CEiNPP5D-10-24_gb14-B4_cell005_inv.tif], count: 290, canvas: [28512, 27648], classes: [[255, 255, 255], [0, 0, 0], [0, 255, 0], [255, 0, 0], [0, 0, 255]]}
+  pairs_with: 0
+  label_key: unknown-clathrin_structure-semantic
+  segmentation_type: semantic
+- snippet: tiff-biostudies-list-pairs-canvas-signed16-rgb-classes-i1713
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/875/S-BIAD3875/Files/file_list_seg_mask.tsv]
+  params: {array: labels, rows: [E4-Viral-Rescue/CEiNPP5D/CEiNPP5D-10-24_gb14-B4_cell005_inv.tif], count: 1, classes: [[255, 255, 255], [0, 0, 0], [0, 255, 0], [255, 0, 0], [0, 0, 255]]}
+  pairs_with: 1
+  label_key: unknown-clathrin_structure-semantic
+  segmentation_type: semantic
+reasons:
+- "url: Files/file_list_seg_mask.tsv, the deposit's annotation list (291 rows; columns Files = the mask, source_image = the image it belongs to). The pairs are taken from it and not from the folders: the HTTP index of E4-Viral-Rescue/kINPP5D/ leaves out kINPP5D-10-25_gb13-E7_cell007_inv.tif, which the host serves and the list names (row 282), so a glob pairs 290 of 291. Its mask and its image are plane 279 of raw 0 and were read in the test"
+- "array images / labels: the two sides of the list; both arrays of a pair take the same drop or rows and the same count, so they hold the same pairs in the same order, by the image's path"
+- "two pairs of arrays, 290 + 1 = the list's 291 pairs: the snippet's canvas error on the images (all 291 headers read) reports 290 images at 1.186 nm a pixel, the record's size, and one, E4-Viral-Rescue/CEiNPP5D/CEiNPP5D-10-24_gb14-B4_cell005_inv.tif, at 0.8839 nm (ImageJ unit micron, 1131.3497 pixels per unit against 843.1703 in the others). An array has one pixel size, so that pair is dropped from raw 0 / label 0 (drop) and bound alone as raw 1 / label 1 (rows), where voxel_size_nm is its own"
+- "count 290 and 1 pin the pairs the list gives today"
+- "canvas [28512, 27648] on raw 0 and label 0: the canvas the snippet's error names for the images of all 291 pairs opened without one, from every image header; the dropped pair is neither the tallest nor the widest, so it holds for the 290 (shapes 28512 x 19360: 112, 27170 x 18480: 82, 26752 x 26520: 79, 26752 x 27648: 15, 19360 x 19360: 1, 28392 x 11164: 1). The masks' headers give the same shapes, and each mask is checked against its image's height and width when read; record shape_varies true. A file lies from the origin of its plane with 0 beyond it. No canvas on raw 1 and label 1: one pair is read at its own shape, 26752 x 26520"
+- "images int16, the record's dtype: 128 files store signed samples (plain little-endian TIFFs) and are returned as stored; 163 are big-endian ImageJ files of unsigned samples with ImageJ's signed 16-bit calibration (cf=0, c0=-32768, c1=1; Info says PixelType = int16 in 162), returned as stored - 32768, which maps every uint16 to one int16 without clipping or wrapping. The calibration is applied, values are not widened. Measured on 256 x 256 boxes at the centre: calibrated files -> 4380..13139 and 11554..17425, a plain int16 file -> 6793..21833, i.e. one scale"
+- "classes [[255,255,255],[0,0,0],[0,255,0],[255,0,0],[0,0,255]] -> ids 0..4 by exact colour: 0 = white, outside the measured cell area / not annotated (also the fill beyond a file); 1 = black, cell membrane without clathrin; 2 = green, flat clathrin; 3 = red, domed clathrin; 4 = blue, spherical clathrin. The meanings are the match agent's reading of the deposit's spreadsheets E3vsE4_Prem.xlsx (row 62) and E4-Viral-Rescue_Prem.xlsx (row 5), whose flat/dome/sphere ratios match the green/red/blue pixel counts of two masks to 6 digits (issue #1713, advice.md); the BioStudies record itself does not document them. The mask of E4K-gb11_D6_cell031 (plane 104) read whole gives 277,700,529 / 37,242,252 / 1,267,367 / 688,413 / 69,727 pixels for ids 0..4, the counts of the issue. Any other colour raises when read; whole masks were counted for two of the 291, the others are checked where they are read"
+- "axes zyx, z = the pairs ordered by the image's path (independent montages, not a depth); the masks state no pixel size, so the labels' voxel_size_nm is None"
+- "label_key unknown-clathrin_structure-semantic, as the draft: annotations.source unknown -> provenance unknown; class clathrin_structure (flat / domed / spherical clathrin on membrane and background); class ids per pixel -> semantic / segmentation_type semantic"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,11 @@
+name: vast-vsv-vsseg-i1726
+spec_version: 1
+summary: One VAST volume file at a plain HTTP(S) URL, read by range and presented zyx at full resolution; a .vsv image ('VSV2', 8-bit grey, blocks of 16x16x16 voxels that are either one value, '01 v', or bit-packed in units of 2**k voxels along a Z-order curve in each plane, '02 k' with k 0 to 12, a unit holding up to all 16 planes) or a .vsseg segmentation layer ('VSS1', 16-bit segment ids, plain or one-id blocks; no block reads 0). Shape and voxel size from the header; a .vsseg's segment table (ids, names, parents, which were painted) is listed by the error of a `segments` value that names none, and `segments` keeps a chosen set of ids. Reads what vast-vsv-vsseg-i1221 read and the .vsv blocks it refused.
+formats: [other]
+containers: [http]
+params:
+  segments: {type: any, required: false, doc: "for a .vsseg only: the segments to keep, a list of ids (integers) and/or names (strings, exactly as the file's segment table gives them); every other id reads 0. Left out, every voxel reads the id the file stores. A value that names no segment of the file (e.g. ['?']) raises an error listing every segment's id, name, parent and whether and where it was painted: bind it once to see what a layer holds; reason required in binding"}
+  collapse: {type: bool, required: false, doc: "for a .vsseg only: true makes a voxel read the id of its segment's top-level parent in the file's segment hierarchy (a nucleus painted as a child of its cell then reads as the cell, so the cell has no hole); `segments` then chooses among the ids that remain. Default false: a voxel reads the id painted on it. The error of a `segments` value that names none says which segment is a child of which; reason required in binding"}
+requires: [numpy]
+tested_on: [s-biad3895-pancreas-tuft-cell-3dem]
+supersedes: vast-vsv-vsseg-i1221

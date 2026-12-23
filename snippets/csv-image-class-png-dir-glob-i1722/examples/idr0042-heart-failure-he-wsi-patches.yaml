@@ -1,0 +1,91 @@
+record: idr0042-heart-failure-he-wsi-patches
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 8a4ee234d50003903e8ca1113412294ceddede1c
+raw:
+# raw 0: IDR dataset 'training', 770 + 374 patches, one PNG per z plane, zcyx (1144, 3, 250, 250) uint8
+- snippet: image-tiles-glob-i403
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0042-nirschl-wsideeplearning/training/fold_1/::*.png
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0042-nirschl-wsideeplearning/training/test_fold_1/::*.png
+  params: {}
+# raw 1: IDR dataset 'test', 1155 patches, zcyx (1155, 3, 250, 250) uint8
+- snippet: image-tiles-glob-i403
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0042-nirschl-wsideeplearning/held-out_validation/::*.png
+  params: {}
+labels:
+# label 0: the diagnosis of each training patch over its whole plane, zyx (1144, 250, 250) uint8
+- snippet: csv-image-class-png-dir-glob-i1722
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0042-nirschl-wsideeplearning/training/fold_1/::*.png
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0042-nirschl-wsideeplearning/training/test_fold_1/::*.png
+  - https://raw.githubusercontent.com/IDR/idr0042-nirschl-wsideeplearning/HEAD/experimentA/idr0042-experimentA-annotation.csv
+  params:
+    image_column: Image Name
+    class_column: Characteristics [Diagnosis]
+    classes:
+    - chronic heart failure
+    - not chronic heart failure
+    - heart tissue pathology
+    rows_where:
+      Dataset Name: training
+  pairs_with: 0
+  label_key: manual_gt-diagnosis-semantic
+  segmentation_type: semantic
+# label 1: the diagnosis of each held-out patch, zyx (1155, 250, 250) uint8
+- snippet: csv-image-class-png-dir-glob-i1722
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0042-nirschl-wsideeplearning/held-out_validation/::*.png
+  - https://raw.githubusercontent.com/IDR/idr0042-nirschl-wsideeplearning/HEAD/experimentA/idr0042-experimentA-annotation.csv
+  params:
+    image_column: Image Name
+    class_column: Characteristics [Diagnosis]
+    classes:
+    - chronic heart failure
+    - not chronic heart failure
+    - heart tissue pathology
+    rows_where:
+      Dataset Name: test
+  pairs_with: 1
+  label_key: manual_gt-diagnosis-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw (unchanged from the draft, which passes smoke): raw 0 = IDR dataset ''training'' (training/fold_1 770 +
+  training/test_fold_1 374 = 1144 PNGs), raw 1 = IDR dataset ''test'' (held-out_validation, 1155 PNGs), per the
+  record''s notes and technical.layout; image-tiles-glob-i403 takes HTTP directory globs, one PNG per z plane,
+  zcyx with c = R, G, B, no params; smoke shapes [1144, 3, 250, 250] and [1155, 3, 250, 250]'
+- 'label snippet csv-image-class-png-dir-glob-i1722 in place of the draft''s csv-image-class-png-zip-glob-i948,
+  which takes its images from one zip: the label is one class per patch, a text column of the annotation CSV, and
+  the patches are PNG files in HTTP directories. Each label''s urls are its raw''s directory globs in the raw''s
+  order, then the table, so its planes are the raw''s planes: the snippet expands the globs as
+  image-tiles-glob-i403 does (io.expand per url, each directory''s names sorted as strings, the urls in binding
+  order) and fills plane k with the class of file k''s row; shapes [1144, 250, 250] and [1155, 250, 250] uint8,
+  the 250 x 250 from the PNG header of each array''s first file'
+- 'the draft''s glob param is dropped: this snippet has none, the pattern is part of each directory url
+  (<dir url>/::*.png), as in the raw'
+- 'image_column Image Name: the record keys the rows by Image Name (= PNG file name; technical.arrays
+  alignment_notes), and the snippet''s error without the param says of the table''s 27 columns only ''Image Name''
+  names files of the array, 1144 of the 1144. The 2,299 names are distinct, and no file name occurs in two
+  directories'
+- 'class_column Characteristics [Diagnosis]: the image-level class by the record (technical.arrays
+  alignment_notes; 1034 chronic heart failure, 1243 not chronic heart failure, 22 heart tissue pathology, as the
+  snippet lists the column). Disease Subtype and Clinical History refine it and are not read; Experimental
+  Condition [Diagnosis] is not the record''s label column'
+- 'classes [chronic heart failure, not chronic heart failure, heart tissue pathology]: the three values of the
+  column in the record''s class order, ids 1, 2, 3, the same list on both labels so that an id means one class in
+  both. Label 0 holds 517 planes of id 1 and 627 of id 2 and none of id 3 (heart tissue pathology occurs on test
+  rows only, which the snippet allows since the table holds the value); label 1 holds 517, 616 and 22. 0 does not
+  occur: every patch has a class'
+- 'rows_where {Dataset Name: training} on label 0 and {Dataset Name: test} on label 1: one CSV lists the images
+  of both arrays (1144 rows ''training'', 1155 rows ''test''; record alignment_notes: keyed by Image Name and
+  Dataset Name), and the snippet refuses rows without a file unless told which rows are the array''s. Its error
+  without the param proposes exactly this filter (rows_where: {"Dataset Name": "training"}, the rows without a
+  file have ''test'' (x1155)). With it the files and the kept rows must be the same set, each file one row and
+  each row one file, which a count (rows_without_image: 1155) would not check'
+- 'label_key manual_gt-diagnosis-semantic (from the draft): annotations.source manual -> manual_gt; the label
+  marks each image''s patient diagnosis -> diagnosis; class ids -> semantic. The label says which class a patch
+  is, not where anything is: every pixel of a plane has the patch''s id'
+- 'voxel size: both snippets report None (the PNG files and the table state none; the record gives 2000 nm for
+  x and y from the IDR API)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

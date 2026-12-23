@@ -1,0 +1,10 @@
+name: png-grey-value-class-ids-i1711
+spec_version: 1
+summary: "One 8 or 16 bit greyscale PNG (colour type 0) at a plain URL whose grey values are classes, read as a yx label of class ids (uint8): `class_ids` maps each stored value to the id presented for it, a stored 0 included (a class saved as black is not left as unlabelled) and several stored values to one id; nothing is thresholded. Only the PNG header is read at open, so maps of different sizes are bound one entry per file. A stored value the map does not list raises at read, and a binding without the map raises at open, each naming every value the file holds with its pixel count."
+formats: [png]
+containers: [http]
+params:
+  class_ids: {type: dict, required: false, doc: "needed (declared optional so that the snippet, not the loader, answers a binding without it: the error lists every grey value the file stores with its pixel count). A mapping from each stored grey value to the class id the array presents for it, e.g. {0: 1, 128: 2, 255: 3}: keys 0..255 (0..65535 for a 16 bit file), ids 0..255, where id 0 is what the harness treats as unlabelled. Several stored values may share an id (two greys of one class), and a listed value the file does not hold is no error, so one map serves a set of files. Every value a file holds must be listed: any other raises at read with the file's values and pixel counts. Which class a value is comes from the record's classes or the deposit's tables, not from the file; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [idr0144-jawbone-bone-graft-histology-segmentation]
+supersedes: null

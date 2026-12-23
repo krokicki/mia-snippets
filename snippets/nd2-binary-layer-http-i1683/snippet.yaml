@@ -1,0 +1,11 @@
+name: nd2-binary-layer-http-i1683
+spec_version: 1
+summary: "One Nikon ND2 file (NIS-Elements Ver3.0 container) at a plain URL. Without params: its image frame as cyx (uncompressed 8- or 16-bit, read by row range), as nd2-http reads it. With params.layer: one of the file's NIS-Elements binary layers (the masks stored inside the ND2: CustomDataVar|BinaryMetadata_v1 lists them, CustomDataSeq|RleZipBinarySequence_<n>_v1|<frame> holds each as one zlib stream of run-length coded objects) as a yx uint32 label on the frame's Y x X grid: 0 is background, every other pixel carries the id of its object as the file stores it. The container, the layer list (XML or lite variant) and the run-length stream are decoded by the snippet. A missing or wrong layer raises with the names of the file's layers, the number of objects of each and the ids they carry (which says whether a layer is object ids or a mask of one value); a file without binary layers raises saying so. One URL per array."
+formats: [nd2]
+containers: [http, s3]
+params:
+  layer: {type: str, required: false, doc: "name of the binary layer to read as a yx label, exactly as NIS-Elements stored it (strName, e.g. 'GFPobj_w.GFP'). Left out, the image frame is read as cyx. The names differ from file to file and are not in the file's name: bind a file with any wrong name (e.g. '?') and harness smoke's error lists that file's layers, each with its number of objects and the ids they carry; which of them is the annotation the record means is the record's and the paper's to say. Reason required in binding"}
+  frame: {type: int, required: false, doc: "index from 0 of the frame to read when the file holds more than one (uiSequenceCount > 1): the image's ImageDataSeq chunk, or the layer's data for that frame. The snippet does not interpret the file's T, Z or XY loops, so the binding says which position the index is; reason required in binding"}
+requires: [numpy]   # no nd2 package (not on the allowlist): the container and the layers are parsed in snippet.py
+tested_on: [s-biad2080-fetal-ovary-oogonia-segmentation]
+supersedes: null

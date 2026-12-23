@@ -1,0 +1,11 @@
+name: json-positive-negative-polygons-jpeg-grid-i1719
+spec_version: 1
+summary: One annotation JSON that is an object of named lists of {"name", "vertices" [[x, y], ...]} polygons in image pixels ({"positive" [...], "negative" [...]}, with no image size; the BCNB slides' layout), one list filled as a yx uint8 mask of 0 and 1 on the pixel grid of the JPEG it was drawn on. urls are the JSON and its JPEG, plain URLs or zip members in either order, told apart by their first bytes (a Google Drive download URL has no extension); only the JPEG's frame header is read, for the height and width. `list` names the list that is filled (positive by default); another list that is not empty is an error unless other_lists says it is left out, and is never read as holes. A polygon with a vertex outside the JPEG's grid is an error, not clipped.
+formats: [json, jpeg, other]
+containers: [http, zip]
+params:
+  list: {type: str, required: false, doc: "the key of the JSON's list whose polygons are filled, 'positive' when absent. A key the file does not have raises with the file's keys and how many polygons each holds. From the record's classes (which list is the class the label is of); reason required in binding when not positive"}
+  other_lists: {type: str, required: false, doc: "'leave_out': the file's other lists that hold polygons are left out of this array (they are neither holes in it nor background). Absent: such a list is an error at open that names it and counts its polygons, so it is never dropped unseen. Set it only after that error, with each such list bound as a label of its own through `list` or a reason why it is not; reason required in binding"}
+requires: [numpy]
+tested_on: [bcnb-early-breast-cancer-core-needle-biopsy-wsi]
+supersedes: null

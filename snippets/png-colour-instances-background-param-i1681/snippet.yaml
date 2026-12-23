@@ -1,0 +1,12 @@
+name: png-colour-instances-background-param-i1681
+spec_version: 1
+summary: "One colour-rendered instance mask PNG per file (8-bit RGBA with opaque alpha, or 8-bit RGB) from plain URLs, zip members or files chosen by glob, stacked along z (zyx, yx for one file), for masks drawn as a picture of a label image: each object in a colour of its own, chosen file by file (a colour ramp over the file's ids), on a background colour that need not be black. The binding names the background colour, which reads as 0; within each file every other colour is one id (or, by a param, every connected region of one colour), 1, 2, ... in the order of the ids' first pixels, as uint32. A file without the background colour raises with its colours and their pixel counts. No c axis."
+formats: [png]
+containers: [zip, http]
+params:
+  background: {type: list, required: false, doc: "needed (declared optional so that the snippet, not the loader, answers a binding without it: the error lists the colours of the first file with their pixel counts, the most frequent first). The colour of the pixels that belong to no object, as [r, g, b] (integers 0..255; three samples also for files with alpha). It is read as 0 and every other colour of a file as an object. One colour for all files of the array: a file that does not hold it raises at read and names the colours it holds. Take it from the files (the error's list) and say in the binding's reasons why that colour is the background"}
+  ids: {type: str, required: false, doc: "'colour' or 'region', default 'colour': what one id is. colour: every colour of a file but the background is one id, wherever its pixels lie (a file drawn with one colour per object). region: every connected region of one such colour is an id of its own (a file in which a colour is used for several objects). Chosen from the files: read with both and compare the ids (README); reason required in binding when not the default"}
+  connectivity: {type: int, required: false, doc: "with ids: region only (it raises otherwise). 4 or 8, default 4: which pixels of one colour belong to one region. 4: pixels that share an edge. 8: pixels that share an edge or a corner; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [s-biad1878-hmsc-hydrogel-cell-masks]
+supersedes: null

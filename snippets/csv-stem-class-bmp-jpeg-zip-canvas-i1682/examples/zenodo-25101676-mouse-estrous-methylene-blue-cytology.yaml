@@ -1,0 +1,106 @@
+record: zenodo-25101676-mouse-estrous-methylene-blue-cytology
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+# raw 0: the 413 JPEGs of 4032x3040 (MS1_, BS3_, BS5_), zcyx [413, 3, 3040, 4032] uint8
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/25101676/files/test.zip
+  params:
+    glob: test/[BM]S*.jpg
+# raw 1: the 87 JPEGs of 2592x1944 (PS1_), zcyx [87, 3, 1944, 2592] uint8
+- snippet: jpeg-png-zip-rgb-glob
+  urls:
+  - https://zenodo.org/records/25101676/files/test.zip
+  params:
+    glob: test/PS*.jpg
+# raw 2: the 160 BMPs of 2592x1944 (BS1_, BS4_, BS6_, BS7_, BS8_), zcyx [160, 3, 1944, 2592] uint8
+- snippet: bmp-png-tiff-zip-canvas-mixed-samples-i944
+  urls:
+  - https://zenodo.org/records/25101676/files/test.zip
+  params:
+    glob: test/*.bmp
+    rgb: true
+    canvas: [1944, 2592]
+labels:
+# the estrous stage of each picture over its whole picture: 1 Proestrus, 2 Estrus, 3 Metestrus, 4 Diestrus
+# label 0: zyx [413, 3040, 4032] uint8
+- snippet: csv-stem-class-bmp-jpeg-zip-canvas-i1682
+  urls:
+  - https://zenodo.org/records/25101676/files/test.zip
+  - https://zenodo.org/records/25101676/files/test.csv
+  params:
+    glob: test/[BM]S*.jpg
+    key_column: slide_id
+    class_column: phase
+    classes: [Proestrus, Estrus, Metestrus, Diestrus]
+  pairs_with: 0
+  label_key: manual_gt-estrous_stage-semantic
+  segmentation_type: semantic
+# label 1: zyx [87, 1944, 2592] uint8
+- snippet: csv-stem-class-bmp-jpeg-zip-canvas-i1682
+  urls:
+  - https://zenodo.org/records/25101676/files/test.zip
+  - https://zenodo.org/records/25101676/files/test.csv
+  params:
+    glob: test/PS*.jpg
+    key_column: slide_id
+    class_column: phase
+    classes: [Proestrus, Estrus, Metestrus, Diestrus]
+  pairs_with: 1
+  label_key: manual_gt-estrous_stage-semantic
+  segmentation_type: semantic
+# label 2: zyx [160, 1944, 2592] uint8, the label the draft could not bind
+- snippet: csv-stem-class-bmp-jpeg-zip-canvas-i1682
+  urls:
+  - https://zenodo.org/records/25101676/files/test.zip
+  - https://zenodo.org/records/25101676/files/test.csv
+  params:
+    glob: test/*.bmp
+    canvas: [1944, 2592]
+    key_column: slide_id
+    class_column: phase
+    classes: [Proestrus, Estrus, Metestrus, Diestrus]
+  pairs_with: 2
+  label_key: manual_gt-estrous_stage-semantic
+  segmentation_type: semantic
+reasons:
+- 'Record: 2D RGB brightfield images, .jpg and .bmp mixed in train.zip / val.zip / test.zip, one estrous stage per
+  image in the split''s CSV (column phase), slide_id = file stem. Each image is one z plane; the stage is painted
+  over the whole image.'
+- 'Raws (unchanged from the draft, which passes smoke). Sizes: test.csv has resolution_x/y 4032x3040 on 413 rows and
+  2592x1944 on 247; the listing of test.zip has 381 MS1_*.jpg + 32 BS3_/BS5_*.jpg = 413, 87 PS1_*.jpg and 160
+  BS*.bmp. So one array per size and format: glob test/[BM]S*.jpg (smoke: 413 x 3 x 3040 x 4032), test/PS*.jpg
+  (87 x 3 x 1944 x 2592), test/*.bmp (160 x 3 x 1944 x 2592).'
+- 'BMP raw: bmp-png-tiff-zip-canvas-mixed-samples-i944 with rgb true (24-bit colour BMP) and canvas [1944, 2592],
+  the size the CSV gives the 247 non-4032 rows; an image larger raises at read. Checked for all 160 through the
+  label, which reads a BMP''s header when its plane is read: every test/*.bmp is 2592x1944.'
+- 'Labels: csv-stem-class-bmp-jpeg-zip-canvas-i1682 for all three arrays, in place of the draft''s
+  csv-case-class-jpeg-zip-glob-i1626, which takes the size of its planes from a JPEG or PNG header and so reads no
+  BMP. Each label has its raw''s zip url and glob, so its planes are its raw''s: the same members in the same order.
+  The table is test.csv at its own url.'
+- 'key_column slide_id: the record''s alignment_notes say slide_id is the file stem (''BS1_0002'' for
+  test/BS1_0002.bmp), which is the snippet''s key; no regex. Counted at open: all 413, 87 and 160 members have
+  exactly one row, so members_without_row stays 0. The 660 rows of test.csv are one per member of test.zip; the rows
+  of the other two arrays are passed over.'
+- 'class_column phase: the record''s label (technical.arrays[2]: image-level class, one row per image).'
+- 'classes in the record''s order (technical.arrays[2].classes): Proestrus 1, Estrus 2, Metestrus 3, Diestrus 4,
+  written as test.csv writes them (52, 250, 120, 238 rows). The same list on all three arrays, so an id means the
+  same stage in each.'
+- 'canvas [1944, 2592] on label 2 only: it is raw 2''s canvas, and the label lies on the rectangle the raw puts each
+  BMP in (here the whole plane, every BMP being 2592x1944). Labels 0 and 1 have none, as their raws
+  (jpeg-png-zip-rgb-glob) have none: the planes are the first JPEG''s height and width, and a JPEG of another size
+  raises at read in raw and label alike.'
+- 'order left out: jpeg-png-zip-rgb-glob sorts by member name as strings and bmp-png-tiff-zip-canvas-mixed-samples-i944
+  by base name with digit runs as numbers; the snippet checked at open that both give the same order for each of the
+  three globs (prefix and four zero-padded digits).'
+- 'label_key manual_gt-estrous_stage-semantic: annotations.source manual; the label marks the estrous stage; class
+  ids -> semantic.'
+- 'Voxel size: none reported. The CSV''s mpp differs from image to image (0.216-0.546 um/px), and an array has one
+  grid.'
+- 'Not bound: the train and val splits, which bind the same way with the same three globs under train/ and val/
+  (train.zip with train.csv, val.zip with val.csv). Their labels were opened through this snippet and compared with
+  the tables: val [421, 3040, 4032], [88, 1944, 2592], [156, 1944, 2592]; train [1904, 3040, 4032], [410, 1944,
+  2592], [784, 1944, 2592]. Their raws were not smoked.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet.'

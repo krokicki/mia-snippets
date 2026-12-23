@@ -1,0 +1,51 @@
+record: s-biad2080-fetal-ovary-oogonia-segmentation
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+- snippet: nd2-binary-layer-http-i1683
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/080/S-BIAD2080/Files/Meioc_oocytes_images/MM362c_MM317-16-6_Ccna2_sect3_006-MaxIP_crop.nd2
+  params: {}
+labels:
+- snippet: nd2-binary-layer-http-i1683
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/080/S-BIAD2080/Files/Meioc_oocytes_images/MM362c_MM317-16-6_Ccna2_sect3_006-MaxIP_crop.nd2
+  params:
+    layer: GFPobj_w.GFP
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+reasons:
+- 'raw: nd2-binary-layer-http-i1683 without params reads the single image frame of the ND2 as cyx, as the
+  draft''s nd2-http does; it opens as (4, 876, 891) uint16, values 94..10985, as the record states (channels
+  DAPI, GFP/DDX4, RFP/CCNA2 or REC8, Cy5/EdU, in file order). One file per array: the record says shapes vary
+  between files.'
+- 'label snippet nd2-binary-layer-http-i1683 in place of the draft''s nd2-http, which gave the image channels
+  again: the masks are NIS-Elements binary layers inside the same ND2, and this snippet decodes one of them,
+  named by params.layer, as a yx uint32 image of object ids on the frame''s grid, (876, 891).'
+- 'layer GFPobj_w.GFP: the layer the record names as the DDX4+ germ-cell objects. Bound with a wrong name the
+  snippet lists this file''s ten layers: GFP+ RFP+ (110 objects), GFP+ RFP- (40), GFPobj_w.GFP (150), GFP+ RFP+
+  Cy5+ (25), GFP+ RFP- Cy5+ (none), RFP no bkgd (113), GFP+ RFP+ Cy5- (81), GFP+ RFP- Cy5- (40), GFP_thres (3),
+  Cy5 (49). GFPobj_w.GFP reads as ids 1..150, the record''s 150 ids, each one 4-connected component, 3.8 % of
+  the pixels. Which layer the paper trained on is not stated in the record; this one holds every object, and
+  the 110 + 40 objects of GFP+ RFP+ and GFP+ RFP- cover all of its pixels (the same objects, a little larger,
+  split by marker).'
+- 'segmentation_type instance: each object of the layer carries its own id (1..150), 0 is background.'
+- 'label_key auto_pred-cell-instance, kept from the draft: annotations.source automatic, the masks mark oogenic
+  (DDX4+ germ) cells per the record. Measured on this file, for whoever names the label: the objects lie on
+  DAPI maxima ringed by GFP (mean DAPI under them 1972, against 1298 when they are shifted 12 pixels along the
+  diagonal and an image mean of 1044; mean GFP under them 950, against 1442 when shifted 8 pixels), so an
+  object covers the nucleus of a DDX4+ cell and not its cytoplasm.'
+- 'grid: the layers are on the image''s pixels as read. The threshold layers of this file separate their own
+  channel from the rest of the image (rank AUC 0.988 GFP_thres on GFP, 0.987 RFP no bkgd on RFP, 0.999 Cy5 on
+  Cy5), and drop to 0.50..0.89 flipped up-down, left-right or both; no shift of 1 to 4 pixels does better than
+  none by more than 0.001.'
+- 'expected smoke warning: "label 0: dtype uint32 is not the record''s [''uint16'']". The file stores object ids
+  as uint32 and the snippet presents them as stored; the record''s uint16 is what the nd2 library casts them
+  to. The decoded layer equals the nd2 library''s on every pixel.'
+- 'other files of the record are bound the same way, one file per raw with its own label, but the layer name is
+  per file: of 8 files looked at, 5 name the layer GFPobj_w.GFP, MM362d_MM317-1-4_Ccna2_sec1-MaxIP.nd2 has
+  GFPobj_w.GFP_1 and GFPobj_w.GFP_2 (the same 141 objects) and NP41-1-1-SECT4-Rec8-MaxIP.nd2 has no binary
+  layers and is a raw without a label. The snippet''s error names each file''s layers.'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet.'

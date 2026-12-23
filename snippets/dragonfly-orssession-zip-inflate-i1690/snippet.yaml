@@ -1,0 +1,11 @@
+name: dragonfly-orssession-zip-inflate-i1690
+spec_version: 1
+summary: "One object of a Dragonfly (ORS) .ORSSession file, read on the grid the session holds it on: a volume ROI (CxvVolume_ROI) as a zyx uint8 {0,1} mask, or an image channel (CxvChannel, uint16) as a zyx volume to pair the ROIs with. The session is a CAIFZ container: an XML document, then one Zstandard record per object in document order, with no offsets, so a record is found by walking the frame and block headers of those before it. A session that is a Deflate member of a zip is inflated in order, with marks, and never staged; a ROI's runs are a few MB, a channel is one Zstandard frame that is decoded whole (6.7 GB for the session it was written on). Without title or number the error lists every channel and ROI with its class, title, grid and box."
+formats: [other]
+containers: [zip, http, s3]
+params:
+  title: {type: str, required: false, doc: "the title of the ROI or channel to read, as the session's XML gives it (e.g. 'cuticula'), compared exactly. title or number is required; without either, or with one that names no object, the error lists every channel and ROI of the session by number, class, title and grid, which is how to ask a session what it holds"}
+  number: {type: int, required: false, doc: "the object's number in that list, from 1, counting the session's channels and ROIs in the order of its XML. For a title that several objects have; given with title, both must name the same object"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-24819877-panorpa-mechanosensilla-fib-sem]
+supersedes: null

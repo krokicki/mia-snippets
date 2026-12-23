@@ -1,0 +1,115 @@
+record: zenodo-24819877-panorpa-mechanosensilla-fib-sem
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: resliced from Box21043
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Raw data (LE BSE)/slice-*.tif'
+  params:
+    count: 615
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::SBEM/03-RAW-Serial antnnalnego MTS143-346/*.tiff'
+  params:
+    count: 204
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::SBEM/04-RAW-Serial antennalnego sensillum MTS _1-80/*.tiff'
+  params:
+    count: 81
+- snippet: tiff-single-plane-glob-i540
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::SBEM/05-RAW_Serial tarsalnego sensillum tLTS-1-130/*.tiff'
+  params:
+    count: 131
+labels:
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: res_tubular_body1
+  pairs_with: 0
+  label_key: unknown-tubular_body_1-semantic
+  segmentation_type: binary
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: res_tubular_body2
+  pairs_with: 0
+  label_key: unknown-tubular_body_2-semantic
+  segmentation_type: binary
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: res_gniazdo
+  pairs_with: 0
+  label_key: unknown-socket-semantic
+  segmentation_type: binary
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: otoczka
+  pairs_with: 0
+  label_key: unknown-sheath-semantic
+  segmentation_type: binary
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: otoczkaUO
+  pairs_with: 0
+  label_key: unknown-sheath_uo-semantic
+  segmentation_type: binary
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: res_membrana1
+  pairs_with: 0
+  label_key: unknown-membrane_1-semantic
+  segmentation_type: binary
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: res_membrana2
+  pairs_with: 0
+  label_key: unknown-membrane_2-semantic
+  segmentation_type: binary
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: podstawa_wlosa
+  pairs_with: 0
+  label_key: unknown-hair_base-semantic
+  segmentation_type: binary
+- snippet: dragonfly-orssession-zip-inflate-i1690
+  urls:
+  - 'https://zenodo.org/api/records/24819877/files/Mecoptera_FIB-SEM_SBEM.zip/content::FIB-SEM/Mecoptera_20260220.ORSSession'
+  params:
+    title: cuticula
+  pairs_with: 0
+  label_key: unknown-cuticle-semantic
+  segmentation_type: binary
+reasons:
+- "Raw 0: the image channel 'resliced from Box21043' of Mecoptera_20260220.ORSSession (object 1 of 22; uint16, zyx 847 x 2119 x 1875 at 21.36 x 12.54 x 12.41 nm), read with dragonfly-orssession-zip-inflate-i1690. Every ROI of the session lies on this channel's grid and none on raw 1's: the grid is an oblique reslice of the FIB-SEM stack (box direction0 = (0.806, -0.381, -0.453)), with other spacings, so a ROI cannot be put on the 615 x 1760 x 2207 TIFF grid without resampling, and the session does not hold the original channel or its transform. The labelled volume of this deposit is therefore this channel. The record does not list it as an array: its technical.arrays describes the session only as an unopened label file."
+- "Raw 0 comes first so that the labelled volume is the one harness smoke reads a patch of, with its labels."
+- "title 'resliced from Box21043' on raw 0: the first of the session's three channels, the one the other two ('Inference GenericDenoising_v_1.0' and its CLAHE copy, on the same grid) were computed from, and the only one that lies before every ROI in the file, so that reading it costs nothing the labels do not cost anyway."
+- "Labels: nine of the session's 19 ROIs, each a binary mask paired with raw 0, chosen by title (params.title; the snippet's error lists all 22 objects). Left out: the nine 'undoROI<guid>' ROIs (Dragonfly's undo copies of other ROIs), 'box' and 'maska_odj' (working masks: maska_odj is 88 % padding of the reslice on z = 200), and '(otoczkaUO - res_gniazdo)' (named by Dragonfly as a difference of two bound ROIs)."
+- "label_key: the record names no label classes, so the class of each label is the ROI's title in the session, translated from Polish where it is a word: gniazdo = socket, otoczka = sheath, membrana = membrane, podstawa_wlosa = hair base, cuticula = cuticle; tubular_body as written. 'otoczkaUO' is kept apart from 'otoczka' as sheath_uo: a second, much larger ROI (31.7 M voxels on z 152..673 against 0.6 M on z 497..551) whose suffix the file does not explain. Source 'unknown': the record does not say how the ROIs were made."
+- "segmentation_type binary: each ROI is one region, 1 inside and 0 outside; the session keeps the ROIs as separate objects whose runs may overlap, so they are separate binary labels and not one label image."
+- "Raw 1: the FIB-SEM raw slices, one single-page uint16 TIFF per z plane (record technical.arrays[0]), bound as one zip member glob with tiff-single-plane-glob-i540; names are slice-001 to slice-615, zero-padded, so name order is z order: zyx 615 x 1760 x 2207. No label lies on this grid (see raw 0)."
+- "count 615 on raw 1: the record's layout lists 615 .tif in 'Raw data (LE BSE)'; dataset_info.hdr says 'No. of Slices = 625', so 10 slices are not in the deposit."
+- "Raw 2-4: the three SBEM serial stacks (record technical.arrays[1]), one folder each, ..._slice_NNNN.tiff zero-padded to four digits; counts 204, 81 and 131 from the record's layout. The nested slice_0071.zip of folder 05 is not matched by *.tiff. They have no labels."
+- "Voxel size: raw 1 10 x 10 x 20 nm (dataset_info.hdr); raw 0 and the labels 12.41 x 12.54 x 21.36 nm (x, y, z), from the session's orientationBox; the SBEM stacks' voxel size is stated nowhere."
+- "The Dragonfly reoriented exports (XY, XZ, YZ folders) are not bound: RGB renderings, which the record does not list as an array."
+- "Cost: the session is a Deflate member of 7.1 GB with no index. The channel of raw 0 ends 2.32 GB into it and the last bound ROI (cuticula) 4.74 GB, so a job that reads every label fetches that much of the zip (harness smoke: 4.82 GB of a 5 GB cap), and the channel is decoded whole into 6.7 GB of memory (one Zstandard frame; 9.2 GB resident at the peak)."

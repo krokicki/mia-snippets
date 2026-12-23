@@ -1,0 +1,48 @@
+record: idr0146-mouse-heart-mesoderm-lightsheet
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+- snippet: tiff-zip-frames-hdf5-time-axis-i1254
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0146-dominguez-heartlightsheet/20221129-ftp/experimentA/embryo1/side/::t*_s01.tif
+  params: {}
+labels:
+- snippet: tgmm-xml-frames-tiff-stacks-track-points-tzyx-i1676
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0146-dominguez-heartlightsheet/20221129-ftp/experimentA/embryo1/side/XML_finalResult_lht.zip::GMEMfinalResult_frame*.xml
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0146-dominguez-heartlightsheet/20221129-ftp/experimentA/embryo1/side/::t*_s01.tif
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-nucleus-points
+  segmentation_type: instance
+reasons:
+- 'raw: unchanged from the draft. embryo1 side, 121 files t00000_s01.tif..t00120_s01.tif, one ImageJ ZYX stack
+  of 280 deflate pages 1317x1004 uint8 per time point; the record is 3D+t, so they are bound as one tzyx array
+  (121, 280, 1317, 1004), frames ordered by the one number in which the names differ (tNNNNN).'
+- 'label: the F-TGMM result of the same folder, the 121 members GMEMfinalResult_frame0000.xml..frame0120.xml of
+  XML_finalResult_lht.zip named by a member glob, with the stacks the raw is bound with (the same directory
+  glob), so the label has the raw''s frames and grid: tzyx (121, 280, 1317, 1004). Frame n is the document
+  frame<n> on the stack t<n> (record alignment_notes; measured: stack t00000 at the nuclei of frame 0 is +11.03
+  sd above the stack''s mean, at those of frames 1, 2, 5 +8.85, +6.68, +4.24; t00060 with frame 60 +9.99, frames
+  59 and 61 +8.84 and +9.10; t00120 with frame 120 +9.07, frame 119 +8.62).'
+- 'no m_order: the centroids m are read as column, row, plane in voxels from 0 (TGMM''s x y z), which the stack''s
+  bounds decide for this series (1004 columns; the second number of m reaches 1231) and the pixels confirm:
+  3x3x3 mean of the raw at the marked voxels +11.03 / +9.99 / +9.07 sd (t00000, t00060, t00120) against +1.05 /
+  +1.54 / +1.35 with rows and columns exchanged and +0.31 / +0.29 / +0.37 at random voxels of the nuclei''s box.'
+- 'scale "1 1 4" is not applied: m counts voxels of the stack (the record''s alignment_notes; measured: with
+  the plane taken as m3/4 the raw at the points is -0.17 / +0.48 / +0.74 sd, and one plane before or after is
+  +10.62 / +10.64 against +11.03 unshifted).'
+- 'values: a marked voxel holds its nucleus''s track (uint32), kept across frames by following parent ids;
+  each daughter of a division begins a track: 3576 tracks over 70,805 nuclei, 359 to 750 a frame. ids and
+  lineage in these documents are the element''s place in its own document and name no track.'
+- 'no radius: the documents state a centroid; a nucleus marks one voxel.'
+- 'label_key auto_pred-nucleus-points: annotations.source automatic (F-TGMM), the centroids mark H2B-mCherry
+  nuclei, annotation types tracking/points. Unchanged from the draft.'
+- 'segmentation_type instance: one id per tracked nucleus; the binding schema has no points type.'
+- 'only embryo1 side is bound. The other tracked series read through the same snippet with the same urls in
+  their folders: embryos 2-4 side and 7, 9 front (zip member glob), 5 and 6 front (the plain url of
+  XML_finalResult_lht.tar.gz); embryo5 front needs m_order xyz (1746 rows by 1705 columns: the bounds allow both
+  orders there, and the other seven series decide xyz). Embryos 4-9 also hold an s00 channel, which is not
+  tracked.'
+- 'the label dtype warning is expected: the record gives the documents'' dtype as unknown; the painted tracks
+  are uint32.'

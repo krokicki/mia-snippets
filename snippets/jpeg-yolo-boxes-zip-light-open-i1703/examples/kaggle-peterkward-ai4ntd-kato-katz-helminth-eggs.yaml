@@ -1,0 +1,95 @@
+record: kaggle-peterkward-ai4ntd-kato-katz-helminth-eggs
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: ecfd6e3ad8d29b89af9458f8190582101c289b14
+raw:
+- snippet: jpeg-yolo-boxes-zip-light-open-i1703
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/peterkward/ai4ntd-p3
+  params:
+    images: group*/images/*.jpg
+    tables: group*/labels/*.txt
+    count: 8695
+labels:
+- snippet: jpeg-yolo-boxes-zip-light-open-i1703
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/peterkward/ai4ntd-p3
+  params:
+    images: group*/images/*.jpg
+    tables: group*/labels/*.txt
+    count: 8695
+    boxes: instance
+    classes:
+    - ascaris
+    - trichuris
+    - hookworm
+    - schistosoma
+    zero_area_rows: 1
+    overhang: 44
+  pairs_with: 0
+  label_key: manual_gt-helminth_egg-instance
+  segmentation_type: instance
+- snippet: jpeg-yolo-boxes-zip-light-open-i1703
+  urls:
+  - https://www.kaggle.com/api/v1/datasets/download/peterkward/ai4ntd-p3
+  params:
+    images: group*/images/*.jpg
+    tables: group*/labels/*.txt
+    count: 8695
+    boxes: semantic
+    classes:
+    - ascaris
+    - trichuris
+    - hookworm
+    - schistosoma
+    zero_area_rows: 1
+    overhang: 44
+  pairs_with: 0
+  label_key: manual_gt-helminth_egg-semantic
+  segmentation_type: semantic
+reasons:
+- 'jpeg-yolo-boxes-zip-light-open-i1703 for the raw and both labels, instead of the draft''s
+  jpeg-yolo-boxes-zip-not-tables-i1300: same planes, same boxes and the same params (images, tables, boxes,
+  classes, zero_area_rows, overhang, count), but open reads only the zip''s directory, the 8,695 tables and the
+  first image. www.kaggle.com limits this download endpoint by request count and answers the requests past it
+  with 404 for minutes; i1300 reads the header of every image at open, which is every block of the 1.34 GB zip in
+  one burst (404 after about 0.9 GB, twice). Measured here: an open is 9,342,825 bytes in 10 requests to
+  www.kaggle.com (each redirected to storage.googleapis.com), the raw and both labels together, and smoke
+  fetches no more than that'
+- 'url: the record''s one data URL (data.download_url, the Kaggle API zip, which redirects to
+  storage.googleapis.com), read by range; the folders are in params.images and params.tables. The zip holds
+  nothing but the 8,695 .jpg and 8,695 .txt members, all deflated, so an image is taken as one whole member: one
+  request of 60 to 256 KB (median 150 KB) per image plane read. Reading the box planes fetches nothing'
+- 'images group*/images/*.jpg and tables group*/labels/*.txt: the record''s technical.arrays path_patterns (`*`
+  crosses `/`, so group0..group4 are one array, planes sorted by member name). A table belongs to the image of
+  its file name stem (record alignment_notes); open checks that every image has exactly one table and every
+  table an image'
+- 'count 8695: the record''s complete listing (1,982 + 1,867 + 1,009 + 2,297 + 1,540 jpg and as many txt); open
+  raises on another number'
+- 'plane shape 720 x 1280, three components (zcyx, c = R, G, B): read from the header of the first image,
+  group0/images/12240868_1716_36_07adb27b-9501-4771-9369-a8177da00d88_I00750_X004_Y007_Z4873.jpg, the record''s
+  sample; it is the record''s shape (shape_varies false; an earlier read of every header found all 8,695 alike,
+  per the issue). No other header is read at open: each image is checked against this shape when its plane is
+  read, and one that differs raises there'
+- 'classes ascaris, trichuris, hookworm, schistosoma: ids 0..3 from record technical.arrays[1].classes (the
+  Kaggle notebook''s data.yaml). Rows per id in the 8,695 tables, read at open: 38,854 in 6,809 tables / 3,220 in
+  2,022 / 548 in 408 / 1,297 in 1,045 (43,919 rows); no other id occurs; 86 tables are empty'
+- 'zero_area_rows 1: group1/labels/9303455_1374_31_68f6c882-fbbe-464c-8775-089308eb9191_I04310_X007_Y020_Z5283.txt
+  line 2, "0 0.2469 0.1556 0.0063 0.0000" (height 0), the only such row, counted at open. It covers no pixel and
+  is left out; the other five rows keep their numbers, so that plane (z 3706) holds ids 1, 3, 4, 5, 6'
+- 'overhang 44: 1,157 of the 43,919 rows reach past the edge of the 1280 x 720 image and are clipped to it,
+  counted at open: 1 px 1,153, 2 px 1, 5 px 1, 14 px 1, 44 px 1. The furthest is
+  group0/labels/8861185_1313_31_8d246ff3-52c3-4a25-b8a5-997595d76fcd_I01110_X016_Y008_Z5234.txt box 1 (class 3,
+  "3 0.9949 0.1083 0.0789 0.2083"), x 1222..1324, painted as x 1222..1280'
+- 'two labels from the same tables, as in the draft: boxes instance (1-based row number per box, ids restart in
+  every plane) -> manual_gt-helminth_egg-instance, boxes semantic (class id + 1: 1 ascaris, 2 trichuris,
+  3 hookworm, 4 schistosoma) -> manual_gt-helminth_egg-semantic. They are filled rectangles around eggs, not
+  outlines; where boxes overlap the smaller one is on top'
+- 'tested on all tables: both label arrays, 8,695 planes each, equal a separately written rasteriser (43,918
+  boxes painted, 1 row left out, 1,157 clipped); the plane of the zero-height table was read right after the
+  ordinary one before it in name order (z 3705, ids 1..4). Image planes 0, 3705, 3706, 1507 (the furthest box)
+  and 8694 were read, one request each, and planes 0 and 3706 equal a separate read (zipfile over range blocks)
+  and decode of the same members. Plane 0: values 0..255, mean 169'
+- 'voxel size unset: record voxel_size_nm is null (the paper''s 0.93 um conflicts with 1280 x 720 px over a
+  1,280 x 720 um field), and JPEGs and YOLO tables carry none'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

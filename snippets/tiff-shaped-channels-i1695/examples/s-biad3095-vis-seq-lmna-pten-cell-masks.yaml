@@ -1,0 +1,64 @@
+record: s-biad3095-vis-seq-lmna-pten-cell-masks
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 6c0420b2fb8fadefa5e898a4c507c1b0a1e171e4
+raw:
+# raw 0: an ordinary well. One page 'SYX', 4 samples stored as planes, cyx (4, 98738, 98830) uint16, 78 GB
+- snippet: tiff-shaped-channels-i1695
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/095/S-BIAD3095/Files/visseq-data-2026/lmna_r1/well1/stitched.tif
+  params: {}
+# raw 1: read after it. Five pages 'YX' of 19.6 GB, a page per channel, cyx (5, 98724, 99352) uint16, 98 GB
+- snippet: tiff-shaped-channels-i1695
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/095/S-BIAD3095/Files/visseq-data-2026/pten_ipsc_r1/well1/stitched.tif
+  params: {}
+labels:
+- snippet: tiff-shaped-pages-i676
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/095/S-BIAD3095/Files/visseq-data-2026/lmna_r1/well1/cells.tif
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+- snippet: tiff-shaped-pages-i676
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/095/S-BIAD3095/Files/visseq-data-2026/lmna_r1/well1/nuclei.tif
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-nucleus-instance
+  segmentation_type: instance
+- snippet: tiff-shaped-pages-i676
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/095/S-BIAD3095/Files/visseq-data-2026/pten_ipsc_r1/well1/cells.tif
+  params: {}
+  pairs_with: 1
+  label_key: auto_pred-cell-instance
+  segmentation_type: instance
+- snippet: tiff-shaped-pages-i676
+  urls:
+  - https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/095/S-BIAD3095/Files/visseq-data-2026/pten_ipsc_r1/well1/nuclei.tif
+  params: {}
+  pairs_with: 1
+  label_key: auto_pred-nucleus-instance
+  segmentation_type: instance
+reasons:
+- 'One well of each of the two file layouts, the ordinary one first, as the issue asks. The full binding is the
+  same three entries for each folder <experiment>/well<1-6> of lmna_r1, pten_ipsc_r1, pten_ipsc_r2,
+  pten_neurons_r1 and pten_neurons_r2 (30 wells), one raw per well because the shapes differ between wells.'
+- 'raw snippet tiff-shaped-channels-i1695 in place of the draft''s tiff-zip-member-box-i733, for both raws and
+  with no params. It takes the layout from the file: lmna_r1/well1/stitched.tif states shape [1, 4, 98738, 98830]
+  and is one page of 4 samples stored as planes; pten_ipsc_r1/well1/stitched.tif states [1, 5, 98724, 99352] and is
+  5 pages ''YX''. Both are presented as cyx with the size-1 axis dropped, and a read takes its rows by byte range.'
+- 'The axis of 4 or 5 is c, which is this snippet''s statement and the draft''s (its axes: cyx is not needed any
+  more): in the LMNA files it is the TIFF samples of one image, the PTEN files'' 5 stands where they stand, the
+  record is 2D with stain channels (DAPI, WGA, phalloidin, mEGFP-lamin A, pAKT), and the labels of each well are
+  one plane of the same y and x.'
+- 'channel left out: the labels are cells and nuclei, which every stain channel pictures, and neither the files
+  nor the record say which channel is which stain.'
+- 'labels unchanged from the draft: tiff-shaped-pages-i676, no params, reads cells.tif and nuclei.tif (one
+  uncompressed page ''YX'' uint32, shaped description [y, x]) by byte range as yx.'
+- 'label_key auto_pred-cell-instance / auto_pred-nucleus-instance: annotations.source automatic (Cellpose cells,
+  StarDist nuclei), encoding instance-ids, classes from the file names cells.tif and nuclei.tif.'
+- 'The six wells of lmna_r2 are left out: their labels are smaller than their raws (well1 labels [101190, 98950]
+  against raw [101206, 99012]) and no document of the deposit says where the label grid lies on the stitched
+  image. No reader should guess that origin.'

@@ -1,0 +1,81 @@
+record: zenodo-10850712-leishmania-smears-bbox
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+- snippet: png-createml-json-boxes-rar5-i1686
+  urls: ["https://zenodo.org/api/records/10850712/files/Base_Datos_Imagenes.rar/content"]
+  params:
+    images: "Base_Datos_Imagenes/EPVIEW_LC_S/*/*/*.png"
+    annotations: "Base_Datos_Imagenes/Etiquetado_LC_T/*/*/*.json"
+    shape: [1944, 2592]
+labels:
+- snippet: png-createml-json-boxes-rar5-i1686
+  urls: ["https://zenodo.org/api/records/10850712/files/Base_Datos_Imagenes.rar/content"]
+  params:
+    images: "Base_Datos_Imagenes/EPVIEW_LC_S/*/*/*.png"
+    annotations: "Base_Datos_Imagenes/Etiquetado_LC_T/*/*/*.json"
+    shape: [1944, 2592]
+    boxes: instance
+    classes: [Parasito]
+    ignore: [Desconocido, Sobrelapado, Sobrelapados, Macrofago]
+  pairs_with: 0
+  label_key: manual_gt-leishmania_parasite-instance
+  segmentation_type: instance
+reasons:
+- >-
+  png-createml-json-boxes-rar5-i1686 for the raw and the label, instead of the draft's png-rar5-glob-i525 and
+  jpeg-yolo-boxes-rar5-krokicki-251: the boxes are JSON files (LabelImg's CreateML export), RAR-compressed in
+  the one archive, which no snippet of the catalog read. This snippet reads both kinds of member, so the label
+  and its raw are listed, paired and ordered by the same code. The raw planes it reads equal those of
+  png-rar5-glob-i525 (planes 0, 251 and 499 compared; both order the 500 members alike)
+- >-
+  urls: the archive's plain url (the record's download_url), without ::<member>, which is a zip address; the
+  members are chosen by params
+- >-
+  images Base_Datos_Imagenes/EPVIEW_LC_S/*/*/*.png and annotations Base_Datos_Imagenes/Etiquetado_LC_T/*/*/*.json
+  are the record's two path_patterns (the draft's glob and tables): 500 members each, by the archive's listing.
+  A JSON is paired with the image of the same path below those two folders (L<n>/M<m>/L<n>_M<m>_C<k>), the
+  record's alignment_notes; all 500 pair, and the "image" entry of every JSON names its PNG. The planes are in
+  the natural order of the image names (L1/M1/..C1 ... L50/M2/..C5, digit runs as numbers)
+- >-
+  shape [1944, 2592]: the record's shape, and what the header of every one of the 500 PNGs says (all read by an
+  open without shape: 1944 x 2592, 8-bit RGB; 523 MB, about 1 MiB a header). Stated so that a job does not read
+  the 500 headers again; each image is still checked against it when its plane is read
+- >-
+  raw is zcyx uint8 (500, 3, 1944, 2592) with c = R, G, B (record axes yxs, uint8). The planes are independent
+  fields of view, not a volume (record dimensionality 2D)
+- >-
+  what the JSONs hold, which the record could not read: a list of one entry {image, verified, annotations},
+  each annotation {label, coordinates {x, y, width, height}}, the centre and size of a box in pixels (floats,
+  not fractions: centres up to x 2574.8, y 1922.5; sizes 32 to 790 pixels). x, y as the centre keeps all 9,468
+  boxes inside their images, and box outlines drawn on plane 0 frame its amastigotes. A box covers the pixels
+  whose centres lie in it; where boxes overlap the smaller one is on top
+- >-
+  classes [Parasito] and ignore [Desconocido, Sobrelapado, Sobrelapados, Macrofago]: the JSONs use five labels,
+  against the record's one class (the snippet lists them: Parasito 7,905 boxes in 500 files, Desconocido 1,127
+  in 365, Sobrelapado 397 in 210, Macrofago 37 in 34, Sobrelapados 2 in 1). The Zenodo description counts
+  "7,905 Leishmania spp. parasites identified and labeled", exactly the Parasito boxes, so those are the label
+  leishmania_parasite; unknown objects (Desconocido), overlapped parasites drawn as one box (Sobrelapado, and
+  its other spelling Sobrelapados) and macrophages (Macrofago) are no single parasite and are left out, each
+  named in ignore. NEEDS A HUMAN DECISION whether the overlapped boxes should count as parasites; the snippet
+  also reads all of them as classes (boxes: semantic, classes [Parasito, [Sobrelapado, Sobrelapados],
+  Macrofago, Desconocido]), which is not bound here because the record names no such classes
+- >-
+  boxes instance: each Parasito box is filled with its 1-based number in its file, as the draft asks (ids
+  restart in every plane, and have gaps where a file's other labels are left out; at most 82 boxes a file).
+  NEEDS A HUMAN DECISION, boxes as labels: the record's encoding is boxes-table. These are filled rectangles
+  around each parasite, not outlines (2.4% of the pixels lie in a box of any label), and every file has at
+  least one box
+- >-
+  label_key manual_gt-leishmania_parasite-instance: the draft's (annotations.source manual -> manual_gt; class
+  Leishmania spp. parasite; boxes numbered per image -> instance)
+- >-
+  voxel size: none; the snippet reports None and the record's voxel_size_nm is null (the PNGs' pHYs is the 96
+  dpi default)
+- >-
+  tested on all files: every plane of the label (and of an instance array of all labels and a semantic array of
+  four classes) equals a separate rasterisation of the 500 JSON files, 1,500 planes without a difference; every
+  member unpacked passes the CRC32 of its header. harness smoke on this binding fetched 7.6 MB
+- >-
+  snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet

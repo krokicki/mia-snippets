@@ -1,0 +1,247 @@
+record: github-xiao-ying-zebrafish-larvae-segmentation-tracking
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 8a4ee234d50003903e8ca1113412294ceddede1c
+raw:
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/01.zip::01/img*.jpg
+  params:
+    order: number
+    count: 280
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/02.zip::02/img*.jpg
+  params:
+    order: number
+    count: 221
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/03.zip::03/img*.jpg
+  params:
+    order: number
+    count: 201
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/04.zip::04/img*.jpg
+  params:
+    order: number
+    count: 134
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/05.zip::05/img*.jpg
+  params:
+    order: number
+    count: 406
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/06.zip::06/img*.jpg
+  params:
+    order: number
+    count: 151
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/07.zip::07/img*.jpg
+  params:
+    order: number
+    count: 110
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/08_Part1.zip::08_Part1/img*.jpg
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/08_Part2.zip::08_Part2/img*.jpg
+  params:
+    order: number
+    parts: 2
+    count: 759
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/09.zip::09/img*.jpg
+  params:
+    order: number
+    count: 166
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/10.zip::10/img[0-9][0-9].jpg
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/10.zip::10/img[1-3][0-9][0-9].jpg
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/10.zip::10/img4[0-5][0-9].jpg
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/10.zip::10/img460.jpg
+  params:
+    order: number
+    count: 460
+labels:
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/01_GT.zip::01_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 280
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/01.zip::01/img*.jpg
+  pairs_with: 0
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/02_GT.zip::02_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 221
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/02.zip::02/img*.jpg
+  pairs_with: 1
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/03_GT.zip::03_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 201
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/03.zip::03/img*.jpg
+  pairs_with: 2
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/04_GT.zip::04_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 134
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/04.zip::04/img*.jpg
+  pairs_with: 3
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/05_GT.zip::05_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 406
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/05.zip::05/img*.jpg
+  pairs_with: 4
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/06_GT.zip::06_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 151
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/06.zip::06/img*.jpg
+  pairs_with: 5
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/07_GT.zip::07_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 110
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/07.zip::07/img*.jpg
+  pairs_with: 6
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/08_GT.zip::08_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 759
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/08_Part1.zip::08_Part1/img*.jpg
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/08_Part2.zip::08_Part2/img*.jpg
+  pairs_with: 7
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/09_GT.zip::09_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 166
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/09.zip::09/img*.jpg
+  pairs_with: 8
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+- snippet: jpeg-png-frame-files-split-zips-time-series-i1718
+  urls:
+  - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/GroundTruth/10_GT.zip::10_GT/img*[0-9].png
+  params:
+    order: number
+    mask: [0, 255]
+    count: 460
+    pair_urls:
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/10.zip::10/img[0-9][0-9].jpg
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/10.zip::10/img[1-3][0-9][0-9].jpg
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/10.zip::10/img4[0-5][0-9].jpg
+    - https://raw.githubusercontent.com/Xiao-ying/moving-zebrafish-larvae-segmentation-and-tracking-dataset-/master/Data/10.zip::10/img460.jpg
+  pairs_with: 9
+  label_key: manual_gt-zebrafish-semantic
+  segmentation_type: binary
+reasons:
+- "Record is 2D+t, ten sequences of different frame sizes, so one raw array per sequence, each a series with a
+  t axis (tcyx uint8, c = R, G, B), and one label per sequence (tyx uint8). Every array is read by
+  jpeg-png-frame-files-split-zips-time-series-i1718; the draft's raw reader
+  jpeg-png-frame-files-zip-time-series-i1523 refused sequence 8, and its label reader
+  png-tiff-frame-files-zip-tyx-i1216 cannot read 8 of the masks (below)."
+- "order number (every array): the frame number is the K of imgK.jpg / imgK.png (record alignment_notes), the
+  last run of digits of the file name, compared as a number. The names are zero-padded to two digits (img01 ...
+  img99, img100 ...: harness list of the zips), so neither the names as text nor the zips' member order are the
+  frame order."
+- "raw 7, parts 2: sequence 8 is ONE series of 759 frames kept in two zips, 08_Part1.zip::08_Part1/img01.jpg ...
+  img400.jpg and 08_Part2.zip::08_Part2/img401.jpg ... img759.jpg (record layout: 'seq 8 split: 08_Part1.zip
+  img1-400, 08_Part2.zip img401-759'; alignment_notes: '08_Part1/08_Part2 frames <-> 08_GT'). One url per part;
+  the snippet orders the 759 files by number across both, refuses a number that occurs twice and parts whose
+  numbers cross, and checks at open that both parts are 960x1280 colour. Read whole, all 759 frames equal the
+  zip member of their number, and the step across the parts (t 399 -> 400) is a mean grey difference of 0.38,
+  as between any two neighbours (median 0.41)."
+- "count (every array): the record's member count per folder (280, 221, 201, 134, 406, 151, 110, 400 + 359, 166),
+  and 460 for sequence 10 (next reason); the same number on a raw and its label. A changed zip is noticed."
+- "Sequence 10: 10.zip holds img01 ... img461.jpg and 10_GT.zip img01 ... img460.png (record: '10_GT lacks
+  img461'; harness list), so the raw is the four globs that name img01 ... img460 (two digits, 100-399,
+  400-459, 460) and both arrays have count 460. Frame 461 has no mask and is not bound."
+- "Labels: glob img*[0-9].png leaves out 07_GT/img41(2).png and 07_GT/img100(2).png, the two extra files the
+  record notes; every other label glob matches the same files as img*.png."
+- "mask [0, 255] (every label): the record gives the masks as binary, values {0, 255} (0 background, 255
+  zebrafish), grey stored as RGB. The snippet reads each as one plane, tyx, of those two values. This is needed
+  because not every mask file is what the record's sample found: 8 files named .png are JPEGs (02_GT img85,
+  img175, img178, img201, img218, img219; 07_GT img20; 08_GT img08), which png-tiff-frame-files-zip-tyx-i1216
+  refuses at the read ('neither a PNG nor a TIFF'), and 42 files of 08_GT (img01 ... img35 and img100 ...
+  img109, without img05, img08, img25) are RGB PNGs with an opaque alpha that hold a JPEG's noise. Those 50 files hold
+  values near 0 and near 255 (up to 46 and from 207) and none from 64 to 191; read as stored and bound binary
+  (nonzero is foreground), about 2,000 background pixels a frame would count as fish beside the about 6,000
+  that are. Each pixel is read as
+  the nearer of 0 and 255; the other 2,839 files hold only 0 and 255 and are read as stored. The three samples
+  are equal in every file (a file where they differ would raise)."
+- "pair_urls (every label): the urls of its raw. The record pairs NN/imgK.jpg with NN_GT/imgK.png by K, so the
+  snippet raises unless the label's files and the raw's have the same numbers; label frame i is then raw frame i
+  by number, not by equal counts. Checked on every frame of the ten sequences: the fish is darker than its
+  surroundings under the mask of its own frame (by 26 to 67 grey levels, median per sequence), and less so
+  under the mask of any frame 1, 5 or 20 before or after."
+- "label_key manual_gt-zebrafish-semantic: annotations.source manual, class zebrafish (record classes: 0
+  background, 255 zebrafish), encoding binary; segmentation_type binary. As in the draft."
+- "Sequence 4: 04.zip and 04_GT.zip hold img01 ... img134 each; the record notes the repo holds 134 of the
+  paper's 301 frames."
+- "Sequences 1, 3, 7 and 10 are grey stored as RGB (three equal samples in every frame); they are bound as the
+  other sequences are, tcyx with three channels, as the record's channels: 3 says."
+- "TrackingGroundTruth/NN_CentroidLocation.mat is not bound: the record gives its encoding, axes and contents
+  as unknown (MATLAB v5, not opened)."
+- "No voxel size: record voxel_size_nm is null, and the snippet reports None (a JFIF density is a print size)."
+- "access is plane: a crop costs its frame's file, a JPEG of 18 to 58 kB or a mask of 0.3 to 16 kB, one request
+  each (every member is deflated and fetched whole, checked against the zip's CRC)."
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet."

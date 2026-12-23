@@ -1,0 +1,149 @@
+record: s-biad1944-rat-drg-immunofluorescence-masks
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+# 0: the images of the 193 rows of CCI - Confocal/*/fabp7_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Confocal/*/fabp7_pred/masks/*.png'}, canvas: [1024, 1024], count: 193}
+# 1: the images of the 193 rows of CCI - Confocal/*/iba1_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Confocal/*/iba1_pred/masks/*.png'}, canvas: [1024, 1024], count: 193}
+# 2: the images of the 193 rows of CCI - Confocal/*/nf_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Confocal/*/nf_pred/masks/*.png'}, canvas: [1024, 1024], count: 193}
+# 3: the images of the 193 rows of CCI - Confocal/*/nf_cellpose/cellpose_masks/*.tif
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Confocal/*/nf_cellpose/cellpose_masks/*.tif'}, canvas: [1024, 1024], count: 193}
+# 4: the images of the 2080 rows of CCI - Apotome/*/nf_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Apotome/*/nf_pred/masks/*.png'}, canvas: [3013, 3163], count: 2080}
+# 5: the images of the 1054 rows of CCI - Apotome/*/nf_cellpose/cellpose_masks/*.tif
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Apotome/*/nf_cellpose/cellpose_masks/*.tif'}, canvas: [3013, 3163], count: 1054}
+# 6: the images of the 1026 rows of CCI - Apotome/*/gfap_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Apotome/*/gfap_pred/masks/*.png'}, canvas: [3013, 2545], count: 1026}
+# 7: the images of the 1513 rows of CCI - Apotome/*/iba1_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Apotome/*/iba1_pred/masks/*.png'}, canvas: [3013, 3127], count: 1513}
+# 8: the images of the 1054 rows of CCI - Apotome/*/ib4_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Apotome/*/ib4_pred/masks/*.png'}, canvas: [3013, 3163], count: 1054}
+# 9: the images of the 1054 rows of CCI - Apotome/*/ib4_cellpose/cellpose_masks/*.tif
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Apotome/*/ib4_cellpose/cellpose_masks/*.tif'}, canvas: [3013, 3163], count: 1054}
+# 10: the images of the 979 rows of CCI - Apotome/*/atf3_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Apotome/*/atf3_pred/masks/*.png'}, drop: {Files: ['CCI - Apotome/Males/Tifs_adj/5W/2-GS_ATF3_Iba1/RC22/CL/L5/atf3_pred/masks/0005.png', 'CCI - Apotome/Males/Tifs_adj/5W/2-GS_ATF3_Iba1/RC22/CL/L5/atf3_pred/masks/0006.png']}, canvas: [3013, 3127], count: 979}
+# 11: the images of the 487 rows of CCI - Apotome/*/gs_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Apotome/*/gs_pred/masks/*.png'}, canvas: [3013, 3127], count: 487}
+# 12: the images of the 1054 rows of CCI - Apotome/*/dapi_pred/masks/*.png
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: source_image, rows: {Files: 'CCI - Apotome/*/dapi_pred/masks/*.png'}, canvas: [3013, 3163], count: 1054}
+labels:
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, binary: true, rows: {Files: 'CCI - Confocal/*/fabp7_pred/masks/*.png'}, canvas: [1024, 1024], count: 193}
+  pairs_with: 0
+  label_key: auto_pred-fabp7-semantic
+  segmentation_type: binary
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, binary: true, rows: {Files: 'CCI - Confocal/*/iba1_pred/masks/*.png'}, canvas: [1024, 1024], count: 193}
+  pairs_with: 1
+  label_key: auto_pred-iba1-semantic
+  segmentation_type: binary
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, binary: true, rows: {Files: 'CCI - Confocal/*/nf_pred/masks/*.png'}, canvas: [1024, 1024], count: 193}
+  pairs_with: 2
+  label_key: auto_pred-nf-semantic
+  segmentation_type: binary
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, rows: {Files: 'CCI - Confocal/*/nf_cellpose/cellpose_masks/*.tif'}, canvas: [1024, 1024], count: 193}
+  pairs_with: 3
+  label_key: auto_pred-nf-instance
+  segmentation_type: instance
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, binary: true, rows: {Files: 'CCI - Apotome/*/nf_pred/masks/*.png'}, canvas: [3013, 3163], count: 2080}
+  pairs_with: 4
+  label_key: auto_pred-nf-semantic
+  segmentation_type: binary
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, rows: {Files: 'CCI - Apotome/*/nf_cellpose/cellpose_masks/*.tif'}, canvas: [3013, 3163], count: 1054}
+  pairs_with: 5
+  label_key: auto_pred-nf-instance
+  segmentation_type: instance
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, binary: true, rows: {Files: 'CCI - Apotome/*/gfap_pred/masks/*.png'}, canvas: [3013, 2545], count: 1026}
+  pairs_with: 6
+  label_key: auto_pred-gfap-semantic
+  segmentation_type: binary
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, binary: true, rows: {Files: 'CCI - Apotome/*/iba1_pred/masks/*.png'}, canvas: [3013, 3127], count: 1513}
+  pairs_with: 7
+  label_key: auto_pred-iba1-semantic
+  segmentation_type: binary
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, binary: true, rows: {Files: 'CCI - Apotome/*/ib4_pred/masks/*.png'}, canvas: [3013, 3163], count: 1054}
+  pairs_with: 8
+  label_key: auto_pred-ib4-semantic
+  segmentation_type: binary
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, rows: {Files: 'CCI - Apotome/*/ib4_cellpose/cellpose_masks/*.tif'}, canvas: [3013, 3163], count: 1054}
+  pairs_with: 9
+  label_key: auto_pred-ib4-instance
+  segmentation_type: instance
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, binary: true, rows: {Files: 'CCI - Apotome/*/atf3_pred/masks/*.png'}, drop: {Files: ['CCI - Apotome/Males/Tifs_adj/5W/2-GS_ATF3_Iba1/RC22/CL/L5/atf3_pred/masks/0005.png', 'CCI - Apotome/Males/Tifs_adj/5W/2-GS_ATF3_Iba1/RC22/CL/L5/atf3_pred/masks/0006.png']}, canvas: [3013, 3127], count: 979}
+  pairs_with: 10
+  label_key: auto_pred-atf3-semantic
+  segmentation_type: binary
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, binary: true, rows: {Files: 'CCI - Apotome/*/gs_pred/masks/*.png'}, canvas: [3013, 3127], count: 487}
+  pairs_with: 11
+  label_key: auto_pred-gs-semantic
+  segmentation_type: binary
+- snippet: tiff-png-biostudies-list-mask-pairs-canvas-i1684
+  urls: [https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/944/S-BIAD1944/Files/annotations_new.tsv]
+  params: {column: Files, grid: source_image, rows: {Files: 'CCI - Apotome/*/dapi_pred/masks/*.png'}, canvas: [3013, 3163], count: 1054}
+  pairs_with: 12
+  label_key: auto_pred-dapi-instance
+  segmentation_type: instance
+reasons:
+- "url: annotations_new.tsv, the deposit's annotation list (25,592 rows; columns Files = the mask, Annotation Type, source_image = the channel TIFF it belongs to): the files lie in a folder per sex, week, animal, section, side, level and channel and a directory glob does not cross folders, so every array is chosen by `rows` over the list's cells"
+- "column source_image for the images and column Files for their masks, with the same rows (and drop) on both arrays of a pair, so that they hold the same rows in the same order. An image is named by up to 5 rows, one per kind of mask, so each raw is chosen through one kind of mask (the pattern over Files) and an image with several kinds of mask is in several raws. The patterns are the kinds the snippet's error lists for a binding without rows, each with its extension, which leaves out the Thumbs.db row of nf_pred/masks"
+- "bound: the kinds whose masks the record describes and whose images the deposit holds. Confocal (1024 x 1024): fabp7_pred, iba1_pred, nf_pred (deepflash2 and thresholding masks) and nf_cellpose (Cellpose ids), 193 rows each. Apotome: nf_pred 2080, nf_cellpose 1054, gfap_pred 1026, iba1_pred 1513, ib4_pred 1054, ib4_cellpose 1054, atf3_pred 979, gs_pred 487, dapi_pred 1054. Every image and mask of these rows is in the deposit's file lists (metadata_apotome_new.json, metadata_confocalnew.json, read whole)"
+- "not bound: *_pred/uncertainties (uncertainty maps, 0..255, not labels); nf_npa/masks ('deep learning + dilation'), nf_tissue/masks and atf3all_new_pred, atf3all_new_cellpose (what they mark against nf_pred and atf3_pred is not in the record; they read with the same params, binary for the PNGs); atf3_all_pred and aft3_all_cellpose/instance_labels (2,943 rows: their source_image folders atf3_all/ and aft3_all/ are not in the deposit); iba1_pred/masks/*.tif (513 bilevel TIFFs of images whose .png mask is bound); the 6 loose files of one L5 folder and Thumbs.db; the raw CZI and OIB files (not in this list, another format)"
+- "canvas: the Apotome tiles differ in size (83 shapes in nf_pred, 551 x 687 to 3013 x 3163; record shape_varies true), each at the origin of its plane and 0 beyond it. Each canvas is the one the snippet's error names for the kind's masks opened without a canvas, measured from every mask's header: nf_pred, ib4_pred [3013, 3163]; iba1_pred, gs_pred [3013, 3127]; gfap_pred [3013, 2545]; atf3_pred [3013, 3127] (with the 980 atf3all_new_pred masks of the same images, which cover the two images whose atf3_pred mask is empty); dapi_pred [3013, 3163]. nf_cellpose and ib4_cellpose take the canvas of nf_pred and ib4_pred: their rows name a subset of the same images (list compared offline), and grid holds each mask to its image's shape. Confocal: all 193 masks of each kind are 1024 x 1024 by their headers, the record's shape"
+- "grid source_image on every label: each mask plane read is checked against the height and width of its image's header, so a mask of another shape than its tile raises instead of lying at the same origin"
+- "binary true on the *_pred/masks labels: grey PNGs of two values at differing bit depths, 8-bit 0/255 (fabp7_pred, nf_pred, gfap_pred, ib4_pred, atf3_pred, gs_pred) and 1-bit 0/1 (Apotome iba1_pred all 1513; Confocal iba1_pred 96 of 193, the other 97 8-bit), read as 0 and 1; a sample that is neither raises. 470 masks sampled at random over all kinds held 0 and full scale only"
+- "no binary on nf_cellpose, ib4_cellpose (uint16 TIFF) and dapi_pred (int32 TIFFs named .png, known by their first bytes): instance ids as stored. smoke warns that label 12 is int32, not the record's uint16 or uint8: the record sampled no dapi mask"
+- "drop on the atf3_pred pair: the masks .../5W/2-GS_ATF3_Iba1/RC22/CL/L5/atf3_pred/masks/0005.png and 0006.png are empty files (0 bytes in the deposit's file list and on the host), found when the canvas was measured; count 979 = 981 - 2"
+- "count on every array pins the rows the list gives today"
+- "axes zyx, z = the chosen rows in the list's order (independent tiles, not a depth); uint16 images as stored. The TIFFs state no pixel size (XResolution 1/1, no unit), so voxel_size_nm is None; the record's 908 nm is from the BioStudies text and is the Apotome images'"
+- "label keys auto_pred-<marker>-<kind>: annotations.source automatic (deepflash2, Cellpose, thresholding); the class is the marker of the mask folder (fabp7, iba1, nf, gfap, ib4, atf3, gs, dapi); deepflash2 and threshold masks binary -> semantic / segmentation_type binary, Cellpose and dapi id masks -> instance"
+- "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

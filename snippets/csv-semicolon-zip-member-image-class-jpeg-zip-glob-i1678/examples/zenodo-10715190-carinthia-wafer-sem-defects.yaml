@@ -1,0 +1,57 @@
+record: zenodo-10715190-carinthia-wafer-sem-defects
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+# raw 0: the 4,591 SEM pictures, one grey JPEG per z plane, zyx (4591, 480, 480) uint8
+- snippet: jpeg-zip-glob
+  urls:
+  - https://zenodo.org/records/10715190/files/data.zip
+  params:
+    glob: data/images/*.jpg
+labels:
+# label 0: the defect class of each picture over its whole plane, zyx (4591, 480, 480) uint8, ids 1-6
+- snippet: csv-semicolon-zip-member-image-class-jpeg-zip-glob-i1678
+  urls:
+  - https://zenodo.org/records/10715190/files/data.zip
+  params:
+    glob: data/images/*.jpg
+    table: data/carinthia.csv
+    image_column: image_path
+    class_column: label
+    classes: [1, 2, 3, 4, 5, 6]
+  pairs_with: 0
+  label_key: unknown-defect-semantic
+  segmentation_type: semantic
+reasons:
+- 'raw (unchanged from the draft, which passes smoke alone): glob data/images/*.jpg anchored at the image folder
+  of data.zip (record technical.layout: 4591 .jpg under data/images); jpeg-zip-glob reads them as zyx
+  4591x480x480 uint8, the record''s 4591 grey 480x480 JPEGs'
+- 'label snippet csv-semicolon-zip-member-image-class-jpeg-zip-glob-i1678 in place of the draft''s
+  csv-image-class-jpeg-bmp-nested-zips-canvas-i1312, which splits tables on commas only: data/carinthia.csv is
+  semicolon separated (header image_path;file_name;label). Its url and glob are the raw''s, so its planes are the
+  raw''s planes: the same members sorted by name as strings, each filled with the class of its row; shape
+  [4591, 480, 480] uint8'
+- 'table data/carinthia.csv: the record''s only annotation (technical.arrays[1].path_pattern), a member of the
+  same zip, and the one member the snippet''s error offers as a table when table is left out'
+- 'delimiter left out: the snippet takes the semicolon from the header line, the only one of comma, semicolon,
+  tab and bar in it, and it gives 3 columns and every one of the 4591 rows 3 fields'
+- 'image_column image_path, not the draft''s file_name: the record''s alignment_notes say each row names one image
+  by image_path relative to the zip root (data/images/<uuid>.jpg), which is the whole member name, the stricter
+  of the two joins. Both give the same planes here (checked: all 4591 ids equal under either column); every one
+  of the 4591 members has exactly one row and every row a member'
+- 'class_column label: the record''s label column, one defect class 1-6 per picture, written as a number'
+- 'classes [1, 2, 3, 4, 5, 6]: the record''s own class ids in their order (technical.arrays[1].classes id 1-6), so
+  id = defect class number; these are exactly the six values the column holds. Pictures per id 1-6: 55, 8, 4008,
+  289, 4, 227; 0 does not occur. Class 6 is "no defect visible; SEM misaligned" per the record and keeps its
+  id rather than going to unlabelled, since the table states it as a class'
+- 'the draft''s order: path is dropped: this snippet has one plane order, jpeg-zip-glob''s (the glob''s matches
+  sorted by name as strings)'
+- 'the class is the picture''s, painted over every pixel of its plane (an image-level class, per the record''s
+  alignment_notes); it says nothing about where in the picture the defect is'
+- 'label_key unknown-defect-semantic (from the draft): annotations.source unknown -> unknown; the label marks the
+  defect class of each image -> defect; class ids -> semantic'
+- 'Not checked: that every picture is 480x480. Both snippets take the size from the first member (the label from
+  its JPEG frame header); the raw raises at read on a member of another size'
+- 'voxel size: both snippets report None (the JPEGs carry no calibration and the record found no pixel size)'
+- 'snippets_commit is the commit before this snippet''s own (a binding can''t name the commit that adds it); a
+  binding written by the worker names a commit that contains the snippet'

@@ -1,0 +1,264 @@
+record: idr0144-jawbone-bone-graft-histology-segmentation
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 4eeb4407746d5c572950431507c82335ec57ff2c
+raw:
+- snippet: tiff-tiled-http
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/imgs/F_40.ome.tiff
+  params: {}
+- snippet: tiff-tiled-http
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/imgs/F_41.ome.tiff
+  params: {}
+- snippet: tiff-tiled-http
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/imgs/F_42.ome.tiff
+  params: {}
+- snippet: tiff-tiled-http
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/imgs/F_43.ome.tiff
+  params: {}
+- snippet: tiff-tiled-http
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/imgs/F_44.ome.tiff
+  params: {}
+- snippet: tiff-tiled-http
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/imgs/F_45.ome.tiff
+  params: {}
+- snippet: tiff-tiled-http
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/imgs/F_46.ome.tiff
+  params: {}
+- snippet: tiff-tiled-http
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentE/PROCESSED/imgs/E_01.ome.tiff
+  params: {}
+labels:
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/masks/F_40.png
+  params:
+    class_ids: {0: 1, 128: 2, 255: 3}    # bone tissue, bone graft material, soft tissue
+  pairs_with: 0
+  label_key: auto_pred-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/masks/F_41.png
+  params:
+    class_ids: {0: 1, 128: 2, 255: 3}    # bone tissue, bone graft material, soft tissue
+  pairs_with: 1
+  label_key: auto_pred-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/masks/F_42.png
+  params:
+    class_ids: {0: 1, 128: 2, 255: 3}    # bone tissue, bone graft material, soft tissue
+  pairs_with: 2
+  label_key: auto_pred-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/masks/F_43.png
+  params:
+    class_ids: {0: 1, 128: 2, 255: 3}    # bone tissue, bone graft material, soft tissue
+  pairs_with: 3
+  label_key: auto_pred-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/masks/F_44.png
+  params:
+    class_ids: {0: 1, 128: 2, 255: 3}    # bone tissue, bone graft material, soft tissue
+  pairs_with: 4
+  label_key: auto_pred-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/masks/F_45.png
+  params:
+    class_ids: {0: 1, 128: 2, 255: 3}    # bone tissue, bone graft material, soft tissue
+  pairs_with: 5
+  label_key: auto_pred-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/masks/F_46.png
+  params:
+    class_ids: {0: 1, 128: 2, 255: 3}    # bone tissue, bone graft material, soft tissue
+  pairs_with: 6
+  label_key: auto_pred-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentE/PROCESSED/masks/E_01.png
+  params:
+    class_ids: {0: 1, 128: 2, 255: 3}    # bone tissue, bone graft material, soft tissue
+  pairs_with: 7
+  label_key: auto_pred-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/ground_truth/F_40.png
+  params:
+    class_ids: {64: 1, 128: 2, 191: 2, 192: 2, 255: 3}    # bone tissue, bone graft material (two greys), soft tissue
+  pairs_with: 0
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/ground_truth/F_41.png
+  params:
+    class_ids: {64: 1, 128: 2, 191: 2, 192: 2, 255: 3}    # bone tissue, bone graft material (two greys), soft tissue
+  pairs_with: 1
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/ground_truth/F_43.png
+  params:
+    class_ids: {64: 1, 128: 2, 191: 2, 192: 2, 255: 3}    # bone tissue, bone graft material (two greys), soft tissue
+  pairs_with: 3
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/ground_truth/F_44.png
+  params:
+    class_ids: {64: 1, 128: 2, 191: 2, 192: 2, 255: 3}    # bone tissue, bone graft material (two greys), soft tissue
+  pairs_with: 4
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/ground_truth/F_45.png
+  params:
+    class_ids: {64: 1, 128: 2, 191: 2, 192: 2, 255: 3}    # bone tissue, bone graft material (two greys), soft tissue
+  pairs_with: 5
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-grey-value-class-ids-i1711
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/ground_truth/F_46.png
+  params:
+    class_ids: {64: 1, 128: 2, 191: 2, 192: 2, 255: 3}    # bone tissue, bone graft material (two greys), soft tissue
+  pairs_with: 6
+  label_key: manual_gt-tissue-semantic
+  segmentation_type: semantic
+- snippet: png-image
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/roi/F_40.png
+  params:
+    samples: grey
+  pairs_with: 0
+  label_key: unknown-roi-semantic
+  segmentation_type: binary
+- snippet: png-image
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/roi/F_41.png
+  params:
+    samples: grey
+  pairs_with: 1
+  label_key: unknown-roi-semantic
+  segmentation_type: binary
+- snippet: png-image
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/roi/F_42.png
+  params:
+    samples: grey
+  pairs_with: 2
+  label_key: unknown-roi-semantic
+  segmentation_type: binary
+- snippet: png-image
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/roi/F_43.png
+  params:
+    samples: grey
+  pairs_with: 3
+  label_key: unknown-roi-semantic
+  segmentation_type: binary
+- snippet: png-image
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/roi/F_44.png
+  params:
+    samples: grey
+  pairs_with: 4
+  label_key: unknown-roi-semantic
+  segmentation_type: binary
+- snippet: png-image
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/roi/F_45.png
+  params:
+    samples: grey
+  pairs_with: 5
+  label_key: unknown-roi-semantic
+  segmentation_type: binary
+- snippet: png-image
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentF/PROCESSED/roi/F_46.png
+  params:
+    samples: grey
+  pairs_with: 6
+  label_key: unknown-roi-semantic
+  segmentation_type: binary
+- snippet: png-image
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0144-baskay-jawbone/20221019-Globus/idr0000-baskay-3drec/experimentE/PROCESSED/roi/E_01.png
+  params:
+    samples: grey
+  pairs_with: 7
+  label_key: unknown-roi-semantic
+  segmentation_type: binary
+reasons:
+- 'An 8-slide excerpt of the draft (F_40-F_46 and E_01, which cover every case: an AI map of each experiment, the six
+  bound expert maps, two image sizes among the F slides and a third in E_01). The other 60 slides bind the same way:
+  one raw, one PROCESSED/masks label with the same class_ids and one roi label per slide, by file stem.'
+- 'Labels of PROCESSED/masks and PROCESSED/ground_truth on png-grey-value-class-ids-i1711 instead of the draft''s
+  png-image: the files are 8-bit grey PNGs (colour type 0, IHDR + IDAT + IEND only) that store bone tissue as 0
+  (record classes; deposit table: 255 = soft tissue, 128 = bone graft material, 0 = bone tissue), which png-image
+  returns as stored, so the harness took about half of each map for unlabelled (fraction_nonzero 0.46 on F_40).
+  class_ids presents every class as a nonzero id, the same ids in both kinds of map: 1 bone tissue, 2 bone graft
+  material, 3 soft tissue. No pixel reads as 0: neither kind of map has an unlabelled value.'
+- 'class_ids of the AI maps, {0: 1, 128: 2, 255: 3}, from the record''s classes. All 8 bound maps were decoded whole and
+  hold exactly these three values (F_40: 0 on 5,159,681 pixels, 128 on 1,516,070, 255 on 15,033,049; E_01: 230,028,
+  156,752 and 11,114,788); a file with any other value raises at read.'
+- 'class_ids of the expert maps, {64: 1, 128: 2, 191: 2, 192: 2, 255: 3}, from the record''s classes: 64 bone tissue,
+  128 bone graft material, 192 bone graft material (light grey), 255 soft tissue. All six bound files hold 64, 128, 191
+  and 255 and none holds 192 (F_40: 5,333,154, 510,232, 1,039,844 and 14,825,570 pixels); 192 is the table''s value
+  for the light grey and stays listed, which costs nothing where it is absent. The two graft greys are one id because
+  the record names both bone graft material and the AI maps have one graft class: on F_40, F_43 and F_46 the AI map
+  says 128 on 91%, 90% and 89% of the expert 128 pixels and on 84%, 90% and 81% of the expert 191 pixels. A model
+  that needs the two greys apart binds them to two ids.'
+- 'The ids were checked between the two kinds of map: read through this binding, the AI map and the expert map of a
+  slide give the same id on 96.5% to 97.3% of the pixels (F_40 0.9652, F_41 0.9694, F_43 0.9657, F_44 0.9649, F_45
+  0.9726, F_46 0.9717), so stored 0 of the AI maps is the class the experts store as 64.'
+- 'Soft tissue (id 3) is also what both kinds of map hold outside the ROI: of the 6,903,802 pixels of F_40 where
+  roi/F_40.png is 0, the AI map is id 3 on 6,897,088 and the expert map on 6,896,721. The maps have no value for
+  outside the region, so a consumer that wants tissue classes only inside it masks with the roi label bound beside
+  them.'
+- 'Raw: PROCESSED/imgs/<S>.ome.tiff with tiff-tiled-http, one entry per slide because image sizes differ per slide
+  (record shape_varies: true; F_40 3 x 6784 x 3200, F_42 3 x 7232 x 3648, F_43 3 x 7232 x 3200, E_01 3 x 4992 x 2304),
+  from the draft. The originals experiment[EF]/[EF]_NN.ome.tiff are not bound: the record says they are not
+  pixel-aligned with the masks.'
+- 'Order: F_40 is raw 0 (the draft has E_01 first) so that harness smoke, which reads a patch of raw 0 and of its
+  labels, reads one AI map, one expert map and one ROI mask; E_01 is last.'
+- Pairing by file stem, per the record's alignment_notes (same stem across PROCESSED/imgs, masks, roi and
+  ground_truth). Every bound label has the height and width of its image (smoke compares them).
+- PROCESSED/masks are AI (U-Net) segmentation maps per the record, so auto_pred-tissue-semantic; ground_truth holds
+  expert QuPath annotations per the record and the deposit's table (columns 'Gound Truth File' and 'Segmentation
+  File'), so manual_gt-tissue-semantic (from the draft). annotations.source is mixed for the dataset, but the record
+  states the source per array, and the two keys must differ on one raw.
+- 'Class slug tissue: both maps mark three tissue classes (soft tissue, bone graft material, bone tissue) per the
+  record''s classes (from the draft).'
+- 'ground_truth/F_42.png is left out (from the draft): it is 3200 x 6784 while imgs/F_42.ome.tiff is 3 x 7232 x 3648
+  (earlier smoke error: label 63 yx [6784, 3200] does not match raw 63 cyx [3, 7232, 3648] outside c), and the deposit
+  gives no offset or scale to place it.'
+- 'ROI masks stay on png-image (from the draft): RGB PNGs with three identical samples (record: samples_identical
+  true), so samples: grey; 255 = ROI and 0 is outside it, binary; how they were made is not stated, so
+  unknown-roi-semantic. All 8 bound files hold 0 and 255 only.'
+- 'Voxel size: none of the three snippets reports one for these files (the processed OME-TIFFs carry no calibration,
+  a PNG states no pixel size); the record gives 970.136 nm in x and y from the follow-up paper.'
+- snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding
+  written by the worker names a commit that contains the snippet.

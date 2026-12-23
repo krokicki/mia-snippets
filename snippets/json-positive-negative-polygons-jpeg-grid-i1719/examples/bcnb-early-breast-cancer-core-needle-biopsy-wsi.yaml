@@ -1,0 +1,26 @@
+record: bcnb-early-breast-cancer-core-needle-biopsy-wsi
+record_commit: db43390a4b742ce8f2b7f547b7409406a49ca034
+snippets_commit: 8a4ee234d50003903e8ca1113412294ceddede1c
+raw:
+  - snippet: image-tiles-glob-i403
+    urls: ["https://drive.google.com/uc?export=download&id=1byCyTxY8vGuRtC0aBzvea3po95yYPNjO"]
+    params: {}
+labels:
+  - snippet: json-positive-negative-polygons-jpeg-grid-i1719
+    urls:
+      - "https://drive.google.com/uc?export=download&id=13FvR20dH1iw99sRmwtTpqmDvAUIpmstP"
+      - "https://drive.google.com/uc?export=download&id=1byCyTxY8vGuRtC0aBzvea3po95yYPNjO"
+    params: {}
+    pairs_with: 0
+    label_key: manual_gt-tumor_region-semantic
+    segmentation_type: binary
+reasons:
+  - "raw image-tiles-glob-i403, no params (the draft's choice): it reads one JPEG per plain URL told by its magic bytes (the Drive URL has no extension). The record says WSIs/*.jpg are baseline RGB JPEGs; 1.jpg (24,605,378 bytes) opens as cyx (3, 31001, 11486) uint8, the record's array (axes yxs, shape 31001 x 11486 x 3, uint8)"
+  - "labels json-positive-negative-polygons-jpeg-grid-i1719 instead of the draft's labelme-json-polygons-rectangles-i545, which fails on the file (a JSON file without a shapes list): 1.json is the authors' own layout, {positive: [{name, vertices}], negative: []}, with no image size. This snippet fills the polygons of one list on the grid of the JPEG's frame header, so the label's urls are the JSON and its JPEG, 1.json (id 13FvR20d...) and 1.jpg (id 1byCyTxY..., the raw's url); they are told apart by their first bytes, in either order. The label opens as yx (31001, 11486) uint8, the raw's y and x"
+  - "pairing: the WSIs folder page (embeddedfolderview?id=1PnZ1kND4bjnKaD6VxSdD7dZFB3upUke_, read through harness describe --text on 2026-12-20: 1058 <n>.jpg and 1058 <n>.json entries) gives these two file ids the titles 1.jpg and 1.json, and the record's alignment_notes say WSIs/<n>.json pairs with WSIs/<n>.jpg. Every vertex of 1.json lies inside the JPEG's grid (x 3104 to 5809 of 11486, y 10708 to 25717 of 31001); the snippet refuses a polygon that does not"
+  - "no params: list defaults to positive, the record's one class (id positive, tumor region). other_lists is not set because negative is an empty list in 1.json; were it not, the snippet would raise rather than leave it out or cut it out of the mask as holes (the deposit's README does not say what negative means)"
+  - "vertices are [x, y], x the column and y the row: 1.json's first polygon starts [3124, 25411] and 25411 exceeds the JPEG's width 11486, so the second number runs along the height; the record's alignment_notes say the same. Checked on the pixels: the mask of the whole plane holds 2,369,386 pixels against 2,369,360.5 for the sum of the seven outlines' areas, and drawn over the decoded slide each outline lies around a cluster of tumour cells in the tissue"
+  - "label_key manual_gt-tumor_region-semantic (the draft's): annotations.source manual -> manual_gt; record classes positive = tumor region -> tumor_region; filled polygons of one class are a mask of 0 and 1 (segmentation_type binary, kind semantic). The annotation is partial by the authors' statement, so 0 is tissue no polygon covers, not verified non-tumour; the seven polygons cover 0.67 % of the plane"
+  - "scope: only patient 1 (WSIs/1.jpg + 1.json) is bound, as in the draft; these are the only file URLs the record names. Slide sizes vary (record: shape_varies true), so every other slide is a raw and a label of its own, each label's urls its JSON and its JPEG. 51 more slides were opened through this snippet while testing (README): all read alike with negative empty, except that the plain uc?export=download URL of a JPEG too large for Drive's virus scan (1003.jpg, 130 MB) hands on an empty file, for the raw reader as for this one"
+  - "voxel size unknown: record voxel_size_nm null (JFIF density 1:1 without units; none found in the README, the BCNB page or the paper), and the JSON states none"
+  - "snippets_commit is the commit before this snippet's own (a binding cannot name the commit that adds it)"

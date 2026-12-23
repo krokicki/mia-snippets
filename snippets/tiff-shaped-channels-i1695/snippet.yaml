@@ -1,0 +1,10 @@
+name: tiff-shaped-channels-i1695
+spec_version: 1
+summary: One uncompressed TIFF at an http URL (classic or BigTIFF), written by tifffile with a shaped description whose axis before y and x is its channels (shape [1, 5, Y, X]), as cyx in the file's own dtype with size-1 axes dropped (yx for one channel, or with `channel`). The channels are a page each (5 pages 'YX' of 20 GB), the samples of one page stored as planes (one page 'SYX', a strip per sample) or its interleaved samples ('YXS'); the tags say which. A read takes only the rows it is asked for, of the channels it is asked for, by byte range from the strip table - never a page, a strip or the file whole - so a 256 x 256 patch of a 98 GB well image costs 51 MB and no more memory than its rows. Open reads the IFDs only and checks pages, samples and strips against the stated shape. Compressed, tiled, ImageJ and OME files are refused with what they hold.
+formats: [tiff]
+containers: [http]
+params:
+  channel: {type: int, required: false, doc: "0-based index, in file order (page order, or sample order within the one page), of the one channel to present; the array is then yx. Without it the array keeps every channel as cyx. The file names no channels: choose from the deposit's documents which stain a channel is. An index the file does not have raises an error that gives the number of channels and how they are stored; reason required in binding"}
+requires: [numpy, tifffile]
+tested_on: [s-biad3095-vis-seq-lmna-pten-cell-masks]
+supersedes: null

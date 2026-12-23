@@ -1,0 +1,100 @@
+record: osf-wb2cr-trackrefiner-bacillus-tracking-gt
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 8a4ee234d50003903e8ca1113412294ceddede1c
+raw:
+  # raw 0: Constrained_3, _T00.._T34, tyx (35, 1026, 762) uint16, 65 nm
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_constrained_3/Constrained_3_T00.tif
+    params: {frames: 35}
+  # raw 1: Constrained_4, _T00.._T34, tyx (35, 1026, 696) uint16, 65 nm
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_Constrained_4/Constrained_4_T00.tif
+    params: {frames: 35}
+  # raw 2: Unconstrained_1, _T00.._T70, tyx (71, 2048, 2048) uint16
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_unconstrained_1/Unconstrained_1_T00.tif
+    params: {frames: 71}
+  # raw 3: Unconstrained_2, _T00.._T22, tyx (23, 2048, 2048) uint16
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_unconstrained_2/Unconstrained_2_T00.tif
+    params: {frames: 23}
+  # raw 4: Unconstrained_3, _T00.._T35, tyx (36, 2048, 2048) uint16
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_unconstrained_3/Unconstrained_3_T00.tif
+    params: {frames: 36}
+labels:
+  # label 0: Constrained_3.GT.csv, 35,187 cells on 35 images, 2,151 tracks
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/09.GroundTruth/ground_truth_constrained_3/Constrained_3.GT.csv
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_constrained_3/Constrained_3_T00.tif
+    params: {frames: 35}
+    pairs_with: 0
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+  # label 1: Constrained_4.GT.csv, 34,571 cells on 35 images, 2,121 tracks
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/09.GroundTruth/ground_truth_constrained_4/Constrained_4.GT.csv
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_Constrained_4/Constrained_4_T00.tif
+    params: {frames: 35}
+    pairs_with: 1
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+  # label 2: unconstrained_1.GT.csv, 43,885 cells on 71 images, 4,791 tracks
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/09.GroundTruth/ground_truth_unconstrained_1/unconstrained_1.GT.csv
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_unconstrained_1/Unconstrained_1_T00.tif
+    params: {frames: 71}
+    pairs_with: 2
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+  # label 3: unconstrained_2.GT.csv, 7,910 cells on 23 images, 1,459 tracks
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/09.GroundTruth/ground_truth_unconstrained_2/unconstrained_2.GT.csv
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_unconstrained_2/Unconstrained_2_T00.tif
+    params: {frames: 23}
+    pairs_with: 3
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+  # label 4: unconstrained_3.GT.csv, 20,717 cells on 36 images, 3,698 tracks
+  - snippet: tiff-frame-urls-cellprofiler-track-csv-points-i1720
+    urls:
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/09.GroundTruth/ground_truth_unconstrained_3/unconstrained_3.GT.csv
+      - https://raw.githubusercontent.com/ingallslab/TrackRefiner/analysis/01.Raw_data/raw_images_unconstrained_3/Unconstrained_3_T00.tif
+    params: {frames: 36}
+    pairs_with: 4
+    label_key: manual_gt-cell-points
+    segmentation_type: instance
+reasons:
+- 'The record is 2D+t with one TIFF per frame: each series is bound whole as one tyx array, frame i being the file
+  with the i-th lowest _T number. The files are read from the GitHub analysis branch, where the record documents the
+  pairing of raw_images_<kind>_<n>/ with ground_truth_<kind>_<n>/; the folder and file names differ in case from
+  series to series (raw_images_constrained_3/Constrained_3_T00.tif, raw_images_Constrained_4/Constrained_4_T00.tif,
+  ground_truth_unconstrained_1/unconstrained_1.GT.csv) and are bound as the host serves them.'
+- 'frames: raw.githubusercontent.com has no directory listing, so each series is named by the url of its first
+  frame and its number of frames, and the snippet counts the _T number up (two digits). The counts are the
+  record''s (35, 35, 71, 23, 36); each file _T00 up to the last was answered by the host and the one after it
+  was not, and each table''s ImageNumber runs 1 to the same count, which the snippet checks at open.'
+- 'Five of the record''s eight series are bound. Constrained_1 and Constrained_2 are left out: their tables were
+  not made on the raw frames (their centres lie off the cells by a shift that changes from frame to frame, up to
+  12 rows and 9 columns in Constrained_1 and 8 rows in the first frames of Constrained_2: the jitter-removed
+  copies, whose folder the record does not name). Unconstrained_4 is left out: its frames (131, RGB in the OSF
+  zip) were not found under raw_images_unconstrained_4/ on GitHub, and the OSF zip redirects to a host the job
+  is not granted. Measurements in the snippet README.'
+- 'labels: each <Series>.GT.csv with the first frame url and frames of the raw it pairs with, so both arrays
+  have the same frames. Points, one pixel per cell and frame at its Location_Center (tyx uint32); ids left at
+  the default track: the id of a cell from its birth to its division, followed through
+  TrackObjects_ParentImageNumber_50 / TrackObjects_ParentObjectNumber_50, so an id follows a cell through t.'
+- 'label_key manual_gt-cell-points, segmentation_type instance: the record calls the tables tracking ground
+  truth (encoding tracks-table), and each point holds a track id, not a class.'
+- 'voxel size: Constrained_3 and Constrained_4 state 153846.153 pixels per centimetre in their TIFF headers
+  (65 nm), which the snippet reports; the Unconstrained frames state none (0 per centimetre) and report None.
+  The record gives no voxel size.'

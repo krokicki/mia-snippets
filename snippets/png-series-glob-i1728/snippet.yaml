@@ -1,0 +1,10 @@
+name: png-series-glob-i1728
+spec_version: 1
+summary: A numbered series of grey PNG files (bit depth 8 or 16) over HTTP, one file per z plane, as zyx with the stored values unchanged (each url a file or a `<dir>/::<glob>` over one folder's index, files in number order, urls concatenated in order; access plane), for a host that drops and cuts connections over a pass of hundreds of files and that states some files shorter than they are. It presents exactly what png-series-glob-i677 presents and reads it the same way - requests that fail in transit (timeouts, dropped connections, a server that disconnects, proxy or gateway errors, 5xx, 429, 408, a body shorter than the file's size) are tried 8 times over three minutes, for the directory index and for each file, and every file is walked chunk by chunk (to its IEND, every CRC) before it is decoded. In addition it reads a plane whose file the host stated short (ftp.ebi.ac.uk answers a size request for some files from a copy cut at 4096 bytes, and io keeps the size a job first hears) - bytes that end before a chunk the file announces are asked for again, 8 asks over three minutes, each under a spelling of the url (`<url>#ask=<n>`, the same request to the host) whose size io asks anew, and each answer is checked alike. Only a file short on every ask raises ShortFile, with the url and the bytes that came each time.
+formats: [png]
+containers: [http]
+params:
+  count: {type: int, required: false, doc: "the number of files (z planes) the urls must stand for, from a complete listing (`harness list <glob url>`, or the count of the raw series the array pairs with). Open fails on another number and says how many files it found, the first and last of them and which numbers no file carries, so a changed listing is noticed instead of shifting z. Without it the count is whatever the globs match; reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [empiar-13356-human-liver-vem]
+supersedes: png-series-glob-i677

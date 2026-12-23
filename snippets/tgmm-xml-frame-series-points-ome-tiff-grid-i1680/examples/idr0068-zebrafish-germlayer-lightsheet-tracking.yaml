@@ -1,0 +1,79 @@
+record: idr0068-zebrafish-germlayer-lightsheet-tracking
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+- snippet: ome-tiff-time-series-i1290
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0068-shah-zebrafishlightsheet/20211117-ometiff/image.ome.tiff
+  params: {}
+labels:
+- snippet: tgmm-xml-frame-series-points-ome-tiff-grid-i1680
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0068-shah-zebrafishlightsheet/20211129-ftp/endoderm/::GMEMfinalResult_frame*.xml
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0068-shah-zebrafishlightsheet/20211117-ometiff/image.ome.tiff
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-endoderm_nucleus-points
+  segmentation_type: instance
+- snippet: tgmm-xml-frame-series-points-ome-tiff-grid-i1680
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0068-shah-zebrafishlightsheet/20211129-ftp/mesendoderm/::GMEMfinalResult_frame*.xml
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0068-shah-zebrafishlightsheet/20211117-ometiff/image.ome.tiff
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-mesendoderm_nucleus-points
+  segmentation_type: instance
+- snippet: tgmm-xml-frame-series-points-ome-tiff-grid-i1680
+  urls:
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0068-shah-zebrafishlightsheet/20211129-ftp/epiblast/::GMEMfinalResult_frame*.xml
+  - https://ftp.ebi.ac.uk/pub/databases/IDR/idr0068-shah-zebrafishlightsheet/20211117-ometiff/image.ome.tiff
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-epiblast_nucleus-points
+  segmentation_type: instance
+reasons:
+- 'raw: unchanged from the draft. Record dimensionality 3D+t, 420 timepoints, 3 channels. The single OME-TIFF
+  20211117-ometiff/image.ome.tiff holds every frame (BigTIFF, OME DimensionOrder XYZCT, SizeT 420, SizeC 3,
+  SizeZ/Y/X 658, uint16, LZW tiled), so it is bound whole with ome-tiff-time-series-i1290; smoke gives raw shape
+  [420, 3, 658, 658, 658]. The per-timepoint TIFF copies (20191030-converted, 20190913-ftp) are the same data and
+  are not bound.'
+- 'labels with tgmm-xml-frame-series-points-ome-tiff-grid-i1680: one label per germ layer, each the glob of the
+  layer''s 420 TGMM documents (<layer>/::GMEMfinalResult_frame*.xml) plus the raw''s own url, of which the snippet
+  reads only the first page''s tags and the OME-XML, so the label is tzyx [420, 658, 658, 658] on the raw''s frames
+  and grid. No document is read at open; a frame''s document is read when that frame is read.'
+- 'order of the frames: the number in each document''s name, compared as a number; document n is frame n, the
+  OME-TIFF''s T index n (record alignment_notes: frameNNNN.xml <-> tpNNNN, both 0000-0419; the OME-TIFF is the
+  per-timepoint stacks in order: its planes t=0, c=0, z=100 and z=329 equal pages 100 and 329 of tp0000_c000).
+  Measured on the pixels of timepoints 100 and 300 (3x3x3 mean of channel 2 at the marked voxels, in sd above the
+  stack''s mean): the epiblast nuclei of frame 100 on timepoint 100 +6.59, those of frames 99, 101 and 105 +4.78,
+  +4.57 and +2.94; frame 300 on timepoint 300 +4.26, frames 299, 301 and 305 +3.88, +3.81 and +2.59.'
+- 'm_order left at its default xyz, measured and not taken over from tgmm-xml-points-tiff-stack-krokicki-126: on
+  this dataset the first number of m is the column, the second the row, the third the plane. Channel 2 of
+  timepoint 100 at the marked voxels: endoderm +3.70, mesendoderm +5.72, epiblast +6.59 sd; read as row, column,
+  plane (yxz, what was measured on idr0051) +1.67, +1.38, +1.15, and every other order at most +2.64; mirroring
+  an axis loses the signal (+0.68 to +2.56); random voxels of the box the nuclei span +0.54 to +0.66. The grid is
+  a 658 cube, so the bounds do not show an exchange; the pixels do. One voxel off is lower on every axis for the
+  two large layers and the intensity-weighted centroid of the raw around the marked voxels is within 0.03 voxels
+  of m, so m counts from 0 and rounds to the nearest. Timepoint 300 agrees (+3.21, +4.74, +4.26 against +1.33,
+  +1.49, +1.12).'
+- 'values: a marked voxel holds the element''s 1-based position in its frame''s document (id + 1 in every document
+  of this dataset), not a track: the same nucleus has another number in the next frame, and parent and lineage
+  stay in the documents. Elements with nu, beta and alpha 0 (19 in 18 endoderm frames, written with m "-1 1 1",
+  outside the grid, never a parent in the next frame) are Gaussians fitted to nothing and are left out by the
+  snippet. No document of the three layers is without elements.'
+- 'all 1260 documents were read through the snippet on this grid: endoderm 222,052 nuclei (21 to 939 a frame),
+  mesendoderm 1,997,540 (2 to 6860), epiblast 1,840,125 (3412 to 6306); none refused, every centroid inside the
+  grid, every scale 1 1 1.'
+- 'no radius: a document states a centroid; a point is one voxel.'
+- 'label_key: annotations.source automatic -> auto_pred; class from the folder names (endoderm, mesendoderm,
+  epiblast) and the record''s ''TGMM nuclei XML'' -> <layer>_nucleus, one key per layer so the three labels of
+  the one raw do not share a name; centroids -> points. segmentation_type instance: one number per tracked
+  nucleus of a frame. 0 means no tracked centroid of that layer here, not no nucleus.'
+- 'each label pairs with the whole raw (pairs_with 0): which channel a layer was tracked on is not stated in the
+  files. Measured at timepoint 100 on channels 0 / 1 / 2: endoderm +1.99 / +3.32 / +3.70, mesendoderm +1.43 /
+  +4.26 / +5.72, epiblast +1.31 / +0.49 / +6.59 sd.'
+- 'the zipped copies (endoderm.zip, mesendoderm.zip, epiblast.zip) hold the same 420 names per layer and are not
+  bound; the cell-track CSV (20191001-ftp/sample-1/sample-1-cell-tracks.csv) is not bound: the record says its
+  coordinates are centred on the embryo, offset from the voxel grid, with no offset stated.'
+- 'the label dtype warning is expected: the record gives the documents'' dtype as ''unknown''; the painted numbers
+  are uint32.'

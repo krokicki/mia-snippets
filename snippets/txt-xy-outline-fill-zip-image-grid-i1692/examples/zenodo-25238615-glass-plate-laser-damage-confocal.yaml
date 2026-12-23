@@ -1,0 +1,33 @@
+record: zenodo-25238615-glass-plate-laser-damage-confocal
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+  # the 97 confocal images of SD_Dataset.zip, 905 x 1206, as the draft bound them
+  - snippet: png-bmp-zip-mat5-control-points-krokicki-245
+    urls: ["https://zenodo.org/records/25238615/files/SD_Dataset.zip"]
+    params: {images: "SD_Dataset/Images_SD_Dataset/*.bmp", count: 97}
+labels:
+  - snippet: txt-xy-outline-fill-zip-image-grid-i1692
+    urls: ["https://zenodo.org/records/25238615/files/SD_Dataset.zip"]
+    params: {images: "SD_Dataset/Images_SD_Dataset/*.bmp", outlines: "SD_Dataset/Labels_ExtendedDamageArea/*.txt"}
+    pairs_with: 0
+    label_key: unknown-extended_damage_area-semantic
+    segmentation_type: binary
+  - snippet: txt-xy-outline-fill-zip-image-grid-i1692
+    urls: ["https://zenodo.org/records/25238615/files/SD_Dataset.zip"]
+    params: {images: "SD_Dataset/Images_SD_Dataset/*.bmp", outlines: "SD_Dataset/Labels_RingDamageArea/*.txt", origin: 0}
+    pairs_with: 0
+    label_key: unknown-ring_damage_area-semantic
+    segmentation_type: binary
+reasons:
+  - "raw: as the draft. The 97 uncompressed 32-bit BMP members of SD_Dataset.zip (record technical.arrays: BGRA, 905 x 1206); png-bmp-zip-mat5-control-points-krokicki-245 reads 32-bit BMP zip members as zcyx and drops the unused fourth byte (0 in the three images looked at here); count 97 from the record's listing"
+  - "labels: txt-xy-outline-fill-zip-image-grid-i1692 instead of the draft's txt-class-xy-points-planes-i732, which reads 'class x y' point tables and failed on these files. Each label file is one outline of its image as 'x y' lines; the new snippet fills it on the image's grid, one plane per image. Urls are the zip and the patterns go in params, as in the raw; the draft's urls named the one sampled file"
+  - "images in both labels is the raw's pattern: the label's planes are then the raw's (member names sorted as strings: 100, 10, 11, ...), each holding the outline of the file whose name begins with the image's number (README of the record: 'The first number before the _ corresponds to the image number and the associated label-id'). All 97 images have one file in each set"
+  - "what the files are, checked by the snippet at open on all 194: the extended set's files are pixel-by-pixel traces (552 to 2894 points, every step and the closing one to a neighbouring pixel), so each is one closed outline; the ring set's files are polygon corners (40 to 158, steps of 3 to 242 pixels, closed over 13 to 43), each read as one polygon closed from the last corner to the first. None crosses itself. That each ring file is one filled outline is also what the record's own downscaled copies say: the full-size fills reduced to the 190 x 253 grid of SD_Dataset_scaled/01 match the fills of that level's traced outlines with a median IoU of 0.99 (extended) and 0.99 (ring), minimum 0.97"
+  - "origin 0 for the ring set: its own files have x from 1 to 1194 and y from 10 to 904, neither a 0 nor a 1206 or 905, so they alone do not say whether the first pixel is 0 or 1 and the snippet asks. The extended set of the same images, under the same file names, opens without the param: it has x = 0 in images 11 and 59. The record's downscaled copies of both sets (24 sets in SD_Dataset_scaled.zip and SD_RC_Dataset.zip) all reach 0 and size - 1 and never the size. The two readings differ by one pixel (0.21 um)"
+  - "x is the column and y the row counted from the top of the picture as the raw presents it (the BMPs store the bottom row first and the raw reader turns them): the outlines drawn over images 10, 11 and 65 follow the crater rim and the spalled shell, and mirrored in y they do not"
+  - "label keys and segmentation_type as the draft: annotations.source unknown, classes 'extended damage area' and 'ring damage area' from the record's arrays, one filled region per image -> binary (1 inside the outline and on it). The two labels overlap, the ring area lying within the extended one (a median of 0.5 % of its pixels outside), so they are two arrays and not two ids of one"
+  - "not bound: the downscaled copies (SD_Dataset_scaled.zip, 11 levels of 17 x 23 to 190 x 253 pixels, and SD_RC_Dataset.zip, 43 x 58), which are the same 97 images reduced, and the unannotated JPEGs of D1 to D3 and Low_SD_Dataset. The snippet opens and reads all 24 label sets of the copies (PNG headers, no origin needed); a human who wants them binds each level's folder beside its images"
+  - "voxel size: both readers report None (the BMP header's pixels-per-metre fields are 0 and the text files hold pixels); 210 nm in x and y is the record's, from the README"
+  - "the label dtype warnings are expected: the record gives the text files' dtype as unknown; the label is uint8"
+  - "snippets_commit is the commit before this snippet's own (a binding can't name the commit that adds it); a binding written by the worker names a commit that contains the snippet"

@@ -1,0 +1,10 @@
+name: tiff-imagej-hyperstack-repeat-zip-member-i1705
+spec_version: 1
+summary: "One ImageJ hyperstack TIFF (a zip member or a plain URL) at one index of its T axis, for a record without time: a stack that was acquired several times over and saved with the repeats as ImageJ frames (TZCYX, T = repeats) is presented one repeat per array (`repeat`, the file's own 0-based T index) as zcyx (TZYX as zyx, TCYX as cyx), so the one zyx label of the stack pairs with each repeat. A file without a T axis longer than 1 (the label, a ZCYX stack) is presented whole as it is, in the file's order of axes, and takes no `repeat`. Pages are those the ImageJ header states (page (t * slices + z) * channels + c); of a page stored raw only the rows a read covers are read, of one compressed in strips only the strips that hold them, and no page of another T index. A deflated zip member is fetched whole, once for all the repeats bound from it (access file). Voxel size from the ImageJ header (unit, spacing, X/YResolution) where it states a length. A time series is not for this reader: its T is an axis of the array (SPEC 2)."
+formats: [tiff]
+containers: [zip, http]
+params:
+  repeat: {type: int, required: false, doc: "0-based index on the file's T axis (ImageJ frames) of the one repeat to present; the array then has no T axis. Required when the file's T axis is longer than 1: without it open raises and names the file's axes, shape and the range (0..7), which is what to choose from; an index outside it raises with the same list. Bind one raw per index to use every repeat, each paired with the same label file. Must be left out for a file without a T axis longer than 1 (a label, a ZCYX stack): open raises and says so. That T counts repeats and not time comes from the record (dimensionality 3D, one label for all t); reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [mendeley-f6kk4364p4-3dfm-retinal-neuron-confocal]
+supersedes: null

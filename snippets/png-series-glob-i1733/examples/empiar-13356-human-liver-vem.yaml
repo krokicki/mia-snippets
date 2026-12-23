@@ -1,0 +1,116 @@
+record: empiar-13356-human-liver-vem
+record_commit: ec4ce7d267f92b83395fcc896feec398ae8ddbe6
+snippets_commit: bfa446f0af0afc39ae1408a06f5200bef060d396
+raw:
+- snippet: tiff-series-glob-checked-i584
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_raw_images/::*.tif
+  params:
+    count: 597
+labels:
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_bileduct_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-bile_duct-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_cellboundary_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-cell_boundary-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_cholangiocyte_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-cholangiocyte-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_endothelial_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-endothelial_cell-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_er_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-er-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_hepatocyte_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-hepatocyte-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_mito_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-mitochondria-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_nucleus_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_portalvein_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-portal_vein-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_sinusoid_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-sinusoid-semantic
+  segmentation_type: binary
+reasons:
+- 'raw: humanliver_raw_images/ lists 597 TIFFs humanliver_raw_000..596.tif (record data.n_items 597), one z plane
+  each; tiff-series-glob-checked-i584 reads the glob in number order as zyx (20000x20000 planes) and retries the
+  host''s 502s and dropped connections; count 597 pins the listing. Smoke shape [597, 20000, 20000].'
+- 'labels: the record names ten mask stacks (bile duct, cell boundary, cholangiocyte, endothelial cell, ER, hepatocyte,
+  mitochondria, nucleus, portal vein, sinusoid); the data directory holds one humanliver_<class>_mask/ folder for
+  each, with 8-bit grey PNGs _000.._596 of 20000x20000 (the snippet reads each file''s IHDR and refuses any other
+  kind), read as zyx with the stored values unchanged. count 597 pins each folder to the raw; smoke shapes all
+  [597, 20000, 20000].'
+- 'pairs_with 0: one raw; mask N is raw N by position in number order: both readers order their files by the number
+  in the name, and count 597 on both pins that.'
+- 'label_key: annotations.source is ''unknown'' -> provenance unknown; class from the record''s list and the folder
+  names; kind semantic because the masks are binary.'
+- 'segmentation_type binary: per-class mask stacks whose stored values are 0 and 255 only. Whole planes read this
+  round: cell_boundary z 107 and 108 (the central 1024x1024 is 0.2507 and 0.3328 nonzero, one id, 255),
+  portal_vein z 514 and 515, mitochondria z 73 and 74. For the classes not sampled, binary rests on the record''s
+  ''mask stacks'' and the identical layout.'
+- voxel size 8 x 8 x 55 nm is the record's imaging.voxel_size_nm; neither reader states one (voxel_size_nm is None
+  for both), and there is no axis override.
+- 'png-series-glob-i1733 and not png-series-glob-i1728, which it supersedes: ftp.ebi.ac.uk states some mask files
+  from a copy cut at 4096 bytes, for stretches of minutes at a time, and i1728 gives a file up after 8 asks within
+  215 s (stage job 156976792, after 5.9 h, on humanliver_cellboundary_mask_108.png; the file was whole on every
+  request of the next ten minutes). i1733 presents the same arrays with the same count and goes on asking, every
+  one to five minutes, for at least patience_s seconds before it raises ShortFile.'
+- 'patience_s is left at its default of 1800 s: the longest short stretch measured is 215 s and its real length is
+  not known, so the wait is several times what was seen; a stage that still meets ShortFile raises it in the binding.'

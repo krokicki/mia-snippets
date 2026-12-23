@@ -1,0 +1,216 @@
+record: zenodo-10277106-livecell-by-cell-type
+record_commit: b1f798dd904c3dc97c7ff6c02073313f5f994ea6
+snippets_commit: 61d781c03979fe3e4b0e664312008353d6d5faa4
+raw:
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/A172.zip::A172/*/input/*.tif
+  params:
+    pair:
+    - /input/
+    - /output/
+    count: 608
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/BT474.zip::BT474/*/input/*.tif
+  params:
+    pair:
+    - /input/
+    - /output/
+    count: 672
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/BV2.zip::BV2/*/input/*.tif
+  params:
+    pair:
+    - /input/
+    - /output/
+    count: 608
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/Huh7.zip::Huh7/*/input/*.tif
+  params:
+    pair:
+    - /input/
+    - /output/
+    count: 600
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/MCF7.zip::MCF7/*/input/*.tif
+  params:
+    pair:
+    - /input/
+    - /output/
+    count: 735
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/SHSY5Y.zip::SHSY5Y/*/input/*.tif
+  params:
+    pair:
+    - /input/
+    - /output/
+    count: 704
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/SKOV3.zip::SKOV3/*/input/*.tif
+  params:
+    pair:
+    - /input/
+    - /output/
+    count: 608
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/SkBr3.zip::SkBr3/*/input/*.tif
+  params:
+    pair:
+    - /input/
+    - /output/
+    count: 528
+    leave_out:
+    - empty
+    - unpaired
+labels:
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/A172.zip::A172/*/output/*.tif
+  params:
+    pair:
+    - /output/
+    - /input/
+    count: 608
+    components: true
+    dtype: uint16
+  pairs_with: 0
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/BT474.zip::BT474/*/output/*.tif
+  params:
+    pair:
+    - /output/
+    - /input/
+    count: 672
+    components: true
+    dtype: uint16
+  pairs_with: 1
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/BV2.zip::BV2/*/output/*.tif
+  params:
+    pair:
+    - /output/
+    - /input/
+    count: 608
+    components: true
+    dtype: uint16
+  pairs_with: 2
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/Huh7.zip::Huh7/*/output/*.tif
+  params:
+    pair:
+    - /output/
+    - /input/
+    count: 600
+    components: true
+    dtype: uint16
+  pairs_with: 3
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/MCF7.zip::MCF7/*/output/*.tif
+  params:
+    pair:
+    - /output/
+    - /input/
+    count: 735
+    components: true
+    dtype: uint16
+  pairs_with: 4
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/SHSY5Y.zip::SHSY5Y/*/output/*.tif
+  params:
+    pair:
+    - /output/
+    - /input/
+    count: 704
+    components: true
+    dtype: uint16
+  pairs_with: 5
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/SKOV3.zip::SKOV3/*/output/*.tif
+  params:
+    pair:
+    - /output/
+    - /input/
+    count: 608
+    components: true
+    dtype: uint16
+  pairs_with: 6
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+- snippet: tiff-grey-zip-glob-id-mask-components-i1685
+  urls:
+  - https://zenodo.org/records/10277106/files/SkBr3.zip::SkBr3/*/output/*.tif
+  params:
+    pair:
+    - /output/
+    - /input/
+    count: 528
+    components: true
+    dtype: uint16
+    leave_out:
+    - empty
+    - unpaired
+  pairs_with: 7
+  label_key: manual_gt-cell-instance
+  segmentation_type: instance
+reasons:
+- 'tiff-grey-zip-glob-id-mask-components-i1685 for all 16 arrays: single-page grey TIFF members of 8 zips (record
+  technical.arrays: yx 520x704), one independent 2D image per file, stacked one file per z plane, so z is the order
+  of the names, not depth; imaging.dimensionality is 2D, so no t axis is bound. One snippet for raws and labels
+  gives both one plane order.'
+- 'one raw and one label array per cell-type zip; the glob <CellType>/*/input/*.tif (labels: output) spans train
+  and test (record technical.layout.tree). No canvas param: the snippet takes height and width from the first file
+  (520x704) and a file of another size raises when read; record shape_varies false.'
+- 'pair [''/input/'', ''/output/''] on raws and the reverse on labels: the mask <CellType>/<split>/output/<name>.tif
+  pairs with the image <CellType>/<split>/input/<name>.tif under the same file name (record alignment_notes). Both
+  arrays are sorted by the url without that part, so plane k of a label is the same-named file of plane k of its
+  raw.'
+- 'count per zip = train + test from record technical.layout.tree: A172 608, BT474 672, BV2 608, Huh7 600, MCF7
+  735, SHSY5Y 704, SKOV3 608 (smoke reports these z), and SkBr3 528, its train pairs only (next reason).'
+- 'leave_out [empty, unpaired] on the SkBr3 raw and label: without it open fails with ''the urls choose 703 files:
+  162 of 0 bytes in the zip''s directory ...; 12 whose same-named file in the params.pair folder (''/output/'')
+  has 0 bytes ...; 1 without a same-named file ...: SkBr3/test/input/SkBr3_Phase_G3_1_00d00h00m_1.tif; 528 files
+  remain'', and on the label ''175 of 0 bytes''. All 175 SkBr3/test/output masks are 0-byte members, so SkBr3/test
+  has no readable pair, against the record''s 528/175 and ''5,238 of 5,238 matched''; the binding reads 5,063 pairs.
+  The other seven zips have no empty or unpaired file (open passes without leave_out).'
+- 'components: true on every label: the stored values are not one id per cell. The train/output folders mix 8- and
+  16-bit masks (zip directory: 366,336 or 732,416 bytes; e.g. A172 388 of 8 bits and 68 of 16), against the record''s
+  uint16; the 8-bit masks use all of 1..255 for more cells than that (SkBr3 z 308: 255 values in 352 components,
+  346 of them of 50 pixels or more; A172 z 300: 255 in 521), and 16-bit masks of crowded pictures repeat values
+  too (SHSY5Y z 410: 496 values in 960 components). With components each 4-connected component of one stored value
+  has its own id per plane; harness describe --binding --planes 6 then reports one_component_ids == ids on all 48
+  planes it measures.'
+- 'dtype: uint16 on every label: the type of the component ids, the record''s dtype for the masks. The most components
+  measured on a plane is 7,348 (SKOV3 z 354); a plane with more than 65,535 raises when read, nothing wraps. Raws
+  need no dtype: every picture read is uint8, as the record says.'
+- 'Limits of the label, from the snippet''s README: a cell whose id was a multiple of 256 in an 8-bit mask is stored
+  as 0 and is missing; cells that touch and share a stored value are one instance; and masks of crowded pictures
+  store other values in thin regions along the borders of touching cells, each of which is a tiny instance (SKOV3
+  z 354: 7,348 components, 235 of 50 pixels or more, half of them single pixels). A consumer that wants cells only
+  filters by size.'
+- 'label_key manual_gt-cell-instance, segmentation_type instance: annotations.source manual, the masks mark cells,
+  record encoding instance-ids.'
