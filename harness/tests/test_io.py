@@ -863,6 +863,22 @@ def test_a_kept_block_of_another_length_is_no_block_and_is_asked_for_again(serve
     assert second.bytes_fetched == 2 * BLOCK and second.bytes_kept == BLOCK
 
 
+def test_the_blocks_of_a_staged_dataset_are_removed_and_nothing_else_of_their_directory(server, make_io, tmp_path):
+    server.files["/d.bin"] = DATA
+    second_job(make_io, tmp_path, "first").open(server.url("/d.bin")).read(BLOCK)
+    kept = tmp_path / "kept"
+    (kept / "notes.txt").write_text("not a block")
+    (kept / "theirs").mkdir()
+    io_module.drop_blocks(kept)
+    assert sorted(path.name for path in kept.iterdir()) == ["notes.txt", "theirs"]
+    (kept / "notes.txt").unlink()
+    (kept / "theirs").rmdir()
+    second_job(make_io, tmp_path, "second").open(server.url("/d.bin")).read(BLOCK)
+    io_module.drop_blocks(kept)
+    assert not kept.exists()
+    io_module.drop_blocks(kept)                     # a directory no job wrote to
+
+
 def test_a_403_twice_is_final(server, make_io, sleeps, tmp_path):
     io, f = opened(server, make_io)
     server.fail, server.fail_mode = 2, "403"

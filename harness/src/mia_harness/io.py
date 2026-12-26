@@ -11,6 +11,7 @@ import json
 import math
 import os
 import re
+import shutil
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -759,6 +760,18 @@ def _index_names(html: str) -> list[str]:
 def _write(path: Path, chunks: Iterator[bytes]) -> None:
     with open(path, "wb") as fh:
         fh.writelines(chunks)
+
+
+def drop_blocks(blocks: Path) -> None:
+    """Remove the blocks kept under `blocks`, the directories `_key` names, and `blocks` itself once it is empty:
+    whatever else the directory holds is not the harness's."""
+    for kept in blocks.iterdir() if blocks.is_dir() else ():
+        if kept.is_dir() and re.fullmatch(r"[0-9a-f]{64}", kept.name):
+            shutil.rmtree(kept, ignore_errors=True)
+    try:
+        blocks.rmdir()
+    except OSError:
+        pass
 
 
 def _key(url: str, validators: dict) -> str:
