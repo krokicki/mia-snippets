@@ -11,6 +11,7 @@ import json
 import math
 import os
 import re
+import shutil
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -35,8 +36,9 @@ MAX_REDIRECTS = 10
 DRAIN = 1 << 16          # an answer's unread body is read up to this far when it ends, so that its connection is kept
 HEAD_REFUSED = (400, 403, 404, 405)   # what a host answers a HEAD it does not take, though it serves the file to a GET
 GLOB_CHARS = "*?["
-# seconds before each further attempt of a request a server dropped: EBI drops in bursts longer than the first three
-RETRY_WAIT = (1.0, 4.0, 16.0, 60.0, 60.0)
+# seconds before each further attempt of a request a server dropped, 28 minutes in all: hosts fail in bursts, and
+# a job that waits one out keeps what it read. In an outage a request is sent once every five minutes.
+RETRY_WAIT = (1.0, 4.0, 16.0, 60.0, 120.0, 300.0, 300.0, 300.0, 300.0, 300.0)
 REPEAT_WAIT = 16.0       # seconds before the one repeat of a 4xx that names no wait
 RATE_RESERVE = 8         # requests left in a host's rate limit window at which a job waits for the window's reset
 RATE_WAIT_MAX = 120.0    # the longest one wait for a rate limit, whatever the server asks for
@@ -67,6 +69,11 @@ class IO:
         # none set, nothing is said of the deployment and the HTTP library's own goes out
         self.agent = "".join(char for char in user_agent if " " <= char <= "~").strip() or None
         self._request = threading.local()        # `failures`: this thread's request's failed attempts
+        # where blocks outlast the job, for a later attempt at the same work (`stage --blocks`); None: every block
+        # is the job's own, under its staging directory
+        self.blocks_dir: Path | None = None
+        self.bytes_kept = 0                      # of bytes_fetched, what was read from blocks an earlier job kept
+        self._counted: set[tuple[Path, int]] = set()   # the blocks (directory, number) this job counted to its cap
 
     def close(self) -> None:
         try:
@@ -248,14 +255,16 @@ class IO:
         2. An answer that names a wait (a Retry-After above 0, on any status of 400 or more; for a 429 also
            X-RateLimit-Reset), or a 429 (Zenodo's rate limit is per address, so every job of a deployment shares
            it), is asked again after the wait it names, at least 1 second and at most RATE_WAIT_MAX each, and
-           RATE_PATIENCE seconds in all; a 429 that names no wait backs off by RETRY_WAIT, its last value
-           repeated, within the same patience.
+           RATE_PATIENCE seconds in all; a 429 that names no wait backs off by RETRY_WAIT, no wait longer than
+           RATE_WAIT_MAX, within the same patience.
         3. Any other 4xx is asked once more after REPEAT_WAIT, and is final at its second.
         4. A 5xx, a dropped connection, a timeout or a body cut short (EBI does all of these, to about one request
            in seven, often several in a row) is asked again after each RETRY_WAIT in turn, then is final.
         Anything else (the cap, a host, Range ignored) is final. The repeat of rule 3, the waits of rule 4 and the
         patience of rule 2 are the request's own, used up over all its attempts in whatever order they fail.
-        When it ends, each failed attempt is counted once more as recovered (served) or final (not)."""
+        When it ends, each failed attempt is counted once more as recovered (served) or final (not). A request
+        that is given up under rule 2 or 4 with a last attempt the host never served is marked on its error
+        (`unserved`): the host and the outcome the meter counted."""
         # ponytail: the whole request again, not a resume; what is lost is one piece at most (PIECE)
         outer, failures = getattr(self._request, "failures", None), []
         self._request.failures = failures
@@ -277,9 +286,11 @@ class IO:
                         named = _until(headers.get("retry-after")) or (
                             _until(headers.get("x-ratelimit-reset")) if status == 429 else 0.0)
                     if status == 429 or named:
-                        pause, asked = named or RETRY_WAIT[min(refusals, len(RETRY_WAIT) - 1)], bool(named)
+                        backoff = min(RETRY_WAIT[min(refusals, len(RETRY_WAIT) - 1)], RATE_WAIT_MAX)
+                        pause, asked = named or backoff, bool(named)
                         refusals, waited = refusals + 1, waited + pause
                         if waited > RATE_PATIENCE:
+                            _mark_unserved(e, failures[seen:])
                             raise
                     elif status is not None and status < 500:
                         if repeated:
@@ -288,6 +299,7 @@ class IO:
                     else:
                         pause = next(waits, None)
                         if pause is None:
+                            _mark_unserved(e, failures[seen:])
                             raise
                     if len(failures) > seen:   # a failure that was no attempt (a local OSError) counts no wait
                         self.meter.waited(failures[-1][0], pause, asked)
@@ -508,36 +520,62 @@ class IO:
             return b"".join(self._bytes(url, start, end))
         d = self._blocks(url)
         first, last = start // BLOCK, (end - 1) // BLOCK
-        missing = [i for i in range(first, last + 1) if not (d / str(i)).is_file()]
-        self._afford(url, sum(min(size, (i + 1) * BLOCK) - i * BLOCK for i in missing))
-        if missing:
+        # a block another thread counted and has not written yet is asked for again, as one that is absent
+        new = [i for i in range(first, last + 1) if (d, i) not in self._counted or not self._held(url, i)]
+        self._afford(url, sum(min(size, (i + 1) * BLOCK) - i * BLOCK for i in new))
+        if new:
             d.mkdir(parents=True, exist_ok=True)   # a piece that fails for good fails the read; the others' blocks stay
-            self._together(lambda piece: self._keep(url, piece), _pieces(missing))
+            self._together(lambda piece: self._keep(url, piece), _pieces(new))
         data = b"".join((d / str(i)).read_bytes() for i in range(first, last + 1))
         return data[start - first * BLOCK:end - first * BLOCK]
 
     def _blocks(self, url: str) -> Path:
-        """Where the job keeps the blocks of url, under the file's validators."""
-        return self.staging_dir / "blocks" / _key(url, self._head(url))
+        """Where the blocks of url are, under the file's validators: in the job's staging directory, or where
+        blocks outlast the job (`blocks_dir`) for a file whose host named a version of it, an ETag or a
+        Last-Modified. Without either a file of the same size could take its place between two jobs, and what
+        the second writes would hold blocks of both; such a file's blocks are the job's own."""
+        head = self._head(url)
+        lasting = self.blocks_dir is not None and (head.get("etag") or head.get("last_modified"))
+        return (self.blocks_dir if lasting else self.staging_dir / "blocks") / _key(url, head)
+
+    def _held(self, url: str, i: int) -> bool:
+        """Whether block i of url is on disk whole: a file of another length than the block's is no block."""
+        try:
+            return (self._blocks(url) / str(i)).stat().st_size == min(self._size(url), (i + 1) * BLOCK) - i * BLOCK
+        except OSError:
+            return False
 
     def _keep(self, url: str, piece: list[int]) -> None:
-        """One request for a run of adjacent blocks of url, each then kept in the job's block cache."""
+        """A run of adjacent blocks of url that this job has not counted yet: those an earlier job kept are
+        counted toward the byte cap as fetched bytes are (`bytes_kept`: a job that is run again ends its reads
+        where the first would have), the others are asked for, one request for each run of them, and kept."""
         d, size = self._blocks(url), self._size(url)
-        data = self._retry(lambda: b"".join(self._get(url, piece[0] * BLOCK, min(size, (piece[-1] + 1) * BLOCK))))
-        for i in piece:
-            tmp = d / f".{i}.tmp"
-            tmp.write_bytes(data[(i - piece[0]) * BLOCK:(i - piece[0] + 1) * BLOCK])
-            os.replace(tmp, d / str(i))
+        held = [i for i in piece if self._held(url, i)]
+        with self._counting:
+            for i in held:
+                if (d, i) not in self._counted:
+                    self._counted.add((d, i))
+                    length = min(size, (i + 1) * BLOCK) - i * BLOCK
+                    self.bytes_fetched, self.bytes_kept = self.bytes_fetched + length, self.bytes_kept + length
+        for run in _pieces([i for i in piece if i not in held]):
+            data = self._retry(lambda: b"".join(self._get(url, run[0] * BLOCK, min(size, (run[-1] + 1) * BLOCK))))
+            with self._counting:   # before a block is on disk: another thread never takes it for an earlier job's
+                self._counted.update((d, i) for i in run)
+            for i in run:
+                tmp = d / f".{i}.tmp"
+                tmp.write_bytes(data[(i - run[0]) * BLOCK:(i - run[0] + 1) * BLOCK])
+                os.replace(tmp, d / str(i))
 
     def read_many(self, reads: list[str | tuple[str, int, int]]) -> list[bytes | None]:
         """Several reads at once, answered in the order asked: each a url (the whole file) or (url, start, end),
         its bytes [start, end). None for a file its host says is not there (404, 410): a chunk that was never
         written. The reads share the job's PARALLEL connections, its byte cap and its meter.
 
-        A batch is turned into the distinct 1 MiB blocks the job does not hold: reads that overlap or lie in one
-        block are one fetch, and a block that is held costs nothing. The requests (runs of adjacent blocks, PIECE
-        at most) are admitted in order while they fit under the cap; one that does not fit and those after it are
-        not started, and the call then raises BudgetExceeded with what it fetched kept and counted. A file with
+        A batch is turned into the distinct 1 MiB blocks the job has not counted: reads that overlap or lie in one
+        block are one fetch, and a block the job read before costs nothing. The requests (runs of adjacent blocks,
+        PIECE at most) are admitted in order while they fit under the cap; one that does not fit and those after it
+        are not started, and the call then raises BudgetExceeded with what it fetched kept and counted. A block an
+        earlier job kept is admitted and counted as one that is fetched, and is not asked for. A file with
         no length, or a server that ignores Range, raises NeedsFetch as `open` does; a zip member is not taken."""
         asked = [(read, 0, None) if isinstance(read, str) else read for read in reads]
         if any(_split(url)[1] is not None for url, _, _ in asked):
@@ -545,7 +583,7 @@ class IO:
         urls = list(dict.fromkeys(_split(url)[0] for url, _, _ in asked))
         sizes = dict(zip(urls, self._together(self._there, urls)))
         spans: list[tuple[str, int, int] | None] = []
-        missing: dict[str, set[int]] = {}   # url -> the blocks of it that the batch needs and the job does not hold
+        missing: dict[str, set[int]] = {}   # url -> the blocks of it that the batch needs and the job has not counted
         for url, start, end in asked:
             url = _split(url)[0]
             if (size := sizes[url]) is None:
@@ -556,7 +594,7 @@ class IO:
             if end > start and self._local(url) is None:
                 d = self._blocks(url)
                 missing.setdefault(url, set()).update(
-                    i for i in range(start // BLOCK, (end - 1) // BLOCK + 1) if not (d / str(i)).is_file())
+                    i for i in range(start // BLOCK, (end - 1) // BLOCK + 1) if (d, i) not in self._counted)
         left, admitted, refused = self.byte_cap - self.bytes_fetched, [], None
         for url, piece in ((url, piece) for url, blocks in missing.items() for piece in _pieces(sorted(blocks))):
             left -= min(sizes[url], (piece[-1] + 1) * BLOCK) - piece[0] * BLOCK
@@ -626,6 +664,27 @@ def _pieces(blocks: list[int]) -> list[list[int]]:
     """Sorted block numbers as the requests that fetch them: runs of adjacent blocks, PIECE long at most."""
     runs = ([i for _, i in run] for _, run in itertools.groupby(enumerate(blocks), lambda t: t[1] - t[0]))
     return [run[k:k + PIECE // BLOCK] for run in runs for k in range(0, len(run), PIECE // BLOCK)]
+
+
+def _mark_unserved(error: BaseException, failures: list[tuple[str, str]]) -> None:
+    """Note on the error of a request that was given up which host never served it, and how its last attempt
+    ended (`failures`: what that attempt met): an outcome that is no status, a 5xx, or a 429. Any other last
+    outcome is about the request, and a last attempt that met no host failed on this side."""
+    if failures and (not failures[-1][1].isdigit() or failures[-1][1][0] == "5" or failures[-1][1] == "429"):
+        error.unserved = {"host": failures[-1][0], "outcome": failures[-1][1]}   # type: ignore[attr-defined]
+
+
+def unserved(error: BaseException) -> dict | None:
+    """The request a host never served that `error` is, or was raised from or while handling: {host, outcome},
+    as `_retry` marked it; None for any other error. An error raised after such a request was caught and
+    handled is not from it."""
+    seen: set[int] = set()
+    while error is not None and id(error) not in seen:
+        seen.add(id(error))
+        if (found := getattr(error, "unserved", None)) is not None:
+            return found
+        error = error.__cause__ or (None if error.__suppress_context__ else error.__context__)
+    return None
 
 
 def _unanswered(error: BaseException) -> str:
@@ -702,6 +761,18 @@ def _index_names(html: str) -> list[str]:
 def _write(path: Path, chunks: Iterator[bytes]) -> None:
     with open(path, "wb") as fh:
         fh.writelines(chunks)
+
+
+def drop_blocks(blocks: Path) -> None:
+    """Remove the blocks kept under `blocks`, the directories `_key` names, and `blocks` itself once it is empty:
+    whatever else the directory holds is not the harness's."""
+    for kept in blocks.iterdir() if blocks.is_dir() else ():
+        if kept.is_dir() and re.fullmatch(r"[0-9a-f]{64}", kept.name):
+            shutil.rmtree(kept, ignore_errors=True)
+    try:
+        blocks.rmdir()
+    except OSError:
+        pass
 
 
 def _key(url: str, validators: dict) -> str:

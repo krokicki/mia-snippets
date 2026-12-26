@@ -30,4 +30,4 @@ filterwarnings = ["error"]
 
 [tool.setuptools.package-data]
 # tensorizers and WITHDRAWN.yaml are the repository's: `pixi run pypi-build` copies them in beside the modules
-mia_harness = ["schemas/ngff-0.6/*", "STAGE_VERSION", "AXES", "tensorizers/*/tensorizer.*", "tensorizers/*/README.md", "WITHDRAWN.yaml"]
+mia_harness = ["schemas/ngff-0.6/*", "STAGE_VERSION", "STAGE_ATTEMPTS", "AXES", "tensorizers/*/tensorizer.*", "tensorizers/*/README.md", "WITHDRAWN.yaml"]
