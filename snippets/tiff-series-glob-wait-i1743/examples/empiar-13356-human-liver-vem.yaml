@@ -1,0 +1,107 @@
+record: empiar-13356-human-liver-vem
+record_commit: bf85c6bfe09f905092547ffdc371e80684e2acd6
+snippets_commit: 921938376689f07fe5810c380e7f863c845376ec
+raw:
+- snippet: tiff-series-glob-wait-i1743
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_raw_images/::*.tif
+  params:
+    count: 597
+labels:
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_bileduct_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-bile_duct-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_cellboundary_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-cell_boundary-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_cholangiocyte_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-cholangiocyte-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_endothelial_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-endothelial_cell-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_er_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-er-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_hepatocyte_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-hepatocyte-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_mito_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-mitochondria-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_nucleus_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-nucleus-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_portalvein_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-portal_vein-semantic
+  segmentation_type: binary
+- snippet: png-series-glob-i1733
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/13356/data/humanliver_sinusoid_mask/::*.png
+  params:
+    count: 597
+  pairs_with: 0
+  label_key: unknown-sinusoid-semantic
+  segmentation_type: binary
+reasons:
+- 'raw snippet tiff-series-glob-wait-i1743: the raw volume is one single-page grey uint16 LZW TIFF (20000 x 20000)
+  per z plane in data/humanliver_raw_images/, humanliver_raw_000.tif onwards, bound as one glob over the folder
+  and read in the order of the numbers in the names. tiff-series-glob-checked-i584 reads the same files and passed
+  smoke, but a stage job on it failed after 9.1 h on ''416 Requested Range Not Satisfiable'' for humanliver_raw_165.tif,
+  a whole file (872,308,802 bytes): ftp.ebi.ac.uk answers a file''s url for minutes at a time from a copy cut at
+  4096 bytes or from a 951-byte ''Index of'' page, and i584 raises a 4xx at once. This snippet presents the same
+  array and tries such an answer again (2, 4, 8, 16, 32, 64, 64 s, then every one to two minutes, for 40 minutes),
+  never fetching a plane whole'
+- 'raw params.count 597: the record''s data.n_items is 597 and the folder lists humanliver_raw_000.tif to humanliver_raw_596.tif;
+  open fails if the listing ever gives another number, so z cannot shift against the masks'
+- 'raw params.patience_s left out: the default of 2400 s is above the five to fifteen minutes the host''s turns
+  were seen to last'
+- 'labels png-series-glob-i1733 with count 597, unchanged from the binding that passed smoke: ten folders of 0/255
+  grey PNG masks, one file per z plane with the raw''s numbers (humanliver_<structure>_mask_<number>.png), each
+  a binary semantic mask of one structure, so each is its own label paired with raw 0'
+- 'label keys unknown-<structure>-semantic: the record does not say how the masks were made'

@@ -1,0 +1,99 @@
+record: empiar-11695-cal51-organelle-fib-sem
+record_commit: bac12fc0ea3d156de5b5cf725d4e1d946c2a258c
+snippets_commit: fc8f04bd59a72e299cee95811e627bbab9aae55c
+raw:
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleA_Cal51_wt/2_PreprocessedAIVEinputs/A1_CLAHE_PREPROC.tif
+  params: {}
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleB_Cal51_PEX26ko/2_PreprocessedAIVEinputs/B1_CLAHE_PREPROC.tif
+  params: {}
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleC_Cal51_GOLGA5KO/2_PreprocessedAIVEinputs/C1_CLAHE_PREPROC.tif
+  params: {}
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleD_Cal51_GOLGA8MKO/2_PreprocessedAIVEinputs/D1_CLAHE_PREPROC.tif
+  params: {}
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleE_Cal51_SEC61A2KO/2_PreprocessedAIVEinputs/E1_CLAHE_PREPROC.tif
+  params: {}
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleF_Cal51_SEC62KO/2_PreprocessedAIVEinputs/F1_CLAHE_PREPROC.tif
+  params: {}
+labels:
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleA_Cal51_wt/2_PreprocessedAIVEinputs/A1_ClassIDLabels_Final.tif
+  params: {}
+  pairs_with: 0
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleB_Cal51_PEX26ko/2_PreprocessedAIVEinputs/B1_ClassIDLabels_Final.tif
+  params: {}
+  pairs_with: 1
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleC_Cal51_GOLGA5KO/2_PreprocessedAIVEinputs/C1_ClassIDLabels_Final.tif
+  params: {}
+  pairs_with: 2
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleD_Cal51_GOLGA8MKO/2_PreprocessedAIVEinputs/D1_ClassIDLabels_Final.tif
+  params: {}
+  pairs_with: 3
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleE_Cal51_SEC61A2KO/2_PreprocessedAIVEinputs/E1_ClassIDLabels_Final.tif
+  params: {}
+  pairs_with: 4
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+- snippet: tiff-imagej-zstack-range-wait-i1738
+  urls:
+  - https://ftp.ebi.ac.uk/empiar/world_availability/11695/data/SampleF_Cal51_SEC62KO/2_PreprocessedAIVEinputs/F1_ClassIDLabels_Final.tif
+  params: {}
+  pairs_with: 5
+  label_key: auto_pred-organelle-semantic
+  segmentation_type: semantic
+reasons:
+- 'The binding that passed on 2026-12-19 with tiff-imagej-zstack-range-retry-i1664, the snippet alone replaced: raw is
+  the record''s second raw array, Sample*/2_PreprocessedAIVEinputs/*1_CLAHE_PREPROC.tif (zyx uint8, one array per sample
+  A-F), and each label *1_ClassIDLabels_Final.tif pairs with the raw of its own sample (record: same-grid; the shapes
+  are equal in smoke).'
+- 'tiff-imagej-zstack-range-wait-i1738 for all twelve arrays, which supersedes tiff-imagej-zstack-range-retry-i1664
+  and reads these ImageJ z stacks the same way (rows by range at each page''s strip offsets, its own IFD walk checked
+  against images=N and the file''s size). ftp.ebi.ac.uk answers the url of a file of sample C in turns, for minutes at
+  a time, with a redirect to the url with a trailing slash and a 951-byte ''Index of <the file''s path>'' page in place
+  of the file (C1_CLAHE_PREPROC.tif on 2026-12-24: ''not a TIFF: its 951 bytes start with b''''<!DOCTYP'''''';
+  on 2026-12-22 a 416 for a range). i1664 ended the job at that answer; this snippet takes it for a failure in transit
+  and tries each step again for 20 minutes, the first look under a spelling of the url whose size io asks anew.'
+- 'No params: the snippet has none. z is the ImageJ header''s images=N / slices=N of page 0''s description, counted
+  against the file''s IFDs and its size at open (A 598, B 520, C 527, D 502, E 528, F 654 pages); the record gives
+  the page count for sample A only (598).'
+- 'label_key auto_pred-organelle-semantic: annotations.source automatic, encoding semantic-ids, the masks mark organelle
+  classes; segmentation_type semantic.'
+- 'Voxel size of the bound arrays is 6.745 x 6.745 x 10 nm, which the snippet reports for each raw from its ImageJ
+  calibration (unit=nm, spacing=10.0, XResolution 0.148262 px/nm), not the record''s imaging.voxel_size_nm 3.372,
+  which describes the unbound raw frames. The labels state unit=inch and no spacing, so the snippet reports None
+  for them; they lie on their raw''s grid (record: same-grid). The labels'' Info text (IJMetadata tag) quotes an older
+  header, images=511; it is not read.'
+- 'Class ids are not comparable across samples: the id outside the cell is 7 in D, 8 in E, 11 in F, each sample''s
+  ClassIDs.txt orders names differently and the record leaves classes null; one label_key joins ids that do not
+  mean the same structure.'
+- 'Not bound: 1_RawUnprocessedFrames (another grid, 3.372 nm, crop offset not stored, no label on it); *.Mitos.tif_FILLED.tif
+  (encoding unknown in the record); MATTER/MEMBS_MLpredictions and RegisteredScaledInvertedCropped (not in the record''s
+  arrays).'

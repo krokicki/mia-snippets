@@ -1,0 +1,65 @@
+record: vfb-iav-tnt-larval-cns-sstem-catmaid
+record_commit: 344b1f086857215a20f70771628b2bcd8dc129a6
+snippets_commit: 0c7c0d6ba4fe4e7a1a0e7fb96ecc1e650e4f8bec
+raw:
+- snippet: catmaid-stack-absent-tiles-i1735
+  urls:
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/stack/2/info
+  - https://virtualflybrain.org/data/EM/IAV-TNT/
+  params: {}
+labels:
+- snippet: catmaid-stack-absent-tiles-i1735
+  urls:
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/stack/2/info
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/skeletons/
+  params:
+    marks: nodes
+  pairs_with: 0
+  label_key: manual_gt-neurite-points
+  segmentation_type: instance
+- snippet: catmaid-stack-absent-tiles-i1735
+  urls:
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/stack/2/info
+  - https://iav-tnt.catmaid.virtualflybrain.org/4/skeletons/
+  params:
+    marks: connectors
+  pairs_with: 0
+  label_key: manual_gt-synapse-points
+  segmentation_type: binary
+reasons:
+- >-
+  catmaid-stack-absent-tiles-i1735 instead of catmaid-stack-empty-tiles-i586, which it supersedes and equals in
+  everything (urls, params, arrays, label semantics, a zero-byte tile and the broken section 289 as 0) but one
+  rule: a zoom-0 tile that the mirror says is not there (404 or 410), in a section that is not broken, reads as 0
+  over its 512 x 512 area instead of raising, where the index of its section's folder answers and does not list
+  the tile. The stage of 2026-12-24 failed on https://virtualflybrain.org/data/EM/IAV-TNT/328/3_1_0.jpg (404);
+  the index of https://virtualflybrain.org/data/EM/IAV-TNT/328/ lists 2,303 zoom-0 tiles of the grid's 2,304,
+  3_0_0.jpg and 3_2_0.jpg among them, and no 3_1_0.jpg; the neighbour 328/3_2_0.jpg is a 512 x 512 grey JPEG of
+  117,014 B
+- >-
+  such a block is missing data, not dark tissue: the mirror holds no image for that tile of that section. 0 is
+  what the stack already has for missing image (the stack info's placeholder_color is black, the broken section
+  289 and the zero-byte tile 60/10_35_0.jpg read as 0), and the array names every tile it read so (zeroed_tiles,
+  description, a warning). It is a rule, not a list: 207/23_41_0.jpg is absent too, and most of the 599 section
+  indexes were not looked at. Nothing is filled from zoom 1 (upsampling would invent resolution). A tile that is
+  not there while its section's index lists it, or in a section whose folder is not there, raises naming the
+  tile; so do a 5xx, a file with bytes that is neither a JPEG nor a PNG, and a tile of the wrong size
+- >-
+  raw urls: the stack info (dimension x 23736, y 15072, z 599; resolution 3.8, 3.8, 40 nm; 512 x 512 .jpg tiles,
+  tile source type 1; broken_slices 289) and the image_base of its VFB mirror. The Janelia mirror
+  (neurocean.janelia.org) is not bound: its host is not granted to the job. Array zyx uint8 [599, 15072, 23736],
+  the record's shape and voxel size. No param for the raw
+- >-
+  marks nodes, label_key manual_gt-neurite-points, instance: the pixel holding a treenode has its skeleton's id
+  (uint32), 0 elsewhere, which is 'no point here'. Urls: the stack info and the project's skeleton list
+  /4/skeletons/ (40 skeletons); voxel = (nm - translation) / resolution with the stack info's translation, which
+  is 0, 0, 0
+- >-
+  marks connectors, label_key manual_gt-synapse-points, binary: the pixel holding a connector, CATMAID's synapse
+  point, has 1 (uint8), 0 elsewhere
+- >-
+  radius left at its default 0 for both labels: nearly all treenodes state no size, a disc would invent an extent
+- >-
+  dtype: the labels are uint32 and uint8 against the record's 'unknown' (smoke warns): the record states no dtype
+  for the JSON tracings. The record's path_pattern '[0-9]*/*_*_0.jpg' is the tile layout this snippet reads; no
+  glob is bound because the snippet builds each tile's url from the stack info
