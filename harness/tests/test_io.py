@@ -755,15 +755,144 @@ def test_a_403_is_asked_once_more_and_counted_as_recovered(server, make_io, slee
     assert host["backoff_seconds"] == 16.0 and host["asked_wait_seconds"] == 0
 
 
-def test_a_request_dropped_five_times_in_a_row_is_served_at_its_sixth_attempt(server, make_io, sleeps, tmp_path):
+def test_a_request_its_host_refuses_for_twenty_minutes_is_served_when_the_host_is_back(
+        server, make_io, sleeps, tmp_path):
     io, f = opened(server, make_io)
-    server.fail, server.fail_mode = 5, "503"        # a burst that outlasts the three short waits, as EBI's do
+    server.fail, server.fail_mode = 9, "503"        # an outage of 23 minutes
     assert f.read(10) == DATA[:10]
     host = totals(io, tmp_path)["127.0.0.1"]
-    assert sleeps == [1.0, 4.0, 16.0, 60.0, 60.0] and host["recovered"] == {"503": 5} and host["final"] == {}
-    server.files["/e.bin"], server.fail = DATA, 6
-    with pytest.raises(httpx.HTTPStatusError):      # one failure more than there are waits: the error is final
-        io.open(server.url("/e.bin")).read(10)
+    assert sleeps == [1.0, 4.0, 16.0, 60.0, 120.0, 300.0, 300.0, 300.0, 300.0] and sum(sleeps) > 20 * 60
+    assert host["recovered"] == {"503": 9} and host["final"] == {}
+
+
+def test_a_request_given_up_after_every_wait_names_the_host_that_never_served_it(server, make_io, sleeps):
+    io, f = opened(server, make_io)
+    server.fail, server.fail_mode = 11, "503"       # one failure more than there are waits: the error is final
+    with pytest.raises(httpx.HTTPStatusError) as gave_up:
+        f.read(10)
+    assert sum(sleeps) == 28 * 60 + 21 and server.fail == 0
+    assert io_module.unserved(gave_up.value) == {"host": "127.0.0.1", "outcome": "503"}
+    try:                                            # a reader that says more about it is still about that request
+        try:
+            raise gave_up.value
+        except httpx.HTTPStatusError as cause:
+            raise ValueError("plane 3 could not be read") from cause
+    except ValueError as wrapped:
+        assert io_module.unserved(wrapped) == {"host": "127.0.0.1", "outcome": "503"}
+
+
+def test_a_429_given_up_names_its_host_and_a_refusal_of_the_request_names_none(server, make_io, sleeps, monkeypatch):
+    io, f = opened(server, make_io)
+    monkeypatch.setattr(io_module, "RATE_PATIENCE", 20)
+    server.fail, server.fail_mode, server.extra_headers = 5, "429", {"Retry-After": "7"}
+    with pytest.raises(httpx.HTTPStatusError) as limited:
+        f.read(10)
+    assert io_module.unserved(limited.value) == {"host": "127.0.0.1", "outcome": "429"}
+    server.fail, server.fail_mode, server.extra_headers = 2, "403", {}
+    with pytest.raises(httpx.HTTPStatusError) as refused:      # the host answered: the request is what it refuses
+        io.open(server.url("/d.bin")).read(10)
+    assert io_module.unserved(refused.value) is None
+    with pytest.raises(httpx.HTTPStatusError) as absent:
+        io.open(server.url("/nowhere.bin")).read(10)
+    assert absent.value.response.status_code == 404 and io_module.unserved(absent.value) is None
+    try:
+        io.open(server.url("/nowhere.bin")).read(10)
+    except httpx.HTTPStatusError:
+        pass
+    assert io_module.unserved(ValueError("raised after the request was handled")) is None
+
+
+def second_job(make_io, tmp_path, name, **kw):
+    """A job with a staging directory of its own that shares the blocks kept under tmp_path / "kept"."""
+    io = make_io(staging=name, **kw)
+    io.blocks_dir = tmp_path / "kept"
+    return io
+
+
+def test_a_second_job_asks_only_for_the_blocks_the_first_did_not_keep_and_counts_all_of_them(
+        server, make_io, tmp_path):
+    server.files["/d.bin"] = DATA
+    first = second_job(make_io, tmp_path, "first")
+    assert first.open(server.url("/d.bin")).read(BLOCK + 5) == DATA[:BLOCK + 5]      # blocks 0 and 1
+    assert first.bytes_fetched == 2 * BLOCK and first.bytes_kept == 0
+    assert not (tmp_path / "first" / "blocks").exists()
+    server.requests.clear()
+    second = second_job(make_io, tmp_path, "second")
+    assert second.open(server.url("/d.bin")).read() == DATA
+    assert server.gets() == ["/d.bin"]                                               # blocks 2 and 3, one request
+    assert second.bytes_fetched == len(DATA) and second.bytes_kept == 2 * BLOCK
+    assert second.open(server.url("/d.bin")).read() == DATA and second.bytes_fetched == len(DATA)   # counted once
+    third = second_job(make_io, tmp_path, "third")
+    assert third.read_many([(server.url("/d.bin"), 0, 10), (server.url("/d.bin"), 3 * BLOCK, 3 * BLOCK + 17)]) == [
+        DATA[:10], DATA[3 * BLOCK:]]
+    assert third.bytes_fetched == BLOCK + 17 and third.bytes_kept == BLOCK + 17
+
+
+def test_blocks_an_earlier_job_kept_count_toward_the_byte_cap(server, make_io, tmp_path):
+    server.files["/d.bin"] = DATA
+    second_job(make_io, tmp_path, "first").open(server.url("/d.bin")).read()
+    capped = second_job(make_io, tmp_path, "capped", cap=2 * BLOCK)
+    f = capped.open(server.url("/d.bin"))
+    assert f.read(2 * BLOCK) == DATA[:2 * BLOCK] and capped.bytes_kept == 2 * BLOCK
+    server.requests.clear()
+    with pytest.raises(BudgetExceeded):      # a third block is on disk, and is past what the job may read
+        f.read(1)
+    assert server.requests == []
+
+
+def test_a_file_whose_host_names_no_version_of_it_is_read_from_the_start_by_every_job(server, make_io, tmp_path):
+    server.files["/d.bin"], server.validators = DATA, False
+    first = second_job(make_io, tmp_path, "first")
+    assert first.open(server.url("/d.bin")).read(BLOCK) == DATA[:BLOCK]
+    assert not (tmp_path / "kept").exists() and (tmp_path / "first" / "blocks").is_dir()
+    server.requests.clear()
+    second = second_job(make_io, tmp_path, "second")
+    assert second.open(server.url("/d.bin")).read(BLOCK) == DATA[:BLOCK]
+    assert server.gets() == ["/d.bin"] and second.bytes_kept == 0 and second.bytes_fetched == BLOCK
+
+
+def test_a_kept_block_of_another_length_is_no_block_and_is_asked_for_again(server, make_io, tmp_path):
+    server.files["/d.bin"] = DATA
+    second_job(make_io, tmp_path, "first").open(server.url("/d.bin")).read(2 * BLOCK)
+    [cut] = [path for path in (tmp_path / "kept").rglob("0")]
+    cut.write_bytes(b"")
+    server.requests.clear()
+    second = second_job(make_io, tmp_path, "second")
+    assert second.open(server.url("/d.bin")).read(2 * BLOCK) == DATA[:2 * BLOCK]
+    assert server.gets() == ["/d.bin"] and cut.stat().st_size == BLOCK
+    assert second.bytes_fetched == 2 * BLOCK and second.bytes_kept == BLOCK
+
+
+def test_the_blocks_of_a_staged_dataset_are_removed_and_nothing_else_of_their_directory(server, make_io, tmp_path):
+    server.files["/d.bin"] = DATA
+    second_job(make_io, tmp_path, "first").open(server.url("/d.bin")).read(BLOCK)
+    kept = tmp_path / "kept"
+    (kept / "notes.txt").write_text("not a block")
+    (kept / "theirs").mkdir()
+    io_module.drop_blocks(kept)
+    assert sorted(path.name for path in kept.iterdir()) == ["notes.txt", "theirs"]
+    (kept / "notes.txt").unlink()
+    (kept / "theirs").rmdir()
+    second_job(make_io, tmp_path, "second").open(server.url("/d.bin")).read(BLOCK)
+    io_module.drop_blocks(kept)
+    assert not kept.exists()
+    io_module.drop_blocks(kept)                     # a directory no job wrote to
+
+
+def test_a_request_given_up_on_a_failure_that_was_no_attempt_names_no_host(server, make_io, sleeps):
+    io, _ = opened(server, make_io)
+    server.fail, server.fail_mode = 1, "503"
+    attempts = []
+
+    def attempt():
+        attempts.append(1)
+        if len(attempts) == 1:                      # the host fails once; what fails from then on is this side
+            return b"".join(io._get(server.url("/d.bin"), 0, 10))
+        raise OSError(28, "No space left on device")
+
+    with pytest.raises(OSError) as gave_up:
+        io._retry(attempt)
+    assert len(attempts) == 11 and io_module.unserved(gave_up.value) is None
 
 
 def test_a_403_twice_is_final(server, make_io, sleeps, tmp_path):

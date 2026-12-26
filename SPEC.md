@@ -60,7 +60,9 @@ forces a change to is removed, not extended:
 
 Its policies hold for every host: a 4xx that names no wait is asked once more; a wait that a server names
 (`Retry-After`, and `X-RateLimit-Reset` on a 429) is waited, within a limit on one wait and on all the waits of a
-request; a small zip member is one request, header and data together. Every request carries the `User-Agent`
+request; a request a host drops, cuts short or answers with a 5xx is asked again after 1, 4, 16, 60 and 120
+seconds and then five times after 300, so that a job waits out an outage of 28 minutes with what it read in
+hand; a small zip member is one request, header and data together. Every request carries the `User-Agent`
 the deployment set (`MIA_HARNESS_USER_AGENT`, the whole header as hosts are to see it); with none set a request
 says nothing of the deployment and carries the HTTP library's own. A host that states its rate limit
 (`x-ratelimit-remaining`, as Zenodo and GitHub do) is sent one request at a time by a job, and the job spaces
@@ -131,7 +133,8 @@ class Array(Protocol):                     # defined in harness/src/mia_harness/
 ```
 
 - **The axes are letters from `tczyx`**, kept in `harness/src/mia_harness/AXES`, which a round reads from its
-  snapshot to know whether its harness reads time.
+  snapshot to know whether its harness reads time. `STAGE_ATTEMPTS` beside it says that `stage` takes `--blocks`
+  and reports `unserved`: a round whose snapshot holds the file runs a failed stage job again.
 - **A time series is one array with a `t` axis**, whatever its files are: one file that holds every frame, a file
   per frame, an archive member per frame. Several files stacked along t are the reader's `urls`, as a file per
   plane is. A reader of a record with time presents the whole series, never one time point of it, and never a
@@ -366,7 +369,8 @@ harness crop    <binding.yaml> --snippets <dir> --record <record.yaml> --n N --s
 harness verify  DIR --binding <binding.yaml> [--existing MANIFEST] [--size 256]   # output checks; no snippet code
 harness preview DIR --out PREVIEW                                      # label overlay PNG per crop
 harness stage   <binding.yaml> --snippets <dir> --record <record.yaml> --plan plan-rule.json
-                --voxel-size voxel_size.json --out DIR [--seed N]      # one sparse OME-Zarr 0.6 image per raw: only
+                --voxel-size voxel_size.json --out DIR [--seed N] [--blocks DIR]
+                                                                       # one sparse OME-Zarr 0.6 image per raw: only
                                                                        # the plan's chunks, each holding what
                                                                        # crops cover of it; provenance under
                                                                        # attributes.mia; geometry check of 8 planned
@@ -419,7 +423,22 @@ harness stage   <binding.yaml> --snippets <dir> --record <record.yaml> --plan pl
                                                                        # metadata names such a level's method
                                                                        # `source`
                                                                        # a stage that fails says why in
-                                                                       # stage.json's `errors` and on stderr
+                                                                       # stage.json's `errors` and on stderr; one
+                                                                       # that ended on a request its host never
+                                                                       # served (given up after every wait on a
+                                                                       # dropped connection, a 5xx or a 429)
+                                                                       # names it: `unserved: {host, outcome}`.
+                                                                       # --blocks: the blocks read by range are
+                                                                       # kept there when the stage fails or is
+                                                                       # killed, and a later job with the same
+                                                                       # directory asks only for the rest; a
+                                                                       # kept block counts toward the byte cap
+                                                                       # as a fetched one (`bytes_kept`, part
+                                                                       # of `bytes_fetched`), so the job draws
+                                                                       # the crops a first job would have. Only
+                                                                       # blocks of a file whose host sent an
+                                                                       # ETag or a Last-Modified are kept, and
+                                                                       # a stage that ends well removes them
 harness check-stage DIR   # 0.6 schemas, sample coverage and zarr.json digests of a stage output, recorded in it;
                           # loads no snippet code
 harness list    <url>                                                  # the members of a zip or the names of an HTTP

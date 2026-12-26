@@ -11,7 +11,7 @@ from .api import CROP
 from .check import check_stage
 from .describe import PLANES, describe_arrays, describe_file
 from .fetch import fetch
-from .io import _split, from_env
+from .io import _split, drop_blocks, from_env
 from .plan import load_plan
 from .png import sample_pngs
 from .preview import preview
@@ -80,6 +80,9 @@ def main(argv: list[str] | None = None) -> int:
                    help='voxel_size.json: {"<axis>": {"nm", "source", "basis"?, "range"?}}; the file wins per axis')
     s.add_argument("--out", type=Path, required=True, help="directory for v<i>.zarr, v<i>-crops and stage.json")
     s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--blocks", type=Path,
+                   help="a directory for the blocks read by range that outlasts this job: the blocks are removed "
+                        "when the stage ends well, and left for the next attempt when it fails or is killed")
     s = sub.add_parser("fetch", help="every URL of a binding into the raw cache; fetch.json has per-file outcomes")
     s.add_argument("binding", type=Path)
     s.add_argument("--record", type=Path, required=True)
@@ -179,10 +182,13 @@ def main(argv: list[str] | None = None) -> int:
             except (OSError, AttributeError, TypeError, KeyError, ValueError) as e:  # incl. Validation, JSONDecode
                 print(f"{path}: {type(e).__name__}: {e}", file=sys.stderr)
                 return 1
+            io.blocks_dir = args.blocks
             report = stage(args.binding, args.snippets, args.record, io, plan=plan, voxel=voxel, out=args.out,
                            seed=args.seed)
             for error in report["errors"]:      # stage.json holds them too; the job's log says why it failed
                 print(error, file=sys.stderr)
+            if report["ok"] and args.blocks:
+                drop_blocks(args.blocks)   # staged: no attempt will come for them
             return 0 if report["ok"] else 1
         if args.cmd == "fetch":
             result: dict = {"ok": False, "partial": False, "bytes_fetched": io.bytes_fetched, "files": [], "errors": []}

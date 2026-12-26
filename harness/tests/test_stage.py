@@ -1,5 +1,6 @@
 import dataclasses
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -433,6 +434,70 @@ def test_filters_keep_only_crops_on_content_and_labels(tmp_path, io, server):
     step, = zarr.open_group(out / "v0.zarr" / "raw", mode="r").attrs["provenance:steps"]
     assert step["parameters"]["plan"]["filters"] == list(BOTH)
     assert check_stage(out)["ok"]
+
+
+def stage_command(tmp_path, monkeypatch, name: str, plan: Path, binding: Path, record: Path, cap: int, *more) -> dict:
+    """`harness stage` as a job runs it, in a workspace of its own; returns its exit code and stage.json."""
+    monkeypatch.setenv("MIA_HARNESS_JOB_BYTES", str(cap))
+    monkeypatch.setenv("MIA_HARNESS_ALLOWED_HOSTS", "127.0.0.1")
+    voxel = tmp_path / "voxel_size.json"
+    voxel.write_text(json.dumps({axis: {"nm": 8.0, "source": "assumed", "basis": "test"} for axis in "zyx"}))
+    out = tmp_path / name / "out"
+    code = cli.main(["stage", str(binding), "--snippets", str(SNAP), "--record", str(record), "--plan", str(plan),
+                     "--work", str(tmp_path / name / "work"), "--out", str(out), "--voxel-size", str(voxel), *more])
+    return {"code": code, "out": out} | json.loads((out / "stage.json").read_text())
+
+
+def test_a_stage_that_ends_on_a_request_its_host_never_served_says_which_and_the_next_attempt_goes_on_from_its_blocks(
+        tmp_path, monkeypatch, server, capsys):
+    """A stage job whose host stops answering fails after the waits of a request. Its report names the host and
+    the outcome, the blocks it read stay, and the job that is run again asks only for the rest, counts what was
+    kept toward its byte cap and writes the crops a job that never failed writes."""
+    monkeypatch.setattr(time, "sleep", lambda seconds: None)
+    b, r = write(tmp_path, SHAPE, SHAPE)
+    served(server, b)
+    lazy(b)
+    plan = write_plan(tmp_path / "plan-rule.json", plan_input((1, 2, 4), 64, {"train": 12}),
+                      harness_commit="h" * 40, env_digest="e" * 64)
+    whole = stage_command(tmp_path, monkeypatch, "whole", plan, b, r, 1 << 30)
+    assert whole["code"] == 0 and whole["bytes_kept"] == 0 and "unserved" not in whole
+    cap = whole["bytes_fetched"] - 1                 # the job ends its draws at the cap, kept blocks or not
+    server.requests.clear()
+    never_failed = stage_command(tmp_path, monkeypatch, "never-failed", plan, b, r, cap)
+    asked = len(server.gets())
+    assert never_failed["code"] == 0 and never_failed["volumes"][0]["selection"]["train"]["ended"] == "byte_cap"
+
+    kept = tmp_path / "kept"
+    server.fail_modes, server.fail, server.fail_mode = ["ok"] * (len(server.requests) // 2), 10 ** 6, "503"
+    failed = stage_command(tmp_path, monkeypatch, "first", plan, b, r, cap, "--blocks", str(kept))
+    assert failed["code"] == 1 and not failed["ok"] and failed["bytes_kept"] == 0
+    assert failed["unserved"] == {"host": "127.0.0.1", "outcome": "503"}
+    assert any(path.is_file() for path in kept.rglob("*"))
+
+    server.fail = 0
+    server.requests.clear()
+    again = stage_command(tmp_path, monkeypatch, "second", plan, b, r, cap, "--blocks", str(kept))
+    assert again["code"] == 0 and "unserved" not in again and not kept.exists()
+    assert 0 < again["bytes_kept"] < again["bytes_fetched"] == never_failed["bytes_fetched"]
+    assert 0 < len(server.gets()) < asked
+    assert again["volumes"][0]["samples"] == never_failed["volumes"][0]["samples"]
+    assert again["volumes"][0]["selection"] == never_failed["volumes"][0]["selection"]
+    assert check_stage(again["out"])["ok"]
+    for array in ("raw/s0", "raw/s2", "labels/gt/s0"):   # the same voxels, read from kept blocks and from the host
+        there, here = (zarr.open_array(report["out"] / "v0.zarr" / array)[:] for report in (never_failed, again))
+        assert np.array_equal(there, here)
+
+
+def test_a_stage_that_fails_for_another_reason_names_no_host(tmp_path, monkeypatch, server, capsys):
+    monkeypatch.setattr(time, "sleep", lambda seconds: None)
+    b, r = write(tmp_path, SHAPE)
+    served(server, b)
+    lazy(b)
+    plan = write_plan(tmp_path / "plan-rule.json", plan_input((1, 2, 4), 64, {"train": 2}),
+                      harness_commit="h" * 40, env_digest="e" * 64)
+    server.files.clear()                             # a 404: the host answered, the file is not there
+    absent = stage_command(tmp_path, monkeypatch, "absent", plan, b, r, 1 << 30)
+    assert absent["code"] == 1 and absent["errors"] and "unserved" not in absent and absent["bytes_kept"] == 0
 
 
 def _short(rep: dict) -> dict[str, dict]:
