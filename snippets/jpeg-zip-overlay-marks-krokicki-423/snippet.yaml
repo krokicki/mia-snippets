@@ -1,0 +1,16 @@
+name: jpeg-zip-overlay-marks-krokicki-423
+spec_version: 1
+summary: Marks drawn in pure colours on a copy of a picture (solid blue and red discs on the nuclei of a stained smear, say), read as uint8 label ids - JPEG overlays chosen by glob from a zip's members, each compared with the colour JPEG it was drawn on in the same folder, one overlay per z plane (zyx) in the order of the pictures' names. A pixel is a mark where its colour has moved at least `alpha` of the way from the picture's colour to a mark colour; marks of a colour the binding does not name raise with the colours found. It reads what was drawn, a marker or an outline, and fills nothing.
+formats: [jpeg]
+containers: [zip, http]
+params:
+  glob: {type: str, required: true, doc: "fnmatch pattern over the member names of each zip the urls name (`*` also crosses `/`) that matches the overlays, e.g. 'HERLEV BRYEL 2/*/GroundTruth.jpg'; every match is one z plane. Anchor it at the top folder. A pattern that matches nothing raises with the zip's file names"}
+  image: {type: str, required: true, doc: "the file name, without folder, of the picture each overlay was drawn on; it is looked for in the overlay's own folder, e.g. 'Original.jpg'. An overlay without it raises with the names its folder holds. Planes are ordered by this picture's member name, so the array pairs plane for plane with a raw bound by a glob over the same pictures"}
+  colors: {type: list, required: true, doc: "the colours the marks were drawn in, each as [r, g, b] of 0..255, e.g. [[0, 0, 255], [255, 0, 0]] for blue and red. A read of a plane that holds marks of another colour raises and gives those marks' colours rounded to 0/128/255, to be added here; reason required in binding"}
+  ids: {type: list, required: false, doc: "the label value (1..255) a mark of each colour gets, in the order of `colors`. Default: 1, 2, ... (class ids by colour, segmentation_type semantic). [1, 1] puts two colours into one binary mask; reason required in binding"}
+  alpha: {type: float, required: false, doc: "how far a pixel's colour must have moved from the picture's colour towards the mark's colour to be a mark, as a fraction: 0 is the picture unchanged, 1 the pure mark colour. Default 0.5, the edge of an opaque mark blurred by JPEG. Marks drawn less than opaque, or dithered, reach less than 1 inside and want about half of what they reach (README); reason required in binding"}
+  min_diff: {type: int, required: false, doc: "the least difference from the picture, in the sample that differs most (0..255 scale), of a pixel that is a mark, and of a pixel counted as unexplained. Default 40. It must lie above the noise between the two JPEGs of one picture; reason required in binding"}
+  max_unmarked: {type: int, required: false, doc: "how many pixels of one plane may differ from the picture by `min_diff` or more without being a mark or lying within 3 pixels of one, before the read raises. Default 100. Reason required in binding"}
+requires: [numpy, imagecodecs]
+tested_on: [zenodo-20149726-herlev-pap-smear-nuclei]
+supersedes: null
