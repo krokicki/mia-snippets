@@ -520,7 +520,7 @@ class IO:
         d = self._blocks(url)
         first, last = start // BLOCK, (end - 1) // BLOCK
         # a block another thread counted and has not written yet is asked for again, as one that is absent
-        new = [i for i in range(first, last + 1) if (d, i) not in self._counted or not (d / str(i)).is_file()]
+        new = [i for i in range(first, last + 1) if (d, i) not in self._counted or not self._held(url, i)]
         self._afford(url, sum(min(size, (i + 1) * BLOCK) - i * BLOCK for i in new))
         if new:
             d.mkdir(parents=True, exist_ok=True)   # a piece that fails for good fails the read; the others' blocks stay
@@ -537,12 +537,19 @@ class IO:
         lasting = self.blocks_dir is not None and (head.get("etag") or head.get("last_modified"))
         return (self.blocks_dir if lasting else self.staging_dir / "blocks") / _key(url, head)
 
+    def _held(self, url: str, i: int) -> bool:
+        """Whether block i of url is on disk whole: a file of another length than the block's is no block."""
+        try:
+            return (self._blocks(url) / str(i)).stat().st_size == min(self._size(url), (i + 1) * BLOCK) - i * BLOCK
+        except OSError:
+            return False
+
     def _keep(self, url: str, piece: list[int]) -> None:
         """A run of adjacent blocks of url that this job has not counted yet: those an earlier job kept are
         counted toward the byte cap as fetched bytes are (`bytes_kept`: a job that is run again ends its reads
         where the first would have), the others are asked for, one request for each run of them, and kept."""
         d, size = self._blocks(url), self._size(url)
-        held = [i for i in piece if (d / str(i)).is_file()]
+        held = [i for i in piece if self._held(url, i)]
         with self._counting:
             for i in held:
                 if (d, i) not in self._counted:
