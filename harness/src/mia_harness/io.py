@@ -290,7 +290,7 @@ class IO:
                         pause, asked = named or backoff, bool(named)
                         refusals, waited = refusals + 1, waited + pause
                         if waited > RATE_PATIENCE:
-                            _mark_unserved(e, failures)
+                            _mark_unserved(e, failures[seen:])
                             raise
                     elif status is not None and status < 500:
                         if repeated:
@@ -299,7 +299,7 @@ class IO:
                     else:
                         pause = next(waits, None)
                         if pause is None:
-                            _mark_unserved(e, failures)
+                            _mark_unserved(e, failures[seen:])
                             raise
                     if len(failures) > seen:   # a failure that was no attempt (a local OSError) counts no wait
                         self.meter.waited(failures[-1][0], pause, asked)
@@ -668,7 +668,8 @@ def _pieces(blocks: list[int]) -> list[list[int]]:
 
 def _mark_unserved(error: BaseException, failures: list[tuple[str, str]]) -> None:
     """Note on the error of a request that was given up which host never served it, and how its last attempt
-    ended: an outcome that is no status, a 5xx, or a 429. Any other last outcome is about the request."""
+    ended (`failures`: what that attempt met): an outcome that is no status, a 5xx, or a 429. Any other last
+    outcome is about the request, and a last attempt that met no host failed on this side."""
     if failures and (not failures[-1][1].isdigit() or failures[-1][1][0] == "5" or failures[-1][1] == "429"):
         error.unserved = {"host": failures[-1][0], "outcome": failures[-1][1]}   # type: ignore[attr-defined]
 

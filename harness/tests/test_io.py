@@ -879,6 +879,22 @@ def test_the_blocks_of_a_staged_dataset_are_removed_and_nothing_else_of_their_di
     io_module.drop_blocks(kept)                     # a directory no job wrote to
 
 
+def test_a_request_given_up_on_a_failure_that_was_no_attempt_names_no_host(server, make_io, sleeps):
+    io, _ = opened(server, make_io)
+    server.fail, server.fail_mode = 1, "503"
+    attempts = []
+
+    def attempt():
+        attempts.append(1)
+        if len(attempts) == 1:                      # the host fails once; what fails from then on is this side
+            return b"".join(io._get(server.url("/d.bin"), 0, 10))
+        raise OSError(28, "No space left on device")
+
+    with pytest.raises(OSError) as gave_up:
+        io._retry(attempt)
+    assert len(attempts) == 11 and io_module.unserved(gave_up.value) is None
+
+
 def test_a_403_twice_is_final(server, make_io, sleeps, tmp_path):
     io, f = opened(server, make_io)
     server.fail, server.fail_mode = 2, "403"
