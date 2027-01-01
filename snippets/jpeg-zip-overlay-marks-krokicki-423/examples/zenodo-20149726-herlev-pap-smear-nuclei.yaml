@@ -1,0 +1,25 @@
+record: zenodo-20149726-herlev-pap-smear-nuclei
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: b3b939e3f5664720b0ee91cecd5f6a7013bfd3f0
+raw:
+  - snippet: jpeg-zip-glob
+    urls: ["https://zenodo.org/records/20149726/files/Pap%20Smear%20Cervical%20Cell%20Image%20Database.zip"]
+    params: {glob: "HERLEV BRYEL 2/*/Original.jpg"}
+labels:
+  - snippet: jpeg-zip-overlay-marks-krokicki-423
+    urls: ["https://zenodo.org/records/20149726/files/Pap%20Smear%20Cervical%20Cell%20Image%20Database.zip"]
+    params: {glob: "HERLEV BRYEL 2/*/GroundTruth.jpg", image: Original.jpg, colors: [[0, 0, 255], [255, 0, 0]], ids: [1, 1], alpha: 0.4, min_diff: 40}
+    pairs_with: 0
+    label_key: unknown-nucleus-semantic
+    segmentation_type: binary
+reasons:
+  - "raw (the draft's, unchanged): the 200 Original.jpg members (568x768 RGB uint8) chosen by a glob anchored at 'HERLEV BRYEL 2/', stacked along z in member-name order by jpeg-zip-glob, zcyx (200, 3, 568, 768); a z stack of independent 2D fields, not a volume"
+  - "label snippet jpeg-zip-overlay-marks-krokicki-423 instead of the draft's jpeg-zip-glob: GroundTruth.jpg is the original picture with marks painted on it, and jpeg-zip-glob returns that painted picture. This snippet reads each GroundTruth.jpg together with the Original.jpg of its folder and returns the marks as a uint8 0/1 mask, zyx (200, 568, 768)"
+  - "glob 'HERLEV BRYEL 2/*/GroundTruth.jpg' and image Original.jpg: one overlay per folder, 200 of 200 folders have both files; planes are ordered by the Original.jpg member name, so plane k is the overlay of raw plane k (the two snippets' file lists were compared for all 200 planes)"
+  - "THE RECORD IS WRONG ABOUT THE MARKS, in two ways (all 200 pairs were read): they are not nucleus outlines but solid discs about 25 pixels across, one on each annotated nucleus and the same size whatever the nucleus; and they come in two colours, 257 blue and 257 red (112 overlays blue only, 50 red only, 38 both; the record's sample folder inter10 has blue only). So there is nothing to fill and the snippet has no fill param"
+  - "colors [[0, 0, 255], [255, 0, 0]]: pure blue and pure red, the colours the discs were drawn in (after JPEG the inside of a disc averages about (20, 17, 207) or (213, 15, 18)). With blue alone, as the record has it, the 257 red discs would be missing; the snippet does not let that pass: 88 planes raise for 476 or more unexplained pixels each, coloured [255, 0, 0]"
+  - "ids [1, 1], segmentation_type binary: both colours in one mask, 1 = a marked nucleus, as the issue asks for a binary mask. The deposit states no legend for the colours. Red is found almost only in the dysplasia folders (blue / red discs: inter 75 / 0, para 40 / 0, super 61 / 1, let 58 / 99, mod 15 / 87, svar 8 / 70), so red probably marks abnormal nuclei and blue normal ones; dropping `ids` gives 1 = blue, 2 = red for a label that says so"
+  - "alpha 0.4 (default 0.5): a pixel is a mark where its colour has moved 0.4 of the way from Original.jpg's colour to the mark colour. The discs are not fully opaque after JPEG and some are dithered: inside they reach about 0.86 (solid) or 0.7 (speckled, e.g. let3, mod51, svar64), so their edge is near 0.4. At 0.4 the 514 discs are 514 separate pieces of 314 to 493 pixels, median 449 (a disc of radius 12), with 59 hole pixels and 4 stray pixels in all; at 0.5 the median is 423, the speckled discs get about 300 hole pixels and one breaks to 209 pixels; at 0.3 the median is 488"
+  - "min_diff 40 (the default, stated because the issue asks for the thresholds in the binding): a mark pixel differs from Original.jpg by at least 40 in some sample. More than 4 pixels from a disc the two JPEGs differ by 5 to 14 at the 99.9th percentile and the least difference of a pixel that reaches alpha is 50, so the value drops no mark pixel; it sets what counts as unexplained (16 pixels at most in a plane, under the default max_unmarked of 100)"
+  - "NEEDS A HUMAN DECISION, discs as a nucleus mask: the label is a marker of where each annotated nucleus is (a disc of fixed size centred on it), not the nucleus's outline or area; a consumer must not take the discs for segmentations. Nuclei the authors did not annotate (leukocytes, debris) have no disc. label_key unknown-nucleus-semantic is the draft's (annotations.source unknown, class nucleus, a binary mask folds into semantic); the record's class name 'nucleus contour' and its encoding should be corrected to disc markers in two colours"
+  - "voxel size: the snippets report None (a JPEG carries no pixel size); the record has none either"
