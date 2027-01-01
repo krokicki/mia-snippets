@@ -205,6 +205,20 @@ def test_redirect_to_a_disallowed_host_is_refused_before_the_request(server, mak
     assert io.open(server.url("/ok")).read(10) == DATA[:10]   # allowed hops are followed
 
 
+def test_a_redirect_to_a_disallowed_host_ended_on_the_host_that_sent_it(server, make_io):
+    """Harvard Dataverse, 2026-12-24: every request was answered with a redirect to its status page, a host
+    the job was not given."""
+    server.redirects["/file"] = "http://status.invalid/down"
+    io = make_io()
+    with pytest.raises(HostNotAllowed) as sent_away:
+        io.open(server.url("/file"))
+    assert sent_away.value.host == "status.invalid"
+    assert io_module.ended_on(sent_away.value) == {"host": "127.0.0.1", "outcome": "302"}
+    with pytest.raises(HostNotAllowed) as never_sent:       # no request was made: nothing ended it
+        io.open("http://status.invalid/down")
+    assert io_module.ended_on(never_sent.value) is None
+
+
 def test_a_host_under_an_allowed_pattern_is_allowed_and_one_beside_it_is_not(make_io):
     io = make_io(hosts=("www.example.org", "*.dl.example.org"))
     assert io.allows("www.example.org") and io.allows("uc1.dl.example.org") and io.allows("a.b.dl.example.org")
@@ -772,6 +786,7 @@ def test_a_request_given_up_after_every_wait_names_the_host_that_never_served_it
         f.read(10)
     assert sum(sleeps) == 28 * 60 + 21 and server.fail == 0
     assert io_module.unserved(gave_up.value) == {"host": "127.0.0.1", "outcome": "503"}
+    assert io_module.ended_on(gave_up.value) == {"host": "127.0.0.1", "outcome": "503"}
     try:                                            # a reader that says more about it is still about that request
         try:
             raise gave_up.value
@@ -792,14 +807,17 @@ def test_a_429_given_up_names_its_host_and_a_refusal_of_the_request_names_none(s
     with pytest.raises(httpx.HTTPStatusError) as refused:      # the host answered: the request is what it refuses
         io.open(server.url("/d.bin")).read(10)
     assert io_module.unserved(refused.value) is None
+    assert io_module.ended_on(refused.value) == {"host": "127.0.0.1", "outcome": "403"}   # and it says which
     with pytest.raises(httpx.HTTPStatusError) as absent:
         io.open(server.url("/nowhere.bin")).read(10)
     assert absent.value.response.status_code == 404 and io_module.unserved(absent.value) is None
+    assert io_module.ended_on(absent.value) == {"host": "127.0.0.1", "outcome": "404"}
     try:
         io.open(server.url("/nowhere.bin")).read(10)
     except httpx.HTTPStatusError:
         pass
     assert io_module.unserved(ValueError("raised after the request was handled")) is None
+    assert io_module.ended_on(ValueError("raised after the request was handled")) is None
 
 
 def second_job(make_io, tmp_path, name, **kw):
