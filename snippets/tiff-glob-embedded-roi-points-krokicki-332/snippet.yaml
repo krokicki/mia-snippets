@@ -1,0 +1,12 @@
+name: tiff-glob-embedded-roi-points-krokicki-332
+spec_version: 1
+summary: "Single-page TIFF files (grey YX, or RGB YXS with the samples kept as c; dtype as stored), one file per z plane, from zip members or an HTTP directory chosen by glob (or plain URLs); or, with `ids`, the points of the ImageJ point / multi-point ROI embedded in each of those TIFFs' own ImageJ metadata (the selection saved with the image, not a .roi file), marked on that file's grid as zyx uint16, each point with its 1-based number in its file or with its multi-point counter + 1. Both forms take the same urls in the same order, so the label pairs plane for plane with the image; the label form reads headers and metadata only."
+formats: [tiff]
+containers: [zip, http]
+params:
+  ids: {type: str, required: false, doc: "what makes the array a label: the embedded ROI points instead of the pixels. 'point': each point is marked with its 1-based number in its own file's ROI, in the ROI's order (instance ids, starting again at 1 on every plane); 'counter': each point is marked with 1 + the index of the ImageJ multi-point counter it was clicked with, for ROIs whose counters stand for classes (semantic ids). Any other value raises with these two. Reason required in binding"}
+  radius: {type: int, required: false, doc: "label form only. 0 (default): a point marks the one pixel it lies in; r from 1 to 64: it marks the disc of pixels whose centres are within r pixels of that pixel's centre, clipped at the image edge, a pixel in reach of several points taking the nearest. A disc is a marker of where the point is, not the extent of what was annotated. Reason required in binding"}
+  no_roi: {type: str, required: false, doc: "label form only. Without it a file that has no ROI in its ImageJ metadata makes open raise, with the names of all such files, so that the binding leaves them out of the label and of its raw; 'empty': each such file is a plane without points instead. Reason required in binding"}
+requires: [numpy, tifffile, imagecodecs]
+tested_on: [figshare-34440804-smg-bud-count-phase-contrast]
+supersedes: null

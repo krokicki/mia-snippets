@@ -1,0 +1,84 @@
+record: figshare-34440804-smg-bud-count-phase-contrast
+record_commit: 9e76f137e1b2325f0934b783c8474a7c6dda97f6
+snippets_commit: 143899c2f6b1b4035670a5c3810b7b1090f33402
+raw:
+- snippet: tiff-glob-embedded-roi-points-krokicki-332
+  urls:
+  - https://ndownloader.figshare.com/files/70034040::2021-03-25-BB94-washout/bud-count-records/*-record.tif
+  params: {}
+- snippet: tiff-glob-embedded-roi-points-krokicki-332
+  urls:
+  - https://ndownloader.figshare.com/files/70034049::2024-11-12-BB-94-titration-day0/bud-count-records/[!9c]*-record.tif
+  - https://ndownloader.figshare.com/files/70034049::2024-11-12-BB-94-titration-day0/bud-count-records/9[!9]*-record.tif
+  - https://ndownloader.figshare.com/files/70034049::2024-11-12-BB-94-titration-day0/bud-count-records/c[!7]*-record.tif
+  params: {}
+labels:
+- snippet: tiff-glob-embedded-roi-points-krokicki-332
+  urls:
+  - https://ndownloader.figshare.com/files/70034040::2021-03-25-BB94-washout/bud-count-records/*-record.tif
+  params:
+    ids: point
+  pairs_with: 0
+  label_key: manual_gt-bud-points
+  segmentation_type: instance
+- snippet: tiff-glob-embedded-roi-points-krokicki-332
+  urls:
+  - https://ndownloader.figshare.com/files/70034049::2024-11-12-BB-94-titration-day0/bud-count-records/[!9c]*-record.tif
+  - https://ndownloader.figshare.com/files/70034049::2024-11-12-BB-94-titration-day0/bud-count-records/9[!9]*-record.tif
+  - https://ndownloader.figshare.com/files/70034049::2024-11-12-BB-94-titration-day0/bud-count-records/c[!7]*-record.tif
+  params:
+    ids: point
+  pairs_with: 1
+  label_key: manual_gt-bud-points
+  segmentation_type: instance
+reasons:
+- >-
+  tiff-glob-embedded-roi-points-krokicki-332 for the raws instead of the draft's image-tiles-glob-krokicki-9:
+  the draft's raws pass smoke as they are, but an example binding names the snippet it tests throughout, and
+  this snippet's image form reads the same members into the same arrays in the same order (one file per z
+  plane, RGB samples as c). z is a stack of separate images, not depth (record dimensionality 2D)
+- >-
+  Raw 0: the 48 bud-count-records TIFFs of 2021-03-25-BB94-washout.zip (files/70034040, a record evidence URL),
+  uint16 YX 2044x2048 as the record says, no params: shape [48, 2044, 2048]. Its pixel size, 650.0002 nm in y
+  and x, is each file's ImageJ calibration (unit micron, 1.538461 pixels per micron; record and README: 0.65 um)
+- >-
+  Raw 1: bud-count-records TIFFs of 2024-11-12-BB-94-titration-day0.zip (files/70034049, the record's
+  download_url), RGB uint8 YXS 3024x3226x3 as the record says, the samples kept as c, no params: shape
+  [33, 3, 3024, 3226]. No pixel size: the files are uncalibrated (ImageJ unit inch at 1 pixel per inch; README:
+  no spatial calibration). The original/ folder holds the same images under other names and is left out
+- >-
+  Raw 1 and label 1 take three globs, [!9c]*, 9[!9]* and c[!7]*, which are 28 + 3 + 2 = 33 of the folder's 35
+  files and leave out 99df86e273df0015dcf299728c1f77fb-record.tif and c7dc2ecf78598b85e64693651e555d7c-record.tif.
+  Those two TIFFs have no ROI and no overlay in their ImageJ metadata (the snippet's error names exactly them
+  for the glob *-record.tif), while the set's budCount.txt counts 1 bud for each: the bud was counted but its
+  mark was not saved, so a plane without points would say something the table contradicts. no_roi is therefore
+  not set, and the two images are bound neither as raw nor as label. The planes are in glob order, each glob
+  sorted by name; raw and label list the same urls, so plane k of the label is the ROI of the file of plane k
+  of the raw
+- >-
+  Two raw arrays, kept from the draft, because the two sets differ in shape, dtype, samples and calibration; the
+  other four zips have no URL in record.yaml and are not bound
+- >-
+  ids point on both labels: what makes the array the label form, replacing the draft's tiff-imagej-points, which
+  reads .roi files and not a ROI embedded in a TIFF. The bud marks are the ImageJ multi-point ROI stored in each
+  record TIFF's own metadata (README: the bud marks are stored as an ImageJ multi-point ROI in each TIFF); each
+  point is marked at the pixel it lies in, (floor(y), floor(x)), with its 1-based number in its file's ROI, so
+  ids start again at 1 on every plane. counter is not used: every point of the 81 ROIs has counter 0, so the
+  files hold no classes
+- >-
+  Checked on every bound file while testing: all 81 ROIs are type 10 (point), version 228, sub-pixel; each
+  file's number of points equals its bud_number in the set's budCount.txt (washout 1,226 points in 48 files, 3
+  to 101 a file; titration 208 points in 33 files), every point lies inside its image in a pixel of its own, and
+  no two points of a file are closer than 40 px. On overlays of each raw's first plane the points lie inside
+  the gland, on the titration image one in each rounded bud, so there is no flip, transpose or offset
+- >-
+  radius left at 0: the ROI gives one position per bud and no outline or size, and a disc would invent an
+  extent. The label is a points table, not a mask: one pixel per bud, so 0 means no point here, not background
+- >-
+  segmentation_type instance: a pixel holds a point's own number, one id per bud, as the other point snippets'
+  bindings do. label_key manual_gt-bud-points, the draft's key on both labels: the buds were marked by hand
+  (README) -> manual_gt; each point marks one epithelial bud -> bud; point annotations -> points
+- >-
+  The *-budCount.txt tables are per-image counts, not arrays, and are not bound; they were used to check the
+  point counts. Smoke warns that the labels' uint16 is not the record's dtype: the record's only label entry is
+  that table, dtype unknown
