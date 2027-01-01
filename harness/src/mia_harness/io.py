@@ -264,7 +264,8 @@ class IO:
         patience of rule 2 are the request's own, used up over all its attempts in whatever order they fail.
         When it ends, each failed attempt is counted once more as recovered (served) or final (not). A request
         that is given up under rule 2 or 4 with a last attempt the host never served is marked on its error
-        (`unserved`): the host and the outcome the meter counted."""
+        (`unserved`): the host and the outcome the meter counted. Every error a request ends on says the same
+        of its last attempt, whatever the host answered (`ended_on`)."""
         # ponytail: the whole request again, not a resume; what is lost is one piece at most (PIECE)
         outer, failures = getattr(self._request, "failures", None), []
         self._request.failures = failures
@@ -280,6 +281,7 @@ class IO:
                     status = e.response.status_code if isinstance(e, httpx.HTTPStatusError) else None
                     named, asked = 0.0, False
                     if status is not None and (status < 400 or status in (404, 410)):
+                        _mark_ended(e, failures[seen:])
                         raise
                     if status is not None:
                         headers = e.response.headers
@@ -290,16 +292,17 @@ class IO:
                         pause, asked = named or backoff, bool(named)
                         refusals, waited = refusals + 1, waited + pause
                         if waited > RATE_PATIENCE:
-                            _mark_unserved(e, failures[seen:])
+                            _mark_ended(e, failures[seen:], gave_up=True)
                             raise
                     elif status is not None and status < 500:
                         if repeated:
+                            _mark_ended(e, failures[seen:])
                             raise
                         repeated, pause = True, REPEAT_WAIT
                     else:
                         pause = next(waits, None)
                         if pause is None:
-                            _mark_unserved(e, failures[seen:])
+                            _mark_ended(e, failures[seen:], gave_up=True)
                             raise
                     if len(failures) > seen:   # a failure that was no attempt (a local OSError) counts no wait
                         self.meter.waited(failures[-1][0], pause, asked)
@@ -442,12 +445,15 @@ class IO:
         # redirects to read fine) fails reads its target would serve. Keeping a url's target while its link lasts,
         # and going back to the url when the target refuses, would halve the requests to every redirecting host;
         # each hop's host is checked either way.
-        chain = [url]
+        chain, sent_by = [url], None   # sent_by: the host whose redirect led here, and the status it answered
         for _ in range(MAX_REDIRECTS + 1):
             parts = urlsplit(url)
             host = (parts.hostname or "").lower()
             if parts.scheme not in ("http", "https") or not self.allows(host):
-                raise HostNotAllowed(host or url, chain)
+                refused = HostNotAllowed(host or url, chain)
+                if sent_by is not None:   # a url that was refused as it was given ended on no request
+                    refused.ended_on = {"host": sent_by[0], "outcome": sent_by[1]}   # type: ignore[attr-defined]
+                raise refused
             if (pause := self._resume.pop(host, 0.0) - time.time()) > 0:
                 self.meter.waited(host, pause, asked=True)
                 time.sleep(pause)   # the host's last answer said how many requests its rate limit window has left
@@ -473,6 +479,7 @@ class IO:
                 r.close()
             finally:
                 self._ended(host, str(r.status_code))
+            sent_by = (host, str(r.status_code))
             url = str(r.url.join(r.headers["location"]))
             chain.append(url)
         raise httpx.TooManyRedirects(f"more than {MAX_REDIRECTS} redirects: {' -> '.join(chain)}")
@@ -666,25 +673,44 @@ def _pieces(blocks: list[int]) -> list[list[int]]:
     return [run[k:k + PIECE // BLOCK] for run in runs for k in range(0, len(run), PIECE // BLOCK)]
 
 
-def _mark_unserved(error: BaseException, failures: list[tuple[str, str]]) -> None:
-    """Note on the error of a request that was given up which host never served it, and how its last attempt
-    ended (`failures`: what that attempt met): an outcome that is no status, a 5xx, or a 429. Any other last
-    outcome is about the request, and a last attempt that met no host failed on this side."""
-    if failures and (not failures[-1][1].isdigit() or failures[-1][1][0] == "5" or failures[-1][1] == "429"):
-        error.unserved = {"host": failures[-1][0], "outcome": failures[-1][1]}   # type: ignore[attr-defined]
+def _mark_ended(error: BaseException, failures: list[tuple[str, str]], gave_up: bool = False) -> None:
+    """Note on the error a request ends on the host its last attempt met and how that attempt ended
+    (`failures`: what the attempt met), as `ended_on`; a last attempt that met no host failed on this side and
+    notes nothing. `gave_up`: the request was given up after its waits, so the same pair is also noted as
+    `unserved` when the host never served it: an outcome that is no status, a 5xx, or a 429. Any other last
+    outcome is about the request."""
+    if not failures:
+        return
+    host, outcome = failures[-1]
+    error.ended_on = {"host": host, "outcome": outcome}   # type: ignore[attr-defined]
+    if gave_up and (not outcome.isdigit() or outcome[0] == "5" or outcome == "429"):
+        error.unserved = {"host": host, "outcome": outcome}   # type: ignore[attr-defined]
+
+
+def _noted(error: BaseException | None, note: str) -> dict | None:
+    """What `error`, or the first error it was raised from or while handling, carries as `note`; None when none
+    does. An error raised after another was caught and handled is not from it."""
+    seen: set[int] = set()
+    while error is not None and id(error) not in seen:
+        seen.add(id(error))
+        if (found := getattr(error, note, None)) is not None:
+            return found
+        error = error.__cause__ or (None if error.__suppress_context__ else error.__context__)
+    return None
 
 
 def unserved(error: BaseException) -> dict | None:
     """The request a host never served that `error` is, or was raised from or while handling: {host, outcome},
-    as `_retry` marked it; None for any other error. An error raised after such a request was caught and
-    handled is not from it."""
-    seen: set[int] = set()
-    while error is not None and id(error) not in seen:
-        seen.add(id(error))
-        if (found := getattr(error, "unserved", None)) is not None:
-            return found
-        error = error.__cause__ or (None if error.__suppress_context__ else error.__context__)
-    return None
+    as `_retry` marked it; None for any other error."""
+    return _noted(error, "unserved")
+
+
+def ended_on(error: BaseException) -> dict | None:
+    """The request that `error` is the end of, or was raised from or while handling: {host, outcome}, the host
+    its last attempt met and what the meter counted for it, whatever the host answered. For a redirect to a
+    host the job may not reach it is the host that sent the redirect and the redirect's status. None for an
+    error that no request ended on."""
+    return _noted(error, "ended_on")
 
 
 def _unanswered(error: BaseException) -> str:

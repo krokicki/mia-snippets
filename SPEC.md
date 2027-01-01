@@ -428,6 +428,11 @@ harness stage   <binding.yaml> --snippets <dir> --record <record.yaml> --plan pl
                                                                        # served (given up after every wait on a
                                                                        # dropped connection, a 5xx or a 429)
                                                                        # names it: `unserved: {host, outcome}`.
+                                                                       # One that ended on a request, whatever
+                                                                       # the host answered, names that too:
+                                                                       # `ended_on: {host, outcome}`; for a
+                                                                       # redirect to a host the job may not
+                                                                       # reach, the host that sent it.
                                                                        # --blocks: the blocks read by range are
                                                                        # kept there when the stage fails or is
                                                                        # killed, and a later job with the same
