@@ -15,7 +15,7 @@ import zarr
 from .api import Array
 from .binding import ArrayBinding, Binding, LabelBinding, binding_hash, load_binding
 from .filters import ordered
-from .io import IO, BudgetExceeded, HostNotAllowed, _split, unserved
+from .io import IO, BudgetExceeded, HostNotAllowed, _split, ended_on, unserved
 from .boxes import write_crop_boxes
 from .plan import (BYTE_CAP, DrawsEnded, LevelPlan, PlanInput, PlanRule, StagePlan, room_per_split, scaled_axes,
                    select_samples, share_out, stage_plan)
@@ -546,12 +546,16 @@ def stage(binding_path: Path, snapshot: Path, record_path: Path, io: IO, *, plan
     except HostNotAllowed as e:
         errors.append(str(e))
         blocked = {"host_not_allowed": {"host": e.host, "chain": e.chain}}
+        if (last := ended_on(e)) is not None:      # a redirect led there: the host that sent it, and its status
+            blocked["ended_on"] = last
     except BudgetExceeded as e:
         errors.append(str(e))
     except Exception as e:      # snippet code can raise anything; the report says what
         errors.append(f"{type(e).__name__}: {e}")
-        if (gave_up := unserved(e)) is not None:   # the command ended on a request its host never served
-            blocked = {"unserved": gave_up}
+        if (last := ended_on(e)) is not None:      # the command ended on a request, whatever it was answered
+            blocked["ended_on"] = last
+        if (gave_up := unserved(e)) is not None:   # and that request was one its host never served
+            blocked["unserved"] = gave_up
     report = stage_json(not errors, errors, artifact, volumes, io.bytes_fetched, {},
                         verification=Verification(checks={"geometry": merge_geometry(checks)})) | blocked
     report["bytes_kept"] = io.bytes_kept   # of bytes_fetched, what came from blocks an earlier attempt kept

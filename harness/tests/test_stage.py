@@ -471,13 +471,13 @@ def test_a_stage_that_ends_on_a_request_its_host_never_served_says_which_and_the
     server.fail_modes, server.fail, server.fail_mode = ["ok"] * (len(server.requests) // 2), 10 ** 6, "503"
     failed = stage_command(tmp_path, monkeypatch, "first", plan, b, r, cap, "--blocks", str(kept))
     assert failed["code"] == 1 and not failed["ok"] and failed["bytes_kept"] == 0
-    assert failed["unserved"] == {"host": "127.0.0.1", "outcome": "503"}
+    assert failed["unserved"] == {"host": "127.0.0.1", "outcome": "503"} == failed["ended_on"]
     assert any(path.is_file() for path in kept.rglob("*"))
 
     server.fail = 0
     server.requests.clear()
     again = stage_command(tmp_path, monkeypatch, "second", plan, b, r, cap, "--blocks", str(kept))
-    assert again["code"] == 0 and "unserved" not in again and not kept.exists()
+    assert again["code"] == 0 and "unserved" not in again and "ended_on" not in again and not kept.exists()
     assert 0 < again["bytes_kept"] < again["bytes_fetched"] == never_failed["bytes_fetched"]
     assert 0 < len(server.gets()) < asked
     assert again["volumes"][0]["samples"] == never_failed["volumes"][0]["samples"]
@@ -498,6 +498,7 @@ def test_a_stage_that_fails_for_another_reason_names_no_host(tmp_path, monkeypat
     server.files.clear()                             # a 404: the host answered, the file is not there
     absent = stage_command(tmp_path, monkeypatch, "absent", plan, b, r, 1 << 30)
     assert absent["code"] == 1 and absent["errors"] and "unserved" not in absent and absent["bytes_kept"] == 0
+    assert absent["ended_on"] == {"host": "127.0.0.1", "outcome": "404"}   # the request that ended it, all the same
 
 
 def _short(rep: dict) -> dict[str, dict]:
